@@ -1,0 +1,1666 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: enough nutritious food produced locally year-round (Sphere 6.1, WHO healthy diet); field crops (gap), protected cultivation, aquaponics, hydroponics, control, seed, poultry, farm tools, planning; food catalogue entries assessed.",
+  "sources": [
+   {
+    "key": "sphere-fsn-6-1",
+    "family": "sphere",
+    "source_type": "standard",
+    "title": "Sphere Handbook, Food security and nutrition: Food assistance standard 6.1 general nutrition requirements (UNHCR copy)",
+    "uri": "https://emergency.unhcr.org/sites/default/files/2024-05/SphereFS%2BN.pdf",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "who-healthy-diet-2026",
+    "family": "who",
+    "source_type": "standard",
+    "title": "WHO Healthy diet fact sheet (26 Jan 2026)",
+    "uri": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "sare-high-tunnels-2015",
+    "family": "sare",
+    "source_type": "technical_collection",
+    "title": "High Tunnels and Other Season Extension Techniques (SARE, Grubinger 2015)",
+    "uri": "https://www.sare.org/publications/season-extension/an-overview/",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "benson-walipini-2002",
+    "family": "benson-institute",
+    "source_type": "book_manual",
+    "title": "Walipini Construction: The Underground Greenhouse (Benson Agriculture and Food Institute, BYU, rev. 2002)",
+    "uri": "https://echocommunity.org/resources/80571a81-0b0f-4138-b641-e0e6cd06bc61",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "fao-tp589-aquaponics",
+    "family": "fao",
+    "source_type": "book_manual",
+    "title": "Small-scale aquaponic food production, FAO Fisheries and Aquaculture Technical Paper 589 (Somerville et al., 2014)",
+    "uri": "https://www.fao.org/family-farming/detail/en/c/1743021/",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "transfarm-ended-2026",
+    "family": "interreg-central-baltic",
+    "source_type": "web",
+    "title": "TransFarm project has ended (Interreg Central Baltic, March 2026)",
+    "uri": "https://centralbaltic.eu/project-news/transfarm-project-has-ended/",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "yorklands-presentation-2019",
+    "family": "yorklands",
+    "source_type": "web",
+    "title": "Year-Round Solar Aquaponics Greenhouse for the Yorklands Green Hub (Neelands, 2019)",
+    "uri": "https://yorklandsgreenhub.ca/wp-content/uploads/2019/05/Year-Round-Solar-Aquaponics-Greenhouse-Presentation-PDF.pdf",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "ose-aquaponic-greenhouse-2015-review",
+    "family": "ose",
+    "source_type": "mediawiki",
+    "title": "OSE Aquaponic Greenhouse 2015 Review (wiki)",
+    "uri": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse_2015_Review",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "CC BY-SA 4.0"
+   },
+   {
+    "key": "ossi-wikipedia",
+    "family": "wikipedia",
+    "source_type": "mediawiki",
+    "title": "Open Source Seed Initiative (Wikipedia)",
+    "uri": "https://en.wikipedia.org/wiki/Open_Source_Seed_Initiative",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "atelier-paysan-who",
+    "family": "atelier-paysan",
+    "source_type": "web",
+    "title": "L'Atelier Paysan: Who we are",
+    "uri": "https://latelierpaysan.org/Who-we-are",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "Creative Commons (share-alike)"
+   },
+   {
+    "key": "gh-ilua",
+    "family": "git",
+    "source_type": "git",
+    "title": "agroprojekt-ilua/ilua-open-source",
+    "uri": "https://github.com/agroprojekt-ilua/ilua-open-source",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-thermos-greenhouse",
+    "family": "git",
+    "source_type": "git",
+    "title": "madefree4e/Insulated-Hydronic-Thermos-Greenhouse",
+    "uri": "https://github.com/madefree4e/Insulated-Hydronic-Thermos-Greenhouse",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CERN-OHL-S-2.0"
+   },
+   {
+    "key": "gh-aerotower",
+    "family": "git",
+    "source_type": "git",
+    "title": "urban-smart-grow/AeroTower",
+    "uri": "https://github.com/urban-smart-grow/AeroTower",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-esp32-greenhouse-tower",
+    "family": "git",
+    "source_type": "git",
+    "title": "ZanzyTHEbar/ESP32GreenhouseTowerDIY",
+    "uri": "https://github.com/ZanzyTHEbar/ESP32GreenhouseTowerDIY",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-hectar",
+    "family": "git",
+    "source_type": "git",
+    "title": "Hectar-Agriculture/Hectar",
+    "uri": "https://github.com/Hectar-Agriculture/Hectar",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-printable-grow-tower",
+    "family": "git",
+    "source_type": "git",
+    "title": "redelman/Printable-Grow-Tower",
+    "uri": "https://github.com/redelman/Printable-Grow-Tower",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "BSD-2-Clause"
+   },
+   {
+    "key": "gh-openroots",
+    "family": "git",
+    "source_type": "git",
+    "title": "sahilambekar-ai/openroots",
+    "uri": "https://github.com/sahilambekar-ai/openroots",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-cresco",
+    "family": "git",
+    "source_type": "git",
+    "title": "RobinReichert/Cresco",
+    "uri": "https://github.com/RobinReichert/Cresco",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-tidegrow",
+    "family": "git",
+    "source_type": "git",
+    "title": "tidegrow/garden",
+    "uri": "https://github.com/tidegrow/garden",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-mycodo",
+    "family": "git",
+    "source_type": "git",
+    "title": "kizniche/Mycodo",
+    "uri": "https://github.com/kizniche/Mycodo",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-gardenpi",
+    "family": "git",
+    "source_type": "git",
+    "title": "rjsears/GardenPi",
+    "uri": "https://github.com/rjsears/GardenPi",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-openfoodfacts",
+    "family": "git",
+    "source_type": "git",
+    "title": "openfoodfacts/openfoodfacts-server",
+    "uri": "https://github.com/openfoodfacts/openfoodfacts-server",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "AGPL-3.0"
+   },
+   {
+    "key": "gh-openfoodnetwork",
+    "family": "git",
+    "source_type": "git",
+    "title": "openfoodfoundation/openfoodnetwork",
+    "uri": "https://github.com/openfoodfoundation/openfoodnetwork",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "AGPL-3.0"
+   },
+   {
+    "key": "gh-cauldron",
+    "family": "git",
+    "source_type": "git",
+    "title": "devasenan134/cauldron",
+    "uri": "https://github.com/devasenan134/cauldron",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "Apache-2.0"
+   }
+  ],
+  "needs": [
+   {
+    "code": "food-production-year-round",
+    "category": "Food and nutrition",
+    "name": "Enough nutritious food produced locally, year-round",
+    "desired_state": "A household or community produces, or can reliably obtain from local production, enough energy and nutrients for everyone, including fresh vegetables through long winters, with soil fertility and seed maintained.",
+    "minimum_threshold": "Sphere food assistance standard 6.1: at least 2,100 kcal per person per day, 10-12% of energy from protein and 17% from fat, with micronutrient requirements met.",
+    "baseline_threshold": "WHO healthy diet: at least 400 g of fruit and vegetables per person per day; total fat 30% or less of energy; free sugars under 10%; salt under 5 g per day - available year-round.",
+    "improved_threshold": "Most of the diet grown locally year-round with low external inputs: fertility returned from compost, manure, humus and urine; open-pollinated, saved or open-licensed seed; protected cultivation for winter greens.",
+    "improvements": [
+     "fresh greens through northern winters",
+     "fertility from local recycling (closing the sanitation loop)",
+     "seed saved and shared",
+     "lower energy and labour per kg",
+     "tools built and repaired on the farm"
+    ],
+    "baseline_status": "unknown",
+    "baseline_note": "Thresholds from Sphere standard 6.1 and the WHO healthy diet fact sheet."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "food-field-crops-soil-fertility",
+    "name": "Field and garden crop production with soil fertility",
+    "description": "Growing staple and vegetable crops in soil: tillage or no-till, rotations, compost and manure, pest management, harvest.",
+    "purpose": "The bulk of calories and vegetables.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high",
+    "uncertainties": [
+     "the AC catalogue has no field-crop, soil-fertility or staple-crop projects yet - largest gap in this map"
+    ]
+   },
+   {
+    "code": "winter-protected-cultivation",
+    "name": "Protected cultivation and season extension",
+    "description": "Growing under cover through cold seasons: high tunnels, passive-solar and pit greenhouses with thermal storage.",
+    "purpose": "Year-round fresh food at high latitude.",
+    "bootstrap_level": "B1-B5",
+    "confidence": "medium",
+    "failure_modes": [
+     "snow-load collapse",
+     "overheating on sunny days",
+     "condensation and disease"
+    ]
+   },
+   {
+    "code": "food-aquaponics",
+    "name": "Aquaponics (fish and plants in one recirculating system)",
+    "description": "Raising fish and growing plants together: fish waste is nitrified by bacteria and taken up by plants (media beds, NFT or deep-water culture).",
+    "purpose": "Protein and vegetables with little water; useful under cover in winter.",
+    "bootstrap_level": "B3-B6",
+    "confidence": "high",
+    "failure_modes": [
+     "power or pump failure killing fish",
+     "ammonia or nitrite spikes",
+     "winter water heating cost"
+    ],
+    "external_dependencies": [
+     "continuous power for pumps and aeration",
+     "fish feed",
+     "fingerlings"
+    ]
+   },
+   {
+    "code": "food-hydroponics",
+    "name": "Hydroponics and vertical growing",
+    "description": "Growing plants in nutrient solution without soil (towers, NFT, DWC, aeroponics).",
+    "purpose": "Greens in small spaces and indoors.",
+    "bootstrap_level": "B5-B6",
+    "confidence": "medium",
+    "external_dependencies": [
+     "mineral nutrient salts",
+     "electricity for pumps and lights"
+    ]
+   },
+   {
+    "code": "food-growing-environment-control",
+    "name": "Growing environment monitoring and control",
+    "description": "Sensors and controllers for greenhouse and grow-room climate, water quality and dosing.",
+    "purpose": "Keep crops and fish within safe ranges.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "food-seed-commons",
+    "name": "Seed saving and open seed varieties",
+    "description": "Saving, sharing and breeding seed that anyone may save, grow and improve.",
+    "purpose": "Keep planting stock local and free of restrictions.",
+    "bootstrap_level": "B0-B1",
+    "confidence": "high"
+   },
+   {
+    "code": "food-small-livestock",
+    "name": "Small livestock (poultry) husbandry and housing",
+    "description": "Housing and managing poultry and other small livestock for eggs and meat.",
+    "purpose": "Protein and fertility.",
+    "bootstrap_level": "B1-B3",
+    "confidence": "medium"
+   },
+   {
+    "code": "food-farm-tools-self-build",
+    "name": "Self-built and repaired farm tools",
+    "description": "Designing, building and adapting farm tools and implements in a farm workshop.",
+    "purpose": "Tools fitted to the farm and repairable locally.",
+    "bootstrap_level": "B2-B3",
+    "confidence": "high"
+   },
+   {
+    "code": "food-planning-distribution",
+    "name": "Food planning, information and local distribution",
+    "description": "Meal planning, food composition data and platforms connecting local producers and buyers.",
+    "purpose": "Plan adequate diets and move local food.",
+    "bootstrap_level": "B6",
+    "confidence": "medium"
+   }
+  ],
+  "links": [
+   {
+    "capability": "food-field-crops-soil-fertility",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "winter-protected-cultivation",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-aquaponics",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-hydroponics",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-growing-environment-control",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-seed-commons",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-small-livestock",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-farm-tools-self-build",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-planning-distribution",
+    "need": "food-production-year-round",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-growing-environment-control",
+    "category": "Instrumentation and control",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-farm-tools-self-build",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "atelier-paysan-who"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "food-field-crops-soil-fertility",
+    "requires": "san-excreta-treatment",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "eawag-compendium-2014",
+    "note": "Treated humus and compost return fertility (sanitation map)."
+   },
+   {
+    "capability": "food-field-crops-soil-fertility",
+    "requires": "san-urine-management",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "eawag-compendium-2014",
+    "note": "Stored urine: 2-4 kg N per person per year."
+   },
+   {
+    "capability": "food-field-crops-soil-fertility",
+    "requires": "food-seed-commons",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-field-crops-soil-fertility",
+    "requires": "irrigation-control",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-field-crops-soil-fertility",
+    "requires": "food-farm-tools-self-build",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-aquaponics",
+    "requires": "elec-battery-storage",
+    "kind": "requires",
+    "state": "INFERRED",
+    "note": "Pumps and aeration cannot stop for long."
+   },
+   {
+    "capability": "food-aquaponics",
+    "requires": "food-growing-environment-control",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-hydroponics",
+    "requires": "food-growing-environment-control",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "winter-protected-cultivation",
+    "requires": "space-heating-cold-climate",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "sare-high-tunnels-2015",
+    "note": "In colder climates growers often add furnaces or boilers."
+   }
+  ],
+  "implementations": [
+   {
+    "code": "grow-high-tunnel",
+    "capability": "winter-protected-cultivation",
+    "name": "High tunnel / polytunnel (one or two layers of greenhouse plastic)",
+    "description": "Steel-hoop structure over bare ground with passive solar heating and passive ventilation; gothic frames shed snow, multi-bay tunnels cannot bear snow load and are not four-season in snowy regions.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B2-B5",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Standard season-extension practice with USDA NRCS cost-share.",
+      "state": "SUPPORTED",
+      "source": "sare-high-tunnels-2015",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Snow load on multi-bay and quonset frames; needs bracing.",
+      "state": "SUPPORTED",
+      "source": "sare-high-tunnels-2015",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "frame erection",
+     "external_dependencies": "steel hoops, greenhouse film",
+     "field_history": "widespread"
+    },
+    "licence_class": "open",
+    "project": "Polytunnel / Hoop house - open, documented low-cost growing structure"
+   },
+   {
+    "code": "grow-walipini-benson",
+    "capability": "winter-protected-cultivation",
+    "name": "Walipini pit greenhouse (Benson Institute)",
+    "description": "Underground pit greenhouse with a sloped glazed roof, designed for La Paz, Bolivia (26-page illustrated manual, rev. 2002). No performance figures in the record retrieved.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Construction bulletin for La Paz area use.",
+      "state": "SUPPORTED",
+      "source": "benson-walipini-2002",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "No figures in the record retrieved.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low",
+     "skills": "excavation, carpentry",
+     "field_history": "Bolivian Altiplano"
+    },
+    "failure_modes": [
+     "flooding in high water tables",
+     "low winter sun angle at high latitude"
+    ],
+    "licence_class": "unknown",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "grow-onecommunity-aquapini",
+    "capability": "winter-protected-cultivation",
+    "name": "One Community aquapini / walipini designs",
+    "description": "In-ground greenhouse designs sunk below the frost line (~13 °C claimed year-round), AutoCAD/SketchUp downloads (catalogue summary); not built.",
+    "pathway": "experimental",
+    "bootstrap_level": "B1-B3",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Project-launch blueprints; no build found (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "One Community - Aquapini / Walipini open-source food systems",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "grow-arctic-ilua",
+    "capability": "winter-protected-cultivation",
+    "name": "Arctic Ilua passive thermal greenhouse (South Greenland)",
+    "description": "Open passive-thermal greenhouse systems for Arctic conditions; 2026 field season is site establishment and prototype preparation; licence still 'MIT/CC-BY-SA - TBD'.",
+    "pathway": "experimental",
+    "bootstrap_level": "B2-B5",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Prototype in preparation (Field Season 1, 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-ilua",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Arctic Ilua (agroprojekt-ilua/ilua-open-source)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "grow-thermos-greenhouse",
+    "capability": "winter-protected-cultivation",
+    "name": "Insulated hydronic 'Thermos' greenhouse",
+    "description": "R-30 insulated envelope (SIPs or 2x6) with tubular daylighting instead of glazing and a 300-gallon hydronic thermal battery, designed for -26 °C nights; CERN-OHL-S-2.0; documentation is a README (2 files).",
+    "pathway": "experimental",
+    "bootstrap_level": "B3-B6",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Design write-up only; no build or monitoring data.",
+      "state": "SUPPORTED",
+      "source": "gh-thermos-greenhouse",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "tubular daylighting devices, pumps"
+    },
+    "licence_class": "share-alike",
+    "project": "Insulated Hydronic 'Thermos' Greenhouse (madefree4e)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "aqua-fao-tp589",
+    "capability": "food-aquaponics",
+    "name": "FAO small-scale aquaponics (Technical Paper 589)",
+    "description": "Reference design and operation manual: nitrogen cycle and unit balancing, water quality, media bed, NFT and DWC units, fish and plant husbandry, home-made feed, cost-benefit and build guides for small units.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B3-B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "FAO manual with build guides for small-scale units (2014).",
+      "state": "SUPPORTED",
+      "source": "fao-tp589-aquaponics",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "fish husbandry, water chemistry",
+     "external_dependencies": "pumps, aeration, feed"
+    },
+    "licence_class": "unknown",
+    "project": "FAO Technical Paper 589 - Small-scale aquaponic food production (open access)"
+   },
+   {
+    "code": "aqua-transfarm-baltic",
+    "capability": "food-aquaponics",
+    "name": "TransFarm indoor aquaponics demos (Sweden, Estonia, Latvia)",
+    "description": "Interreg Central Baltic project (ended Feb 2026) built three year-round indoor aquaponics demos, one in Estonia, and published free guides on water management, fish and plant selection, building, monitoring and business, in several languages.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B3-B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Three demo systems built in Sweden, Estonia and Latvia.",
+      "state": "SUPPORTED",
+      "source": "transfarm-ended-2026",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Results summary claims ~10% of the water of traditional irrigation; detailed data not retrieved.",
+      "state": "SUPPORTED",
+      "source": "transfarm-ended-2026",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "field_history": "Baltic climate, 2023-2026",
+     "skills": "aquaponics operation"
+    },
+    "licence_class": "unknown",
+    "project": "TransFarm - Campus Roslagen aquaponics demonstration (Norrtalje, Sweden)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "aqua-oasys-ywam",
+    "capability": "food-aquaponics",
+    "name": "OASYS aquaponics (YWAM Emerge)",
+    "description": "Three IBC fish tanks, dual pumps, radial/biological filtration and six grow beds; deployed in several countries per the catalogue (presentation not retrieved here).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B3-B5",
+    "evidence_maturity": "E3",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Multi-country deployment claimed (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "OASYS open-source aquaponics (YWAM Emerge)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "aqua-ose-greenhouse",
+    "capability": "food-aquaponics",
+    "name": "OSE aquaponic greenhouse (Factor e Farm, 2015)",
+    "description": "832 sq ft greenhouse with in-ground fish ponds, aquaponic towers and passive-solar plus hydronic heating (catalogue); the 2015 review page covers only framing and window changes.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B2-B5",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Built 2015 and revised 2016 (design review exists).",
+      "state": "SUPPORTED",
+      "source": "ose-aquaponic-greenhouse-2015-review",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "No production results on the review page.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology - Aquaponic Greenhouse",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "aqua-yorklands-solar-greenhouse",
+    "capability": "food-aquaponics",
+    "name": "Yorklands year-round solar aquaponics greenhouse (design)",
+    "description": "26 x 30 ft: triple polycarbonate south, R44 elsewhere, 1 m rock heat store, 33 water barrels, 90% counterflow HRV; simulated backup heat ~5.5% of a conventional greenhouse's energy cost; CAD$60,575 materials estimate; not built.",
+    "pathway": "experimental",
+    "bootstrap_level": "B3-B5",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "'First iteration of a plan'; not built.",
+      "state": "SUPPORTED",
+      "source": "yorklands-presentation-2019",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Simulation only (three Ontario sites).",
+      "state": "SUPPORTED",
+      "source": "yorklands-presentation-2019",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "CAD$60,575 excl. labour (2019)"
+    },
+    "licence_class": "unknown",
+    "project": "Yorklands - Year-Round Solar Aquaponics Greenhouse (Guelph, Ontario, Canada)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "aqua-aponix-barrel",
+    "capability": "food-aquaponics",
+    "name": "Aponix vertical barrel (hydro/aquaponic)",
+    "description": "3D-printable modular vertical barrel for hydroponic, aquaponic or substrate use; V2 under CERN-OHL-S-2.0 (catalogue; parked).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary only.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Aponix Vertical Barrel",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "aqua-blueprint-design-tools",
+    "capability": "food-aquaponics",
+    "name": "Blueprint Aquaculture system design calculators",
+    "description": "Free sizing tools for pumps, biofilters, grow beds, pipe friction and ammonia production (per Timmons & Ebeling 2013, Rakocy 2006) with BOM and cost estimator (catalogue).",
+    "pathway": "other",
+    "role": "alternative",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Online tools (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Blueprint Aquaculture - free system design tools"
+   },
+   {
+    "code": "hydro-aerotower",
+    "capability": "food-hydroponics",
+    "name": "AeroTower aeroponic tower (Urban Smart Grow)",
+    "description": "3D-printable aeroponic tower; repository inactive since 2023, no licence file.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Prototype files; no licence.",
+      "state": "SUPPORTED",
+      "source": "gh-aerotower",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "AeroTower / Urban Smart Grow",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-esp32-tower",
+    "capability": "food-hydroponics",
+    "name": "ESP32 greenhouse tower (ZanzyTHEbar)",
+    "description": "3D-printable tower on a 20 L bucket with ESP32 firmware and MQTT; inactive since 2023.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Author's build.",
+      "state": "SUPPORTED",
+      "source": "gh-esp32-greenhouse-tower",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "ESP32GreenhouseTowerDIY (ZanzyTHEbar)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-hectar",
+    "capability": "food-hydroponics",
+    "name": "Hectar open vertical farm unit",
+    "description": "At-home vertical hydroponic farm with manual and CAD (large files by torrent); inactive since 2022; no licence file.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Company prototype; no licence.",
+      "state": "SUPPORTED",
+      "source": "gh-hectar",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "HECTAR (Hectar-Agriculture/Hectar)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-printable-grow-tower",
+    "capability": "food-hydroponics",
+    "name": "Printable grow tower (OpenSCAD)",
+    "description": "Parametric stackable tower parts for 2-inch net pots; 2017.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "OpenSCAD source only.",
+      "state": "SUPPORTED",
+      "source": "gh-printable-grow-tower",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Printable-Grow-Tower / G-Tower (redelman)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-openroots",
+    "capability": "food-hydroponics",
+    "name": "OpenRoots autonomous hydroponics",
+    "description": "Sensors (pH, EC, VPD, CO2) and relay dosing; self-described as in its infancy; no licence file.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Early beta.",
+      "state": "SUPPORTED",
+      "source": "gh-openroots",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "OpenRoots",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-cresco",
+    "capability": "food-hydroponics",
+    "name": "Cresco smart hydroponics",
+    "description": "Monitoring and automation firmware in C/Rust; repository created 2026.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Active early project.",
+      "state": "SUPPORTED",
+      "source": "gh-cresco",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Cresco (RobinReichert/Cresco)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-tidegrow",
+    "capability": "food-hydroponics",
+    "name": "Tidegrow modular indoor garden",
+    "description": "Modular automated low-power indoor hydroponics; lighting module slated for 2026.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Early, partly unreleased.",
+      "state": "SUPPORTED",
+      "source": "gh-tidegrow",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Tidegrow",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "hydro-openhydroponics",
+    "capability": "food-hydroponics",
+    "name": "OpenHydroponics RootMaster controller",
+    "description": "Controller board and CLI; rev 3 boards built and shipped (catalogue summary).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Boards shipped (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "OpenHydroponics",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-mycodo",
+    "capability": "food-growing-environment-control",
+    "name": "Mycodo environmental regulation (Raspberry Pi)",
+    "description": "Sensors to relays and PWM via PID and conditional logic for greenhouses and grow rooms; self-hosted; maintained (Aug 2026).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Mature maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-mycodo",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Mycodo (kizniche/Mycodo)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-gardenpi",
+    "capability": "food-growing-environment-control",
+    "name": "GardenPi water and zone management",
+    "description": "Raspberry Pi multi-zone hydroponic/aquaponic/irrigation management; last update 2024.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Released project.",
+      "state": "SUPPORTED",
+      "source": "gh-gardenpi",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "GardenPi (rjsears/GardenPi)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "seed-ossi-pledge",
+    "capability": "food-seed-commons",
+    "name": "Open Source Seed Initiative pledged varieties",
+    "description": "Pledge (2012) that seed and derivatives may be saved, grown, shared and improved but not patented or licensed; over 375 varieties of 50+ crops from 36 breeders, sold by 46 partner seed companies (2017).",
+    "pathway": "purchase",
+    "bootstrap_level": "B0",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "375+ pledged varieties, 36 breeders (July 2017).",
+      "state": "SUPPORTED",
+      "source": "ossi-wikipedia",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "seed cost",
+     "skills": "seed saving",
+     "field_history": "since 2012"
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Seed Initiative (OSSI)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "poultry-farmhack-mobile-coop",
+    "capability": "food-small-livestock",
+    "name": "Farm Hack mobile chicken coop",
+    "description": "Shared farmer design; source blocked in catalogue audit (parked).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Catalogue: plans not yet retrieved.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Farm Hack mobile chicken coop",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "poultry-atelier-paysan-house",
+    "capability": "food-small-livestock",
+    "name": "L'Atelier Paysan mobile poultry house",
+    "description": "Self-build timber poultry house; nests and perches not in the plans and mobility still prototyped (catalogue; parked).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B3",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Plans from a farm-tool cooperative (catalogue).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "L'Atelier Paysan mobile poultry house",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "tools-atelier-paysan",
+    "capability": "food-farm-tools-self-build",
+    "name": "L'Atelier Paysan self-build farm tools and training",
+    "description": "French farmer cooperative (staffed since 2011): 500+ technical factsheets of farmer-made tools, a self-build guide of 16 tools, Creative Commons share-alike publications and 3-5 day metalwork courses. Not yet a catalogue project - candidate to add.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B2-B3",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "500+ factsheets and regular build courses.",
+      "state": "SUPPORTED",
+      "source": "atelier-paysan-who",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "welding, metalwork",
+     "repairability": "high",
+     "field_history": "since 2009 (ADABio network)"
+    },
+    "licence_class": "share-alike",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "info-open-food-facts",
+    "capability": "food-planning-distribution",
+    "name": "Open Food Facts",
+    "description": "Open food product database (4.7M+ products); AC build pack exists.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-openfoodfacts",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Food Facts",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "info-open-food-network",
+    "capability": "food-planning-distribution",
+    "name": "Open Food Network",
+    "description": "Self-hostable marketplace for farmers and food hubs (catalogue: parked).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained, many instances.",
+      "state": "SUPPORTED",
+      "source": "gh-openfoodnetwork",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Food Network",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "info-cauldron",
+    "capability": "food-planning-distribution",
+    "name": "Cauldron meal planner",
+    "description": "Self-hosted meal planner with nutrition tracking; single maintainer.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Active small project.",
+      "state": "SUPPORTED",
+      "source": "gh-cauldron",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Cauldron",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cook-aprovecho-rocket-stove",
+    "capability": "clean-cooking",
+    "name": "Aprovecho rocket cookstove research and designs",
+    "description": "30+ years of documented cookstove research (catalogue; under research by Hermes).",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Widely deployed design family (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Aprovecho Research Center - Rocket Stove / rocket mass heater",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cook-diy-solar-cooker",
+    "capability": "clean-cooking",
+    "name": "Box solar cooker (solarcooker.org)",
+    "description": "Cardboard, foil and plastic box cooker; AC build pack exists.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Long-standing community design (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "DIY Solar Cooker (solarcooker.org)",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "grow-high-tunnel",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "sare-high-tunnels-2015",
+    "locator": "",
+    "basis": "built_repeatedly: Standard season-extension practice with USDA NRCS cost-share."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-high-tunnel",
+    "attribute": "bootstrap_level",
+    "value": "B2-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-walipini-benson",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "benson-walipini-2002",
+    "locator": "",
+    "basis": "built: Construction bulletin for La Paz area use."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-walipini-benson",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-onecommunity-aquapini",
+    "attribute": "bootstrap_level",
+    "value": "B1-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-arctic-ilua",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-ilua",
+    "locator": "",
+    "basis": "built: Prototype in preparation (Field Season 1, 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-arctic-ilua",
+    "attribute": "bootstrap_level",
+    "value": "B2-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-thermos-greenhouse",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-thermos-greenhouse",
+    "locator": "",
+    "basis": "built: Design write-up only; no build or monitoring data."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-thermos-greenhouse",
+    "attribute": "bootstrap_level",
+    "value": "B3-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-fao-tp589",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "fao-tp589-aquaponics",
+    "locator": "",
+    "basis": "built_repeatedly: FAO manual with build guides for small-scale units (2014)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-fao-tp589",
+    "attribute": "bootstrap_level",
+    "value": "B3-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-transfarm-baltic",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "transfarm-ended-2026",
+    "locator": "",
+    "basis": "built_repeatedly: Three demo systems built in Sweden, Estonia and Latvia."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-transfarm-baltic",
+    "attribute": "bootstrap_level",
+    "value": "B3-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-oasys-ywam",
+    "attribute": "bootstrap_level",
+    "value": "B3-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-ose-greenhouse",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "ose-aquaponic-greenhouse-2015-review",
+    "locator": "",
+    "basis": "built: Built 2015 and revised 2016 (design review exists)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-ose-greenhouse",
+    "attribute": "bootstrap_level",
+    "value": "B2-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-yorklands-solar-greenhouse",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "yorklands-presentation-2019",
+    "locator": "",
+    "basis": "built: 'First iteration of a plan'; not built."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-yorklands-solar-greenhouse",
+    "attribute": "bootstrap_level",
+    "value": "B3-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-aponix-barrel",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "aqua-blueprint-design-tools",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-aerotower",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-aerotower",
+    "locator": "",
+    "basis": "built: Prototype files; no licence."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-aerotower",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-esp32-tower",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-esp32-greenhouse-tower",
+    "locator": "",
+    "basis": "built: Author's build."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-esp32-tower",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-hectar",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-hectar",
+    "locator": "",
+    "basis": "built: Company prototype; no licence."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-hectar",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-printable-grow-tower",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-printable-grow-tower",
+    "locator": "",
+    "basis": "built: OpenSCAD source only."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-printable-grow-tower",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-openroots",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-openroots",
+    "locator": "",
+    "basis": "built: Early beta."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-openroots",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-cresco",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-cresco",
+    "locator": "",
+    "basis": "built: Active early project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-cresco",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-tidegrow",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-tidegrow",
+    "locator": "",
+    "basis": "built: Early, partly unreleased."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-tidegrow",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "hydro-openhydroponics",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-mycodo",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-mycodo",
+    "locator": "",
+    "basis": "built_repeatedly: Mature maintained project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-mycodo",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-gardenpi",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-gardenpi",
+    "locator": "",
+    "basis": "built: Released project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-gardenpi",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "seed-ossi-pledge",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "ossi-wikipedia",
+    "locator": "",
+    "basis": "built_repeatedly: 375+ pledged varieties, 36 breeders (July 2017)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "seed-ossi-pledge",
+    "attribute": "bootstrap_level",
+    "value": "B0",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "poultry-farmhack-mobile-coop",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "poultry-atelier-paysan-house",
+    "attribute": "bootstrap_level",
+    "value": "B1-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "tools-atelier-paysan",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "atelier-paysan-who",
+    "locator": "",
+    "basis": "built_repeatedly: 500+ factsheets and regular build courses."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "tools-atelier-paysan",
+    "attribute": "bootstrap_level",
+    "value": "B2-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "info-open-food-facts",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-openfoodfacts",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "info-open-food-facts",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "info-open-food-network",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "gh-openfoodnetwork",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained, many instances."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "info-open-food-network",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "info-cauldron",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-cauldron",
+    "locator": "",
+    "basis": "built: Active small project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "info-cauldron",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cook-aprovecho-rocket-stove",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cook-diy-solar-cooker",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {}
+}

@@ -1,0 +1,891 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: transport, traction and shared farm power (road vehicles, cargo cycles, electric drive, snow travel, tractors and excavators, OSE Power Cube and Universal Rotor).",
+  "sources": [
+   {
+    "key": "popsci-lifetrac-2013",
+    "family": "popsci",
+    "source_type": "news",
+    "title": "You Built What?! A Tractor For The Apocalypse (Popular Science, April 2013)",
+    "uri": "https://www.popsci.com/diy/article/2013-03/tractor-apocalypse/",
+    "source_quality": "medium",
+    "source_authority": "news",
+    "license_original": "unknown"
+   },
+   {
+    "key": "yukon-nortracktor-2015",
+    "family": "yukon",
+    "source_type": "report",
+    "title": "NorTrackTor: open source cold climate tractor (Arctic Automate for Yukon Research Centre, May 2015)",
+    "uri": "https://emrlibrary.gov.yk.ca/emrlibrary/agriculture/nortracktor-open-source-cold-climate-tractor.pdf",
+    "source_quality": "high",
+    "source_authority": "government",
+    "license_original": "unknown"
+   },
+   {
+    "key": "lowtech-modular-cargo-cycles-2014",
+    "family": "lowtech",
+    "source_type": "web",
+    "title": "Modular cargo cycles (Low-tech Magazine, May 2014)",
+    "uri": "https://solar.lowtechmagazine.com/2014/05/modular-cargo-cycles/",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "vesc-bldc-readme",
+    "family": "git",
+    "source_type": "git",
+    "title": "VESC firmware README (vedderb/bldc)",
+    "uri": "https://raw.githubusercontent.com/vedderb/bldc/master/README.md",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "wikipedia-traccar",
+    "family": "wikipedia",
+    "source_type": "mediawiki",
+    "title": "Traccar (Wikipedia)",
+    "uri": "https://en.wikipedia.org/wiki/Traccar",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   }
+  ],
+  "needs": [
+   {
+    "code": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "name": "Move people, goods and materials to town and around the farm, year-round",
+    "desired_state": "A farm household can reach town, school and services in every season, and move soil, timber, firewood, snow and loads around the property with machines it can maintain.",
+    "minimum_threshold": "One winter-capable road vehicle and hand or small powered means to move loads on the property.",
+    "baseline_threshold": "A loader-capable machine (compact excavator, tractor or open equivalent) for earthworks, timber and snow, plus light transport for short trips.",
+    "improved_threshold": "Machines that run on locally made power (electric from the farm system or shared hydraulic modules) and that the household can repair from open drawings.",
+    "improvements": [
+     "electric drive charged from the farm",
+     "shared hydraulic power units",
+     "open, repairable machines"
+    ],
+    "baseline_status": "unknown",
+    "baseline_note": "No external standard used; thresholds are an assistant proposal."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "trans-road-vehicle",
+    "name": "Road vehicle for all seasons",
+    "description": "A car, van or pickup that reaches town in snow and spring mud; conversions to electric drive.",
+    "purpose": "Access to services, school and supplies.",
+    "bootstrap_level": "B6-B7",
+    "confidence": "high"
+   },
+   {
+    "code": "trans-light-cargo",
+    "name": "Light cargo transport (cargo bikes and trikes)",
+    "description": "Human-powered or electric-assist cargo cycles for short trips and moving loads on the property.",
+    "purpose": "Cheap short-distance transport in the snow-free months.",
+    "bootstrap_level": "B4-B6",
+    "confidence": "high"
+   },
+   {
+    "code": "trans-electric-drive-control",
+    "name": "Electric drive controllers",
+    "description": "Motor controllers and firmware for e-bikes, small vehicles and machines.",
+    "purpose": "Repairable electric drive.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "trans-snow-travel",
+    "name": "Over-snow travel",
+    "description": "Snowmobiles and tracked vehicles for deep snow.",
+    "purpose": "Reach parts of the land in winter.",
+    "bootstrap_level": "B5-B7",
+    "confidence": "medium"
+   },
+   {
+    "code": "farm-traction-earthmoving",
+    "name": "Traction, loading and earthmoving",
+    "description": "Tractors, compact excavators and loaders for digging, lifting, hauling timber and clearing snow.",
+    "purpose": "Civil works, timber and snow on the farm.",
+    "bootstrap_level": "B4-B7",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "rollover",
+     "crushing",
+     "hydraulic injection injuries"
+    ]
+   },
+   {
+    "code": "farm-shared-power-modules",
+    "name": "Shared power modules (hydraulic and rotary)",
+    "description": "Engine-driven hydraulic power units and rotary drives that move between machines through quick couplers (production library CAP31).",
+    "purpose": "One engine serves several machines.",
+    "bootstrap_level": "B4-B6",
+    "confidence": "medium",
+    "safety_critical": true
+   },
+   {
+    "code": "trans-asset-tracking",
+    "name": "Vehicle and machine tracking",
+    "description": "GPS tracking of vehicles and machinery.",
+    "purpose": "Theft recovery and logistics.",
+    "bootstrap_level": "B6",
+    "confidence": "medium"
+   }
+  ],
+  "links": [
+   {
+    "capability": "trans-road-vehicle",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-light-cargo",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-electric-drive-control",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-snow-travel",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "farm-traction-earthmoving",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "farm-shared-power-modules",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-asset-tracking",
+    "need": "farm-transport-and-traction",
+    "category": "Transport and logistics",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-road-vehicle",
+    "category": "Mobility and independent living",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "farm-shared-power-modules",
+    "category": "Energy",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "farm-shared-power-modules",
+    "category": "Fabrication and tools",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "farm-traction-earthmoving",
+    "requires": "farm-shared-power-modules",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "popsci-lifetrac-2013",
+    "note": "Two Power Cubes drive LifeTrac and move to other machines."
+   },
+   {
+    "capability": "farm-traction-earthmoving",
+    "requires": "ws-metal-fabrication-welding",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "yukon-nortracktor-2015",
+    "note": "NorTrackTor frame fully welded for durability."
+   },
+   {
+    "capability": "farm-traction-earthmoving",
+    "requires": "ws-mechanical-maintenance",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-electric-drive-control",
+    "requires": "elec-battery-storage",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "trans-electric-drive-control",
+    "requires": "ws-electronics-repair",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   }
+  ],
+  "implementations": [
+   {
+    "code": "veh-used-4wd",
+    "capability": "trans-road-vehicle",
+    "name": "Used 4WD car, van or pickup with winter tyres",
+    "description": "Conventional route; winter tyres are seasonal law in Estonia. No source attached in this update.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "veh-openinverter-ev-conversion",
+    "capability": "trans-road-vehicle",
+    "name": "EV conversion with OpenInverter (stm32-sine)",
+    "description": "Open inverter firmware widely used to drive salvaged EV motors in conversions (catalogue summary); registration of conversions needs national approval.",
+    "pathway": "recondition",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "high-voltage electrical, vehicle engineering"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "OpenInverter / Huebner inverter (stm32-sine)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "veh-woodpecker",
+    "capability": "trans-road-vehicle",
+    "name": "Woodpecker wooden low-speed EV (Latvia)",
+    "description": "Open low-speed EV platform with a wooden frame and open electronics (catalogue summary).",
+    "pathway": "experimental",
+    "bootstrap_level": "B4-B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Woodpecker",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cargo-xyz",
+    "capability": "trans-light-cargo",
+    "name": "XYZ Cargo bolted spaceframe bike and trike",
+    "description": "Aluminium square tube spaceframe bolted with stainless fasteners, no welding; bike 90 kg / trike 150 kg capacity; electric hub motors optional; CC BY-NC-SA 3.0.",
+    "pathway": "fabricate",
+    "role": "baseline",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E3",
+    "validation": {
+     "measured_performance": {
+      "answer": "Bike 90 kg, trike 150 kg load; assembled versions sold.",
+      "state": "SUPPORTED",
+      "source": "lowtech-modular-cargo-cycles-2014",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "drill, saw, spanners",
+     "materials": "aluminium square tube, bicycle parts"
+    },
+    "licence_class": "non-commercial",
+    "project": "XYZ CARGO / N55 SPACEFRAMES"
+   },
+   {
+    "code": "cargo-xtracycle",
+    "capability": "trans-light-cargo",
+    "name": "Xtracycle LongTail open standard",
+    "description": "Longtail cargo bike standard (~100 kg) documented openly in 2008 (catalogue summary).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Xtracycle LongTail (open-source standard)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cargo-flattrike",
+    "capability": "trans-light-cargo",
+    "name": "FlatTrike bolt-together cargo trike",
+    "description": "Laser-cut flat-steel plates, tab-and-slot, bolted, no welding; ~148 kg cargo; TRL 3 (catalogue summary).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary: prototype.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "FlatTrike",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cargo-oho-trike",
+    "capability": "trans-light-cargo",
+    "name": "OHO Tricycle Cargo Bike",
+    "description": "Open cargo tricycle documented to Open Know-How standards (catalogue summary).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "OHO Tricycle Cargo Bike",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cargo-upcycled-longjohn",
+    "capability": "trans-light-cargo",
+    "name": "Upcycled long-john cargo bike (parametric FreeCAD)",
+    "description": "Attaches to an existing bicycle frame and fork (catalogue summary).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "pwnage101/cargo_bike",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "drive-vesc",
+    "capability": "trans-electric-drive-control",
+    "name": "VESC open motor controller firmware",
+    "description": "GPL-3.0 firmware for VESC DC/BLDC/FOC controllers, the base of many e-bikes and small EVs.",
+    "pathway": "other",
+    "role": "baseline",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "GPL-3.0 firmware supporting all VESC boards.",
+      "state": "SUPPORTED",
+      "source": "vesc-bldc-readme",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "VESC (vedderb/bldc)"
+   },
+   {
+    "code": "drive-ebics",
+    "capability": "trans-electric-drive-control",
+    "name": "EBiCS e-bike controller firmware",
+    "description": "FOC firmware for Lishui hub-motor controllers (catalogue summary).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "EBiCS (EBiCS_Firmware)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "snow-used-snowmobile",
+    "capability": "trans-snow-travel",
+    "name": "Used snowmobile or ATV with tracks",
+    "description": "Commodity. No source attached.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "snow-uaf-nanook-ev",
+    "capability": "trans-snow-travel",
+    "name": "UAF Nanook electric snowmobile design",
+    "description": "Student competition design: 51.5 km range at 32 km/h under good snow (catalogue summary of the design paper).",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary of the design paper.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "UAF Nanook EV - Design of an affordable electric snowmobile",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "trac-compact-excavator",
+    "capability": "farm-traction-earthmoving",
+    "name": "Used compact excavator (about 1 t)",
+    "description": "Commodity machine for trenching, stumps and foundations. No source attached.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted",
+    "safety_critical": true
+   },
+   {
+    "code": "trac-used-tractor",
+    "capability": "farm-traction-earthmoving",
+    "name": "Used compact tractor with front loader",
+    "description": "Commodity; used Soviet-era and Nordic tractors are common in the Baltics. No source attached.",
+    "pathway": "recondition",
+    "bootstrap_level": "B6-B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "trac-ose-lifetrac",
+    "capability": "farm-traction-earthmoving",
+    "name": "OSE LifeTrac open tractor",
+    "description": "Tracked or wheeled open tractor of steel tube driven by Power Cubes; first unit ~US$6,000, second prototype built in six days (2013); loader lift up to four tons.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Several prototypes; fourth iteration by 2013.",
+      "state": "SUPPORTED",
+      "source": "popsci-lifetrac-2013",
+      "locator": ""
+     },
+     "independently_reproduced": {
+      "answer": "Replicated in Ghana in 2026; built repeatedly.",
+      "state": "SUPPORTED",
+      "source": "ose-gvcs-state-of-completion",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "under US$10,000 (OSE estimate) vs over US$40,000 for a comparable John Deere",
+     "skills": "welding, hydraulics"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Open Source Ecology - Global Village Construction Set (GVCS)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "trac-nortracktor",
+    "capability": "farm-traction-earthmoving",
+    "name": "NorTrackTor (cold-climate LifeTrac IV, Yukon)",
+    "description": "LifeTrac IV rebuilt for the Yukon: welded frame, lower centre of gravity, 2-inch axles with chain couplers; CAD$16,054 parts; OSE documentation spread across ~7 versions.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E3",
+    "validation": {
+     "independently_reproduced": {
+      "answer": "Independent cold-climate build from OSE LifeTrac IV.",
+      "state": "SUPPORTED",
+      "source": "yukon-nortracktor-2015",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Coupler shearing fixed with new hubs; front-heavy CoG corrected.",
+      "state": "SUPPORTED",
+      "source": "yukon-nortracktor-2015",
+      "locator": ""
+     },
+     "next_level_evidence": {
+      "answer": "Season of field testing (planned for the following season in the report).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "CAD$16,054 parts (2015)",
+     "skills": "welding, hydraulics",
+     "supply_chain_dependency": "hydraulic motors and valves"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "pwr-ose-power-cube",
+    "capability": "farm-shared-power-modules",
+    "name": "OSE Power Cube hydraulic power unit",
+    "description": "28 hp petrol engine driving a hydraulic pump, quick-connect mounts to move between machines (2013).",
+    "pathway": "fabricate",
+    "role": "baseline",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Built repeatedly.",
+      "state": "SUPPORTED",
+      "source": "ose-gvcs-state-of-completion",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "28 hp; two cubes pull about two tons.",
+      "state": "SUPPORTED",
+      "source": "popsci-lifetrac-2013",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Open Source Ecology Power Cube"
+   },
+   {
+    "code": "pwr-ose-universal-rotor",
+    "capability": "farm-shared-power-modules",
+    "name": "OSE Universal Rotor",
+    "description": "Common rotary drive intended to serve several GVCS machines; production library audit AUD07 asks whether one module can serve two real applications (catalogue: parked).",
+    "pathway": "experimental",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary: parked design.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology Universal Rotor",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "track-traccar",
+    "capability": "trans-asset-tracking",
+    "name": "Traccar self-hosted GPS tracking",
+    "description": "Open-source tracking server supporting more than 2,000 tracker models (2024).",
+    "pathway": "other",
+    "role": "baseline",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Supports 2,000+ device models.",
+      "state": "SUPPORTED",
+      "source": "wikipedia-traccar",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Traccar"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "veh-used-4wd",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "veh-openinverter-ev-conversion",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "veh-woodpecker",
+    "attribute": "bootstrap_level",
+    "value": "B4-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cargo-xyz",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "lowtech-modular-cargo-cycles-2014",
+    "locator": "",
+    "basis": "measured_performance: Bike 90 kg, trike 150 kg load; assembled versions sold."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cargo-xyz",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cargo-xtracycle",
+    "attribute": "bootstrap_level",
+    "value": "B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cargo-flattrike",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cargo-oho-trike",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cargo-upcycled-longjohn",
+    "attribute": "bootstrap_level",
+    "value": "B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "drive-vesc",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "vesc-bldc-readme",
+    "locator": "",
+    "basis": "built_repeatedly: GPL-3.0 firmware supporting all VESC boards."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "drive-vesc",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "drive-ebics",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "snow-used-snowmobile",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "snow-uaf-nanook-ev",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "trac-compact-excavator",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "trac-used-tractor",
+    "attribute": "bootstrap_level",
+    "value": "B6-B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "trac-ose-lifetrac",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "popsci-lifetrac-2013",
+    "locator": "",
+    "basis": "built_repeatedly: Several prototypes; fourth iteration by 2013."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "trac-ose-lifetrac",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "trac-nortracktor",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "yukon-nortracktor-2015",
+    "locator": "",
+    "basis": "independently_reproduced: Independent cold-climate build from OSE LifeTrac IV."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "trac-nortracktor",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "pwr-ose-power-cube",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "ose-gvcs-state-of-completion",
+    "locator": "",
+    "basis": "built_repeatedly: Built repeatedly."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "pwr-ose-power-cube",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "pwr-ose-universal-rotor",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "track-traccar",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "wikipedia-traccar",
+    "locator": "",
+    "basis": "real_world_operation: Supports 2,000+ device models."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "track-traccar",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "Open-source 3D-printed tracked snowmobile (3Drcnc original + Ardupilot remix)": "model-scale RC vehicle, not a working snowmobile",
+  "ITDP modern cycle rickshaw": "passenger rickshaw for hot-climate cities",
+  "TABBY EVO (Open Motors / OSVehicle)": "no cold-climate record; road registration unclear",
+  "OpenEV": "skateboard and scooter configurations; not farm transport",
+  "Fleetbase / OpenBoxes / OpenLMIS": "logistics software for organisations"
+ }
+}

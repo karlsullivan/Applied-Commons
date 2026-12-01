@@ -1,0 +1,575 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: stay healthy and safe at home far from services (first aid, offline reference, tick-borne disease, smoke/CO alarms, radon). Medical devices deliberately not mapped.",
+  "sources": [
+   {
+    "key": "ifrc-first-aid-guidelines-2020",
+    "family": "ifrc",
+    "source_type": "guideline",
+    "title": "IFRC/ICRC International First Aid, Resuscitation and Education Guidelines 2020",
+    "uri": "https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "hesperian-wtnd-2025",
+    "family": "hesperian",
+    "source_type": "book_manual",
+    "title": "Where There Is No Doctor 2025 (Hesperian Health Guides), front matter and open copyright terms",
+    "uri": "https://hesperian.org/wp-content/uploads/pdf/en_wtnd_2025/en_wtnd_2025_fm.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "Hesperian open copyright (non-commercial)"
+   },
+   {
+    "key": "ecdc-tbe-estonia",
+    "family": "ecdc",
+    "source_type": "web",
+    "title": "Country profile: Estonia. Tick-borne encephalitis (ECDC)",
+    "uri": "https://www.ecdc.europa.eu/en/publications-data/country-profile-estonia-tick-borne-encephalitis-tbe",
+    "source_quality": "high",
+    "source_authority": "government",
+    "license_original": "unknown"
+   },
+   {
+    "key": "err-tbe-vaccines-2024",
+    "family": "err",
+    "source_type": "news",
+    "title": "Vaccines available against tick-borne encephalitis (ERR News, 8 June 2024)",
+    "uri": "https://news.err.ee/1609365467/vaccines-available-against-tick-borne-encephalitis",
+    "source_quality": "medium",
+    "source_authority": "news",
+    "license_original": "unknown"
+   },
+   {
+    "key": "baltictimes-co-detectors-2020",
+    "family": "baltictimes",
+    "source_type": "news",
+    "title": "Estonian parliament passes bill making carbon monoxide detectors mandatory (Baltic Times, Dec 2020)",
+    "uri": "https://www.baltictimes.com/estonian_parlt_passes_bill_making_carbon_monoxide_detectors_mandatory",
+    "source_quality": "medium",
+    "source_authority": "news",
+    "license_original": "unknown"
+   },
+   {
+    "key": "egt-radon-risk",
+    "family": "egt",
+    "source_type": "web",
+    "title": "Natural radon risk (Geological Survey of Estonia)",
+    "uri": "https://www.egt.ee/en/fields-activity-and-objectives/geology-and-environment/natural-radon-risk",
+    "source_quality": "high",
+    "source_authority": "government",
+    "license_original": "unknown"
+   },
+   {
+    "key": "evs-840-2023",
+    "family": "evs",
+    "source_type": "standard",
+    "title": "EVS 840:2023 Radon protection in new and existing buildings (Estonian Centre for Standardisation)",
+    "uri": "https://www.evs.ee/en/evs-840-2023",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "copyright (sold)"
+   },
+   {
+    "key": "ssm-nordic-radon-2024",
+    "family": "ssm",
+    "source_type": "report",
+    "title": "Overview of radon management in the Nordic countries (SSM report 2024:01)",
+    "uri": "https://www.stralsakerhetsmyndigheten.se/contentassets/1bb4464534fc41689fc149cc931b0435/012024-overview-of-radon-management-in-the-nordic-countries.pdf",
+    "source_quality": "high",
+    "source_authority": "government",
+    "license_original": "unknown"
+   }
+  ],
+  "needs": [
+   {
+    "code": "household-health-and-home-safety",
+    "category": "Physical and mental health",
+    "name": "Stay healthy and safe at home far from services",
+    "desired_state": "A household far from a hospital can give effective first aid, prevent the common local health risks, keep the home free of fire, carbon monoxide and radon hazards, and know what to do until help arrives.",
+    "minimum_threshold": "At least one adult trained in first aid to current IFRC-based guidelines, a stocked first aid kit, working smoke alarms, and a carbon monoxide alarm wherever solid fuel is burned (mandatory in Estonia).",
+    "baseline_threshold": "Two or more trained adults; an offline medical reference; vaccinations for local endemic risks (tick-borne encephalitis in Estonia); radon measured in living spaces and kept below the reference level.",
+    "improved_threshold": "Wilderness/remote first aid skills, a plan for evacuation and contact in winter, and neighbours trained as a mutual-aid group.",
+    "improvements": [
+     "remote and wilderness first aid",
+     "telemedicine access",
+     "community first responders"
+    ],
+    "baseline_status": "partial",
+    "baseline_note": "Thresholds compiled by the assistant from the IFRC guidelines, Estonian law on CO alarms and Estonian radon guidance; the maintainer should confirm them."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "health-first-aid",
+    "name": "First aid and emergency response",
+    "description": "Recognising and treating injuries and sudden illness until professional care arrives, including CPR, bleeding control, burns and hypothermia.",
+    "purpose": "Keep people alive and stable far from a hospital.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high",
+    "safety_critical": true
+   },
+   {
+    "code": "health-offline-reference",
+    "name": "Offline health reference",
+    "description": "Medical references usable without internet: books and offline encyclopedias.",
+    "purpose": "Know what to do when no clinician is reachable.",
+    "bootstrap_level": "B0-B6",
+    "confidence": "high"
+   },
+   {
+    "code": "health-tick-borne-disease-prevention",
+    "name": "Tick-borne disease prevention",
+    "description": "Vaccination against tick-borne encephalitis, tick checks and removal, and recognising Lyme disease.",
+    "purpose": "Prevent the main outdoor infection risk in Estonia.",
+    "bootstrap_level": "B5-B7",
+    "confidence": "high"
+   },
+   {
+    "code": "safety-fire-co-alarms",
+    "name": "Smoke and carbon monoxide alarms",
+    "description": "Detecting fire and carbon monoxide in homes heated with wood or other solid fuel.",
+    "purpose": "Warn early enough to escape.",
+    "bootstrap_level": "B6-B7",
+    "confidence": "high",
+    "safety_critical": true
+   },
+   {
+    "code": "safety-radon",
+    "name": "Radon measurement and protection",
+    "description": "Measuring indoor radon and building or retrofitting to keep it low: sealed slab, radon barrier, sub-slab ventilation, ventilation.",
+    "purpose": "Avoid long-term lung-cancer risk from ground radon.",
+    "bootstrap_level": "B3-B6",
+    "confidence": "high",
+    "safety_critical": true
+   }
+  ],
+  "links": [
+   {
+    "capability": "health-first-aid",
+    "need": "household-health-and-home-safety",
+    "category": "Physical and mental health",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "health-offline-reference",
+    "need": "household-health-and-home-safety",
+    "category": "Physical and mental health",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "health-tick-borne-disease-prevention",
+    "need": "household-health-and-home-safety",
+    "category": "Physical and mental health",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "safety-fire-co-alarms",
+    "need": "household-health-and-home-safety",
+    "category": "Physical and mental health",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "safety-radon",
+    "need": "household-health-and-home-safety",
+    "category": "Physical and mental health",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "safety-fire-co-alarms",
+    "category": "Personal safety and protection",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "health-first-aid",
+    "category": "Personal safety and protection",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "safety-radon",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "space-heating-cold-climate",
+    "requires": "safety-fire-co-alarms",
+    "kind": "requires",
+    "state": "SUPPORTED",
+    "source": "baltictimes-co-detectors-2020",
+    "note": "CO detectors are mandatory in Estonian buildings heated with solid fuel."
+   },
+   {
+    "capability": "safety-radon",
+    "requires": "shel-frost-safe-foundation",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "evs-840-2023",
+    "note": "Radon protection is designed into the foundation and slab of a new building."
+   },
+   {
+    "capability": "safety-radon",
+    "requires": "shel-ventilation-moisture",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "health-offline-reference",
+    "requires": "comms-offline-knowledge",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   }
+  ],
+  "implementations": [
+   {
+    "code": "fa-ifrc-course",
+    "capability": "health-first-aid",
+    "name": "First aid course to IFRC-based guidelines (Red Cross national societies)",
+    "description": "Courses built on the IFRC/ICRC International First Aid, Resuscitation and Education Guidelines 2020, which replaced the 2016 edition; a 2025 edition has since been published.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B0",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Guidelines used by Red Cross and Red Crescent first aid programmes worldwide.",
+      "state": "SUPPORTED",
+      "source": "ifrc-first-aid-guidelines-2020",
+      "locator": ""
+     },
+     "next_level_evidence": {
+      "answer": "Course completion by two adults in the household.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "course fee",
+     "skills": "first aid",
+     "time": "1-2 days, refresh every 2-3 years"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "fa-kit-purchased",
+    "capability": "health-first-aid",
+    "name": "Stocked first aid kit (home, vehicle and workshop)",
+    "description": "Commercial kit plus additions for farm and workshop injuries (large dressings, burns gel, tourniquet). No source attached: commodity.",
+    "pathway": "purchase",
+    "bootstrap_level": "B6-B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ref-where-there-is-no-doctor",
+    "capability": "health-offline-reference",
+    "name": "Where There Is No Doctor (Hesperian)",
+    "description": "Village health handbook in print since 1977, revised 1992, 22nd updated printing 2025; free to copy and adapt for non-commercial use under Hesperian's open copyright.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B0",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "22 printings since 1977; first ebook 2013.",
+      "state": "SUPPORTED",
+      "source": "hesperian-wtnd-2025",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "free download or book price",
+     "external_dependencies": "none once printed"
+    },
+    "licence_class": "non-commercial"
+   },
+   {
+    "code": "ref-wikimed-kiwix",
+    "capability": "health-offline-reference",
+    "name": "Offline medical Wikipedia (Wiki Project Med app on Kiwix)",
+    "description": "Medicine, anatomy, medication and sanitation articles offline; English about 1.2 GB; 10 languages (not Estonian).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Offline app built on Kiwix, in 10 languages.",
+      "state": "SUPPORTED",
+      "source": "wikimed-app",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "phone, tablet or computer"
+    },
+    "licence_class": "share-alike",
+    "project": "Kiwix",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "tick-tbe-vaccination",
+    "capability": "health-tick-borne-disease-prevention",
+    "name": "Tick-borne encephalitis vaccination",
+    "description": "Estonia reports 150-250 TBE cases a year, among the highest rates in Europe, mostly in the west; vaccine sold at pharmacies for about EUR 39-44 a dose (2024), recommended even for city dwellers with pets.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "150-250 cases a year; among Europe's highest incidence.",
+      "state": "SUPPORTED",
+      "source": "ecdc-tbe-estonia",
+      "locator": ""
+     },
+     "conventional_alternative": {
+      "answer": "Vaccines available through pharmacies; cost about EUR 39-44.",
+      "state": "SUPPORTED",
+      "source": "err-tbe-vaccines-2024",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "about EUR 40 per dose per person (2024)",
+     "time": "course of doses before tick season"
+    },
+    "licence_class": "none"
+   },
+   {
+    "code": "tick-checks-removal",
+    "capability": "health-tick-borne-disease-prevention",
+    "name": "Daily tick checks, removal and Lyme awareness",
+    "description": "Check skin and pets after outdoor work, remove ticks early, watch for erythema migrans. No vaccine exists for Lyme disease. No source attached in this update.",
+    "pathway": "practice",
+    "bootstrap_level": "B0",
+    "evidence_maturity": "E4",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Standard public-health advice.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "alarm-smoke-co",
+    "capability": "safety-fire-co-alarms",
+    "name": "Smoke alarms and carbon monoxide alarms",
+    "description": "Commercial alarms; Estonia made CO detectors mandatory in buildings heated with solid fuel (law passed December 2020).",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Mandatory in solid-fuel-heated buildings in Estonia.",
+      "state": "SUPPORTED",
+      "source": "baltictimes-co-detectors-2020",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low",
+     "repairability": "replace units at end of life"
+    },
+    "licence_class": "restricted",
+    "safety_critical": true
+   },
+   {
+    "code": "radon-measure-and-protect",
+    "capability": "safety-radon",
+    "name": "Radon measurement and radon-safe construction (EVS 840)",
+    "description": "Radon is in soil almost everywhere in Estonia, with high risk in the North Estonian Klint zone and parts of Central and Southern Estonia; EVS 840:2023 gives radon-protective measures for new and existing buildings. Measure with long-term detectors over winter.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B3-B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Parts of Central and Southern Estonia have high radon risk; barriers can be built in during construction.",
+      "state": "SUPPORTED",
+      "source": "egt-radon-risk",
+      "locator": ""
+     },
+     "conventional_alternative": {
+      "answer": "National standard for radon protection, valid from 16 Oct 2023.",
+      "state": "SUPPORTED",
+      "source": "evs-840-2023",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Neighbouring reference levels: Finland 200 Bq/m3 for new buildings, Sweden 200, Norway 200 with mandatory barrier and sump.",
+      "state": "SUPPORTED",
+      "source": "ssm-nordic-radon-2024",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low if built in, higher as a retrofit",
+     "skills": "detailing the slab and membrane"
+    },
+    "licence_class": "restricted",
+    "safety_critical": true
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "fa-ifrc-course",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "ifrc-first-aid-guidelines-2020",
+    "locator": "",
+    "basis": "real_world_operation: Guidelines used by Red Cross and Red Crescent first aid programmes worldwide."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "fa-ifrc-course",
+    "attribute": "bootstrap_level",
+    "value": "B0",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "fa-kit-purchased",
+    "attribute": "bootstrap_level",
+    "value": "B6-B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ref-where-there-is-no-doctor",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "hesperian-wtnd-2025",
+    "locator": "",
+    "basis": "built_repeatedly: 22 printings since 1977; first ebook 2013."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ref-where-there-is-no-doctor",
+    "attribute": "bootstrap_level",
+    "value": "B0",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ref-wikimed-kiwix",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "wikimed-app",
+    "locator": "",
+    "basis": "real_world_operation: Offline app built on Kiwix, in 10 languages."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ref-wikimed-kiwix",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "tick-tbe-vaccination",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "ecdc-tbe-estonia",
+    "locator": "",
+    "basis": "real_world_operation: 150-250 cases a year; among Europe's highest incidence."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "tick-tbe-vaccination",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "tick-checks-removal",
+    "attribute": "bootstrap_level",
+    "value": "B0",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "alarm-smoke-co",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "baltictimes-co-detectors-2020",
+    "locator": "",
+    "basis": "conventional_alternative: Mandatory in solid-fuel-heated buildings in Estonia."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "alarm-smoke-co",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "radon-measure-and-protect",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "egt-radon-risk",
+    "locator": "",
+    "basis": "real_world_operation: Parts of Central and Southern Estonia have high radon risk; barriers can be built in during construction."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "radon-measure-and-protect",
+    "attribute": "bootstrap_level",
+    "value": "B3-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "Card/IO (card-io-ecg)": "medical device: needs a separate, independently reviewed medical map",
+  "SoundCardECG + tinyPulsePPG": "medical device: needs a separate, independently reviewed medical map",
+  "OpenO2": "oxygen concentrator repair for health systems, not a household need",
+  "RespiraWorks Ventilator": "medical device: needs a separate, independently reviewed medical map",
+  "Community Health Toolkit / OpenMRS / CommCare / DHIS2 / Hikma Health": "clinic and health-worker software, not a household need"
+ }
+}

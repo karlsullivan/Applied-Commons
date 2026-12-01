@@ -1,0 +1,158 @@
+{
+ "suggest": [
+  {
+   "name": "L'Atelier Paysan self-build farm tools",
+   "summary": "French farmer cooperative (staffed since 2011): 500+ technical factsheets of farmer-made tools, a self-build guide of 16 tools, Creative Commons share-alike publications and 3-5 day metalwork courses. Not yet a catalogue project - candidate to add.",
+   "source_uris": [
+    "https://latelierpaysan.org/Who-we-are"
+   ],
+   "category": "Fabrication and tools",
+   "priority": false,
+   "note": "From the capability maps (implementation tools-atelier-paysan). Only proven open farm-implement programme found; food map's self-build tools capability has no catalogue project.",
+   "rank": "high"
+  },
+  {
+   "name": "Machine tool reconditioning (hand scraping, Connelly)",
+   "summary": "Buy used or scrap lathes and mills and restore them: assess wear, re-scrape ways flat and parallel (Connelly, 'Machine Tool Reconditioning'); needs surface plates, measuring devices and lifting gear.",
+   "source_uris": [
+    "https://hobby-machinist.com/threads/thoughts-on-machine-tool-reconditioning-by-mr-connelly.70061"
+   ],
+   "category": "Fabrication and tools",
+   "priority": false,
+   "note": "From the capability maps (implementation mach-salvage-recondition). Likely the best-value machining route; the catalogue only holds new open designs.",
+   "rank": "high"
+  },
+  {
+   "name": "Blacksmithing and toolmaking from scrap (Weygers)",
+   "summary": "'The Complete Modern Blacksmith' (The Making of Tools, The Modern Blacksmith, The Recycling, Use and Repair of Tools): making tools from scrounged and recycled steel.",
+   "source_uris": [
+    "https://journeytoforever.org/at_blacksmith.html"
+   ],
+   "category": "Fabrication and tools",
+   "priority": false,
+   "note": "From the capability maps (implementation forge-weygers-blacksmithing). Casting and forging capability has no catalogue project.",
+   "rank": "high"
+  },
+  {
+   "name": "Gingery metal working shop from scrap",
+   "summary": "Seven books in order: charcoal foundry, metal lathe, shaper, milling machine, drill press, dividing head, sheet-metal brake. Aluminium alloys from scrap car parts are sand-cast into machine parts; the lathe helps build itself and the rest.",
+   "source_uris": [
+    "https://makezine.com/article/workshop/all-hail-dave-gingery"
+   ],
+   "category": "Fabrication and tools",
+   "priority": false,
+   "note": "From the capability maps (implementation mach-gingery-bootstrap). The bootstrap pathway AC's policy asks to compare; no catalogue entry.",
+   "rank": "medium"
+  },
+  {
+   "name": "Frost-protected shallow foundation (FPSF)",
+   "summary": "Vertical and horizontal wing insulation (XPS or EPS) around a shallow footing (as shallow as 16 in in severe US climates) so building and ground heat keep the soil below unfrozen; unheated buildings need insulation under the whole slab.",
+   "source_uris": [
+    "https://www.huduser.gov/publications/pdf/frost.pdf"
+   ],
+   "category": "Shelter and thermal comfort",
+   "priority": false,
+   "note": "From the capability maps (implementation shel-frost-protected-shallow-foundation). Cold-climate foundation with no catalogue project; relevant where the water table rules out basements.",
+   "rank": "high"
+  },
+  {
+   "name": "Masonry heater (kachelofen / contraflow)",
+   "summary": "1-5 tonnes of masonry around a firebrick firebox with 3-9 m of flues; one hot 2-hour burn of 10-20 kg of wood a day, flue gases 100-150 °C, about 5-6 kW of gentle radiant output; tested under EN 15250, dimensioned under EN 15544.",
+   "source_uris": [
+    "https://www.lowimpact.org/posts/topics/masonry-stoves/"
+   ],
+   "category": "Shelter and thermal comfort",
+   "priority": false,
+   "note": "From the capability maps (implementation heat-masonry-heater). Wood-fired heating with high thermal mass; cold-climate heating has one catalogue project.",
+   "rank": "high"
+  },
+  {
+   "name": "Passive House envelope method",
+   "summary": "Envelope designed and tested to PHI criteria: heating demand <= 15 kWh/(m2a) or load <= 10 W/m2, blower-door n50 <= 0.6 per hour, with certified ventilation heat recovery.",
+   "source_uris": [
+    "https://passiv.de/downloads/03_building_certification_criteria_archive_2015_08_res_en.pdf"
+   ],
+   "category": "Shelter and thermal comfort",
+   "priority": false,
+   "note": "From the capability maps (implementation shel-passive-house-envelope). Insulation and airtightness capability has no catalogue project.",
+   "rank": "medium"
+  },
+  {
+   "name": "Piggott axial-flux wind turbine",
+   "summary": "Six sizes for 12, 24 and 48 V batteries: hand-carved wooden blades, welded steel frame, coil-wound axial-flux alternator with neodymium magnets. Not yet in the AC catalogue - candidate to add.",
+   "source_uris": [
+    "https://www.scoraigwind.com/axialplans/"
+   ],
+   "category": "Energy",
+   "priority": false,
+   "note": "From the capability maps (implementation elec-piggott-axial-flux-turbine). Most-replicated open small wind design; built and repaired with workshop skills.",
+   "rank": "medium"
+  },
+  {
+   "name": "Lactic fermentation of vegetables",
+   "summary": "About 3 tbsp non-iodised salt per 5 lb produce, 20-22 °C for 3-4 weeks (5-6 weeks below 20 °C), ready at pH 4.6 or lower; refrigerated up to 9 months.",
+   "source_uris": [
+    "https://extension.umn.edu/food-preservation/fermentation"
+   ],
+   "category": "Cold chain and storage",
+   "priority": false,
+   "note": "From the capability maps (implementation ferm-lactic-fermentation). Fermentation and canning capability has no catalogue project.",
+   "rank": "medium"
+  },
+  {
+   "name": "USDA tested home canning procedures",
+   "summary": "Pressure canning is the only recommended method for meat, poultry, seafood and vegetables; follow tested procedures with altitude adjustments; boiling-water canning of low-acid foods risks botulism.",
+   "source_uris": [
+    "https://nchfp.uga.edu/papers/guide/INTRO_HomeCanrev0715.pdf"
+   ],
+   "category": "Cold chain and storage",
+   "priority": false,
+   "note": "From the capability maps (implementation can-usda-tested-canning). Safety-critical (botulism); tested procedures should be the reference.",
+   "rank": "medium"
+  }
+ ],
+ "discover": [
+  {
+   "category": "Food and nutrition",
+   "focus": "Open tools and methods for field crops and soil fertility in cold climates: soil testing, composting, cover crops, green manure, small-scale seeders and cultivators, staple crops (potatoes, grains, legumes) for a short season.",
+   "note": "Largest gap in the food map: no catalogue project for field crops or soil fertility.",
+   "pick": false,
+   "rank": "high"
+  },
+  {
+   "category": "Energy",
+   "focus": "Open, field-proven battery management systems and battery packs for home LiFePO4 storage around 10-20 kWh, including cold-climate charging limits.",
+   "note": "Only the Libre Solar BMS C1 prototype is catalogued; home battery storage is a common off-grid need.",
+   "pick": false,
+   "rank": "high"
+  },
+  {
+   "category": "Energy",
+   "focus": "Open heat pump designs, controllers and monitoring for space and water heating in cold climates (air-to-water, ground-source, DIY builds and retrofits).",
+   "note": "No heat pump project in the catalogue; heat pumps are the main alternative to wood heating.",
+   "pick": false,
+   "rank": "medium"
+  },
+  {
+   "category": "Shelter and thermal comfort",
+   "focus": "Open low-cost insulation and airtightness methods for timber-frame buildings in cold climates: wood fibre, cellulose, straw, hemp-lime, vapour control, DIY blower-door testing.",
+   "note": "Insulation and airtightness capability has no catalogue project.",
+   "pick": false,
+   "rank": "medium"
+  },
+  {
+   "category": "Fabrication and tools",
+   "focus": "Open measurement and metrology tools: surface plates, calipers, dial indicators, gauge blocks, calibration methods that a small workshop can make or verify.",
+   "note": "Measurement capability has no catalogue project; the library has 44 unassessed measurement item stubs.",
+   "pick": false,
+   "rank": "medium"
+  },
+  {
+   "category": "Energy",
+   "focus": "Open solar PV mounting and ground-mount racking designs, including snow and wind loading for northern sites.",
+   "note": "Solar generation has no catalogue project; modules are bought, but racking can be built.",
+   "pick": false,
+   "rank": "low"
+  }
+ ]
+}

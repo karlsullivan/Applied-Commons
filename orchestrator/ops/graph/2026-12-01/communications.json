@@ -1,0 +1,724 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: stay connected, warned and informed in a rural home (backhaul, property network, off-grid mesh, EE-ALARM warnings, LoRaWAN, offline maps and knowledge).",
+  "sources": [
+   {
+    "key": "wikimed-app",
+    "family": "wikimedia",
+    "source_type": "mediawiki",
+    "title": "Wiki Project Med offline medical app (built on Kiwix)",
+    "uri": "https://meta.wikimedia.org/wiki/Wiki_Project_Med/App",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CC BY-SA"
+   },
+   {
+    "key": "err-rural-internet-2026",
+    "family": "err",
+    "source_type": "news",
+    "title": "Households without fibre look for ways to get online (ERR, 12 April 2026, in Estonian)",
+    "uri": "https://www.err.ee/1609993849/valguskaablita-majapidamised-otsivad-lahendusi-internetiuhenduse-saamiseks",
+    "source_quality": "medium",
+    "source_authority": "news",
+    "license_original": "unknown"
+   },
+   {
+    "key": "kriis-threat-alert",
+    "family": "kriis",
+    "source_type": "web",
+    "title": "Threat alert: EE-ALARM (Estonian Government crisis portal)",
+    "uri": "https://www.kriis.ee/en/threat-alert",
+    "source_quality": "high",
+    "source_authority": "government",
+    "license_original": "unknown"
+   },
+   {
+    "key": "meshtastic-lora-config",
+    "family": "meshtastic",
+    "source_type": "technical_collection",
+    "title": "Meshtastic LoRa configuration (regions, duty cycle, power)",
+    "uri": "https://meshtastic.org/docs/configuration/radio/lora",
+    "source_quality": "medium",
+    "source_authority": "project",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "apnic-librerouter-2018",
+    "family": "apnic",
+    "source_type": "web",
+    "title": "LibreRouter: powering community networks with free and open hardware (APNIC blog, Dec 2018)",
+    "uri": "https://blog.apnic.net/2018/12/18/librerouter-powering-community-networks-with-free-and-open-hardware/",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "osm-wiki-organic-maps",
+    "family": "osm-wiki",
+    "source_type": "mediawiki",
+    "title": "Organic Maps (OpenStreetMap wiki)",
+    "uri": "https://wiki.openstreetmap.org/wiki/Organic_Maps",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   }
+  ],
+  "needs": [
+   {
+    "code": "rural-communication-and-information",
+    "category": "Communications and information",
+    "name": "Stay connected, warned and informed in a rural home",
+    "desired_state": "A rural household can reach emergency services and family, receive public warnings, work online, keep in touch across the property and with neighbours when networks fail, and keep essential information offline.",
+    "minimum_threshold": "A phone that reaches 112 and receives EE-ALARM SMS warnings at the property.",
+    "baseline_threshold": "Broadband of roughly 30 Mbps or better at the house (the level rural users describe as adequate for home use), a network covering the house, barns and workshop, and offline maps and references.",
+    "improved_threshold": "Two independent internet paths, an off-grid messaging mesh with neighbours, and a long-range sensor network across the property.",
+    "improvements": [
+     "redundant backhaul",
+     "off-grid mesh messaging",
+     "LoRaWAN sensors"
+    ],
+    "baseline_status": "partial",
+    "baseline_note": "No formal standard used; thresholds are an assistant proposal based on Estonian warning channels and rural users' reports."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "comms-internet-backhaul",
+    "name": "Internet connection to a rural property",
+    "description": "Fibre, mobile 4G/5G, fixed wireless or satellite links into the property.",
+    "purpose": "Work, services and family contact.",
+    "bootstrap_level": "B6-B7",
+    "confidence": "high"
+   },
+   {
+    "code": "comms-site-network",
+    "name": "Property-wide network",
+    "description": "Wi-Fi, point-to-point bridges and mesh nodes linking the house, barns, workshop and sensors.",
+    "purpose": "Use the connection and devices anywhere on the land.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "comms-offgrid-messaging",
+    "name": "Off-grid messaging",
+    "description": "Text messaging and location sharing that works without mobile networks or internet, using LoRa radios.",
+    "purpose": "Stay in touch on the land and with neighbours during outages.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "comms-public-warning",
+    "name": "Receiving public warnings",
+    "description": "Getting national and local emergency warnings: SMS, cell broadcast, sirens, radio.",
+    "purpose": "Act in time on storms, fires, outages or military threats.",
+    "bootstrap_level": "B7",
+    "confidence": "high"
+   },
+   {
+    "code": "comms-sensor-network",
+    "name": "Long-range sensor network (LoRaWAN)",
+    "description": "Low-power radio links for sensors on tanks, cellars, greenhouses and gates across the property.",
+    "purpose": "Monitor the farm without cables or Wi-Fi coverage.",
+    "bootstrap_level": "B6",
+    "confidence": "medium"
+   },
+   {
+    "code": "comms-offline-knowledge",
+    "name": "Offline maps and knowledge",
+    "description": "Maps, navigation, encyclopedias and manuals kept on local devices.",
+    "purpose": "Work when the internet is down.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   }
+  ],
+  "links": [
+   {
+    "capability": "comms-internet-backhaul",
+    "need": "rural-communication-and-information",
+    "category": "Communications and information",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-site-network",
+    "need": "rural-communication-and-information",
+    "category": "Communications and information",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-offgrid-messaging",
+    "need": "rural-communication-and-information",
+    "category": "Communications and information",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-public-warning",
+    "need": "rural-communication-and-information",
+    "category": "Communications and information",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-sensor-network",
+    "need": "rural-communication-and-information",
+    "category": "Communications and information",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-offline-knowledge",
+    "need": "rural-communication-and-information",
+    "category": "Communications and information",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-public-warning",
+    "category": "Personal safety and protection",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-internet-backhaul",
+    "category": "Continuity of essential services",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "comms-sensor-network",
+    "category": "Instrumentation and control",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "comms-site-network",
+    "requires": "elec-power-conversion-control",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "apnic-librerouter-2018",
+    "note": "LibreRouter runs on battery, solar or mains."
+   },
+   {
+    "capability": "store-cold-chain-monitoring",
+    "requires": "comms-sensor-network",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "food-growing-environment-control",
+    "requires": "comms-sensor-network",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   }
+  ],
+  "implementations": [
+   {
+    "code": "net-mobile-4g5g",
+    "capability": "comms-internet-backhaul",
+    "name": "Mobile 4G/5G home internet",
+    "description": "Rural users report about 30 Mbps down and 5-8 up, adequate for home use, but masts can overload at local events; plans about EUR 30 a month (2026).",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Rural Võru County household on Elisa: ~30 Mbps down.",
+      "state": "SUPPORTED",
+      "source": "err-rural-internet-2026",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "router",
+     "external_dependencies": "operator mast coverage"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "net-fixed-wireless",
+    "capability": "comms-internet-backhaul",
+    "name": "Fixed wireless from a mast",
+    "description": "Symmetrical ~100 Mbps reported in Põlva County; needs clear line of sight.",
+    "pathway": "purchase",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "~100 Mbps symmetrical, line of sight needed.",
+      "state": "SUPPORTED",
+      "source": "err-rural-internet-2026",
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "net-starlink",
+    "capability": "comms-internet-backhaul",
+    "name": "Low-earth-orbit satellite (Starlink)",
+    "description": "Rural Estonian users report it performs well; costs about the same as mobile plans (2026). A non-terrestrial second path.",
+    "pathway": "purchase",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Rural user switched and reports good performance.",
+      "state": "SUPPORTED",
+      "source": "err-rural-internet-2026",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "one foreign operator",
+     "energy": "dish draws continuous power"
+    },
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "net-fibre-cofunded",
+    "capability": "comms-internet-backhaul",
+    "name": "Fibre connection (co-funded with neighbours)",
+    "description": "Nearly 120,000 Estonian households lacked fibre in 2025; projects can stall when one landowner refuses or neighbours withdraw funding.",
+    "pathway": "purchase",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Under EUR 30/month once connected; access depends on neighbours.",
+      "state": "SUPPORTED",
+      "source": "err-rural-internet-2026",
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "net-libremesh",
+    "capability": "comms-site-network",
+    "name": "LibreMesh firmware and LibreRouter",
+    "description": "OpenWrt-based mesh firmware with an open-hardware router (two 5 GHz long-range radios plus 2.4 GHz); runs on battery, solar or mains; prototypes in community networks in Mexico, Argentina, Canada and Spain (2018).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Prototypes in use in community networks in four countries.",
+      "state": "SUPPORTED",
+      "source": "apnic-librerouter-2018",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "networking, OpenWrt"
+    },
+    "licence_class": "share-alike",
+    "project": "LibreMesh",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "net-commodity-ptp-bridge",
+    "capability": "comms-site-network",
+    "name": "Commodity Wi-Fi and point-to-point bridges",
+    "description": "Off-the-shelf access points and 5 GHz bridges between buildings. No source attached: commodity.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "mesh-meshtastic",
+    "capability": "comms-offgrid-messaging",
+    "name": "Meshtastic LoRa mesh",
+    "description": "Off-grid encrypted text and position mesh on cheap LoRa radios; in Europe uses EU_868 (869.4-869.65 MHz) with a 10% duty cycle; range of several kilometres per hop.",
+    "pathway": "other",
+    "role": "baseline",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "measured_performance": {
+      "answer": "EU_868: 869.4-869.65 MHz, 10% duty cycle, 27 dBm firmware ceiling.",
+      "state": "SUPPORTED",
+      "source": "meshtastic-lora-config",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low (radios about the price of a phone case to a cheap phone)",
+     "energy": "very low; solar nodes common"
+    },
+    "licence_class": "share-alike",
+    "project": "Meshtastic"
+   },
+   {
+    "code": "mesh-serval",
+    "capability": "comms-offgrid-messaging",
+    "name": "Serval Project phone mesh",
+    "description": "Phone-to-phone mesh messaging without carriers (catalogue summary; no current activity verified).",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Serval Project",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "warn-ee-alarm",
+    "capability": "comms-public-warning",
+    "name": "EE-ALARM warnings (SMS, sirens, media, Eesti app)",
+    "description": "SMS to phones in the risk area from sender EE-ALARM; sirens mainly in towns and may not be audible indoors; cell broadcast planned for spring 2027. Verify alerts at kriis.ee or 1247.",
+    "pathway": "other",
+    "role": "baseline",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "National system with SMS, sirens, media and online channels.",
+      "state": "SUPPORTED",
+      "source": "kriis-threat-alert",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "mobile coverage at the property"
+    },
+    "licence_class": "none"
+   },
+   {
+    "code": "lora-ttn",
+    "capability": "comms-sensor-network",
+    "name": "The Things Network / The Things Stack (LoRaWAN)",
+    "description": "Community LoRaWAN network and open-source network server; own gateway at the farm (catalogue summary).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Catalogue summary: large community network in 150+ countries.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "The Things Network (TTN) / The Things Stack",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "off-kiwix",
+    "capability": "comms-offline-knowledge",
+    "name": "Kiwix offline libraries",
+    "description": "Offline Wikipedia, medical, repair and education content (ZIM files) on phones, PCs or a Raspberry Pi hotspot.",
+    "pathway": "other",
+    "role": "baseline",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Offline medical app built on Kiwix.",
+      "state": "SUPPORTED",
+      "source": "wikimed-app",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Kiwix"
+   },
+   {
+    "code": "off-organic-maps",
+    "capability": "comms-offline-knowledge",
+    "name": "Organic Maps offline navigation",
+    "description": "Apache-2.0 offline maps on OpenStreetMap with offline car, bike and foot routing, contour lines; forked from MAPS.ME in 2021.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Offline routing on Android, iOS, macOS and Linux.",
+      "state": "SUPPORTED",
+      "source": "osm-wiki-organic-maps",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Organic Maps",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "off-osmand",
+    "capability": "comms-offline-knowledge",
+    "name": "OsmAnd offline maps",
+    "description": "Offline OSM maps with routing and track recording (catalogue summary).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OsmAnd",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "off-open-meteo",
+    "capability": "comms-offline-knowledge",
+    "name": "Open-Meteo weather API",
+    "description": "Free weather forecasts from national models for frost, snow and storm planning (catalogue summary).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open-Meteo",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "net-mobile-4g5g",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "err-rural-internet-2026",
+    "locator": "",
+    "basis": "real_world_operation: Rural Võru County household on Elisa: ~30 Mbps down."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-mobile-4g5g",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-fixed-wireless",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "err-rural-internet-2026",
+    "locator": "",
+    "basis": "real_world_operation: ~100 Mbps symmetrical, line of sight needed."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-fixed-wireless",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-starlink",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "err-rural-internet-2026",
+    "locator": "",
+    "basis": "real_world_operation: Rural user switched and reports good performance."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-starlink",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-fibre-cofunded",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "err-rural-internet-2026",
+    "locator": "",
+    "basis": "real_world_operation: Under EUR 30/month once connected; access depends on neighbours."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-fibre-cofunded",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-libremesh",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "apnic-librerouter-2018",
+    "locator": "",
+    "basis": "real_world_operation: Prototypes in use in community networks in four countries."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-libremesh",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "net-commodity-ptp-bridge",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mesh-meshtastic",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "meshtastic-lora-config",
+    "locator": "",
+    "basis": "measured_performance: EU_868: 869.4-869.65 MHz, 10% duty cycle, 27 dBm firmware ceiling."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mesh-meshtastic",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mesh-serval",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "warn-ee-alarm",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "kriis-threat-alert",
+    "locator": "",
+    "basis": "real_world_operation: National system with SMS, sirens, media and online channels."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "warn-ee-alarm",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "lora-ttn",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "off-kiwix",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "wikimed-app",
+    "locator": "",
+    "basis": "real_world_operation: Offline medical app built on Kiwix."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "off-kiwix",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "off-organic-maps",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "osm-wiki-organic-maps",
+    "locator": "",
+    "basis": "real_world_operation: Offline routing on Android, iOS, macOS and Linux."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "off-organic-maps",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "off-osmand",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "off-open-meteo",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "OpenBTS / OpenCellular (Telecom Infra Project)": "operator-scale cellular infrastructure, not a household need",
+  "OpenEWS": "a warning platform for alerting authorities; households receive warnings through EE-ALARM",
+  "playSMS / RapidPro / Kannel / Somleng": "organisation messaging platforms, not a household need"
+ }
+}
