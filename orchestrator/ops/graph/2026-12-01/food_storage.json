@@ -1,0 +1,1510 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: harvest kept safe until eaten (FDA, USDA, UMaine storage table); root cellars, ice and passive cold, off-grid refrigeration, evaporative cooling, hermetic grain, drying, fermentation and canning, monitoring; cold-chain catalogue entries assessed.",
+  "sources": [
+   {
+    "key": "umaine-4135-storage",
+    "family": "umaine-extension",
+    "source_type": "technical_collection",
+    "title": "Storage Conditions: Fruits and Vegetables, Bulletin #4135 (UMaine Extension; Gast, K-State)",
+    "uri": "https://extension.umaine.edu/publications/4135e/",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "fda-storing-food-safely",
+    "family": "fda",
+    "source_type": "standard",
+    "title": "Are You Storing Food Safely? (US FDA)",
+    "uri": "https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "pics-plos-2017",
+    "family": "plos",
+    "source_type": "other",
+    "title": "Williams, Murdock & Baributsa (2017) Storage of maize in PICS bags. PLoS ONE 12(1): e0168624",
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5225016",
+    "source_quality": "high",
+    "source_authority": "peer-reviewed",
+    "license_original": "CC BY"
+   },
+   {
+    "key": "cchrc-passive-refrigeration",
+    "family": "cchrc",
+    "source_type": "web",
+    "title": "Passive Refrigeration (Cold Climate Housing Research Center)",
+    "uri": "https://cchrc.org/?p=3037",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "ucdavis-chimney-dryer-2019",
+    "family": "uc-davis",
+    "source_type": "book_manual",
+    "title": "Chimney Solar Dryer Manual V2 (UC Davis Horticulture Innovation Lab, 2018/2019)",
+    "uri": "https://horticulture.ucdavis.edu/sites/g/files/dgvnsk1816/files/extension_material_files/Chimney%20Dryer%20Manual%20V2.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "mitdlab-clay-pot-coolers-2021",
+    "family": "mit-d-lab",
+    "source_type": "technical_collection",
+    "title": "Clay Pot Coolers: Preserving Fruits and Vegetables in Mali, Report 2016-2021 (MIT D-Lab)",
+    "uri": "https://d-lab.mit.edu/resources/publications/clay-pot-coolers-preserving-fruits-and-vegetables-mali-report-2016-2021",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "men-ice-harvesting-2022",
+    "family": "mother-earth-news",
+    "source_type": "web",
+    "title": "Ice harvesting (Mother Earth News reader contribution, Mann, Jan 2022)",
+    "uri": "https://www.motherearthnews.com/diy/home/ice-harvesting-zbcz2201/",
+    "source_quality": "low",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "umn-fermentation",
+    "family": "umn-extension",
+    "source_type": "technical_collection",
+    "title": "Fermentation (University of Minnesota Extension, reviewed 2026)",
+    "uri": "https://extension.umn.edu/food-preservation/fermentation",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "usda-home-canning-2015",
+    "family": "usda-nchfp",
+    "source_type": "standard",
+    "title": "USDA Complete Guide to Home Canning (2015), introduction (NCHFP)",
+    "uri": "https://nchfp.uga.edu/papers/guide/INTRO_HomeCanrev0715.pdf",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "enaccess-opensolarcoolinghub-docs",
+    "family": "enaccess",
+    "source_type": "web",
+    "title": "OpenSolarCoolingHub documentation (EnAccess)",
+    "uri": "https://enaccess.github.io/OpenSolarCoolingHub",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-opensolarcoolinghub",
+    "family": "git",
+    "source_type": "git",
+    "title": "EnAccess/OpenSolarCoolingHub",
+    "uri": "https://github.com/EnAccess/OpenSolarCoolingHub",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CERN-OHL-S-2.0 / MIT / CC-BY-4.0"
+   },
+   {
+    "key": "gh-solar-absorption-fridge",
+    "family": "git",
+    "source_type": "git",
+    "title": "claythe3ed/solar-absorption-fridge",
+    "uri": "https://github.com/claythe3ed/solar-absorption-fridge",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-peltier-fridge",
+    "family": "git",
+    "source_type": "git",
+    "title": "saptarshidas578/refrigarator",
+    "uri": "https://github.com/saptarshidas578/refrigarator",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-smartfridge",
+    "family": "git",
+    "source_type": "git",
+    "title": "DIY-Smart-Appliances/SmartFridge",
+    "uri": "https://github.com/DIY-Smart-Appliances/SmartFridge",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-fridgetroll",
+    "family": "git",
+    "source_type": "git",
+    "title": "gongloo/FridgeTroll",
+    "uri": "https://github.com/gongloo/FridgeTroll",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-cellarwarden",
+    "family": "git",
+    "source_type": "git",
+    "title": "craigmw/CellarWarden",
+    "uri": "https://github.com/craigmw/CellarWarden",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-cellar-monitoring",
+    "family": "git",
+    "source_type": "git",
+    "title": "simonpeterson/Cellar-Monitoring",
+    "uri": "https://github.com/simonpeterson/Cellar-Monitoring",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-tekonline",
+    "family": "git",
+    "source_type": "git",
+    "title": "jcianci12/tekonline-8-zone-v3-esphome",
+    "uri": "https://github.com/jcianci12/tekonline-8-zone-v3-esphome",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-msupply-cold-chain",
+    "family": "git",
+    "source_type": "git",
+    "title": "msupply-foundation/msupply-cold-chain",
+    "uri": "https://github.com/msupply-foundation/msupply-cold-chain",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-oceanremote",
+    "family": "git",
+    "source_type": "git",
+    "title": "AdminOceanremote/oceanremote-own-hosting",
+    "uri": "https://github.com/AdminOceanremote/oceanremote-own-hosting",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-ehgs-mobile",
+    "family": "git",
+    "source_type": "git",
+    "title": "mencorium/ehgs-mobile",
+    "uri": "https://github.com/mencorium/ehgs-mobile",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-honeywell-cl15ae",
+    "family": "git",
+    "source_type": "git",
+    "title": "dilshan/honeywell-cl15ae-controller",
+    "uri": "https://github.com/dilshan/honeywell-cl15ae-controller",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-smartcool-iot",
+    "family": "git",
+    "source_type": "git",
+    "title": "Esmail-sarhadi/SmartCool-IoT",
+    "uri": "https://github.com/Esmail-sarhadi/SmartCool-IoT",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-tespy",
+    "family": "git",
+    "source_type": "git",
+    "title": "oemof/tespy",
+    "uri": "https://github.com/oemof/tespy",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-pot-in-pot",
+    "family": "git",
+    "source_type": "git",
+    "title": "ACheminLab/Pot-in-Pot",
+    "uri": "https://github.com/ACheminLab/Pot-in-Pot",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   }
+  ],
+  "needs": [
+   {
+    "code": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "name": "Harvest kept safe and nutritious until eaten",
+    "desired_state": "Food produced in season is kept safe and nutritious until it is eaten - through winter and the hungry gap - with little loss and without depending on grid power.",
+    "minimum_threshold": "Perishable food kept at or below 4 °C (40 °F) and frozen food at -18 °C (0 °F) (US FDA); low-acid foods canned only by pressure canning with tested procedures (USDA 2015); dry grain protected from insects and moisture.",
+    "baseline_threshold": "Main storage crops held at their recommended conditions for their storage life (UMaine #4135): potatoes 3-4 °C / 90-95% RH for 5-10 months; carrots, beets, cabbage 0 °C / 98-100% RH for 4-9 months; onions and garlic 0 °C / 65-70% RH; squash 10 °C / 50-70% RH; grain stored hermetically for 8+ months without quality loss.",
+    "improved_threshold": "Year-round storage without grid electricity (cellars, ice, passive refrigeration, drying, fermentation) with temperature and humidity monitored and recorded.",
+    "improvements": [
+     "no grid power needed",
+     "monitored and alarmed storage",
+     "less post-harvest loss",
+     "local build of stores and dryers"
+    ],
+    "baseline_status": "unknown",
+    "baseline_note": "Thresholds from FDA, USDA (2015) and UMaine Extension #4135."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "store-root-cellar",
+    "name": "Cool, humid storage (root cellars)",
+    "description": "Underground or earth-sheltered stores holding produce near 0-4 °C at high humidity with ventilation.",
+    "purpose": "Keep roots, cabbage and apples for months without power.",
+    "bootstrap_level": "B0-B2",
+    "confidence": "high"
+   },
+   {
+    "code": "store-ice-and-passive-cold",
+    "name": "Ice houses and passive refrigeration",
+    "description": "Using winter cold: harvested ice stored in insulated houses, outdoor-air-cooled refrigerators and freezers.",
+    "purpose": "Refrigeration with little or no electricity in cold climates.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "medium"
+   },
+   {
+    "code": "off-grid-cold-storage",
+    "name": "Off-grid cold storage of produce",
+    "description": "Cold rooms and refrigerators powered off-grid (solar PV, absorption, thermoelectric).",
+    "purpose": "Reduce post-harvest loss where passive cold is not enough.",
+    "bootstrap_level": "B1-B6",
+    "confidence": "medium"
+   },
+   {
+    "code": "store-evaporative-cooling",
+    "name": "Evaporative cooling",
+    "description": "Clay-pot coolers and evaporative chambers that cool by evaporation; effective only in hot, dry air.",
+    "purpose": "Short-term cooling of produce without electricity in dry climates.",
+    "bootstrap_level": "B0-B2",
+    "confidence": "high",
+    "uncertainties": [
+     "not useful in cool, humid climates such as Estonia"
+    ]
+   },
+   {
+    "code": "store-hermetic-dry-storage",
+    "name": "Hermetic and dry grain storage",
+    "description": "Storing dried grain and pulses in airtight containers so insects die from low oxygen and moisture stays stable.",
+    "purpose": "Keep staples for a year without chemicals.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high"
+   },
+   {
+    "code": "store-drying",
+    "name": "Drying of fruit, vegetables and herbs",
+    "description": "Removing water with solar or heated air to a moisture level at which mould cannot grow.",
+    "purpose": "Shelf-stable food without cold.",
+    "bootstrap_level": "B0-B2",
+    "confidence": "high",
+    "safety_critical": true
+   },
+   {
+    "code": "store-fermentation-canning",
+    "name": "Fermentation and canning",
+    "description": "Lactic fermentation and heat processing in jars (water bath for acid foods, pressure canning for low-acid foods).",
+    "purpose": "Shelf-stable vegetables, fruit and meat.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "botulism from under-processed low-acid foods",
+     "spoilage from warm fermentation (>26 °C)"
+    ],
+    "uncertainties": [
+     "no catalogue projects yet - gap"
+    ]
+   },
+   {
+    "code": "store-cold-chain-monitoring",
+    "name": "Storage temperature and humidity monitoring",
+    "description": "Sensors, loggers and alarms for cellars, fridges and cold rooms.",
+    "purpose": "Catch temperature excursions before food or medicines spoil.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "store-refrigeration-design",
+    "name": "Refrigeration and thermal plant design tools",
+    "description": "Simulating refrigeration, heat pump and absorption cycles to size equipment.",
+    "purpose": "Design refrigeration correctly.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   }
+  ],
+  "links": [
+   {
+    "capability": "store-root-cellar",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-ice-and-passive-cold",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "off-grid-cold-storage",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-evaporative-cooling",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-hermetic-dry-storage",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-drying",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-fermentation-canning",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-cold-chain-monitoring",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-refrigeration-design",
+    "need": "safe-food-storage",
+    "category": "Cold chain and storage",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-root-cellar",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-hermetic-dry-storage",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-drying",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-fermentation-canning",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-cold-chain-monitoring",
+    "category": "Physical and mental health",
+    "relevance": "supporting",
+    "state": "INFERRED",
+    "note": "Vaccine and medicine cold chain"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "store-root-cellar",
+    "requires": "store-cold-chain-monitoring",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "umaine-4135-storage",
+    "note": "Monitor humidity with a hygrometer and temperature with a recording thermometer."
+   },
+   {
+    "capability": "off-grid-cold-storage",
+    "requires": "elec-battery-storage",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "off-grid-cold-storage",
+    "requires": "store-refrigeration-design",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-drying",
+    "requires": "food-field-crops-soil-fertility",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "store-root-cellar",
+    "requires": "shel-frost-safe-foundation",
+    "kind": "benefits-from",
+    "state": "INFERRED",
+    "note": "Earth-sheltered construction below frost depth."
+   }
+  ],
+  "implementations": [
+   {
+    "code": "store-root-cellar-practice",
+    "capability": "store-root-cellar",
+    "name": "Root cellar (earth-sheltered cool store)",
+    "description": "Passive underground or earth-bermed store with ventilation; meets the UMaine storage table for potatoes, carrots, beets, cabbage, turnips and apples (0-4 °C, 90-100% RH); onions, garlic and squash need separate drier or warmer spaces.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E5",
+    "validation": {
+     "measured_performance": {
+      "answer": "Storage temperatures, humidity and storage lives by crop.",
+      "state": "SUPPORTED",
+      "source": "umaine-4135-storage",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low",
+     "skills": "excavation, masonry or timber",
+     "energy": "none",
+     "field_history": "centuries, cold climates"
+    },
+    "failure_modes": [
+     "freezing in severe cold",
+     "too dry (shrivelling) or too warm (sprouting)",
+     "ethylene from apples near other crops"
+    ],
+    "licence_class": "open",
+    "project": "Root cellar - open, documented underground food-storage technique"
+   },
+   {
+    "code": "store-ice-house",
+    "capability": "store-ice-and-passive-cold",
+    "name": "Ice harvesting and ice house",
+    "description": "Pond ice cut in hard frost (~80 lb blocks) and stored in a heavily insulated house; reported to last over a year without power.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Reader report: blocks nearly a year old still usable.",
+      "state": "SUPPORTED",
+      "source": "men-ice-harvesting-2022",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Cutting at -5 °F is hard work; a helper fell into the pond 'a few times'.",
+      "state": "SUPPORTED",
+      "source": "men-ice-harvesting-2022",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low",
+     "skills": "ice cutting, handling",
+     "field_history": "historic practice in cold climates"
+    },
+    "failure_modes": [
+     "drowning or hypothermia during ice cutting",
+     "contaminated pond ice in contact with food"
+    ],
+    "licence_class": "open",
+    "safety_critical": true,
+    "project": "Ice house / ice harvesting (documented local-materials design)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "store-cchrc-passive-fridge",
+    "capability": "store-ice-and-passive-cold",
+    "name": "CCHRC passive (outdoor-air-cooled) refrigerator",
+    "description": "Prototype refrigerator/freezer cooled by Alaska winter air, drawing power only when outdoor air is too warm; used 16% less energy than a high-efficiency Energy Star fridge over one year of lab monitoring.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B4-B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "measured_performance": {
+      "answer": "One-year monitoring: 16% less energy than an Energy Star fridge.",
+      "state": "SUPPORTED",
+      "source": "cchrc-passive-refrigeration",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "field_history": "lab prototype, Fairbanks"
+    },
+    "licence_class": "unknown",
+    "project": "CCHRC Passive Refrigeration (Cold Climate Housing Research Center, Fairbanks AK)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cold-farmfreeze-hub",
+    "capability": "off-grid-cold-storage",
+    "name": "EnAccess OpenSolarCoolingHub (FarmFreeze) solar cold room",
+    "description": "Solar-powered IoT cold room: Archicad/SolidWorks room design, control PCB, dashboard; hardware CERN-OHL-S-2.0, firmware MIT, docs CC BY 4.0; size, temperatures and PV sizing not on the docs index.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B4-B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Live sensor dashboard linked; installation details not on the docs index.",
+      "state": "SUPPORTED",
+      "source": "enaccess-opensolarcoolinghub-docs",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "EnAccess OpenSolarCoolingHub (FarmFreeze)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cold-solar-cold-rooms-handbook",
+    "capability": "off-grid-cold-storage",
+    "name": "Solar cold rooms handbook and LCA design tool (Efficiency for Access)",
+    "description": "Design handbook and Excel design/LCA toolbox for locally built solar cold rooms (catalogue); companion to the low-carbon cold room in energy.json.",
+    "pathway": "other",
+    "role": "alternative",
+    "bootstrap_level": "B1-B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built": {
+      "answer": "Published handbook and tool (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Solar Cooling Engineering - Solar Cold Rooms Handbook + design toolbox"
+   },
+   {
+    "code": "cold-solar-absorption-fridge",
+    "capability": "off-grid-cold-storage",
+    "name": "Solar NH3-H2O absorption fridge (research design)",
+    "description": "Research-stage design and simulation; the repository states it is not approved for fabrication, pressure testing, ammonia charging or operation.",
+    "pathway": "experimental",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Not built; 'do not build from the repository'.",
+      "state": "SUPPORTED",
+      "source": "gh-solar-absorption-fridge",
+      "locator": ""
+     }
+    },
+    "failure_modes": [
+     "ammonia release",
+     "pressure vessel failure"
+    ],
+    "licence_class": "open",
+    "safety_critical": true,
+    "project": "claythe3ed/solar-absorption-fridge",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cold-peltier-fridge",
+    "capability": "off-grid-cold-storage",
+    "name": "ESP32 thermoelectric (Peltier) 11 L fridge",
+    "description": "Two TEC1-12706 modules, dual SHT40 sensors and PID control on a 450 W ATX supply; one prototype; Peltier cooling is power-hungry for its capacity.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "One assembled prototype documented.",
+      "state": "SUPPORTED",
+      "source": "gh-peltier-fridge",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "refrigarator (saptarshidas578)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cold-smartfridge-esphome",
+    "capability": "off-grid-cold-storage",
+    "name": "SmartFridge ESP32/ESPHome refrigerator control",
+    "description": "Open firmware for controlling and logging a home or off-grid fridge; small project.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Code, README and images.",
+      "state": "SUPPORTED",
+      "source": "gh-smartfridge",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "SmartFridge (DIY-Smart-Appliances)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "evap-zecc-pot-in-pot",
+    "capability": "store-evaporative-cooling",
+    "name": "Zeer pot-in-pot cooler (ZECC)",
+    "description": "Clay pot in a larger pot with wet sand between; AC build pack exists. Works in hot, dry air only.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "MIT D-Lab Mali work: training led to nearly 2,000 coolers sold; 73% of trainees built or bought one.",
+      "state": "SUPPORTED",
+      "source": "mitdlab-clay-pot-coolers-2021",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "energy": "none",
+     "field_history": "Sahel"
+    },
+    "licence_class": "open",
+    "project": "ZECC / Pot-in-pot refrigerator (zeer)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "evap-coolveg",
+    "capability": "store-evaporative-cooling",
+    "name": "CoolVeg clay-pot coolers and forced-air evaporative chamber",
+    "description": "MIT D-Lab spinout designs and training (AC build pack exists for CoolVeg); hot-dry climates only.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E3-E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Dissemination and user outcomes reported (D-Lab Mali report).",
+      "state": "SUPPORTED",
+      "source": "mitdlab-clay-pot-coolers-2021",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "CoolVeg (MIT D-Lab spinout)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "evap-mitdlab-chamber",
+    "capability": "store-evaporative-cooling",
+    "name": "MIT D-Lab forced-air evaporative cooling chamber",
+    "description": "Zero-electricity chamber design for short-shelf-life produce (catalogue).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "MIT D-Lab CoolVeg forced-air evaporative cooling chamber",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "evap-honeywell-cl15ae-controller",
+    "capability": "store-evaporative-cooling",
+    "name": "Honeywell CL15AE evaporative cooler replacement controller",
+    "description": "KiCad PCB and firmware for one commercial cooler model; inactive since 2019.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Author's repair board.",
+      "state": "SUPPORTED",
+      "source": "gh-honeywell-cl15ae",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Honeywell CL15AE evaporative cooler controller (dilshan)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "evap-smartcool-iot",
+    "capability": "store-evaporative-cooling",
+    "name": "SmartCool-IoT evaporative cooler controller",
+    "description": "ESP32 controller with MQTT; three files.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Minimal repository.",
+      "state": "SUPPORTED",
+      "source": "gh-smartcool-iot",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "SmartCool-IoT (Esmail-sarhadi)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "grain-pics-bags",
+    "capability": "store-hermetic-dry-storage",
+    "name": "PICS triple-layer hermetic bags",
+    "description": "Two HDPE liners inside a woven polypropylene bag; in an 8-month trial maize quality was equal or better than in woven bags, moisture stayed at 12-13%, oxygen fell in infested bags and germination stayed high. AC build pack exists.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "measured_performance": {
+      "answer": "8-month controlled trial, 16 x 20 kg units.",
+      "state": "SUPPORTED",
+      "source": "pics-plos-2017",
+      "locator": ""
+     },
+     "independently_verified": {
+      "answer": "Peer-reviewed (PLoS ONE 2017).",
+      "state": "SUPPORTED",
+      "source": "pics-plos-2017",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low per bag",
+     "external_dependencies": "HDPE bags"
+    },
+    "licence_class": "unknown",
+    "project": "Purdue Improved Crop Storage (PICS)"
+   },
+   {
+    "code": "grain-ehgs-app",
+    "capability": "store-hermetic-dry-storage",
+    "name": "EHGS hermetic maize storage monitoring app",
+    "description": "Expo/React Native IoT + AI app; no licence file.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "App code only; no licence.",
+      "state": "SUPPORTED",
+      "source": "gh-ehgs-mobile",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "EHGS mobile (mencorium) - hermetic maize storage IoT+AI",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dry-ucdavis-chimney-dryer",
+    "capability": "store-drying",
+    "name": "UC Davis chimney solar dryer",
+    "description": "4 m table and 2 m chimney with clear and black plastic and food-grade mesh, ~10 kg fresh product per load; max air 60-65 °C for most produce; dry fruit to ~20% and leafy vegetables to ~10% moisture; mould stops below 65% equilibrium RH (DryCard). Used in the US and eight African and Asian countries.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E3-E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Built in the US, Ghana, Guinea, Kenya, Tanzania, Bangladesh, Thailand, Guatemala, Honduras.",
+      "state": "SUPPORTED",
+      "source": "ucdavis-chimney-dryer-2019",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Drying times by load (light loads under a day; grapes 5-7 days).",
+      "state": "SUPPORTED",
+      "source": "ucdavis-chimney-dryer-2019",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low",
+     "skills": "carpentry",
+     "energy": "solar",
+     "field_history": "since 2018"
+    },
+    "failure_modes": [
+     "slow drying in cloud and humidity (high-latitude autumn)",
+     "rewetting overnight"
+    ],
+    "licence_class": "unknown",
+    "safety_critical": true,
+    "project": "UC Davis chimney solar dryer",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ferm-lactic-fermentation",
+    "capability": "store-fermentation-canning",
+    "name": "Lactic fermentation of vegetables (sauerkraut method)",
+    "description": "About 3 tbsp non-iodised salt per 5 lb produce, 20-22 °C for 3-4 weeks (5-6 weeks below 20 °C), ready at pH 4.6 or lower; refrigerated up to 9 months.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E5",
+    "validation": {
+     "measured_performance": {
+      "answer": "Extension guidance with temperature and pH endpoints.",
+      "state": "SUPPORTED",
+      "source": "umn-fermentation",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "crocks or jars",
+     "energy": "none"
+    },
+    "failure_modes": [
+     "above 26 °C: over-fermentation and spoilage"
+    ],
+    "licence_class": "open",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "can-usda-tested-canning",
+    "capability": "store-fermentation-canning",
+    "name": "Home canning to USDA tested procedures",
+    "description": "Pressure canning is the only recommended method for meat, poultry, seafood and vegetables; follow tested procedures with altitude adjustments; boiling-water canning of low-acid foods risks botulism.",
+    "pathway": "practice",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E5",
+    "validation": {
+     "failures_documented": {
+      "answer": "Botulism risk from boiling-water canning of low-acid foods.",
+      "state": "SUPPORTED",
+      "source": "usda-home-canning-2015",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "pressure canner, jars, lids",
+     "external_dependencies": "single-use lids"
+    },
+    "licence_class": "open",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mon-msupply-cold-chain",
+    "capability": "store-cold-chain-monitoring",
+    "name": "Open mSupply cold-chain app (mSupply Foundation)",
+    "description": "Android cold-chain monitoring app within the open mSupply health LMIS (catalogue: used in 30+ countries).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained app within a widely used LMIS.",
+      "state": "SUPPORTED",
+      "source": "gh-msupply-cold-chain",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Open mSupply (MSF / Medecins Sans Frontieres)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mon-tekonline-vaccine-fridge",
+    "capability": "store-cold-chain-monitoring",
+    "name": "TekOnline open vaccine-fridge monitor (ESPHome)",
+    "description": "Eight-zone ESPHome temperature monitor for clinic fridges; project announced 2026 and recruiting.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Early repository.",
+      "state": "SUPPORTED",
+      "source": "gh-tekonline",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "TekOnline open-source vaccine fridge monitor",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mon-fridgetroll",
+    "capability": "store-cold-chain-monitoring",
+    "name": "FridgeTroll ESPHome fridge controller",
+    "description": "Temperature management, stall detection and telemetry; no licence file.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Active repository with CI.",
+      "state": "SUPPORTED",
+      "source": "gh-fridgetroll",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "FridgeTroll (gongloo)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mon-cellarwarden",
+    "capability": "store-cold-chain-monitoring",
+    "name": "CellarWarden cellar and fridge monitor (Raspberry Pi)",
+    "description": "Temperature and humidity logging with alarms; stagnant since 2017; no licence file.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Released app (2015-2017).",
+      "state": "SUPPORTED",
+      "source": "gh-cellarwarden",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "CellarWarden",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mon-cellar-monitoring-arduino",
+    "capability": "store-cold-chain-monitoring",
+    "name": "Cellar-Monitoring Arduino sketch",
+    "description": "Two-file Arduino temperature/humidity monitor (2020).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Minimal repository.",
+      "state": "SUPPORTED",
+      "source": "gh-cellar-monitoring",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "Root cellar storage + Cellar-Monitoring (open Arduino)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mon-oceanremote",
+    "capability": "store-cold-chain-monitoring",
+    "name": "OceanRemote low-code IoT platform",
+    "description": "Self-hostable ESP32/ESP8266/Pico W monitoring; no licence file at root.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Active repository (Oct 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-oceanremote",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "OceanRemote",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "design-tespy",
+    "capability": "store-refrigeration-design",
+    "name": "TESPy thermal engineering simulation",
+    "description": "Python toolkit for refrigeration, heat pump and absorption cycle simulation (JOSS paper); active.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3-E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained, with validation docs.",
+      "state": "SUPPORTED",
+      "source": "gh-tespy",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "TESPy (oemof)",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "store-root-cellar-practice",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "umaine-4135-storage",
+    "locator": "",
+    "basis": "measured_performance: Storage temperatures, humidity and storage lives by crop."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "store-root-cellar-practice",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "store-ice-house",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "men-ice-harvesting-2022",
+    "locator": "",
+    "basis": "real_world_operation: Reader report: blocks nearly a year old still usable."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "store-ice-house",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "store-cchrc-passive-fridge",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "cchrc-passive-refrigeration",
+    "locator": "",
+    "basis": "measured_performance: One-year monitoring: 16% less energy than an Energy Star fridge."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "store-cchrc-passive-fridge",
+    "attribute": "bootstrap_level",
+    "value": "B4-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-farmfreeze-hub",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "enaccess-opensolarcoolinghub-docs",
+    "locator": "",
+    "basis": "built: Live sensor dashboard linked; installation details not on the docs index."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-farmfreeze-hub",
+    "attribute": "bootstrap_level",
+    "value": "B4-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-solar-cold-rooms-handbook",
+    "attribute": "bootstrap_level",
+    "value": "B1-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-solar-absorption-fridge",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-solar-absorption-fridge",
+    "locator": "",
+    "basis": "built: Not built; 'do not build from the repository'."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-solar-absorption-fridge",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-peltier-fridge",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-peltier-fridge",
+    "locator": "",
+    "basis": "built: One assembled prototype documented."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-peltier-fridge",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-smartfridge-esphome",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-smartfridge",
+    "locator": "",
+    "basis": "built: Code, README and images."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-smartfridge-esphome",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-zecc-pot-in-pot",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "mitdlab-clay-pot-coolers-2021",
+    "locator": "",
+    "basis": "built_repeatedly: MIT D-Lab Mali work: training led to nearly 2,000 coolers sold; 73% of trainees built or bought one."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-zecc-pot-in-pot",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-coolveg",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "mitdlab-clay-pot-coolers-2021",
+    "locator": "",
+    "basis": "real_world_operation: Dissemination and user outcomes reported (D-Lab Mali report)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-coolveg",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-mitdlab-chamber",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-honeywell-cl15ae-controller",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-honeywell-cl15ae",
+    "locator": "",
+    "basis": "built: Author's repair board."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-honeywell-cl15ae-controller",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-smartcool-iot",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-smartcool-iot",
+    "locator": "",
+    "basis": "built: Minimal repository."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "evap-smartcool-iot",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grain-pics-bags",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "pics-plos-2017",
+    "locator": "",
+    "basis": "measured_performance: 8-month controlled trial, 16 x 20 kg units."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grain-pics-bags",
+    "attribute": "bootstrap_level",
+    "value": "B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grain-ehgs-app",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-ehgs-mobile",
+    "locator": "",
+    "basis": "built: App code only; no licence."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grain-ehgs-app",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dry-ucdavis-chimney-dryer",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "ucdavis-chimney-dryer-2019",
+    "locator": "",
+    "basis": "real_world_operation: Built in the US, Ghana, Guinea, Kenya, Tanzania, Bangladesh, Thailand, Guatemala, Honduras."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dry-ucdavis-chimney-dryer",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ferm-lactic-fermentation",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "umn-fermentation",
+    "locator": "",
+    "basis": "measured_performance: Extension guidance with temperature and pH endpoints."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ferm-lactic-fermentation",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "can-usda-tested-canning",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "usda-home-canning-2015",
+    "locator": "",
+    "basis": "failures_documented: Botulism risk from boiling-water canning of low-acid foods."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "can-usda-tested-canning",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-msupply-cold-chain",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "gh-msupply-cold-chain",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained app within a widely used LMIS."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-msupply-cold-chain",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-tekonline-vaccine-fridge",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-tekonline",
+    "locator": "",
+    "basis": "built: Early repository."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-tekonline-vaccine-fridge",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-fridgetroll",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-fridgetroll",
+    "locator": "",
+    "basis": "built: Active repository with CI."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-fridgetroll",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-cellarwarden",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-cellarwarden",
+    "locator": "",
+    "basis": "built: Released app (2015-2017)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-cellarwarden",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-cellar-monitoring-arduino",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-cellar-monitoring",
+    "locator": "",
+    "basis": "built: Minimal repository."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-cellar-monitoring-arduino",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-oceanremote",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-oceanremote",
+    "locator": "",
+    "basis": "built: Active repository (Oct 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mon-oceanremote",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "design-tespy",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-tespy",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained, with validation docs."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "design-tespy",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "Farm Hack pedal-powered root washer": "post-harvest washing not mapped yet (parked; design not retrieved)"
+ }
+}

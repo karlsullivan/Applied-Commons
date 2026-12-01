@@ -1,0 +1,811 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Water catalogue entries assessed for bootstrap, evidence and comparison, placed on the safe-drinking-water map; adds the missing household and community treatment capabilities.",
+  "sources": [
+   {
+    "key": "cawst-bsf-manual-2009",
+    "family": "cawst",
+    "source_type": "book_manual",
+    "title": "CAWST Biosand Filter Manual, Version 10 (Sept 2009)",
+    "uri": "https://www3.ctahr.hawaii.edu/hawaiirain/Library/Guides&Manuals/CAWST%20files/Biosand%20Filter%20Manual_Version%2010_Sep%2009[1].pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "CC BY 3.0"
+   },
+   {
+    "key": "cawst-bsf-factsheet-2009",
+    "family": "cawst",
+    "source_type": "technical_collection",
+    "title": "CAWST Biosand Filter Fact Sheet (academic), Oct 2009",
+    "uri": "https://sswm.info/sites/default/files/reference_attachments/CAWST%202009%20Biosand%20Filter%20Fact%20Sheet%20academic_1.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "cmwg-2011",
+    "family": "cmwg",
+    "source_type": "established_engineering",
+    "title": "Best Practice Recommendations for Local Manufacturing of Ceramic Pot Filters (CMWG / CDC, 2011)",
+    "uri": "https://nl.ircwash.org/sites/default/files/CMWG-2011-Best.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "lowtechlab-ceramic",
+    "family": "low-tech-lab",
+    "source_type": "mediawiki",
+    "title": "Low-tech Lab: Ceramic water filter tutorial",
+    "uri": "https://wiki.lowtechlab.org/wiki/Filtre_à_eau_céramique/en",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "CC BY-SA"
+   },
+   {
+    "key": "ahfc-cistern-manual",
+    "family": "ahfc-uaf",
+    "source_type": "book_manual",
+    "title": "Water Cistern Construction for Small Houses (AHFC/UAF HCM-01557; NBI A 515.161)",
+    "uri": "https://www.ahfc.us/iceimages/manuals/building_manual_ap_4_water_cistern.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "cchrc-rainwater-bmp-2003",
+    "family": "cchrc",
+    "source_type": "book_manual",
+    "title": "Best Management Practices for Rainwater Catchment Systems in Alaska (CCHRC, 2003)",
+    "uri": "https://www3.ctahr.hawaii.edu/hawaiirain/Library/Guides&Manuals/Alaska_Best_Mgmt_Practices_for_Rainwater_Catchment.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-aguaclara",
+    "family": "git",
+    "source_type": "git",
+    "title": "AguaClara-Reach/aguaclara",
+    "uri": "https://github.com/AguaClara-Reach/aguaclara",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "MIT",
+    "revision": "9bfaaa4e33550382e060ff0e467d9794faea76c8"
+   },
+   {
+    "key": "gh-potpress",
+    "family": "git",
+    "source_type": "git",
+    "title": "BoujeeEnjinia1701/potpress",
+    "uri": "https://github.com/BoujeeEnjinia1701/potpress",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "CERN-OHL-S-2.0 / MIT",
+    "revision": "3e5f15e0c52fcfcd3525c8199cfe51e5c13b0370"
+   },
+   {
+    "key": "gh-techposts-level",
+    "family": "git",
+    "source_type": "git",
+    "title": "Techposts/solar-water-level-sensor",
+    "uri": "https://github.com/Techposts/solar-water-level-sensor",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-kane-level",
+    "family": "git",
+    "source_type": "git",
+    "title": "kane5432/ESP32-Water-Level-Sensor",
+    "uri": "https://github.com/kane5432/ESP32-Water-Level-Sensor",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-knowflow",
+    "family": "git",
+    "source_type": "git",
+    "title": "KnowFlow/KnowFlow_AWM",
+    "uri": "https://github.com/KnowFlow/KnowFlow_AWM",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-irrigation-unlimited",
+    "family": "git",
+    "source_type": "git",
+    "title": "rgc99/irrigation_unlimited",
+    "uri": "https://github.com/rgc99/irrigation_unlimited",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-sip",
+    "family": "git",
+    "source_type": "git",
+    "title": "Dan-in-CA/SIP",
+    "uri": "https://github.com/Dan-in-CA/SIP",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-usepa-wtm",
+    "family": "git",
+    "source_type": "git",
+    "title": "USEPA/Water_Treatment_Models",
+    "uri": "https://github.com/USEPA/Water_Treatment_Models",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-watertap",
+    "family": "git",
+    "source_type": "git",
+    "title": "watertap-org/watertap",
+    "uri": "https://github.com/watertap-org/watertap",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   }
+  ],
+  "needs": [],
+  "capabilities": [
+   {
+    "code": "water-household-treatment",
+    "name": "Household water treatment",
+    "description": "Treating water at the point of use (filtration, disinfection, safe storage) so that it meets the microbial threshold at the cup.",
+    "purpose": "Safe drinking water where the source or distribution is not safe.",
+    "bootstrap_level": "B0-B2",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "recontamination in storage",
+     "flow too fast in filters",
+     "no residual protection"
+    ]
+   },
+   {
+    "code": "water-community-treatment",
+    "name": "Community water treatment",
+    "description": "Treating water for a community at a plant: coagulation, flocculation, sedimentation, filtration and disinfection.",
+    "purpose": "Safe piped water for many households.",
+    "bootstrap_level": "B2-B5",
+    "confidence": "high",
+    "safety_critical": true
+   },
+   {
+    "code": "water-system-monitoring",
+    "name": "Water system monitoring",
+    "description": "Measuring tank levels, flows and pump status so water systems are run and repaired in time.",
+    "purpose": "Keep supply reliable.",
+    "bootstrap_level": "B6",
+    "confidence": "medium"
+   },
+   {
+    "code": "irrigation-control",
+    "name": "Irrigation scheduling and control",
+    "description": "Controllers and software that schedule valves and pumps for irrigation.",
+    "purpose": "Water crops efficiently.",
+    "bootstrap_level": "B6",
+    "confidence": "medium"
+   }
+  ],
+  "links": [
+   {
+    "capability": "water-household-treatment",
+    "category": "Water",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "cawst-bsf-factsheet-2009",
+    "note": "Point-of-use treatment to the microbial threshold"
+   },
+   {
+    "capability": "water-community-treatment",
+    "category": "Water",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "water-system-monitoring",
+    "category": "Water",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "water-system-monitoring",
+    "category": "Instrumentation and control",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "irrigation-control",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "irrigation-control",
+    "category": "Water",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "water-household-treatment",
+    "requires": "@cap:Safe water storage",
+    "kind": "requires",
+    "state": "INFERRED",
+    "note": "Treated water must be stored safely to stay safe."
+   },
+   {
+    "capability": "water-community-treatment",
+    "requires": "@cap:Water distribution",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "water-community-treatment",
+    "requires": "@cap:Water-quality testing",
+    "kind": "requires",
+    "state": "INFERRED"
+   }
+  ],
+  "implementations": [
+   {
+    "code": "water-cawst-biosand-v10",
+    "capability": "water-household-treatment",
+    "name": "CAWST Version 10 concrete biosand filter",
+    "description": "Concrete 30 x 30 x 90 cm filter (~95 kg), 0.7 mm filtration sand under 5 cm standing water, target 0.4 L/min; US$12-40 per filter, 30+ year life. AC build pack prepared 2026-12-01.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E4",
+    "validation": {
+     "measured_performance": {
+      "answer": "Bacteria up to 96.5% (lab), 87.9-98.5% (field); protozoa >99.9% (lab); turbidity to <1 NTU.",
+      "state": "SUPPORTED",
+      "source": "cawst-bsf-factsheet-2009",
+      "locator": ""
+     },
+     "maintenance_experience": {
+      "answer": "Swirl-and-dump maintenance; units still performing after 10+ years.",
+      "state": "SUPPORTED",
+      "source": "cawst-bsf-factsheet-2009",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Flow too fast or slow, biolayer damage, cracks; troubleshooting tables in manual.",
+      "state": "SUPPORTED",
+      "source": "cawst-bsf-manual-2009",
+      "locator": ""
+     },
+     "next_level_evidence": {
+      "answer": "Not rated under the WHO HWTS performance scheme in sources read; does not reliably reach zero E. coli alone.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "US$12-40 per filter (2009)",
+     "skills": "concrete work, sieving",
+     "materials": "cement, local sand and gravel, steel mould (shared)",
+     "energy": "none",
+     "repairability": "high",
+     "field_history": "established, widely deployed"
+    },
+    "licence_class": "open",
+    "safety_critical": true,
+    "project": "Biosand Filter - public open design manual (CAWST / Dr. Manz)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "water-ceramic-pot-filter",
+    "capability": "water-household-treatment",
+    "name": "Silver-treated ceramic pot filter (Potters for Peace type)",
+    "description": "Pressed clay and sawdust/rice-husk pot fired ~900 C, flow 1.5-3 L/h, ~64 mg silver per filter, in a food-grade receptacle with tap; small-factory production. AC build pack prepared 2026-12-01.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "18 factories surveyed by CMWG (2011); PotPress README separately cites 50+ factories in 30+ countries.",
+      "state": "SUPPORTED",
+      "source": "cmwg-2011",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "CMWG recommends testing 1% of filters at the factory and 0.1% in a laboratory against a 2-log target; surveyed factories tested 0.2-15%.",
+      "state": "SUPPORTED",
+      "source": "cmwg-2011",
+      "locator": "Ch. 10"
+     },
+     "failures_documented": {
+      "answer": "Average 12% factory failure rate (2-27%); breakage and slow flow are main reasons for disuse.",
+      "state": "SUPPORTED",
+      "source": "cmwg-2011",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "factory start-up US$1,000-30,000",
+     "skills": "pottery, kiln firing, QC",
+     "materials": "local clay, burn-out, silver",
+     "energy": "kiln fuel",
+     "field_history": "since 1981 (Guatemala), many countries"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Low-tech Lab - Ceramic water filter (open build wiki)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "water-potpress",
+    "capability": "water-household-treatment",
+    "name": "PotPress open hydraulic press for ceramic filters",
+    "description": "Parametric press, moulds and QC flow-test jig (CERN-OHL-S-2.0); TRL 3, paper proof of concept; US$1,060 value-engineering target vs US$3,000-3,500 commercial presses.",
+    "pathway": "experimental",
+    "role": "alternative",
+    "bootstrap_level": "B3",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Not built: TRL 3 (proof of concept on paper).",
+      "state": "SUPPORTED",
+      "source": "gh-potpress",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "~US$1,060 target",
+     "skills": "welding, foundry (moulds)",
+     "field_history": "none"
+    },
+    "licence_class": "share-alike",
+    "project": "PotPress - open-hardware press for silver-treated ceramic pot filters (GitHub)"
+   },
+   {
+    "code": "water-aguaclara-design",
+    "capability": "water-community-treatment",
+    "name": "AguaClara gravity-powered treatment plant design (aguaclara package)",
+    "description": "Python package for designing AguaClara plant components (CDC coagulant dosing, flocculator, sedimentor, filter, LFOM); no disinfection module. Installed and tested by the assistant 2026-12-01: 474 of 476 tests pass.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Package installs and designs a 40 L/s plant from the README example.",
+      "state": "SUPPORTED",
+      "source": "gh-aguaclara",
+      "locator": ""
+     },
+     "real_world_operation": {
+      "answer": "AguaClara Reach reports 26+ community plants (catalogue summary; not retrieved here).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "water-treatment engineering, Python",
+     "energy": "plants are gravity powered (per project)"
+    },
+    "licence_class": "open",
+    "safety_critical": true,
+    "project": "AguaClara - open-source Python water-treatment design package (GitHub)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "water-usepa-treatment-models",
+    "capability": "water-community-treatment",
+    "name": "USEPA Water Treatment Models (GAC, ion exchange)",
+    "description": "Python and R/Shiny models for granular and powdered activated carbon and ion exchange; draft status, not reviewed by EPA. Companion ETDOT repository archived (Jan 2026).",
+    "pathway": "other",
+    "role": "alternative",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "independently_verified": {
+      "answer": "'Draft' state, not reviewed or cleared by US EPA.",
+      "state": "SUPPORTED",
+      "source": "gh-usepa-wtm",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "USEPA Water Treatment Models"
+   },
+   {
+    "code": "water-watertap",
+    "capability": "water-community-treatment",
+    "name": "WaterTAP treatment process modelling",
+    "description": "NAWI water-treatment techno-economic modelling platform with a graphical flowsheet processor; actively maintained (Nov 2026).",
+    "pathway": "other",
+    "role": "alternative",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Maintained release with installers, tutorials and documentation.",
+      "state": "SUPPORTED",
+      "source": "gh-watertap",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "process engineering"
+    },
+    "licence_class": "unknown",
+    "project": "WaterTAP"
+   },
+   {
+    "code": "water-ahfc-cold-cistern",
+    "capability": "@cap:Safe water storage",
+    "name": "Cold-climate household rainwater cistern (NBI/UAF)",
+    "description": "Two-compartment 20-30 m3 year-round cistern (concrete, masonry, liner or GRP/PE), insulated with XPS, thermostatic heat tape (~10 W/m2 of tank, 2-4 W/m at intake), sensor in tank, winter filter bypass. AC build pack prepared 2026-12-01.",
+    "pathway": "practice",
+    "bootstrap_level": "B1-B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Norwegian Building Research Institute building-detail sheet (1978) adapted for Alaska (1989).",
+      "state": "SUPPORTED",
+      "source": "ahfc-cistern-manual",
+      "locator": ""
+     },
+     "maintenance_experience": {
+      "answer": "Annual cleaning; gutters spring and autumn; concrete tanks checked yearly.",
+      "state": "SUPPORTED",
+      "source": "cchrc-rainwater-bmp-2003",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "tank-size dependent (no figures)",
+     "skills": "concrete or tank installation, plumbing, electrical (heat tape)",
+     "energy": "heat tape in winter",
+     "field_history": "Norway and Alaska cold climates"
+    },
+    "licence_class": "unknown",
+    "project": "AHFC / NBI Water Cistern Construction Manual (sub-freezing, open government PDF)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "water-first-flush-68mm-print",
+    "capability": "@cap:Water source development",
+    "name": "3D-printed 68 mm first-flush diverter (MakerWorld)",
+    "description": "Float-ball first-flush chamber for 68 mm downpipes; print model only. MakerWorld not retrievable this session.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Unknown; no build or test documentation found.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Rainwater First Flush System (68 mm) - open 3D-printed diverter (MakerWorld)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "water-knowflow-meter",
+    "capability": "@cap:Water-quality testing",
+    "name": "KnowFlow open water-quality meter",
+    "description": "Arduino/ESP32 meter for temperature, pH, ORP, conductivity and dissolved oxygen with SD logging; DFRobot sells a starter kit. Does not measure faecal indicators, so it cannot verify the drinking-water threshold.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Commercial starter kit and an 8-week course.",
+      "state": "SUPPORTED",
+      "source": "gh-knowflow",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "DFRobot / Atlas Scientific sensors",
+     "skills": "Arduino"
+    },
+    "licence_class": "none",
+    "project": "KnowFlow",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "water-esp32-level-sensor",
+    "capability": "water-system-monitoring",
+    "name": "Solar ESP32 ultrasonic tank-level sensor",
+    "description": "ESP32-C3 with AJ-SR04M ultrasonic sensor, small solar panel and Li-ion cell, ESPHome to Home Assistant; one version reports 6 months of reliable outdoor operation.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "real_world_operation": {
+      "answer": "'Installed and tested for over 6 months'.",
+      "state": "SUPPORTED",
+      "source": "gh-techposts-level",
+      "locator": ""
+     },
+     "independently_reproduced": {
+      "answer": "Second independent repository with the same approach.",
+      "state": "SUPPORTED",
+      "source": "gh-kane-level",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low (hobby parts)",
+     "skills": "ESPHome",
+     "external_dependencies": "Home Assistant server"
+    },
+    "licence_class": "open",
+    "project": "ESP32 Water Level Sensor",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "irr-irrigation-unlimited",
+    "capability": "irrigation-control",
+    "name": "Irrigation Unlimited (Home Assistant integration)",
+    "description": "Home Assistant integration for multi-controller irrigation scheduling (sun events, crontab, sequences, volume); maintained (June 2026).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Released via HACS with full configuration documentation.",
+      "state": "SUPPORTED",
+      "source": "gh-irrigation-unlimited",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Irrigation Unlimited",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "irr-sip",
+    "capability": "irrigation-control",
+    "name": "SIP Sustainable Irrigation Platform",
+    "description": "Raspberry Pi Python irrigation controller with web UI, plugins, MQTT and relay boards; maintained (Nov 2026). No licence file at the repository root.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Mature project, version 5 on Python 3, tested on most Raspberry Pi models.",
+      "state": "SUPPORTED",
+      "source": "gh-sip",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "SIP (Sustainable Irrigation Platform)",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "water-cawst-biosand-v10",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "cawst-bsf-factsheet-2009",
+    "locator": "",
+    "basis": "measured_performance: Bacteria up to 96.5% (lab), 87.9-98.5% (field); protozoa >99.9% (lab); turbidity to <1 NTU."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-cawst-biosand-v10",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-ceramic-pot-filter",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "cmwg-2011",
+    "locator": "",
+    "basis": "built_repeatedly: 18 factories surveyed by CMWG (2011); PotPress README separately cites 50+ factories in 30+ countries."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-ceramic-pot-filter",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-potpress",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-potpress",
+    "locator": "",
+    "basis": "built: Not built: TRL 3 (proof of concept on paper)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-potpress",
+    "attribute": "bootstrap_level",
+    "value": "B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-aguaclara-design",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-aguaclara",
+    "locator": "",
+    "basis": "built: Package installs and designs a 40 L/s plant from the README example."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-aguaclara-design",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-usepa-treatment-models",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-usepa-wtm",
+    "locator": "",
+    "basis": "independently_verified: 'Draft' state, not reviewed or cleared by US EPA."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-usepa-treatment-models",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-watertap",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-watertap",
+    "locator": "",
+    "basis": "built: Maintained release with installers, tutorials and documentation."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-watertap",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-ahfc-cold-cistern",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "ahfc-cistern-manual",
+    "locator": "",
+    "basis": "built_repeatedly: Norwegian Building Research Institute building-detail sheet (1978) adapted for Alaska (1989)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-ahfc-cold-cistern",
+    "attribute": "bootstrap_level",
+    "value": "B1-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-first-flush-68mm-print",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-knowflow-meter",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-knowflow",
+    "locator": "",
+    "basis": "built_repeatedly: Commercial starter kit and an 8-week course."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-knowflow-meter",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-esp32-level-sensor",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-techposts-level",
+    "locator": "",
+    "basis": "real_world_operation: 'Installed and tested for over 6 months'."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "water-esp32-level-sensor",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "irr-irrigation-unlimited",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-irrigation-unlimited",
+    "locator": "",
+    "basis": "built: Released via HACS with full configuration documentation."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "irr-irrigation-unlimited",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "irr-sip",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-sip",
+    "locator": "",
+    "basis": "built: Mature project, version 5 on Python 3, tested on most Raspberry Pi models."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "irr-sip",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "Afridev / India Mark II public-domain handpumps (RWSN)": "already on the safe-water map (Water lifting) with a build pack",
+  "WasteWater (Modelica library)": "assessed in sanitation.json (excreta treatment)"
+ }
+}
