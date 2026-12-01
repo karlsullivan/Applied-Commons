@@ -726,6 +726,33 @@ def test_a_review_with_many_gaps_is_accepted():
     assert len(many.gaps) == 20 and many.gaps[-1].startswith("... and 11 more gaps")
 
 
+def test_any_long_text_in_a_build_pack_is_shortened_not_refused():
+    """2026-12: job 1061 was refused for three design file names over 300
+    characters."""
+    import research
+
+    design = research.validate_build("design", {"build": {"files": [
+        {"name": "n" * 536, "kind": "cad", "uri": "https://example.org/a.step",
+         "format": "STEP" * 20, "licence": "CERN-OHL-S-2.0"}]}})
+    [f] = design["files"]
+    assert len(f["name"]) == 300 and f["name"].endswith("…")
+    assert len(f["format"]) == 40
+    assert f["uri"] == "https://example.org/a.step"
+    assembly = research.validate_build("assembly", {"build": {"steps": [
+        {"step": "s" * 400, "detail": "d" * 3500, "safety": "x" * 1200}]}})
+    [step] = assembly["steps"]
+    assert (len(step["step"]), len(step["detail"]), len(step["safety"])) == (300, 3000, 1000)
+    bom = research.validate_build("bom", {"build": {"items": [
+        {"part": "p" * 400, "currency": "EUR", "spec": "s" * 2000}]}})
+    assert len(bom["items"][0]["part"]) == 300 and len(bom["items"][0]["spec"]) == 1500
+    # Links are never cut, and other checks still apply.
+    with pytest.raises(ValueError):
+        research.validate_build("design", {"build": {"files": [
+            {"name": "n", "uri": "https://example.org/" + "x" * 2100}]}})
+    with pytest.raises(ValueError):
+        research.validate_build("assembly", {"build": {"steps": [{"step": ""}]}})
+
+
 def fail_for_good(client, job_id, error="invalid result for build-pack: too long"):
     for _ in range(3):
         assert claim(client, APOLLO, ["build-pack"]).json()["job"]["id"] == job_id

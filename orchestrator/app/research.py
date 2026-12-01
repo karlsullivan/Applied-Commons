@@ -11,7 +11,8 @@ from __future__ import annotations
 
 import os
 import re
-from typing import Any, Literal
+from types import UnionType
+from typing import Any, Literal, Union, get_args, get_origin
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -458,6 +459,54 @@ SECTION_MODELS = {"bom": Bom, "design": Design, "assembly": Assembly,
                   "test": Verification}
 
 
+def _max_length(field) -> int | None:
+    for meta in field.metadata:
+        limit = getattr(meta, "max_length", None)
+        if isinstance(limit, int):
+            return limit
+    return None
+
+
+def _text_type(annotation) -> bool:
+    """str, or an optional str."""
+    return annotation is str or (get_origin(annotation) in (Union, UnionType)
+                                 and str in get_args(annotation))
+
+
+def _submodel(annotation):
+    """The model a field holds, directly or as list items."""
+    if isinstance(annotation, type) and issubclass(annotation, BaseModel):
+        return annotation
+    if get_origin(annotation) is list:
+        args = get_args(annotation)
+        if args and isinstance(args[0], type) and issubclass(args[0], BaseModel):
+            return args[0]
+    return None
+
+
+def clip_to_model(model, data: Any) -> Any:
+    """Shorten every over-long text field of ``data`` to ``model``'s limit
+    (2026-12-01: a design section was refused after hours of research for
+    three file names over 300 characters). Only text with a length limit is
+    clipped; links have no length limit here and are never cut, and list
+    lengths and every other check are left to the model."""
+    if not isinstance(data, dict):
+        return data
+    out = dict(data)
+    for name, field in model.model_fields.items():
+        value = out.get(name)
+        sub = _submodel(field.annotation)
+        if isinstance(value, str) and _text_type(field.annotation):
+            limit = _max_length(field)
+            if limit:
+                out[name] = clip_text(value, limit)
+        elif sub is not None and isinstance(value, list):
+            out[name] = [clip_to_model(sub, item) for item in value]
+        elif sub is not None and isinstance(value, dict):
+            out[name] = clip_to_model(sub, value)
+    return out
+
+
 def validate_build(section: str, output: dict) -> dict:
     """Validate one build pack section's result. Returns the content to
     store: the section body plus the gaps the worker reported (what the
@@ -474,6 +523,7 @@ def validate_build(section: str, output: dict) -> dict:
                                          else "design files")
             if note:
                 notes.append(note)
+    build = clip_to_model(SECTION_MODELS[section], build)
     body = SECTION_MODELS[section](**build).model_dump()
     gaps = build.get("gaps") or []
     if not isinstance(gaps, list):
