@@ -89,6 +89,24 @@ ENABLER_ATTENTION = 0.05
 ENABLER_DISCOVERY_PRIORITY = 0.65
 ENABLER_ASSESSMENT_PRIORITY = 0.75
 
+#: Standalone software is the lowest priority (maintainer decision
+#: 2026-12-10, AC Development Instruction Rev 2.0). Until projects carry a
+#: `form` field (M2), the three all-software categories stand in for it:
+#: their jobs are claimed SOFTWARE_PENALTY behind other work of the same
+#: priority, and their candidates are admitted without the enabler bump
+#: and SOFTWARE_PENALTY behind other candidates. Recorded scores are
+#: unchanged, and a maintainer priority still comes first.
+SOFTWARE_CATEGORIES = ("Computing and open data", "Mapping and geospatial",
+                       "Finance and payments")
+SOFTWARE_PENALTY = 0.2
+
+
+def admission_attention(track: str | None, category: str | None) -> float:
+    """What is added to a candidate's composite when ordering admissions."""
+    if category in SOFTWARE_CATEGORIES:
+        return -SOFTWARE_PENALTY
+    return ENABLER_ATTENTION if track == ENABLER else 0.0
+
 #: Climate groups a project works in year-round (policy section 2b), broad
 #: Koeppen groups. Cold-climate projects are a target in their own right
 #: (maintainer decision 2026-10-07), and the proving ground's seasons

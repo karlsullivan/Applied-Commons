@@ -1089,6 +1089,36 @@ def test_enablers_get_a_slight_admission_bump(client, monkeypatch):
     assert sql("SELECT name FROM projects WHERE status = 'active'") == [("Solar Water Pump",)]
 
 
+def test_software_categories_are_claimed_and_admitted_last(client):
+    import research
+    computing = category_id("Computing and open data")
+    soft = project(client, code="SOFT-1")
+    hard = project(client, code="HARD-1")
+    sql("UPDATE projects SET category_id = %s WHERE id = %s", computing, soft)
+    sql("UPDATE projects SET category_id = %s WHERE id = %s", category_id(), hard)
+    soft_job = job(client, "literature-collection", soft)
+    hard_job = job(client, "literature-collection", hard)
+    [(by_category,)] = sql(
+        "INSERT INTO jobs (job_type, worker, priority, input) "
+        "VALUES ('literature-collection', 'unassigned', 0.5, %s) RETURNING id",
+        json.dumps({"category_id": category_id("Finance and payments")}))
+    # The software jobs are older and a little higher, but still go last.
+    sql("UPDATE jobs SET priority = 0.6, created_at = NOW() - INTERVAL '1 day' "
+        "WHERE id IN (%s, %s)", soft_job, by_category)
+    sql("UPDATE jobs SET priority = 0.5 WHERE id = %s", hard_job)
+    order = [claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"]
+             for _ in range(3)]
+    assert order[0] == hard_job and set(order[1:]) == {soft_job, by_category}
+    # A maintainer priority still comes first.
+    sql("UPDATE jobs SET status = 'queued', worker = 'unassigned'")
+    sql("UPDATE projects SET priority = TRUE WHERE id = %s", soft)
+    assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == soft_job
+    # Admission: no enabler bump, and behind other candidates.
+    assert research.admission_attention("enabler", "Mapping and geospatial") < 0
+    assert research.admission_attention("enabler", "Energy") == research.ENABLER_ATTENTION
+    assert research.admission_attention(None, "Water") == 0.0
+
+
 def test_the_briefly_deployed_sensing_category_is_removed(client):
     sql("INSERT INTO need_categories (name, scope, track) "
         "VALUES ('Sensing and monitoring', 'x', 'enabler')")

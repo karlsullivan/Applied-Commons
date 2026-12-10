@@ -865,7 +865,7 @@ def _admit(cur) -> list:
     cur.execute(
         """
         SELECT DISTINCT ON (p.id) p.id, p.name, p.source_uris, a.composite,
-               a.scores, a.requirements, a.rationale, c.track,
+               a.scores, a.requirements, a.rationale, c.track, c.name AS category,
                (SELECT count(*) FROM evidence e WHERE e.project_id = p.id) AS evidence_rows
         FROM projects p JOIN assessments a ON a.project_id = p.id
         LEFT JOIN need_categories c ON c.id = p.category_id
@@ -880,10 +880,11 @@ def _admit(cur) -> list:
         and research.admission_case_made(row["requirements"])
         and len(row["source_uris"]) + row["evidence_rows"] >= research.ADMIT_MIN_SOURCES
     ]
-    # Enablers get a slight attention bump in the order (section 2a).
+    # Enablers get a slight attention bump in the order (section 2a);
+    # the all-software categories go behind instead (section 4m).
     eligible.sort(key=lambda r: (
-        -(r["composite"] + (research.ENABLER_ATTENTION
-                            if r["track"] == research.ENABLER else 0)), r["id"]))
+        -(r["composite"] + research.admission_attention(r["track"], r["category"])),
+        r["id"]))
     admitted = []
     for row in eligible[:slots]:
         cur.execute("UPDATE projects SET status = 'active' WHERE id = %s", (row["id"],))
@@ -3596,8 +3597,16 @@ def claim_job(item: JobClaim):
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 * %s, %s
                         ) + CASE WHEN input ? 'maintainer_focus'
                                    OR project_id IN (SELECT id FROM projects WHERE priority)
-                                 THEN 1 ELSE 0 END DESC,
-                        created_at ASC
+                                 THEN 1 ELSE 0 END
+                        - CASE WHEN project_id IN (
+                                       SELECT p.id FROM projects p
+                                       JOIN need_categories c ON c.id = p.category_id
+                                       WHERE c.name = ANY(%s))
+                                   OR input->>'category_id' IN (
+                                       SELECT id::text FROM need_categories
+                                       WHERE name = ANY(%s))
+                                 THEN %s ELSE 0 END DESC,
+                        created_at ASC, id ASC
                     FOR UPDATE SKIP LOCKED
                     LIMIT 1
                 )
@@ -3619,6 +3628,9 @@ def claim_job(item: JobClaim):
                     sorted(_paused_job_types()),
                     AGING_PER_DAY,
                     AGING_MAX,
+                    list(research.SOFTWARE_CATEGORIES),
+                    list(research.SOFTWARE_CATEGORIES),
+                    research.SOFTWARE_PENALTY,
                     item.worker,
                 ),
             )
