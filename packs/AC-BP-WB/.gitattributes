@@ -1,0 +1,3 @@
+# Pack files are hashed in each manifest: keep them byte-identical on every platform.
+* text=auto eol=lf
+*.stl text eol=lf
