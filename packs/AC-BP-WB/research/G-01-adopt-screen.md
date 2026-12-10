@@ -21,7 +21,7 @@ common timber, low cost).
 
 | # | Design | Licence | Documentation | Verdict |
 |---|---|---|---|---|
-| 1 | Practical Action, "Woodworking bench" technical brief (KnO-100338), with a wedge-and-mallet carpentry vice | **Unconfirmed.** The brief carries no licence line. The Open Hardware Observatory lists it as CC BY-SA 4.0, and Practical Action's infohub entry is reported as CC BY; neither page could be read (connection refused, HTTP 403). | Cutting list, assembly steps and six figures; drawings not fully dimensioned; no strength figures or tests. | **Adapt candidate**, pending licence confirmation. |
+| 1 | Ron Dennis, "A Woodworking Bench", Practical Action technical brief KnO-100338 (2006), with a wedge-and-mallet carpentry vice | **CC BY** (version not stated). Read by the maintainer on Practical Action's infohub item on 2026-12-10. The brief itself carries no licence line, and the Open Hardware Observatory lists it as CC BY-SA 4.0; the publisher's page governs. | Cutting list, assembly steps and six figures; drawings not fully dimensioned; no strength figures or tests. | **Adapt** (the vice); its frame is not adopted. |
 | 2 | OpenWorkbench, Peter van der Walt (Hackaday.io project 180459): two benches from two plywood sheets | **Not stated**, so all rights reserved by default. | DXF cut list, SketchUp model, sheet layouts; no BOM, finished dimensions or calculations. | Excluded (no licence). |
 | 3 | CNC Maker Bench, Anna Kaziunas France (Make:) | CC BY-NC-SA 4.0 (reported in search results). | CNC-cut plywood. | Reference only: non-commercial, and it needs a CNC. |
 | 4 | L'Atelier Paysan farm-tool plans | Creative Commons with a non-commercial clause (reported by several sources; the OSE wiki flags it as NC). | No workbench found among the plans. | Not applicable. |
@@ -43,17 +43,18 @@ from the parts list).
 No design passes all three adopt tests, so **invent stays the decision** for
 the frame. G-01 is closed as screened, with one follow-up:
 
-- **For revision B: add a wedge vice adapted from the Practical Action brief,
-  if its licence is confirmed open.** It is the one feature the Practical
-  Action bench has that ours lacks: work holding without bought vice
-  hardware. It would be re-engineered to our frame (rail positions, screw
-  patterns) and checked like the rest of the pack.
-- Licence check needed first: read the licence on the Practical Action infohub
-  item or the OHO page, or ask Practical Action. A CC BY source can be built on
-  with attribution. A CC BY-SA 4.0 source suits our CC BY-SA documents, but
-  combining it with the CERN-OHL-S hardware files needs a compatibility check
-  before any of it is copied; the alternative is to design our own wedge vice
-  from the general idea, citing the brief as prior art.
+- **For revision B: add a wedge vice adapted from the Practical Action
+  brief.** It is the one feature the Practical Action bench has that ours
+  lacks: work holding without bought vice hardware. It would be
+  re-engineered to our frame (rail positions, screw patterns) and checked
+  like the rest of the pack.
+- Licence: CC BY allows adaptation under our licences (CERN-OHL-S for the
+  design, CC BY-SA for the documents) with attribution. Revision B's
+  `ATTRIBUTION.md` must credit: "Wedge vice adapted from Ron Dennis, 'A
+  Woodworking Bench', Practical Action technical brief, 2006,
+  http://hdl.handle.net/11283/311822, licensed CC BY; changed by Applied
+  Commons." Its `sources/sources.md` cites the brief, and `selection.md`
+  records the route as adapt for the vice and invent for the frame.
 
 ## Sources (read 2026-12-10)
 
@@ -62,8 +63,10 @@ the frame. G-01 is closed as screened, with one follow-up:
   https://samplecontents.library.ph/en-practical_action/Manufacturing,%20handicraft,%20process%20industries/Wood%20and%20bamboo/KnO-100338_Woodworking%20bench/page1.html
 - Open Hardware Observatory listing (not reachable on 2026-12-10; licence as
   reported in search results): https://en.oho.wiki/wiki/Woodworking_bench_with_carpentry_vice
-- Practical Action infohub item (HTTP 403 on 2026-12-10):
-  https://infohub.practicalaction.org/items/5bb5591a-336e-428d-a09e-1cd297c3fedb
+- Practical Action infohub item, giving author, date and licence (refused
+  automated fetching on 2026-12-10; read by the maintainer in a browser the
+  same day): https://infohub.practicalaction.org/items/5bb5591a-336e-428d-a09e-1cd297c3fedb,
+  handle http://hdl.handle.net/11283/311822
 - OpenWorkbench: https://hackaday.io/project/180459-openworkbench
 - CNC Maker Bench: https://makezine.com/projects/cnc-maker-bench
 - L'Atelier Paysan on the OSE wiki: https://wiki.opensourceecology.org/wiki/Atelier_Paysan
