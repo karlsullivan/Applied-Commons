@@ -9,6 +9,7 @@ import audit
 import graph
 import library
 import modular
+import packs
 import research
 
 import psycopg
@@ -651,7 +652,7 @@ def _paused_job_types() -> frozenset:
 #: 2026-12-10): most failures are malformed results, which a later sample
 #: can get right, and a failed unit is otherwise never retried.
 RETRY_TYPES = (modular.VERIFY, modular.REVIEW, graph.REVIEW, research.SAFETY,
-               research.REVIEW)
+               research.REVIEW, packs.REVIEW)
 RETRY_AFTER_HOURS = 12
 #: Only failures from the last RETRY_WINDOW_DAYS: older ones were often
 #: failed on purpose (a merged project) or concern records since changed.
@@ -3273,6 +3274,40 @@ def graph_reviews(limit: int = 100):
             return cur.fetchall()
 
 
+@app.post("/packs/reviews/requests")
+def request_pack_review(item: packs.ReviewRequest):
+    """Queue an independent review of one engineering pack revision (Rev 2,
+    section 8). The maintainer sends the pack's text files and its check
+    report; the same manifest is reviewed once (send a changed pack, with
+    its new manifest hash, for a new review)."""
+    key = packs.unit_key(item)
+    with db() as conn:
+        with conn.cursor() as cur:
+            job = _enqueue(cur, unit_key=key, job_type=packs.REVIEW,
+                           priority=packs.REVIEW_PRIORITY, payload=packs.review_input(item))
+            if job is None:
+                cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
+                            "WHERE unit_key = %s", (key,))
+                existing = cur.fetchone()
+                if existing is None:
+                    raise HTTPException(status_code=409, detail="pack-review jobs are paused")
+                return {"queued": False, "job": existing}
+        conn.commit()
+    return {"queued": True, "job": job}
+
+
+@app.get("/packs/reviews")
+def pack_reviews(pack_id: str | None = None, revision: str | None = None, limit: int = 50):
+    """Independent reviews of engineering pack revisions, newest first."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT * FROM pack_reviews WHERE (%s::text IS NULL OR pack_id = %s) "
+                "AND (%s::text IS NULL OR revision = %s) ORDER BY created_at DESC, id DESC LIMIT %s",
+                (pack_id, pack_id, revision, revision, max(1, min(limit, 200))))
+            return cur.fetchall()
+
+
 def _review_graph(cur, budget: int) -> list:
     """A graph-review job for each safety-critical or medical candidate
     without a review of its current revision (section 4k)."""
@@ -3691,6 +3726,8 @@ def complete_job(job_id: int, item: JobComplete):
                         if job_type == graph.REVIEW else None)
         library_research = (library.ResearchResult(**item.output)
                             if job_type == library.RESEARCH else None)
+        pack_review = (packs.PackReviewResult(**item.output)
+                       if job_type == packs.REVIEW else None)
         if assessment is not None:
             # Only an enabler lists the needs it serves (section 2a).
             assessment.serves = list(dict.fromkeys(
@@ -3795,6 +3832,8 @@ def complete_job(job_id: int, item: JobComplete):
                                          str(item.output.get("summary") or ""))
                 elif graph_review is not None:
                     extra = graph.store_review(cur, result, graph_review)
+                elif pack_review is not None:
+                    extra = packs.store_review(cur, result, pack_review)
                 elif library_research is not None:
                     task_key = ((result["input"] or {}).get("task") or {}).get("key", "")
                     extra = {"library_research": library.store_research(
