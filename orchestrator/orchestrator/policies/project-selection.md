@@ -271,6 +271,22 @@ The import proposes links to catalogue projects (same source, or same site and n
 
 AC works across the library as well as the needs (maintainer decision 2026-10-25). The monthly catalogue audit sees the library (its local systems' equipment by scope, the coverage of its proposed capabilities, its external dependencies and open tasks) as a list of proposals that can point to gaps. Module synthesis sees the library's shared modules and external dependencies for its domain, to reconcile rather than copy: their interfaces are not treated as specified. Each design in the design-audit backlog enters the catalogue as a maintainer priority and is linked to its design, so the catalogue pipeline captures its revision, licence, bill of materials and design files, and the design's page shows what the catalogue holds. Library-research jobs work the other open tasks (design audits of designs not in the catalogue, licence reviews, capability reconciliation, module interfaces, discovery leads, enterprise evidence and supply data), at most ten a month, taken in turn across kinds, at a low priority. A person or an assistant session can record the same research by hand. Research records sourced claims about a record, each with its evidence state; a claim without a source is kept as INFERRED. It verifies no record and closes no task: a person does that.
 
+4m. The Rev 2.0 focus
+
+The maintainer adopted the Applied Commons Development Instruction Rev 2.0 on 2026-12-10. A build pack becomes a revision-controlled engineering package, its guardrails are enforced in code, physical work comes first, and the work runs in milestones: M1 audit and containment, M2 a first engineering package with its release gate, and later milestones up to field trials at the proving ground. While Rev 2 is introduced:
+
+Containment (level 2). Build packs and modules are labelled drafts and are not build-ready. The public site publishes only the packs and modules of its 8 December 2026 build (Apollo's containment allowlist). Research continues.
+
+Paused job types. Module synthesis, old-format build packs, and candidate discovery and assessment are neither enqueued nor claimed (PAUSED_JOB_TYPES overrides the list); a job created with maintainer_focus is still claimed. Queued jobs of these types wait. A review or verification job that failed in the last 14 days gets one more round 12 hours after failing.
+
+The M2 slice is the timber workbench, AC-BP-WB, the first engineering package (packs/AC-BP-WB). An assistant drafts it, and a pack-review job reviews each revision independently; the run that made a revision does not review it.
+
+Software last. Standalone software is the lowest priority, and robotics stays in. Until projects carry a form field (physical, software or hybrid, planned for M2), the three all-software categories (Computing and open data, Mapping and geospatial, Finance and payments) stand in for it: their jobs are claimed 0.2 behind other work of the same priority, and their candidates are admitted without the enabler bump and 0.2 behind other candidates. Recorded scores are unchanged, and a maintainer priority still comes first.
+
+Parked priorities. The go/no-go review parked several of the maintainer's physical priorities (among them Maslow4 CNC, PAROL6, the OSE Power Cube and the poultry houses), because public material was not enough for a complete pack. Under Rev 2 that gap is the engineering work itself. They stay parked until the M2 gate exists, that is until the workbench package passes its independent review, and are then re-opened as engineering tasks through that gate.
+
+Research claims stay public. Project findings and library research claims stay on the public site, labelled as research claims, not verification. This departs on purpose from Rev 2's default of keeping research output internal: containment covers what someone might build from (packs and modules), and the claims are sourced.
+
 5. Focus and project limits
 
 The portfolio runs projects in parallel, limited by available compute (section 9):
@@ -424,3 +440,7 @@ The public website moves from a wiki-style presentation to a needs-led engineeri
 The production library (section 4l): Applied Commons aims to decentralise and reinvent the means of production, starting with a small community farm and workshop connected to regional specialist producers. Applied Commons Production Library v0.4 is staged beside the canonical records, idempotently and without overwriting reviewed records; its capabilities and systems are proposals until reconciled. The public site opens the library on its eight local service systems, while Maslow needs stay the primary navigation.
 
 AC works across the production library too (section 4l): the catalogue audit and module synthesis see it, the design-audit backlog enters the catalogue as maintainer priorities, and library-research jobs work its open tasks, at most ten a month. The maintainer may also use assistant sessions to record research by hand.
+
+2026-12-10:
+
+Applied Commons adopts the Development Instruction Rev 2.0 (section 4m), with containment at level 2, robotics kept in, and standalone software as the lowest priority. The M2 slice is the timber workbench. Four job types are paused for the Rev 2 focus. The all-software categories go behind other work until projects carry a form field. The parked physical priorities wait for the M2 gate. Research claims stay public and labelled. The November 2026 roadmap is rejected: Rev 2's milestones replace it. The October 2026 audit gaps are rejected as superseded by the November audit.
