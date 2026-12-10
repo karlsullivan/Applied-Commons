@@ -27,6 +27,7 @@ NUC = "nuc-worker-01"
 def client():
     os.environ["DATABASE_URL"] = DB_URL
     os.environ.pop("JOB_TYPE_OWNERS", None)
+    os.environ["PAUSED_JOB_TYPES"] = ""  # the Rev 2 pause has its own tests
     with psycopg.connect(DB_URL) as conn:
         conn.execute((ROOT / "database" / "schema.sql").read_text())
         for migration in sorted((ROOT / "database" / "migrations").glob("*.sql")):
@@ -45,7 +46,7 @@ def clean(client):
             "TRUNCATE jobs, findings, evidence, questions, projects, sites, modules, "
             "systems, standards, roadmaps, graph_updates, graph_sources, needs, "
             "capabilities, graph_assessments, design_preservation, library_imports, "
-            "library_records, library_tasks, library_research RESTART IDENTITY CASCADE"
+            "library_records, library_tasks, library_research, pack_reviews RESTART IDENTITY CASCADE"
         )
         conn.execute("UPDATE need_categories SET solved_at = NULL, solved_note = NULL")
     yield
@@ -3009,3 +3010,138 @@ def test_withdrawn_candidates_go_and_decided_links_stay(client):
     sql("UPDATE projects SET source_uris = '[]'::jsonb")
     client.post("/library/import", json=lib_package())
     assert sql("SELECT status FROM library_links WHERE id = %s", link_id) == [("rejected",)]
+
+
+# ---------------------------------------------------------------------------
+# Rev 2.0 focus: paused job types, and a second round for failed reviews
+# ---------------------------------------------------------------------------
+
+
+def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
+    import main
+    monkeypatch.delenv("PAUSED_JOB_TYPES")
+    assert set(discover(client)["paused"]) == {"module-synthesis", "build-pack",
+                                               "candidate-discovery", "candidate-assessment"}
+    with psycopg.connect(DB_URL) as conn, conn.cursor() as cur:
+        assert main._enqueue(cur, unit_key="p:1", job_type="build-pack",
+                             priority=0.5, payload={}) is None
+        assert main._enqueue(cur, unit_key="p:2", job_type="graph-review",
+                             priority=0.5, payload={}) is not None
+    pid = project(client)
+    # A queued job of a paused type waits; a maintainer-focus job is claimed.
+    waiting = job(client, "build-pack", pid)
+    focus = job(client, "build-pack", pid)
+    sql("UPDATE jobs SET input = input || '{\"maintainer_focus\": true}' WHERE id = %s", focus)
+    assert claim(client, APOLLO, ["build-pack"]).json()["job"]["id"] == focus
+    assert claim(client, APOLLO, ["build-pack"]).json()["job"] is None
+    # An empty override resumes everything.
+    monkeypatch.setenv("PAUSED_JOB_TYPES", "")
+    assert claim(client, APOLLO, ["build-pack"]).json()["job"]["id"] == waiting
+    assert discover(client)["paused"] == []
+
+
+def test_a_failed_review_gets_one_second_round(client):
+    pid = project(client)
+    old = job(client, "graph-review", pid)
+    recent = job(client, "graph-review", pid)
+    other = job(client, "literature-collection", pid)
+    ancient = job(client, "graph-review", pid)
+    for jid, hours in ((old, 13), (recent, 1), (other, 13), (ancient, 15 * 24)):
+        sql("UPDATE jobs SET status = 'failed', attempts = 3, error = 'unusable result', "
+            "completed_at = NOW() - make_interval(hours => %s) WHERE id = %s", hours, jid)
+    retried = discover(client)["retried"]
+    assert [r["id"] for r in retried] == [old]
+    [(status, attempts, error, rnd)] = sql(
+        "SELECT status, attempts, error, input->>'retry_round' FROM jobs WHERE id = %s", old)
+    assert (status, attempts, rnd) == ("queued", 0, "1") and "unusable result" in error
+    assert claim(client, APOLLO, ["graph-review"]).json()["job"]["id"] == old
+    # Only one second round.
+    sql("UPDATE jobs SET status = 'failed', completed_at = NOW() - INTERVAL '13 hours' "
+        "WHERE id = %s", old)
+    assert discover(client)["retried"] == []
+
+
+def test_a_failed_verification_of_a_changed_spec_is_not_retried(client):
+    import hashlib
+    r = client.post("/standards", json=STANDARD)
+    assert r.status_code == 201, r.text
+    sid = r.json()["id"]
+    pid = project(client)
+    [(spec,)] = sql("SELECT spec FROM standards WHERE id = %s", sid)
+    current = hashlib.sha256(spec.encode()).hexdigest()[:16]
+    same = job(client, "standard-verification", pid)
+    stale = job(client, "standard-verification", pid)
+    for jid, digest in ((same, current), (stale, "0" * 16)):
+        sql("UPDATE jobs SET status = 'failed', attempts = 3, "
+            "completed_at = NOW() - INTERVAL '13 hours', "
+            "input = jsonb_build_object('standard_id', %s::int, 'spec_hash', %s::text) "
+            "WHERE id = %s", sid, digest, jid)
+    assert [r["id"] for r in discover(client)["retried"]] == [same]
+
+
+# ---------------------------------------------------------------------------
+# Independent review of engineering pack revisions (Rev 2, section 8)
+# ---------------------------------------------------------------------------
+
+
+def pack_request(**overrides):
+    req = {"pack_id": "AC-BP-WB", "revision": "A", "title": "Timber workbench",
+           "manifest_sha256": "a" * 64, "commit": "5b038a1", "location": "packs/AC-BP-WB/A",
+           "requested_by": "maintainer, drafted by Claude Code (claude-opus-5-5)",
+           "files": {"manifest.json": "{}", "materials/bom.csv": "line,item\n1,T45x95\n",
+                     "engineering/calculations/results.md": "# Results"},
+           "check_report": "PASS: 21 of 21 checks pass",
+           "focus": ["the tipping calculation"]}
+    req.update(overrides)
+    return req
+
+
+def pack_review_out(recommendation, *findings):
+    return {"summary": "s", "review": {
+        "recommendation": recommendation, "summary": "Re-did the arithmetic and read every file.",
+        "findings": list(findings), "checked": ["calculations"], "unchecked": ["prices"]}}
+
+
+def test_a_pack_review_is_queued_once_per_manifest_and_stored(client):
+    r = client.post("/packs/reviews/requests", json=pack_request())
+    assert r.status_code == 200, r.text
+    assert r.json()["queued"] is True
+    again = client.post("/packs/reviews/requests", json=pack_request()).json()
+    assert again["queued"] is False and again["job"]["id"] == r.json()["job"]["id"]
+    changed = client.post("/packs/reviews/requests", json=pack_request(manifest_sha256="b" * 64))
+    assert changed.json()["queued"] is True
+
+    job, done = run_job(client, "pack-review", pack_review_out("revise", {
+        "area": "Calculations", "severity": "major", "file": "engineering/calculations/calc.py",
+        "location": "TIP-WIDTH", "issue": "Ballast case ignores the edge load.",
+        "suggestion": "Include it.", "source_url": "not a url"}, {
+        "area": "unknown-area", "severity": "catastrophic", "issue": "Something else."}))
+    assert done.status_code == 200, done.text
+    assert done.json()["pack_review"] == {"id": 1, "recommendation": "revise",
+                                          "findings": {"major": 1, "note": 1}}
+    assert job["input"]["files"]["materials/bom.csv"].startswith("line,item")
+    assert "independent check" in job["input"]["instructions"]
+    assert "the tipping calculation" in job["input"]["instructions"]
+    stored = client.get("/packs/reviews", params={"pack_id": "AC-BP-WB"}).json()
+    assert len(stored) == 1
+    assert stored[0]["manifest_sha256"] == "a" * 64
+    assert stored[0]["findings"][0]["area"] == "calculations"
+    assert stored[0]["findings"][0]["source_url"] is None
+    assert stored[0]["findings"][1]["area"] == "other"
+    assert stored[0]["findings"][1]["severity"] == "note"
+    assert stored[0]["reviewer"].startswith("ac-research worker (pack-review job")
+
+
+def test_a_pack_review_needs_a_valid_request_and_recommendation(client):
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(pack_id="workbench")).status_code == 422
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(files={"../etc/passwd": "x"})).status_code == 422
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(files={"README.md": "x"})).status_code == 422
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(files={"manifest.json": "x" * 160_001})).status_code == 422
+    client.post("/packs/reviews/requests", json=pack_request())
+    _, r = run_job(client, "pack-review", pack_review_out("ship it"))
+    assert r.status_code == 422
+    assert client.get("/packs/reviews").json() == []

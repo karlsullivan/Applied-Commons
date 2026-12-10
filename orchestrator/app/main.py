@@ -9,6 +9,7 @@ import audit
 import graph
 import library
 import modular
+import packs
 import research
 
 import psycopg
@@ -630,8 +631,67 @@ def set_question_status(question_id: int, item: QuestionStatus):
 # Backlog discovery
 # ---------------------------------------------------------------------------
 
+def _paused_job_types() -> frozenset:
+    """Job types that are neither enqueued nor claimed (maintainer decision
+    2026-12-10, Rev 2.0 focus): module synthesis, old-format build packs and
+    candidate discovery and assessment make material that containment holds
+    back or that the Rev 2 engineering-package format will redo, so worker
+    time goes to verification, review and the Rev 2 pilot instead. Queued
+    jobs of these types wait; a job created with maintainer_focus in its
+    input is still claimed. PAUSED_JOB_TYPES (comma-separated, may be empty)
+    overrides the default."""
+    env = os.environ.get("PAUSED_JOB_TYPES")
+    if env is not None:
+        return frozenset(t.strip() for t in env.split(",") if t.strip())
+    return frozenset({modular.MODULES, research.BUILD_PACK,
+                      research.DISCOVERY, research.ASSESSMENT})
+
+
+#: A failed job of these types is queued once more for a second round of
+#: attempts, RETRY_AFTER_HOURS after it failed (maintainer decision
+#: 2026-12-10): most failures are malformed results, which a later sample
+#: can get right, and a failed unit is otherwise never retried.
+RETRY_TYPES = (modular.VERIFY, modular.REVIEW, graph.REVIEW, research.SAFETY,
+               research.REVIEW, packs.REVIEW)
+RETRY_AFTER_HOURS = 12
+#: Only failures from the last RETRY_WINDOW_DAYS: older ones were often
+#: failed on purpose (a merged project) or concern records since changed.
+RETRY_WINDOW_DAYS = 14
+
+
+def _retry_failed(cur) -> list:
+    """Queue each failed job of RETRY_TYPES that failed between
+    RETRY_AFTER_HOURS and RETRY_WINDOW_DAYS ago once more, unless it is a
+    standard verification whose standard has changed since (a new job
+    verifies the new spec)."""
+    cur.execute(
+        """
+        UPDATE jobs
+        SET status = 'queued', worker = 'unassigned', attempts = 0,
+            lease_until = NULL, completed_at = NULL,
+            error = 'second round; first round ended: ' || COALESCE(error, ''),
+            input = COALESCE(input, '{}'::jsonb) || '{"retry_round": 1}'::jsonb
+        WHERE status = 'failed'
+          AND job_type = ANY(%s)
+          AND completed_at < NOW() - make_interval(hours => %s)
+          AND completed_at > NOW() - make_interval(days => %s)
+          AND COALESCE((input->>'retry_round')::int, 0) < 1
+          AND NOT (
+                job_type = %s
+                AND (input->>'spec_hash') IS DISTINCT FROM (
+                    SELECT left(encode(sha256(convert_to(spec, 'UTF8')), 'hex'), 16)
+                    FROM standards WHERE id = (input->>'standard_id')::int))
+        RETURNING id, job_type, unit_key, priority
+        """,
+        (list(RETRY_TYPES), RETRY_AFTER_HOURS, RETRY_WINDOW_DAYS, modular.VERIFY),
+    )
+    return cur.fetchall()
+
+
 def _enqueue(cur, *, unit_key, job_type, priority, payload,
              project_id=None, question_id=None):
+    if job_type in _paused_job_types():
+        return None
     cur.execute(
         """
         INSERT INTO jobs (project_id, question_id, job_type, worker, priority, input, unit_key)
@@ -1164,7 +1224,11 @@ def discover_backlog(item: BacklogDiscover):
        design-audit backlog enters the catalogue as a maintainer priority,
        linked to its design (section 4l);
     15. library research: library-research jobs on open library tasks,
-       at most library.MONTHLY_QUOTA a month (section 4l).
+       at most library.MONTHLY_QUOTA a month (section 4l);
+    16. retries: a failed review or verification job gets one second
+       round of attempts, RETRY_AFTER_HOURS after it failed.
+
+    Job types in _paused_job_types() are not enqueued (Rev 2.0 focus).
 
     Every job carries a stable unit key, so repeated runs never enqueue the
     same unit twice; completed or failed units are not re-enqueued. Topics
@@ -1190,6 +1254,7 @@ def discover_backlog(item: BacklogDiscover):
             graph_reviews = _review_graph(cur, item.limit)
             library_backlog = _library_backlog(cur)
             library_jobs = _research_library(cur, item.limit)
+            retried = _retry_failed(cur)
         conn.commit()
     return {
         "steered": steered,
@@ -1210,6 +1275,8 @@ def discover_backlog(item: BacklogDiscover):
         "graph_reviews": graph_reviews,
         "library_backlog": library_backlog,
         "library_research": library_jobs,
+        "retried": retried,
+        "paused": sorted(_paused_job_types()),
     }
 
 
@@ -3207,6 +3274,40 @@ def graph_reviews(limit: int = 100):
             return cur.fetchall()
 
 
+@app.post("/packs/reviews/requests")
+def request_pack_review(item: packs.ReviewRequest):
+    """Queue an independent review of one engineering pack revision (Rev 2,
+    section 8). The maintainer sends the pack's text files and its check
+    report; the same manifest is reviewed once (send a changed pack, with
+    its new manifest hash, for a new review)."""
+    key = packs.unit_key(item)
+    with db() as conn:
+        with conn.cursor() as cur:
+            job = _enqueue(cur, unit_key=key, job_type=packs.REVIEW,
+                           priority=packs.REVIEW_PRIORITY, payload=packs.review_input(item))
+            if job is None:
+                cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
+                            "WHERE unit_key = %s", (key,))
+                existing = cur.fetchone()
+                if existing is None:
+                    raise HTTPException(status_code=409, detail="pack-review jobs are paused")
+                return {"queued": False, "job": existing}
+        conn.commit()
+    return {"queued": True, "job": job}
+
+
+@app.get("/packs/reviews")
+def pack_reviews(pack_id: str | None = None, revision: str | None = None, limit: int = 50):
+    """Independent reviews of engineering pack revisions, newest first."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT * FROM pack_reviews WHERE (%s::text IS NULL OR pack_id = %s) "
+                "AND (%s::text IS NULL OR revision = %s) ORDER BY created_at DESC, id DESC LIMIT %s",
+                (pack_id, pack_id, revision, revision, max(1, min(limit, 200))))
+            return cur.fetchall()
+
+
 def _review_graph(cur, budget: int) -> list:
     """A graph-review job for each safety-critical or medical candidate
     without a review of its current revision (section 4k)."""
@@ -3479,6 +3580,10 @@ def claim_job(item: JobClaim):
                                     worker = 'unassigned'
                                     OR worker = %s
                                 )
+                                AND (
+                                    NOT (job_type = ANY(%s))
+                                    OR input ? 'maintainer_focus'
+                                )
                             )
                             OR
                             (
@@ -3511,6 +3616,7 @@ def claim_job(item: JobClaim):
                 (
                     item.job_types,
                     item.worker,
+                    sorted(_paused_job_types()),
                     AGING_PER_DAY,
                     AGING_MAX,
                     item.worker,
@@ -3620,6 +3726,8 @@ def complete_job(job_id: int, item: JobComplete):
                         if job_type == graph.REVIEW else None)
         library_research = (library.ResearchResult(**item.output)
                             if job_type == library.RESEARCH else None)
+        pack_review = (packs.PackReviewResult(**item.output)
+                       if job_type == packs.REVIEW else None)
         if assessment is not None:
             # Only an enabler lists the needs it serves (section 2a).
             assessment.serves = list(dict.fromkeys(
@@ -3724,6 +3832,8 @@ def complete_job(job_id: int, item: JobComplete):
                                          str(item.output.get("summary") or ""))
                 elif graph_review is not None:
                     extra = graph.store_review(cur, result, graph_review)
+                elif pack_review is not None:
+                    extra = packs.store_review(cur, result, pack_review)
                 elif library_research is not None:
                     task_key = ((result["input"] or {}).get("task") or {}).get("key", "")
                     extra = {"library_research": library.store_research(
