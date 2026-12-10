@@ -630,8 +630,67 @@ def set_question_status(question_id: int, item: QuestionStatus):
 # Backlog discovery
 # ---------------------------------------------------------------------------
 
+def _paused_job_types() -> frozenset:
+    """Job types that are neither enqueued nor claimed (maintainer decision
+    2026-12-10, Rev 2.0 focus): module synthesis, old-format build packs and
+    candidate discovery and assessment make material that containment holds
+    back or that the Rev 2 engineering-package format will redo, so worker
+    time goes to verification, review and the Rev 2 pilot instead. Queued
+    jobs of these types wait; a job created with maintainer_focus in its
+    input is still claimed. PAUSED_JOB_TYPES (comma-separated, may be empty)
+    overrides the default."""
+    env = os.environ.get("PAUSED_JOB_TYPES")
+    if env is not None:
+        return frozenset(t.strip() for t in env.split(",") if t.strip())
+    return frozenset({modular.MODULES, research.BUILD_PACK,
+                      research.DISCOVERY, research.ASSESSMENT})
+
+
+#: A failed job of these types is queued once more for a second round of
+#: attempts, RETRY_AFTER_HOURS after it failed (maintainer decision
+#: 2026-12-10): most failures are malformed results, which a later sample
+#: can get right, and a failed unit is otherwise never retried.
+RETRY_TYPES = (modular.VERIFY, modular.REVIEW, graph.REVIEW, research.SAFETY,
+               research.REVIEW)
+RETRY_AFTER_HOURS = 12
+#: Only failures from the last RETRY_WINDOW_DAYS: older ones were often
+#: failed on purpose (a merged project) or concern records since changed.
+RETRY_WINDOW_DAYS = 14
+
+
+def _retry_failed(cur) -> list:
+    """Queue each failed job of RETRY_TYPES that failed between
+    RETRY_AFTER_HOURS and RETRY_WINDOW_DAYS ago once more, unless it is a
+    standard verification whose standard has changed since (a new job
+    verifies the new spec)."""
+    cur.execute(
+        """
+        UPDATE jobs
+        SET status = 'queued', worker = 'unassigned', attempts = 0,
+            lease_until = NULL, completed_at = NULL,
+            error = 'second round; first round ended: ' || COALESCE(error, ''),
+            input = COALESCE(input, '{}'::jsonb) || '{"retry_round": 1}'::jsonb
+        WHERE status = 'failed'
+          AND job_type = ANY(%s)
+          AND completed_at < NOW() - make_interval(hours => %s)
+          AND completed_at > NOW() - make_interval(days => %s)
+          AND COALESCE((input->>'retry_round')::int, 0) < 1
+          AND NOT (
+                job_type = %s
+                AND (input->>'spec_hash') IS DISTINCT FROM (
+                    SELECT left(encode(sha256(convert_to(spec, 'UTF8')), 'hex'), 16)
+                    FROM standards WHERE id = (input->>'standard_id')::int))
+        RETURNING id, job_type, unit_key, priority
+        """,
+        (list(RETRY_TYPES), RETRY_AFTER_HOURS, RETRY_WINDOW_DAYS, modular.VERIFY),
+    )
+    return cur.fetchall()
+
+
 def _enqueue(cur, *, unit_key, job_type, priority, payload,
              project_id=None, question_id=None):
+    if job_type in _paused_job_types():
+        return None
     cur.execute(
         """
         INSERT INTO jobs (project_id, question_id, job_type, worker, priority, input, unit_key)
@@ -1164,7 +1223,11 @@ def discover_backlog(item: BacklogDiscover):
        design-audit backlog enters the catalogue as a maintainer priority,
        linked to its design (section 4l);
     15. library research: library-research jobs on open library tasks,
-       at most library.MONTHLY_QUOTA a month (section 4l).
+       at most library.MONTHLY_QUOTA a month (section 4l);
+    16. retries: a failed review or verification job gets one second
+       round of attempts, RETRY_AFTER_HOURS after it failed.
+
+    Job types in _paused_job_types() are not enqueued (Rev 2.0 focus).
 
     Every job carries a stable unit key, so repeated runs never enqueue the
     same unit twice; completed or failed units are not re-enqueued. Topics
@@ -1190,6 +1253,7 @@ def discover_backlog(item: BacklogDiscover):
             graph_reviews = _review_graph(cur, item.limit)
             library_backlog = _library_backlog(cur)
             library_jobs = _research_library(cur, item.limit)
+            retried = _retry_failed(cur)
         conn.commit()
     return {
         "steered": steered,
@@ -1210,6 +1274,8 @@ def discover_backlog(item: BacklogDiscover):
         "graph_reviews": graph_reviews,
         "library_backlog": library_backlog,
         "library_research": library_jobs,
+        "retried": retried,
+        "paused": sorted(_paused_job_types()),
     }
 
 
@@ -3479,6 +3545,10 @@ def claim_job(item: JobClaim):
                                     worker = 'unassigned'
                                     OR worker = %s
                                 )
+                                AND (
+                                    NOT (job_type = ANY(%s))
+                                    OR input ? 'maintainer_focus'
+                                )
                             )
                             OR
                             (
@@ -3511,6 +3581,7 @@ def claim_job(item: JobClaim):
                 (
                     item.job_types,
                     item.worker,
+                    sorted(_paused_job_types()),
                     AGING_PER_DAY,
                     AGING_MAX,
                     item.worker,

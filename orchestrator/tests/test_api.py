@@ -27,6 +27,7 @@ NUC = "nuc-worker-01"
 def client():
     os.environ["DATABASE_URL"] = DB_URL
     os.environ.pop("JOB_TYPE_OWNERS", None)
+    os.environ["PAUSED_JOB_TYPES"] = ""  # the Rev 2 pause has its own tests
     with psycopg.connect(DB_URL) as conn:
         conn.execute((ROOT / "database" / "schema.sql").read_text())
         for migration in sorted((ROOT / "database" / "migrations").glob("*.sql")):
@@ -3009,3 +3010,70 @@ def test_withdrawn_candidates_go_and_decided_links_stay(client):
     sql("UPDATE projects SET source_uris = '[]'::jsonb")
     client.post("/library/import", json=lib_package())
     assert sql("SELECT status FROM library_links WHERE id = %s", link_id) == [("rejected",)]
+
+
+# ---------------------------------------------------------------------------
+# Rev 2.0 focus: paused job types, and a second round for failed reviews
+# ---------------------------------------------------------------------------
+
+
+def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
+    import main
+    monkeypatch.delenv("PAUSED_JOB_TYPES")
+    assert set(discover(client)["paused"]) == {"module-synthesis", "build-pack",
+                                               "candidate-discovery", "candidate-assessment"}
+    with psycopg.connect(DB_URL) as conn, conn.cursor() as cur:
+        assert main._enqueue(cur, unit_key="p:1", job_type="build-pack",
+                             priority=0.5, payload={}) is None
+        assert main._enqueue(cur, unit_key="p:2", job_type="graph-review",
+                             priority=0.5, payload={}) is not None
+    pid = project(client)
+    # A queued job of a paused type waits; a maintainer-focus job is claimed.
+    waiting = job(client, "build-pack", pid)
+    focus = job(client, "build-pack", pid)
+    sql("UPDATE jobs SET input = input || '{\"maintainer_focus\": true}' WHERE id = %s", focus)
+    assert claim(client, APOLLO, ["build-pack"]).json()["job"]["id"] == focus
+    assert claim(client, APOLLO, ["build-pack"]).json()["job"] is None
+    # An empty override resumes everything.
+    monkeypatch.setenv("PAUSED_JOB_TYPES", "")
+    assert claim(client, APOLLO, ["build-pack"]).json()["job"]["id"] == waiting
+    assert discover(client)["paused"] == []
+
+
+def test_a_failed_review_gets_one_second_round(client):
+    pid = project(client)
+    old = job(client, "graph-review", pid)
+    recent = job(client, "graph-review", pid)
+    other = job(client, "literature-collection", pid)
+    ancient = job(client, "graph-review", pid)
+    for jid, hours in ((old, 13), (recent, 1), (other, 13), (ancient, 15 * 24)):
+        sql("UPDATE jobs SET status = 'failed', attempts = 3, error = 'unusable result', "
+            "completed_at = NOW() - make_interval(hours => %s) WHERE id = %s", hours, jid)
+    retried = discover(client)["retried"]
+    assert [r["id"] for r in retried] == [old]
+    [(status, attempts, error, rnd)] = sql(
+        "SELECT status, attempts, error, input->>'retry_round' FROM jobs WHERE id = %s", old)
+    assert (status, attempts, rnd) == ("queued", 0, "1") and "unusable result" in error
+    assert claim(client, APOLLO, ["graph-review"]).json()["job"]["id"] == old
+    # Only one second round.
+    sql("UPDATE jobs SET status = 'failed', completed_at = NOW() - INTERVAL '13 hours' "
+        "WHERE id = %s", old)
+    assert discover(client)["retried"] == []
+
+
+def test_a_failed_verification_of_a_changed_spec_is_not_retried(client):
+    import hashlib
+    r = client.post("/standards", json=STANDARD)
+    assert r.status_code == 201, r.text
+    sid = r.json()["id"]
+    pid = project(client)
+    [(spec,)] = sql("SELECT spec FROM standards WHERE id = %s", sid)
+    current = hashlib.sha256(spec.encode()).hexdigest()[:16]
+    same = job(client, "standard-verification", pid)
+    stale = job(client, "standard-verification", pid)
+    for jid, digest in ((same, current), (stale, "0" * 16)):
+        sql("UPDATE jobs SET status = 'failed', attempts = 3, "
+            "completed_at = NOW() - INTERVAL '13 hours', "
+            "input = jsonb_build_object('standard_id', %s::int, 'spec_hash', %s::text) "
+            "WHERE id = %s", sid, digest, jid)
+    assert [r["id"] for r in discover(client)["retried"]] == [same]
