@@ -32,7 +32,7 @@ AUTHORED = [
     "engineering/calculations/calc.py", "engineering/risk-assessment.md", "engineering/review.md",
     "operation/maintenance.md", "economics/productive-economics.md",
     "evidence/README.md", "sources/sources.md", "sources/selection.md",
-    "tools/build.py", "tools/check.py", "tools/test_pack.py",
+    "tools/build.py", "tools/check.py", "tools/test_pack.py", "tools/review_request.py",
     "tools/templates/README.md.in", "tools/templates/design-basis.md.in",
     "tools/templates/instructions.md.in", "tools/templates/acceptance-tests.md.in",
     "tools/templates/operating-guide.md.in",
