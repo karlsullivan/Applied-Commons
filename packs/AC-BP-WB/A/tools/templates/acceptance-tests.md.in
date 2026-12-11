@@ -1,0 +1,19 @@
+# Commissioning and acceptance tests: {{id}} revision {{revision}}
+
+Run these tests after building and before first use. Record each result in `test-record.csv`, together with the date, the tester, the revision and any as-built changes. Then file the record and photographs under `evidence/` through AC's evidence ingestion. A test passes only on a measured result: a test that was not done is recorded as not done, never as a pass.
+
+Equipment: a tape measure, a straightedge of at least 1 m, a dial gauge or steel rule with a fixed reference, sandbags or other known weights (for example 8 x 25 kg), a luggage or hanging scale reading to at least 300 N, and a helper.
+
+Safety for the load tests: load the bench gradually and keep feet out from under it. Stop at once if anything cracks or moves. For T6, stand at the side where the bench would not fall toward you, and keep the pull low and slow.
+
+| Test | Procedure | Acceptance |
+|---|---|---|
+| T1 Square | Measure both diagonals of the top frame in plan, and of each end frame. | Difference 3 mm or less. |
+| T2 Rocking | Stand the bench on a flat floor and press each corner of the top in turn. | No corner moves more than 1 mm; shim the legs if needed. |
+| T3 Distributed load | Measure the height of the top's centre from a fixed reference. Spread {{dist_kg}} kg evenly over the top. Wait 10 minutes, measure, unload, and measure again after 10 minutes. | Deflection {{lim_udl}} mm or less (calculated {{pred_udl}} mm; the limit allows 1.5 times the calculation plus 0.5 mm for reading). Residual 1 mm or less. No cracking or joint movement. |
+| T4 Point load | As T3, with {{point_kg}} kg on a {{patch}} x {{patch}} mm board at the middle of the top's depth, halfway along. | Deflection {{lim_point}} mm or less (calculated {{pred_point}} mm). Residual 1 mm or less. |
+| T5 Racking | Fix the bench or ballast it (operating guide). Push the top along its length with {{h_length}} N on the scale, then across its width with {{h_width}} N. | No visible joint movement; the top returns to within 1 mm of where it started. |
+| T6 Tipping | With the bench empty and unfixed, pull the front edge of the top horizontally toward the back with the scale, slowly, until one pair of legs starts to lift. A helper stands by to stop it. Record the force. | Within 25 % of the calculated {{tip_width_N}} N. A large difference means the mass or the geometry differs from the drawings: investigate it. |
+| T7 Joints and fixing | After T3 to T6, check every screw for tightness and look for splits. Check the wall or floor fixing. | No loose screws, no splits, fixing secure. |
+
+When T1 to T7 pass, the result can support an application for package maturity level 5 (prototyped) at the next review. A failed test opens a correction task against the failed criterion.

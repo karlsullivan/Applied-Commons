@@ -1,0 +1,1805 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: make and repair tools, machines and spare parts locally (AC first acceptance problem). Eleven workshop capabilities aligned with production-library CAP01-CAP07 and CAP25; machining compared across purchase, salvage/recondition, CNC retrofit, Gingery bootstrap and open designs; fabrication catalogue entries assessed.",
+  "sources": [
+   {
+    "key": "gingery-wikipedia",
+    "family": "wikipedia",
+    "source_type": "mediawiki",
+    "title": "David J. Gingery (Wikipedia): Build Your Own Metal Working Shop From Scrap series",
+    "uri": "https://en.wikipedia.org/wiki/David_J._Gingery",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "make-all-hail-gingery-2009",
+    "family": "make",
+    "source_type": "web",
+    "title": "All hail Dave Gingery (Make:, 2009)",
+    "uri": "https://makezine.com/article/workshop/all-hail-dave-gingery",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gingery-bookstore-series",
+    "family": "gingery-publishing",
+    "source_type": "book_manual",
+    "title": "Complete Metal Working Shop From Scrap Series (Gingery Publishing)",
+    "uri": "https://gingerybookstore.com/MetalWorkingShopFromScrapSeries.html",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "copyright (sold)"
+   },
+   {
+    "key": "connelly-reconditioning-forum-2018",
+    "family": "hobby-machinist",
+    "source_type": "web",
+    "title": "Thoughts on 'Machine Tool Reconditioning' by Connelly (Hobby-Machinist, 2018)",
+    "uri": "https://hobby-machinist.com/threads/thoughts-on-machine-tool-reconditioning-by-mr-connelly.70061",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "weygers-journeytoforever",
+    "family": "journeytoforever",
+    "source_type": "book_manual",
+    "title": "Weygers, The Complete Modern Blacksmith (Ten Speed Press, 1997) - Journey to Forever review",
+    "uri": "https://journeytoforever.org/at_blacksmith.html",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "linuxcnc-history",
+    "family": "linuxcnc",
+    "source_type": "technical_collection",
+    "title": "EMC/LinuxCNC history (LinuxCNC documentation)",
+    "uri": "https://linuxcnc.org/docs/html/common/emc-history.html",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "ose-gvcs-state-of-completion",
+    "family": "ose",
+    "source_type": "mediawiki",
+    "title": "GVCS State of Completion (Open Source Ecology wiki, edited Sept 2026)",
+    "uri": "https://wiki.opensourceecology.org/wiki/Soc",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CC BY-SA 4.0"
+   },
+   {
+    "key": "reprap-wikipedia",
+    "family": "wikipedia",
+    "source_type": "mediawiki",
+    "title": "RepRap (Wikipedia)",
+    "uri": "https://en.wikipedia.org/wiki/RepRap",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "precious-plastic-impact-2020",
+    "family": "precious-plastic",
+    "source_type": "web",
+    "title": "Precious Plastic Global Impact survey (March 2020)",
+    "uri": "https://preciousplastic.com/impact",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-freecad",
+    "family": "git",
+    "source_type": "git",
+    "title": "FreeCAD/FreeCAD",
+    "uri": "https://github.com/FreeCAD/FreeCAD",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "LGPL-2.1"
+   },
+   {
+    "key": "gh-openscad",
+    "family": "git",
+    "source_type": "git",
+    "title": "openscad/openscad",
+    "uri": "https://github.com/openscad/openscad",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-2.0"
+   },
+   {
+    "key": "gh-grbl",
+    "family": "git",
+    "source_type": "git",
+    "title": "grbl/grbl",
+    "uri": "https://github.com/grbl/grbl",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-klipper",
+    "family": "git",
+    "source_type": "git",
+    "title": "Klipper3d/klipper",
+    "uri": "https://github.com/Klipper3d/klipper",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-linuxcnc",
+    "family": "git",
+    "source_type": "git",
+    "title": "LinuxCNC/linuxcnc",
+    "uri": "https://github.com/LinuxCNC/linuxcnc",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-2.0"
+   },
+   {
+    "key": "gh-maslow4",
+    "family": "git",
+    "source_type": "git",
+    "title": "MaslowCNC/Maslow_4",
+    "uri": "https://github.com/MaslowCNC/Maslow_4",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0 / CC BY-SA"
+   },
+   {
+    "key": "gh-meerk40t",
+    "family": "git",
+    "source_type": "git",
+    "title": "meerk40t/meerk40t",
+    "uri": "https://github.com/meerk40t/meerk40t",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-milo-v2",
+    "family": "git",
+    "source_type": "git",
+    "title": "MillenniumMachines/Milo-V2.0",
+    "uri": "https://github.com/MillenniumMachines/Milo-V2.0",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-modulathe",
+    "family": "git",
+    "source_type": "git",
+    "title": "kachurovskiy/modulathe",
+    "uri": "https://github.com/kachurovskiy/modulathe",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-openbuilds-control",
+    "family": "git",
+    "source_type": "git",
+    "title": "OpenBuilds/OpenBuilds-CONTROL",
+    "uri": "https://github.com/OpenBuilds/OpenBuilds-CONTROL",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-openocd",
+    "family": "git",
+    "source_type": "git",
+    "title": "openocd-org/openocd",
+    "uri": "https://github.com/openocd-org/openocd",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-2.0"
+   },
+   {
+    "key": "gh-openspare",
+    "family": "git",
+    "source_type": "git",
+    "title": "OpenSpare/OpenSpare",
+    "uri": "https://github.com/OpenSpare/OpenSpare",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CERN-OHL-W-2.0"
+   },
+   {
+    "key": "gh-smoothieware",
+    "family": "git",
+    "source_type": "git",
+    "title": "Smoothieware/Smoothieware",
+    "uri": "https://github.com/Smoothieware/Smoothieware",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-ossi-inverter",
+    "family": "git",
+    "source_type": "git",
+    "title": "transistorgrab/OSSI",
+    "uri": "https://github.com/transistorgrab/OSSI",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-openshredder",
+    "family": "git",
+    "source_type": "git",
+    "title": "specollective/Open-Shredder",
+    "uri": "https://github.com/specollective/Open-Shredder",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-pellet-extruder",
+    "family": "git",
+    "source_type": "git",
+    "title": "ebenfarnworth/Universal-Pellet-Extruder-V3-ZQ-version",
+    "uri": "https://github.com/ebenfarnworth/Universal-Pellet-Extruder-V3-ZQ-version",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-plastic-lab",
+    "family": "git",
+    "source_type": "git",
+    "title": "JinnZ2/open-source-plastic-lab",
+    "uri": "https://github.com/JinnZ2/open-source-plastic-lab",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "MIT"
+   },
+   {
+    "key": "gh-precious-plastic-kit",
+    "family": "git",
+    "source_type": "git",
+    "title": "ONEARMY/precious-plastic-kit",
+    "uri": "https://github.com/ONEARMY/precious-plastic-kit",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CC BY-SA 4.0"
+   }
+  ],
+  "needs": [
+   {
+    "code": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "name": "Make and repair tools, machines and spare parts locally",
+    "desired_state": "A farm or community can keep its essential equipment working and make the tools, fittings and spare parts it needs, from local and salvaged materials, without waiting on distant suppliers.",
+    "minimum_threshold": "Bootstrap level B1 (AC capability-graph scale): hand tools, a forge or basic welder and a simple workshop sufficient to maintain and repair the equipment that water, food, shelter and energy depend on.",
+    "baseline_threshold": "Bootstrap level B3: a general-purpose machine shop able to make replacement parts to a drawing - turned, milled, drilled, welded and fabricated - plus woodworking, measurement to the tolerances needed, and board-level electronics repair.",
+    "improved_threshold": "Bootstrap level B4: precision work, casting, CNC and digital fabrication, with a growing share of the workshop's own tools made in the workshop.",
+    "improvements": [
+     "salvaged and recycled feedstock (scrap steel, aluminium, plastics)",
+     "machines that can make parts of further machines",
+     "documented, open designs for every part made",
+     "training so skills spread beyond one person"
+    ],
+    "baseline_status": "unknown",
+    "baseline_note": "No external standard exists for this need; thresholds use AC's own bootstrap scale (B0-B7) and are an assistant proposal for the maintainer to confirm."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "ws-hand-tools-fastening",
+    "name": "Hand tools, fastening and finishing",
+    "description": "Hand tools, clamps, fasteners, riveting, gluing, finishing. Production library CAP03 (hand tools, joining finishing).",
+    "purpose": "The base of every repair.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high"
+   },
+   {
+    "code": "ws-metal-fabrication-welding",
+    "name": "Metal fabrication: cutting, bending and welding",
+    "description": "Cutting (saw, oxy-fuel, plasma), bending, punching and joining steel by welding and brazing. Production library CAP01 (metal fabrication) and CAP03 (joining).",
+    "purpose": "Frames, brackets, implements and repairs.",
+    "bootstrap_level": "B1-B6",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "burns, arc eye and fume exposure",
+     "fire",
+     "weld failure in load-bearing parts"
+    ]
+   },
+   {
+    "code": "ws-machining",
+    "name": "Machining: turning, milling, drilling and grinding",
+    "description": "Machine tools that make precise round and flat parts: lathe, mill, shaper, drill press, grinders. Production library CAP01 (machine tools).",
+    "purpose": "Shafts, bushes, fittings and spare parts to a drawing.",
+    "bootstrap_level": "B2-B5",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "entanglement in rotating chucks",
+     "flying swarf",
+     "inaccuracy from worn ways"
+    ]
+   },
+   {
+    "code": "ws-mechanical-maintenance",
+    "name": "Mechanical maintenance and heavy handling",
+    "description": "Bearings, gearboxes, hydraulics, pullers, presses, jacks, hoists and moving loads in the workshop. Production library CAP01 (mechanical maintenance) and CAP32.",
+    "purpose": "Keep pumps, vehicles and machines running.",
+    "bootstrap_level": "B1-B5",
+    "confidence": "high",
+    "safety_critical": true
+   },
+   {
+    "code": "ws-woodworking",
+    "name": "Woodworking and timber conversion",
+    "description": "Sawing, planing, joinery and turning timber, from log to finished part. Production library CAP04.",
+    "purpose": "Buildings, furniture, tool handles, patterns for casting.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high"
+   },
+   {
+    "code": "ws-casting-forging",
+    "name": "Casting, forging and heat treatment",
+    "description": "Melting and casting aluminium and other metals, blacksmithing and heat treating tool steel. Production library CAP06.",
+    "purpose": "Make machine parts and tools from scrap.",
+    "bootstrap_level": "B1-B3",
+    "confidence": "medium",
+    "safety_critical": true,
+    "failure_modes": [
+     "molten metal steam explosions from damp moulds",
+     "burns",
+     "carbon monoxide from fuel-fired furnaces"
+    ]
+   },
+   {
+    "code": "ws-metrology",
+    "name": "Measurement and quality checking",
+    "description": "Rules, squares, callipers, micrometers, dial indicators, surface plates and gauges. Production library CAP02.",
+    "purpose": "Know a part is right before it is fitted.",
+    "bootstrap_level": "B1-B6",
+    "confidence": "high",
+    "uncertainties": [
+     "no metrology projects in the catalogue; library has 44 unassessed item stubs"
+    ]
+   },
+   {
+    "code": "ws-electronics-repair",
+    "name": "Electronics diagnosis and repair",
+    "description": "Testing, soldering, reflashing and replacing boards in controllers, chargers, pumps and appliances. Production library CAP25.",
+    "purpose": "Keep electronic controls running when parts are not supplied.",
+    "bootstrap_level": "B5-B6",
+    "confidence": "high"
+   },
+   {
+    "code": "ws-digital-fabrication",
+    "name": "Digital fabrication (3D printing, CNC routing, laser cutting)",
+    "description": "Computer-controlled machines that make parts from CAD: FDM printers, CNC routers and mills, laser cutters, and their controller firmware.",
+    "purpose": "Fast one-off parts, jigs and spares.",
+    "bootstrap_level": "B5-B6",
+    "confidence": "high",
+    "external_dependencies": [
+     "electronics, motors and controllers",
+     "filament or sheet stock"
+    ]
+   },
+   {
+    "code": "ws-design-cad",
+    "name": "Design and drawing (CAD/CAM)",
+    "description": "Producing drawings and machine code for parts: parametric CAD, CAM.",
+    "purpose": "Make parts reproducible and shareable.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "ws-polymer-recycling",
+    "name": "Plastic recycling into stock and products",
+    "description": "Shredding, extruding, injection moulding and pressing waste plastic. Production library CAP07.",
+    "purpose": "Turn waste into feedstock and parts.",
+    "bootstrap_level": "B3-B5",
+    "confidence": "medium",
+    "safety_critical": true,
+    "failure_modes": [
+     "toxic fumes from overheated or mixed plastics (esp. PVC)",
+     "shredder entanglement"
+    ]
+   }
+  ],
+  "links": [
+   {
+    "capability": "ws-hand-tools-fastening",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-metal-fabrication-welding",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-machining",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-mechanical-maintenance",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-woodworking",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-casting-forging",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-metrology",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-electronics-repair",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-digital-fabrication",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-design-cad",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-polymer-recycling",
+    "need": "local-make-and-repair",
+    "category": "Fabrication and tools",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-polymer-recycling",
+    "category": "Materials and circularity",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-electronics-repair",
+    "category": "Instrumentation and control",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-woodworking",
+    "category": "Shelter and thermal comfort",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "ws-machining",
+    "requires": "ws-metrology",
+    "kind": "requires",
+    "state": "SUPPORTED",
+    "source": "connelly-reconditioning-forum-2018",
+    "note": "Assessing and reconditioning machines needs measuring devices and surface plates."
+   },
+   {
+    "capability": "ws-machining",
+    "requires": "ws-casting-forging",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "gingery-wikipedia",
+    "note": "Gingery route: the foundry makes the castings for the lathe."
+   },
+   {
+    "capability": "ws-casting-forging",
+    "requires": "ws-woodworking",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "make-all-hail-gingery-2009",
+    "note": "Castings from wooden patterns."
+   },
+   {
+    "capability": "ws-digital-fabrication",
+    "requires": "ws-design-cad",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-digital-fabrication",
+    "requires": "ws-electronics-repair",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "ws-metal-fabrication-welding",
+    "requires": "elec-power-conversion-control",
+    "kind": "benefits-from",
+    "state": "INFERRED",
+    "note": "Electric welders need a strong supply or generator."
+   },
+   {
+    "capability": "food-farm-tools-self-build",
+    "requires": "ws-metal-fabrication-welding",
+    "kind": "requires",
+    "state": "SUPPORTED",
+    "source": "atelier-paysan-who",
+    "note": "L'Atelier Paysan courses build tools by metalwork."
+   },
+   {
+    "capability": "ws-polymer-recycling",
+    "requires": "ws-metal-fabrication-welding",
+    "kind": "requires",
+    "state": "INFERRED",
+    "note": "Precious Plastic machines are welded steel."
+   }
+  ],
+  "implementations": [
+   {
+    "code": "mach-purchase-new",
+    "capability": "ws-machining",
+    "name": "Purchase new bench lathe, mill and drill press",
+    "description": "Commercial machine tools bought new. No source attached in this update: an industrial commodity, but quality of low-cost imports varies.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B5-B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "This is the conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "highest",
+     "skills": "operation only",
+     "time": "immediate",
+     "precision": "good to excellent",
+     "self_reproduction": "none",
+     "supply_chain_dependency": "high"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "mach-salvage-recondition",
+    "capability": "ws-machining",
+    "name": "Salvaged and reconditioned machine tools (hand scraping)",
+    "description": "Buy used or scrap lathes and mills and restore them: assess wear, re-scrape ways flat and parallel (Connelly, 'Machine Tool Reconditioning'); needs surface plates, measuring devices and lifting gear.",
+    "pathway": "recondition",
+    "bootstrap_level": "B2-B3",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Standard practice among machinists; Connelly's book described as the 'bible' on reconditioning and scraping.",
+      "state": "SUPPORTED",
+      "source": "connelly-reconditioning-forum-2018",
+      "locator": ""
+     },
+     "next_level_evidence": {
+      "answer": "A reconditioning record of one Estonian second-hand lathe at the farm.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "scraping, measurement, rigging",
+     "time": "weeks per machine",
+     "precision": "can match or exceed new low-cost machines",
+     "repairability": "high"
+    },
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mach-linuxcnc-retrofit",
+    "capability": "ws-machining",
+    "name": "CNC retrofit of old machine tools with LinuxCNC",
+    "description": "Public-domain-origin NIST EMC controller, now LinuxCNC (GPL), used to upgrade mills with dead or obsolete controls; very active (Dec 2026).",
+    "pathway": "recondition",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Developed for and used to retrofit milling machines with dead controls.",
+      "state": "SUPPORTED",
+      "source": "linuxcnc-history",
+      "locator": ""
+     },
+     "built_repeatedly": {
+      "answer": "Large maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-linuxcnc",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "electrical, Linux, servo tuning",
+     "external_dependencies": "PC, interface boards, drives"
+    },
+    "licence_class": "share-alike",
+    "project": "linuxCNC",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mach-gingery-bootstrap",
+    "capability": "ws-machining",
+    "name": "Gingery 'Metal Working Shop From Scrap' (foundry-built lathe, shaper, mill, drill press)",
+    "description": "Seven books in order: charcoal foundry, metal lathe, shaper, milling machine, drill press, dividing head, sheet-metal brake. Aluminium alloys from scrap car parts are sand-cast into machine parts; the lathe helps build itself and the rest.",
+    "pathway": "bootstrap",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "In print for decades; many builder reports, no build count published.",
+      "state": "SUPPORTED",
+      "source": "make-all-hail-gingery-2009",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "No published accuracy data in the sources read.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "skills": "pattern-making, casting, hand fitting",
+     "time": "months for the full shop",
+     "precision": "limited (aluminium castings)",
+     "self_reproduction": "high: the shop builds its own machines"
+    },
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mach-modulathe",
+    "capability": "ws-machining",
+    "name": "modulathe open desktop lathe",
+    "description": "125 mm chuck, MT5 spindle with 38 mm bore, linear rails and ball screws, CNC-ready; v1 mostly 3D-printed, v2 mostly concrete cast in printed moulds; MIT.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Author's builds of two versions; active (June 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-modulathe",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "3D printing, concrete casting, assembly"
+    },
+    "licence_class": "open",
+    "project": "modulathe (open 3D-printed metal lathe)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "mach-milo-v2",
+    "capability": "ws-machining",
+    "name": "Millennium Machines Milo V2 desktop CNC mill",
+    "description": "Open desktop CNC mill (evolved from the OpenBuilds MiniMill); parts kit sold by LDO; electronics in a separate repository.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Commercial kit with community builds; active (Nov 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-milo-v2",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "moderate",
+     "skills": "assembly, CNC setup",
+     "precision": "desktop-mill class"
+    },
+    "licence_class": "unknown",
+    "project": "Millennium Machines Milo (open CNC mill)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "fab-commodity-welder",
+    "capability": "ws-metal-fabrication-welding",
+    "name": "Purchased MIG/MMA welder, angle grinder and oxy-fuel set",
+    "description": "Commodity welding and cutting kit. No source attached: industrial commodity.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "moderate",
+     "skills": "welding (trainable in weeks)",
+     "external_dependencies": "electricity or gas, consumables"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "fab-ose-cnc-torch-table",
+    "capability": "ws-metal-fabrication-welding",
+    "name": "OSE CNC torch table",
+    "description": "Open CNC plasma/torch cutting table from the Global Village Construction Set; development/early-adopter stage.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B4-B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Listed at development/early-adopter stage with CAD (2018).",
+      "state": "SUPPORTED",
+      "source": "ose-gvcs-state-of-completion",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology - Global Village Construction Set (GVCS)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cast-gingery-charcoal-foundry",
+    "capability": "ws-casting-forging",
+    "name": "Gingery charcoal foundry and green-sand casting",
+    "description": "Small charcoal-fired foundry melting silicon-aluminium and zinc alloys from recycled car parts, green-sand moulds from wooden patterns.",
+    "pathway": "bootstrap",
+    "bootstrap_level": "B1",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "First book of the widely followed series.",
+      "state": "SUPPORTED",
+      "source": "gingery-wikipedia",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "skills": "pattern-making, moulding, pouring",
+     "materials": "scrap aluminium, sand, clay, charcoal"
+    },
+    "failure_modes": [
+     "steam explosion from damp moulds",
+     "burns"
+    ],
+    "licence_class": "restricted",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "forge-weygers-blacksmithing",
+    "capability": "ws-casting-forging",
+    "name": "Blacksmithing and toolmaking from scrap (Weygers)",
+    "description": "'The Complete Modern Blacksmith' (The Making of Tools, The Modern Blacksmith, The Recycling, Use and Repair of Tools): making tools from scrounged and recycled steel.",
+    "pathway": "bootstrap",
+    "bootstrap_level": "B1",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Long-used teaching text; makes tools worth more than the course cost.",
+      "state": "SUPPORTED",
+      "source": "weygers-journeytoforever",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "skills": "forging, heat treatment",
+     "materials": "scrap steel, coal or charcoal"
+    },
+    "licence_class": "restricted",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "wood-hand-and-power-tools",
+    "capability": "ws-woodworking",
+    "name": "Conventional hand and power woodworking tools",
+    "description": "Saws, planes, chisels, router, planer-thicknesser. No source attached: established practice.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B0-B5",
+    "evidence_maturity": "E5",
+    "validation": {
+     "conventional_alternative": {
+      "answer": "Conventional route.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "carpentry"
+    },
+    "licence_class": "open"
+   },
+   {
+    "code": "wood-maslow4-cnc",
+    "capability": "ws-woodworking",
+    "name": "Maslow4 full-sheet CNC router",
+    "description": "Hand-held router moved by four belts over a 1220 x 2440 mm sheet; GPL-3.0 firmware, CC BY-SA CAD; useful for WikiHouse-type plywood parts (catalogue: parked).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Active project with sold kits (Nov 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-maslow4",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low for a full-sheet CNC",
+     "precision": "router class"
+    },
+    "licence_class": "share-alike",
+    "project": "Maslow4 CNC router",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-openocd",
+    "capability": "ws-electronics-repair",
+    "name": "OpenOCD on-chip debugging and flashing",
+    "description": "JTAG/SWD debug and flashing for ARM and other cores; lets a repairer reflash or debug controllers in pumps, chargers and appliances.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Mature maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-openocd",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "embedded electronics"
+    },
+    "licence_class": "share-alike",
+    "project": "OpenOCD (Open On-Chip Debugger)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-openspare",
+    "capability": "ws-electronics-repair",
+    "name": "OpenSpare open replacement parts for appliances",
+    "description": "KiCad replacement control boards and parts for appliances (CERN-OHL-W-2.0); new parts added 2025.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Published board designs.",
+      "state": "SUPPORTED",
+      "source": "gh-openspare",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OpenSpare",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-ereuse",
+    "capability": "ws-electronics-repair",
+    "name": "eReuse device diagnostics and circular IT management",
+    "description": "Self-booting diagnostic Workbench and DeviceHub traceability for reusing computers (catalogue).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "eReuse.org",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-reprap-prusa",
+    "capability": "ws-digital-fabrication",
+    "name": "RepRap / Prusa i3 open FDM printer",
+    "description": "RepRap (2005, Bath, GPL) printed 48% of its own parts excluding fasteners in 2008; Prusa i3 is a descendant; AC build pack exists.",
+    "pathway": "fabricate",
+    "role": "baseline",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "measured_performance": {
+      "answer": "Darwin copied all its printed parts (48% of parts) in May 2008.",
+      "state": "SUPPORTED",
+      "source": "reprap-wikipedia",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low",
+     "self_reproduction": "about half of parts",
+     "external_dependencies": "electronics, motors, filament"
+    },
+    "licence_class": "share-alike",
+    "project": "Prusa / RepRap open-source 3D printers (Prusa i3 / MK series)"
+   },
+   {
+    "code": "dfab-ose-d3d",
+    "capability": "ws-digital-fabrication",
+    "name": "OSE D3D 3D printer",
+    "description": "GVCS printer at low-volume commercial release; several dozen sold.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Several dozen sold.",
+      "state": "SUPPORTED",
+      "source": "ose-gvcs-state-of-completion",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology - Global Village Construction Set (GVCS)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-klipper",
+    "capability": "ws-digital-fabrication",
+    "name": "Klipper printer firmware",
+    "description": "Firmware pairing a microcontroller with a small computer; active.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-klipper",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Klipper",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-grbl",
+    "capability": "ws-digital-fabrication",
+    "name": "Grbl CNC controller firmware",
+    "description": "G-code controller on a plain Arduino for routers and mills; original repository inactive since 2021 (successors such as FluidNC).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Widely used; repository inactive since 2021.",
+      "state": "SUPPORTED",
+      "source": "gh-grbl",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Grbl (open-source CNC controller)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-smoothieware",
+    "capability": "ws-digital-fabrication",
+    "name": "Smoothieware CNC controller",
+    "description": "Modular G-code interpreter for ARM boards (lasers, routers, printers); active.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3-E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained project (Oct 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-smoothieware",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Smoothieware",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-openbuilds-control",
+    "capability": "ws-digital-fabrication",
+    "name": "OpenBuilds CONTROL",
+    "description": "Open CNC control software for OpenBuilds machines; last update 2025.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Released software.",
+      "state": "SUPPORTED",
+      "source": "gh-openbuilds-control",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OpenBuilds CONTROL",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-meerk40t",
+    "capability": "ws-digital-fabrication",
+    "name": "MeerK40t laser control",
+    "description": "Open control software for K40, GRBL and fibre lasers.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Maintained (Sept 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-meerk40t",
+      "locator": ""
+     }
+    },
+    "failure_modes": [
+     "laser fumes and fire (needs extraction)"
+    ],
+    "licence_class": "open",
+    "project": "MeerK40t",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "dfab-parol6",
+    "capability": "ws-digital-fabrication",
+    "name": "PAROL6 desktop robot arm",
+    "description": "3D-printed six-axis arm for teaching automation (catalogue: parked).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Kits and assembled arms sold (catalogue).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "PAROL6 desktop robot arm",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cad-freecad",
+    "capability": "ws-design-cad",
+    "name": "FreeCAD parametric CAD/CAM/FEA",
+    "description": "Mature open parametric modeller with CAM and FEA; active.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-freecad",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "FreeCAD",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cad-openscad",
+    "capability": "ws-design-cad",
+    "name": "OpenSCAD programmatic CAD",
+    "description": "Code-based solid modelling for parametric parts; active.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained project.",
+      "state": "SUPPORTED",
+      "source": "gh-openscad",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OpenSCAD",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "plas-precious-plastic",
+    "capability": "ws-polymer-recycling",
+    "name": "Precious Plastic machines (shredder, extruder, injection, sheetpress)",
+    "description": "Open machine plans and academy; 'thousands' of machines worldwide (66% self-built); 2020 survey of ~450 workspaces in 102 countries averaged ~835 kg recycled per workspace per year; AC build pack exists.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B3-B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Thousands of machines; 102 countries in the 2020 survey.",
+      "state": "SUPPORTED",
+      "source": "precious-plastic-impact-2020",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Self-reported throughput: ~69 kg/month per workspace.",
+      "state": "SUPPORTED",
+      "source": "precious-plastic-impact-2020",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "welding, machining, electrical"
+    },
+    "licence_class": "share-alike",
+    "project": "Precious Plastic",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "plas-openshredder",
+    "capability": "ws-polymer-recycling",
+    "name": "OpenShredder 3D-printable plastic shredder",
+    "description": "Printable general-purpose shredder; inactive since 2023.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Design files.",
+      "state": "SUPPORTED",
+      "source": "gh-openshredder",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OpenShredder (specollective)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "plas-pellet-extruder",
+    "capability": "ws-polymer-recycling",
+    "name": "Universal pellet extruder V3 (printer add-on)",
+    "description": "Printed rework of Mahor's pellet extruder for a CR-10; 2019.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Author's rework.",
+      "state": "SUPPORTED",
+      "source": "gh-pellet-extruder",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Universal Pellet Extruder (V3, ZQ version)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "plas-open-source-plastic-lab",
+    "capability": "ws-polymer-recycling",
+    "name": "Open Source Plastic Lab (30-day build plan)",
+    "description": "Planning documents for a US$1,800-2,750 off-grid plastics lab incl. pyrolysis and plasma units, built partly from scavenged microwaves; describes itself as 'map, not prescription'; no build evidence.",
+    "pathway": "experimental",
+    "bootstrap_level": "B3-B6",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Plans only.",
+      "state": "SUPPORTED",
+      "source": "gh-plastic-lab",
+      "locator": ""
+     }
+    },
+    "failure_modes": [
+     "pyrolysis gas fire and explosion",
+     "microwave high-voltage hazards",
+     "toxic emissions"
+    ],
+    "licence_class": "open",
+    "safety_critical": true,
+    "project": "Open Source Plastic Lab",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-ossi-inverter",
+    "capability": "elec-power-conversion-control",
+    "name": "OSSI Open Source Solar Inverter",
+    "description": "Inverter from common distributor parts; activity is collecting requirements in the wiki; last update 2024.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "Requirements stage.",
+      "state": "SUPPORTED",
+      "source": "gh-ossi-inverter",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "safety_critical": true,
+    "project": "OSSI (Open Source Solar Inverter)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-ose-pv-line",
+    "capability": "elec-solar-pv-generation",
+    "name": "OSE open PV module assembly line",
+    "description": "Assembly of purchased cells into modules; US$150k-500k for ~2 MW/year (catalogue summary).",
+    "pathway": "experimental",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Catalogue summary; not verified.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology (OSE) Open Source PV Manufacturing Line",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "mach-purchase-new",
+    "attribute": "bootstrap_level",
+    "value": "B5-B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-salvage-recondition",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "connelly-reconditioning-forum-2018",
+    "locator": "",
+    "basis": "built_repeatedly: Standard practice among machinists; Connelly's book described as the 'bible' on reconditioning and scraping."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-salvage-recondition",
+    "attribute": "bootstrap_level",
+    "value": "B2-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-linuxcnc-retrofit",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "linuxcnc-history",
+    "locator": "",
+    "basis": "real_world_operation: Developed for and used to retrofit milling machines with dead controls."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-linuxcnc-retrofit",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-gingery-bootstrap",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "make-all-hail-gingery-2009",
+    "locator": "",
+    "basis": "built_repeatedly: In print for decades; many builder reports, no build count published."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-gingery-bootstrap",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-modulathe",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-modulathe",
+    "locator": "",
+    "basis": "built: Author's builds of two versions; active (June 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-modulathe",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-milo-v2",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-milo-v2",
+    "locator": "",
+    "basis": "built_repeatedly: Commercial kit with community builds; active (Nov 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "mach-milo-v2",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "fab-commodity-welder",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "fab-ose-cnc-torch-table",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "ose-gvcs-state-of-completion",
+    "locator": "",
+    "basis": "built: Listed at development/early-adopter stage with CAD (2018)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "fab-ose-cnc-torch-table",
+    "attribute": "bootstrap_level",
+    "value": "B4-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cast-gingery-charcoal-foundry",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gingery-wikipedia",
+    "locator": "",
+    "basis": "built_repeatedly: First book of the widely followed series."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cast-gingery-charcoal-foundry",
+    "attribute": "bootstrap_level",
+    "value": "B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "forge-weygers-blacksmithing",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "weygers-journeytoforever",
+    "locator": "",
+    "basis": "built_repeatedly: Long-used teaching text; makes tools worth more than the course cost."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "forge-weygers-blacksmithing",
+    "attribute": "bootstrap_level",
+    "value": "B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "wood-hand-and-power-tools",
+    "attribute": "bootstrap_level",
+    "value": "B0-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "wood-maslow4-cnc",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-maslow4",
+    "locator": "",
+    "basis": "built_repeatedly: Active project with sold kits (Nov 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "wood-maslow4-cnc",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openocd",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-openocd",
+    "locator": "",
+    "basis": "built_repeatedly: Mature maintained project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openocd",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openspare",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-openspare",
+    "locator": "",
+    "basis": "built: Published board designs."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openspare",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-ereuse",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-reprap-prusa",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "reprap-wikipedia",
+    "locator": "",
+    "basis": "measured_performance: Darwin copied all its printed parts (48% of parts) in May 2008."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-reprap-prusa",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-ose-d3d",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "ose-gvcs-state-of-completion",
+    "locator": "",
+    "basis": "built_repeatedly: Several dozen sold."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-ose-d3d",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-klipper",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-klipper",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-klipper",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-grbl",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "gh-grbl",
+    "locator": "",
+    "basis": "built_repeatedly: Widely used; repository inactive since 2021."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-grbl",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-smoothieware",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-smoothieware",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained project (Oct 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-smoothieware",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-openbuilds-control",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-openbuilds-control",
+    "locator": "",
+    "basis": "built: Released software."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-openbuilds-control",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-meerk40t",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-meerk40t",
+    "locator": "",
+    "basis": "built: Maintained (Sept 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-meerk40t",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "dfab-parol6",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cad-freecad",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-freecad",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cad-freecad",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cad-openscad",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-openscad",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cad-openscad",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-precious-plastic",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "precious-plastic-impact-2020",
+    "locator": "",
+    "basis": "built_repeatedly: Thousands of machines; 102 countries in the 2020 survey."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-precious-plastic",
+    "attribute": "bootstrap_level",
+    "value": "B3-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-openshredder",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-openshredder",
+    "locator": "",
+    "basis": "built: Design files."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-openshredder",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-pellet-extruder",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-pellet-extruder",
+    "locator": "",
+    "basis": "built: Author's rework."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-pellet-extruder",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-open-source-plastic-lab",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-plastic-lab",
+    "locator": "",
+    "basis": "built: Plans only."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "plas-open-source-plastic-lab",
+    "attribute": "bootstrap_level",
+    "value": "B3-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-ossi-inverter",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-ossi-inverter",
+    "locator": "",
+    "basis": "built: Requirements stage."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-ossi-inverter",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-ose-pv-line",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "RespiraWorks Ventilator": "medical device - belongs in a health map with independent review",
+  "Open Source Ecology Universal Rotor": "parked; shared rotary drive (production library CAP31) not mapped yet"
+ }
+}

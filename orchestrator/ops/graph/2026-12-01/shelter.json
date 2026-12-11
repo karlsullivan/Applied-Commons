@@ -1,0 +1,1784 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: a warm, dry, healthy dwelling in a cold climate (WHO 2018 18 °C and insulation recommendations, WHO 2009 dampness, Passive House as improved level); structure, insulation, frost-safe foundations, heating, ventilation, monitoring, air cleaning and design; shelter and indoor-air catalogue entries assessed.",
+  "sources": [
+   {
+    "key": "who-housing-health-2018",
+    "family": "who",
+    "source_type": "standard",
+    "title": "WHO Housing and Health Guidelines (2018), ch. 4: Low indoor temperatures and insulation",
+    "uri": "https://www.ncbi.nlm.nih.gov/books/NBK535294/",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "who-dampness-mould-2009",
+    "family": "who",
+    "source_type": "standard",
+    "title": "WHO Guidelines for Indoor Air Quality: Dampness and Mould (2009), executive summary (CDC summary)",
+    "uri": "https://www.Cdc.Gov/mold/pdfs/summary-of-2009-WHO-Guidelines-for-Indoor-Air-Quality-Dampness-and-Mould_508.pdf",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "phi-certification-criteria",
+    "family": "passive-house-institute",
+    "source_type": "standard",
+    "title": "Certified Passive House: certification criteria for residential buildings (Passive House Institute, 2013)",
+    "uri": "https://passiv.de/downloads/03_building_certification_criteria_archive_2015_08_res_en.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "hud-fpsf-1994",
+    "family": "hud-nahb",
+    "source_type": "established_engineering",
+    "title": "Frost-Protected Shallow Foundations Phase II, final report (NAHB Research Center for HUD, 1994)",
+    "uri": "https://www.huduser.gov/publications/pdf/frost.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "lowimpact-masonry-stoves",
+    "family": "lowimpact",
+    "source_type": "web",
+    "title": "Masonry stoves / kachelofens (Lowimpact.org topic introduction)",
+    "uri": "https://www.lowimpact.org/posts/topics/masonry-stoves/",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "cmhc-hrv-north",
+    "family": "cmhc",
+    "source_type": "technical_collection",
+    "title": "Survey of HRV/ERV Performance Issues in Canada's Near North and Far North (CMHC; Hockman, 2016 survey)",
+    "uri": "https://yukon.ca/sites/default/files/yhc/yhc-hrv-erv-performance-issues-canadas-north-report.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "ucdavis-diy-air-cleaners-2021",
+    "family": "uc-davis-wcec",
+    "source_type": "technical_collection",
+    "title": "Case Study: DIY Portable Air Cleaners (UC Davis Western Cooling Efficiency Center, Aug 2021)",
+    "uri": "https://energy.ucdavis.edu/wp-content/uploads/Case-Study_DIY-Portable-Air-Cleaners-083121.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "geiger-earthbag-cold",
+    "family": "earthbagbuilding",
+    "source_type": "web",
+    "title": "Earthbag Building in Cold Climates (Owen Geiger, EarthbagBuilding.com)",
+    "uri": "https://earthbagbuilding.com/articles/cold.htm",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "geiger-earthbag-insulation-myth",
+    "family": "naturalbuildingblog",
+    "source_type": "web",
+    "title": "The Myth of Earthbag Insulation (Owen Geiger, 2012)",
+    "uri": "https://naturalbuildingblog.com/the-myth-of-earthbag-insulation/",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gba-strawbale-northern",
+    "family": "greenbuildingadvisor",
+    "source_type": "web",
+    "title": "Straw-Bale Walls for Northern Climates (Ben Graham, New Frameworks; GreenBuildingAdvisor 2014/2018)",
+    "uri": "https://greenbuildingadvisor.com/article/straw-bale-walls-for-northern-climates",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "newframeworks-report-2011-summary",
+    "family": "naturalbuildingblog",
+    "source_type": "web",
+    "title": "Energy Performance of Straw Bale Buildings (New Frameworks report, Dec 2011; summary post)",
+    "uri": "https://naturalbuildingblog.com/?p=4549",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-esphome",
+    "family": "git",
+    "source_type": "git",
+    "title": "esphome/esphome",
+    "uri": "https://github.com/esphome/esphome",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "MIT AND GPL-3.0"
+   },
+   {
+    "key": "gh-home-assistant",
+    "family": "git",
+    "source_type": "git",
+    "title": "home-assistant/core",
+    "uri": "https://github.com/home-assistant/core",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "Apache-2.0"
+   },
+   {
+    "key": "gh-tasmota",
+    "family": "git",
+    "source_type": "git",
+    "title": "arendst/Tasmota",
+    "uri": "https://github.com/arendst/Tasmota",
+    "source_quality": "high",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-openhvac",
+    "family": "git",
+    "source_type": "git",
+    "title": "lbrombach/OpenHVACControl",
+    "uri": "https://github.com/lbrombach/OpenHVACControl",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-climaduino",
+    "family": "git",
+    "source_type": "git",
+    "title": "bbustin/climaduino",
+    "uri": "https://github.com/bbustin/climaduino",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-2.0"
+   },
+   {
+    "key": "gh-open-air",
+    "family": "git",
+    "source_type": "git",
+    "title": "Flamingo-tech/Open-AIR",
+    "uri": "https://github.com/Flamingo-tech/Open-AIR",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-halo",
+    "family": "git",
+    "source_type": "git",
+    "title": "yashmulgaonkar/halo",
+    "uri": "https://github.com/yashmulgaonkar/halo",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-project-aura",
+    "family": "git",
+    "source_type": "git",
+    "title": "21cncstudio/project_aura",
+    "uri": "https://github.com/21cncstudio/project_aura",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-sniffer",
+    "family": "git",
+    "source_type": "git",
+    "title": "kylemanna/sniffer",
+    "uri": "https://github.com/kylemanna/sniffer",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CC-BY-SA-4.0"
+   },
+   {
+    "key": "gh-open-weather-station",
+    "family": "git",
+    "source_type": "git",
+    "title": "panchazo/open-weather-station",
+    "uri": "https://github.com/panchazo/open-weather-station",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "Apache-2.0"
+   },
+   {
+    "key": "gh-nukit",
+    "family": "git",
+    "source_type": "git",
+    "title": "opennukit/Nukit-Open-Air-Purifier",
+    "uri": "https://github.com/opennukit/Nukit-Open-Air-Purifier",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-kels316",
+    "family": "git",
+    "source_type": "git",
+    "title": "Kels316/DIY-Air-Purifier",
+    "uri": "https://github.com/Kels316/DIY-Air-Purifier",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-openerv-tw4",
+    "family": "git",
+    "source_type": "git",
+    "title": "adouglas89/TW4-Energy-Recovery-Ventilator",
+    "uri": "https://github.com/adouglas89/TW4-Energy-Recovery-Ventilator",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-energyplus",
+    "family": "git",
+    "source_type": "git",
+    "title": "NatLabRockies/EnergyPlus",
+    "uri": "https://github.com/NatLabRockies/EnergyPlus",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-openstudio",
+    "family": "git",
+    "source_type": "git",
+    "title": "NatLabRockies/OpenStudio",
+    "uri": "https://github.com/NatLabRockies/OpenStudio",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   }
+  ],
+  "needs": [
+   {
+    "code": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "name": "A warm, dry, healthy dwelling in a cold climate",
+    "desired_state": "Every household lives in a dwelling that keeps habitable rooms warm enough through the coldest weather, stays free of persistent damp and mould, is ventilated without stagnant air, and is heated safely and affordably.",
+    "minimum_threshold": "WHO 2018 (strong recommendation): indoor temperatures high enough to protect from cold; 18 °C proposed for temperate and colder climates, higher for vulnerable groups. WHO 2009: persistent dampness and microbial growth avoided or minimised.",
+    "baseline_threshold": "18 °C or more in habitable rooms through the coldest week; efficient, safe thermal insulation (WHO 2018 conditional recommendation for cold climates); ventilation distributed through the dwelling with no stagnant zones and no surface condensation (WHO 2009); combustion appliances vented safely; foundations safe against frost heave.",
+    "improved_threshold": "Passive House level (PHI): space heating demand at most 15 kWh/(m2a) or heating load at most 10 W/m2; airtightness n50 at most 0.6 per hour; overheating in no more than 10% of hours above 25 °C; built and repaired with local materials and skills.",
+    "improvements": [
+     "less fuel or electricity for heating",
+     "local, low-embodied-energy materials",
+     "heating that works without grid power",
+     "balanced ventilation with heat recovery that does not freeze",
+     "build and repair with local skills"
+    ],
+    "baseline_status": "unknown",
+    "baseline_note": "Judged per dwelling. Thresholds from WHO 2018, WHO 2009 and the Passive House Institute."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "shel-structure-envelope",
+    "name": "Weatherproof structure and wall systems",
+    "description": "A load-bearing structure, walls and roof that keep out rain, wind and snow, built from timber, straw bale, earthbag, bamboo or masonry.",
+    "purpose": "Enclose habitable space against the weather.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high",
+    "failure_modes": [
+     "moisture in walls (straw, timber)",
+     "structural failure under snow load",
+     "thermal bypasses at details"
+    ]
+   },
+   {
+    "code": "shel-insulation-airtightness",
+    "name": "Thermal insulation and airtightness",
+    "description": "Continuous insulation of walls, roof and floor with an airtight layer and controlled vapour movement.",
+    "purpose": "Hold heat in and keep the structure dry.",
+    "bootstrap_level": "B0-B5",
+    "confidence": "high",
+    "uncertainties": [
+     "no source retrieved this session for conventional mineral-wool or cellulose timber-frame practice; add one"
+    ]
+   },
+   {
+    "code": "shel-frost-safe-foundation",
+    "name": "Frost-safe foundations",
+    "description": "Foundations that are not lifted by frost: deep footings below frost depth, or shallow footings protected by insulation.",
+    "purpose": "Keep the building stable in freezing ground.",
+    "bootstrap_level": "B1-B5",
+    "confidence": "high"
+   },
+   {
+    "code": "space-heating-cold-climate",
+    "name": "Space and water heating in cold climates",
+    "description": "Keeping dwellings and water warm through freezing winters: masonry heaters, wood stoves, heat pumps and heat distribution.",
+    "purpose": "Thermal comfort and safety in winter.",
+    "bootstrap_level": "B0-B7",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "carbon monoxide",
+     "chimney fire",
+     "loss of heat in a power cut (electric systems)"
+    ]
+   },
+   {
+    "code": "shel-ventilation-moisture",
+    "name": "Ventilation with heat recovery and moisture control",
+    "description": "Supplying fresh air and removing moisture and pollutants without losing most of the heat: balanced ventilation with heat or energy recovery, extract ventilation, humidity control.",
+    "purpose": "Healthy indoor air and dry structures in a tight building.",
+    "bootstrap_level": "B1-B6",
+    "confidence": "high",
+    "failure_modes": [
+     "core freeze-up in severe cold",
+     "unbalanced airflows",
+     "units switched off for cold drafts or noise"
+    ]
+   },
+   {
+    "code": "shel-indoor-climate-control",
+    "name": "Indoor climate monitoring and control",
+    "description": "Measuring temperature, humidity, CO2 and particles and controlling heaters, fans and valves.",
+    "purpose": "Run heating and ventilation to need and catch problems early.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   },
+   {
+    "code": "shel-indoor-air-cleaning",
+    "name": "Indoor particle filtration",
+    "description": "Removing smoke and fine particles from room air with filters and fans.",
+    "purpose": "Protect breathing during smoke events and from indoor sources.",
+    "bootstrap_level": "B5-B6",
+    "confidence": "high"
+   },
+   {
+    "code": "shel-building-energy-design",
+    "name": "Building thermal and energy design",
+    "description": "Modelling heat loss, heating demand, ventilation and comfort before building.",
+    "purpose": "Size envelope and heating correctly first time.",
+    "bootstrap_level": "B6",
+    "confidence": "high"
+   }
+  ],
+  "links": [
+   {
+    "capability": "shel-structure-envelope",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "shel-insulation-airtightness",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "who-housing-health-2018",
+    "note": "WHO 2018 conditional recommendation on insulation in cold climates"
+   },
+   {
+    "capability": "shel-frost-safe-foundation",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "space-heating-cold-climate",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "who-housing-health-2018",
+    "note": "Indoor temperature at least 18 °C"
+   },
+   {
+    "capability": "shel-ventilation-moisture",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "who-dampness-mould-2009",
+    "note": "Ventilation distributed, no stagnant zones; limit condensation"
+   },
+   {
+    "capability": "shel-ventilation-moisture",
+    "category": "Air and breathing",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "who-dampness-mould-2009"
+   },
+   {
+    "capability": "shel-indoor-climate-control",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "shel-indoor-climate-control",
+    "category": "Instrumentation and control",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "shel-indoor-air-cleaning",
+    "category": "Air and breathing",
+    "relevance": "required",
+    "state": "SUPPORTED",
+    "source": "ucdavis-diy-air-cleaners-2021"
+   },
+   {
+    "capability": "shel-indoor-air-cleaning",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "shel-building-energy-design",
+    "need": "warm-dry-healthy-dwelling",
+    "category": "Shelter and thermal comfort",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "shel-insulation-airtightness",
+    "requires": "shel-structure-envelope",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "shel-ventilation-moisture",
+    "requires": "shel-insulation-airtightness",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "phi-certification-criteria",
+    "note": "Tight envelopes (n50 <= 0.6) depend on mechanical ventilation."
+   },
+   {
+    "capability": "shel-structure-envelope",
+    "requires": "shel-frost-safe-foundation",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "space-heating-cold-climate",
+    "requires": "shel-insulation-airtightness",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "shel-ventilation-moisture",
+    "requires": "elec-power-conversion-control",
+    "kind": "benefits-from",
+    "state": "INFERRED",
+    "note": "Fans need reliable power; CMHC notes ECM motors are sensitive to diesel-generator power quality."
+   },
+   {
+    "capability": "shel-indoor-climate-control",
+    "requires": "elec-metering-payment",
+    "kind": "benefits-from",
+    "state": "INFERRED",
+    "note": "Shares the monitoring stack (ESPHome/Home Assistant, emonPi2)."
+   }
+  ],
+  "implementations": [
+   {
+    "code": "shel-straw-bale-cold-climate",
+    "capability": "shel-structure-envelope",
+    "name": "Straw-bale walls for northern climates (New Frameworks)",
+    "description": "Bales inside a structural frame with clay plaster interior as the air barrier; walls around R-33 without an exterior stud wall; one 1,200 sq ft addition tested at 0.84 ACH50. Seven Vermont/New York straw-bale buildings audited (blower door, IR, moisture) in 2011.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Seven buildings audited over seven years of construction.",
+      "state": "SUPPORTED",
+      "source": "newframeworks-report-2011-summary",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "0.84 ACH50 measured on one addition.",
+      "state": "SUPPORTED",
+      "source": "gba-strawbale-northern",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Air leakage mostly at roof penetrations and window edges; convective loss correlated with higher wall moisture.",
+      "state": "SUPPORTED",
+      "source": "newframeworks-report-2011-summary",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "carpentry, plastering",
+     "materials": "straw bales, timber, clay",
+     "repairability": "high",
+     "field_history": "Vermont cold climate, measured"
+    },
+    "failure_modes": [
+     "wall moisture at the top of walls and penetrations",
+     "fire risk during construction before plastering"
+    ],
+    "licence_class": "open",
+    "project": "New Frameworks Natural Building - Straw Bale Buildings Research Program (Vermont)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-ose-strawbale-house",
+    "capability": "shel-structure-envelope",
+    "name": "OSE open-source straw-bale house design",
+    "description": "Small barrier-free straw-bale house with south glazing, thermal-mass floor, cellulose attic and frost-protected shallow foundation (catalogue summary; OSE wiki not retrieved this session).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B0-B2",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Prototype intent stated; build not confirmed in sources read.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology - Open source strawbale house",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-earthbag-insulated-fill",
+    "capability": "shel-structure-envelope",
+    "name": "Earthbag walls with insulating fill (scoria, rice hulls, perlite)",
+    "description": "Bags filled with insulating material: rice hulls ~R-3/inch (~R-45 for 15 in), perlite R-2.7/inch, scoria walls estimated R-26 to R-30 (Kelly Hart, Crestone, Colorado). Soil-filled earthbags are only ~R-2 and are thermal mass, not insulation.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built": {
+      "answer": "Scoria-bag home and shop built by Kelly Hart.",
+      "state": "SUPPORTED",
+      "source": "geiger-earthbag-cold",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Soil-filled earthbags are poor insulators (~R-2 per wall).",
+      "state": "SUPPORTED",
+      "source": "geiger-earthbag-insulation-myth",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "R-values are estimates; scoria R-value 'debatable'.",
+      "state": "SUPPORTED",
+      "source": "geiger-earthbag-cold",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "skills": "earthbag laying",
+     "materials": "polypropylene bags, barbed wire, fill",
+     "field_history": "cold-climate examples few"
+    },
+    "licence_class": "unknown",
+    "project": "Earthbag Building (EarthbagBuilding.com, Owen Geiger)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-earthbag-dome",
+    "capability": "shel-structure-envelope",
+    "name": "Earthbag dome / superadobe (Nubian zigzag)",
+    "description": "Curved load-bearing earthbag dome; soil-filled walls give mass but little insulation in cold climates (catalogue summary).",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E2",
+    "validation": {
+     "failures_documented": {
+      "answer": "Soil-filled earthbags ~R-2: needs added insulation for cold climates.",
+      "state": "SUPPORTED",
+      "source": "geiger-earthbag-insulation-myth",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "Earthbag Dome / Superadobe 'Nubian Zigzag' curved-wall construction",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-bamboo-house-city-univ",
+    "capability": "shel-structure-envelope",
+    "name": "Low-rise bamboo house (City University London manual)",
+    "description": "Hand-tool bamboo construction for earthquake-resistant low-rise housing (catalogue summary). Tropical material: not suited to the cold-climate need.",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Manual based on practice; not verified here.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "City University London - Manual on Building Bamboo Houses",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-bamboo-cbsw-base-bahay",
+    "capability": "shel-structure-envelope",
+    "name": "Composite Bamboo Shear Wall single-storey house (INBAR / Base Bahay)",
+    "description": "Open-access manual (Nov 2025) for prefabricated CBSW wall panels and trusses (catalogue summary). Tropical/temperate only.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B3",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Base Bahay houses built in the Philippines (catalogue summary; not verified here).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "INBAR / Base Bahay - Bamboo Construction Manual for Single-Story Housing",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-open-building-institute",
+    "capability": "shel-structure-envelope",
+    "name": "Open Building Institute design library",
+    "description": "CC BY-SA library of building designs and modules (catalogue summary; site not retrieved this session).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B5",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Unknown from sources read.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Open Building Institute",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "shel-passive-house-envelope",
+    "capability": "shel-insulation-airtightness",
+    "name": "Passive House envelope (PHI-certified)",
+    "description": "Envelope designed and tested to PHI criteria: heating demand <= 15 kWh/(m2a) or load <= 10 W/m2, blower-door n50 <= 0.6 per hour, with certified ventilation heat recovery.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "measured_performance": {
+      "answer": "Certification requires a pressure test and calculated demand.",
+      "state": "SUPPORTED",
+      "source": "phi-certification-criteria",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "moderate to high",
+     "skills": "airtightness detailing, PHPP design",
+     "materials": "industrial insulation, triple glazing"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "shel-frost-protected-shallow-foundation",
+    "capability": "shel-frost-safe-foundation",
+    "name": "Frost-protected shallow foundation (FPSF)",
+    "description": "Vertical and horizontal wing insulation (XPS or EPS) around a shallow footing (as shallow as 16 in in severe US climates) so building and ground heat keep the soil below unfrozen; unheated buildings need insulation under the whole slab.",
+    "pathway": "practice",
+    "bootstrap_level": "B1-B5",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Over 1 million homes in Scandinavia over about 40 years.",
+      "state": "SUPPORTED",
+      "source": "hud-fpsf-1994",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Five monitored US demonstration homes (Vermont, Iowa, North Dakota, Alaska).",
+      "state": "SUPPORTED",
+      "source": "hud-fpsf-1994",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "1-4% cheaper than conventional (US 1994)",
+     "skills": "concrete, insulation placement",
+     "external_dependencies": "XPS/EPS boards"
+    },
+    "licence_class": "open",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "heat-masonry-heater",
+    "capability": "space-heating-cold-climate",
+    "name": "Masonry heater (kachelofen, contraflow or Russian type)",
+    "description": "1-5 tonnes of masonry around a firebrick firebox with 3-9 m of flues; one hot 2-hour burn of 10-20 kg of wood a day, flue gases 100-150 °C, about 5-6 kW of gentle radiant output; tested under EN 15250, dimensioned under EN 15544.",
+    "pathway": "practice",
+    "bootstrap_level": "B1-B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Central and eastern European practice since the 15th-16th centuries.",
+      "state": "SUPPORTED",
+      "source": "lowimpact-masonry-stoves",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Combustion efficiency stated 95-98% (practitioner source, not independently verified here).",
+      "state": "INFERRED",
+      "source": "lowimpact-masonry-stoves",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "several thousand pounds for a whole house",
+     "skills": "specialist masonry (course or professional)",
+     "materials": "firebrick (~40% alumina), clay or lime render, tile",
+     "energy": "3-4 t wood per year",
+     "repairability": "high",
+     "field_history": "centuries in Northern and Eastern Europe"
+    },
+    "failure_modes": [
+     "cracking from poor expansion joints",
+     "carbon monoxide if damper closed too early"
+    ],
+    "licence_class": "open",
+    "safety_critical": true,
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "heat-rocket-mass-heater-ose",
+    "capability": "space-heating-cold-climate",
+    "name": "Rocket mass heater (OSE wiki and community designs)",
+    "description": "J-tube rocket combustion feeding a cob or masonry bench; OSE combines it with a barrel cooktop and water pipes (catalogue summary). No independent efficiency, emissions or fire-safety test retrieved; insurance and code acceptance unknown.",
+    "pathway": "experimental",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E2",
+    "validation": {
+     "independently_verified": {
+      "answer": "No independent test data retrieved.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     },
+     "next_level_evidence": {
+      "answer": "Emissions and efficiency test to EN 15250 or similar; check Estonian fire-safety approval.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "skills": "cob and masonry",
+     "materials": "barrel, firebrick, cob"
+    },
+    "failure_modes": [
+     "backdraft and smoke",
+     "carbon monoxide",
+     "fire at the barrel"
+    ],
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Open Source Ecology - Rocket Stove / Rocket Mass Heater",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "heat-cold-climate-air-source-heat-pump",
+    "capability": "space-heating-cold-climate",
+    "name": "Cold-climate air-source heat pump",
+    "description": "Commercial inverter air-to-air or air-to-water heat pump rated for low outdoor temperatures. The NREL field-validation report could not be retrieved this session.",
+    "pathway": "purchase",
+    "bootstrap_level": "B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "measured_performance": {
+      "answer": "Not retrieved: NREL 'Field Validation of Air-Source Heat Pumps for Cold Climates' (2023).",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     },
+     "next_level_evidence": {
+      "answer": "Retrieve field COP at -15 to -25 °C and backup-heat use.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "moderate to high",
+     "external_dependencies": "grid or large battery; refrigerant service",
+     "repairability": "low (specialist)"
+    },
+    "external_dependencies": [
+     "electricity supply",
+     "refrigerant-qualified technician"
+    ],
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cook-ose-teg-stove",
+    "capability": "clean-cooking",
+    "name": "OSE portable forced-induction thermoelectric stove",
+    "description": "Fan-forced gasifier stove with a thermoelectric generator powering its fan; prototype-stage design documents (catalogue summary).",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Prototype stage per catalogue; not verified here.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OSE Open-Source Portable Forced-Induction Thermoelectric Solid-Fuel Stove",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cook-ose-rocket-stove",
+    "capability": "clean-cooking",
+    "name": "OSE rocket cookstove",
+    "description": "Brick and clay rocket cookstove from the OSE wiki (catalogue: parked).",
+    "pathway": "practice",
+    "bootstrap_level": "B0-B1",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Build logs on OSE wiki per catalogue; not verified here.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OSE Rocket Stove (Open Source Ecology)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "vent-commercial-hrv-erv",
+    "capability": "shel-ventilation-moisture",
+    "name": "Commercial HRV/ERV (balanced ventilation with heat recovery)",
+    "description": "Certified heat- or energy-recovery ventilator. In Canada's north the main problems are freeze-up, unbalanced airflows (under 10% properly balanced in one area), poor installation and missing maintenance; third-party commissioning (Whitehorse) gave the fewest problems.",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "failures_documented": {
+      "answer": "Freeze-up, imbalance, flex-duct frost, blockages, ECM sensitivity to generator power.",
+      "state": "SUPPORTED",
+      "source": "cmhc-hrv-north",
+      "locator": ""
+     },
+     "maintenance_experience": {
+      "answer": "Hundreds if not thousands of non-functioning units for lack of maintenance; twice-yearly maintenance recommended.",
+      "state": "SUPPORTED",
+      "source": "cmhc-hrv-north",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "moderate",
+     "skills": "installation, balancing and commissioning",
+     "external_dependencies": "electricity, filters",
+     "field_history": "standard in cold climates; known freeze issues"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "vent-diy-hrv-saskatchewan",
+    "capability": "shel-ventilation-moisture",
+    "name": "DIY HRV designs (University of Saskatchewan / Build-It-Solar)",
+    "description": "Collected DIY heat-recovery ventilator designs for cold climates, incl. a Saskatchewan design reproduced from Shurcliff's 'Air-to-Air Heat Exchangers for Houses' (catalogue summary).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Reference designs; performance data not retrieved.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "DIY Heat Recovery Ventilator (Build-It-Solar, incl. University of Saskatchewan design)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "vent-phico-double-flow",
+    "capability": "shel-ventilation-moisture",
+    "name": "Double-flow DIY HRV (Instructables, phico)",
+    "description": "Counter-flow HRV from ductwork, fans and a heat-exchanger core; CC BY-NC-SA (non-commercial) per catalogue.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Single documented build (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "non-commercial",
+    "project": "Double-Flow Controlled Mechanical Ventilation DIY HRV (Instructables, phico)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "vent-openerv-tw4",
+    "capability": "shel-ventilation-moisture",
+    "name": "OpenERV TW4 through-wall energy recovery ventilator",
+    "description": "Decentralised through-wall ERV from Ottawa (~85% sensible, ~80% latent recovery, ~60 CFM per catalogue); developer put the project on hold in June 2025; repository has no licence file at its root.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Repository active to Dec 2025; performance figures are the developer's claims.",
+      "state": "INFERRED",
+      "source": "gh-openerv-tw4",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "OpenERV TW4 (Open Energy Recovery Ventilator)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "vent-open-air-controls",
+    "capability": "shel-ventilation-moisture",
+    "name": "Open AIR ventilation controllers, valves and sensors",
+    "description": "Open (GPL-3.0) Home Assistant controllers for DucoBox and Orcon units, motorised room valves (recycled PETG), duct RH/CO2/temperature sensors; sold assembled or as kits.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Products sold in the Flamingo shop; DIY kits and assembly guides.",
+      "state": "SUPPORTED",
+      "source": "gh-open-air",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "a compatible commercial ventilation unit"
+    },
+    "licence_class": "share-alike",
+    "project": "Open AIR (open-source home ventilation control)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-esphome",
+    "capability": "shel-indoor-climate-control",
+    "name": "ESPHome firmware for sensors and climate controllers",
+    "description": "YAML-configured firmware for ESP32/ESP8266/RP2040 sensors, heaters, fans and thermostats; very active (Dec 2026); AC build pack exists.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained open project, daily commits.",
+      "state": "SUPPORTED",
+      "source": "gh-esphome",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "ESPHome (esphome/esphome)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-home-assistant",
+    "capability": "shel-indoor-climate-control",
+    "name": "Home Assistant local automation platform",
+    "description": "Local, privacy-first home automation integrating climate sensors, thermostats and HVAC.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained open project, daily commits.",
+      "state": "SUPPORTED",
+      "source": "gh-home-assistant",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "Home Assistant (home-assistant/core)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-tasmota",
+    "capability": "shel-indoor-climate-control",
+    "name": "Tasmota firmware for relays and sensors",
+    "description": "Local-control ESP firmware with rules, used for DIY thermostats, fan and valve controllers; AC build pack exists.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Large maintained open project.",
+      "state": "SUPPORTED",
+      "source": "gh-tasmota",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Tasmota (arendst/Tasmota)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-openhvac",
+    "capability": "shel-indoor-climate-control",
+    "name": "OpenHVAC multi-stage multi-zone controller",
+    "description": "Raspberry Pi controller for two heat stages, two cooling stages and three zones (dampers or hydronic valves); version 1 'in service for several years' for one customer; last update 2021.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "real_world_operation": {
+      "answer": "V1 in service for several years at a customer's building.",
+      "state": "SUPPORTED",
+      "source": "gh-openhvac",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "OpenHVAC (lbrombach/OpenHVACControl)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-climaduino",
+    "capability": "shel-indoor-climate-control",
+    "name": "Climaduino Arduino thermostat with humidity control",
+    "description": "Arduino + DHT22 thermostat with humidity control; inactive since 2016.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Author's build; inactive since 2016.",
+      "state": "SUPPORTED",
+      "source": "gh-climaduino",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "climaduino (bbustin/climaduino)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-project-aura",
+    "capability": "shel-indoor-climate-control",
+    "name": "Project Aura AQ air-quality station",
+    "description": "ESP32-S3 touchscreen station with Sensirion sensors, local dashboard, MQTT/Home Assistant and optional 0-10 V ventilation control; crowdfunded product; active.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained, with releases and a product line (aura-aq.com).",
+      "state": "SUPPORTED",
+      "source": "gh-project-aura",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Project Aura AQ",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-halo",
+    "capability": "shel-indoor-climate-control",
+    "name": "HALO ESP32 air-quality monitor",
+    "description": "ESP32-S3 monitor for PM, VOC, CO2 and several gases with touchscreen and ESPHome; active (Nov 2026).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Maintained repository with firmware and CAD.",
+      "state": "SUPPORTED",
+      "source": "gh-halo",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "HALO (open-source ESP32 air quality monitor)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-sniffer",
+    "capability": "shel-indoor-climate-control",
+    "name": "Sniffer ESP32 particulate and environment board",
+    "description": "KiCad board (TTGO T-Display, PMSA003, BME680) with Gerbers; author reports readings within 1% of three nearby PurpleAir sensors.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "measured_performance": {
+      "answer": "Author reports within 1% of three PurpleAir sensors (not independently verified).",
+      "state": "SUPPORTED",
+      "source": "gh-sniffer",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "project": "Sniffer (ESP32 air-quality sensor board)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "ctrl-open-weather-station",
+    "capability": "shel-indoor-climate-control",
+    "name": "Open weather station (Arduino + Ionic)",
+    "description": "Outdoor temperature, humidity and pressure with a local dashboard; listed in the OpenAgri catalogue.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Maintained to Nov 2024.",
+      "state": "SUPPORTED",
+      "source": "gh-open-weather-station",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "open-weather-station (panchazo/open-weather-station)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "air-corsi-rosenthal-box",
+    "capability": "shel-indoor-air-cleaning",
+    "name": "Corsi-Rosenthal box (box fan + four MERV-13 filters)",
+    "description": "US$74.48 build; estimated CADR 165-239 CFM, 70-102 W, 2.17-2.19 CADR/W, 53-61 dB; cost per CADR well below commercial units. CADR estimated, not measured to AHAM-AC-1.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5",
+    "evidence_maturity": "E4",
+    "validation": {
+     "measured_performance": {
+      "answer": "Airflow, power and noise measured; CADR estimated from filter rating.",
+      "state": "SUPPORTED",
+      "source": "ucdavis-diy-air-cleaners-2021",
+      "locator": ""
+     },
+     "independently_verified": {
+      "answer": "University lab case study.",
+      "state": "SUPPORTED",
+      "source": "ucdavis-diy-air-cleaners-2021",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "about US$75",
+     "skills": "none",
+     "external_dependencies": "box fan, MERV-13 filters"
+    },
+    "licence_class": "open",
+    "project": "Corsi-Rosenthal Box (CR Box) DIY air purifier",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "air-nukit",
+    "capability": "shel-indoor-air-cleaning",
+    "name": "Nukit open air purifier (laser-cut, PC fans, MERV-13)",
+    "description": "Laser-cut enclosure (DXF) for standard 2 x 20 x 20 in MERV-13 filters and 140 mm PC fans; parametric web builder; GPL-3.0.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B5-B6",
+    "evidence_maturity": "E2",
+    "validation": {
+     "built": {
+      "answer": "Design files and build guidance; no test data in README.",
+      "state": "SUPPORTED",
+      "source": "gh-nukit",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "external_dependencies": "laser cutter, PC fans"
+    },
+    "licence_class": "share-alike",
+    "project": "Nukit Open Air Purifier",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "air-kels316",
+    "capability": "shel-indoor-air-cleaning",
+    "name": "Kels316 DIY HEPA air purifier (USB powered)",
+    "description": "H13 vacuum filter, 120 mm fan and 3D-printed housing on a USB power bank; under AUD 100; basic smoke-generator testing only; no licence file.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "measured_performance": {
+      "answer": "Only basic smoke-generator testing.",
+      "state": "SUPPORTED",
+      "source": "gh-kels316",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "DIY Air Purifier (Kels316)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "design-energyplus",
+    "capability": "shel-building-energy-design",
+    "name": "EnergyPlus whole-building energy simulation",
+    "description": "Reference whole-building energy and HVAC simulation engine (US DOE lineage); active (Nov 2026).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained reference tool.",
+      "state": "SUPPORTED",
+      "source": "gh-energyplus",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "EnergyPlus (NatLabRockies/EnergyPlus)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "design-openstudio",
+    "capability": "shel-building-energy-design",
+    "name": "OpenStudio building modelling toolkit",
+    "description": "EnergyPlus and Radiance modelling SDK for envelope, loads and HVAC design; active (Nov 2026).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Maintained toolkit.",
+      "state": "SUPPORTED",
+      "source": "gh-openstudio",
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "OpenStudio (NatLabRockies/OpenStudio)",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "shel-straw-bale-cold-climate",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "newframeworks-report-2011-summary",
+    "locator": "",
+    "basis": "built_repeatedly: Seven buildings audited over seven years of construction."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-straw-bale-cold-climate",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-ose-strawbale-house",
+    "attribute": "bootstrap_level",
+    "value": "B0-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-earthbag-insulated-fill",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "geiger-earthbag-cold",
+    "locator": "",
+    "basis": "built: Scoria-bag home and shop built by Kelly Hart."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-earthbag-insulated-fill",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-earthbag-dome",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "geiger-earthbag-insulation-myth",
+    "locator": "",
+    "basis": "failures_documented: Soil-filled earthbags ~R-2: needs added insulation for cold climates."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-earthbag-dome",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-bamboo-house-city-univ",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-bamboo-cbsw-base-bahay",
+    "attribute": "bootstrap_level",
+    "value": "B1-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-open-building-institute",
+    "attribute": "bootstrap_level",
+    "value": "B1-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-passive-house-envelope",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "phi-certification-criteria",
+    "locator": "",
+    "basis": "measured_performance: Certification requires a pressure test and calculated demand."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-passive-house-envelope",
+    "attribute": "bootstrap_level",
+    "value": "B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-frost-protected-shallow-foundation",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "hud-fpsf-1994",
+    "locator": "",
+    "basis": "built_repeatedly: Over 1 million homes in Scandinavia over about 40 years."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "shel-frost-protected-shallow-foundation",
+    "attribute": "bootstrap_level",
+    "value": "B1-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "heat-masonry-heater",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "lowimpact-masonry-stoves",
+    "locator": "",
+    "basis": "built_repeatedly: Central and eastern European practice since the 15th-16th centuries."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "heat-masonry-heater",
+    "attribute": "bootstrap_level",
+    "value": "B1-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "heat-rocket-mass-heater-ose",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "heat-cold-climate-air-source-heat-pump",
+    "attribute": "bootstrap_level",
+    "value": "B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cook-ose-teg-stove",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cook-ose-rocket-stove",
+    "attribute": "bootstrap_level",
+    "value": "B0-B1",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-commercial-hrv-erv",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "cmhc-hrv-north",
+    "locator": "",
+    "basis": "failures_documented: Freeze-up, imbalance, flex-duct frost, blockages, ECM sensitivity to generator power."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-commercial-hrv-erv",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-diy-hrv-saskatchewan",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-phico-double-flow",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-openerv-tw4",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-open-air-controls",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-open-air",
+    "locator": "",
+    "basis": "built_repeatedly: Products sold in the Flamingo shop; DIY kits and assembly guides."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "vent-open-air-controls",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-esphome",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-esphome",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained open project, daily commits."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-esphome",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-home-assistant",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-home-assistant",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained open project, daily commits."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-home-assistant",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-tasmota",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-tasmota",
+    "locator": "",
+    "basis": "built_repeatedly: Large maintained open project."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-tasmota",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-openhvac",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-openhvac",
+    "locator": "",
+    "basis": "real_world_operation: V1 in service for several years at a customer's building."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-openhvac",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-climaduino",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-climaduino",
+    "locator": "",
+    "basis": "built: Author's build; inactive since 2016."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-climaduino",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-project-aura",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-project-aura",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained, with releases and a product line (aura-aq.com)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-project-aura",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-halo",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-halo",
+    "locator": "",
+    "basis": "built: Maintained repository with firmware and CAD."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-halo",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-sniffer",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-sniffer",
+    "locator": "",
+    "basis": "measured_performance: Author reports within 1% of three PurpleAir sensors (not independently verified)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-sniffer",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-open-weather-station",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-open-weather-station",
+    "locator": "",
+    "basis": "built: Maintained to Nov 2024."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "ctrl-open-weather-station",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "air-corsi-rosenthal-box",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "ucdavis-diy-air-cleaners-2021",
+    "locator": "",
+    "basis": "measured_performance: Airflow, power and noise measured; CADR estimated from filter rating."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "air-corsi-rosenthal-box",
+    "attribute": "bootstrap_level",
+    "value": "B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "air-nukit",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-nukit",
+    "locator": "",
+    "basis": "built: Design files and build guidance; no test data in README."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "air-nukit",
+    "attribute": "bootstrap_level",
+    "value": "B5-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "air-kels316",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-kels316",
+    "locator": "",
+    "basis": "measured_performance: Only basic smoke-generator testing."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "air-kels316",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "design-energyplus",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "gh-energyplus",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained reference tool."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "design-energyplus",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "design-openstudio",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "gh-openstudio",
+    "locator": "",
+    "basis": "built_repeatedly: Maintained toolkit."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "design-openstudio",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "PNNL / DOE 3D-Printed Mask Frames and Reusable Respirator Designs": "personal respiratory protection belongs in a separate (medical, independently reviewed) map",
+  "Toronto General Reusable N95 Respirator (tgh-apil)": "personal respiratory protection belongs in a separate (medical, independently reviewed) map"
+ }
+}

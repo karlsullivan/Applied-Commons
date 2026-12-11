@@ -1,0 +1,1622 @@
+{
+ "update": {
+  "origin": "maintainer",
+  "proposed_by": "claude-assistant (prepared for the maintainer, 2026-12-01)",
+  "summary": "Capability map: reliable household electricity (Energy), thresholds from the ESMAP Multi-Tier Framework; generation, storage, conversion and metering pathways with bootstrap and evidence levels; plus energy catalogue entries assessed under cooking, heating, winter growing, cold storage and pumping.",
+  "sources": [
+   {
+    "key": "esmap-mtf-2015",
+    "family": "world-bank-esmap",
+    "source_type": "standard",
+    "title": "Beyond Connections: Energy Access Redefined (World Bank / ESMAP, SE4ALL, 2015)",
+    "uri": "https://www.seforall.org/sites/default/files/Beyond-Connections-Introducing-Multi-Tier-Framework-for-Tracking-Energy-Access.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "mtf-tier-annex",
+    "family": "springer",
+    "source_type": "book_manual",
+    "title": "Annex 1: Definition of the Tiers of the Multitier Framework (Springer 2021, after ESMAP 2015)",
+    "uri": "https://link.springer.com/chapter/10.1007/978-3-030-75829-5_12",
+    "source_quality": "medium",
+    "source_authority": "peer-reviewed",
+    "license_original": "unknown"
+   },
+   {
+    "key": "lighting-global-iec-2020",
+    "family": "lighting-global",
+    "source_type": "standard",
+    "title": "IEC Quality Standards for Standalone Solar (Lighting Global, 2020): IEC TS 62257-9-8 and 9-5",
+    "uri": "https://www.lightingglobal.org/wp-content/uploads/2020/04/IEC-Quality-Standards-for-Standalone-Solar_Final.pdf",
+    "source_quality": "high",
+    "source_authority": "standards-body",
+    "license_original": "unknown"
+   },
+   {
+    "key": "piggott-recipe-book",
+    "family": "scoraigwind",
+    "source_type": "book_manual",
+    "title": "A Wind Turbine Recipe Book (Hugh Piggott, 2013 editions)",
+    "uri": "https://www.scoraigwind.com/axialplans/",
+    "source_quality": "high",
+    "source_authority": "practitioner",
+    "license_original": "copyright (sold)"
+   },
+   {
+    "key": "practical-action-micro-hydro",
+    "family": "practical-action",
+    "source_type": "technical_collection",
+    "title": "Micro-hydro power, technical brief (Practical Action)",
+    "uri": "https://ftpmirror.your.org/pub/misc/cd3wd/1002/_engy_KnO_100157_micro_hydro_energy_pa_en_131800_.pdf",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "hpnet-turgo-course",
+    "family": "hpnet",
+    "source_type": "web",
+    "title": "Turgo turbine local manufacturing e-learning (HPNET / SEEED, 2022)",
+    "uri": "https://www.hpnet.org/e-learning-local-manufacturing-turgo-turbines.html",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "zoetrope-applied-sciences",
+    "family": "applied-sciences",
+    "source_type": "web",
+    "title": "Zoetrope wind turbine construction guide (Applied Sciences, 2011)",
+    "uri": "https://applied-sciences.net/library/zoetrope/",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "CC BY-NC-ND 4.0 (guide); CC BY-SA 4.0 (images)"
+   },
+   {
+    "key": "ose-germany-wind",
+    "family": "ose",
+    "source_type": "mediawiki",
+    "title": "OSE Germany wind turbine wiki page (2014 snapshot)",
+    "uri": "https://wiki.opensourceecology.org/wiki/Germany/Wind_Turbine",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "CC BY-SA 4.0"
+   },
+   {
+    "key": "p2p-gek",
+    "family": "p2p-foundation",
+    "source_type": "mediawiki",
+    "title": "Open Source Gasifiers (P2P Foundation wiki)",
+    "uri": "https://wiki.p2pfoundation.net/Open_Source_Gasifiers",
+    "source_quality": "medium",
+    "source_authority": "community",
+    "license_original": "CC BY-SA 4.0"
+   },
+   {
+    "key": "opensmartmeter-docs",
+    "family": "enaccess",
+    "source_type": "web",
+    "title": "OpenSmartMeter documentation (EnAccess)",
+    "uri": "https://enaccess.github.io/OpenSmartMeter/docs",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "unknown"
+   },
+   {
+    "key": "uverter-hackaday",
+    "family": "hackaday",
+    "source_type": "web",
+    "title": "µVerter: the open-source solar micro-inverter (hackaday.io)",
+    "uri": "https://hackaday.io/project/204966-verter-the-open-source-solar-micro-inverter",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "CERN-OHL-S-2.0"
+   },
+   {
+    "key": "gh-stm32-sine",
+    "family": "git",
+    "source_type": "git",
+    "title": "jsphuebner/stm32-sine (OpenInverter firmware)",
+    "uri": "https://github.com/jsphuebner/stm32-sine",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "GPL-3.0"
+   },
+   {
+    "key": "gh-libresolar-mppt-2420-hc",
+    "family": "git",
+    "source_type": "git",
+    "title": "LibreSolar/mppt-2420-hc",
+    "uri": "https://github.com/LibreSolar/mppt-2420-hc",
+    "source_quality": "high",
+    "source_authority": "practitioner",
+    "license_original": "CERN-OHL-W-2.0",
+    "revision": "b1c11fee826d40b0465eae3dd58a15a336be2d7c"
+   },
+   {
+    "key": "gh-libresolar-bms-c1",
+    "family": "git",
+    "source_type": "git",
+    "title": "LibreSolar/bms-c1",
+    "uri": "https://github.com/LibreSolar/bms-c1",
+    "source_quality": "high",
+    "source_authority": "practitioner",
+    "license_original": "CERN-OHL-W-2.0",
+    "revision": "7c2dcc1c4f266ce2a977c386ddaa4319f1ed1095"
+   },
+   {
+    "key": "gh-emonpi2",
+    "family": "git",
+    "source_type": "git",
+    "title": "openenergymonitor/emonpi2",
+    "uri": "https://github.com/openenergymonitor/emonpi2",
+    "source_quality": "high",
+    "source_authority": "manufacturer",
+    "license_original": "GPL-3.0",
+    "revision": "cd3fd55c51e7b5f0bf3f0e6c802f00b7c4f960e6"
+   },
+   {
+    "key": "gh-openpaygo-python",
+    "family": "git",
+    "source_type": "git",
+    "title": "EnAccess/OpenPAYGO-python",
+    "uri": "https://github.com/EnAccess/OpenPAYGO-python",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "Apache-2.0"
+   },
+   {
+    "key": "gh-openpaygo-hw",
+    "family": "git",
+    "source_type": "git",
+    "title": "EnAccess/OpenPAYGO-HW",
+    "uri": "https://github.com/EnAccess/OpenPAYGO-HW",
+    "source_quality": "medium",
+    "source_authority": "practitioner",
+    "license_original": "Apache-2.0"
+   },
+   {
+    "key": "gh-openems",
+    "family": "git",
+    "source_type": "git",
+    "title": "OpenEMS/openems",
+    "uri": "https://github.com/OpenEMS/openems",
+    "source_quality": "high",
+    "source_authority": "practitioner",
+    "license_original": "AGPL-3.0 / EPL-2.0"
+   },
+   {
+    "key": "gh-green-energy-yakmoh",
+    "family": "git",
+    "source_type": "git",
+    "title": "yakmoh/Green-Energy",
+    "uri": "https://github.com/yakmoh/Green-Energy",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-watershed-ornl",
+    "family": "git",
+    "source_type": "git",
+    "title": "waterSHED-Model-ORNL/waterSHED-Model",
+    "uri": "https://github.com/waterSHED-Model-ORNL/waterSHED-Model",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "gh-ghedesigner",
+    "family": "git",
+    "source_type": "git",
+    "title": "BETSRG/GHEDesigner",
+    "uri": "https://github.com/BETSRG/GHEDesigner",
+    "source_quality": "high",
+    "source_authority": "established-reference",
+    "license_original": "see LICENSE"
+   },
+   {
+    "key": "gh-mk28hw-pump",
+    "family": "git",
+    "source_type": "git",
+    "title": "mk28hw/Water_Pump_Control_System",
+    "uri": "https://github.com/mk28hw/Water_Pump_Control_System",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "none"
+   },
+   {
+    "key": "gh-rivimey-solarpump",
+    "family": "git",
+    "source_type": "git",
+    "title": "rivimey/solarpump",
+    "uri": "https://github.com/rivimey/solarpump",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "none"
+   },
+   {
+    "key": "apeli-energies-2023",
+    "family": "mdpi",
+    "source_type": "other",
+    "title": "Krüger & Mutlu (2023) The Apeli: an affordable, low-emission and fuel-flexible Tier 4 advanced biomass cookstove. Energies 16(7):3278",
+    "uri": "https://www.mdpi.com/1996-1073/16/7/3278",
+    "source_quality": "high",
+    "source_authority": "peer-reviewed",
+    "license_original": "CC BY"
+   },
+   {
+    "key": "umn-dwg",
+    "family": "umn-extension",
+    "source_type": "web",
+    "title": "Deep winter greenhouses (University of Minnesota Extension)",
+    "uri": "https://extension.umn.edu/growing-systems/deep-winter-greenhouses",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "all rights reserved (site)"
+   },
+   {
+    "key": "sheffield-cold-room",
+    "family": "sheffield",
+    "source_type": "web",
+    "title": "Designing the world's most sustainable solar-powered cold room (University of Sheffield Grantham Centre)",
+    "uri": "https://grantham.sheffield.ac.uk/designing-the-worlds-most-sustainable-solar-powered-cold-room",
+    "source_quality": "medium",
+    "source_authority": "established-reference",
+    "license_original": "unknown"
+   },
+   {
+    "key": "instructables-solar-steve",
+    "family": "instructables",
+    "source_type": "web",
+    "title": "Building a Solar System for Pumping, Agricultural Irrigation and Stock Watering (Instructables)",
+    "uri": "https://www.instructables.com/Building-a-Solar-System-for-Pumping-Agricultural-I",
+    "source_quality": "low",
+    "source_authority": "community",
+    "license_original": "CC BY-NC-SA 4.0 (per catalogue)"
+   }
+  ],
+  "needs": [
+   {
+    "code": "household-electricity-access",
+    "category": "Energy",
+    "name": "Reliable household electricity",
+    "desired_state": "Every household has electricity for lighting, communication and the appliances its essential needs depend on, reliably and affordably, year-round including dark winters.",
+    "minimum_threshold": "MTF Tier 1 (ESMAP 2015): at least 3 W and 12 Wh per day, at least 4 hours a day including 1 hour in the evening; task lighting and phone charging.",
+    "baseline_threshold": "MTF Tier 3: at least 200 W and 1 kWh per day, at least 8 hours a day including 3 hours in the evening; general lighting, phone charging, TV, fan and medium-power appliances; basic service costing under 5% of household income.",
+    "improved_threshold": "MTF Tier 5: at least 2 kW and 8.2 kWh per day, at least 23 hours a day, with reliability, voltage quality, legality and safety met; built and repaired locally.",
+    "improvements": [
+     "supply through dark winters (low solar yield)",
+     "local build and repair of electronics",
+     "lower lifetime cost per kWh",
+     "battery longevity and safe end of life",
+     "productive-use loads (pumps, tools, cold storage)"
+    ],
+    "baseline_status": "unknown",
+    "baseline_note": "Tier choice for baseline (Tier 3) is an assistant proposal for the maintainer to confirm."
+   }
+  ],
+  "capabilities": [
+   {
+    "code": "elec-solar-pv-generation",
+    "name": "Solar photovoltaic generation",
+    "description": "Converting sunlight to DC electricity with PV modules, mounts and wiring.",
+    "purpose": "Primary off-grid generation where sun is adequate.",
+    "bootstrap_level": "B6-B7",
+    "confidence": "high",
+    "external_dependencies": [
+     "PV modules are industrial products"
+    ],
+    "resilience": {
+     "supply_chain_dependency": "high",
+     "electronics_dependency": "medium"
+    },
+    "uncertainties": [
+     "winter yield at high latitude (Estonia) needs a second source or seasonal storage"
+    ]
+   },
+   {
+    "code": "elec-small-wind-generation",
+    "name": "Small wind generation",
+    "description": "Wind turbines of tens of watts to a few kW charging batteries.",
+    "purpose": "Winter-complementary generation where wind is good.",
+    "bootstrap_level": "B1-B6",
+    "confidence": "medium",
+    "failure_modes": [
+     "blade or furling failure in storms",
+     "tower and guy failure"
+    ]
+   },
+   {
+    "code": "elec-micro-hydro-generation",
+    "name": "Micro- and pico-hydro generation",
+    "description": "Turbines (Pelton, Turgo, crossflow, propeller) driven by water diverted through a penstock, 5-100 kW (micro) or below 5 kW (pico).",
+    "purpose": "Continuous generation where a stream with head is available.",
+    "bootstrap_level": "B2-B5",
+    "confidence": "high"
+   },
+   {
+    "code": "elec-biomass-power",
+    "name": "Biomass gasification power",
+    "description": "Gasifying wood or residues and running an engine generator on the gas.",
+    "purpose": "Dispatchable power from local fuel.",
+    "bootstrap_level": "B4-B5",
+    "confidence": "medium",
+    "safety_critical": true,
+    "failure_modes": [
+     "carbon monoxide",
+     "tar fouling",
+     "fire"
+    ]
+   },
+   {
+    "code": "elec-battery-storage",
+    "name": "Battery storage and management",
+    "description": "Storing energy in batteries with a battery management system that protects cells.",
+    "purpose": "Match supply and demand across day and night.",
+    "bootstrap_level": "B6-B7",
+    "confidence": "high",
+    "safety_critical": true,
+    "failure_modes": [
+     "thermal runaway (lithium)",
+     "deep discharge",
+     "fault currents"
+    ],
+    "uncertainties": [
+     "no open, field-proven BMS yet in the catalogue beyond Libre Solar BMS C1 prototype testing"
+    ]
+   },
+   {
+    "code": "elec-power-conversion-control",
+    "name": "Charge control, conversion and energy management",
+    "description": "MPPT and PWM charge controllers, inverters, load controllers and energy-management software.",
+    "purpose": "Get energy from source to battery to load safely and efficiently.",
+    "bootstrap_level": "B6",
+    "confidence": "high",
+    "safety_critical": true
+   },
+   {
+    "code": "elec-metering-payment",
+    "name": "Metering, monitoring and payment",
+    "description": "Measuring energy and enabling payment (prepaid tokens, PAYGo).",
+    "purpose": "Know what is used, find faults, and fund the service.",
+    "bootstrap_level": "B6",
+    "confidence": "medium"
+   },
+   {
+    "code": "clean-cooking",
+    "name": "Clean cooking",
+    "description": "Cooking with stoves and fuels that meet indoor air-quality targets.",
+    "purpose": "Food preparation without harmful smoke.",
+    "bootstrap_level": "B0-B6",
+    "confidence": "medium"
+   },
+   {
+    "code": "space-heating-cold-climate",
+    "name": "Space and water heating in cold climates",
+    "description": "Keeping dwellings and water warm through freezing winters.",
+    "purpose": "Thermal comfort and safety in winter.",
+    "bootstrap_level": "B0-B6",
+    "confidence": "medium"
+   },
+   {
+    "code": "winter-protected-cultivation",
+    "name": "Protected winter cultivation",
+    "description": "Growing food through cold winters in passive-solar greenhouses with thermal storage.",
+    "purpose": "Year-round fresh food at high latitude.",
+    "bootstrap_level": "B1-B5",
+    "confidence": "medium"
+   },
+   {
+    "code": "off-grid-cold-storage",
+    "name": "Off-grid cold storage of produce",
+    "description": "Cold rooms and coolers powered off-grid to keep harvest fresh.",
+    "purpose": "Reduce post-harvest loss.",
+    "bootstrap_level": "B1-B6",
+    "confidence": "medium"
+   }
+  ],
+  "links": [
+   {
+    "capability": "elec-solar-pv-generation",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "elec-small-wind-generation",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "elec-micro-hydro-generation",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "elec-biomass-power",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "elec-battery-storage",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "elec-power-conversion-control",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "elec-metering-payment",
+    "need": "household-electricity-access",
+    "category": "Energy",
+    "relevance": "required",
+    "state": "INFERRED",
+    "note": "Capability set proposed from MTF service tiers and the catalogue."
+   },
+   {
+    "capability": "clean-cooking",
+    "category": "Food and nutrition",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "clean-cooking",
+    "category": "Air and breathing",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "space-heating-cold-climate",
+    "category": "Shelter and thermal comfort",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "winter-protected-cultivation",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "off-grid-cold-storage",
+    "category": "Cold chain and storage",
+    "relevance": "required",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "off-grid-cold-storage",
+    "category": "Food and nutrition",
+    "relevance": "supporting",
+    "state": "INFERRED"
+   }
+  ],
+  "dependencies": [
+   {
+    "capability": "elec-battery-storage",
+    "requires": "elec-power-conversion-control",
+    "kind": "requires",
+    "state": "INFERRED",
+    "note": "Batteries need charge control and protection."
+   },
+   {
+    "capability": "elec-solar-pv-generation",
+    "requires": "elec-power-conversion-control",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "elec-small-wind-generation",
+    "requires": "elec-power-conversion-control",
+    "kind": "requires",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "elec-micro-hydro-generation",
+    "requires": "elec-power-conversion-control",
+    "kind": "requires",
+    "state": "SUPPORTED",
+    "source": "practical-action-micro-hydro",
+    "note": "Electronic load controller keeps speed constant."
+   },
+   {
+    "capability": "elec-metering-payment",
+    "requires": "elec-power-conversion-control",
+    "kind": "benefits-from",
+    "state": "INFERRED"
+   },
+   {
+    "capability": "off-grid-cold-storage",
+    "requires": "elec-solar-pv-generation",
+    "kind": "benefits-from",
+    "state": "SUPPORTED",
+    "source": "sheffield-cold-room",
+    "note": "Homa Bay cold room is solar powered."
+   }
+  ],
+  "implementations": [
+   {
+    "code": "elec-shs-iec-quality-verified",
+    "capability": "elec-solar-pv-generation",
+    "name": "Quality-verified solar home system kit (IEC TS 62257-9-8)",
+    "description": "Purchased pico-solar or solar home system kit (PV up to 350 W) tested to IEC TS 62257-9-8 / 9-5; about 165 Lighting Global verified products sold more than 6 million units a year in 80+ countries (2020).",
+    "pathway": "purchase",
+    "role": "baseline",
+    "bootstrap_level": "B6-B7",
+    "evidence_maturity": "E5",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Over 6 million verified units sold per year.",
+      "state": "SUPPORTED",
+      "source": "lighting-global-iec-2020",
+      "locator": ""
+     },
+     "independently_verified": {
+      "answer": "ISO 17025-accredited lab testing to IEC TS 62257-9-5.",
+      "state": "SUPPORTED",
+      "source": "lighting-global-iec-2020",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "installation only",
+     "repairability": "low (sealed kits)",
+     "supply_chain_dependency": "high",
+     "field_history": "industrial commodity"
+    },
+    "licence_class": "restricted"
+   },
+   {
+    "code": "elec-piggott-axial-flux-turbine",
+    "capability": "elec-small-wind-generation",
+    "name": "Piggott axial-flux wind turbine (Recipe Book)",
+    "description": "Six sizes for 12, 24 and 48 V batteries: hand-carved wooden blades, welded steel frame, coil-wound axial-flux alternator with neodymium magnets. Not yet in the AC catalogue - candidate to add.",
+    "pathway": "bootstrap",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E3-E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "'Hundreds of turbines have been built to these designs around the world.'",
+      "state": "SUPPORTED",
+      "source": "piggott-recipe-book",
+      "locator": ""
+     },
+     "independently_reproduced": {
+      "answer": "Built by many independent builders and training groups (Wind Empowerment network) - only the publisher's statement retrieved here.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "low to moderate",
+     "skills": "woodwork, welding, coil winding",
+     "materials": "timber, steel, copper wire, resin, NdFeB magnets",
+     "repairability": "high",
+     "external_dependencies": "neodymium magnets",
+     "field_history": "hundreds built worldwide (publisher statement)"
+    },
+    "external_dependencies": [
+     "neodymium magnets"
+    ],
+    "licence_class": "restricted",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-zoetrope-vawt",
+    "capability": "elec-small-wind-generation",
+    "name": "Zoetrope vertical-axis wind turbine",
+    "description": "Household-materials VAWT (stove pipe, galvanised blades, trailer hub, coil-wound alternator); about 150-200 W observed in limited testing. Guide is CC BY-NC-ND 4.0 - not open under AC's licence policy.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B2",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "One unit built for supplemental water heating in Washington, USA.",
+      "state": "SUPPORTED",
+      "source": "zoetrope-applied-sciences",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "Approximate only: unidirectional anemometer and varying load.",
+      "state": "SUPPORTED",
+      "source": "zoetrope-applied-sciences",
+      "locator": ""
+     },
+     "failures_documented": {
+      "answer": "Blades shortened after harmonic resonance; PVC blades too heavy.",
+      "state": "SUPPORTED",
+      "source": "zoetrope-applied-sciences",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "very low",
+     "skills": "metalwork, coil winding",
+     "field_history": "single unit, 2011"
+    },
+    "licence_class": "non-commercial",
+    "project": "Zoetrope wind turbine (open-source, Creative Commons build guide)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-ose-tiva",
+    "capability": "elec-small-wind-generation",
+    "name": "OSE Germany TiVA vertical-axis turbine",
+    "description": "Research-phase VAWT rotor model (hybrid lift/drag, TSR 0.85); no prototype reported on the 2014 page.",
+    "pathway": "experimental",
+    "bootstrap_level": "B2-B3",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "No built prototype mentioned; 'research phase of product development'.",
+      "state": "SUPPORTED",
+      "source": "ose-germany-wind",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "field_history": "none"
+    },
+    "licence_class": "share-alike",
+    "project": "Open Source Ecology - Wind Turbine (open hardware, part of the Global Village Construction Set)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-micro-hydro-practical-action",
+    "capability": "elec-micro-hydro-generation",
+    "name": "Community micro-hydro scheme with electronic load controller",
+    "description": "5-100 kW run-of-river scheme: weir, headrace canal, penstock, Pelton/Turgo/crossflow turbine chosen by head, generator, electronic load controller with dump load; locally manufactured equipment where possible.",
+    "pathway": "practice",
+    "role": "baseline",
+    "bootstrap_level": "B2-B4",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "China alone has more than 85,000 small-scale hydropower plants.",
+      "state": "SUPPORTED",
+      "source": "practical-action-micro-hydro",
+      "locator": "p.1"
+     },
+     "maintenance_experience": {
+      "answer": "O&M usually by trained local craftspeople; ELC virtually maintenance free.",
+      "state": "SUPPORTED",
+      "source": "practical-action-micro-hydro",
+      "locator": "p.5-6"
+     }
+    },
+    "comparison": {
+     "capital": "high upfront, low running",
+     "skills": "civil works, machining, electrical",
+     "field_history": "established"
+    },
+    "licence_class": "open"
+   },
+   {
+    "code": "elec-seeed-turgo",
+    "capability": "elec-micro-hydro-generation",
+    "name": "SEEED Module K open Turgo turbine design",
+    "description": "Design spreadsheet, engineering drawings and 3D CAD for locally manufactured Turgo turbines (University of Bristol, PEEDA, NYSE, Kathmandu University, HPNET); access via request form, licence not stated.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B2-B3",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "real_world_operation": {
+      "answer": "NYSE video shows manufacture and installation at Mangmaya Khola, Taplejung, Nepal.",
+      "state": "SUPPORTED",
+      "source": "hpnet-turgo-course",
+      "locator": ""
+     },
+     "measured_performance": {
+      "answer": "No test data on the course page.",
+      "state": "UNKNOWN",
+      "source": "hpnet-turgo-course",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "casting and machining",
+     "field_history": "Nepal installations"
+    },
+    "licence_class": "unknown",
+    "project": "SEEED Accelerator Module K: open-source Turgo micro-hydro turbine",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-watershed-model",
+    "capability": "elec-micro-hydro-generation",
+    "name": "waterSHED small-hydro design model (ORNL)",
+    "description": "Python tool to design and simulate standard modular hydropower plants; research code with case studies (US rivers), last update 2022.",
+    "pathway": "other",
+    "role": "alternative",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Released research code with user guide.",
+      "state": "SUPPORTED",
+      "source": "gh-watershed-ornl",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "hydropower engineering, Python"
+    },
+    "licence_class": "unknown",
+    "project": "waterSHED-Model (Oak Ridge National Laboratory)"
+   },
+   {
+    "code": "elec-gek-gasifier",
+    "capability": "elec-biomass-power",
+    "name": "GEK gasifier / Power Pallet (All Power Labs)",
+    "description": "Open modular downdraft gasifier (and biochar mode) since 2008, evolved into the Power Pallet genset; 300+ systems in 40 countries reported.",
+    "pathway": "purchase",
+    "bootstrap_level": "B4-B5",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Over 300 systems in 40 countries, research at 50+ universities.",
+      "state": "SUPPORTED",
+      "source": "p2p-gek",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "moderate to high",
+     "skills": "engine and gasifier operation",
+     "field_history": "since 2008"
+    },
+    "failure_modes": [
+     "carbon monoxide exposure",
+     "tar"
+    ],
+    "licence_class": "unknown",
+    "safety_critical": true,
+    "project": "P2P Foundation - Open Source Gasifiers (GEK / Power Pallet)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-libresolar-bms-c1",
+    "capability": "elec-battery-storage",
+    "name": "Libre Solar BMS C1",
+    "description": "3-16 Li-ion cells in series, 70-100 A continuous depending on MOSFETs and heat sink, TI bq76952, ESP32-C3; schematic, BOM, housing CAD and a v0.3 test report published; funded by EnAccess.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "built": {
+      "answer": "Prototype boards with a v0.3 test report.",
+      "state": "SUPPORTED",
+      "source": "gh-libresolar-bms-c1",
+      "locator": "testing/v0.3"
+     },
+     "independently_reproduced": {
+      "answer": "Not documented.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "SMD assembly, firmware",
+     "external_dependencies": "electronic components",
+     "repairability": "medium"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Libre Solar Project (open DC energy building blocks: charge controllers, BMS, energy management, OER)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-libresolar-mppt-2420-hc",
+    "capability": "elec-power-conversion-control",
+    "name": "Libre Solar MPPT 2420 HC charge controller",
+    "description": "80 V PV input, 10-32 V battery, 20 A, STM32G431, CAN; beta (prototype built and tested); AC build pack prepared 2026-12-01.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "'Prototype built and tested, development ongoing'.",
+      "state": "SUPPORTED",
+      "source": "gh-libresolar-mppt-2420-hc",
+      "locator": ""
+     },
+     "independently_reproduced": {
+      "answer": "Not documented.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "SMD assembly, Zephyr firmware",
+     "repairability": "medium",
+     "field_history": "beta; unchanged since 2021"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Libre Solar Project (open DC energy building blocks: charge controllers, BMS, energy management, OER)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-openems",
+    "capability": "elec-power-conversion-control",
+    "name": "OpenEMS energy management system",
+    "description": "Modular open-source EMS (Edge, UI, Backend) for monitoring and controlling storage, PV and loads; association of universities and manufacturers; very active (Nov 2026).",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "real_world_operation": {
+      "answer": "README describes production setups with external hardware.",
+      "state": "SUPPORTED",
+      "source": "gh-openems",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "Java, energy systems integration"
+    },
+    "licence_class": "share-alike",
+    "project": "OpenEMS",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-openinverter-stm32-sine",
+    "capability": "elec-power-conversion-control",
+    "name": "OpenInverter (stm32-sine) motor inverter",
+    "description": "GPL-3.0 firmware for three-phase motor control on Huebner and derivative hardware, with a battery-charger mode; 202 stars, 84 forks. Catalogue claims use for solar water pumping - not shown in sources retrieved.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "independently_reproduced": {
+      "answer": "Derivative hardware (e.g. Open Source Tesla controller).",
+      "state": "SUPPORTED",
+      "source": "gh-stm32-sine",
+      "locator": ""
+     },
+     "real_world_operation": {
+      "answer": "Solar-pumping use unverified.",
+      "state": "UNKNOWN",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "power electronics",
+     "field_history": "EV conversion community"
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "Open Inverter",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-uverter",
+    "capability": "elec-power-conversion-control",
+    "name": "µVerter open solar micro-inverter",
+    "description": "Target 450 VA micro-inverter for 350-550 W PV, CERN-OHL-S-2.0, path to IEC grid compliance; no build or test results published.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "No hardware build or test results shown.",
+      "state": "SUPPORTED",
+      "source": "uverter-hackaday",
+      "locator": ""
+     }
+    },
+    "licence_class": "share-alike",
+    "safety_critical": true,
+    "project": "µVerter (owntech foundation)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-green-energy-yakmoh",
+    "capability": "elec-power-conversion-control",
+    "name": "Green-Energy off-grid inverter (yakmoh)",
+    "description": "Modular off-grid sine inverter with mains charging: EGS002/EG8010 and STM32 controller; author reports modules tested on 12 V and 24 V; charge controller not done. No licence.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Author tested oscillator, power, display, current-sensor and supply modules.",
+      "state": "SUPPORTED",
+      "source": "gh-green-energy-yakmoh",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "safety_critical": true,
+    "project": "Green-Energy (yakmoh)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-mk28hw-pump-controller",
+    "capability": "elec-power-conversion-control",
+    "name": "mk28hw solar pump controller (Arduino demo)",
+    "description": "ATmega328P demo: potentiometer stands in for battery voltage, LED for the pump relay; no licence. Recommend park.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0-E1",
+    "validation": {
+     "built": {
+      "answer": "Bench demo only.",
+      "state": "SUPPORTED",
+      "source": "gh-mk28hw-pump",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "mk28hw Water_Pump_Control_System (open-source solar water-pump controller)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-rivimey-solarpump",
+    "capability": "elec-power-conversion-control",
+    "name": "rivimey solarpump controller v3",
+    "description": "Off-the-shelf v1 worked; v2 never built; v3 KiCad design (RP2040, dual buck) based on an Instructables 1 kW MPPT; no licence. Recommend park.",
+    "pathway": "experimental",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E0",
+    "validation": {
+     "built": {
+      "answer": "v3 not reported built.",
+      "state": "SUPPORTED",
+      "source": "gh-rivimey-solarpump",
+      "locator": ""
+     }
+    },
+    "licence_class": "none",
+    "project": "rivimey solarpump (open-source solar pump controller with battery reserve)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-emonpi2",
+    "capability": "elec-metering-payment",
+    "name": "OpenEnergyMonitor emonPi2",
+    "description": "6-channel CT energy monitor with integrated Raspberry Pi base station, ±1.2% combined accuracy; sold assembled; AC build pack prepared 2026-12-01.",
+    "pathway": "purchase",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E4",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Commercial product with factory test firmware.",
+      "state": "SUPPORTED",
+      "source": "gh-emonpi2",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "installation; competent person for hard-wiring",
+     "repairability": "high (open design)"
+    },
+    "licence_class": "share-alike",
+    "project": "OpenEnergyMonitor (emon / emonPi / EmonCMS)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-openpaygo-token",
+    "capability": "elec-metering-payment",
+    "name": "OpenPAYGO Token",
+    "description": "Open token system for pay-as-you-go devices: Python server/device library and C/Arduino hardware examples (keypad, IR); the older repository is deprecated in favour of OpenPAYGO-python.",
+    "pathway": "other",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built": {
+      "answer": "Maintained libraries and hardware examples (July 2026).",
+      "state": "SUPPORTED",
+      "source": "gh-openpaygo-python",
+      "locator": ""
+     },
+     "real_world_operation": {
+      "answer": "Use in commercial products claimed by catalogue; not verified here.",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "open",
+    "project": "OpenPAYGO (EnAccess)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "elec-opensmartmeter",
+    "capability": "elec-metering-payment",
+    "name": "EnAccess OpenSmartMeter",
+    "description": "Open prepaid smart meter with hardware, firmware, web software and casing files; 'functional prototype'; meets IEC and key Nigerian regulations per the docs.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Functional prototype.",
+      "state": "SUPPORTED",
+      "source": "opensmartmeter-docs",
+      "locator": ""
+     }
+    },
+    "licence_class": "unknown",
+    "project": "OpenSmartMeter (enAccess)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cook-apeli-stove",
+    "capability": "clean-cooking",
+    "name": "Apeli forced-draft pellet cookstove (DBFZ)",
+    "description": "Under 1.1 kg gasifier stove with 0.55 W USB fan; wood pellets at high load: 44.1% efficiency, CO 0.272 g/MJd, PM2.5 17.2 mg/MJd (modified ISO 19867-1); estimated under US$10 in a 60-stove series (Togo 2021 prices).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B3-B5",
+    "evidence_maturity": "E1-E2",
+    "validation": {
+     "measured_performance": {
+      "answer": "Lab tests to modified ISO 19867-1; Tier 4 overall (preliminary).",
+      "state": "SUPPORTED",
+      "source": "apeli-energies-2023",
+      "locator": ""
+     },
+     "real_world_operation": {
+      "answer": "56 stoves delivered to Togo in June 2022 for field tests; early feedback only.",
+      "state": "SUPPORTED",
+      "source": "apeli-energies-2023",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "under US$10 (estimate)",
+     "external_dependencies": "pellets, USB power bank, fan"
+    },
+    "licence_class": "unknown",
+    "project": "Apeli - affordable, low-emission, fuel-flexible Tier 4 advanced biomass cookstove",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "cold-efa-low-carbon-cold-room",
+    "capability": "off-grid-cold-storage",
+    "name": "Efficiency for Access low-carbon solar cold room",
+    "description": "Off-grid solar cold room using natural local insulation; built and operating in Homa Bay, Kenya; about 63% lower embedded emissions and ~20% lower cost than conventional (reported).",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B6",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "real_world_operation": {
+      "answer": "Built and operating in Homa Bay, Kenya; no formal test process described.",
+      "state": "SUPPORTED",
+      "source": "sheffield-cold-room",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "~20% below conventional cold room (reported)",
+     "external_dependencies": "refrigeration unit, PV, batteries"
+    },
+    "licence_class": "unknown",
+    "project": "Efficiency for Access - Designing for Sustainability: Blueprint for a Low-Carbon Cold Room",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "grow-umn-deep-winter-greenhouse",
+    "capability": "winter-protected-cultivation",
+    "name": "UMN Deep Winter Greenhouse (v2.1 farm-scale, v2.2)",
+    "description": "Passive-solar greenhouse: steep south glazing, fan-driven air into insulated soil or rock thermal mass; construction manuals by request; five Minnesota farm partners building and testing farm-scale prototypes.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B1-B5",
+    "evidence_maturity": "E2-E3",
+    "validation": {
+     "built_repeatedly": {
+      "answer": "Five named farm partners building farm-scale prototypes; analysis of eight Minnesota producers (2017-18).",
+      "state": "SUPPORTED",
+      "source": "umn-dwg",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "capital": "budget estimator provided; v2.2 higher per square foot",
+     "field_history": "Minnesota winters"
+    },
+    "licence_class": "restricted",
+    "project": "Deep Winter Greenhouse (University of Minnesota Extension)",
+    "role": "candidate_implementation"
+   },
+   {
+    "code": "heat-ghedesigner",
+    "capability": "space-heating-cold-climate",
+    "name": "GHEDesigner ground heat exchanger design tool",
+    "description": "Python package (OSU, ORNL, NLR) that sizes and places boreholes for ground-source heat pumps, including district systems; actively developed (Nov 2026).",
+    "pathway": "other",
+    "role": "alternative",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E3",
+    "validation": {
+     "built": {
+      "answer": "Maintained package with documentation and published algorithms.",
+      "state": "SUPPORTED",
+      "source": "gh-ghedesigner",
+      "locator": ""
+     }
+    },
+    "comparison": {
+     "skills": "HVAC engineering"
+    },
+    "licence_class": "unknown",
+    "project": "GHEDesigner (BETSRG) - open-source ground-source heat-pump design tool"
+   },
+   {
+    "code": "pump-solar-steve-instructable",
+    "capability": "@cap:Water lifting (pumping)",
+    "name": "Direct-coupled solar pumping for irrigation and stock (Instructables)",
+    "description": "Multipurpose direct solar pumping from creek to storage, irrigation of ~5 ha and stock water (catalogue summary; page details not retrievable here). CC BY-NC-SA per catalogue - non-commercial.",
+    "pathway": "fabricate",
+    "bootstrap_level": "B6",
+    "evidence_maturity": "E1",
+    "validation": {
+     "built": {
+      "answer": "Single farm system documented as a build guide (catalogue summary).",
+      "state": "INFERRED",
+      "source": null,
+      "locator": ""
+     }
+    },
+    "licence_class": "non-commercial",
+    "project": "Building a Solar System for Pumping, Irrigation and Stock Watering (Instructables, 'Solar Steve')",
+    "role": "candidate_implementation"
+   }
+  ],
+  "assessments": [
+   {
+    "subject_type": "implementation",
+    "subject": "elec-shs-iec-quality-verified",
+    "attribute": "evidence_maturity",
+    "value": "E5",
+    "state": "SUPPORTED",
+    "source": "lighting-global-iec-2020",
+    "locator": "",
+    "basis": "built_repeatedly: Over 6 million verified units sold per year."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-shs-iec-quality-verified",
+    "attribute": "bootstrap_level",
+    "value": "B6-B7",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-piggott-axial-flux-turbine",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "piggott-recipe-book",
+    "locator": "",
+    "basis": "built_repeatedly: 'Hundreds of turbines have been built to these designs around the world.'"
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-piggott-axial-flux-turbine",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-zoetrope-vawt",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "zoetrope-applied-sciences",
+    "locator": "",
+    "basis": "built: One unit built for supplemental water heating in Washington, USA."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-zoetrope-vawt",
+    "attribute": "bootstrap_level",
+    "value": "B1-B2",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-ose-tiva",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "ose-germany-wind",
+    "locator": "",
+    "basis": "built: No built prototype mentioned; 'research phase of product development'."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-ose-tiva",
+    "attribute": "bootstrap_level",
+    "value": "B2-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-micro-hydro-practical-action",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "practical-action-micro-hydro",
+    "locator": "p.1",
+    "basis": "built_repeatedly: China alone has more than 85,000 small-scale hydropower plants."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-micro-hydro-practical-action",
+    "attribute": "bootstrap_level",
+    "value": "B2-B4",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-seeed-turgo",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "hpnet-turgo-course",
+    "locator": "",
+    "basis": "real_world_operation: NYSE video shows manufacture and installation at Mangmaya Khola, Taplejung, Nepal."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-seeed-turgo",
+    "attribute": "bootstrap_level",
+    "value": "B2-B3",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-watershed-model",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-watershed-ornl",
+    "locator": "",
+    "basis": "built: Released research code with user guide."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-watershed-model",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-gek-gasifier",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "p2p-gek",
+    "locator": "",
+    "basis": "built_repeatedly: Over 300 systems in 40 countries, research at 50+ universities."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-gek-gasifier",
+    "attribute": "bootstrap_level",
+    "value": "B4-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-libresolar-bms-c1",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-libresolar-bms-c1",
+    "locator": "testing/v0.3",
+    "basis": "built: Prototype boards with a v0.3 test report."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-libresolar-bms-c1",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-libresolar-mppt-2420-hc",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-libresolar-mppt-2420-hc",
+    "locator": "",
+    "basis": "built: 'Prototype built and tested, development ongoing'."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-libresolar-mppt-2420-hc",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openems",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "gh-openems",
+    "locator": "",
+    "basis": "real_world_operation: README describes production setups with external hardware."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openems",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openinverter-stm32-sine",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-stm32-sine",
+    "locator": "",
+    "basis": "independently_reproduced: Derivative hardware (e.g. Open Source Tesla controller)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openinverter-stm32-sine",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-uverter",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "uverter-hackaday",
+    "locator": "",
+    "basis": "built: No hardware build or test results shown."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-uverter",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-green-energy-yakmoh",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "gh-green-energy-yakmoh",
+    "locator": "",
+    "basis": "built: Author tested oscillator, power, display, current-sensor and supply modules."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-green-energy-yakmoh",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-mk28hw-pump-controller",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-mk28hw-pump",
+    "locator": "",
+    "basis": "built: Bench demo only."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-mk28hw-pump-controller",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-rivimey-solarpump",
+    "attribute": "evidence_maturity",
+    "value": "E0",
+    "state": "SUPPORTED",
+    "source": "gh-rivimey-solarpump",
+    "locator": "",
+    "basis": "built: v3 not reported built."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-rivimey-solarpump",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-emonpi2",
+    "attribute": "evidence_maturity",
+    "value": "E4",
+    "state": "SUPPORTED",
+    "source": "gh-emonpi2",
+    "locator": "",
+    "basis": "built_repeatedly: Commercial product with factory test firmware."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-emonpi2",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openpaygo-token",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "gh-openpaygo-python",
+    "locator": "",
+    "basis": "built: Maintained libraries and hardware examples (July 2026)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-openpaygo-token",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-opensmartmeter",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "opensmartmeter-docs",
+    "locator": "",
+    "basis": "built: Functional prototype."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "elec-opensmartmeter",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cook-apeli-stove",
+    "attribute": "evidence_maturity",
+    "value": "E1",
+    "state": "SUPPORTED",
+    "source": "apeli-energies-2023",
+    "locator": "",
+    "basis": "measured_performance: Lab tests to modified ISO 19867-1; Tier 4 overall (preliminary)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cook-apeli-stove",
+    "attribute": "bootstrap_level",
+    "value": "B3-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-efa-low-carbon-cold-room",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "sheffield-cold-room",
+    "locator": "",
+    "basis": "real_world_operation: Built and operating in Homa Bay, Kenya; no formal test process described."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "cold-efa-low-carbon-cold-room",
+    "attribute": "bootstrap_level",
+    "value": "B1-B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-umn-deep-winter-greenhouse",
+    "attribute": "evidence_maturity",
+    "value": "E2",
+    "state": "SUPPORTED",
+    "source": "umn-dwg",
+    "locator": "",
+    "basis": "built_repeatedly: Five named farm partners building farm-scale prototypes; analysis of eight Minnesota producers (2017-18)."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "grow-umn-deep-winter-greenhouse",
+    "attribute": "bootstrap_level",
+    "value": "B1-B5",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "heat-ghedesigner",
+    "attribute": "evidence_maturity",
+    "value": "E3",
+    "state": "SUPPORTED",
+    "source": "gh-ghedesigner",
+    "locator": "",
+    "basis": "built: Maintained package with documentation and published algorithms."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "heat-ghedesigner",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   },
+   {
+    "subject_type": "implementation",
+    "subject": "pump-solar-steve-instructable",
+    "attribute": "bootstrap_level",
+    "value": "B6",
+    "state": "INFERRED",
+    "basis": "Assistant judgement from the materials, tools and parts the sources describe."
+   }
+  ]
+ },
+ "not_mapped": {
+  "Open Source Ecology Power Cube": "parked; hydraulic power unit, not electricity",
+  "Open Source Ecology - Rocket Stove / Rocket Mass Heater": "discovered; OSE wiki not retrievable this session",
+  "OSoCooL - Open Source Cookstove Library (EWB-HK)": "not checked this session"
+ }
+}
