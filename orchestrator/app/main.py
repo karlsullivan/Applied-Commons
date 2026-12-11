@@ -3485,6 +3485,62 @@ def library_review(key: str, item: LibraryReview):
             return result
 
 
+class LibraryLinkIn(BaseModel):
+    """A link the maintainer adds from a library record to a canonical AC
+    record, named by its code (a category by its name, a graph source by
+    its key)."""
+    record: str = Field(min_length=3, max_length=300)
+    target_type: str = Field(pattern="^(project|capability|category|graph-source|module|standard)$")
+    target: str = Field(min_length=1, max_length=300)
+    basis: str = Field(min_length=3, max_length=1000)
+    status: str = Field(default="confirmed", pattern="^(candidate|confirmed)$")
+    note: str = Field(default="", max_length=4000)
+    decided_by: str = Field(min_length=2, max_length=200)
+
+
+_LINK_TARGETS = {
+    "project": "SELECT id FROM projects WHERE code = %s",
+    "capability": "SELECT id FROM capabilities WHERE code = %s",
+    "category": "SELECT id FROM need_categories WHERE name = %s",
+    "graph-source": "SELECT id FROM graph_sources WHERE key = %s",
+    "module": "SELECT id FROM modules WHERE code = %s",
+    "standard": "SELECT id FROM standards WHERE code = %s ORDER BY id DESC LIMIT 1",
+}
+
+
+@app.post("/library/links", status_code=201)
+def library_link_add(item: LibraryLinkIn):
+    """Add a link from a library record to a canonical AC record. A link
+    that exists is updated to this status and note; a decided link is kept
+    by later imports."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT id FROM library_records WHERE external_key = %s", (item.record,))
+            record = cur.fetchone()
+            if record is None:
+                raise HTTPException(status_code=404, detail="no such library record")
+            cur.execute(_LINK_TARGETS[item.target_type], (item.target,))
+            target = cur.fetchone()
+            if target is None:
+                raise HTTPException(status_code=404,
+                                    detail=f"no {item.target_type} named {item.target!r}")
+            cur.execute(
+                """
+                INSERT INTO library_links (record_id, target_type, target_id, basis, status,
+                                           note, decided_by, decided_at)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, NOW())
+                ON CONFLICT (record_id, target_type, target_id) DO UPDATE
+                    SET status = EXCLUDED.status, note = EXCLUDED.note,
+                        decided_by = EXCLUDED.decided_by, decided_at = NOW()
+                RETURNING id, status
+                """,
+                (record["id"], item.target_type, target["id"], item.basis, item.status,
+                 item.note, item.decided_by))
+            row = cur.fetchone()
+        conn.commit()
+    return row
+
+
 @app.post("/library/links/{link_id}/decision")
 def library_link_decision(link_id: int, item: LibraryDecision):
     """Confirm or reject a proposed link to a canonical AC record."""
@@ -3601,7 +3657,7 @@ def claim_job(item: JobClaim):
                         - CASE WHEN project_id IN (
                                        SELECT p.id FROM projects p
                                        JOIN need_categories c ON c.id = p.category_id
-                                       WHERE c.name = ANY(%s))
+                                       WHERE c.name = ANY(%s) AND p.code <> ALL(%s))
                                    OR input->>'category_id' IN (
                                        SELECT id::text FROM need_categories
                                        WHERE name = ANY(%s))
@@ -3629,6 +3685,7 @@ def claim_job(item: JobClaim):
                     AGING_PER_DAY,
                     AGING_MAX,
                     list(research.SOFTWARE_CATEGORIES),
+                    list(research.KNOWLEDGE_PROJECTS),
                     list(research.SOFTWARE_CATEGORIES),
                     research.SOFTWARE_PENALTY,
                     item.worker,

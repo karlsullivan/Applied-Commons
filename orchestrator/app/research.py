@@ -99,6 +99,13 @@ ENABLER_ASSESSMENT_PRIORITY = 0.75
 SOFTWARE_CATEGORIES = ("Computing and open data", "Mapping and geospatial",
                        "Finance and payments")
 SOFTWARE_PENALTY = 0.2
+#: Software-last means writing code, not capturing knowledge (maintainer
+#: decision 2026-12-11): these knowledge projects in the software
+#: categories are not put behind. A `knowledge` value of the M2 form field
+#: replaces this list.
+KNOWLEDGE_PROJECTS = ("c151-kiwix", "c153-openstreetmap-osm", "c153-organic-maps",
+                      "c153-osmand", "c153-opentopomap", "c153-openaerialmap-oam",
+                      "c151-humanitarian-data-exchange-hdx")
 
 
 def admission_attention(track: str | None, category: str | None) -> float:
