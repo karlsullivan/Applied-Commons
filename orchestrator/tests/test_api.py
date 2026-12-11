@@ -1113,6 +1113,15 @@ def test_software_categories_are_claimed_and_admitted_last(client):
     sql("UPDATE jobs SET status = 'queued', worker = 'unassigned'")
     sql("UPDATE projects SET priority = TRUE WHERE id = %s", soft)
     assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == soft_job
+    # Knowledge capture in a software category is not put behind.
+    sql("UPDATE jobs SET status = 'queued', worker = 'unassigned'")
+    sql("UPDATE projects SET priority = FALSE")
+    kiwix = project(client, code="c151-kiwix")
+    sql("UPDATE projects SET category_id = %s WHERE id = %s", computing, kiwix)
+    kiwix_job = job(client, "literature-collection", kiwix)
+    sql("UPDATE jobs SET priority = 0.55, created_at = NOW() - INTERVAL '2 days' "
+        "WHERE id = %s", kiwix_job)
+    assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == kiwix_job
     # Admission: no enabler bump, and behind other candidates.
     assert research.admission_attention("enabler", "Mapping and geospatial") < 0
     assert research.admission_attention("enabler", "Energy") == research.ENABLER_ATTENTION
@@ -2905,6 +2914,27 @@ def test_library_reviews_links_and_tasks(client):
     export = client.get("/library/export").json()
     [design] = [d for d in export["records"]["designs"] if d["id"] == "DES09"]
     assert design["links"][0]["target_code"] == "PUMP-1" and design["reviews"][0]["evidence"]
+    # The maintainer adds a link by hand; a later import keeps it.
+    other = project(client, code="PUMP-2")
+    r = client.post("/library/links", json={
+        "record": key, "target_type": "project", "target": "PUMP-2",
+        "basis": "same pump family", "decided_by": "karl"})
+    assert r.status_code == 201 and r.json()["status"] == "confirmed", r.text
+    assert client.post("/library/links", json={
+        "record": key, "target_type": "project", "target": "NOPE",
+        "basis": "x" * 3, "decided_by": "karl"}).status_code == 404
+    assert client.post("/library/links", json={
+        "record": "ac-tool-library:designs:NOPE", "target_type": "category",
+        "target": "Water", "basis": "x" * 3, "decided_by": "karl"}).status_code == 404
+    r = client.post("/library/links", json={
+        "record": key, "target_type": "category", "target": "Water",
+        "basis": "serves water", "status": "candidate", "decided_by": "karl"})
+    assert r.status_code == 201 and r.json()["status"] == "candidate"
+    client.post("/library/import", json=lib_package())
+    assert sql("SELECT status FROM library_links WHERE target_type = 'project' "
+               "AND target_id = %s", other) == [("confirmed",)]
+    assert sql("SELECT count(*) FROM library_links WHERE target_type = 'category' "
+               "AND basis = 'serves water'") == [(1,)]
     open_tasks = client.get("/library/tasks").json()
     assert "design-audit:DES09" not in {t["key"] for t in open_tasks}
     assert client.get("/library/tasks?status=open&kind=licence").json()[0]["key"] == \
