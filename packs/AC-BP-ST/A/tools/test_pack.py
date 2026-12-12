@@ -137,8 +137,59 @@ def test_unknown_price_is_shown_as_unknown_not_zero():
 
 def test_zero_in_place_of_an_unknown_price_fails():
     p = copy()
-    edit(p, "materials/bom.csv", lambda s: re.sub(r"(WALLFIX,.*?),unknown,unknown,", r"\1,0.00,0.00,", s))
+    edit(p, "materials/prices.csv", lambda s: s.replace(",14.00,", ",,"))
+    assert build(p).returncode == 0
+    edit(p, "materials/bom.csv", lambda s: re.sub(r"(S6x100,.*?),unknown,unknown,", r"\1,0.00,0.00,", s))
     assert "bom.arithmetic_and_unknowns" in failed(p)
+
+
+def _load(p):
+    import importlib.util
+    sys.path.insert(0, os.path.join(p, "tools"))
+    try:
+        import build as b
+        spec = importlib.util.spec_from_file_location("calc_t", os.path.join(p, "engineering", "calculations", "calc.py"))
+        cm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cm)
+        return b, cm
+    finally:
+        sys.path.pop(0)
+        sys.modules.pop("build", None)
+
+
+def test_removing_the_braces_fails_the_racking_check():
+    """Without the braces only the rung joints resist sway across the depth: the calculation must fail."""
+    p = copy()
+    b, cm = _load(p)
+    geo = b.geometry(b.load_parameters(p))
+    braced = {c["id"]: c for c in cm.run(geo)["checks"]}
+    assert braced["RACK-POST"]["pass"] and braced["RACK-BRACE-SCREWS"]["pass"]
+    geo["braces_per_frame"] = 0
+    res = cm.run(geo)
+    bad = [c["id"] for c in res["checks"] if not c["pass"]]
+    assert "RACK-JOINTS" in bad and not res["strength_pass"], bad
+
+
+def test_gridfinity_size_change_propagates():
+    p = copy()
+    set_param(p, "controlled", "gf_units_x", 8)
+    assert build(p).returncode == 0
+    assert failed(p) == set()
+    c = cut(p)
+    assert c["P11"]["length_mm"] == "337" and c["P14"]["length_mm"] == "373"
+    dims = check.svg_meta(p, "design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg")["dims"]
+    assert dims["P11.length"] == "337" and dims["gf_units"] == "8 x 3"
+
+
+def test_deeper_gridfinity_shelf_fails_lean_out():
+    """A shelf four units deep on rows 200 mm apart leans out off its cleat: the calculation gate must fail."""
+    p = copy()
+    set_param(p, "controlled", "gf_units_y", 4)
+    assert build(p).returncode == 0
+    with open(os.path.join(p, "engineering", "calculations", "results.json"), encoding="utf-8") as f:
+        res = {c["id"]: c for c in json.load(f)["checks"]}
+    assert not res["GF-LEAN"]["pass"]
+    assert "calc.strength_and_stiffness" in failed(p)
 
 
 def test_wrong_line_total_fails():

@@ -177,6 +177,9 @@ def check_consistency(pack, r, bom_rows):
     ga = svg_meta(pack, "design/drawings/ST-001-general-arrangement.svg").get("dims", {})
     parts = svg_meta(pack, "design/drawings/ST-002-parts.svg").get("dims", {})
     joints = svg_meta(pack, "design/drawings/ST-003-joints.svg").get("dims", {})
+    wall = svg_meta(pack, "design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg").get("dims", {})
+    parts = dict(parts, **{k: v for k, v in wall.items() if re.match(r"P\d\d\.", k)})
+    joints = dict(joints, **{k: v for k, v in wall.items() if k.startswith("screw_count.")})
     errs = []
     for k in ("length", "height", "timber_level_2", "shelf_level_1", "shelf_level_2", "slot_width"):
         if num(ga.get(k, "nan")) != params[k]:
@@ -194,18 +197,18 @@ def check_consistency(pack, r, bom_rows):
         for dim, col in (("length", "length_mm"), ("width", "width_mm")):
             key = "%s.%s" % (pid, dim)
             if key in parts and parts[key] != c[col]:
-                errs.append("ST-002 %s %s, cut list %s" % (key, parts[key], c[col]))
+                errs.append("ST-002/ST-005 %s %s, cut list %s" % (key, parts[key], c[col]))
         if "%s.length" % pid not in parts:
-            errs.append("ST-002 has no dimensioned length for %s" % pid)
+            errs.append("ST-002 or ST-005 has no dimensioned length for %s" % pid)
     r.add("drawings.match_cut_list", not errs, "; ".join(errs))
     # fasteners: drawing counts against the BOM
     errs = []
     by_item = {b["item"]: b for b in bom_rows}
-    for item in ("S5x45", "S5x70", "S6x100"):
+    for item in ("S5x45", "S5x70", "S6x100", "CS63", "S4x40", "S4x30", "CS75"):
         need = joints.get("screw_count." + item)
         b = by_item.get(item)
         if b is None or need is None or b["qty_required"] != need:
-            errs.append("%s: ST-003 %s, BOM %s" % (item, need, b and b["qty_required"]))
+            errs.append("%s: drawings %s, BOM %s" % (item, need, b and b["qty_required"]))
             continue
         m = re.match(r"box of (\d+)$", b["purchase_unit"])
         if m and int(b["purchase_qty"]) * int(m.group(1)) < int(need):
@@ -285,7 +288,7 @@ def check_calculations(pack, r, bom_rows):
     r.add("calc.push_limits_stated", all(x in guide for x in limits),
           "the operating guide must state the push limits: %s" % ", ".join(limits))
 
-    # the frames rely on the wall anchors across the depth: the pack must say so everywhere it matters
+    # the anchors stop the rack tipping: the pack must say so everywhere it matters
     man = json.loads(read(pack, "manifest.json"))
     plate = read(pack, "design/drawings/nameplate.svg")
     ok = (any(b["item"] == "WALLFIX" for b in bom_rows) and "**Anchor it.**" in guide

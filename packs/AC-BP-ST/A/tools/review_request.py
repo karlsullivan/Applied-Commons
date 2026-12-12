@@ -29,11 +29,13 @@ FILES = [
     "commissioning/acceptance-tests.md", "commissioning/test-record.csv",
     "operation/operating-guide.md", "operation/maintenance.md",
     "economics/productive-economics.md", "sources/sources.md", "sources/selection.md",
-    "design/cad/storage-rack.scad", "okh.yml", "../research/G-01-adopt-screen.md",
+    "design/cad/storage-rack.scad", "design/cad/cleat-wall.scad", "okh.yml", "../research/G-01-adopt-screen.md",
 ]
 FOCUS = [
-    "overturning: the empty, unanchored tipping check, and whether relying on wall anchors (one per frame, 1000 N design each) for stability across the depth is acceptable",
+    "overturning: the empty, unanchored tipping check; the anchors (one per frame, 1000 N design each) only stop tipping, and the priced bracket and concrete screw publish no load values",
+    "racking across the depth: shallow diagonal braces (about 19 and 22 degrees) in the shelf zone only, the lower front and middle posts as columns held by them, the notional force (300 N at the top shelf plus 1/200 of the vertical load) and the sway limit",
     "racking along the rack: two back panels fastened only along their vertical edges, and whether their uplift is carried as assumed",
+    "the Gridfinity shelf: lean-out on the cleat with the load on the front row (no friction taken), screws into plywood edges at half capacity, 4 x 30 screws below 6d penetration, and the 0.5 kg per grid unit duty",
     "rung-to-post joints: four 5 x 70 screws in a lapped joint, edge and end distances, and the post eccentricity from the lapped rungs",
     "the duty chosen for stored timber, sheets and shelves (long-term), and the slat, rung and sill checks",
     "the sheet slot: clearance under the top rungs, sheets loaded from the end, and the rear posts under leaning sheets",

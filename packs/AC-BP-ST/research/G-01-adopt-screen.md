@@ -58,7 +58,7 @@ Options considered:
 | Wall-hung cantilever timber arms | cheap, common | needs a wall that takes cantilever moments; arms are moment joints, weak in screwed timber; no sheet or parts storage | rejected |
 | Flat sheet platform | best for sheet flatness | 1.6 x 1.6 m of floor; bottom sheet buried; no timber or parts | rejected |
 | Separate timber rack, sheet bin and shelving | each simple | three designs, three footprints, three sets of anchors | rejected for revision A |
-| **One freestanding rack: timber low, shelves above, sheet slot behind, anchored** | one footprint against one wall; the slot uses the depth behind the shelves; that depth gives a base wide enough that the empty rack does not tip under the duty force; every stored load sits behind the tipping line | 31 timber lengths; needs a wall for the anchors; sheets go in from the end, so one end needs 1.6 m clear | **selected** |
+| **One freestanding rack: timber low, shelves above, sheet slot behind, anchored** | one footprint against one wall; the slot uses the depth behind the shelves; that depth gives a base wide enough that the empty rack does not tip under the duty force; every stored load sits behind the tipping line | 33 timber lengths; needs a wall for the anchors; sheets go in from the end, so one end needs 1.6 m clear | **selected** |
 
 Fine Woodworking's "smarter lumber rack" (below) uses the same idea of a
 sheet bay on the back side, which supports the arrangement; nothing of it is
@@ -75,9 +75,12 @@ shelving with drawings and a stated licence, and the Open Source Ecology wiki.
 | 2 | Woodcraft Magazine "Lumber & sheet goods storage rack"; Wood Magazine lumber storage rack | paid plans | not read | Excluded. |
 | 3 | Rockler, Woodcraft "freestanding lumber rack", I Like To Make Stuff, Instructables "Free-standing lumber rack" | no licence found on the pages read | varies | Excluded (all rights reserved by default). |
 | 4 | Open Source Ecology wiki, search "lumber rack shelving" | | no rack, sheet storage or shelving design found | Not a candidate. |
+| 5 | Gridfinity (Zachary Freedman, Voidstar Lab): 42 mm grid of baseplates and printed bins; generator kennetek/gridfinity-rebuilt-openscad, revision 910e22d8607f | MIT (repository LICENSE: copyright 2023 Kenneth Hodson, based on Gridfinity, MIT, copyright 2023 Zachary Freedman and Voidstar Lab LLC) | parametric OpenSCAD baseplates and bins | **Adopt by reference** for small parts: the shelf is sized to the grid; bins and baseplates are printed from upstream, not copied into the pack. |
+| 6 | French cleat wall | generic technique, no licence needed | | **Adopt** as a technique: cleat wall and cleat-hung shelf designed here (ST-005). |
 
-No design passes the adopt tests. **Invent**: ladder frames of the
-workshop's timber, every part, screw and check specified.
+No rack design passes the adopt tests. **Invent** the rack: ladder frames of the
+workshop's timber, every part, screw and check specified. For small parts,
+adopt Gridfinity by reference on a cleat-hung shelf designed here.
 
 ## Sources (read 2026-12-12)
 
@@ -88,3 +91,4 @@ workshop's timber, every part, screw and check specified.
 - Woodcraft, "Lumber & sheet goods rack": https://www.woodcraft.com/blogs/wood/lumber-sheet-goods-rack
 - Instructables, "Free-standing lumber rack": https://www.instructables.com/Free-Standing-Lumber-Rack/
 - Open Source Ecology wiki search: https://wiki.opensourceecology.org/index.php?search=lumber+rack+shelving&fulltext=1
+- Gridfinity rebuilt in OpenSCAD (MIT): https://github.com/kennetek/gridfinity-rebuilt-openscad

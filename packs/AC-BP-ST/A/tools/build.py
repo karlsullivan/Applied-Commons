@@ -42,15 +42,17 @@ AUTHORED = [
     "tools/templates/operating-guide.md.in",
 ]
 
-NSTEPS = 5
+NSTEPS = 6
 DERIVED = [
     "README.md", "design-basis.md", "pack.html", "okh.yml",
     "design/drawings/ST-001-general-arrangement.svg",
     "design/drawings/ST-002-parts.svg",
     "design/drawings/ST-003-joints.svg",
     "design/drawings/ST-004-cutting-plans.svg",
+    "design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg",
     "design/drawings/nameplate.svg",
     "design/cad/storage-rack.scad", "design/cad/storage-rack.stl", "design/cad/plywood-parts.dxf",
+    "design/cad/cleat-wall.scad", "design/cad/cleat-wall.stl",
     "materials/bom.csv", "materials/cut-list.csv", "materials/stock-plan.csv",
     "construction/instructions.md",
 ] + ["construction/figures/step-%d.svg" % (i + 1) for i in range(NSTEPS)] + [
@@ -63,7 +65,12 @@ DERIVED = [
 PACK_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
 STANDARDS = ["ac-build-pack-docs"]
 FIXED_SECTION = (45, 95)      # the screw positions are set out for this section
-SCREWS = {"S5x45": 45, "S5x70": 70, "S6x100": 100}
+SCREWS = {"S5x45": 45, "S5x70": 70, "S6x100": 100, "S4x30": 30, "S4x40": 40}
+CONCRETE_SCREWS = {"CS63": "hex 6.3 x 80", "CS75": "countersunk 7.5 x 72"}
+BRACE_SCREW_IN = (20.0, 52.0)  # brace screws over a post: this far from the post face towards the shelf zone
+BRACE_GAP = 5                 # clearance between a brace and the slats above and below
+GF_UPSTREAM = "https://github.com/kennetek/gridfinity-rebuilt-openscad"
+GF_UPSTREAM_REV = "910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
 DENSITY_C24_MEAN = 420.0      # kg/m3, EN 338:2016
 PLY_MASS_M2 = 12.2            # kg/m2, 18 mm birch, Metsä Wood data
 RUNG_SCREW_Z = (35.0, 70.0)   # below the rung's top edge
@@ -180,10 +187,12 @@ def geometry(raw):
     parts = []
     keys = {}
 
-    def part(pid, name, material, length, width, thick, solids, notes="", stock_length=None):
+    def part(pid, name, material, length, width, thick, solids, notes="", stock_length=None, group="rack", nest=None):
+        q = len(solids) * raw["quantity"]
         parts.append({"id": pid, "name": name, "material": material, "length": length, "width": width,
-                      "thickness": thick, "per_unit": len(solids), "qty": len(solids) * raw["quantity"],
-                      "solids": solids, "notes": notes,
+                      "thickness": thick, "per_unit": len(solids), "qty": q,
+                      "solids": solids, "notes": notes, "group": group,
+                      "nest": nest if nest is not None else [(length, width)] * q,
                       "stock_length": stock_length if stock_length is not None else length})
 
     def rung_x(k):
@@ -224,6 +233,116 @@ def geometry(raw):
               for b in pan_bays]
     part("P07", "Back panel", "PLY18", panel_w, panel_h, tp, panels, "end bays; face grain vertical")
 
+    # frame braces across the depth: one diagonal in each shelf panel, between the front and
+    # middle posts, on the face of the frame opposite the rungs. Each clears the slats above
+    # and below it and keeps its ends on the posts clear of the rungs' screw zones.
+    def brace_shape(z_lo, z_hi):
+        run, span = y_mp[1] - h, z_hi - z_lo          # bottom edge at y = h, top edge at y = y_mp[1]
+        lo_t, hi_t = 0.0, 2.0
+        for _ in range(60):
+            mid = (lo_t + hi_t) / 2
+            if run * mid + h * math.sqrt(1 + mid * mid) > span:
+                hi_t = mid
+            else:
+                lo_t = mid
+        tt = lo_t
+        v = h * math.sqrt(1 + tt * tt)
+        za = z_lo - h * tt
+        return tt, v, za
+    brace_def = []
+    for pid, below, above, zone_top in (("P08", c["shelf_level_1"], c["shelf_level_2"], c["shelf_level_2"] - h),
+                                        ("P09", c["shelf_level_2"], H, H - h)):
+        tt, v, za = brace_shape(below + t + BRACE_GAP, zone_top)
+        if tt < 0.2:
+            raise SystemExit("the %s brace would be flatter than 1 in 5; move the shelf levels apart" % pid)
+        brace_def.append((pid, tt, v, za))
+    braces = {pid: [] for pid, _, _, _ in brace_def}
+    brace_pts = {}
+    brace_screw_y = [h - BRACE_SCREW_IN[1], h - BRACE_SCREW_IN[0], y_mp[0] + BRACE_SCREW_IN[0], y_mp[0] + BRACE_SCREW_IN[1]]
+    for pid, tt, v, za in brace_def:
+        poly = [(0.0, za), (y_mp[1], za + y_mp[1] * tt), (y_mp[1], za + y_mp[1] * tt + v), (0.0, za + v)]
+        brace_pts[pid] = [(yy, za + v / 2 + yy * tt) for yy in brace_screw_y]
+        for (yy, zz) in brace_pts[pid]:
+            post_lv = [c["timber_level_1"], c["timber_level_2"], c["shelf_level_1"], c["shelf_level_2"], H]
+            for lv in post_lv:
+                if lv - h - 10 < zz < lv + 10:
+                    raise SystemExit("the %s brace screws would meet the rung screws" % pid)
+        for k in range(n + 1):
+            bx = (xf[k] - t, xf[k]) if k < n else (xf[k] + t, xf[k] + 2 * t)
+            braces[pid].append(prism("x", bx[0], bx[1], poly))
+    brace_info = {}
+    for pid, tt, v, za in brace_def:
+        ang = math.degrees(math.atan(tt))
+        blen = y_mp[1] / math.cos(math.atan(tt))
+        brace_info[pid] = {"t": tt, "angle": ang, "length": blen, "za": za, "v": v}
+        part(pid, "Lower brace" if pid == "P08" else "Upper brace", "T45x95", round(blen), h, t, braces[pid],
+             "both ends cut plumb, %.0f degrees off square and parallel; 4 counterbored holes" % ang,
+             stock_length=round(blen + h * tt))
+
+    # cleat wall and Gridfinity shelves (a separate wall module; own coordinates:
+    # x along the wall from the cleats' left end, y towards the wall, z up from the floor)
+    wr = raw["rules"]
+    Lc, n_rows, pitch = c["cleat_length"], int(c["cleat_rows"]), c["cleat_pitch"]
+    gx, gy, n_gf = int(c["gf_units_x"]), int(c["gf_units_y"]), int(c["gf_shelves"])
+    for k_ in ("cleat_rows", "gf_units_x", "gf_units_y", "gf_shelves"):
+        if int(c[k_]) != c[k_]:
+            raise SystemExit("%s must be a whole number" % k_)
+    strip = wr["cleat_strip_width"]
+    cl_long = (strip + tp - s["kerf"] / math.sin(math.radians(45))) / 2.0
+    cl_long = math.floor(cl_long)                      # long face of a cleat ripped from one strip
+    cl_short = cl_long - tp
+    y_wall = 300.0
+    yc0 = y_wall - tp                                  # cleats' front faces
+    yb0 = yc0 - tp                                     # back boards' front faces
+    Wi = gx * wr["gf_grid"] + wr["gf_clearance"]
+    Di = gy * wr["gf_grid"] + wr["gf_clearance"]
+    Wo = Wi + 2 * tp
+    lip_h = tp + wr["gf_lip_above_base"]
+    back_h = cl_short + pitch + wr["cleat_overlap_below"]
+    cheek_d = Di + 2 * tp
+    y_front = yb0 - Di - tp
+    z_rows = [c["cleat_lowest"] + i * pitch for i in range(n_rows)]
+    wall_cleats = [prism("x", 0, Lc, [(yc0, z - cl_long), (y_wall, z - cl_long), (y_wall, z - tp), (yc0, z)])
+                   for z in z_rows]
+    per_row = max(1, int((Lc + 50) // (Wo + 50)))
+    spots = [(i, j) for i in range(1, n_rows, 2) for j in range(per_row)]
+    if n_gf > len(spots):
+        raise SystemExit("%d Gridfinity shelves do not fit %d cleat rows of %s mm (every other row, %d a row)" % (
+            n_gf, n_rows, fmt(Lc), per_row))
+    gf = {"P11": [], "P12": [], "P13": [], "P14": [], "P15": []}
+    gf_pos = []
+    for (i, j) in spots[:n_gf]:
+        zc = z_rows[i]
+        x0 = j * (Wo + 50)
+        z0 = zc - pitch - wr["cleat_overlap_below"]
+        xi = (x0 + tp, x0 + tp + Wi)
+        gf["P11"].append(box(xi[0], xi[1], yb0 - Di, yb0, z0, z0 + tp))
+        gf["P12"].append(box(xi[0], xi[1], yb0, yc0, z0, zc + cl_short))
+        gf["P13"].append(box(xi[0], xi[1], y_front, yb0 - Di, z0, z0 + lip_h))
+        gf["P14"].append(prism("x", x0, x0 + Wo, [(yc0, zc), (y_wall, zc - tp), (y_wall, zc + cl_short), (yc0, zc + cl_short)]))
+        cheek = [(y_front, z0), (yc0, z0), (yc0, zc + cl_short), (y_front, z0 + lip_h)]
+        gf["P15"] += [prism("x", x0, x0 + tp, cheek), prism("x", x0 + tp + Wi, x0 + Wo, cheek)]
+        gf_pos.append((x0, zc, z0))
+    q_ = raw["quantity"]
+    part("P10", "Wall cleat", "PLY18", Lc, cl_long, tp, wall_cleats,
+         "ripped at 45 degrees from a %s mm strip, two cleats a strip; bevel up, sloping down to the wall" % fmt(strip),
+         group="wall", nest=[(Lc, strip)] * int(math.ceil(n_rows * q_ / 2.0)))
+    part("P11", "Shelf base", "PLY18", Wi, Di, tp, gf["P11"], "takes a %d x %d Gridfinity baseplate" % (gx, gy), group="wall")
+    part("P12", "Shelf back", "PLY18", Wi, back_h, tp, gf["P12"], "between the cheeks", group="wall")
+    part("P13", "Shelf lip", "PLY18", Wi, lip_h, tp, gf["P13"], "in front of the base", group="wall")
+    part("P14", "Hanging cleat", "PLY18", Wo, cl_long, tp, gf["P14"],
+         "ripped at 45 degrees from a %s mm strip, two cleats a strip; bevel down, sloping down to the wall" % fmt(strip),
+         group="wall", nest=[(Wo, strip)] * int(math.ceil(n_gf * q_ / 2.0)))
+    part("P15", "Shelf cheek", "PLY18", cheek_d, back_h, tp, gf["P15"],
+         "tapers from %s mm at the back to %s mm at the front; two cheeks from one %s x %s piece cut on the diagonal" % (
+             fmt(back_h), fmt(lip_h), fmt(cheek_d), fmt(back_h + lip_h)),
+         group="wall", nest=[(cheek_d, back_h + lip_h)] * (n_gf * q_))
+    ws_sp = fx["wall_screw_spacing_max"]
+    n_ws = max(2, int(math.ceil((Lc - 100) / ws_sp)) + 1)
+    n_edge_b = max(2, int(math.ceil(Wi / fx["ply_edge_screw_spacing_max"])) + 1)
+    n_hang = max(3, int(math.ceil(Wi / 100.0)) + 1)
+    cheek_screws = {"base": 2, "back": 3, "lip": 1}
+
     # screws -------------------------------------------------------------
     sp_max = fx["panel_screw_spacing_max"]
 
@@ -238,6 +357,13 @@ def geometry(raw):
         ("S5x70", "sill to bottom rung", n_si * (n + 1)),
         ("S6x100", "top rail to rear post", (n + 1) * len(RAIL_SCREW_Z)),
         ("S5x45", "back panel to middle post", len(panels) * 2 * len(panel_z)),
+        ("S5x70", "brace to post", sum(len(v) for v in braces.values()) * len(brace_screw_y)),
+        ("S5x45", "anchor bracket to top rail", (n + 1) * 2),
+        ("CS63", "anchor bracket to wall", (n + 1) * 2),
+        ("CS75", "wall cleat to wall", n_rows * n_ws),
+        ("S4x40", "cheek to base, back and lip", n_gf * 2 * sum(cheek_screws.values())),
+        ("S4x40", "back and lip to base", n_gf * 2 * n_edge_b),
+        ("S4x30", "hanging cleat to back", n_gf * n_hang),
     ]
     count = {}
     for item, _, m in joints:
@@ -253,16 +379,18 @@ def geometry(raw):
     if slat_t2 >= h or slat_t2 < 4 * 5:
         raise SystemExit("slat screw penetration %s mm is out of range" % fmt(slat_t2))
 
-    mass, my_, part_mass, frame_mass = 0.0, 0.0, {}, 0.0
+    mass, my_, part_mass, frame_mass, gf_mass = 0.0, 0.0, {}, 0.0, 0.0
     for pt in parts:
         for so in pt["solids"]:
             vol = area(so["poly"]) * (so["a1"] - so["a0"]) * 1e-9
             m_ = vol / (tp * 1e-3) * PLY_MASS_M2 if pt["material"] == "PLY18" else vol * DENSITY_C24_MEAN
             b = bbox(so)
-            mass += m_
-            my_ += m_ * (b[1] + b[4]) / 2
             part_mass[pt["id"]] = m_
-    frame_mass = sum(part_mass[q] * m for q, m in (("P01", 3), ("P02", 2), ("P03", 3)))
+            if pt["group"] == "rack":
+                mass += m_
+                my_ += m_ * (b[1] + b[4]) / 2
+    gf_mass = sum(part_mass[q] * m for q, m in (("P11", 1), ("P12", 1), ("P13", 1), ("P14", 1), ("P15", 2)))
+    frame_mass = sum(part_mass[q] * m for q, m in (("P01", 3), ("P02", 2), ("P03", 3), ("P08", 1), ("P09", 1)))
     heavy = max(max(part_mass.values()), frame_mass)
     if heavy > rules["max_carry_kg"]:
         raise SystemExit("a part or a frame weighs %.1f kg: more than %s kg for one person (ac-transport-dimensions)" % (
@@ -285,6 +413,16 @@ def geometry(raw):
         "post_self_N": H * t * h * DENSITY_C24_MEAN * 1e-9 * 9.81,
         "rung_eccentricity": t, "rear_post_lower_z": c["timber_level_1"], "rear_post_span": H - c["timber_level_1"],
         "part_mass": part_mass, "frame_mass": frame_mass, "top_z": H + t, "x_base": xf[-1] + t - xf[0], "mass_kg": mass, "y_cg": my_ / mass,
+        "braces_per_frame": len(brace_def), "brace": brace_info, "brace_pts": brace_pts, "brace_screw_y": brace_screw_y,
+        "brace_fix_z": sum(z for _, z in brace_pts["P08"][:2]) / 2, "post_lever": y_mp[0],
+        "levels": [c[k] for k in LEVELS], "rung_screw_z": RUNG_SCREW_Z,
+        "rung_screw_dy": RUNG_SCREW_Y[1] - RUNG_SCREW_Y[0], "rung_screw_dz": RUNG_SCREW_Z[1] - RUNG_SCREW_Z[0],
+        "wall": {"Lc": Lc, "rows": n_rows, "pitch": pitch, "z_rows": z_rows, "gx": gx, "gy": gy, "n_gf": n_gf,
+                 "Wi": Wi, "Di": Di, "Wo": Wo, "lip_h": lip_h, "back_h": back_h, "cheek_d": cheek_d,
+                 "cl_long": cl_long, "cl_short": cl_short, "strip": strip, "y_wall": y_wall, "yc0": yc0, "yb0": yb0,
+                 "y_front": y_front, "gf_pos": gf_pos, "per_row": per_row, "n_ws": n_ws, "n_edge_b": n_edge_b,
+                 "n_hang": n_hang, "cheek_screws": cheek_screws, "overlap": wr["cleat_overlap_below"],
+                 "grid": wr["gf_grid"], "gf_mass": gf_mass},
     }
 
 
@@ -326,21 +464,30 @@ def stock_plan(geo):
     rects = []
     for pt in geo["parts"]:
         if pt["material"] == "PLY18":
-            rects += [(pt["id"], pt["length"], pt["width"])] * pt["qty"]
+            rects += [(pt["id"], w_, h_) for (w_, h_) in pt["nest"]]
     rects.sort(key=lambda r: (-r[2], -r[1], r[0]))
-    layout, sheet, x, y, row_h = [], [], tr, tr, 0
+    # first-fit shelf packing: rows of parts across each sheet, tallest parts first,
+    # each part in the first row (on any sheet) with room for it
+    layout, shelves, sheet_y = [], [], []          # shelves: [sheet, y, height, x_next]
     for pid, w, hh in rects:
         if w + 2 * tr > sx or hh + 2 * tr > sy:
             raise SystemExit("%s does not fit the stock sheet" % pid)
-        if x + w > sx - tr:
-            x, y, row_h = tr, y + row_h + k, 0
-        if y + hh > sy - tr:
-            layout.append(sheet)
-            sheet, x, y, row_h = [], tr, tr, 0
-        sheet.append((pid, x, y, w, hh))
-        x += w + k
-        row_h = max(row_h, hh)
-    layout.append(sheet)
+        for sh in shelves:
+            if hh <= sh[2] and sh[3] + w <= sx - tr:
+                break
+        else:
+            for si in range(len(layout)):
+                if sheet_y[si] + hh <= sy - tr:
+                    break
+            else:
+                layout.append([])
+                sheet_y.append(tr)
+                si = len(layout) - 1
+            sh = [si, sheet_y[si], hh, tr]
+            sheet_y[si] += hh + k
+            shelves.append(sh)
+        layout[sh[0]].append((pid, sh[3], sh[1], w, hh))
+        sh[3] += w + k
     for i, sh in enumerate(layout, 1):
         rows.append({"stock": "PLY18", "board": i, "stock_length_mm": "%s x %s" % (sx, sy),
                      "cuts": " + ".join("%s %s x %s" % (pid, fmt(w), fmt(hh)) for pid, _, _, w, hh in sh),
@@ -379,20 +526,33 @@ def screw_total(geo, item):
     return geo["count"][item] * geo["raw"]["quantity"]
 
 
+def baseplate_grams(geo):
+    """Estimate: 5 g of PLA per grid unit for a thin printed baseplate (not a measured figure)."""
+    w = geo["wall"]
+    return 5 * w["gx"] * w["gy"] * w["n_gf"]
+
+
 def bom(geo, prices, boards, layout):
     pr = {r["item"]: r for r in prices}
     stock_len = geo["raw"]["stock"]["timber_length"]
     timber_mm = sum(p["stock_length"] * p["qty"] for p in geo["parts"] if p["material"] == "T45x95")
     lines = [
-        ("T45x95", "P01-P06", timber_mm / 1000.0, "m", len(boards) * stock_len / 1000.0,
+        ("T45x95", "P01-P06, P08, P09", timber_mm / 1000.0, "m", len(boards) * stock_len / 1000.0,
          "buy", "%d lengths of %s mm; see stock-plan.csv" % (len(boards), fmt(stock_len))),
-        ("PLY18", "P07", len(layout), "sheet", len(layout), "buy", "one back panel per sheet; see procurement.md"),
-        ("S5x45", "back panels", screw_total(geo, "S5x45"), "pcs", None, "buy", "ST-003"),
-        ("S5x70", "rungs, slats, sills", screw_total(geo, "S5x70"), "pcs", None, "buy", "ST-003"),
+        ("PLY18", "P07, P10-P15", len(layout), "sheet", len(layout), "buy", "see stock-plan.csv and ST-004"),
+        ("S5x45", "back panels, anchor brackets", screw_total(geo, "S5x45"), "pcs", None, "buy", "ST-003"),
+        ("S5x70", "rungs, braces, slats, sills", screw_total(geo, "S5x70"), "pcs", None, "buy", "ST-003"),
         ("S6x100", "top rail", screw_total(geo, "S6x100"), "pcs", None, "buy", "ST-003"),
-        ("WALLFIX", "anchors", 1, "set", 1, "buy",
-         "required: %d anchors, one at each frame, each with a design capacity of at least %s N in the wall" % (
-             geo["n_anchors"], geo["duty"]["anchor_design_capacity_N"])),
+        ("WALLFIX", "anchors", geo["n_anchors"], "pcs", geo["n_anchors"], "buy",
+         "one at each frame; with its two wall screws it must carry at least %s N (design) in the wall" % (
+             geo["duty"]["anchor_design_capacity_N"])),
+        ("CS63", "anchor brackets", screw_total(geo, "CS63"), "pcs", None, "buy", "ST-003"),
+        ("CS75", "wall cleats", screw_total(geo, "CS75"), "pcs", None, "buy", "ST-005"),
+        ("S4x40", "Gridfinity shelves", screw_total(geo, "S4x40"), "pcs", None, "buy", "ST-005"),
+        ("S4x30", "Gridfinity shelves", screw_total(geo, "S4x30"), "pcs", None, "buy", "ST-005"),
+        ("PLA", "Gridfinity baseplates", 1, "pcs", 1, "make",
+         "print %d baseplates of %d x %d units from the upstream Gridfinity files (ST-005); about %d g" % (
+             geo["wall"]["n_gf"], geo["wall"]["gx"], geo["wall"]["gy"], baseplate_grams(geo))),
     ]
     rows, known_total, unknown = [], 0.0, []
     for i, (item, parts, qty, unit, pqty, mbr, note) in enumerate(lines, 1):
@@ -517,17 +677,8 @@ def project(pr, view):
     raise ValueError(view)
 
 
-def draw_view(svg, geo, view, ox, oy, sc, only=None):
-    items = []
-    for pt in geo["parts"]:
-        if only and pt["id"] not in only:
-            continue
-        for s in pt["solids"]:
-            out, depth = project(s, view)
-            items.append((-depth, pt["id"], out, pt["material"]))
-    items.sort(key=lambda i: (i[0], i[1]))
-    for _, pid, out, mat in items:
-        svg.poly([(ox + u * sc, oy - v * sc) for u, v in out], "ply" if mat == "PLY18" else "timber")
+def rack_parts(geo):
+    return [pt for pt in geo["parts"] if pt["group"] == "rack"]
 
 
 def iso_pt(x, y, z):
@@ -609,7 +760,7 @@ def solids(geo, only=None, new=()):
     for pt in geo["parts"]:
         for si, s in enumerate(pt["solids"]):
             key = "%s:%d" % (pt["id"], si)
-            if only is not None and pt["id"] not in only and key not in only:
+            if (only is None and pt["group"] != "rack") or (only is not None and pt["id"] not in only and key not in only):
                 continue
             col = "#f4b183" if (pt["id"] in new or key in new) else ("#efe2c4" if pt["material"] == "PLY18" else "#f7eedb")
             out.append((s, col))
@@ -640,7 +791,7 @@ def items_of(geo, keys=None):
     out = []
     for pt in geo["parts"]:
         for si, so in enumerate(pt["solids"]):
-            if keys is None or pt["id"] in keys or "%s:%d" % (pt["id"], si) in keys:
+            if (keys is None and pt["group"] == "rack") or (keys is not None and (pt["id"] in keys or "%s:%d" % (pt["id"], si) in keys)):
                 out.append((pt["id"], so, pt["material"]))
     return out
 
@@ -657,7 +808,7 @@ def draw_items(svg, items, view, ox, oy, sc):
 
 def frame_keys(geo, k):
     return {"P01:%d" % (3 * k + i) for i in range(3)} | {"P02:%d" % (2 * k + i) for i in range(2)} | \
-        {"P03:%d" % (3 * k + i) for i in range(3)}
+        {"P03:%d" % (3 * k + i) for i in range(3)} | {"P08:%d" % k, "P09:%d" % k}
 
 
 def drawing_ga(geo, meta):
@@ -665,7 +816,7 @@ def drawing_ga(geo, meta):
     H, L, D = p["height"], p["length"], geo["D"]
     top = geo["top_z"]
     svg = Svg(420, 297, "ST-001 General arrangement")
-    sheet_frame(svg, geo, "ST-001", "General arrangement", "1:20 (isometric not to scale)", "1 of 4")
+    sheet_frame(svg, geo, "ST-001", "General arrangement", "1:20 (isometric not to scale)", "1 of 5")
     sc = 0.05
     ox, oy = 35, 48 + top * sc
     svg.text(30, 36, "FRONT ELEVATION", 3, "start", "t b")
@@ -705,14 +856,16 @@ def drawing_ga(geo, meta):
     draw_iso(svg, geo, ox_i, oy_i, sc_i)
     ly = 166
     svg.text(250, ly, "PARTS", 3, "start", "t b")
-    for i, pt in enumerate(geo["parts"]):
+    for i, pt in enumerate(rack_parts(geo)):
         svg.text(250, ly + 6 + i * 5, "%s  %s  x%d  %s x %s x %s" % (
             pt["id"], pt["name"], pt["qty"], fmt(pt["length"]), fmt(pt["width"]), fmt(pt["thickness"])), 2.6, "start")
-    yb = ly + 6 + len(geo["parts"]) * 5 + 3
+    yb = ly + 6 + len(rack_parts(geo)) * 5 + 3
     svg.text(250, yb, "Mass about %s kg empty. Fixings: ST-003. Cutting: ST-004." % fmt(round(geo["mass_kg"])), 2.6, "start")
     svg.text(30, 238, "Dashed: the stored timber (two levels) and a %s x %s sheet standing on edge in the slot, which opens at both ends." % (
         geo["sheet_width"], geo["sheet_height"]), 2.6, "start")
     svg.text(30, 244, "Anchor the top rail to the wall at every frame before loading (ST-003 C).", 2.6, "start", "t b")
+    svg.text(30, 250, "Braces P08 and P09 in every frame carry sideways forces across the depth; the anchors keep the rack from tipping.", 2.6, "start")
+    svg.text(30, 256, "Cleat wall and Gridfinity shelves for small parts: ST-005.", 2.6, "start")
     return svg.render(dict(meta, sheet="ST-001"))
 
 
@@ -723,7 +876,7 @@ def hole(svg, x, y, r=1.0, cls="hole"):
 def drawing_parts(geo, meta):
     p, fx = geo["p"], geo["raw"]["fixing"]
     svg = Svg(420, 297, "ST-002 Parts")
-    sheet_frame(svg, geo, "ST-002", "Parts", "1:10, 1:20 and 1:15 as marked", "2 of 4")
+    sheet_frame(svg, geo, "ST-002", "Parts", "1:10, 1:20 and 1:15 as marked", "2 of 5")
     part = {pt["id"]: pt for pt in geo["parts"]}
     x, y = 30, 46
     pt = part["P01"]
@@ -783,6 +936,24 @@ def drawing_parts(geo, meta):
     svg.text(gx, gy + pt["width"] * sc3 + 17, "30 mm from top and bottom, evenly spaced; %s mm, countersunk." % fmt(
         fx["pilot_hole_5mm_screw"]), 2.4, "start")
     svg.text(gx, gy + pt["width"] * sc3 + 21, "Hole positions for marking or CNC: design/cad/plywood-parts.dxf.", 2.4, "start")
+    # braces
+    by = gy + pt["width"] * sc3 + 30
+    for pid in ("P08", "P09"):
+        pt, bi = part[pid], geo["brace"][pid]
+        o = 95 * bi["t"]
+        Lb = pt["length"]
+        svg.text(gx, by - 4, "%s %s: qty %d, C24 45 x 95, %s on the long edges (1:10)" % (
+            pid, pt["name"], pt["qty"], fmt(Lb)), 3, "start", "t b")
+        pts = [(0, 9.5), (Lb * 0.1, 9.5), ((Lb + o) * 0.1, 0), (o * 0.1, 0)]
+        svg.poly([(gx + a, by + b) for a, b in pts], "timber")
+        for ys in geo["brace_screw_y"]:
+            hole(svg, gx + (o / 2 + ys / math.cos(math.atan(bi["t"]))) * 0.1, by + 4.75, 0.6)
+        svg.dim_h(gx, gx + Lb * 0.1, by + 9.5, 5, Lb, pid + ".length")
+        svg.dim_v(by, by + 9.5, gx + (Lb + o) * 0.1, 4, pt["width"], pid + ".width")
+        svg.text(gx, by + 20, "ends cut plumb: %.1f degrees off square, parallel; holes on the centreline at %s mm" % (
+            bi["angle"], ", ".join(fmt(round(o / 2 + ys / math.cos(math.atan(bi["t"])))) for ys in geo["brace_screw_y"])), 2.2, "start")
+        svg.text(gx, by + 23.5, "along the axis from the sharp corner at the left end; counterbore as P02", 2.2, "start")
+        by += 33
     return svg.render(dict(meta, sheet="ST-002"))
 
 
@@ -790,11 +961,11 @@ def drawing_joints(geo, meta):
     p, fx = geo["p"], geo["raw"]["fixing"]
     H = p["height"]
     svg = Svg(420, 297, "ST-003 Joints and fixings")
-    sheet_frame(svg, geo, "ST-003", "Joints and fixings", "1:10, 1:2 and 1:5 as marked", "3 of 4")
+    sheet_frame(svg, geo, "ST-003", "Joints and fixings", "1:10, 1:2 and 1:5 as marked", "3 of 5")
     sc = 0.1
     ox, oy = 30, 42 + geo["top_z"] * sc
     k = 1 if geo["bays_n"] > 1 else 0
-    svg.text(30, 34, "A  Inner frame from the end (1:10): rung screws (red)", 3, "start", "t b")
+    svg.text(30, 34, "A  Inner frame from the end (1:10): rung and brace screws (red)", 3, "start", "t b")
     keys = frame_keys(geo, k) | {"P04", "P05", "P06", "P07"}
     draw_items(svg, items_of(geo, keys), "end", ox, oy, sc)
     for (kk, xx, yy, zz, pid) in geo["rung_joints"]:
@@ -802,6 +973,9 @@ def drawing_joints(geo, meta):
             for dy in RUNG_SCREW_Y:
                 for dz in RUNG_SCREW_Z:
                     hole(svg, ox + (yy + dy) * sc, oy - (zz - dz) * sc, 0.6)
+    for pid_ in ("P08", "P09"):
+        for (yy, zz) in geo["brace_pts"][pid_]:
+            hole(svg, ox + yy * sc, oy - zz * sc, 0.6)
     svg.line(ox - 3, oy, ox + geo["D"] * sc + 3, oy, "thin")
     # B: rung to post, plan
     s2 = 0.5
@@ -857,16 +1031,19 @@ def drawing_joints(geo, meta):
             fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1]), fmt(geo["slat_screw_t2"])),
         "F  Back panels P07 to the rear faces of the middle posts, end bays only: 5 x 45, 2 rows of %d, 22.5 mm from the panel's side edges." % geo["panel_screws_per_edge"],
         "G  Top rail P06 to the rear posts: 2 screws 6 x 100 at each post, %s mm pilot." % fmt(fx["pilot_hole_6mm_screw"]),
-        "H  Wall anchors: one at each frame (%d), from the top rail to the wall; each with a design capacity of at least %s N in that wall." % (
-            geo["n_anchors"], geo["duty"]["anchor_design_capacity_N"]),
-        "   Choose the bracket and the wall fixing for the wall (timber stud, masonry or concrete); see materials/procurement.md.",
-        "Screw counts: 5 x 45: %d; 5 x 70: %d; 6 x 100: %d (see materials/bom.csv)." % (
-            screw_total(geo, "S5x45"), screw_total(geo, "S5x70"), screw_total(geo, "S6x100")),
+        "H  Wall anchors: a steel angle bracket at each frame (%d): 2 screws 5 x 45 down into the top rail, 2 concrete screws %s into the wall;" % (
+            geo["n_anchors"], CONCRETE_SCREWS["CS63"]),
+        "   each anchor must carry at least %s N (design) in that wall: concrete or solid masonry, not plasterboard (materials/procurement.md)." % geo["duty"]["anchor_design_capacity_N"],
+        "I  Braces P08 and P09 on the face of each frame opposite the rungs, ends flush with the outer faces of the front and middle posts:",
+        "   2 screws 5 x 70 at each end through %s mm counterbores, %s and %s mm in from the post faces towards the shelves, on the brace centreline." % (
+            fmt(fx["counterbore_rung"][0]), fmt(BRACE_SCREW_IN[0]), fmt(BRACE_SCREW_IN[1])),
+        "Screw counts: 5 x 45: %d; 5 x 70: %d; 6 x 100: %d; concrete screws %s: %d (see materials/bom.csv)." % (
+            screw_total(geo, "S5x45"), screw_total(geo, "S5x70"), screw_total(geo, "S6x100"), CONCRETE_SCREWS["CS63"], screw_total(geo, "CS63")),
         "No glue: the rack comes apart for moving.",
     ]
     for i, t_ in enumerate(notes):
         svg.text(160, ny0 + i * 7, t_, 2.6, "start")
-    for item in SCREWS:
+    for item in ("S5x45", "S5x70", "S6x100", "CS63"):
         svg.dims["screw_count." + item] = str(screw_total(geo, item))
     return svg.render(dict(meta, sheet="ST-003"))
 
@@ -874,7 +1051,7 @@ def drawing_joints(geo, meta):
 def drawing_cutting(geo, meta, boards, layout):
     s = geo["raw"]["stock"]
     svg = Svg(420, 297, "ST-004 Cutting plans")
-    sheet_frame(svg, geo, "ST-004", "Cutting plans", "1:20", "4 of 4")
+    sheet_frame(svg, geo, "ST-004", "Cutting plans", "1:20", "4 of 5")
     sc = 0.05
     y = 40
     svg.text(30, y - 6, "Timber 45 x 95 C24, stock length %s mm: %d lengths (kerf %s, %s mm trimmed from each end)" % (
@@ -903,9 +1080,123 @@ def drawing_cutting(geo, meta, boards, layout):
         svg.rect(x0, y2, sx * sc, sy * sc, "part")
         for pid, px, py, w, hh in sheet:
             svg.rect(x0 + px * sc, y2 + py * sc, w * sc, hh * sc, "ply")
-            svg.text(x0 + (px + w / 2) * sc, y2 + (py + hh / 2) * sc, "%s %s x %s" % (pid, fmt(w), fmt(hh)), 2.4)
-    svg.text(30, y2 + sy * sc + 7, "Cut the posts first, then the rungs from the post offcuts (materials/stock-plan.csv lists every length).", 2.4, "start")
+            big = w * sc > 24 and hh * sc > 5
+            fs = 2.4 if big else min(1.6, hh * sc * 0.75)
+            svg.text(x0 + (px + w / 2) * sc, y2 + (py + hh / 2) * sc + fs * 0.33,
+                     "%s %s x %s" % (pid, fmt(w), fmt(hh)) if big else pid, fs)
+    svg.text(30, y2 + sy * sc + 7, "Cut the posts first, then the rungs and braces from the offcuts (materials/stock-plan.csv lists every piece).", 2.4, "start")
+    svg.text(30, y2 + sy * sc + 11, "Plywood: P10 and P14 are strips, each ripped into two cleats; P15 is a piece cut on the diagonal into two cheeks (ST-005).", 2.4, "start")
     return svg.render(dict(meta, sheet="ST-004"))
+
+
+def wall_keys(geo):
+    return {pt["id"] for pt in geo["parts"] if pt["group"] == "wall"}
+
+
+def drawing_wall(geo, meta):
+    w, fx = geo["wall"], geo["raw"]["fixing"]
+    part = {pt["id"]: pt for pt in geo["parts"]}
+    svg = Svg(420, 297, "ST-005 Cleat wall and Gridfinity shelf")
+    sheet_frame(svg, geo, "ST-005", "Cleat wall and Gridfinity shelf", "1:10, 1:4, 1:2 and 1:5 as marked", "5 of 5")
+    # A: front view of the cleat wall with its shelves
+    sc = 0.1
+    ox, oy = 30, 220
+    svg.text(30, 36, "A  Cleat wall with %d shelves, front view (1:10)" % w["n_gf"], 3, "start", "t b")
+    draw_items(svg, items_of(geo, wall_keys(geo)), "side", ox, oy, sc)
+    svg.dim_h(ox, ox + w["Lc"] * sc, oy - (w["z_rows"][-1]) * sc, -4, w["Lc"], "cleat_length")
+    z0, z1 = w["z_rows"][-2], w["z_rows"][-1]
+    svg.dim_v(oy - z1 * sc, oy - z0 * sc, ox + w["Lc"] * sc, 6, w["pitch"], "cleat_pitch")
+    ya = oy - (w["z_rows"][0] - w["cl_long"]) * sc
+    svg.text(ox, ya + 7, "Cleat tops at %s mm above the floor (%d rows)." % (
+        ", ".join(fmt(z) for z in w["z_rows"]), w["rows"]), 2.4, "start")
+    svg.text(ox, ya + 11, "Hang a shelf on any row but the lowest; it bears on the row below. Leave a row free above each shelf.", 2.4, "start")
+    # B: section through a shelf on its cleat
+    s4 = 0.25
+    x0, zc, zb = w["gf_pos"][0]
+    i = w["z_rows"].index(zc)
+    bx, by = 170 - w["y_front"] * s4, 135 + (zc - w["pitch"] - w["cl_long"]) * s4
+    svg.text(165, 36, "B  Section (1:4)", 3, "start", "t b")
+    keys = {"P10:%d" % (i - 1), "P10:%d" % i, "P11:0", "P12:0", "P13:0", "P14:0", "P15:0"}
+    draw_items(svg, items_of(geo, keys), "end", bx, by, s4)
+    wy = bx + w["y_wall"] * s4
+    svg.line(wy, by - (zc + 120) * s4, wy, by - (zc - w["pitch"] - w["cl_long"] - 20) * s4, "frame")
+    svg.text(wy + 1.5, by - (zc + 100) * s4, "wall", 2.4, "start")
+    svg.dim_v(by - (zc + w["cl_short"]) * s4, by - zb * s4, bx + w["y_front"] * s4, -5, w["back_h"], "back_height")
+    svg.dim_h(bx + (w["yb0"] - w["Di"]) * s4, bx + w["yb0"] * s4, by - zb * s4, 6, w["Di"], "base_depth")
+    gx_c = bx + (w["yb0"] - w["Di"]) * s4
+    for kk in range(w["gy"] + 1):
+        svg.line(gx_c + (0.5 + kk * w["grid"]) * s4, by - (zb + 18) * s4, gx_c + (0.5 + kk * w["grid"]) * s4, by - (zb + 23) * s4, "thin")
+    svg.text(165, by + 12, "Dashed grid: Gridfinity units of %s mm on the base." % fmt(w["grid"]), 2.2, "start")
+    # C: cleat strip
+    s2 = 0.5
+    cx, cy = 250, 50
+    svg.text(245, 36, "C  Cleat strip (1:2)", 3, "start", "t b")
+    svg.rect(cx, cy, 18 * s2, w["strip"] * s2, "ply")
+    svg.line(cx, cy + (w["strip"] - w["cl_long"]) * s2, cx + 18 * s2, cy + (w["strip"] - w["cl_long"] - 18) * s2, "hole")
+    svg.dim_v(cy, cy + w["strip"] * s2, cx + 18 * s2, 5, w["strip"], "cleat_strip")
+    svg.text(cx, cy + w["strip"] * s2 + 5, "rip at 45 degrees:", 2.2, "start")
+    svg.text(cx, cy + w["strip"] * s2 + 8.5, "two cleats %s / %s mm" % (fmt(w["cl_long"]), fmt(w["cl_short"])), 2.2, "start")
+    svg.dims["cleat_long_face"] = fmt(w["cl_long"])
+    # iso
+    svg.text(300, 36, "ISOMETRIC", 3, "start", "t b")
+    sc_i, ox_i, oy_i = iso_fit(geo, 300, 44, 105, 92, wall_keys(geo))
+    draw_iso(svg, geo, ox_i, oy_i, sc_i, only=wall_keys(geo))
+    # D: shelf parts
+    s5 = 0.2
+    svg.text(30, 158, "D  Shelf parts, birch plywood 18 (1:5)", 3, "start", "t b")
+    col2 = 30 + w["Wi"] * s5 + 14
+    spots = {"P12": (30, 166), "P11": (col2, 166), "P13": (col2, 166 + w["Di"] * s5 + 14),
+             "P14": (30, 166 + w["back_h"] * s5 + 14)}
+    for pid in ("P12", "P11", "P13", "P14"):
+        pt = part[pid]
+        px, py = spots[pid]
+        svg.rect(px, py, pt["length"] * s5, pt["width"] * s5, "ply")
+        svg.text(px, py - 1.5, "%s %s x%d" % (pid, pt["name"].lower(), pt["qty"]), 2.4, "start")
+        if pid == "P11":
+            for kk in range(w["gx"] + 1):
+                xx = px + (0.5 + kk * w["grid"]) * s5
+                svg.line(xx, py, xx, py + pt["width"] * s5, "hid")
+            for kk in range(w["gy"] + 1):
+                yy = py + (0.5 + kk * w["grid"]) * s5
+                svg.line(px, yy, px + pt["length"] * s5, yy, "hid")
+        svg.dim_h(px, px + pt["length"] * s5, py + pt["width"] * s5, 4, pt["length"], pid + ".length")
+        svg.dim_v(py, py + pt["width"] * s5, px + pt["length"] * s5, 3, pt["width"], pid + ".width")
+    pt = part["P15"]
+    px = col2 + w["Wi"] * s5 + 16
+    py = 166
+    cw, ch = pt["length"] * s5, (w["back_h"] + w["lip_h"]) * s5
+    svg.rect(px, py, cw, ch, "ply")
+    svg.line(px, py + ch - w["back_h"] * s5, px + cw, py + ch - w["lip_h"] * s5, "hole")
+    svg.text(px, py - 1.5, "P15 cheeks x%d: two from each piece" % pt["qty"], 2.4, "start")
+    svg.dim_h(px, px + cw, py + ch, 4, pt["length"], "P15.length")
+    svg.dim_v(py + ch - w["back_h"] * s5, py + ch, px - 0.1, -3, pt["width"], "P15.width")
+    svg.dims["P10.length"] = fmt(part["P10"]["length"])
+    svg.dims["P10.width"] = fmt(part["P10"]["width"])
+    svg.dims["gf_units"] = "%d x %d" % (w["gx"], w["gy"])
+    # notes
+    n_ch = w["cheek_screws"]
+    notes = [
+        "Gridfinity: the base takes a %d x %d baseplate (%s mm grid; inside %s x %s mm). Print the baseplate and bins from" % (
+            w["gx"], w["gy"], fmt(w["grid"]), fmt(w["Wi"]), fmt(w["Di"])),
+        "   %s (MIT licence; files not copied here), revision %s." % (GF_UPSTREAM, GF_UPSTREAM_REV[:12]),
+        "Rated %s kg a shelf: %s kg per grid unit, evenly spread. Mass of the empty shelf about %.1f kg." % (
+            fmt(geo["duty"]["gf_load_kg_per_unit"] * w["gx"] * w["gy"]), fmt(geo["duty"]["gf_load_kg_per_unit"]), w["gf_mass"]),
+        "Cheeks P15 to base, back and lip: 4 x 40, %d, %d and %d a side, %s mm pilots, 9 mm from the cheek's edges." % (
+            n_ch["base"], n_ch["back"], n_ch["lip"], fmt(fx["pilot_hole_4mm_screw"])),
+        "Back P12 and lip P13 to the base: 4 x 40, %d each, through their faces into the base's edges." % w["n_edge_b"],
+        "Hanging cleat P14 to the back of P12: 4 x 30, %d, from the cleat side, %s mm from its top; bevel down, sloping to the wall." % (
+            w["n_hang"], fmt(w["cl_short"] / 2)),
+        "Wall cleats P10: bevel up, sloping down to the wall; %d concrete screws %s each, %s mm in from the ends and evenly spaced." % (
+            w["n_ws"], CONCRETE_SCREWS["CS75"], fmt(50)),
+        "The wall must be concrete or solid masonry; level each cleat; keep the rows %s mm apart." % fmt(w["pitch"]),
+        "Screw counts: 4 x 40: %d; 4 x 30: %d; concrete screws %s: %d (see materials/bom.csv)." % (
+            screw_total(geo, "S4x40"), screw_total(geo, "S4x30"), CONCRETE_SCREWS["CS75"], screw_total(geo, "CS75")),
+    ]
+    for k_, t_ in enumerate(notes):
+        svg.text(235 if k_ else 235, 160 + k_ * 7, t_, 2.3, "start")
+    for item in ("S4x40", "S4x30", "CS75"):
+        svg.dims["screw_count." + item] = str(screw_total(geo, item))
+    return svg.render(dict(meta, sheet="ST-005"))
 
 
 def nameplate(geo, meta):
@@ -941,11 +1232,12 @@ def steps(geo):
     panels = {"P07:%d" % i for i in range(geo["n_panels"])}
     s1 = frames | {"P06:0"} | top_slats
     return [
-        ("A frame: posts and rungs", f0, f0),
+        ("A frame: posts, rungs and braces", f0, f0),
         ("All %d frames" % (n + 1), frames, frames - f0),
         ("Frames standing: top rail and top slats", s1, {"P06:0"} | top_slats),
         ("Back panels in the end bays", s1 | panels, panels),
         ("Shelf slats and sills", s1 | panels | rest_slats | sills, rest_slats | sills),
+        ("Cleat wall and Gridfinity shelves", wall_keys(geo), wall_keys(geo)),
     ]
 
 
@@ -954,16 +1246,16 @@ def step_figure(geo, meta, i):
     svg = Svg(160, 120, "Step %d: %s" % (i + 1, title))
     svg.text(5, 8, "Step %d: %s" % (i + 1, title), 4, "start", "t b")
     svg.text(5, 115, "New parts shaded orange. %s revision %s, DRAFT." % (geo["raw"]["id"], geo["raw"]["revision"]), 3, "start")
-    sc, ox, oy = iso_fit(geo, 10, 14, 140, 92, only if i == 0 else None)
+    sc, ox, oy = iso_fit(geo, 10, 14, 140, 92, only if i in (0, 5) else None)
     draw_iso(svg, geo, ox, oy, sc, only=only, new=new)
     return svg.render(dict(meta, figure="step-%d" % (i + 1)))
 
 
 # ---------------------------------------------------------------------- CAD
 
-def stl(geo):
+def stl(geo, group="rack"):
     out = ["solid ac_bp_st"]
-    for pt in geo["parts"]:
+    for pt in [q for q in geo["parts"] if q["group"] == group]:
         for so in pt["solids"]:
             for f, nrm in _faces(so):
                 for k in range(1, len(f) - 1):
@@ -978,6 +1270,7 @@ def stl(geo):
 
 
 def scad(geo):
+    """OpenSCAD model of the rack."""
     p = geo["p"]
     lines = ["// SPDX-License-Identifier: CERN-OHL-S-2.0",
              "// %s revision %s: %s. Generated by tools/build.py from design/parameters.json." % (
@@ -988,8 +1281,29 @@ def scad(geo):
                  fmt(p["length"]), fmt(p["height"]), fmt(p["bays"])),
              "D = %s; slot = %s;            // overall depth, sheet slot" % (fmt(geo["D"]), fmt(p["slot_width"])),
              "module px(a0, a1, pts) { translate([a0, 0, 0]) rotate([90, 0, 90]) linear_extrude(a1 - a0) polygon(pts); }"]
-    colours = {"P01": "Wheat", "P02": "Tan", "P03": "Tan", "P04": "Wheat", "P05": "Tan", "P06": "Tan", "P07": "BurlyWood"}
-    for pt in geo["parts"]:
+    colours = {"P01": "Wheat", "P02": "Tan", "P03": "Tan", "P04": "Wheat", "P05": "Tan", "P06": "Tan", "P07": "BurlyWood",
+               "P08": "Peru", "P09": "Peru"}
+    for pt in rack_parts(geo):
+        lines.append("// %s %s" % (pt["id"], pt["name"]))
+        for so in pt["solids"]:
+            pts = ", ".join("[%.1f, %.1f]" % q for q in so["poly"])
+            lines.append('color("%s") px(%.1f, %.1f, [%s]);' % (colours[pt["id"]], so["a0"], so["a1"], pts))
+    return "\n".join(lines) + "\n"
+
+
+def scad_wall(geo):
+    """OpenSCAD model of the cleat wall with its Gridfinity shelves."""
+    w = geo["wall"]
+    lines = ["// SPDX-License-Identifier: CERN-OHL-S-2.0",
+             "// %s revision %s: cleat wall and Gridfinity shelves. Generated by tools/build.py from design/parameters.json." % (
+                 geo["raw"]["id"], geo["raw"]["revision"]),
+             "// x along the wall, y towards the wall (wall face at y = %s), z up from the floor." % fmt(w["y_wall"]),
+             "// The Gridfinity baseplates and bins are not modelled: print them from %s (MIT)." % GF_UPSTREAM,
+             "Lc = %s; rows = %d; pitch = %s;   // cleat length, rows, row pitch" % (fmt(w["Lc"]), w["rows"], fmt(w["pitch"])),
+             "gx = %d; gy = %d;   // Gridfinity units across and deep (42 mm grid)" % (w["gx"], w["gy"]),
+             "module px(a0, a1, pts) { translate([a0, 0, 0]) rotate([90, 0, 90]) linear_extrude(a1 - a0) polygon(pts); }"]
+    colours = {"P10": "BurlyWood", "P11": "Wheat", "P12": "Wheat", "P13": "Tan", "P14": "BurlyWood", "P15": "Tan"}
+    for pt in [q for q in geo["parts"] if q["group"] == "wall"]:
         lines.append("// %s %s" % (pt["id"], pt["name"]))
         for so in pt["solids"]:
             pts = ", ".join("[%.1f, %.1f]" % q for q in so["poly"])
@@ -1063,7 +1377,7 @@ def results_md(geo, res):
             c["id"], c["title"], c["action"], c["resistance"], c["unit"], c["utilisation"],
             "pass" if c["pass"] else "**FAIL**", c["notes"]))
     lines += ["", "## Stability", "",
-              "The empty, unanchored rack tips forward at %.0f N pulled at the top shelf, and along its length at %.0f N. The limits of use are %.0f N forward and %.0f N along (tipping force divided by %s). Stored goods sit behind the tipping line and only add to these figures. The anchors are still required: across the depth the frames are not braced, and the anchors hold them." % (
+              "The empty, unanchored rack tips forward at %.0f N pulled at the top shelf, and along its length at %.0f N. The limits of use are %.0f N forward and %.0f N along (tipping force divided by %s). Stored goods sit behind the tipping line and only add to these figures. Each frame is braced across the depth and carries its own horizontal force (RACK checks); the anchors stop the rack tipping if it is pulled harder than this or climbed." % (
                   st["front"]["tipping_force_N"], st["along"]["tipping_force_N"], st["front"]["operating_limit_N"],
                   st["along"]["operating_limit_N"], d["tipping_safety_factor"]),
               "", "## Predictions to check in commissioning", "",
@@ -1072,6 +1386,9 @@ def results_md(geo, res):
               "- Rung, final: %.2f mm" % res["predictions"]["rung_deflection_mm"],
               "- A 22 mm board resting on the rungs only, final sag between frames: %.1f mm" % res["predictions"]["board_22mm_sag_final_mm"],
               "- Design horizontal force for the anchors and back panels: %.0f N" % res["predictions"]["design_horizontal_force_N"],
+              "- Design horizontal force on one frame across the depth: %.0f N" % res["predictions"]["frame_racking_force_N"],
+              "- Sway at the top of one frame under the unfactored horizontal force: %.1f mm" % res["predictions"].get("frame_sway_mm", float("nan")),
+              "- Gridfinity shelf base, %.1f kg of bins, final deflection: %.2f mm" % (res["predictions"]["gf_shelf_load_kg"], res["predictions"]["gf_base_final_deflection_mm"]),
               "", "## Screw capacities", ""]
     for name, s in sorted(res["screws"].items()):
         txt = "%s: F_v,Rk %.0f N (mode %s), F_v,Rd %.0f N (k_mod %s)" % (name, s["FvRk"], s["mode"], s["FvRd"], s["kmod"])
@@ -1288,6 +1605,30 @@ def context(geo, res, cuts, bom_rows, bsum, boards, layout):
                                                 next(q["name"] for q in geo["parts"] if q["id"] == max(geo["part_mass"], key=geo["part_mass"].get)).lower(),
                                                 max(geo["part_mass"].values())),
         "frame_mass": "%.1f" % geo["frame_mass"], "max_carry": raw["rules"]["max_carry_kg"],
+        "brace_lo_angle": "%.0f" % geo["brace"]["P08"]["angle"], "brace_up_angle": "%.0f" % geo["brace"]["P09"]["angle"],
+        "brace_in1": fmt(BRACE_SCREW_IN[0]), "brace_in2": fmt(BRACE_SCREW_IN[1]),
+        "brace_lo_za": fmt(round(geo["brace"]["P08"]["za"])),
+        "brace_lo_top": fmt(round(geo["brace"]["P08"]["za"] + geo["y_mp"][1] * geo["brace"]["P08"]["t"] + geo["brace"]["P08"]["v"])),
+        "brace_up_za": fmt(round(geo["brace"]["P09"]["za"])),
+        "brace_up_top": fmt(round(geo["brace"]["P09"]["za"] + geo["y_mp"][1] * geo["brace"]["P09"]["t"] + geo["brace"]["P09"]["v"])),
+        "H_frame": "%.0f" % res["predictions"]["frame_racking_force_N"],
+        "sway": "%.1f" % res["predictions"].get("frame_sway_mm", float("nan")),
+        "sway_lim": "%.1f" % (2 * res["predictions"].get("frame_sway_mm", float("nan")) + 1),
+        "gf_proof": fmt(1.5 * d["gf_load_kg_per_unit"] * geo["wall"]["gx"] * geo["wall"]["gy"]),
+        "n_s4x40": screw_total(geo, "S4x40"), "n_s4x30": screw_total(geo, "S4x30"),
+        "n_cs63": screw_total(geo, "CS63"), "n_cs75": screw_total(geo, "CS75"),
+        "cs63": CONCRETE_SCREWS["CS63"], "cs75": CONCRETE_SCREWS["CS75"], "pilot4": fmt(fx["pilot_hole_4mm_screw"]),
+        "cleat_length": fmt(geo["wall"]["Lc"]), "cleat_rows": geo["wall"]["rows"], "cleat_pitch": fmt(geo["wall"]["pitch"]),
+        "cleat_lowest": fmt(geo["wall"]["z_rows"][0]), "cleat_tops": ", ".join(fmt(z) for z in geo["wall"]["z_rows"]),
+        "cleat_strip": fmt(geo["wall"]["strip"]), "cleat_long": fmt(geo["wall"]["cl_long"]), "cleat_short": fmt(geo["wall"]["cl_short"]),
+        "n_ws": geo["wall"]["n_ws"], "n_edge_b": geo["wall"]["n_edge_b"], "n_hang": geo["wall"]["n_hang"],
+        "gf_x": geo["wall"]["gx"], "gf_y": geo["wall"]["gy"], "gf_n": geo["wall"]["n_gf"], "gf_grid": fmt(geo["wall"]["grid"]),
+        "gf_wi": fmt(geo["wall"]["Wi"]), "gf_di": fmt(geo["wall"]["Di"]), "gf_wo": fmt(geo["wall"]["Wo"]),
+        "gf_back_h": fmt(geo["wall"]["back_h"]), "gf_lip_h": fmt(geo["wall"]["lip_h"]), "gf_cheek_d": fmt(geo["wall"]["cheek_d"]),
+        "gf_kg_unit": fmt(d["gf_load_kg_per_unit"]), "gf_kg": fmt(d["gf_load_kg_per_unit"] * geo["wall"]["gx"] * geo["wall"]["gy"]),
+        "gf_mass": "%.1f" % geo["wall"]["gf_mass"], "cleat_kg_m": fmt(d["cleat_load_kg_per_m"]),
+        "gf_upstream": GF_UPSTREAM, "gf_rev": GF_UPSTREAM_REV[:12], "pla_g": baseplate_grams(geo),
+        "gf_lean": "%.2f" % next(c_["utilisation"] for c_ in res["checks"] if c_["id"] == "GF-LEAN"),
     }
     for pid, r in part.items():
         ctx[pid + ".length"] = r["length_mm"]
@@ -1296,7 +1637,7 @@ def context(geo, res, cuts, bom_rows, bsum, boards, layout):
     return ctx
 
 
-TESTS = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+TESTS = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8"]
 
 
 def test_record(ctx):
@@ -1304,8 +1645,9 @@ def test_record(ctx):
              "measured": "", "predicted_or_limit": "", "result": "", "notes": ""} for t_ in TESTS]
     pred = {"T1": "plumb within 5 mm over the height; no rocking", "T2": "sheet passes the whole slot",
             "T3": "<= %s mm; residual <= 1 mm" % ctx["lim_point"], "T4": "no cracking or joint movement",
-            "T5": "no measurable movement at the top rail", "T6": "anchors and screws tight",
-            "T7": "nameplate fitted and legible"}
+            "T5": "across <= %s mm; along: no visible movement" % ctx["sway_lim"], "T6": "anchors and screws tight",
+            "T7": "nameplate fitted and legible",
+            "T8": "shelf stays hooked; lean-out at the bottom <= 2 mm"}
     for r in rows:
         r["predicted_or_limit"] = pred.get(r["test"], "")
     return write_csv(None, rows, ["test", "date", "tester", "revision", "as_built_changes", "measured",
@@ -1326,7 +1668,7 @@ def okh(geo, ctx):
         "  documentation: CC-BY-SA-4.0",
         "licensor: %s" % q("Applied Commons"),
         "documentation-language: en",
-        "function: %s" % q("Freestanding workshop storage rack, anchored to a wall: %s m long, two timber levels for stock lengths up to %s mm, three slatted shelves, and a slot for %s mm plywood sheets on edge. 45 x 95 C24 timber and 18 mm birch plywood, screwed." % (
+        "function: %s" % q("Freestanding workshop storage rack, anchored to a wall: %s m long, two timber levels for stock lengths up to %s mm, three slatted shelves, and a slot for %s mm plywood sheets on edge; with a French cleat wall and cleat-hung Gridfinity shelves for small parts. 45 x 95 C24 timber and 18 mm birch plywood, screwed." % (
             fmt(geo["p"]["length"] / 1000.0), ctx["stock_length"], ctx["sheet"])),
         "bom: materials/bom.csv",
         "manufacturing-instructions: construction/instructions.md",
@@ -1359,6 +1701,9 @@ def make_manifest(pack, geo, res, bsum):
                   "implementation": "proposed: storage for timber, sheets and parts in the proving ground's workshop (stage: Workshop, roadmap item 3)"},
         "selected_source": {"route": "invent", "basis": "open-design screen G-01 (research/G-01-adopt-screen.md)",
                             "upstream_revision": None, "see": "sources/selection.md"},
+        "upstream_references": [{"name": "Gridfinity (Zack Freedman), via gridfinity-rebuilt-openscad", "url": GF_UPSTREAM,
+                                 "revision": GF_UPSTREAM_REV, "licence": "MIT",
+                                 "use": "baseplate and bins printed by the builder from the upstream files; the shelf is sized to its 42 mm grid; no files copied"}],
         "standards": STANDARDS,
         "status": {
             "release": "draft",
@@ -1375,7 +1720,8 @@ def make_manifest(pack, geo, res, bsum):
             "drawings": [q for q in DERIVED if q.startswith("design/drawings/")],
             "nameplate": "design/drawings/nameplate.svg",
             "okh": "okh.yml",
-            "cad": ["design/cad/storage-rack.scad", "design/cad/storage-rack.stl", "design/cad/plywood-parts.dxf"],
+            "cad": ["design/cad/storage-rack.scad", "design/cad/storage-rack.stl", "design/cad/plywood-parts.dxf",
+                    "design/cad/cleat-wall.scad", "design/cad/cleat-wall.stl"],
             "schematics": {"applicable": False, "rationale": "no electrical, hydraulic or pneumatic parts"},
             "bom": "materials/bom.csv", "cut_list": "materials/cut-list.csv", "stock_plan": "materials/stock-plan.csv",
             "procurement": "materials/procurement.md", "tooling": "materials/tools.csv",
@@ -1389,15 +1735,17 @@ def make_manifest(pack, geo, res, bsum):
         },
         "calculations": {"strength_and_stiffness_pass": res["strength_pass"],
                          "stability_pass": all(c["pass"] for c in res["checks"] if c["id"].startswith("TIP")),
-                         "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor %s; anchors carry the force across the depth" % geo["duty"]["tipping_safety_factor"]},
+                         "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor %s; frames braced across the depth (RACK checks); anchors stop tipping" % geo["duty"]["tipping_safety_factor"]},
         "cost": bsum,
         "safety_constraints": [
-            "anchor the top rail to the wall at every frame before loading; the frames are not braced across the depth",
+            "anchor the top rail to the wall at every frame before loading: the anchors stop the rack tipping",
+            "hang Gridfinity shelves on any cleat row but the lowest; rated load per shelf on ST-005 and in operating-guide.md",
             "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
             "not a ladder: do not climb",
             "AI-generated calculations; no AI certification of safety",
         ],
-        "dependencies": ["site-specific wall anchors (WALLFIX)"],
+        "dependencies": ["a concrete or solid masonry wall for the anchors and the cleat wall",
+                         "Gridfinity baseplate and bins printed from %s (MIT), not copied into this pack" % GF_UPSTREAM],
         "licences": {"hardware": "CERN-OHL-S-2.0", "documentation": "CC-BY-SA-4.0", "software": "GPL-3.0-or-later"},
         "files": files,
     }
@@ -1430,12 +1778,15 @@ def build(pack):
     files["design/drawings/ST-002-parts.svg"] = drawing_parts(geo, meta)
     files["design/drawings/ST-003-joints.svg"] = drawing_joints(geo, meta)
     files["design/drawings/ST-004-cutting-plans.svg"] = drawing_cutting(geo, meta, boards, layout)
+    files["design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg"] = drawing_wall(geo, meta)
     files["design/drawings/nameplate.svg"] = nameplate(geo, meta)
     for i in range(NSTEPS):
         files["construction/figures/step-%d.svg" % (i + 1)] = step_figure(geo, meta, i)
     files["design/cad/storage-rack.stl"] = stl(geo)
     files["design/cad/storage-rack.scad"] = scad(geo)
     files["design/cad/plywood-parts.dxf"] = dxf(geo)
+    files["design/cad/cleat-wall.stl"] = stl(geo, "wall")
+    files["design/cad/cleat-wall.scad"] = scad_wall(geo)
     rj = {"pack": raw["id"], "revision": raw["revision"], "parameters_sha256_12": geo["param_hash"],
           "mass_kg": round(geo["mass_kg"], 2), "all_pass": res["all_pass"], "strength_pass": res["strength_pass"],
           "checks": [dict(c, action=round(c["action"], 3), resistance=round(c["resistance"], 3),

@@ -4,7 +4,7 @@ The rack produces nothing by itself. It keeps the workshop's stock dry, straight
 
 | Quantity | Status |
 |---|---|
-| Material cost | from dated retail prices: see `materials/bom.csv` and the total in `README.md`; the wall anchors are not priced |
+| Material cost | from dated retail prices: see `materials/bom.csv` and the total in `README.md`, wall anchors included |
 | Labour to build | estimated 9 hours, two people for the assembly (a drafting estimate, not a measurement) |
 | Tools | assumed already owned (materials/tools.csv) |
 | Life | not known |

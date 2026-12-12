@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
 <title>ST-002 Parts</title>
-<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;1900&quot;, &quot;P01.width&quot;: &quot;95&quot;, &quot;P02.length&quot;: &quot;1018&quot;, &quot;P02.width&quot;: &quot;95&quot;, &quot;P03.length&quot;: &quot;705&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;3575&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;3575&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.length&quot;: &quot;3575&quot;, &quot;P06.width&quot;: &quot;95&quot;, &quot;P07.length&quot;: &quot;1175&quot;, &quot;P07.width&quot;: &quot;1515&quot;}, &quot;pack&quot;: &quot;AC-BP-ST&quot;, &quot;parameters_sha256_12&quot;: &quot;9ee6a6e12f8f&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;ST-002&quot;}</metadata>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;1900&quot;, &quot;P01.width&quot;: &quot;95&quot;, &quot;P02.length&quot;: &quot;1018&quot;, &quot;P02.width&quot;: &quot;95&quot;, &quot;P03.length&quot;: &quot;705&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;3575&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;3575&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.length&quot;: &quot;3575&quot;, &quot;P06.width&quot;: &quot;95&quot;, &quot;P07.length&quot;: &quot;1175&quot;, &quot;P07.width&quot;: &quot;1515&quot;, &quot;P08.length&quot;: &quot;744&quot;, &quot;P08.width&quot;: &quot;95&quot;, &quot;P09.length&quot;: &quot;763&quot;, &quot;P09.width&quot;: &quot;95&quot;}, &quot;pack&quot;: &quot;AC-BP-ST&quot;, &quot;parameters_sha256_12&quot;: &quot;54904317a006&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;ST-002&quot;}</metadata>
 <style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
 <rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
 <rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
@@ -10,8 +10,8 @@
 <line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
 <text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">ST-002  Parts</text>
 <text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-ST revision A: Workshop storage rack for timber, sheets and parts</text>
-<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10, 1:20 and 1:15 as marked on A3. Do not scale from a screen. Sheet 2 of 4.</text>
-<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 9ee6a6e12f8f. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10, 1:20 and 1:15 as marked on A3. Do not scale from a screen. Sheet 2 of 5.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 54904317a006. Licence CERN-OHL-S-2.0. Applied Commons.</text>
 <text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
 <text x="30.00" y="43.00" font-size="3.0" text-anchor="start" class="t b">P01 Post: qty 12, C24 45 x 95, 1900, square ends (1:10)</text>
 <rect x="30.00" y="46.00" width="190.00" height="9.50" class="timber"/>
@@ -159,4 +159,44 @@
 <text x="300.00" y="166.00" font-size="2.4" text-anchor="start" class="t">2 rows of 11 holes, 22.5 mm in from each side edge,</text>
 <text x="300.00" y="170.00" font-size="2.4" text-anchor="start" class="t">30 mm from top and bottom, evenly spaced; 3 mm, countersunk.</text>
 <text x="300.00" y="174.00" font-size="2.4" text-anchor="start" class="t">Hole positions for marking or CNC: design/cad/plywood-parts.dxf.</text>
+<text x="300.00" y="179.00" font-size="3.0" text-anchor="start" class="t b">P08 Lower brace: qty 4, C24 45 x 95, 744 on the long edges (1:10)</text>
+<polygon points="300.00,192.50 374.40,192.50 377.59,183.00 303.19,183.00" class="timber"/>
+<circle cx="306.13" cy="187.75" r="0.60" class="hole"/>
+<circle cx="309.51" cy="187.75" r="0.60" class="hole"/>
+<circle cx="368.05" cy="187.75" r="0.60" class="hole"/>
+<circle cx="371.43" cy="187.75" r="0.60" class="hole"/>
+<line x1="300.00" y1="192.50" x2="300.00" y2="199.00" class="thin"/>
+<line x1="374.40" y1="192.50" x2="374.40" y2="199.00" class="thin"/>
+<line x1="300.00" y1="197.50" x2="374.40" y2="197.50" class="dim"/>
+<line x1="299.00" y1="198.50" x2="301.00" y2="196.50" class="dim"/>
+<line x1="373.40" y1="198.50" x2="375.40" y2="196.50" class="dim"/>
+<text x="337.20" y="196.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P08.length" data-value="744">744</text>
+<line x1="377.59" y1="183.00" x2="383.09" y2="183.00" class="thin"/>
+<line x1="377.59" y1="192.50" x2="383.09" y2="192.50" class="thin"/>
+<line x1="381.59" y1="183.00" x2="381.59" y2="192.50" class="dim"/>
+<line x1="380.59" y1="184.00" x2="382.59" y2="182.00" class="dim"/>
+<line x1="380.59" y1="193.50" x2="382.59" y2="191.50" class="dim"/>
+<text x="380.59" y="187.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 380.59 187.75)" data-dim="P08.width" data-value="95">95</text>
+<text x="300.00" y="203.00" font-size="2.2" text-anchor="start" class="t">ends cut plumb: 18.6 degrees off square, parallel; holes on the centreline at 61, 95, 681, 714 mm</text>
+<text x="300.00" y="206.50" font-size="2.2" text-anchor="start" class="t">along the axis from the sharp corner at the left end; counterbore as P02</text>
+<text x="300.00" y="212.00" font-size="3.0" text-anchor="start" class="t b">P09 Upper brace: qty 4, C24 45 x 95, 763 on the long edges (1:10)</text>
+<polygon points="300.00,225.50 376.30,225.50 380.23,216.00 303.93,216.00" class="timber"/>
+<circle cx="306.62" cy="220.75" r="0.60" class="hole"/>
+<circle cx="310.08" cy="220.75" r="0.60" class="hole"/>
+<circle cx="370.14" cy="220.75" r="0.60" class="hole"/>
+<circle cx="373.60" cy="220.75" r="0.60" class="hole"/>
+<line x1="300.00" y1="225.50" x2="300.00" y2="232.00" class="thin"/>
+<line x1="376.30" y1="225.50" x2="376.30" y2="232.00" class="thin"/>
+<line x1="300.00" y1="230.50" x2="376.30" y2="230.50" class="dim"/>
+<line x1="299.00" y1="231.50" x2="301.00" y2="229.50" class="dim"/>
+<line x1="375.30" y1="231.50" x2="377.30" y2="229.50" class="dim"/>
+<text x="338.15" y="229.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P09.length" data-value="763">763</text>
+<line x1="380.23" y1="216.00" x2="385.73" y2="216.00" class="thin"/>
+<line x1="380.23" y1="225.50" x2="385.73" y2="225.50" class="thin"/>
+<line x1="384.23" y1="216.00" x2="384.23" y2="225.50" class="dim"/>
+<line x1="383.23" y1="217.00" x2="385.23" y2="215.00" class="dim"/>
+<line x1="383.23" y1="226.50" x2="385.23" y2="224.50" class="dim"/>
+<text x="383.23" y="220.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 383.23 220.75)" data-dim="P09.width" data-value="95">95</text>
+<text x="300.00" y="236.00" font-size="2.2" text-anchor="start" class="t">ends cut plumb: 22.5 degrees off square, parallel; holes on the centreline at 66, 101, 701, 736 mm</text>
+<text x="300.00" y="239.50" font-size="2.2" text-anchor="start" class="t">along the axis from the sharp corner at the left end; counterbore as P02</text>
 </svg>

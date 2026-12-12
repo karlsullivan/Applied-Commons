@@ -19,6 +19,11 @@
 
 - Roger and Judy Sanwald, "Smarter lumber rack", Fine Woodworking, 2013-10-03: https://www.finewoodworking.com/2013/10/03/smarter-lumber-rack (all rights reserved). A rack with a separate bay on the back side for sheets on edge. Read for the arrangement only; nothing is copied.
 
+## Small-parts storage
+
+- Gridfinity, by Zachary Freedman (Voidstar Lab), a modular storage system on a 42 mm grid. The pack sizes its shelf to the grid and points to the openly licensed OpenSCAD generator for the baseplates and bins: kennetek, gridfinity-rebuilt-openscad, MIT licence (copyright 2023 Kenneth Hodson; based on Gridfinity, MIT, copyright 2023 Zachary Freedman and Voidstar Lab LLC), https://github.com/kennetek/gridfinity-rebuilt-openscad, revision 910e22d8607fd7f5f51ad5e5cbc5287a76810bfd. Referenced, not copied: print from the upstream files.
+- French cleat: a generic joinery technique (two strips ripped at 45 degrees, one on the wall, one on the hung item). No design is copied.
+
 ## Shared with AC-BP-WB and AC-BP-SH
 
 - Material prices, the screw model and the material values come from AC-BP-WB and AC-BP-SH revision A.

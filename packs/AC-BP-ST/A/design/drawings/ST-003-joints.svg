@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
 <title>ST-003 Joints and fixings</title>
-<metadata id="ac-pack">{&quot;dims&quot;: {&quot;screw_count.S5x45&quot;: &quot;44&quot;, &quot;screw_count.S5x70&quot;: &quot;260&quot;, &quot;screw_count.S6x100&quot;: &quot;8&quot;}, &quot;pack&quot;: &quot;AC-BP-ST&quot;, &quot;parameters_sha256_12&quot;: &quot;9ee6a6e12f8f&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;ST-003&quot;}</metadata>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;screw_count.CS63&quot;: &quot;8&quot;, &quot;screw_count.S5x45&quot;: &quot;52&quot;, &quot;screw_count.S5x70&quot;: &quot;292&quot;, &quot;screw_count.S6x100&quot;: &quot;8&quot;}, &quot;pack&quot;: &quot;AC-BP-ST&quot;, &quot;parameters_sha256_12&quot;: &quot;54904317a006&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;ST-003&quot;}</metadata>
 <style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
 <rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
 <rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
@@ -10,10 +10,12 @@
 <line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
 <text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">ST-003  Joints and fixings</text>
 <text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-ST revision A: Workshop storage rack for timber, sheets and parts</text>
-<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10, 1:2 and 1:5 as marked on A3. Do not scale from a screen. Sheet 3 of 4.</text>
-<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 9ee6a6e12f8f. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10, 1:2 and 1:5 as marked on A3. Do not scale from a screen. Sheet 3 of 5.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 54904317a006. Licence CERN-OHL-S-2.0. Applied Commons.</text>
 <text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
-<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">A  Inner frame from the end (1:10): rung screws (red)</text>
+<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">A  Inner frame from the end (1:10): rung and brace screws (red)</text>
+<polygon points="30.00,139.69 100.50,116.02 100.50,106.00 30.00,129.67" class="timber"/>
+<polygon points="30.00,95.43 100.50,66.28 100.50,56.00 30.00,85.15" class="timber"/>
 <polygon points="30.00,236.50 39.50,236.50 39.50,46.50 30.00,46.50" class="timber"/>
 <polygon points="91.00,236.50 100.50,236.50 100.50,46.50 91.00,46.50" class="timber"/>
 <polygon points="122.30,236.50 131.80,236.50 131.80,46.50 122.30,46.50" class="timber"/>
@@ -90,6 +92,14 @@
 <circle cx="94.50" cy="103.50" r="0.60" class="hole"/>
 <circle cx="97.00" cy="100.00" r="0.60" class="hole"/>
 <circle cx="97.00" cy="103.50" r="0.60" class="hole"/>
+<circle cx="34.30" cy="133.24" r="0.60" class="hole"/>
+<circle cx="37.50" cy="132.16" r="0.60" class="hole"/>
+<circle cx="93.00" cy="113.53" r="0.60" class="hole"/>
+<circle cx="96.20" cy="112.45" r="0.60" class="hole"/>
+<circle cx="34.30" cy="88.51" r="0.60" class="hole"/>
+<circle cx="37.50" cy="87.19" r="0.60" class="hole"/>
+<circle cx="93.00" cy="64.24" r="0.60" class="hole"/>
+<circle cx="96.20" cy="62.92" r="0.60" class="hole"/>
 <line x1="27.00" y1="236.50" x2="139.30" y2="236.50" class="thin"/>
 <text x="165.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">B  Rung to post, plan (1:2)</text>
 <rect x="165.00" y="50.00" width="22.50" height="47.50" class="timber"/>
@@ -120,8 +130,10 @@
 <text x="160.00" y="157.00" font-size="2.6" text-anchor="start" class="t">E  Slats P04 and sills P05 to each rung they cross: 1 screw 5 x 70 down through a 10 mm counterbore 10 deep, so it reaches 35 mm into the rung.</text>
 <text x="160.00" y="164.00" font-size="2.6" text-anchor="start" class="t">F  Back panels P07 to the rear faces of the middle posts, end bays only: 5 x 45, 2 rows of 11, 22.5 mm from the panel&#x27;s side edges.</text>
 <text x="160.00" y="171.00" font-size="2.6" text-anchor="start" class="t">G  Top rail P06 to the rear posts: 2 screws 6 x 100 at each post, 4 mm pilot.</text>
-<text x="160.00" y="178.00" font-size="2.6" text-anchor="start" class="t">H  Wall anchors: one at each frame (4), from the top rail to the wall; each with a design capacity of at least 1000 N in that wall.</text>
-<text x="160.00" y="185.00" font-size="2.6" text-anchor="start" class="t">   Choose the bracket and the wall fixing for the wall (timber stud, masonry or concrete); see materials/procurement.md.</text>
-<text x="160.00" y="192.00" font-size="2.6" text-anchor="start" class="t">Screw counts: 5 x 45: 44; 5 x 70: 260; 6 x 100: 8 (see materials/bom.csv).</text>
-<text x="160.00" y="199.00" font-size="2.6" text-anchor="start" class="t">No glue: the rack comes apart for moving.</text>
+<text x="160.00" y="178.00" font-size="2.6" text-anchor="start" class="t">H  Wall anchors: a steel angle bracket at each frame (4): 2 screws 5 x 45 down into the top rail, 2 concrete screws hex 6.3 x 80 into the wall;</text>
+<text x="160.00" y="185.00" font-size="2.6" text-anchor="start" class="t">   each anchor must carry at least 1000 N (design) in that wall: concrete or solid masonry, not plasterboard (materials/procurement.md).</text>
+<text x="160.00" y="192.00" font-size="2.6" text-anchor="start" class="t">I  Braces P08 and P09 on the face of each frame opposite the rungs, ends flush with the outer faces of the front and middle posts:</text>
+<text x="160.00" y="199.00" font-size="2.6" text-anchor="start" class="t">   2 screws 5 x 70 at each end through 10 mm counterbores, 20 and 52 mm in from the post faces towards the shelves, on the brace centreline.</text>
+<text x="160.00" y="206.00" font-size="2.6" text-anchor="start" class="t">Screw counts: 5 x 45: 52; 5 x 70: 292; 6 x 100: 8; concrete screws hex 6.3 x 80: 8 (see materials/bom.csv).</text>
+<text x="160.00" y="213.00" font-size="2.6" text-anchor="start" class="t">No glue: the rack comes apart for moving.</text>
 </svg>
