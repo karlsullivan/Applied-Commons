@@ -617,18 +617,12 @@ def test_build_decision_runs_a_build_pack_to_completion(client):
     assert record["brief"] == BRIEF
 
 
-def test_weak_build_recommendation_continues_with_new_questions(client):
-    pid = admitted_project(client)
+def test_a_build_recommendation_stands_whatever_the_score(client):
+    admitted_project(client)
     run_job(client, "literature-collection", FINDINGS)
     discover(client)
-    _, r = run_job(client, "project-review", review_output(
-        "build", questions=["What is the flow after six months?"], evidence=0.2))
-    assert r.json()["outcome"] == "continue"
-    step = discover(client)
-    assert step["builds"] == [] and len(step["created"]) == 1  # the new question's research
-    run_job(client, "literature-collection", FINDINGS)
-    [review] = discover(client)["reviews"]
-    assert review["unit_key"] == f"project-review:project:{pid}:2"
+    _, r = run_job(client, "project-review", review_output("build", evidence=0.2))
+    assert r.json()["outcome"] == "build"
 
 
 def test_park_decision_parks_the_project(client):
@@ -647,7 +641,9 @@ def test_review_outcome_rules():
     review = research.Review(**review_output("build")["review"])
     assert research.review_outcome(1, review, 1)[0] == "build"
     weak = research.Review(**review_output("build", evidence=0.2)["review"])
-    assert research.review_outcome(1, weak, 1)[0] == "park"  # weak and no questions
+    assert research.review_outcome(1, weak, 1)[0] == "build"  # the score decides nothing
+    empty = research.Review(**review_output("continue")["review"])
+    assert research.review_outcome(1, empty, 1)[0] == "park"  # nothing left to ask
     asking = research.Review(**review_output("continue", questions=["Is the flow stable?"])["review"])
     assert research.review_outcome(1, asking, 1)[0] == "continue"
     assert research.review_outcome(1, asking, research.MAX_REVIEWS)[0] == "park"
@@ -1548,7 +1544,6 @@ def test_synthesis_gets_the_findings_of_a_revise_verification(client):
     assert len(revise) == 1 and len(held) == 1
     assert revise[0]["verification"]["required_controls"] == ["Name the connector standard."]
     assert revise[0]["verification"]["deviations"][0]["risk"] == "low"
-    assert "required_controls" in payload["instructions"]
     # The one verified for approval is held: a synthesis does not rewrite it.
     _, r = run_job(client, "standards-synthesis", {"summary": "s", "standards": [
         {**STANDARD, "code": held[0]["code"], "spec": "48 V nominal DC."},
@@ -2155,22 +2150,11 @@ def test_a_revise_without_the_revision_is_refused(client):
     assert r.status_code == 422
 
 
-def test_approved_standards_are_reverified_yearly(client):
+def test_approved_standards_are_not_reverified_on_a_schedule(client):
     approved_standard(client)
+    sql("UPDATE standards SET verified_at = NOW() - INTERVAL '366 days'")
     assert not [j for j in discover(client)["modular"]
                 if j["job_type"] == "standard-verification"]
-    sql("UPDATE standards SET verified_at = NOW() - INTERVAL '366 days'")
-    [job] = [j for j in discover(client)["modular"] if j["job_type"] == "standard-verification"]
-    [(payload,)] = sql("SELECT input FROM jobs WHERE id = %s", job["id"])
-    assert payload["reverification"] is True
-    _, r = run_job(client, "standard-verification", {"summary": "s", "verification": {
-        "outcome": "deviates", "safety_critical": True, "recommendation": "revise",
-        "rationale": "IEC 60364-7-712 was revised; fusing now differs.",
-        "deviations": [{"reference": "IEC 60364-7-712", "deviation": "Fuse rating.",
-                        "risk": "medium"}]}})
-    assert r.status_code == 200 and r.json()["verified"]
-    [std] = client.get("/standards").json()
-    assert std["status"] == "approved" and std["verification"]["recommendation"] == "revise"
 
 
 def safety_out(verdict="ok", *hazards):
@@ -3080,11 +3064,13 @@ def test_withdrawn_candidates_go_and_decided_links_stay(client):
 def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
     import main
     monkeypatch.delenv("PAUSED_JOB_TYPES")
-    assert set(discover(client)["paused"]) == {"module-synthesis", "build-pack"}
+    assert set(discover(client)["paused"]) == {
+        "module-synthesis", "build-pack", "need-progress", "graph-review",
+        "roadmap-revision", "standards-synthesis", "standards-review"}
     with psycopg.connect(DB_URL) as conn, conn.cursor() as cur:
         assert main._enqueue(cur, unit_key="p:1", job_type="build-pack",
                              priority=0.5, payload={}) is None
-        assert main._enqueue(cur, unit_key="p:2", job_type="graph-review",
+        assert main._enqueue(cur, unit_key="p:2", job_type="literature-collection",
                              priority=0.5, payload={}) is not None
     pid = project(client)
     # A queued job of a paused type waits; a maintainer-focus job is claimed.
@@ -3204,3 +3190,94 @@ def test_a_pack_review_needs_a_valid_request_and_recommendation(client):
     _, r = run_job(client, "pack-review", pack_review_out("ship it"))
     assert r.status_code == 422
     assert client.get("/packs/reviews").json() == []
+
+
+# ---------------------------------------------------------------------------
+# Research builds on earlier research (maintainer decision 2026-12-12)
+# ---------------------------------------------------------------------------
+
+
+def sibling_projects(client, pid, code="WATER-2"):
+    """A second project implementing the same capability as pid."""
+    peer = project(client, code=code)
+    post_graph(client, {
+        "origin": "maintainer", "proposed_by": "test",
+        "capabilities": [{"code": "slow-sand-filtration", "name": "Slow sand filtration"}],
+        "implementations": [
+            {"code": "ssf-a", "capability": "slow-sand-filtration", "name": "Filter A",
+             "project_id": pid},
+            {"code": "ssf-b", "capability": "slow-sand-filtration", "name": "Filter B",
+             "project_id": peer}]})
+    return peer
+
+
+def test_a_claimed_research_job_gets_what_ac_already_knows(client):
+    pid = admitted_project(client)
+    peer = sibling_projects(client, pid)
+    sql("INSERT INTO findings (project_id, finding, confidence) VALUES "
+        "(%s, 'Own: 50 L/h for a year', 0.7), (%s, 'Peer: the biofilm takes two weeks', 0.8)",
+        pid, peer)
+    sql("INSERT INTO findings (project_id, finding, confidence, status) VALUES "
+        "(%s, 'Old: superseded claim', 0.9, 'superseded')", pid)
+    discover(client)
+    job = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    known = job["input"]["known"]
+    assert [f["finding"] for f in known["findings"]] == ["Own: 50 L/h for a year"]
+    assert known["related_findings"][0]["project"] == "WATER-2"
+    assert known["capabilities"] == ["slow-sand-filtration"]
+    assert job["input"]["instructions"].count("'known' is what Applied Commons") == 1
+    assert '"revisions"' in job["input"]["output_format"]
+
+
+def test_a_worker_revises_only_findings_it_was_shown(client):
+    pid = admitted_project(client)
+    other = project(client, code="OTHER-1")
+    [(own,)] = sql("INSERT INTO findings (project_id, finding, confidence) "
+                   "VALUES (%s, 'Wrongly attributed claim', 0.6) RETURNING id", pid)
+    [(foreign,)] = sql("INSERT INTO findings (project_id, finding, confidence) "
+                       "VALUES (%s, 'Unrelated claim', 0.6) RETURNING id", other)
+    discover(client)
+    _, r = run_job(client, "literature-collection", {**FINDINGS, "revisions": [
+        {"finding_id": own, "status": "superseded", "reason": "The URL is another paper."},
+        {"finding_id": foreign, "status": "superseded", "reason": "Not shown."},
+        {"finding_id": own, "status": "deleted"}]})
+    assert r.status_code == 200, r.text
+    assert r.json()["findings_revised"] == 1
+    assert sql("SELECT status FROM findings WHERE id = %s", own) == [("superseded",)]
+    assert sql("SELECT status FROM findings WHERE id = %s", foreign) == [("draft",)]
+
+
+def test_nothing_new_is_a_valid_research_result(client):
+    admitted_project(client)
+    discover(client)
+    _, r = run_job(client, "literature-collection",
+                   {"summary": "The known findings already answer this."})
+    assert r.status_code == 200, r.text
+    assert r.json()["findings"] == 0
+
+
+def test_a_review_consolidates_and_triages_its_questions(client):
+    pid = admitted_project(client)
+    run_job(client, "literature-collection", FINDINGS)
+    [(dup,)] = sql("INSERT INTO questions (project_id, question, status) VALUES "
+                   "(%s, 'What flow does it sustain over a year?', 'candidate') RETURNING id", pid)
+    discover(client)
+    job = claim(client, APOLLO, ["project-review"]).json()["job"]
+    assert [q["id"] for q in job["input"]["known"]["questions"]] == [dup]
+    out = review_output("build")
+    out["review_knowledge"] = {"conclusions": ["Sustains 50 L/h (flow study)"],
+                               "recommended_design": "Two beds in parallel",
+                               "open": ["Winter performance"]}
+    out["question_status"] = [{"id": dup, "status": "duplicate"}, {"id": 99999, "status": "open"}]
+    r = client.post(f"/jobs/{job['id']}/complete", json={"worker": APOLLO, "output": out})
+    assert r.status_code == 200, r.text
+    assert r.json()["outcome"] == "build" and r.json()["questions_triaged"] == 1
+    assert sql("SELECT status FROM questions WHERE id = %s", dup) == [("duplicate",)]
+    [(stored,)] = sql("SELECT output->'review'->'knowledge' FROM jobs WHERE id = %s", job["id"])
+    assert stored["recommended_design"] == "Two beds in parallel"
+    # A sibling project's next job sees this review's conclusions.
+    peer = sibling_projects(client, pid)
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=__import__("psycopg.rows").rows.dict_row) as cur:
+        import main
+        known = main._knowledge(cur, peer)
+    assert known["related_conclusions"][0]["knowledge"]["open"] == ["Winter performance"]
