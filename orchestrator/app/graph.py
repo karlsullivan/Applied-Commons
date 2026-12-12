@@ -1257,8 +1257,10 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
             "maturity the sources you checked establish (E0 concept, E1 prototype, E2 "
             "independently replicated, E3 field deployed, E4 established engineering, "
             "E5 industrial commodity), or null. List hazards and failure modes the "
-            "record misses. recommendation: approve (the claims hold and the hazards are "
-            "covered), revise (say what to change in the summary) or reject (unsafe or "
+            "record misses. recommendation: approve (the material claims hold; list "
+            "missing hazards for the record, they do not by themselves require "
+            "revise), revise (a material claim is wrong or a serious hazard is "
+            "unaddressed: say what to change in the summary) or reject (unsafe or "
             "wrong). List what you could not check. Health and safety material needs "
             "conservative inference: an unknown stays unknown. " + research._COMMON
         ),

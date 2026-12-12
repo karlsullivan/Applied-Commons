@@ -633,18 +633,19 @@ def set_question_status(question_id: int, item: QuestionStatus):
 
 def _paused_job_types() -> frozenset:
     """Job types that are neither enqueued nor claimed (maintainer decision
-    2026-12-10, Rev 2.0 focus): module synthesis, old-format build packs and
-    candidate discovery and assessment make material that containment holds
-    back or that the Rev 2 engineering-package format will redo, so worker
-    time goes to verification, review and the Rev 2 pilot instead. Queued
+    2026-12-10, Rev 2.0 focus): module synthesis and old-format build packs
+    make material that containment holds back or that the Rev 2
+    engineering-package format will redo. Candidate discovery and assessment
+    resumed on 2026-12-12 (maintainer decision): research continues at its
+    own priority, behind engineering. Queued
     jobs of these types wait; a job created with maintainer_focus in its
     input is still claimed. PAUSED_JOB_TYPES (comma-separated, may be empty)
     overrides the default."""
     env = os.environ.get("PAUSED_JOB_TYPES")
     if env is not None:
         return frozenset(t.strip() for t in env.split(",") if t.strip())
-    return frozenset({modular.MODULES, research.BUILD_PACK,
-                      research.DISCOVERY, research.ASSESSMENT})
+    return frozenset({modular.MODULES, research.BUILD_PACK, research.PROGRESS,
+                      graph.REVIEW, modular.ROADMAP, modular.STANDARDS, modular.REVIEW})
 
 
 #: A failed job of these types is queued once more for a second round of
@@ -1830,23 +1831,17 @@ def _modular_set(cur, budget: int, month: str | None = None) -> list:
         if job:
             created.append(job)
 
-    # Proposed standards are verified (again whenever the spec changes);
-    # approved ones again every REVERIFY_DAYS, against current editions.
-    period = int(time.time() // (modular.REVERIFY_DAYS * 86400))
-    cur.execute("SELECT id, code, name, kind, spec, rationale, verified_hash, status, "
-                "(verified_at IS NULL OR verified_at < NOW() - make_interval(days => %s)) "
-                "AS stale FROM standards WHERE status IN ('proposed', 'approved') ORDER BY id",
-                (modular.REVERIFY_DAYS,))
+    # A proposed standard is verified when its spec changes; there is no
+    # scheduled re-verification (maintainer decision 2026-12-12).
+    cur.execute("SELECT id, code, name, kind, spec, rationale, verified_hash, status "
+                "FROM standards WHERE status = 'proposed' ORDER BY id")
     for standard in cur.fetchall():
         digest = modular.spec_hash(standard["spec"])
         payload = {"standard_id": standard["id"], "spec_hash": digest,
                    **modular.verification_input(standard)}
-        if standard["status"] == "proposed" and standard["verified_hash"] != digest:
+        if standard["verified_hash"] != digest:
             enqueue(f"{modular.VERIFY}:{standard['id']}:{digest}", modular.VERIFY,
                     payload, priority=modular.VERIFY_PRIORITY)
-        elif standard["status"] == "approved" and standard["stale"]:
-            enqueue(f"{modular.VERIFY}:{standard['id']}:{digest}:{period}", modular.VERIFY,
-                    {**payload, "reverification": True}, priority=modular.VERIFY_PRIORITY)
 
     cur.execute("SELECT count(DISTINCT project_id) AS n FROM assessments")
     if cur.fetchone()["n"] < modular.MIN_ASSESSED_FOR_STANDARDS:
@@ -1963,10 +1958,122 @@ def _standards_context(cur) -> dict[str, Any]:
 #: duplicates of them.
 REFRESH_ON_CLAIM = (modular.MODULES, modular.SYSTEMS, modular.ROADMAP)
 
+KNOWN_OWN, KNOWN_RELATED, KNOWN_REVIEWS = 80, 40, 6
+
+
+def _knowledge(cur, project_id, questions: bool = False) -> dict:
+    """What Applied Commons already knows that bears on a project: its own
+    findings (ids, so a worker can revise one), the findings and latest
+    review conclusions of projects that implement the same capability, and
+    the questions already answered (with the open ones, for a review to
+    triage). Superseded findings are left out; disputed ones say so."""
+    cur.execute(
+        "SELECT id, finding, confidence, status FROM findings WHERE project_id = %s "
+        "AND status <> 'superseded' ORDER BY confidence DESC NULLS LAST, id LIMIT %s",
+        (project_id, KNOWN_OWN))
+    own = [{"id": f["id"], "finding": f["finding"][:600], "confidence": f["confidence"],
+            **({"status": f["status"]} if f["status"] == "disputed" else {})}
+           for f in cur.fetchall()]
+    cur.execute(
+        "SELECT DISTINCT c.code, i2.project_id FROM implementations i1 "
+        "JOIN implementations i2 ON i2.capability_id = i1.capability_id "
+        "JOIN capabilities c ON c.id = i1.capability_id "
+        "WHERE i1.project_id = %s AND i2.project_id IS NOT NULL "
+        "AND i2.project_id <> %s AND i1.status <> 'rejected' AND i2.status <> 'rejected'",
+        (project_id, project_id))
+    rows = cur.fetchall()
+    capabilities = sorted({r["code"] for r in rows})
+    peers = sorted({r["project_id"] for r in rows})
+    related, reviews = [], []
+    if peers:
+        cur.execute(
+            "SELECT f.id, p.code AS project, f.finding, f.confidence, f.status "
+            "FROM findings f JOIN projects p ON p.id = f.project_id "
+            "WHERE f.project_id = ANY(%s) AND f.status <> 'superseded' "
+            "ORDER BY f.confidence DESC NULLS LAST, f.id LIMIT %s", (peers, KNOWN_RELATED))
+        related = [{"id": f["id"], "project": f["project"], "finding": f["finding"][:400],
+                    "confidence": f["confidence"],
+                    **({"status": f["status"]} if f["status"] == "disputed" else {})}
+                   for f in cur.fetchall()]
+        cur.execute(
+            "SELECT DISTINCT ON (j.project_id) p.code AS project, "
+            "j.output->'review'->'knowledge' AS knowledge FROM jobs j "
+            "JOIN projects p ON p.id = j.project_id WHERE j.project_id = ANY(%s) "
+            "AND j.job_type = %s AND j.status = 'completed' "
+            "AND jsonb_typeof(j.output->'review'->'knowledge') = 'object' "
+            "ORDER BY j.project_id, j.completed_at DESC", (peers, research.REVIEW))
+        reviews = [r for r in cur.fetchall() if r["knowledge"]][:KNOWN_REVIEWS]
+    cur.execute("SELECT id, question, status FROM questions WHERE project_id = %s "
+                "ORDER BY id", (project_id,))
+    qs = cur.fetchall()
+    known = {"findings": own, "capabilities": capabilities, "related_findings": related,
+             "related_conclusions": reviews,
+             "answered_questions": [q["question"][:300] for q in qs
+                                    if q["status"] == "answered"][:40]}
+    if questions:
+        known["questions"] = [{"id": q["id"], "question": q["question"][:300],
+                               "status": q["status"]}
+                              for q in qs if q["status"] in ("open", "candidate")][:100]
+    return known
+
+
+def _known_ids(payload: dict) -> set[int]:
+    known = (payload or {}).get("known") or {}
+    return {f["id"] for key in ("findings", "related_findings")
+            for f in known.get(key) or [] if isinstance(f, dict) and "id" in f}
+
+
+def _apply_revisions(cur, job: dict, revisions) -> int:
+    """Mark known findings superseded or disputed, as a worker's sourced
+    revision says; only findings the job was shown, and the reason stays in
+    the job's output (its provenance)."""
+    allowed = _known_ids(job["input"])
+    done = 0
+    for rev in revisions if isinstance(revisions, list) else []:
+        if not isinstance(rev, dict):
+            continue
+        try:
+            fid = int(rev.get("finding_id"))
+        except (TypeError, ValueError):
+            continue
+        status = str(rev.get("status") or "").strip().lower()
+        if fid in allowed and status in research.FINDING_REVISIONS:
+            cur.execute("UPDATE findings SET status = %s WHERE id = %s "
+                        "AND status <> 'superseded'", (status, fid))
+            done += cur.rowcount
+    return done
+
+
+def _apply_question_status(cur, job: dict, triage) -> int:
+    """A review's triage of its project's questions (those it was shown)."""
+    shown = {q["id"] for q in ((job["input"] or {}).get("known") or {}).get("questions") or []
+             if isinstance(q, dict) and "id" in q}
+    done = 0
+    for item in triage if isinstance(triage, list) else []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            qid = int(item.get("id"))
+        except (TypeError, ValueError):
+            continue
+        status = str(item.get("status") or "").strip().lower()
+        if qid in shown and status in research.QUESTION_TRIAGE:
+            cur.execute("UPDATE questions SET status = %s WHERE id = %s AND project_id = %s",
+                        (status, qid, job["project_id"]))
+            done += cur.rowcount
+    return done
+
 
 def _refresh_on_claim(cur, job: dict) -> dict:
     """The job with its standards (and, for modules, the existing modules
     and the waiting, rejected and superseded standards) as they are now."""
+    if job["job_type"] in research.KNOWING and job.get("project_id"):
+        payload = research.with_knowledge(
+            job["job_type"], job["input"] or {},
+            _knowledge(cur, job["project_id"], questions=job["job_type"] == research.REVIEW))
+        cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",
+                    (Jsonb(payload), job["id"]))
+        return cur.fetchone()
     if job["job_type"] not in REFRESH_ON_CLAIM:
         return job
     context = _standards_context(cur)
@@ -3773,6 +3880,12 @@ def complete_job(job_id: int, item: JobComplete):
         ]
         discovery = (research.DiscoveryResult(**item.output)
                      if job_type == research.DISCOVERY else None)
+        if job_type == research.REVIEW and isinstance(item.output.get("review"), dict):
+            review_out = item.output["review"]
+            for key, inner in (("review_knowledge", "knowledge"),
+                               ("question_status", "question_status")):
+                if key in item.output and inner not in review_out:
+                    review_out[inner] = item.output[key]
         assessment = (research.AssessmentResult(**item.output).assessment
                       if job_type == research.ASSESSMENT else None)
         brief = (research.NeedBriefResult(**item.output).brief
@@ -3868,10 +3981,14 @@ def complete_job(job_id: int, item: JobComplete):
                             Jsonb({"job_id": job_id, "worker": item.worker}),
                         ),
                     )
+                if job_type in research.KNOWING:
+                    revised = _apply_revisions(cur, result, item.output.get("revisions"))
+                    if revised:
+                        extra["findings_revised"] = revised
                 if discovery is not None:
-                    extra = _store_candidates(cur, result, discovery)
+                    extra = {**extra, **_store_candidates(cur, result, discovery)}
                 elif assessment is not None:
-                    extra = _store_assessment(cur, result, assessment)
+                    extra = {**extra, **_store_assessment(cur, result, assessment)}
                 elif brief is not None:
                     cur.execute(
                         "INSERT INTO need_briefs (category_id, job_id, brief) "
@@ -3880,7 +3997,10 @@ def complete_job(job_id: int, item: JobComplete):
                          Jsonb(brief.model_dump())),
                     )
                 elif review is not None:
-                    extra = _store_review(cur, result, review)
+                    extra = {**extra, **_store_review(cur, result, review)}
+                    triaged = _apply_question_status(cur, result, review.question_status)
+                    if triaged:
+                        extra["questions_triaged"] = triaged
                 elif build is not None:
                     cur.execute(
                         "INSERT INTO build_packs (project_id, job_id, section, content) "

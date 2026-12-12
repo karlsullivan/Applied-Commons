@@ -348,6 +348,11 @@ class Review(BaseModel):
     gaps: list[str] = Field(default_factory=list, max_length=REVIEW_GAPS)
     questions: list[str] = Field(default_factory=list, max_length=3)
     climates: list[str] = Field(default_factory=list, max_length=5)
+    #: What Applied Commons now knows about the project's technology:
+    #: conclusions, recommended_design, alternatives, resolved, open.
+    knowledge: dict[str, Any] = Field(default_factory=dict)
+    #: The reviewer's triage of the project's questions, by id.
+    question_status: list[dict[str, Any]] = Field(default_factory=list, max_length=200)
 
     @field_validator("climates")
     @classmethod
@@ -358,6 +363,20 @@ class Review(BaseModel):
     @classmethod
     def _scores(cls, scores):
         return _check_scores(scores)
+
+    @field_validator("knowledge", mode="before")
+    @classmethod
+    def _knowledge(cls, value):
+        if not isinstance(value, dict):
+            return {}
+        out = {}
+        for key in KNOWLEDGE_KEYS:
+            item = value.get(key)
+            if isinstance(item, str) and item.strip():
+                out[key] = item.strip()[:3000]
+            elif isinstance(item, list):
+                out[key] = [str(v).strip()[:800] for v in item[:30] if str(v).strip()]
+        return out
 
     @field_validator("gaps", mode="before")
     @classmethod
@@ -724,8 +743,9 @@ def assessment_input(project: dict) -> dict[str, Any]:
             "reproduced results). Then state, briefly, each admission "
             "requirement: need, baseline, improvement, demonstration, "
             "burden_removed, practical_independence; write 'unknown' where "
-            "the evidence does not say. Propose up to 3 immediate engineering "
-            f"questions whose answers would most improve the project. List "
+            "the evidence does not say. Propose at most 3 engineering questions, "
+            f"only where the answer would change whether or how the project is "
+            f"used; none is a valid answer. List "
             f"climates. {_CLIMATE_GUIDE} {_COMMON}"
         ),
         "output_format": output_format,
@@ -907,29 +927,83 @@ def build_input(project: dict, section: str) -> dict[str, Any]:
     }
 
 
+KNOWLEDGE_KEYS = ("conclusions", "recommended_design", "alternatives", "resolved", "open")
+QUESTION_TRIAGE = ("answered", "duplicate", "dropped", "open")
+FINDING_REVISIONS = ("superseded", "disputed")
+#: Job types that receive what Applied Commons already knows when claimed
+#: (maintainer decision 2026-12-12: research builds on earlier research).
+KNOWING = (LITERATURE, ASSESSMENT, REVIEW)
+
+_KNOWN = (
+    " 'known' is what Applied Commons already holds: this project's findings "
+    "(with ids), findings from other projects that implement the same "
+    "capability, the consolidated conclusions of their reviews, and the "
+    "questions already answered. Build on it. Do not repeat a known finding: "
+    "add only what is new. Concluding that nothing new was found, or that the "
+    "known findings already settle the matter, is a valid result: then return "
+    "no findings and say so in the summary. If a source you retrieved shows a "
+    "known finding is wrong, outdated or wrongly attributed, list it in "
+    "revisions (finding_id, status superseded or disputed, reason, source_url)."
+)
+KNOWN_INSTRUCTIONS = {
+    LITERATURE: _KNOWN,
+    ASSESSMENT: _KNOWN + (
+        " Propose a question only if its answer would change whether or how this "
+        "project is used and the known findings do not answer it; none is a "
+        "valid answer."),
+    REVIEW: _KNOWN + (
+        " Consolidate in 'knowledge': conclusions (what the evidence now "
+        "establishes about this technology, each with its source), "
+        "recommended_design (which design or configuration you recommend and "
+        "why), alternatives, resolved (uncertainties now settled) and open "
+        "(those that remain and matter). Triage known.questions in "
+        "question_status: each {id, status} with status answered (the known "
+        "findings answer it), duplicate, dropped (would not change a decision) "
+        "or open (worth researching)."),
+}
+KNOWN_FORMAT = {
+    LITERATURE: ', "revisions": [{"finding_id": 0, "status": "superseded|disputed", '
+                '"reason": "", "source_url": "<url>"}]',
+    ASSESSMENT: ', "revisions": [{"finding_id": 0, "status": "superseded|disputed", '
+                '"reason": "", "source_url": "<url>"}]',
+    REVIEW: ', "revisions": [{"finding_id": 0, "status": "superseded|disputed", '
+            '"reason": "", "source_url": "<url>"}], "review_knowledge": {"conclusions": '
+            '[""], "recommended_design": "", "alternatives": [""], "resolved": [""], '
+            '"open": [""]}, "question_status": [{"id": 0, "status": '
+            '"answered|duplicate|dropped|open"}]',
+}
+
+
+def with_knowledge(job_type: str, payload: dict, known: dict) -> dict:
+    """A literature, assessment or review job's input with what Applied
+    Commons knows now, and the instructions to build on it (added once)."""
+    payload = dict(payload)
+    payload["known"] = known
+    text = payload.get("instructions") or ""
+    if "'known' is what Applied Commons already holds" not in text:
+        payload["instructions"] = text + KNOWN_INSTRUCTIONS[job_type]
+        fmt = payload.get("output_format") or ""
+        if fmt.endswith("}"):
+            payload["output_format"] = fmt[:-1] + KNOWN_FORMAT[job_type] + "}"
+    return payload
+
+
 def review_outcome(layer: int, review: Review, review_number: int,
                    ) -> tuple[str, float, str]:
-    """The orchestrator's decision on a review: ``build``, ``continue`` or
-    ``park``, the recomputed composite, and the reason. The model's
-    decision is necessary but not sufficient for a build: the rubric must
-    agree (policy section 4b)."""
+    """The decision on a review: ``build``, ``continue`` or ``park``, the
+    composite and the reason. The reviewer's reasoned decision stands; the
+    composite orders work and decides nothing (maintainer decision
+    2026-12-12). A 'continue' with no questions or no reviews left parks;
+    the maintainer can steer either way."""
     composite = composite_score(layer, review.scores)
-    evidence = review.scores["evidence"]
-    if review.decision == "park":
-        return "park", composite, "review recommends parking"
-    strong = composite >= BUILD_THRESHOLD and evidence >= BUILD_MIN_EVIDENCE
-    if review.decision == "build" and strong:
-        return "build", composite, (
-            f"composite {composite:.3f} >= {BUILD_THRESHOLD}; "
-            f"evidence {evidence:.2f} >= {BUILD_MIN_EVIDENCE}")
-    if review_number < MAX_REVIEWS and review.questions:
-        why = ("review asks for more evidence" if review.decision == "continue"
-               else f"build recommended but composite {composite:.3f} / "
-                    f"evidence {evidence:.2f} below the build bar")
-        return "continue", composite, why
-    return "park", composite, (
-        f"no compelling case after review {review_number}: composite "
-        f"{composite:.3f}, evidence {evidence:.2f}")
+    if review.decision == "build":
+        return "build", composite, "review recommends build"
+    if review.decision == "continue":
+        if review_number < MAX_REVIEWS and review.questions:
+            return "continue", composite, "review asks for more evidence"
+        return "park", composite, (f"review {review_number} asks for more evidence "
+                                   "with no questions or reviews left")
+    return "park", composite, "review recommends parking"
 
 
 #: Admission needs a credible case on these; the remaining requirements
