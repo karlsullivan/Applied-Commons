@@ -633,18 +633,18 @@ def set_question_status(question_id: int, item: QuestionStatus):
 
 def _paused_job_types() -> frozenset:
     """Job types that are neither enqueued nor claimed (maintainer decision
-    2026-12-10, Rev 2.0 focus): module synthesis, old-format build packs and
-    candidate discovery and assessment make material that containment holds
-    back or that the Rev 2 engineering-package format will redo, so worker
-    time goes to verification, review and the Rev 2 pilot instead. Queued
+    2026-12-10, Rev 2.0 focus): module synthesis and old-format build packs
+    make material that containment holds back or that the Rev 2
+    engineering-package format will redo. Candidate discovery and assessment
+    resumed on 2026-12-12 (maintainer decision): research continues at its
+    own priority, behind engineering. Queued
     jobs of these types wait; a job created with maintainer_focus in its
     input is still claimed. PAUSED_JOB_TYPES (comma-separated, may be empty)
     overrides the default."""
     env = os.environ.get("PAUSED_JOB_TYPES")
     if env is not None:
         return frozenset(t.strip() for t in env.split(",") if t.strip())
-    return frozenset({modular.MODULES, research.BUILD_PACK,
-                      research.DISCOVERY, research.ASSESSMENT})
+    return frozenset({modular.MODULES, research.BUILD_PACK})
 
 
 #: A failed job of these types is queued once more for a second round of

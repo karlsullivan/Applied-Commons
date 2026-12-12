@@ -277,7 +277,7 @@ The maintainer adopted the Applied Commons Development Instruction Rev 2.0 on 20
 
 Containment (level 2). Build packs and modules are labelled drafts and are not build-ready. The public site publishes only the packs and modules of its 8 December 2026 build (Apollo's containment allowlist). Research continues.
 
-Paused job types. Module synthesis, old-format build packs, and candidate discovery and assessment are neither enqueued nor claimed (PAUSED_JOB_TYPES overrides the list); a job created with maintainer_focus is still claimed. Queued jobs of these types wait. A review or verification job that failed in the last 14 days gets one more round 12 hours after failing.
+Paused job types. Module synthesis and old-format build packs are neither enqueued nor claimed (PAUSED_JOB_TYPES overrides the list); candidate discovery and assessment resumed on 2026-12-12; a job created with maintainer_focus is still claimed. Queued jobs of these types wait. A review or verification job that failed in the last 14 days gets one more round 12 hours after failing.
 
 The M2 slice is the timber workbench, AC-BP-WB, the first engineering package (packs/AC-BP-WB). An assistant drafts it, and a pack-review job reviews each revision independently; the run that made a revision does not review it.
 
@@ -328,6 +328,10 @@ Model agreement and repeated generation may help identify questions, but do not 
 PlantScope has first priority on the Spark. Applied Commons uses available capacity and must yield the compute and memory PlantScope requires. Preserve completed steps, evidence and the next intended action when interrupted. Resume from saved progress when capacity returns; an interrupted step may need to be rerun.
 
 Within Applied Commons, jobs run in priority order, and a waiting job gains 0.01 priority per day it waits, up to 0.15 (maintainer decision 2026-10-19), so lower-priority work such as need progress, discovery and literature collection is not starved by a steady flow of higher-priority jobs, while a fresh verification or module job still goes first.
+
+Priority bands (maintainer decision 2026-12-12). Work runs in six bands: implementation blockers and pack reviews (1.0); verification of designs and standards awaiting release (0.9); research for the next implementation stages (0.75 to 0.85); improvement of existing designs (0.7); long-term research (0.6); knowledge maintenance (0.5). Waiting raises a job within the limit above. When engineering waits on physical work, its slots go to the next band.
+
+Research acceptance (maintainer decision 2026-12-12). A research job names the need or capability it serves, what is already known, the gap, the evidence that would close it and what counts as done. Its findings update existing records (a design comparison, BOM alternatives, material evidence, the capability map) or flag affected designs for review; it makes a new page only when no record exists. Insufficient evidence, an unsuitable technology or a better commercial option are valid results. Enforcement in code follows with M2.
 
 Resource allowances are planning and review points. A full day or longer of available compute is acceptable when supported by a concrete investigation and a credible path to useful evidence or a better engineering result. Elapsed time or token consumption alone is not a reason to abandon a worthwhile project.
 
@@ -458,3 +462,5 @@ Software-last applies to writing code, not to capturing knowledge: seven knowled
 Packs are held in-house (section 4m): research may link out, but a pack holds its designs, bill of materials, instructions and descriptions in Applied Commons' own repository. Designs compiled from public sources are research, not packs, and the "built" stage is renamed with the form field in M2. A compiled design chosen for engineering has its source files copied or redrawn first.
 
 Engineering packs (section 4m): every physical pack is generated from one parameter file with regression tests and lists the tools and capabilities it needs. Package maturity replaces the single build-ready gate: digitally verified, approved for prototyping, prototyped, physically validated. No research reports for the workbench's revision B unless they resolve an engineering requirement. Needs stays out of the site's top bar. A birch variant of the workbench waits until revision B passes review.
+
+Research continues behind engineering: six priority bands (section 7), candidate discovery and assessment resumed, and research acceptance criteria. Ecosystem dependency maps are deferred: the capability graph and production library hold dependencies, and research extends them.

@@ -3080,8 +3080,7 @@ def test_withdrawn_candidates_go_and_decided_links_stay(client):
 def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
     import main
     monkeypatch.delenv("PAUSED_JOB_TYPES")
-    assert set(discover(client)["paused"]) == {"module-synthesis", "build-pack",
-                                               "candidate-discovery", "candidate-assessment"}
+    assert set(discover(client)["paused"]) == {"module-synthesis", "build-pack"}
     with psycopg.connect(DB_URL) as conn, conn.cursor() as cur:
         assert main._enqueue(cur, unit_key="p:1", job_type="build-pack",
                              priority=0.5, payload={}) is None
