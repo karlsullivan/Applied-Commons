@@ -1,0 +1,66 @@
+{
+  "id": "AC-BP-ST",
+  "revision": "A",
+  "title": "Workshop storage rack for timber, sheets and parts",
+  "units": "mm",
+  "quantity": 1,
+  "controlled": {
+    "length": 3575,
+    "bays": 3,
+    "height": 1900,
+    "timber_level_2": 500,
+    "shelf_level_1": 950,
+    "shelf_level_2": 1400,
+    "slats_per_shelf": 5,
+    "slat_gap": 10,
+    "slot_width": 200,
+    "end_overhang": 70,
+    "timber_thickness": 45,
+    "timber_depth": 95,
+    "ply_thickness": 18
+  },
+  "limits": {
+    "length": [2400, 3577],
+    "bays": [2, 4],
+    "height": [1850, 2100],
+    "timber_level_2": [400, 700],
+    "shelf_level_1": [800, 1200],
+    "shelf_level_2": [1200, 1650],
+    "slats_per_shelf": [4, 6],
+    "slat_gap": [5, 20],
+    "slot_width": [150, 300],
+    "end_overhang": [60, 150]
+  },
+  "rules": {
+    "max_frame_spacing": 1200,
+    "min_clear_above_timber": 200,
+    "min_clear_above_shelf": 250,
+    "min_sheet_clearance": 20,
+    "max_carry_kg": 25
+  },
+  "stock": {
+    "timber_length": 3600,
+    "kerf": 3,
+    "end_trim": 10,
+    "sheet": [1525, 1525],
+    "sheet_edge_trim": 5
+  },
+  "fixing": {
+    "panel_screw_spacing_max": 150,
+    "pilot_hole_5mm_screw": 3.0,
+    "pilot_hole_6mm_screw": 4.0,
+    "counterbore_rung": [10, 10],
+    "counterbore_slat": [10, 10]
+  },
+  "duty": {
+    "shelf_load_kg_per_bay": 150,
+    "timber_level_load_kg": 200,
+    "sheet_load_kg": 300,
+    "point_load_kg": 50,
+    "horizontal_force_N": 300,
+    "initial_inclination": 0.005,
+    "anchor_design_capacity_N": 1000,
+    "tipping_safety_factor": 1.5,
+    "service_class": 2
+  }
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>ST-004 Cutting plans</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;pack&quot;: &quot;AC-BP-ST&quot;, &quot;parameters_sha256_12&quot;: &quot;9ee6a6e12f8f&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;ST-004&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">ST-004  Cutting plans</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-ST revision A: Workshop storage rack for timber, sheets and parts</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:20 on A3. Do not scale from a screen. Sheet 4 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 9ee6a6e12f8f. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">Timber 45 x 95 C24, stock length 3600 mm: 31 lengths (kerf 3, 10 mm trimmed from each end)</text>
+<text x="26.00" y="43.50" font-size="2.8" text-anchor="end" class="t">x15</text>
+<rect x="30.00" y="40.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="40.00" width="178.75" height="4.75" class="timber"/>
+<text x="119.88" y="43.40" font-size="2.2" text-anchor="middle" class="t">P04 3575</text>
+<text x="26.00" y="54.50" font-size="2.8" text-anchor="end" class="t">x2</text>
+<rect x="30.00" y="51.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="51.00" width="178.75" height="4.75" class="timber"/>
+<text x="119.88" y="54.40" font-size="2.2" text-anchor="middle" class="t">P05 3575</text>
+<text x="26.00" y="65.50" font-size="2.8" text-anchor="end" class="t">x1</text>
+<rect x="30.00" y="62.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="62.00" width="178.75" height="4.75" class="timber"/>
+<text x="119.88" y="65.40" font-size="2.2" text-anchor="middle" class="t">P06 3575</text>
+<text x="26.00" y="76.50" font-size="2.8" text-anchor="end" class="t">x8</text>
+<rect x="30.00" y="73.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="73.00" width="95.00" height="4.75" class="timber"/>
+<text x="78.00" y="76.40" font-size="2.2" text-anchor="middle" class="t">P01 1900</text>
+<rect x="125.65" y="73.00" width="50.90" height="4.75" class="timber"/>
+<text x="151.10" y="76.40" font-size="2.2" text-anchor="middle" class="t">P02 1018</text>
+<text x="26.00" y="87.50" font-size="2.8" text-anchor="end" class="t">x4</text>
+<rect x="30.00" y="84.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="84.00" width="95.00" height="4.75" class="timber"/>
+<text x="78.00" y="87.40" font-size="2.2" text-anchor="middle" class="t">P01 1900</text>
+<rect x="125.65" y="84.00" width="35.25" height="4.75" class="timber"/>
+<text x="143.28" y="87.40" font-size="2.2" text-anchor="middle" class="t">P03 705</text>
+<rect x="161.05" y="84.00" width="35.25" height="4.75" class="timber"/>
+<text x="178.68" y="87.40" font-size="2.2" text-anchor="middle" class="t">P03 705</text>
+<text x="26.00" y="98.50" font-size="2.8" text-anchor="end" class="t">x1</text>
+<rect x="30.00" y="95.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="95.00" width="35.25" height="4.75" class="timber"/>
+<text x="48.12" y="98.40" font-size="2.2" text-anchor="middle" class="t">P03 705</text>
+<rect x="65.90" y="95.00" width="35.25" height="4.75" class="timber"/>
+<text x="83.53" y="98.40" font-size="2.2" text-anchor="middle" class="t">P03 705</text>
+<rect x="101.30" y="95.00" width="35.25" height="4.75" class="timber"/>
+<text x="118.93" y="98.40" font-size="2.2" text-anchor="middle" class="t">P03 705</text>
+<rect x="136.70" y="95.00" width="35.25" height="4.75" class="timber"/>
+<text x="154.33" y="98.40" font-size="2.2" text-anchor="middle" class="t">P03 705</text>
+<text x="30.00" y="116.00" font-size="3.0" text-anchor="start" class="t b">Plywood sheet 1: 1525 x 1525 x 18</text>
+<rect x="30.00" y="120.00" width="76.25" height="76.25" class="part"/>
+<rect x="30.25" y="120.25" width="58.75" height="75.75" class="ply"/>
+<text x="59.62" y="158.12" font-size="2.4" text-anchor="middle" class="t">P07 1175 x 1515</text>
+<text x="126.25" y="116.00" font-size="3.0" text-anchor="start" class="t b">Plywood sheet 2: 1525 x 1525 x 18</text>
+<rect x="126.25" y="120.00" width="76.25" height="76.25" class="part"/>
+<rect x="126.50" y="120.25" width="58.75" height="75.75" class="ply"/>
+<text x="155.88" y="158.12" font-size="2.4" text-anchor="middle" class="t">P07 1175 x 1515</text>
+<text x="30.00" y="203.25" font-size="2.4" text-anchor="start" class="t">Cut the posts first, then the rungs from the post offcuts (materials/stock-plan.csv lists every length).</text>
+</svg>

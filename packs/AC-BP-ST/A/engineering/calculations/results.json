@@ -1,0 +1,230 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Loads are variable actions with gamma_Q = 1.5. Stored goods (shelves, timber, sheets) are long-term (k_mod 0.7); the point load and the horizontal forces are short-term (k_mod 0.9), and a combination takes the k_mod of its shortest action.",
+    "Service class 2 (sheltered, possibly unheated); plywood EN 636-2 or EN 636-3.",
+    "Deflections: instantaneous under unfactored loads, final = instantaneous x (1 + psi_2 k_def) = x 1.64 for stored goods (psi_2 0.8, k_def 0.8).",
+    "Slats and sills are checked as simply supported between frame centres (conservative: they are continuous). Every frame's rung takes 1.25 times the load on one frame spacing (the interior reaction of a two-span beam), so the end frames are checked as if they were interior.",
+    "Rungs span between the screw lines at the post centres. Slat reactions are taken as a uniform load on the rung.",
+    "The bottom rungs stand on the floor, as the posts do: the lowest timber level and the sheets bear straight on the floor through them, so their screws carry no stored load.",
+    "Sills: the sheet load is spread over one sheet width (1525 mm) on the sills, which are checked as simply supported between frame centres.",
+    "Posts: a rung lapped on one side of a post loads it 45 mm off its centreline (half the rung plus half the post), so each post is checked for compression with that bending about its thin axis. Buckling about the thin axis uses the longest height between slat levels or from the floor to the first slat level, where the slats hold the posts along the rack; about the deep axis it uses the full height.",
+    "Along the rack, the horizontal force and the initial inclination of all vertical loads (EN 1995-1-1 5.4.4, 1/200) go to the two back panels; each panel's screws carry its share as a horizontal force and as the vertical couple between the panel's two screw lines.",
+    "Across the rack, the frames are not braced: the rack must be anchored to the wall at its top rail. The anchors are checked to carry the horizontal force and the initial inclination of all vertical loads. The capacity of each anchor in its wall is a site requirement (anchor_design_capacity_N), not a calculated value.",
+    "Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's. Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only.",
+    "Stability: the empty, unanchored rack on a level floor tips forward about the front faces of the front posts. Stored goods all sit behind that line, so loading the rack only makes it more stable; the empty rack is the worst case. Self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2)."
+  ],
+  "checks": [
+    {
+      "action": 1.945,
+      "id": "SLAT-UDL",
+      "notes": "span 1130 mm",
+      "pass": true,
+      "resistance": 16.442,
+      "title": "Slat: bending under the shelf load (5 slats per shelf)",
+      "unit": "N/mm2",
+      "utilisation": 0.118
+    },
+    {
+      "action": 1.143,
+      "id": "SLAT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 5.65,
+      "title": "Slat: final deflection under the shelf load (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.202
+    },
+    {
+      "action": 8.427,
+      "id": "SLAT-POINT",
+      "notes": "",
+      "pass": true,
+      "resistance": 21.139,
+      "title": "Slat: point load at mid-span on one slat, with the shelf load",
+      "unit": "N/mm2",
+      "utilisation": 0.399
+    },
+    {
+      "action": 3.108,
+      "id": "RUNG",
+      "notes": "shelf 1839 N, timber 775 N per rung, span 610 mm",
+      "pass": true,
+      "resistance": 14.159,
+      "title": "Rung: bending under the larger of a shelf and a timber level's share",
+      "unit": "N/mm2",
+      "utilisation": 0.22
+    },
+    {
+      "action": 0.722,
+      "id": "RUNG-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.154,
+      "title": "Rung: shear at the post",
+      "unit": "N/mm2",
+      "utilisation": 0.335
+    },
+    {
+      "action": 344.883,
+      "id": "RUNG-SCREWS",
+      "notes": "mode f; joint reaction 920 N",
+      "pass": true,
+      "resistance": 511.099,
+      "title": "Rung to post: largest joint reaction on 4 screws 5 x 70",
+      "unit": "N",
+      "utilisation": 0.675
+    },
+    {
+      "action": 0.129,
+      "id": "BEARING",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.683,
+      "title": "Slat on rung: compression perpendicular to the grain under the shelf load",
+      "unit": "N/mm2",
+      "utilisation": 0.077
+    },
+    {
+      "action": 7.205,
+      "id": "SILL",
+      "notes": "",
+      "pass": true,
+      "resistance": 16.442,
+      "title": "Sill: bending under the sheet load spread over a sheet's width (2 sills)",
+      "unit": "N/mm2",
+      "utilisation": 0.438
+    },
+    {
+      "action": 0.308,
+      "id": "POST",
+      "notes": "N 4765 N, k_c 0.52, buckling length 950 mm",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Post: compression with the lapped rung's eccentric reaction (interaction)",
+      "unit": "-",
+      "utilisation": 0.308
+    },
+    {
+      "action": 0.874,
+      "id": "REAR-POST",
+      "notes": "lean force 193 N",
+      "pass": true,
+      "resistance": 14.159,
+      "title": "Rear post: sheets leaning on one post, between the bottom and top rungs",
+      "unit": "N/mm2",
+      "utilisation": 0.062
+    },
+    {
+      "action": 0.015,
+      "id": "PANEL-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.755,
+      "title": "Back panel: shear along the rack (rolling shear value, conservative)",
+      "unit": "N/mm2",
+      "utilisation": 0.009
+    },
+    {
+      "action": 50.328,
+      "id": "PANEL-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 531.477,
+      "title": "Back panel to posts: couple and shear on 11 screws 5 x 45 per edge",
+      "unit": "N",
+      "utilisation": 0.095
+    },
+    {
+      "action": 154.433,
+      "id": "ANCHOR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1000,
+      "title": "Wall anchor: force across the rack per anchor (4 anchors) against the required anchor capacity",
+      "unit": "N",
+      "utilisation": 0.154
+    },
+    {
+      "action": 77.216,
+      "id": "RAIL-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 2642.532,
+      "title": "Top rail to rear post: the anchor force in withdrawal on 2 screws 6 x 100",
+      "unit": "N",
+      "utilisation": 0.029
+    },
+    {
+      "action": 450.0,
+      "id": "TIP-FRONT",
+      "notes": "",
+      "pass": true,
+      "resistance": 594.44,
+      "title": "Stability: empty, unanchored rack pulled forward at the top shelf, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.757
+    },
+    {
+      "action": 450.0,
+      "id": "TIP-ALONG",
+      "notes": "",
+      "pass": true,
+      "resistance": 1990.009,
+      "title": "Stability: empty, unanchored rack pushed along at the top shelf, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.226
+    }
+  ],
+  "mass_kg": 229.73,
+  "pack": "AC-BP-ST",
+  "parameters_sha256_12": "9ee6a6e12f8f",
+  "predictions": {
+    "board_22mm_sag_final_mm": 0.355,
+    "design_horizontal_force_N": 617.731,
+    "rung_deflection_mm": 0.252,
+    "slat_point_deflection_mm": 1.858,
+    "slat_udl_final_deflection_mm": 1.143
+  },
+  "revision": "A",
+  "screws": {
+    "S5x45 back panel to post": {
+      "FvRd": 531.48,
+      "FvRk": 767.69,
+      "kmod": 0.9,
+      "mode": "d",
+      "t1": 17.1,
+      "t2": 27
+    },
+    "S5x70 rung to post": {
+      "FvRd": 511.1,
+      "FvRk": 949.18,
+      "kmod": 0.7,
+      "mode": "f",
+      "t1": 35,
+      "t2": 35
+    },
+    "S6x100 rear rail to post": {
+      "FaxRd": 2642.53,
+      "FaxRk": 3816.99,
+      "FvRd": 877.69,
+      "FvRk": 1267.78,
+      "kmod": 0.9,
+      "lef": 55,
+      "mode": "f",
+      "t1": 45,
+      "t2": 55
+    }
+  },
+  "stability": {
+    "along": {
+      "operating_limit_N": 1326.7,
+      "tipping_force_N": 1990.0
+    },
+    "front": {
+      "operating_limit_N": 396.3,
+      "tipping_force_N": 594.4
+    }
+  },
+  "strength_pass": true
+}

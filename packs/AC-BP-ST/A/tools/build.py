@@ -1,0 +1,1483 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Build every derived file of this pack revision from its canonical sources.
+
+    python3 tools/build.py [PACK_DIR]
+
+Canonical (edited by hand): design/parameters.json, materials/prices.csv,
+materials/tools.csv, tools/templates/*.in and the authored documents listed
+in AUTHORED. Everything in DERIVED is written by this script; never edit a
+derived file by hand. The output is deterministic: the same sources give
+byte-identical files, which is what tools/check.py relies on to prove that
+drawings, cut list, BOM, CAD, calculations and instructions agree.
+Python 3.8+ standard library only.
+
+Coordinates (mm): x along the rack from its left end, y from the front face
+towards the wall, z up from the floor. Every part is a rectangular prism
+extruded along x.
+"""
+import csv
+import hashlib
+import html
+import importlib.util
+import io
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+AUTHORED = [
+    "LICENSE.md", "ATTRIBUTION.md", "CHANGELOG.md",
+    "design/parameters.json",
+    "materials/prices.csv", "materials/tools.csv", "materials/procurement.md",
+    "engineering/calculations/calc.py", "engineering/risk-assessment.md", "engineering/review.md",
+    "operation/maintenance.md", "economics/productive-economics.md",
+    "evidence/README.md", "sources/sources.md", "sources/selection.md",
+    "tools/build.py", "tools/check.py", "tools/test_pack.py", "tools/review_request.py",
+    "tools/templates/README.md.in", "tools/templates/design-basis.md.in",
+    "tools/templates/instructions.md.in", "tools/templates/acceptance-tests.md.in",
+    "tools/templates/operating-guide.md.in",
+]
+
+NSTEPS = 5
+DERIVED = [
+    "README.md", "design-basis.md", "pack.html", "okh.yml",
+    "design/drawings/ST-001-general-arrangement.svg",
+    "design/drawings/ST-002-parts.svg",
+    "design/drawings/ST-003-joints.svg",
+    "design/drawings/ST-004-cutting-plans.svg",
+    "design/drawings/nameplate.svg",
+    "design/cad/storage-rack.scad", "design/cad/storage-rack.stl", "design/cad/plywood-parts.dxf",
+    "materials/bom.csv", "materials/cut-list.csv", "materials/stock-plan.csv",
+    "construction/instructions.md",
+] + ["construction/figures/step-%d.svg" % (i + 1) for i in range(NSTEPS)] + [
+    "engineering/calculations/results.json", "engineering/calculations/results.md",
+    "commissioning/acceptance-tests.md", "commissioning/test-record.csv",
+    "operation/operating-guide.md",
+]
+# manifest.json is derived too and is written last, over all other files.
+
+PACK_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
+STANDARDS = ["ac-build-pack-docs"]
+FIXED_SECTION = (45, 95)      # the screw positions are set out for this section
+SCREWS = {"S5x45": 45, "S5x70": 70, "S6x100": 100}
+DENSITY_C24_MEAN = 420.0      # kg/m3, EN 338:2016
+PLY_MASS_M2 = 12.2            # kg/m2, 18 mm birch, Metsä Wood data
+RUNG_SCREW_Z = (35.0, 70.0)   # below the rung's top edge
+RUNG_SCREW_Y = (35.0, 60.0)   # from the front face of the post: 35 mm end distance in the rung at both ends
+RAIL_SCREW_Z = (30.0, 65.0)   # below the rail's top edge
+PANEL_EDGE_GAP = 5            # the back panel stops this far below the top rung
+LEVELS = ("timber_level_1", "timber_level_2", "shelf_level_1", "shelf_level_2", "height")
+LEVEL_USE = ("timber", "timber", "shelf", "shelf", "shelf")
+
+
+# --------------------------------------------------------------- parameters
+
+def load_parameters(pack):
+    with open(os.path.join(pack, "design", "parameters.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def fmt(v):
+    """Number as text: whole numbers without decimals, else one decimal."""
+    if isinstance(v, str):
+        return v
+    if abs(v - round(v)) < 1e-9:
+        return str(int(round(v)))
+    return "%.1f" % v
+
+
+def mm(v):
+    return int(round(v))
+
+
+def money(v):
+    return "%.2f" % v
+
+
+# ----------------------------------------------------------------- geometry
+
+def area(poly):
+    return abs(sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
+                   for i in range(len(poly)))) / 2
+
+
+def prism(axis, a0, a1, poly):
+    return {"axis": axis, "a0": a0, "a1": a1, "poly": [tuple(p) for p in poly]}
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return prism("x", x0, x1, [(y0, z0), (y1, z0), (y1, z1), (y0, z1)])
+
+
+def corners(pr):
+    """The prism's two end polygons as 3D points."""
+    out = []
+    for a in (pr["a0"], pr["a1"]):
+        if pr["axis"] == "x":
+            out.append([(a, u, v) for u, v in pr["poly"]])
+        else:
+            out.append([(u, a, v) for u, v in pr["poly"]])
+    return out
+
+
+def bbox(pr):
+    pts = [p for cap in corners(pr) for p in cap]
+    return tuple(min(p[k] for p in pts) for k in range(3)) + tuple(max(p[k] for p in pts) for k in range(3))
+
+
+def geometry(raw):
+    c = dict(raw["controlled"])
+    c["timber_level_1"] = raw["controlled"]["timber_depth"]     # the bottom rungs stand on the floor
+    for k, (lo, hi) in raw["limits"].items():
+        if not lo <= c[k] <= hi:
+            raise SystemExit("parameter %s = %s is outside the revision's limits %s..%s" % (k, c[k], lo, hi))
+    if (c["timber_thickness"], c["timber_depth"]) != FIXED_SECTION or c["ply_thickness"] != 18:
+        raise SystemExit("revision A is engineered for 45 x 95 mm timber and 18 mm plywood only")
+    if int(c["bays"]) != c["bays"] or int(c["slats_per_shelf"]) != c["slats_per_shelf"]:
+        raise SystemExit("bays and slats_per_shelf must be whole numbers")
+    t, h, tp = c["timber_thickness"], c["timber_depth"], c["ply_thickness"]
+    L, n, e, H = c["length"], int(c["bays"]), c["end_overhang"], c["height"]
+    n_sl, gap, slot = int(c["slats_per_shelf"]), c["slat_gap"], c["slot_width"]
+    rules, fx, s = raw["rules"], raw["fixing"], raw["stock"]
+    sheet_w, sheet_h = s["sheet"]
+
+    # depth zones, from the front
+    S = n_sl * h + (n_sl - 1) * gap                  # shelf and timber zone
+    y_fp = (0.0, h)
+    y_mp = (h + S, 2 * h + S)
+    y_pan = (y_mp[1], y_mp[1] + tp)
+    y_slot = (y_pan[1], y_pan[1] + slot)
+    y_rp = (y_slot[1], y_slot[1] + h)
+    y_rail = (y_rp[1], y_rp[1] + t)
+    D = y_rail[1]
+
+    bay = (L - 2 * e - (n + 1) * t) / n
+    cc = bay + t
+    if cc > rules["max_frame_spacing"]:
+        raise SystemExit("frames %s mm apart: more than %s mm; add a bay or shorten the rack" % (
+            fmt(round(cc, 1)), rules["max_frame_spacing"]))
+    xf = [e + k * cc for k in range(n + 1)]
+
+    lv = [c[k] for k in LEVELS]
+    for i in range(1, len(lv)):
+        below_top = lv[i - 1] + (t if LEVEL_USE[i - 1] == "shelf" else 0)
+        need = rules["min_clear_above_timber"] if LEVEL_USE[i - 1] == "timber" else rules["min_clear_above_shelf"]
+        if lv[i] - h - below_top < need:
+            raise SystemExit("only %s mm clear above %s (needs %s)" % (fmt(lv[i] - h - below_top), LEVELS[i - 1], need))
+    sill_top = c["timber_level_1"] + t
+    sheet_top = sill_top + sheet_h
+    if sheet_top + rules["min_sheet_clearance"] > H - h:
+        raise SystemExit("a %s mm sheet standing in the slot does not pass under the top rungs" % sheet_h)
+    panel_h = min(sheet_h - 2 * s["sheet_edge_trim"], H - h - c["timber_level_1"] - PANEL_EDGE_GAP)
+    panel_w = bay + 2 * t
+    if panel_w > sheet_w - 2 * s["sheet_edge_trim"]:
+        raise SystemExit("the back panel does not fit the stock sheet")
+
+    parts = []
+    keys = {}
+
+    def part(pid, name, material, length, width, thick, solids, notes="", stock_length=None):
+        parts.append({"id": pid, "name": name, "material": material, "length": length, "width": width,
+                      "thickness": thick, "per_unit": len(solids), "qty": len(solids) * raw["quantity"],
+                      "solids": solids, "notes": notes,
+                      "stock_length": stock_length if stock_length is not None else length})
+
+    def rung_x(k):
+        return (xf[k] + t, xf[k] + 2 * t) if k < n else (xf[k] - t, xf[k])
+
+    posts, long_r, short_r = [], [], []
+    rung_joints = []         # (frame, x of the screw line, y, z top of the rung, part id)
+    for k in range(n + 1):
+        for (y0, y1) in (y_fp, y_mp, y_rp):
+            posts.append(box(xf[k], xf[k] + t, y0, y1, 0, H))
+        rx = rung_x(k)
+        for z in (c["timber_level_1"], H):
+            long_r.append(box(rx[0], rx[1], 0, y_rp[1], z - h, z))
+            for yc in (y_fp[0], y_mp[0], y_rp[0]):
+                rung_joints.append((k, sum(rx) / 2, yc, z, "P02"))
+        for z in (c["timber_level_2"], c["shelf_level_1"], c["shelf_level_2"]):
+            short_r.append(box(rx[0], rx[1], 0, y_mp[1], z - h, z))
+            for yc in (y_fp[0], y_mp[0]):
+                rung_joints.append((k, sum(rx) / 2, yc, z, "P03"))
+    part("P01", "Post", "T45x95", H, h, t, posts, "square ends; 95 mm face front to back")
+    part("P02", "Long rung", "T45x95", y_rp[1], h, t, long_r, "bottom and top of each frame; 12 counterbored holes")
+    part("P03", "Short rung", "T45x95", y_mp[1], h, t, short_r, "8 counterbored holes")
+    slats, slat_y = [], [h + i * (h + gap) + h / 2 for i in range(n_sl)]
+    for z in (c["shelf_level_1"], c["shelf_level_2"], H):
+        for yc in slat_y:
+            slats.append(box(0, L, yc - h / 2, yc + h / 2, z, z + t))
+    part("P04", "Slat", "T45x95", L, h, t, slats, "laid flat; a counterbored hole over each rung")
+    n_si = max(1, int((slot + gap) // (h + gap)))
+    span = n_si * h + (n_si - 1) * gap
+    sill_y = [sum(y_slot) / 2 - span / 2 + i * (h + gap) + h / 2 for i in range(n_si)]
+    part("P05", "Sill", "T45x95", L, h, t,
+         [box(0, L, yc - h / 2, yc + h / 2, c["timber_level_1"], sill_top) for yc in sill_y],
+         "laid flat on the bottom rungs, in the sheet slot")
+    part("P06", "Top rail", "T45x95", L, h, t, [box(0, L, y_rail[0], y_rail[1], H - h, H)],
+         "on edge on the backs of the rear posts; carries the wall anchors")
+    pan_bays = [0, n - 1]
+    panels = [box(xf[b], xf[b + 1] + t, y_pan[0], y_pan[1], c["timber_level_1"], c["timber_level_1"] + panel_h)
+              for b in pan_bays]
+    part("P07", "Back panel", "PLY18", panel_w, panel_h, tp, panels, "end bays; face grain vertical")
+
+    # screws -------------------------------------------------------------
+    sp_max = fx["panel_screw_spacing_max"]
+
+    def row(lo, hi):
+        m = max(2, int(math.ceil((hi - lo) / sp_max)) + 1)
+        return [lo + i * (hi - lo) / (m - 1) for i in range(m)]
+    rung_xc = [sum(rung_x(k)) / 2 for k in range(n + 1)]
+    panel_z = row(c["timber_level_1"] + 30, c["timber_level_1"] + panel_h - 30)
+    joints = [
+        ("S5x70", "rung to post", len(rung_joints) * len(RUNG_SCREW_Y) * len(RUNG_SCREW_Z)),
+        ("S5x70", "slat to rung", len(slats) * (n + 1)),
+        ("S5x70", "sill to bottom rung", n_si * (n + 1)),
+        ("S6x100", "top rail to rear post", (n + 1) * len(RAIL_SCREW_Z)),
+        ("S5x45", "back panel to middle post", len(panels) * 2 * len(panel_z)),
+    ]
+    count = {}
+    for item, _, m in joints:
+        count[item] = count.get(item, 0) + m
+
+    cb_r, cb_s = fx["counterbore_rung"], fx["counterbore_slat"]
+    rung_t1, rung_t2 = t - cb_r[1], SCREWS["S5x70"] - (t - cb_r[1])
+    if rung_t2 >= t:
+        raise SystemExit("rung screws would come through the posts")
+    if rung_t2 < 4 * 5:
+        raise SystemExit("rung screws reach less than 4 d into the posts")
+    slat_t2 = SCREWS["S5x70"] - (t - cb_s[1])
+    if slat_t2 >= h or slat_t2 < 4 * 5:
+        raise SystemExit("slat screw penetration %s mm is out of range" % fmt(slat_t2))
+
+    mass, my_, part_mass, frame_mass = 0.0, 0.0, {}, 0.0
+    for pt in parts:
+        for so in pt["solids"]:
+            vol = area(so["poly"]) * (so["a1"] - so["a0"]) * 1e-9
+            m_ = vol / (tp * 1e-3) * PLY_MASS_M2 if pt["material"] == "PLY18" else vol * DENSITY_C24_MEAN
+            b = bbox(so)
+            mass += m_
+            my_ += m_ * (b[1] + b[4]) / 2
+            part_mass[pt["id"]] = m_
+    frame_mass = sum(part_mass[q] * m for q, m in (("P01", 3), ("P02", 2), ("P03", 3)))
+    heavy = max(max(part_mass.values()), frame_mass)
+    if heavy > rules["max_carry_kg"]:
+        raise SystemExit("a part or a frame weighs %.1f kg: more than %s kg for one person (ac-transport-dimensions)" % (
+            heavy, rules["max_carry_kg"]))
+
+    return {
+        "raw": raw, "p": c, "duty": raw["duty"], "parts": parts, "joints": joints, "count": count,
+        "S": S, "D": D, "y_fp": y_fp, "y_mp": y_mp, "y_pan": y_pan, "y_slot": y_slot, "y_rp": y_rp,
+        "y_rail": y_rail, "xf": xf, "bay": bay, "cc": cc, "bays_n": n, "n_frames": n + 1,
+        "rung_joints": rung_joints, "rung_xc": rung_xc, "slat_y": slat_y, "sill_y": sill_y,
+        "panel_z": panel_z, "pan_bays": pan_bays, "sill_top": sill_top, "sheet_top": sheet_top,
+        "sheet_width": sheet_w, "sheet_height": sheet_h, "slot_width": slot,
+        "panel_width": panel_w, "panel_height": panel_h, "n_panels": len(panels),
+        "panel_screws_per_edge": len(panel_z), "panel_line_spacing": cc, "panel_screw_t2": SCREWS["S5x45"] - tp,
+        "n_sills": n_si, "n_slats": len(slats),
+        "bay_cc_length": cc, "frame_line_length": L, "rung_span": S + h, "slot_span": slot + tp + h,
+        "rung_screw_t1": rung_t1, "rung_screws_per_joint": len(RUNG_SCREW_Y) * len(RUNG_SCREW_Z), "rung_screw_t2": rung_t2, "slat_screw_t2": slat_t2,
+        "rail_screw_t2": SCREWS["S6x100"] - t, "rail_screws_per_post": len(RAIL_SCREW_Z), "n_anchors": n + 1,
+        "post_free_length": max(c["shelf_level_1"], c["shelf_level_2"] - c["shelf_level_1"], H - c["shelf_level_2"]),
+        "post_self_N": H * t * h * DENSITY_C24_MEAN * 1e-9 * 9.81,
+        "rung_eccentricity": t, "rear_post_lower_z": c["timber_level_1"], "rear_post_span": H - c["timber_level_1"],
+        "part_mass": part_mass, "frame_mass": frame_mass, "top_z": H + t, "x_base": xf[-1] + t - xf[0], "mass_kg": mass, "y_cg": my_ / mass,
+    }
+
+
+# ------------------------------------------------------- cut list and stock
+
+def cut_list(geo):
+    return [{"part": pt["id"], "name": pt["name"], "material": pt["material"], "qty": pt["qty"],
+             "length_mm": fmt(pt["length"]), "width_mm": fmt(pt["width"]),
+             "thickness_mm": fmt(pt["thickness"]), "notes": pt["notes"],
+             "stock_mm": fmt(pt["stock_length"]) if pt["material"] == "T45x95" else ""} for pt in geo["parts"]]
+
+
+def stock_plan(geo):
+    s = geo["raw"]["stock"]
+    usable = s["timber_length"] - 2 * s["end_trim"]
+    pieces = []
+    for pt in geo["parts"]:
+        if pt["material"] == "T45x95":
+            pieces += [(pt["stock_length"], pt["id"])] * pt["qty"]
+    pieces.sort(key=lambda p: (-p[0], p[1]))
+    boards = []
+    for ln, pid in pieces:
+        for b in boards:
+            if b["used"] + ln + s["kerf"] <= usable:
+                b["pieces"].append((ln, pid))
+                b["used"] += ln + s["kerf"]
+                break
+        else:
+            if ln + s["kerf"] > usable:
+                raise SystemExit("a %s mm piece does not fit the %s mm stock length" % (fmt(ln), s["timber_length"]))
+            boards.append({"pieces": [(ln, pid)], "used": ln + s["kerf"]})
+    rows = []
+    for i, b in enumerate(boards, 1):
+        rows.append({"stock": "T45x95", "board": i, "stock_length_mm": s["timber_length"],
+                     "cuts": " + ".join("%s %s" % (pid, fmt(ln)) for ln, pid in b["pieces"]),
+                     "used_mm": fmt(b["used"]), "offcut_mm": fmt(usable - b["used"])})
+    sx, sy = s["sheet"]
+    tr, k = s["sheet_edge_trim"], s["kerf"]
+    rects = []
+    for pt in geo["parts"]:
+        if pt["material"] == "PLY18":
+            rects += [(pt["id"], pt["length"], pt["width"])] * pt["qty"]
+    rects.sort(key=lambda r: (-r[2], -r[1], r[0]))
+    layout, sheet, x, y, row_h = [], [], tr, tr, 0
+    for pid, w, hh in rects:
+        if w + 2 * tr > sx or hh + 2 * tr > sy:
+            raise SystemExit("%s does not fit the stock sheet" % pid)
+        if x + w > sx - tr:
+            x, y, row_h = tr, y + row_h + k, 0
+        if y + hh > sy - tr:
+            layout.append(sheet)
+            sheet, x, y, row_h = [], tr, tr, 0
+        sheet.append((pid, x, y, w, hh))
+        x += w + k
+        row_h = max(row_h, hh)
+    layout.append(sheet)
+    for i, sh in enumerate(layout, 1):
+        rows.append({"stock": "PLY18", "board": i, "stock_length_mm": "%s x %s" % (sx, sy),
+                     "cuts": " + ".join("%s %s x %s" % (pid, fmt(w), fmt(hh)) for pid, _, _, w, hh in sh),
+                     "used_mm": "", "offcut_mm": ""})
+    return rows, boards, layout
+
+
+# ---------------------------------------------------------------------- BOM
+
+def read_csv(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path, rows, fields):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n")
+    w.writeheader()
+    for r in rows:
+        w.writerow({k: r.get(k, "") for k in fields})
+    return buf.getvalue()
+
+
+CUT_FIELDS = ["part", "name", "material", "qty", "length_mm", "width_mm", "thickness_mm", "stock_mm", "notes"]
+BOM_FIELDS = ["line", "item", "parts", "description", "qty_required", "unit_required",
+              "purchase_qty", "purchase_unit", "unit_price_eur", "line_total_eur",
+              "vat", "price_date", "supplier", "make_buy_reuse", "notes"]
+
+
+def pack_size(unit):
+    m = re.match(r"box of (\d+)$", unit)
+    return int(m.group(1)) if m else None
+
+
+def screw_total(geo, item):
+    return geo["count"][item] * geo["raw"]["quantity"]
+
+
+def bom(geo, prices, boards, layout):
+    pr = {r["item"]: r for r in prices}
+    stock_len = geo["raw"]["stock"]["timber_length"]
+    timber_mm = sum(p["stock_length"] * p["qty"] for p in geo["parts"] if p["material"] == "T45x95")
+    lines = [
+        ("T45x95", "P01-P06", timber_mm / 1000.0, "m", len(boards) * stock_len / 1000.0,
+         "buy", "%d lengths of %s mm; see stock-plan.csv" % (len(boards), fmt(stock_len))),
+        ("PLY18", "P07", len(layout), "sheet", len(layout), "buy", "one back panel per sheet; see procurement.md"),
+        ("S5x45", "back panels", screw_total(geo, "S5x45"), "pcs", None, "buy", "ST-003"),
+        ("S5x70", "rungs, slats, sills", screw_total(geo, "S5x70"), "pcs", None, "buy", "ST-003"),
+        ("S6x100", "top rail", screw_total(geo, "S6x100"), "pcs", None, "buy", "ST-003"),
+        ("WALLFIX", "anchors", 1, "set", 1, "buy",
+         "required: %d anchors, one at each frame, each with a design capacity of at least %s N in the wall" % (
+             geo["n_anchors"], geo["duty"]["anchor_design_capacity_N"])),
+    ]
+    rows, known_total, unknown = [], 0.0, []
+    for i, (item, parts, qty, unit, pqty, mbr, note) in enumerate(lines, 1):
+        p = pr[item]
+        pu = p["purchase_unit"]
+        if pqty is None:
+            pqty = int(math.ceil(qty / pack_size(pu)))
+        price = p["unit_price_eur"].strip()
+        if price:
+            total = float(price) * pqty
+            known_total += total
+            price_txt, total_txt = money(float(price)), money(total)
+        else:
+            unknown.append(item)
+            price_txt, total_txt = "unknown", "unknown"
+        rows.append({"line": i, "item": item, "parts": parts, "description": p["description"],
+                     "qty_required": "%.2f" % qty if isinstance(qty, float) else qty,
+                     "unit_required": unit,
+                     "purchase_qty": "%.2f" % pqty if isinstance(pqty, float) else pqty,
+                     "purchase_unit": pu, "unit_price_eur": price_txt, "line_total_eur": total_txt,
+                     "vat": p["vat"] or "unknown", "price_date": p["price_date"],
+                     "supplier": p["supplier"] or "unknown", "make_buy_reuse": mbr,
+                     "notes": "; ".join(x for x in (note, p["note"]) if x)})
+    summary = {"known_total_eur": round(known_total, 2), "unknown_items": unknown,
+               "complete": not unknown, "currency": "EUR", "region": "Estonia, retail",
+               "price_date": max(r["price_date"] for r in prices)}
+    return rows, summary
+
+
+# ------------------------------------------------------------------ drawing
+
+class Svg:
+    def __init__(self, w, h, title):
+        self.w, self.h, self.title = w, h, title
+        self.items = []
+        self.dims = {}
+
+    def add(self, s):
+        self.items.append(s)
+
+    def rect(self, x, y, w, h, cls="part", extra=""):
+        self.add('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" class="%s"%s/>' % (x, y, w, h, cls, extra))
+
+    def poly(self, pts, cls="part", fill=None):
+        f = ' style="fill:%s"' % fill if fill else ""
+        self.add('<polygon points="%s" class="%s"%s/>' % (" ".join("%.2f,%.2f" % p for p in pts), cls, f))
+
+    def line(self, x1, y1, x2, y2, cls="thin"):
+        self.add('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" class="%s"/>' % (x1, y1, x2, y2, cls))
+
+    def circle(self, x, y, r, cls="hole"):
+        self.add('<circle cx="%.2f" cy="%.2f" r="%.2f" class="%s"/>' % (x, y, r, cls))
+
+    def text(self, x, y, s, size=3.0, anchor="middle", cls="t", rot=None, extra=""):
+        tr = ' transform="rotate(%d %.2f %.2f)"' % (rot, x, y) if rot else ""
+        self.add('<text x="%.2f" y="%.2f" font-size="%.1f" text-anchor="%s" class="%s"%s%s>%s</text>' % (
+            x, y, size, anchor, cls, tr, extra, html.escape(s)))
+
+    def dim_h(self, x1, x2, y_ref, offset, value, key):
+        y = y_ref + offset
+        self.line(x1, y_ref, x1, y + (1.5 if offset > 0 else -1.5))
+        self.line(x2, y_ref, x2, y + (1.5 if offset > 0 else -1.5))
+        self.line(x1, y, x2, y, "dim")
+        for x in (x1, x2):
+            self.line(x - 1, y + 1, x + 1, y - 1, "dim")
+        self.text((x1 + x2) / 2, y - 1, fmt(value), 2.5, extra=' data-dim="%s" data-value="%s"' % (key, fmt(value)))
+        self.dims[key] = fmt(value)
+
+    def dim_v(self, y1, y2, x_ref, offset, value, key):
+        x = x_ref + offset
+        self.line(x_ref, y1, x + (1.5 if offset > 0 else -1.5), y1)
+        self.line(x_ref, y2, x + (1.5 if offset > 0 else -1.5), y2)
+        self.line(x, y1, x, y2, "dim")
+        for y in (y1, y2):
+            self.line(x - 1, y + 1, x + 1, y - 1, "dim")
+        self.text(x - 1, (y1 + y2) / 2, fmt(value), 2.5, rot=-90,
+                  extra=' data-dim="%s" data-value="%s"' % (key, fmt(value)))
+        self.dims[key] = fmt(value)
+
+    def render(self, meta):
+        meta = dict(meta)
+        meta["dims"] = dict(sorted(self.dims.items()))
+        style = ("<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}"
+                 ".timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}"
+                 ".thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}"
+                 ".hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}"
+                 ".t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}"
+                 ".hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}"
+                 ".warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>")
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<svg xmlns="http://www.w3.org/2000/svg" width="%smm" height="%smm" viewBox="0 0 %s %s">\n'
+                '<title>%s</title>\n<metadata id="ac-pack">%s</metadata>\n%s\n%s\n</svg>\n') % (
+                    self.w, self.h, self.w, self.h, html.escape(self.title),
+                    html.escape(json.dumps(meta, sort_keys=True)), style, "\n".join(self.items))
+
+
+def sheet_frame(svg, geo, number, name, scale_txt, sheet_of):
+    raw = geo["raw"]
+    svg.rect(10, 10, svg.w - 20, svg.h - 20, "frame")
+    x0, y0 = svg.w - 190, svg.h - 52
+    svg.rect(x0, y0, 180, 42, "frame")
+    for yy in (y0 + 10, y0 + 20, y0 + 30):
+        svg.line(x0, yy, x0 + 180, yy, "thin")
+    svg.text(x0 + 3, y0 + 7, "%s  %s" % (number, name), 4, "start", "t b")
+    svg.text(x0 + 3, y0 + 17, "%s revision %s: %s" % (raw["id"], raw["revision"], raw["title"]), 2.6, "start")
+    svg.text(x0 + 3, y0 + 27, "Units mm. Scale %s on A3. Do not scale from a screen. Sheet %s." % (scale_txt, sheet_of), 2.6, "start")
+    svg.text(x0 + 3, y0 + 37, "Parameters %s. Licence CERN-OHL-S-2.0. Applied Commons." % geo["param_hash"], 2.6, "start")
+    svg.text(20, 20, "DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.", 4, "start", "warn")
+
+
+def project(pr, view):
+    """Outline in view coordinates (h, v) and a depth (larger is farther)."""
+    x0, y0, z0, x1, y1, z1 = bbox(pr)
+    if view == "side":                    # seen from -y: h = x, v = z
+        out = pr["poly"] if pr["axis"] == "y" else [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+        return out, y0
+    if view == "end":                     # seen from +x: h = y, v = z
+        out = pr["poly"] if pr["axis"] == "x" else [(y0, z0), (y1, z0), (y1, z1), (y0, z1)]
+        return out, -x1
+    if view == "plan":                    # seen from above: h = x, v = y
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], -z1
+    raise ValueError(view)
+
+
+def draw_view(svg, geo, view, ox, oy, sc, only=None):
+    items = []
+    for pt in geo["parts"]:
+        if only and pt["id"] not in only:
+            continue
+        for s in pt["solids"]:
+            out, depth = project(s, view)
+            items.append((-depth, pt["id"], out, pt["material"]))
+    items.sort(key=lambda i: (i[0], i[1]))
+    for _, pid, out, mat in items:
+        svg.poly([(ox + u * sc, oy - v * sc) for u, v in out], "ply" if mat == "PLY18" else "timber")
+
+
+def iso_pt(x, y, z):
+    return ((x - y) / math.sqrt(2), -(x + y + 2 * z) / math.sqrt(6))
+
+
+def _faces(pr):
+    caps = corners(pr)
+    n = len(pr["poly"])
+    faces = [caps[0], list(reversed(caps[1]))]
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append([caps[0][i], caps[1][i], caps[1][j], caps[0][j]])
+    cen = [sum(p[k] for cap in caps for p in cap) / (2 * n) for k in range(3)]
+    out = []
+    for f in faces:
+        nx = sum((f[i][1] - f[(i + 1) % len(f)][1]) * (f[i][2] + f[(i + 1) % len(f)][2]) for i in range(len(f)))
+        ny = sum((f[i][2] - f[(i + 1) % len(f)][2]) * (f[i][0] + f[(i + 1) % len(f)][0]) for i in range(len(f)))
+        nz = sum((f[i][0] - f[(i + 1) % len(f)][0]) * (f[i][1] + f[(i + 1) % len(f)][1]) for i in range(len(f)))
+        fc = [sum(p[k] for p in f) / len(f) for k in range(3)]
+        if nx * (fc[0] - cen[0]) + ny * (fc[1] - cen[1]) + nz * (fc[2] - cen[2]) < 0:
+            f, nx, ny, nz = list(reversed(f)), -nx, -ny, -nz
+        ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+        out.append((f, (nx / ln, ny / ln, nz / ln)))
+    return out
+
+
+def _shade(hexcol, f):
+    r, g, b = (int(hexcol[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % (int(r * f), int(g * f), int(b * f))
+
+
+VIEWER = (-1 / math.sqrt(3), -1 / math.sqrt(3), 1 / math.sqrt(3))
+LIGHT = (-0.3, -0.55, 0.78)
+
+
+def _iso_rect(b):
+    pts = [iso_pt(x, y, z) for x in (b[0], b[3]) for y in (b[1], b[4]) for z in (b[2], b[5])]
+    return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+
+
+def _iso_order(items):
+    """Back-to-front order of solids with disjoint bounding boxes, seen from (-x, -y, +z)."""
+    boxes = [bbox(s) for s, _ in items]
+
+    def behind(a, b):
+        return a[0] >= b[3] - 1e-6 or a[1] >= b[4] - 1e-6 or a[5] <= b[2] + 1e-6
+    n = len(items)
+    rects = [_iso_rect(b) for b in boxes]
+    after = {i: set() for i in range(n)}
+    indeg = [0] * n
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                continue
+            ri, rj = rects[i], rects[j]
+            if ri[2] <= rj[0] or rj[2] <= ri[0] or ri[3] <= rj[1] or rj[3] <= ri[1]:
+                continue
+            if behind(boxes[i], boxes[j]) and not behind(boxes[j], boxes[i]) and j not in after[i]:
+                after[i].add(j)
+                indeg[j] += 1
+
+    def depth(i):
+        b = boxes[i]
+        return ((b[0] + b[3]) + (b[1] + b[4]) - (b[2] + b[5]), -i)
+    out, done = [], [False] * n
+    while len(out) < n:
+        ready = [i for i in range(n) if not done[i] and indeg[i] == 0] or [i for i in range(n) if not done[i]]
+        i = max(ready, key=depth)
+        done[i] = True
+        out.append(items[i])
+        for j in after[i]:
+            indeg[j] -= 1
+    return out
+
+
+def solids(geo, only=None, new=()):
+    out = []
+    for pt in geo["parts"]:
+        for si, s in enumerate(pt["solids"]):
+            key = "%s:%d" % (pt["id"], si)
+            if only is not None and pt["id"] not in only and key not in only:
+                continue
+            col = "#f4b183" if (pt["id"] in new or key in new) else ("#efe2c4" if pt["material"] == "PLY18" else "#f7eedb")
+            out.append((s, col))
+    return out
+
+
+def draw_iso(svg, geo, ox, oy, sc, only=None, new=()):
+    for s, col in _iso_order(solids(geo, only, new)):
+        for f, n in _faces(s):
+            if n[0] * VIEWER[0] + n[1] * VIEWER[1] + n[2] * VIEWER[2] <= 1e-9:
+                continue
+            light = max(0.0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2])
+            svg.poly([(ox + u * sc, oy + v * sc) for u, v in (iso_pt(*p) for p in f)], "part",
+                     _shade(col, 0.72 + 0.28 * light))
+
+
+def iso_fit(geo, bx, by, w, h, only=None):
+    rs = [_iso_rect(bbox(s)) for s, _ in solids(geo, only)]
+    u0, v0 = min(r[0] for r in rs), min(r[1] for r in rs)
+    u1, v1 = max(r[2] for r in rs), max(r[3] for r in rs)
+    sc = min(w / (u1 - u0), h / (v1 - v0))
+    return sc, bx + (w - (u1 - u0) * sc) / 2 - u0 * sc, by + (h - (v1 - v0) * sc) / 2 - v0 * sc
+
+
+
+def items_of(geo, keys=None):
+    """(part id, solid, material) for every solid, or for the solid keys 'Pxx:i' / part ids given."""
+    out = []
+    for pt in geo["parts"]:
+        for si, so in enumerate(pt["solids"]):
+            if keys is None or pt["id"] in keys or "%s:%d" % (pt["id"], si) in keys:
+                out.append((pt["id"], so, pt["material"]))
+    return out
+
+
+def draw_items(svg, items, view, ox, oy, sc):
+    drawn = []
+    for pid, so, mat in items:
+        out, depth = project(so, view)
+        drawn.append((-depth, pid, out, mat))
+    drawn.sort(key=lambda i: (i[0], i[1]))
+    for _, pid, out, mat in drawn:
+        svg.poly([(ox + u * sc, oy - v * sc) for u, v in out], "ply" if mat == "PLY18" else "timber")
+
+
+def frame_keys(geo, k):
+    return {"P01:%d" % (3 * k + i) for i in range(3)} | {"P02:%d" % (2 * k + i) for i in range(2)} | \
+        {"P03:%d" % (3 * k + i) for i in range(3)}
+
+
+def drawing_ga(geo, meta):
+    p = geo["p"]
+    H, L, D = p["height"], p["length"], geo["D"]
+    top = geo["top_z"]
+    svg = Svg(420, 297, "ST-001 General arrangement")
+    sheet_frame(svg, geo, "ST-001", "General arrangement", "1:20 (isometric not to scale)", "1 of 4")
+    sc = 0.05
+    ox, oy = 35, 48 + top * sc
+    svg.text(30, 36, "FRONT ELEVATION", 3, "start", "t b")
+    draw_items(svg, items_of(geo), "side", ox, oy, sc)
+    svg.line(ox - 3, oy, ox + L * sc + 3, oy, "thin")
+    svg.dim_h(ox, ox + L * sc, oy, 8, L, "length")
+    svg.dim_v(oy - top * sc, oy, ox, -6, top, "overall_height")
+    svg.dims["height"] = fmt(H)
+    svg.dim_h(ox + geo["xf"][0] * sc, ox + geo["xf"][1] * sc, oy - top * sc, -4, mm(geo["cc"]), "frame_spacing")
+    for k, use in zip(LEVELS, LEVEL_USE):
+        z = p[k]
+        svg.text(ox + L * sc + 3, oy - z * sc + 1, "%s %s" % ("top shelf" if k == "height" else use, fmt(z)), 2.3, "start")
+        svg.dims[k] = fmt(z)
+    # plan
+    py = oy + 22 + D * sc
+    svg.text(30, oy + 18, "PLAN (front at the bottom)", 3, "start", "t b")
+    draw_items(svg, items_of(geo), "plan", ox, py, sc)
+    svg.dim_v(py - D * sc, py, ox + L * sc, 6, mm(D), "depth")
+    # end view
+    ex = 250
+    svg.text(ex, 36, "END VIEW (front on the left)", 3, "start", "t b")
+    draw_items(svg, items_of(geo), "end", ex, oy, sc)
+    svg.line(ex - 3, oy, ex + D * sc + 3, oy, "thin")
+    svg.dim_h(ex, ex + D * sc, oy, 8, mm(D), "depth_end")
+    ys0, ys1 = geo["y_slot"]
+    svg.rect(ex + ys0 * sc + 0.5, oy - geo["sheet_top"] * sc, (ys1 - ys0) * sc - 1, geo["sheet_height"] * sc, "hid")
+    svg.dims["slot_width"] = fmt(geo["slot_width"])
+    svg.dims["shelf_depth"] = fmt(geo["S"])
+    for z, lab in ((p["timber_level_1"], "timber"), (p["timber_level_2"], "timber")):
+        svg.rect(ex + 95 * sc, oy - (z + 180) * sc, geo["S"] * sc, 180 * sc, "hid")
+    svg.text(ex + D * sc + 3, oy - geo["sheet_top"] * sc + 4, "sheets on edge", 2.3, "start")
+    svg.text(ex + D * sc + 3, oy - (p["timber_level_1"] + 60) * sc, "timber", 2.3, "start")
+    svg.text(ex + D * sc + 3, oy - (p["shelf_level_1"] + 60) * sc, "shelves", 2.3, "start")
+    # isometric
+    svg.text(318, 36, "ISOMETRIC", 3, "start", "t b")
+    sc_i, ox_i, oy_i = iso_fit(geo, 318, 44, 85, 100)
+    draw_iso(svg, geo, ox_i, oy_i, sc_i)
+    ly = 166
+    svg.text(250, ly, "PARTS", 3, "start", "t b")
+    for i, pt in enumerate(geo["parts"]):
+        svg.text(250, ly + 6 + i * 5, "%s  %s  x%d  %s x %s x %s" % (
+            pt["id"], pt["name"], pt["qty"], fmt(pt["length"]), fmt(pt["width"]), fmt(pt["thickness"])), 2.6, "start")
+    yb = ly + 6 + len(geo["parts"]) * 5 + 3
+    svg.text(250, yb, "Mass about %s kg empty. Fixings: ST-003. Cutting: ST-004." % fmt(round(geo["mass_kg"])), 2.6, "start")
+    svg.text(30, 238, "Dashed: the stored timber (two levels) and a %s x %s sheet standing on edge in the slot, which opens at both ends." % (
+        geo["sheet_width"], geo["sheet_height"]), 2.6, "start")
+    svg.text(30, 244, "Anchor the top rail to the wall at every frame before loading (ST-003 C).", 2.6, "start", "t b")
+    return svg.render(dict(meta, sheet="ST-001"))
+
+
+def hole(svg, x, y, r=1.0, cls="hole"):
+    svg.circle(x, y, r, cls)
+
+
+def drawing_parts(geo, meta):
+    p, fx = geo["p"], geo["raw"]["fixing"]
+    svg = Svg(420, 297, "ST-002 Parts")
+    sheet_frame(svg, geo, "ST-002", "Parts", "1:10, 1:20 and 1:15 as marked", "2 of 4")
+    part = {pt["id"]: pt for pt in geo["parts"]}
+    x, y = 30, 46
+    pt = part["P01"]
+    svg.text(x, y - 3, "P01 Post: qty %d, C24 45 x 95, %s, square ends (1:10)" % (pt["qty"], fmt(pt["length"])), 3, "start", "t b")
+    svg.rect(x, y, pt["length"] * 0.1, 9.5, "timber")
+    svg.dim_h(x, x + pt["length"] * 0.1, y + 9.5, 5, pt["length"], "P01.length")
+    svg.dim_v(y, y + 9.5, x + pt["length"] * 0.1, 4, pt["width"], "P01.width")
+    y += 32
+    for pid, ys in (("P02", (geo["y_fp"], geo["y_mp"], geo["y_rp"])), ("P03", (geo["y_fp"], geo["y_mp"]))):
+        pt = part[pid]
+        svg.text(x, y - 3, "%s %s: qty %d, C24 45 x 95, %s; holes: counterbore %s mm, %s deep, then %s mm through (1:10)" % (
+            pid, pt["name"], pt["qty"], fmt(pt["length"]), fmt(fx["counterbore_rung"][0]), fmt(fx["counterbore_rung"][1]),
+            fmt(fx["pilot_hole_5mm_screw"])), 3, "start", "t b")
+        svg.rect(x, y, pt["length"] * 0.1, 9.5, "timber")
+        for (y0, y1) in ys:
+            for dy in RUNG_SCREW_Y:
+                for zz in RUNG_SCREW_Z:
+                    hole(svg, x + (y0 + dy) * 0.1, y + zz * 0.1, 0.6)
+        svg.dim_h(x, x + pt["length"] * 0.1, y + 9.5, 5, pt["length"], pid + ".length")
+        svg.dim_v(y, y + 9.5, x + pt["length"] * 0.1, 4, pt["width"], pid + ".width")
+        svg.text(x + pt["length"] * 0.1 + 12, y + 4, "holes at %s mm from the front end;" % ", ".join(
+            fmt(a + dy) for a, b in ys for dy in RUNG_SCREW_Y), 2.4, "start")
+        svg.text(x + pt["length"] * 0.1 + 12, y + 8, "%s and %s mm below the top edge" % (
+            fmt(RUNG_SCREW_Z[0]), fmt(RUNG_SCREW_Z[1])), 2.4, "start")
+        y += 30
+    sc2 = 0.05
+    for pid, xs, zs, label in (
+            ("P04", geo["rung_xc"], [47.5], "one hole over each rung on the centreline: counterbore %s mm, %s deep, then %s mm through" % (
+                fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1]), fmt(fx["pilot_hole_5mm_screw"]))),
+            ("P05", geo["rung_xc"], [47.5], "as P04"),
+            ("P06", [xk + 22.5 for xk in geo["xf"]], RAIL_SCREW_Z, "2 holes at each rear post, %s and %s mm below the top edge, %s mm pilot, countersunk" % (
+                fmt(RAIL_SCREW_Z[0]), fmt(RAIL_SCREW_Z[1]), fmt(fx["pilot_hole_6mm_screw"])))):
+        pt = part[pid]
+        svg.text(x, y - 3, "%s %s: qty %d, C24 45 x 95, %s (1:20); %s" % (pid, pt["name"], pt["qty"], fmt(pt["length"]), label),
+                 3, "start", "t b")
+        svg.rect(x, y, pt["length"] * sc2, 95 * sc2, "timber")
+        for xx in xs:
+            for zz in zs:
+                hole(svg, x + xx * sc2, y + zz * sc2, 0.5)
+        svg.dim_h(x, x + pt["length"] * sc2, y + 95 * sc2, 5, pt["length"], pid + ".length")
+        svg.dims[pid + ".width"] = fmt(pt["width"])
+        y += 26
+    svg.text(x, y, "Hole stations along P04, P05 and P06 from the left end: %s mm (rungs); %s mm (rear posts)." % (
+        ", ".join(fmt(v) for v in geo["rung_xc"]), ", ".join(fmt(xk + 22.5) for xk in geo["xf"])), 2.4, "start")
+    # back panel
+    pt = part["P07"]
+    sc3 = 1 / 15.0
+    gx, gy = 300, 52
+    svg.text(gx, gy - 8, "P07 Back panel: qty %d, birch plywood 18 (1:15)" % pt["qty"], 3, "start", "t b")
+    svg.rect(gx, gy, pt["length"] * sc3, pt["width"] * sc3, "ply")
+    for xx in (22.5, pt["length"] - 22.5):
+        for zz in geo["panel_z"]:
+            hole(svg, gx + xx * sc3, gy + (pt["width"] - (zz - p["timber_level_1"])) * sc3, 0.6)
+    svg.dim_h(gx, gx + pt["length"] * sc3, gy + pt["width"] * sc3, 5, pt["length"], "P07.length")
+    svg.dim_v(gy, gy + pt["width"] * sc3, gx + pt["length"] * sc3, 4, pt["width"], "P07.width")
+    svg.text(gx, gy + pt["width"] * sc3 + 13, "2 rows of %d holes, 22.5 mm in from each side edge," % len(geo["panel_z"]), 2.4, "start")
+    svg.text(gx, gy + pt["width"] * sc3 + 17, "30 mm from top and bottom, evenly spaced; %s mm, countersunk." % fmt(
+        fx["pilot_hole_5mm_screw"]), 2.4, "start")
+    svg.text(gx, gy + pt["width"] * sc3 + 21, "Hole positions for marking or CNC: design/cad/plywood-parts.dxf.", 2.4, "start")
+    return svg.render(dict(meta, sheet="ST-002"))
+
+
+def drawing_joints(geo, meta):
+    p, fx = geo["p"], geo["raw"]["fixing"]
+    H = p["height"]
+    svg = Svg(420, 297, "ST-003 Joints and fixings")
+    sheet_frame(svg, geo, "ST-003", "Joints and fixings", "1:10, 1:2 and 1:5 as marked", "3 of 4")
+    sc = 0.1
+    ox, oy = 30, 42 + geo["top_z"] * sc
+    k = 1 if geo["bays_n"] > 1 else 0
+    svg.text(30, 34, "A  Inner frame from the end (1:10): rung screws (red)", 3, "start", "t b")
+    keys = frame_keys(geo, k) | {"P04", "P05", "P06", "P07"}
+    draw_items(svg, items_of(geo, keys), "end", ox, oy, sc)
+    for (kk, xx, yy, zz, pid) in geo["rung_joints"]:
+        if kk == k:
+            for dy in RUNG_SCREW_Y:
+                for dz in RUNG_SCREW_Z:
+                    hole(svg, ox + (yy + dy) * sc, oy - (zz - dz) * sc, 0.6)
+    svg.line(ox - 3, oy, ox + geo["D"] * sc + 3, oy, "thin")
+    # B: rung to post, plan
+    s2 = 0.5
+    bx, by = 165, 50
+    svg.text(bx, 34, "B  Rung to post, plan (1:2)", 3, "start", "t b")
+    svg.rect(bx, by, 45 * s2, 95 * s2, "timber")
+    svg.rect(bx + 45 * s2, by, 45 * s2, 150 * s2, "timber")
+    cb = fx["counterbore_rung"]
+    x_out = bx + 90 * s2
+    for dy in RUNG_SCREW_Y:
+        yy = by + dy * s2
+        svg.rect(x_out - cb[1] * s2, yy - cb[0] / 2 * s2, cb[1] * s2, cb[0] * s2, "hole")
+        svg.line(x_out - cb[1] * s2, yy, x_out - cb[1] * s2 - SCREWS["S5x70"] * s2, yy, "hole")
+    yc = by + 47.5 * s2
+    svg.text(bx + 22.5 * s2, by - 2, "post", 2.4)
+    svg.text(bx + 67.5 * s2, by + 150 * s2 + 4, "rung", 2.4)
+    svg.text(bx + 100 * s2, yc - 4, "5 x 70, counterbore %s dia, %s deep" % (fmt(cb[0]), fmt(cb[1])), 2.4, "start")
+    svg.text(bx + 100 * s2, yc + 1, "tip %s mm into the post, %s mm short of its far face" % (
+        fmt(geo["rung_screw_t2"]), fmt(45 - geo["rung_screw_t2"])), 2.4, "start")
+    svg.text(bx + 100 * s2, yc + 6, "4 per joint: %s and %s mm from the post's front face," % (
+        fmt(RUNG_SCREW_Y[0]), fmt(RUNG_SCREW_Y[1])), 2.4, "start")
+    svg.text(bx + 100 * s2, yc + 10, "%s and %s mm below the rung top" % (fmt(RUNG_SCREW_Z[0]), fmt(RUNG_SCREW_Z[1])), 2.4, "start")
+    # C: top rear corner and anchor
+    s5 = 0.2
+    cx, cy = 290, 60 + 250 * s5
+    y0 = geo["y_rp"][0] - 60
+    svg.text(cx, 34, "C  Top rail and wall anchor, end view (1:5)", 3, "start", "t b")
+
+    def cv(y, z):
+        return cx + (y - y0) * s5, cy - (z - (H - 250)) * s5
+    for (ya, yb, za, zb, cls) in ((geo["y_rp"][0], geo["y_rp"][1], H - 250, H, "timber"),
+                                  (geo["y_rail"][0], geo["y_rail"][1], H - 95, H, "timber")):
+        a, b = cv(ya, zb), cv(yb, za)
+        svg.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], cls)
+    a, b = cv(y0, H), cv(geo["y_rp"][1], H - 95)
+    svg.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], "hid")
+    wall = cv(geo["D"], 0)[0]
+    svg.line(wall, cv(0, H + 40)[1], wall, cv(0, H - 250)[1], "frame")
+    svg.text(wall + 2, cv(0, H - 200)[1], "wall", 2.4, "start")
+    br = [cv(geo["y_rail"][0], H), cv(geo["D"], H), cv(geo["D"], H + 40)]
+    svg.line(br[0][0], br[0][1] - 0.6, br[1][0], br[1][1] - 0.6, "frame")
+    svg.line(br[1][0] - 0.6, br[1][1], br[2][0] - 0.6, br[2][1], "frame")
+    for dz in RAIL_SCREW_Z:
+        a, b = cv(geo["y_rail"][1], H - dz), cv(geo["y_rail"][1] - SCREWS["S6x100"], H - dz)
+        svg.line(a[0], a[1], b[0], b[1], "hole")
+    svg.text(cx, cy + 6, "rear post, top rung (dashed, beside it), top rail; angle bracket to the wall", 2.4, "start")
+    svg.text(cx, cy + 10, "2 x 6 x 100 through the rail into each rear post", 2.4, "start")
+    ny0 = 150
+    n = geo["raw"]["quantity"]
+    notes = [
+        "D  Rungs P02 and P03 lap onto the side of the posts: on the inner side at the end frames, on the right-hand side at the others (ST-001).",
+        "E  Slats P04 and sills P05 to each rung they cross: 1 screw 5 x 70 down through a %s mm counterbore %s deep, so it reaches %s mm into the rung." % (
+            fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1]), fmt(geo["slat_screw_t2"])),
+        "F  Back panels P07 to the rear faces of the middle posts, end bays only: 5 x 45, 2 rows of %d, 22.5 mm from the panel's side edges." % geo["panel_screws_per_edge"],
+        "G  Top rail P06 to the rear posts: 2 screws 6 x 100 at each post, %s mm pilot." % fmt(fx["pilot_hole_6mm_screw"]),
+        "H  Wall anchors: one at each frame (%d), from the top rail to the wall; each with a design capacity of at least %s N in that wall." % (
+            geo["n_anchors"], geo["duty"]["anchor_design_capacity_N"]),
+        "   Choose the bracket and the wall fixing for the wall (timber stud, masonry or concrete); see materials/procurement.md.",
+        "Screw counts: 5 x 45: %d; 5 x 70: %d; 6 x 100: %d (see materials/bom.csv)." % (
+            screw_total(geo, "S5x45"), screw_total(geo, "S5x70"), screw_total(geo, "S6x100")),
+        "No glue: the rack comes apart for moving.",
+    ]
+    for i, t_ in enumerate(notes):
+        svg.text(160, ny0 + i * 7, t_, 2.6, "start")
+    for item in SCREWS:
+        svg.dims["screw_count." + item] = str(screw_total(geo, item))
+    return svg.render(dict(meta, sheet="ST-003"))
+
+
+def drawing_cutting(geo, meta, boards, layout):
+    s = geo["raw"]["stock"]
+    svg = Svg(420, 297, "ST-004 Cutting plans")
+    sheet_frame(svg, geo, "ST-004", "Cutting plans", "1:20", "4 of 4")
+    sc = 0.05
+    y = 40
+    svg.text(30, y - 6, "Timber 45 x 95 C24, stock length %s mm: %d lengths (kerf %s, %s mm trimmed from each end)" % (
+        fmt(s["timber_length"]), len(boards), fmt(s["kerf"]), fmt(s["end_trim"])), 3, "start", "t b")
+    groups = []
+    for b in boards:
+        key = tuple(b["pieces"])
+        if groups and groups[-1][0] == key:
+            groups[-1][1] += 1
+        else:
+            groups.append([key, 1])
+    for i, (pieces, cnt) in enumerate(groups):
+        yy = y + i * 11
+        svg.text(26, yy + 3.5, "x%d" % cnt, 2.8, "end")
+        svg.rect(30, yy, s["timber_length"] * sc, 95 * sc, "part")
+        x = 30 + s["end_trim"] * sc
+        for ln, pid in pieces:
+            svg.rect(x, yy, ln * sc, 95 * sc, "timber")
+            svg.text(x + ln * sc / 2, yy + 3.4, "%s %s" % (pid, fmt(ln)), 2.2)
+            x += (ln + s["kerf"]) * sc
+    sx, sy = s["sheet"]
+    y2 = y + len(groups) * 11 + 14
+    for si, sheet in enumerate(layout):
+        x0 = 30 + si * (sx * sc + 20)
+        svg.text(x0, y2 - 4, "Plywood sheet %d: %s x %s x 18" % (si + 1, sx, sy), 3, "start", "t b")
+        svg.rect(x0, y2, sx * sc, sy * sc, "part")
+        for pid, px, py, w, hh in sheet:
+            svg.rect(x0 + px * sc, y2 + py * sc, w * sc, hh * sc, "ply")
+            svg.text(x0 + (px + w / 2) * sc, y2 + (py + hh / 2) * sc, "%s %s x %s" % (pid, fmt(w), fmt(hh)), 2.4)
+    svg.text(30, y2 + sy * sc + 7, "Cut the posts first, then the rungs from the post offcuts (materials/stock-plan.csv lists every length).", 2.4, "start")
+    return svg.render(dict(meta, sheet="ST-004"))
+
+
+def nameplate(geo, meta):
+    raw, d = geo["raw"], geo["duty"]
+    svg = Svg(120, 74, "Nameplate %s revision %s" % (raw["id"], raw["revision"]))
+    svg.rect(1, 1, 118, 72, "frame")
+    lines = [
+        ("%s revision %s" % (raw["id"], raw["revision"]), 4.2, "t b"),
+        ("Workshop storage rack, Applied Commons", 3.0, "t"),
+        ("Hardware CERN-OHL-S-2.0; documents CC-BY-SA-4.0", 2.6, "t"),
+        ("Rated loads (evenly spread):", 2.8, "t b"),
+        ("each shelf, each bay: %s kg" % d["shelf_load_kg_per_bay"], 2.8, "t"),
+        ("each timber level, whole length: %s kg" % d["timber_level_load_kg"], 2.8, "t"),
+        ("sheet slot: %s kg (sheets on edge)" % d["sheet_load_kg"], 2.8, "t"),
+        ("Anchored to the wall at every frame. Do not climb.", 2.8, "warn"),
+        ("Maker: ______________________", 2.8, "t"),
+        ("Build date: _________________", 2.8, "t"),
+        (PACK_URL % raw["id"].lower(), 2.4, "t"),
+    ]
+    for i, (s, size, cls) in enumerate(lines):
+        svg.text(5, 8 + i * 6.1, s, size, "start", cls)
+    return svg.render(dict(meta, figure="nameplate"))
+
+
+def steps(geo):
+    n = geo["bays_n"]
+    f0 = frame_keys(geo, 0)
+    frames = set().union(*[frame_keys(geo, k) for k in range(n + 1)])
+    n_sl = geo["p"]["slats_per_shelf"]
+    top_slats = {"P04:%d" % i for i in range(2 * n_sl, 3 * n_sl)}
+    rest_slats = {"P04:%d" % i for i in range(2 * n_sl)}
+    sills = {"P05:%d" % i for i in range(geo["n_sills"])}
+    panels = {"P07:%d" % i for i in range(geo["n_panels"])}
+    s1 = frames | {"P06:0"} | top_slats
+    return [
+        ("A frame: posts and rungs", f0, f0),
+        ("All %d frames" % (n + 1), frames, frames - f0),
+        ("Frames standing: top rail and top slats", s1, {"P06:0"} | top_slats),
+        ("Back panels in the end bays", s1 | panels, panels),
+        ("Shelf slats and sills", s1 | panels | rest_slats | sills, rest_slats | sills),
+    ]
+
+
+def step_figure(geo, meta, i):
+    title, only, new = steps(geo)[i]
+    svg = Svg(160, 120, "Step %d: %s" % (i + 1, title))
+    svg.text(5, 8, "Step %d: %s" % (i + 1, title), 4, "start", "t b")
+    svg.text(5, 115, "New parts shaded orange. %s revision %s, DRAFT." % (geo["raw"]["id"], geo["raw"]["revision"]), 3, "start")
+    sc, ox, oy = iso_fit(geo, 10, 14, 140, 92, only if i == 0 else None)
+    draw_iso(svg, geo, ox, oy, sc, only=only, new=new)
+    return svg.render(dict(meta, figure="step-%d" % (i + 1)))
+
+
+# ---------------------------------------------------------------------- CAD
+
+def stl(geo):
+    out = ["solid ac_bp_st"]
+    for pt in geo["parts"]:
+        for so in pt["solids"]:
+            for f, nrm in _faces(so):
+                for k in range(1, len(f) - 1):
+                    out.append("facet normal %.4f %.4f %.4f" % nrm)
+                    out.append("outer loop")
+                    for v in (f[0], f[k], f[k + 1]):
+                        out.append("vertex %.1f %.1f %.1f" % v)
+                    out.append("endloop")
+                    out.append("endfacet")
+    out.append("endsolid ac_bp_st")
+    return "\n".join(out) + "\n"
+
+
+def scad(geo):
+    p = geo["p"]
+    lines = ["// SPDX-License-Identifier: CERN-OHL-S-2.0",
+             "// %s revision %s: %s. Generated by tools/build.py from design/parameters.json." % (
+                 geo["raw"]["id"], geo["raw"]["revision"], geo["raw"]["title"]),
+             "// A variant becomes part of the pack only through design/parameters.json",
+             "// and a rebuild, which also updates the drawings, cut list, BOM and instructions.",
+             "L = %s; H = %s; bays = %s;   // length, height to the top rungs, bays" % (
+                 fmt(p["length"]), fmt(p["height"]), fmt(p["bays"])),
+             "D = %s; slot = %s;            // overall depth, sheet slot" % (fmt(geo["D"]), fmt(p["slot_width"])),
+             "module px(a0, a1, pts) { translate([a0, 0, 0]) rotate([90, 0, 90]) linear_extrude(a1 - a0) polygon(pts); }"]
+    colours = {"P01": "Wheat", "P02": "Tan", "P03": "Tan", "P04": "Wheat", "P05": "Tan", "P06": "Tan", "P07": "BurlyWood"}
+    for pt in geo["parts"]:
+        lines.append("// %s %s" % (pt["id"], pt["name"]))
+        for so in pt["solids"]:
+            pts = ", ".join("[%.1f, %.1f]" % q for q in so["poly"])
+            lines.append('color("%s") px(%.1f, %.1f, [%s]);' % (colours[pt["id"]], so["a0"], so["a1"], pts))
+    return "\n".join(lines) + "\n"
+
+
+def dxf(geo):
+    """DXF R12: back panel outline with screw-hole centres."""
+    out = ["0", "SECTION", "2", "ENTITIES"]
+
+    def line(a, b, layer):
+        out.extend(["0", "LINE", "8", layer, "10", "%.1f" % a[0], "20", "%.1f" % a[1], "30", "0.0",
+                    "11", "%.1f" % b[0], "21", "%.1f" % b[1], "31", "0.0"])
+
+    def circle(c, r, layer):
+        out.extend(["0", "CIRCLE", "8", layer, "10", "%.1f" % c[0], "20", "%.1f" % c[1], "30", "0.0", "40", "%.1f" % r])
+
+    def text(c, s, layer):
+        out.extend(["0", "TEXT", "8", layer, "10", "%.1f" % c[0], "20", "%.1f" % c[1], "30", "0.0", "40", "20.0", "1", s])
+    W, Hh = geo["panel_width"], geo["panel_height"]
+    pts = [(0, 0), (W, 0), (W, Hh), (0, Hh)]
+    for i in range(4):
+        line(pts[i], pts[(i + 1) % 4], "P07_OUTLINE")
+    for xx in (22.5, W - 22.5):
+        for zz in geo["panel_z"]:
+            circle((xx, zz - geo["p"]["timber_level_1"]), 2.5, "P07_HOLES")
+    text((0, Hh + 20), "P07 BACK PANEL 18 MM BIRCH PLY, QTY %d" % geo["n_panels"], "TEXT")
+    out.extend(["0", "ENDSEC", "0", "EOF"])
+    return "\n".join(out) + "\n"
+
+
+# --------------------------------------------------------------- documents
+
+# --------------------------------------------------------------- documents
+
+def render_template(pack, name, ctx):
+    with open(os.path.join(pack, "tools", "templates", name), encoding="utf-8") as f:
+        src = f.read()
+
+    def rep(m):
+        k = m.group(1)
+        if k not in ctx:
+            raise SystemExit("template %s uses unknown field {{%s}}" % (name, k))
+        return str(ctx[k])
+    return re.sub(r"\{\{([a-zA-Z0-9_.]+)\}\}", rep, src)
+
+
+def md_table(rows, fields, headers=None):
+    headers = headers or fields
+    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in fields) + "|"]
+    for r in rows:
+        out.append("| " + " | ".join(str(r.get(f, "")).replace("|", "/") for f in fields) + " |")
+    return "\n".join(out)
+
+
+
+def results_md(geo, res):
+    d = geo["duty"]
+    st = res["stability"]
+    lines = ["# Calculation results: %s revision %s" % (geo["raw"]["id"], geo["raw"]["revision"]), "",
+             "Generated by tools/build.py with engineering/calculations/calc.py. Digital checks only:",
+             "they predict, they do not prove. Physical tests are in commissioning/acceptance-tests.md.", "",
+             "Self-weight %s kg. Duty: %s kg on each shelf in each bay; %s kg on each timber level; %s kg of sheets in the slot; %s kg on one slat; %s N at the top, along or across; initial inclination %s." % (
+                 fmt(round(geo["mass_kg"], 1)), d["shelf_load_kg_per_bay"], d["timber_level_load_kg"], d["sheet_load_kg"],
+                 d["point_load_kg"], d["horizontal_force_N"], d["initial_inclination"]), "",
+             "| Check | What | Design action | Resistance | Unit | Utilisation | Result | Note |",
+             "|---|---|---:|---:|---|---:|---|---|"]
+    for c in res["checks"]:
+        lines.append("| %s | %s | %.2f | %.2f | %s | %.2f | %s | %s |" % (
+            c["id"], c["title"], c["action"], c["resistance"], c["unit"], c["utilisation"],
+            "pass" if c["pass"] else "**FAIL**", c["notes"]))
+    lines += ["", "## Stability", "",
+              "The empty, unanchored rack tips forward at %.0f N pulled at the top shelf, and along its length at %.0f N. The limits of use are %.0f N forward and %.0f N along (tipping force divided by %s). Stored goods sit behind the tipping line and only add to these figures. The anchors are still required: across the depth the frames are not braced, and the anchors hold them." % (
+                  st["front"]["tipping_force_N"], st["along"]["tipping_force_N"], st["front"]["operating_limit_N"],
+                  st["along"]["operating_limit_N"], d["tipping_safety_factor"]),
+              "", "## Predictions to check in commissioning", "",
+              "- Slat, %s kg at mid-span: %.2f mm" % (d["point_load_kg"], res["predictions"]["slat_point_deflection_mm"]),
+              "- Slat, shelf load, final: %.2f mm" % res["predictions"]["slat_udl_final_deflection_mm"],
+              "- Rung, final: %.2f mm" % res["predictions"]["rung_deflection_mm"],
+              "- A 22 mm board resting on the rungs only, final sag between frames: %.1f mm" % res["predictions"]["board_22mm_sag_final_mm"],
+              "- Design horizontal force for the anchors and back panels: %.0f N" % res["predictions"]["design_horizontal_force_N"],
+              "", "## Screw capacities", ""]
+    for name, s in sorted(res["screws"].items()):
+        txt = "%s: F_v,Rk %.0f N (mode %s), F_v,Rd %.0f N (k_mod %s)" % (name, s["FvRk"], s["mode"], s["FvRd"], s["kmod"])
+        if "FaxRd" in s:
+            txt += "; withdrawal %.0f mm, F_ax,Rd %.0f N" % (s["lef"], s["FaxRd"])
+        lines.append("- " + txt)
+    lines += ["", "## Assumptions", ""]
+    lines += ["- " + a for a in res["assumptions"]]
+    lines += ["", "## Result", "",
+              ("All strength, stiffness and stability checks pass." if res["all_pass"] else
+               "All strength and stiffness checks pass; **a stability check fails: the design must change before release.**")
+              if res["strength_pass"] else
+              "**At least one strength or stiffness check fails: the design must change before release.**", ""]
+    return "\n".join(lines)
+
+
+def md_to_html(md):
+    out, para, lst, table = [], [], None, []
+
+    def inline(s):
+        s = html.escape(s, quote=False)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+        s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: '<a href="%s">%s</a>' % (m.group(2), m.group(1)), s)
+        return s
+
+    def flush():
+        nonlocal para, lst, table
+        if para:
+            out.append("<p>%s</p>" % inline(" ".join(para)))
+            para = []
+        if lst:
+            tag, items = lst
+            out.append("<%s>%s</%s>" % (tag, "".join("<li>%s</li>" % inline(i) for i in items), tag))
+            lst = None
+        if table:
+            rows = [r for r in table if not re.match(r"^\|[\s:|-]+\|$", r)]
+            cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
+            body = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r) for r in cells[1:])
+            out.append("<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (
+                "".join("<th>%s</th>" % inline(c) for c in cells[0]), body))
+            table = []
+    for line in md.splitlines():
+        if line.startswith("|"):
+            if not table:
+                flush()
+            table.append(line)
+            continue
+        elif table:
+            flush()
+        m = re.match(r"^(#{1,4}) (.*)", line)
+        if m:
+            flush()
+            n = len(m.group(1)) + 1
+            out.append("<h%d>%s</h%d>" % (n, inline(m.group(2)), n))
+            continue
+        m = re.match(r"^\s*(- |\d+\. )(.*)", line)
+        if m:
+            tag = "ol" if m.group(1)[0].isdigit() else "ul"
+            if para:
+                flush()
+            if lst and lst[0] != tag:
+                flush()
+            if not lst:
+                lst = (tag, [])
+            lst[1].append(m.group(2))
+            continue
+        if lst and line.startswith("   ") and line.strip():
+            lst[1][-1] += " " + line.strip()
+            continue
+        if not line.strip():
+            flush()
+            continue
+        if lst:
+            flush()
+        para.append(line.strip())
+    flush()
+    return "\n".join(out)
+
+
+def csv_html(text):
+    rows = list(csv.reader(io.StringIO(text)))
+    head = "".join("<th>%s</th>" % html.escape(c) for c in rows[0])
+    body = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % html.escape(c) for c in r) for r in rows[1:])
+    return "<table><thead><tr>%s</tr></thead><tbody>%s</tbody></table>" % (head, body)
+
+
+def strip_xml(svg):
+    return re.sub(r"^<\?xml[^>]*>\s*", "", svg)
+
+
+
+def pack_html(geo, files, summary):
+    raw = geo["raw"]
+    sec = []
+
+    def doc(title, path, anchor):
+        sec.append('<section id="%s"><h1>%s</h1>%s</section>' % (anchor, html.escape(title), md_to_html(files[path])))
+    sec.append('<section id="drawings"><h1>Drawings</h1>%s</section>' % "".join(
+        '<figure>%s<figcaption>%s</figcaption></figure>' % (strip_xml(files[p]), html.escape(p))
+        for p in DERIVED if p.startswith("design/drawings/")))
+    doc("Design basis", "design-basis.md", "basis")
+    sec.append('<section id="materials"><h1>Materials</h1><h2>Bill of materials</h2>%s<p>%s</p>'
+               '<h2>Cut list</h2>%s<h2>Stock plan</h2>%s<h2>Tools (reusable, not in the BOM)</h2>%s%s</section>' % (
+                   csv_html(files["materials/bom.csv"]), html.escape(summary_line(summary)),
+                   csv_html(files["materials/cut-list.csv"]), csv_html(files["materials/stock-plan.csv"]),
+                   csv_html(files["materials/tools.csv"]), md_to_html(files["materials/procurement.md"])))
+    stp = md_to_html(files["construction/instructions.md"])
+    for i in range(NSTEPS):
+        stp = stp.replace("[figure step-%d]" % (i + 1), '<figure>%s</figure>' % strip_xml(
+            files["construction/figures/step-%d.svg" % (i + 1)]))
+    sec.append('<section id="assembly"><h1>Assembly</h1>%s</section>' % stp)
+    doc("Calculations", "engineering/calculations/results.md", "calc")
+    doc("Risk assessment", "engineering/risk-assessment.md", "risk")
+    doc("Review", "engineering/review.md", "review")
+    doc("Commissioning", "commissioning/acceptance-tests.md", "commissioning")
+    doc("Operating guide", "operation/operating-guide.md", "operation")
+    doc("Maintenance", "operation/maintenance.md", "maintenance")
+    doc("Economics", "economics/productive-economics.md", "economics")
+    doc("Evidence", "evidence/README.md", "evidence")
+    doc("Sources", "sources/sources.md", "sources")
+    doc("Design selection", "sources/selection.md", "selection")
+    doc("Attribution", "ATTRIBUTION.md", "attribution")
+    doc("Change log", "CHANGELOG.md", "changelog")
+    nav = " | ".join('<a href="#%s">%s</a>' % (a, t) for a, t in (
+        ("summary", "Summary"), ("drawings", "Drawings"), ("basis", "Design basis"), ("materials", "Materials"),
+        ("assembly", "Assembly"), ("calc", "Calculations"), ("risk", "Risk"), ("review", "Review"),
+        ("commissioning", "Commissioning"), ("operation", "Operation"), ("maintenance", "Maintenance"),
+        ("economics", "Economics"), ("sources", "Sources")))
+    css = ("body{font-family:DejaVu Sans,Arial,sans-serif;max-width:1100px;margin:auto;padding:1em;color:#111;line-height:1.45}"
+           ".banner{background:#c00000;color:#fff;padding:.7em 1em;font-weight:bold}"
+           "table{border-collapse:collapse;margin:.6em 0;font-size:.85em}td,th{border:1px solid #999;padding:.25em .4em;vertical-align:top}"
+           "th{background:#eee}figure{margin:1em 0}figure svg{width:100%;height:auto;border:1px solid #ccc}"
+           "code{background:#f2f2f2;padding:0 .2em}section{border-top:2px solid #333;margin-top:2em}"
+           "@media print{.banner{color:#c00000;background:none;border:2px solid #c00000}section{page-break-before:always}}")
+    return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+            "<title>%s revision %s: %s</title><style>%s</style></head><body>\n"
+            "<div class=\"banner\" role=\"alert\">DRAFT, NOT BUILD-READY: independent review and physical tests are outstanding. "
+            "See the review and release status below.</div>\n<nav>%s</nav>\n"
+            "<section id=\"summary\">%s</section>\n%s\n"
+            "<p>Offline copy: this file needs no network. Editable sources are in the pack folder; file hashes are in manifest.json.</p>"
+            "</body></html>\n") % (raw["id"], raw["revision"], html.escape(raw["title"]), css, nav,
+                                    md_to_html(files["README.md"]), "\n".join(sec))
+
+
+def summary_line(s):
+    if s["complete"]:
+        return "Total %s EUR (%s, prices checked %s)." % (money(s["known_total_eur"]), s["region"], s["price_date"])
+    return ("Total unknown: %s EUR for the priced lines, plus %d line(s) without a price (%s). %s, prices checked %s." % (
+        money(s["known_total_eur"]), len(s["unknown_items"]), ", ".join(s["unknown_items"]), s["region"], s["price_date"]))
+
+
+# ------------------------------------------------------------------- build
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load_calc(pack):
+    spec = importlib.util.spec_from_file_location("ac_st_calc", os.path.join(pack, "engineering", "calculations", "calc.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def read(pack, rel):
+    with open(os.path.join(pack, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def context(geo, res, cuts, bom_rows, bsum, boards, layout):
+    p, raw, d, fx = geo["p"], geo["raw"], geo["duty"], geo["raw"]["fixing"]
+    st = res["stability"]
+    part = {r["part"]: r for r in cuts}
+    ctx = {
+        "id": raw["id"], "revision": raw["revision"], "title": raw["title"],
+        "length": fmt(p["length"]), "height": fmt(p["height"]), "top_z": fmt(geo["top_z"]), "depth": fmt(mm(geo["D"])),
+        "bays": fmt(p["bays"]), "frames": geo["n_frames"], "bay": fmt(round(geo["bay"], 1)), "cc": fmt(round(geo["cc"], 1)),
+        "t1": fmt(p["timber_level_1"]), "t2": fmt(p["timber_level_2"]), "s1": fmt(p["shelf_level_1"]),
+        "s2": fmt(p["shelf_level_2"]), "end_overhang": fmt(p["end_overhang"]),
+        "shelf_depth": fmt(geo["S"]), "slats": fmt(p["slats_per_shelf"]), "slat_gap": fmt(p["slat_gap"]),
+        "slot": fmt(p["slot_width"]), "sheet": "%s x %s" % (geo["sheet_width"], geo["sheet_height"]),
+        "sheet_clear": fmt(p["height"] - 95 - geo["sheet_top"]), "sill_top": fmt(geo["sill_top"]),
+        "n_sills": geo["n_sills"], "panel_rows": geo["panel_screws_per_edge"],
+        "mass_kg": fmt(round(geo["mass_kg"])),
+        "n_boards": len(boards), "stock_length": fmt(raw["stock"]["timber_length"]), "n_sheets": len(layout),
+        "n_s5x45": screw_total(geo, "S5x45"), "n_s5x70": screw_total(geo, "S5x70"), "n_s6x100": screw_total(geo, "S6x100"),
+        "n_anchors": geo["n_anchors"], "anchor_N": d["anchor_design_capacity_N"],
+        "pilot5": fmt(fx["pilot_hole_5mm_screw"]), "pilot6": fmt(fx["pilot_hole_6mm_screw"]),
+        "cb_rung": "%s mm diameter, %s mm deep" % (fmt(fx["counterbore_rung"][0]), fmt(fx["counterbore_rung"][1])),
+        "cb_slat": "%s mm diameter, %s mm deep" % (fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1])),
+        "rung_z1": fmt(RUNG_SCREW_Z[0]), "rung_z2": fmt(RUNG_SCREW_Z[1]),
+        "rung_y1": fmt(RUNG_SCREW_Y[0]), "rung_y2": fmt(RUNG_SCREW_Y[1]),
+        "rung_xc": ", ".join(fmt(v) for v in geo["rung_xc"]), "post_xc": ", ".join(fmt(v + 22.5) for v in geo["xf"]),
+        "frame_x": ", ".join(fmt(v) for v in geo["xf"]),
+        "shelf_kg": d["shelf_load_kg_per_bay"], "timber_kg": d["timber_level_load_kg"], "sheet_kg": d["sheet_load_kg"],
+        "point_kg": d["point_load_kg"], "h_N": d["horizontal_force_N"], "sf_tip": d["tipping_safety_factor"],
+        "service_class": d["service_class"],
+        "tip_front_N": "%.0f" % st["front"]["tipping_force_N"], "tip_along_N": "%.0f" % st["along"]["tipping_force_N"],
+        "limit_front_N": "%.0f" % st["front"]["operating_limit_N"], "limit_along_N": "%.0f" % st["along"]["operating_limit_N"],
+        "pred_point": "%.1f" % res["predictions"]["slat_point_deflection_mm"],
+        "lim_point": "%.1f" % (1.5 * res["predictions"]["slat_point_deflection_mm"] + 0.5),
+        "board_sag": "%.1f" % res["predictions"]["board_22mm_sag_final_mm"],
+        "H_design": "%.0f" % res["predictions"]["design_horizontal_force_N"],
+        "max_util": "%.2f" % max(c["utilisation"] for c in res["checks"]),
+        "max_util_id": max(res["checks"], key=lambda c: c["utilisation"])["id"],
+        "calc_result": "all strength, stiffness and stability checks pass" if res["all_pass"] else "A CHECK FAILS",
+        "cost_line": summary_line(bsum), "known_total": money(bsum["known_total_eur"]),
+        "unknown_items": ", ".join(bsum["unknown_items"]) or "none", "price_date": bsum["price_date"],
+        "cut_table": md_table(cuts, CUT_FIELDS),
+        "pack_url": PACK_URL % raw["id"].lower(),
+        "heaviest_part": "%s (%s, %.1f kg)" % (max(geo["part_mass"], key=geo["part_mass"].get),
+                                                next(q["name"] for q in geo["parts"] if q["id"] == max(geo["part_mass"], key=geo["part_mass"].get)).lower(),
+                                                max(geo["part_mass"].values())),
+        "frame_mass": "%.1f" % geo["frame_mass"], "max_carry": raw["rules"]["max_carry_kg"],
+    }
+    for pid, r in part.items():
+        ctx[pid + ".length"] = r["length_mm"]
+        ctx[pid + ".width"] = r["width_mm"]
+        ctx[pid + ".qty"] = r["qty"]
+    return ctx
+
+
+TESTS = ["T1", "T2", "T3", "T4", "T5", "T6", "T7"]
+
+
+def test_record(ctx):
+    rows = [{"test": t_, "date": "", "tester": "", "revision": ctx["revision"], "as_built_changes": "",
+             "measured": "", "predicted_or_limit": "", "result": "", "notes": ""} for t_ in TESTS]
+    pred = {"T1": "plumb within 5 mm over the height; no rocking", "T2": "sheet passes the whole slot",
+            "T3": "<= %s mm; residual <= 1 mm" % ctx["lim_point"], "T4": "no cracking or joint movement",
+            "T5": "no measurable movement at the top rail", "T6": "anchors and screws tight",
+            "T7": "nameplate fitted and legible"}
+    for r in rows:
+        r["predicted_or_limit"] = pred.get(r["test"], "")
+    return write_csv(None, rows, ["test", "date", "tester", "revision", "as_built_changes", "measured",
+                                  "predicted_or_limit", "result", "notes"])
+
+
+def okh(geo, ctx):
+    raw = geo["raw"]
+    q = json.dumps
+    lines = [
+        "# Open Know-How manifest (Internet of Production Alliance OKH v1). Generated by tools/build.py.",
+        "okhv: %s" % q("1.0"),
+        "name: %s" % q("%s %s" % (raw["id"], raw["title"])),
+        "version: %s" % q(raw["revision"]),
+        "release-status: %s" % q("draft, not build-ready"),
+        "license:",
+        "  hardware: CERN-OHL-S-2.0",
+        "  documentation: CC-BY-SA-4.0",
+        "licensor: %s" % q("Applied Commons"),
+        "documentation-language: en",
+        "function: %s" % q("Freestanding workshop storage rack, anchored to a wall: %s m long, two timber levels for stock lengths up to %s mm, three slatted shelves, and a slot for %s mm plywood sheets on edge. 45 x 95 C24 timber and 18 mm birch plywood, screwed." % (
+            fmt(geo["p"]["length"] / 1000.0), ctx["stock_length"], ctx["sheet"])),
+        "bom: materials/bom.csv",
+        "manufacturing-instructions: construction/instructions.md",
+        "user-manual: operation/operating-guide.md",
+        "standard-compliance:",
+    ] + ["  - %s" % s for s in STANDARDS] + [
+        "project-link: %s" % q(ctx["pack_url"]),
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def make_manifest(pack, geo, res, bsum):
+    raw = geo["raw"]
+    files = []
+    for rel in sorted(AUTHORED + DERIVED):
+        with open(os.path.join(pack, rel), "rb") as f:
+            data = f.read()
+        files.append({"path": rel, "sha256": sha256(data), "bytes": len(data),
+                      "role": "derived" if rel in DERIVED else "source", "licence": licence_for(rel)})
+    return {
+        "schema": "ac-pack-manifest/0.1",
+        "id": raw["id"], "revision": raw["revision"], "title": raw["title"],
+        "variant": dict(sorted(dict(geo["p"], quantity=raw["quantity"], width=mm(geo["D"]), height_to_top_rungs=geo["p"]["height"],
+                                    height=geo["top_z"]).items())),
+        "parameters_sha256_12": geo["param_hash"],
+        "graph": {"need": "local-make-and-repair", "capabilities": ["ws-woodworking", "ws-hand-tools-fastening"],
+                  "library_items": ["X142"], "library_capability": "CAP32",
+                  "note": "AC library finding 299 proposes a capability 'Workshop handling and storage'; undecided, so the workshop capabilities of AC-BP-WB are used",
+                  "implementation": "proposed: storage for timber, sheets and parts in the proving ground's workshop (stage: Workshop, roadmap item 3)"},
+        "selected_source": {"route": "invent", "basis": "open-design screen G-01 (research/G-01-adopt-screen.md)",
+                            "upstream_revision": None, "see": "sources/selection.md"},
+        "standards": STANDARDS,
+        "status": {
+            "release": "draft",
+            "build_ready": False,
+            "package_maturity": {"claimed_by_author": 3, "granted": None,
+                                 "note": "the author may not grant maturity; the release gate and an independent review do"},
+            "blockers": [
+                "no independent review recorded (engineering/review.md)",
+                "no physical test evidence (evidence/README.md)",
+            ] + (["prices unknown for: %s" % ", ".join(bsum["unknown_items"])] if bsum["unknown_items"] else []),
+        },
+        "deliverables": {
+            "design_basis": "design-basis.md",
+            "drawings": [q for q in DERIVED if q.startswith("design/drawings/")],
+            "nameplate": "design/drawings/nameplate.svg",
+            "okh": "okh.yml",
+            "cad": ["design/cad/storage-rack.scad", "design/cad/storage-rack.stl", "design/cad/plywood-parts.dxf"],
+            "schematics": {"applicable": False, "rationale": "no electrical, hydraulic or pneumatic parts"},
+            "bom": "materials/bom.csv", "cut_list": "materials/cut-list.csv", "stock_plan": "materials/stock-plan.csv",
+            "procurement": "materials/procurement.md", "tooling": "materials/tools.csv",
+            "instructions": "construction/instructions.md",
+            "calculations": ["engineering/calculations/calc.py", "engineering/calculations/results.md"],
+            "risk_assessment": "engineering/risk-assessment.md", "review": "engineering/review.md",
+            "commissioning": ["commissioning/acceptance-tests.md", "commissioning/test-record.csv"],
+            "operation": ["operation/operating-guide.md", "operation/maintenance.md"],
+            "economics": "economics/productive-economics.md",
+            "offline": "pack.html",
+        },
+        "calculations": {"strength_and_stiffness_pass": res["strength_pass"],
+                         "stability_pass": all(c["pass"] for c in res["checks"] if c["id"].startswith("TIP")),
+                         "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor %s; anchors carry the force across the depth" % geo["duty"]["tipping_safety_factor"]},
+        "cost": bsum,
+        "safety_constraints": [
+            "anchor the top rail to the wall at every frame before loading; the frames are not braced across the depth",
+            "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
+            "not a ladder: do not climb",
+            "AI-generated calculations; no AI certification of safety",
+        ],
+        "dependencies": ["site-specific wall anchors (WALLFIX)"],
+        "licences": {"hardware": "CERN-OHL-S-2.0", "documentation": "CC-BY-SA-4.0", "software": "GPL-3.0-or-later"},
+        "files": files,
+    }
+
+
+def licence_for(rel):
+    if rel.endswith(".py"):
+        return "GPL-3.0-or-later"
+    if rel.startswith(("design/", "materials/")) or rel.endswith((".scad", ".stl", ".dxf")):
+        return "CERN-OHL-S-2.0"
+    return "CC-BY-SA-4.0"
+
+
+def build(pack):
+    raw = load_parameters(pack)
+    geo = geometry(raw)
+    geo["param_hash"] = sha256(read(pack, "design/parameters.json").encode())[:12]
+    res = load_calc(pack).run(geo)
+    prices = read_csv(os.path.join(pack, "materials", "prices.csv"))
+    cuts = cut_list(geo)
+    stock_rows, boards, layout = stock_plan(geo)
+    bom_rows, bsum = bom(geo, prices, boards, layout)
+    meta = {"pack": raw["id"], "revision": raw["revision"], "parameters_sha256_12": geo["param_hash"]}
+    files = {}
+    files["materials/cut-list.csv"] = write_csv(None, cuts, CUT_FIELDS)
+    files["materials/stock-plan.csv"] = write_csv(None, stock_rows, ["stock", "board", "stock_length_mm", "cuts",
+                                                                     "used_mm", "offcut_mm"])
+    files["materials/bom.csv"] = write_csv(None, bom_rows, BOM_FIELDS)
+    files["design/drawings/ST-001-general-arrangement.svg"] = drawing_ga(geo, meta)
+    files["design/drawings/ST-002-parts.svg"] = drawing_parts(geo, meta)
+    files["design/drawings/ST-003-joints.svg"] = drawing_joints(geo, meta)
+    files["design/drawings/ST-004-cutting-plans.svg"] = drawing_cutting(geo, meta, boards, layout)
+    files["design/drawings/nameplate.svg"] = nameplate(geo, meta)
+    for i in range(NSTEPS):
+        files["construction/figures/step-%d.svg" % (i + 1)] = step_figure(geo, meta, i)
+    files["design/cad/storage-rack.stl"] = stl(geo)
+    files["design/cad/storage-rack.scad"] = scad(geo)
+    files["design/cad/plywood-parts.dxf"] = dxf(geo)
+    rj = {"pack": raw["id"], "revision": raw["revision"], "parameters_sha256_12": geo["param_hash"],
+          "mass_kg": round(geo["mass_kg"], 2), "all_pass": res["all_pass"], "strength_pass": res["strength_pass"],
+          "checks": [dict(c, action=round(c["action"], 3), resistance=round(c["resistance"], 3),
+                          utilisation=round(c["utilisation"], 3)) for c in res["checks"]],
+          "predictions": {k: round(v, 3) for k, v in res["predictions"].items()},
+          "stability": {k: ({kk: round(vv, 1) for kk, vv in v.items()} if isinstance(v, dict) else round(v, 1))
+                        for k, v in res["stability"].items()},
+          "screws": {k: {kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in v.items()}
+                     for k, v in res["screws"].items()},
+          "assumptions": res["assumptions"]}
+    files["engineering/calculations/results.json"] = json.dumps(rj, indent=2, sort_keys=True) + "\n"
+    files["engineering/calculations/results.md"] = results_md(geo, res)
+    ctx = context(geo, res, cuts, bom_rows, bsum, boards, layout)
+    files["construction/instructions.md"] = render_template(pack, "instructions.md.in", ctx)
+    files["commissioning/acceptance-tests.md"] = render_template(pack, "acceptance-tests.md.in", ctx)
+    files["operation/operating-guide.md"] = render_template(pack, "operating-guide.md.in", ctx)
+    files["design-basis.md"] = render_template(pack, "design-basis.md.in", ctx)
+    files["README.md"] = render_template(pack, "README.md.in", ctx)
+    files["commissioning/test-record.csv"] = test_record(ctx)
+    files["okh.yml"] = okh(geo, ctx)
+    for rel in AUTHORED:
+        if rel.endswith((".md", ".csv")) and rel not in files:
+            files[rel] = read(pack, rel)
+    files["pack.html"] = pack_html(geo, files, bsum)
+    for rel in DERIVED:
+        path = os.path.join(pack, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(files[rel])
+    manifest = make_manifest(pack, geo, res, bsum)
+    with open(os.path.join(pack, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    return geo, res, bsum
+
+
+def main():
+    pack = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.abspath(os.path.join(HERE, ".."))
+    geo, res, bsum = build(pack)
+    print("built %s revision %s: %d derived files; strength/stiffness %s; stability %s; %s" % (
+        geo["raw"]["id"], geo["raw"]["revision"], len(DERIVED) + 1,
+        "pass" if res["strength_pass"] else "FAIL", "pass" if res["all_pass"] else "FAIL", summary_line(bsum)))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,486 @@
+{
+  "calculations": {
+    "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor 1.5; anchors carry the force across the depth",
+    "stability_pass": true,
+    "strength_and_stiffness_pass": true
+  },
+  "cost": {
+    "complete": false,
+    "currency": "EUR",
+    "known_total_eur": 493.31,
+    "price_date": "2026-12-10",
+    "region": "Estonia, retail",
+    "unknown_items": [
+      "WALLFIX"
+    ]
+  },
+  "deliverables": {
+    "bom": "materials/bom.csv",
+    "cad": [
+      "design/cad/storage-rack.scad",
+      "design/cad/storage-rack.stl",
+      "design/cad/plywood-parts.dxf"
+    ],
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md"
+    ],
+    "commissioning": [
+      "commissioning/acceptance-tests.md",
+      "commissioning/test-record.csv"
+    ],
+    "cut_list": "materials/cut-list.csv",
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/ST-001-general-arrangement.svg",
+      "design/drawings/ST-002-parts.svg",
+      "design/drawings/ST-003-joints.svg",
+      "design/drawings/ST-004-cutting-plans.svg",
+      "design/drawings/nameplate.svg"
+    ],
+    "economics": "economics/productive-economics.md",
+    "instructions": "construction/instructions.md",
+    "nameplate": "design/drawings/nameplate.svg",
+    "offline": "pack.html",
+    "okh": "okh.yml",
+    "operation": [
+      "operation/operating-guide.md",
+      "operation/maintenance.md"
+    ],
+    "procurement": "materials/procurement.md",
+    "review": "engineering/review.md",
+    "risk_assessment": "engineering/risk-assessment.md",
+    "schematics": {
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
+    },
+    "stock_plan": "materials/stock-plan.csv",
+    "tooling": "materials/tools.csv"
+  },
+  "dependencies": [
+    "site-specific wall anchors (WALLFIX)"
+  ],
+  "files": [
+    {
+      "bytes": 1017,
+      "licence": "CC-BY-SA-4.0",
+      "path": "ATTRIBUTION.md",
+      "role": "source",
+      "sha256": "991c27f9ee1499d2206348af420d0ef10fb431be20360ffaa753d7d03180181c"
+    },
+    {
+      "bytes": 505,
+      "licence": "CC-BY-SA-4.0",
+      "path": "CHANGELOG.md",
+      "role": "source",
+      "sha256": "aa2a95c89b9c41bc25c9cf8975d03c3f641986774f0a74a555e1164f987b4814"
+    },
+    {
+      "bytes": 786,
+      "licence": "CC-BY-SA-4.0",
+      "path": "LICENSE.md",
+      "role": "source",
+      "sha256": "a240a706862a7d8dde124ce1c8cc9519d00659dc0b715a49e181c21cecb05ca3"
+    },
+    {
+      "bytes": 3313,
+      "licence": "CC-BY-SA-4.0",
+      "path": "README.md",
+      "role": "derived",
+      "sha256": "5d44ecf33a4b516a056bdb979b00deca67f17643d621bfc44ce41c4502a4b9c9"
+    },
+    {
+      "bytes": 2600,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/acceptance-tests.md",
+      "role": "derived",
+      "sha256": "b74a1e9daae5bfd496c8bc75c1c35953cc20002fbd6de34959b18a0be5974168"
+    },
+    {
+      "bytes": 386,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/test-record.csv",
+      "role": "derived",
+      "sha256": "99aa08c86d150d5efd2df3dcf1e292c3ac638b86125bc7a26971035b3dbd9a53"
+    },
+    {
+      "bytes": 3722,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-1.svg",
+      "role": "derived",
+      "sha256": "83dabd7b5137adf5bb6ca2ee578f1130dbbb8b3321d09aa7f5e97d426e2fac17"
+    },
+    {
+      "bytes": 11187,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-2.svg",
+      "role": "derived",
+      "sha256": "e390b3a231c0561d32b819f7bc165b6edaad5704bc57e15359f9f5c77cfdc9e6"
+    },
+    {
+      "bytes": 13101,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-3.svg",
+      "role": "derived",
+      "sha256": "17304a7032bca53468fdaad8838b344e5c2170bd9c8d99c5968655e2d2fcbb25"
+    },
+    {
+      "bytes": 13693,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-4.svg",
+      "role": "derived",
+      "sha256": "8171ecab6d0361d0211a54fa3f45b47182b364f8bbc16428e788c78649361035"
+    },
+    {
+      "bytes": 17401,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-5.svg",
+      "role": "derived",
+      "sha256": "2d2addafca1a39a9a50d7c51ca0c4d18da39534e2f55f80e1aa1f258991acf01"
+    },
+    {
+      "bytes": 6341,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/instructions.md",
+      "role": "derived",
+      "sha256": "3602ceed48d7687bb1977d4dfbdfd5826d7b28a67f7fc8be34c9e9c78895e91e"
+    },
+    {
+      "bytes": 6634,
+      "licence": "CC-BY-SA-4.0",
+      "path": "design-basis.md",
+      "role": "derived",
+      "sha256": "4a81c0ff8cb65ac4d2391d0f299d7920f0bf959f63e0701f0f1fc13a9a3d3978"
+    },
+    {
+      "bytes": 1570,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/plywood-parts.dxf",
+      "role": "derived",
+      "sha256": "ab8dcb451d5fb1e11ee882921f1a6ef077f668df74fc0d5cbfad566c9bd84684"
+    },
+    {
+      "bytes": 5761,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/storage-rack.scad",
+      "role": "derived",
+      "sha256": "d4686bccdc1d8830756416ab2ddb259856400048f025745a3b5dd0a9a08de828"
+    },
+    {
+      "bytes": 86673,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/storage-rack.stl",
+      "role": "derived",
+      "sha256": "91d5dec39566d7b5b65e0a6e229368b2f4111bc21e1bcd2c9b2aef7b8b63ef22"
+    },
+    {
+      "bytes": 38350,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-001-general-arrangement.svg",
+      "role": "derived",
+      "sha256": "f134b4c740d1cb12e00f1d909bfe6264c4a4839b923b55b89aacf825b34b090c"
+    },
+    {
+      "bytes": 13895,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-002-parts.svg",
+      "role": "derived",
+      "sha256": "786099e8caab3c5f690ec4756b5b7778f825664cf364da754c77c79befc04419"
+    },
+    {
+      "bytes": 11259,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-003-joints.svg",
+      "role": "derived",
+      "sha256": "3ffca1af8a4e22d6c2621bcfe434137ea284f6f7b533467c6fdddc8863637f0c"
+    },
+    {
+      "bytes": 5972,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-004-cutting-plans.svg",
+      "role": "derived",
+      "sha256": "5e431cd39ca2ec827064e90b99d7145aef7a2cd2a2e2da5207a46c32bd12d7ff"
+    },
+    {
+      "bytes": 2368,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/nameplate.svg",
+      "role": "derived",
+      "sha256": "0d55ebbaa50dacf905e96bc029dd52d89397907873e4778bc9ccecf5ef9af697"
+    },
+    {
+      "bytes": 1569,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/parameters.json",
+      "role": "source",
+      "sha256": "9ee6a6e12f8ffb2e28bcb0f5fc0267725693c51afcc92ed327e8bd76ef71e539"
+    },
+    {
+      "bytes": 762,
+      "licence": "CC-BY-SA-4.0",
+      "path": "economics/productive-economics.md",
+      "role": "source",
+      "sha256": "84bbf4cd4aab9c643a154b0862002e13bc3aaf3e535b7006aeab33b13f32b94b"
+    },
+    {
+      "bytes": 14613,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/calc.py",
+      "role": "source",
+      "sha256": "c67cd7a0592b4fab2cde82946d39acfd6fe041a8ef70e0a0a15ab48c4e4c6ec1"
+    },
+    {
+      "bytes": 8300,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.json",
+      "role": "derived",
+      "sha256": "f1faf90b8e05f0074a462ecff52dc9e874a167abe968a2b1794f82f3b0ec888c"
+    },
+    {
+      "bytes": 6427,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.md",
+      "role": "derived",
+      "sha256": "03e0c44140fa3427edb9e04d9ddb2e9a155a4d760438c234a207a968950d3db4"
+    },
+    {
+      "bytes": 1482,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/review.md",
+      "role": "source",
+      "sha256": "d00af5b3755053de53982ae0cd1f0922ac4e7c84263798ce0414d65b15bb2a39"
+    },
+    {
+      "bytes": 2528,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/risk-assessment.md",
+      "role": "source",
+      "sha256": "614d13fc0bbae5c4979ddad5b8f57122e9e89f5eee49abcae42983f28f87eb58"
+    },
+    {
+      "bytes": 420,
+      "licence": "CC-BY-SA-4.0",
+      "path": "evidence/README.md",
+      "role": "source",
+      "sha256": "286b4186ca8c181fd3a75469d9b7a0e2dbd7818406319088d331f0bc20abe7c3"
+    },
+    {
+      "bytes": 1670,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/bom.csv",
+      "role": "derived",
+      "sha256": "7ced96d3809f909247d3ad2ae7c4360542d4a84ef0ec9c14baeaf93d028fd02b"
+    },
+    {
+      "bytes": 630,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/cut-list.csv",
+      "role": "derived",
+      "sha256": "607af56ea40e7f2e24b224a38d7b857f30c8228b3b1a5ad8a18de5936cac2e9d"
+    },
+    {
+      "bytes": 1640,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/prices.csv",
+      "role": "source",
+      "sha256": "d9ed1f11b246b64e53fb0daf5fb6b717159964eb1a31eb754d058754b458f53f"
+    },
+    {
+      "bytes": 1901,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/procurement.md",
+      "role": "source",
+      "sha256": "56b2704a0ec68d4a84929c70a89261264d03732e96d82e1bf44b52b1785ad21c"
+    },
+    {
+      "bytes": 1302,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/stock-plan.csv",
+      "role": "derived",
+      "sha256": "2f45f56f8b73880ce6647b522fc848de66a7d42c4e7fba18438e1bda72616157"
+    },
+    {
+      "bytes": 1069,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/tools.csv",
+      "role": "source",
+      "sha256": "6f59cba9c3d42b248fdc26af923ef87e1cffdd28e0f8b19798216bc9f0d984a9"
+    },
+    {
+      "bytes": 860,
+      "licence": "CC-BY-SA-4.0",
+      "path": "okh.yml",
+      "role": "derived",
+      "sha256": "57d9bae150313fdab0e029c7215b9c219d33677497b7eb76477d2ac8fe4c3db8"
+    },
+    {
+      "bytes": 1154,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/maintenance.md",
+      "role": "source",
+      "sha256": "36e7f19dd35422036855245596db2293dfb252e6c27fe197b56933176e815091"
+    },
+    {
+      "bytes": 2025,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/operating-guide.md",
+      "role": "derived",
+      "sha256": "9971c3bf960342c6588ebc628244d1864c4c6a9f3823a42af47897acb2c92d3c"
+    },
+    {
+      "bytes": 189962,
+      "licence": "CC-BY-SA-4.0",
+      "path": "pack.html",
+      "role": "derived",
+      "sha256": "62174506e3cfc96b2003f222e6a2bf3fd87e5523a6ba47bb33d8fef69cf99f05"
+    },
+    {
+      "bytes": 961,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/selection.md",
+      "role": "source",
+      "sha256": "ea8e0b85f47c56595fabbd9304a0b9abc84ba07df06cac535c482f03d201f8e4"
+    },
+    {
+      "bytes": 2805,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/sources.md",
+      "role": "source",
+      "sha256": "ab3ed85a54d3ffc062bbea5d5a8b6fc825d39b7a69c3c5e7f3f713f263a05958"
+    },
+    {
+      "bytes": 77729,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/build.py",
+      "role": "source",
+      "sha256": "4e6a0f644b9312baafbdeb8f4a6389ff260e62a622a0976d032f04f55825d15f"
+    },
+    {
+      "bytes": 19687,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/check.py",
+      "role": "source",
+      "sha256": "d210dd6dde00c6da9ae86729e4e51f1b7f0a01d846167756b8591ffac0ef9496"
+    },
+    {
+      "bytes": 3997,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/review_request.py",
+      "role": "source",
+      "sha256": "fd468047552f46a1ff30263d29b92db8f39d32675fce91c19222399ac9884c78"
+    },
+    {
+      "bytes": 3346,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/README.md.in",
+      "role": "source",
+      "sha256": "b60bc35022b2e8f29a86294b68dbf2cc90cdbc7e55de13eea2d193f6671666e7"
+    },
+    {
+      "bytes": 2671,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/acceptance-tests.md.in",
+      "role": "source",
+      "sha256": "68bd1a4920fd1e45519cbfc77f9830450410cd86c9d3c6f4186e2c8af2836258"
+    },
+    {
+      "bytes": 6896,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/design-basis.md.in",
+      "role": "source",
+      "sha256": "0735f2a6f8ae3a5d82b89b9c50e47ea9ef1771feda50e946f00b04e154bbe341"
+    },
+    {
+      "bytes": 5740,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/instructions.md.in",
+      "role": "source",
+      "sha256": "59895d507260f51906c8afd6b846ce3dd6cdcdc06a8e7bc0d8e3f3afdd3fb484"
+    },
+    {
+      "bytes": 2123,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/operating-guide.md.in",
+      "role": "source",
+      "sha256": "6098169d538a2780fea60996594680e9578f4b12f4fe29c0eef9235c9055bc5c"
+    },
+    {
+      "bytes": 8192,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/test_pack.py",
+      "role": "source",
+      "sha256": "bca5c65cec6efb419220b0e74e9d81c3276580b894d735a56271ff00cb386172"
+    }
+  ],
+  "graph": {
+    "capabilities": [
+      "ws-woodworking",
+      "ws-hand-tools-fastening"
+    ],
+    "implementation": "proposed: storage for timber, sheets and parts in the proving ground's workshop (stage: Workshop, roadmap item 3)",
+    "library_capability": "CAP32",
+    "library_items": [
+      "X142"
+    ],
+    "need": "local-make-and-repair",
+    "note": "AC library finding 299 proposes a capability 'Workshop handling and storage'; undecided, so the workshop capabilities of AC-BP-WB are used"
+  },
+  "id": "AC-BP-ST",
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "parameters_sha256_12": "9ee6a6e12f8f",
+  "revision": "A",
+  "safety_constraints": [
+    "anchor the top rail to the wall at every frame before loading; the frames are not braced across the depth",
+    "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
+    "not a ladder: do not climb",
+    "AI-generated calculations; no AI certification of safety"
+  ],
+  "schema": "ac-pack-manifest/0.1",
+  "selected_source": {
+    "basis": "open-design screen G-01 (research/G-01-adopt-screen.md)",
+    "route": "invent",
+    "see": "sources/selection.md",
+    "upstream_revision": null
+  },
+  "standards": [
+    "ac-build-pack-docs"
+  ],
+  "status": {
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "prices unknown for: WALLFIX"
+    ],
+    "build_ready": false,
+    "package_maturity": {
+      "claimed_by_author": 3,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    },
+    "release": "draft"
+  },
+  "title": "Workshop storage rack for timber, sheets and parts",
+  "variant": {
+    "bays": 3,
+    "end_overhang": 70,
+    "height": 1945,
+    "height_to_top_rungs": 1900,
+    "length": 3575,
+    "ply_thickness": 18,
+    "quantity": 1,
+    "shelf_level_1": 950,
+    "shelf_level_2": 1400,
+    "slat_gap": 10,
+    "slats_per_shelf": 5,
+    "slot_width": 200,
+    "timber_depth": 95,
+    "timber_level_1": 95,
+    "timber_level_2": 500,
+    "timber_thickness": 45,
+    "width": 1063
+  }
+}
