@@ -581,11 +581,31 @@ def validate_build(section: str, output: dict) -> dict:
 # Instructions carried in each job's input
 # ---------------------------------------------------------------------------
 
+#: Libraries of practical and appropriate-technology documents a worker
+#: should search where the topic fits, beyond general web search
+#: (maintainer decision 2026-12-12). Most are free to read, not free to copy.
+LIBRARIES = (
+    "Where the topic fits, also search these libraries, which hold practical "
+    "plans and manuals that general web search misses: USDA Farmers' Bulletins "
+    "(US public domain; naldc.nal.usda.gov, archive.org); Canada Plan Service "
+    "farm building plans (cold climate; the site is offline, use Internet "
+    "Archive copies); NDSU Extension agricultural building plans (ndsu.edu); "
+    "Practical Action technical briefs (practicalaction.org); the Appropriate "
+    "Technology Library (villageearth.org); CD3WD (archive.org copies); New "
+    "Alchemy Institute journals and bulletins (newalchemists.net); Project "
+    "Gutenberg (gutenberg.org) and Project Runeberg (runeberg.org, Nordic) "
+    "for old public-domain manuals; DIGAR, the National Library of Estonia's "
+    "digital archive (digar.ee), for Estonian-language and Estonian-climate "
+    "sources; the Whole Earth Catalog index (searchwhole.earth) for leads "
+    "only, a few queries at most. Cite the exact document; check each "
+    "document's own licence before reusing more than a short quote."
+)
+
 _COMMON = (
     "Use web search and page extraction. Work only from sources you actually "
     "retrieved; cite their URLs. Never invent projects, sources, measurements "
     "or results. Be concise: prefer a few well-sourced results over many "
-    "weak ones."
+    "weak ones. " + LIBRARIES
 )
 
 
