@@ -1212,7 +1212,8 @@ def make_manifest(pack, geo, res, bsum):
     return {
         "schema": "ac-pack-manifest/0.1",
         "id": raw["id"], "revision": raw["revision"], "title": raw["title"],
-        "variant": dict(sorted(dict(geo["p"], quantity=raw["quantity"]).items())),
+        "variant": dict(sorted(dict(geo["p"], quantity=raw["quantity"], length=geo["p"]["beam_length"],
+                                    width=mm(2 * geo["foot_half_spread"]), height=geo["p"]["height"]).items())),
         "parameters_sha256_12": geo["param_hash"],
         "graph": {"need": "local-make-and-repair", "capabilities": ["ws-woodworking", "ws-hand-tools-fastening"],
                   "implementation": "proposed: sawhorses for timber preparation in the proving ground's workshop (stage: Workshop)"},

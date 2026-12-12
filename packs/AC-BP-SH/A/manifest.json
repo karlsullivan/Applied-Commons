@@ -335,11 +335,11 @@
       "sha256": "7fa570ea14f272c4ae118d299c5be430a366c8ac0b58133a62dd8ca9094d16b5"
     },
     {
-      "bytes": 69509,
+      "bytes": 69643,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "885b4168dd76f740ee69e7a09309f91adf3283c9ae87a3723a90d43daf1f4c87"
+      "sha256": "d61b2227cb010c66159c56268cf2693ace114aa432510c96033a45ae1d1e709b"
     },
     {
       "bytes": 16677,
@@ -445,11 +445,13 @@
     "beam_overhang": 100,
     "gusset_height": 200,
     "height": 700,
+    "length": 900,
     "ply_thickness": 18,
     "quantity": 2,
     "splay_deg": 15,
     "spreader_top": 200,
     "timber_depth": 95,
-    "timber_thickness": 45
+    "timber_thickness": 45,
+    "width": 497
   }
 }
