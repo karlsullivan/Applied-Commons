@@ -1,0 +1,6 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Foundation beam,TT95,7,1400,95,95,1400,1,pressure-treated; across the stack under a sticker line; treat the cut ends
+P02,Sticker,T45x95,161,1400,45,21.5,1400,4,"rip one 45 x 95 into 4 strips 21.5 thick; dry, straight, all one thickness"
+P03,Roof bearer,TT95,4,1500,95,95,1500,1,"treated 95 x 95 across the top sticker layer, over a sticker line; treat the cut ends"
+P04,Block,T45x95,26,210,95,45,210,1,"45 x 95 x 210, 3 pilot holes on the centreline (DR-002): 14 stops under the foundation beams, 12 purlin seats"
+P05,Purlin,T45x95,6,2200,95,45,2200,1,laid flat along the stack

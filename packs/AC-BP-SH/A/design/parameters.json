@@ -1,0 +1,51 @@
+{
+  "id": "AC-BP-SH",
+  "revision": "A",
+  "title": "Sawhorse pair, screwed trestle with a replaceable beam",
+  "units": "mm",
+  "quantity": 2,
+  "controlled": {
+    "height": 700,
+    "beam_length": 900,
+    "beam_overhang": 100,
+    "splay_deg": 15,
+    "spreader_top": 200,
+    "gusset_height": 200,
+    "timber_thickness": 45,
+    "timber_depth": 95,
+    "ply_thickness": 18
+  },
+  "limits": {
+    "height": [600, 800],
+    "beam_length": [600, 1200],
+    "beam_overhang": [60, 200],
+    "splay_deg": [10, 20],
+    "spreader_top": [150, 300],
+    "gusset_height": [150, 300]
+  },
+  "stock": {
+    "timber_length": 3600,
+    "kerf": 3,
+    "end_trim": 10,
+    "sheet": [1525, 1525],
+    "sheet_edge_trim": 5
+  },
+  "fixing": {
+    "panel_screw_spacing_max": 150,
+    "pilot_hole_5mm_screw": 3.0,
+    "pilot_hole_6mm_screw": 4.0,
+    "counterbore_cleat": [10, 20],
+    "counterbore_spreader": [10, 10],
+    "counterbore_stretcher": [12, 35],
+    "steel_free_depth": 45
+  },
+  "duty": {
+    "distributed_load_kg": 150,
+    "point_load_kg": 100,
+    "horizontal_force_length_N": 200,
+    "horizontal_force_width_N": 150,
+    "end_point_load_kg": 25,
+    "tipping_safety_factor": 1.5,
+    "service_class": 2
+  }
+}

@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>CH-002 Parts schedule</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;4800&quot;, &quot;P01.width&quot;: &quot;195&quot;, &quot;P02.length&quot;: &quot;2030&quot;, &quot;P02.width&quot;: &quot;195&quot;, &quot;P03.length&quot;: &quot;1466&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;1945&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;1615&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.length&quot;: &quot;2094&quot;, &quot;P06.width&quot;: &quot;95&quot;, &quot;P07.length&quot;: &quot;3075&quot;, &quot;P07.width&quot;: &quot;145&quot;, &quot;P08.length&quot;: &quot;400&quot;, &quot;P08.width&quot;: &quot;549&quot;, &quot;P09.length&quot;: &quot;400&quot;, &quot;P09.width&quot;: &quot;549&quot;, &quot;P10.length&quot;: &quot;4460&quot;, &quot;P10.width&quot;: &quot;95&quot;, &quot;P11.length&quot;: &quot;4460&quot;, &quot;P11.width&quot;: &quot;95&quot;, &quot;P12.length&quot;: &quot;4460&quot;, &quot;P12.width&quot;: &quot;95&quot;, &quot;P13.length&quot;: &quot;1684&quot;, &quot;P13.width&quot;: &quot;95&quot;, &quot;P14.length&quot;: &quot;1584&quot;, &quot;P14.width&quot;: &quot;95&quot;, &quot;P15.length&quot;: &quot;1785&quot;, &quot;P15.width&quot;: &quot;95&quot;, &quot;P16.length&quot;: &quot;968&quot;, &quot;P16.width&quot;: &quot;95&quot;, &quot;P17.length&quot;: &quot;520&quot;, &quot;P17.width&quot;: &quot;95&quot;, &quot;P18.length&quot;: &quot;800&quot;, &quot;P18.width&quot;: &quot;95&quot;, &quot;P19.length&quot;: &quot;1110&quot;, &quot;P19.width&quot;: &quot;1185&quot;, &quot;P20.length&quot;: &quot;1110&quot;, &quot;P20.width&quot;: &quot;1185&quot;, &quot;P21.length&quot;: &quot;1110&quot;, &quot;P21.width&quot;: &quot;400&quot;, &quot;P22.length&quot;: &quot;1110&quot;, &quot;P22.width&quot;: &quot;650&quot;, &quot;P23.length&quot;: &quot;662&quot;, &quot;P23.width&quot;: &quot;1185&quot;, &quot;P24.length&quot;: &quot;662&quot;, &quot;P24.width&quot;: &quot;299&quot;, &quot;P25.length&quot;: &quot;895&quot;, &quot;P25.width&quot;: &quot;501&quot;, &quot;P26.length&quot;: &quot;662&quot;, &quot;P26.width&quot;: &quot;650&quot;, &quot;P27.length&quot;: &quot;895&quot;, &quot;P27.width&quot;: &quot;1185&quot;, &quot;P28.length&quot;: &quot;855&quot;, &quot;P28.width&quot;: &quot;95&quot;, &quot;P29.length&quot;: &quot;570&quot;, &quot;P29.width&quot;: &quot;570&quot;, &quot;P30.length&quot;: &quot;1160&quot;, &quot;P30.width&quot;: &quot;40&quot;, &quot;P31.length&quot;: &quot;1160&quot;, &quot;P31.width&quot;: &quot;80&quot;, &quot;P32.length&quot;: &quot;4690&quot;, &quot;P32.width&quot;: &quot;95&quot;, &quot;P33.length&quot;: &quot;3175&quot;, &quot;P33.width&quot;: &quot;1090&quot;, &quot;P34.length&quot;: &quot;1805&quot;, &quot;P34.width&quot;: &quot;1090&quot;, &quot;P35.length&quot;: &quot;1295&quot;, &quot;P35.width&quot;: &quot;1090&quot;, &quot;P36.length&quot;: &quot;1777&quot;, &quot;P36.width&quot;: &quot;95&quot;, &quot;P37.length&quot;: &quot;2030&quot;, &quot;P37.width&quot;: &quot;95&quot;, &quot;P38.length&quot;: &quot;654&quot;, &quot;P38.width&quot;: &quot;155&quot;, &quot;P39.length&quot;: &quot;654&quot;, &quot;P39.width&quot;: &quot;450&quot;, &quot;P40.length&quot;: &quot;478&quot;, &quot;P40.width&quot;: &quot;618&quot;, &quot;P41.length&quot;: &quot;496&quot;, &quot;P41.width&quot;: &quot;538&quot;, &quot;P42.length&quot;: &quot;350&quot;, &quot;P42.width&quot;: &quot;499&quot;, &quot;P43.length&quot;: &quot;618&quot;, &quot;P43.width&quot;: &quot;299&quot;, &quot;P44.length&quot;: &quot;618&quot;, &quot;P44.width&quot;: &quot;78&quot;, &quot;P45.length&quot;: &quot;654&quot;, &quot;P45.width&quot;: &quot;138&quot;, &quot;P46.length&quot;: &quot;674&quot;, &quot;P46.width&quot;: &quot;437&quot;, &quot;P47.length&quot;: &quot;310&quot;, &quot;P47.width&quot;: &quot;60&quot;}, &quot;pack&quot;: &quot;AC-BP-CH&quot;, &quot;parameters_sha256_12&quot;: &quot;d808b40329e5&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;CH-002&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.3}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.3}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#e3ead2;stroke:#111;stroke-width:0.3}.sheet{fill:#dfe4ea;stroke:#333;stroke-width:0.25}.steel{fill:#b8bec6;stroke:#111;stroke-width:0.3}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{fill:none;stroke:#7030a0;stroke-width:0.45;stroke-dasharray:2,1}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">CH-002  Parts schedule</text>
+<text x="233.00" y="262.00" font-size="2.4" text-anchor="start" class="t">AC-BP-CH revision A: Mobile chicken house: floorless, on skids, roll-away nests</text>
+<text x="233.00" y="272.00" font-size="2.5" text-anchor="start" class="t">Units mm. Scale none (schedule) on A3. Do not scale from a screen. Sheet 2 of 6.</text>
+<text x="233.00" y="282.00" font-size="2.5" text-anchor="start" class="t">Parameters d808b40329e5. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="22.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Part</text>
+<text x="34.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Name</text>
+<text x="94.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Material</text>
+<text x="118.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Qty</text>
+<text x="128.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Length</text>
+<text x="144.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Width</text>
+<text x="158.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Thk</text>
+<line x1="22.00" y1="33.50" x2="217.00" y2="33.50" class="thin"/>
+<text x="22.00" y="38.00" font-size="2.4" text-anchor="start" class="t">P01</text>
+<text x="34.00" y="38.00" font-size="2.4" text-anchor="start" class="t">Skid lamination</text>
+<text x="94.00" y="38.00" font-size="2.4" text-anchor="start" class="t">treated 45x195</text>
+<text x="118.00" y="38.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="128.00" y="38.00" font-size="2.4" text-anchor="start" class="t" data-dim="P01.length" data-value="4800">4800</text>
+<text x="144.00" y="38.00" font-size="2.4" text-anchor="start" class="t" data-dim="P01.width" data-value="195">195</text>
+<text x="158.00" y="38.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="41.40" font-size="1.9" text-anchor="start" class="t">both ends chamfered 150 x 80 underneath; pairs screwed face to face</text>
+<text x="22.00" y="46.00" font-size="2.4" text-anchor="start" class="t">P02</text>
+<text x="34.00" y="46.00" font-size="2.4" text-anchor="start" class="t">End sill</text>
+<text x="94.00" y="46.00" font-size="2.4" text-anchor="start" class="t">treated 45x195</text>
+<text x="118.00" y="46.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="46.00" font-size="2.4" text-anchor="start" class="t" data-dim="P02.length" data-value="2030">2030</text>
+<text x="144.00" y="46.00" font-size="2.4" text-anchor="start" class="t" data-dim="P02.width" data-value="195">195</text>
+<text x="158.00" y="46.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="49.40" font-size="1.9" text-anchor="start" class="t">on edge between the corner posts, 30 mm above the ground</text>
+<text x="22.00" y="54.00" font-size="2.4" text-anchor="start" class="t">P03</text>
+<text x="34.00" y="54.00" font-size="2.4" text-anchor="start" class="t">Post, low side</text>
+<text x="94.00" y="54.00" font-size="2.4" text-anchor="start" class="t">treated 95x95</text>
+<text x="118.00" y="54.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="128.00" y="54.00" font-size="2.4" text-anchor="start" class="t" data-dim="P03.length" data-value="1466">1466</text>
+<text x="144.00" y="54.00" font-size="2.4" text-anchor="start" class="t" data-dim="P03.width" data-value="95">95</text>
+<text x="158.00" y="54.00" font-size="2.4" text-anchor="start" class="t">95</text>
+<text x="34.00" y="57.40" font-size="1.9" text-anchor="start" class="t">top cut to the roof slope (12.7 deg); length on the long edge</text>
+<text x="22.00" y="62.00" font-size="2.4" text-anchor="start" class="t">P04</text>
+<text x="34.00" y="62.00" font-size="2.4" text-anchor="start" class="t">Post, high side</text>
+<text x="94.00" y="62.00" font-size="2.4" text-anchor="start" class="t">treated 95x95</text>
+<text x="118.00" y="62.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="128.00" y="62.00" font-size="2.4" text-anchor="start" class="t" data-dim="P04.length" data-value="1945">1945</text>
+<text x="144.00" y="62.00" font-size="2.4" text-anchor="start" class="t" data-dim="P04.width" data-value="95">95</text>
+<text x="158.00" y="62.00" font-size="2.4" text-anchor="start" class="t">95</text>
+<text x="34.00" y="65.40" font-size="1.9" text-anchor="start" class="t">top cut to the roof slope</text>
+<text x="22.00" y="70.00" font-size="2.4" text-anchor="start" class="t">P05</text>
+<text x="34.00" y="70.00" font-size="2.4" text-anchor="start" class="t">Corner post, low side</text>
+<text x="94.00" y="70.00" font-size="2.4" text-anchor="start" class="t">treated 95x95</text>
+<text x="118.00" y="70.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="70.00" font-size="2.4" text-anchor="start" class="t" data-dim="P05.length" data-value="1615">1615</text>
+<text x="144.00" y="70.00" font-size="2.4" text-anchor="start" class="t" data-dim="P05.width" data-value="95">95</text>
+<text x="158.00" y="70.00" font-size="2.4" text-anchor="start" class="t">95</text>
+<text x="34.00" y="73.40" font-size="1.9" text-anchor="start" class="t">rises beside the end rafter; top cut to the slope</text>
+<text x="22.00" y="78.00" font-size="2.4" text-anchor="start" class="t">P06</text>
+<text x="34.00" y="78.00" font-size="2.4" text-anchor="start" class="t">Corner post, high side</text>
+<text x="94.00" y="78.00" font-size="2.4" text-anchor="start" class="t">treated 95x95</text>
+<text x="118.00" y="78.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="78.00" font-size="2.4" text-anchor="start" class="t" data-dim="P06.length" data-value="2094">2094</text>
+<text x="144.00" y="78.00" font-size="2.4" text-anchor="start" class="t" data-dim="P06.width" data-value="95">95</text>
+<text x="158.00" y="78.00" font-size="2.4" text-anchor="start" class="t">95</text>
+<text x="34.00" y="81.40" font-size="1.9" text-anchor="start" class="t">rises beside the end rafter; top cut to the slope</text>
+<text x="22.00" y="86.00" font-size="2.4" text-anchor="start" class="t">P07</text>
+<text x="34.00" y="86.00" font-size="2.4" text-anchor="start" class="t">Rafter</text>
+<text x="94.00" y="86.00" font-size="2.4" text-anchor="start" class="t">C24 45x145</text>
+<text x="118.00" y="86.00" font-size="2.4" text-anchor="start" class="t">6</text>
+<text x="128.00" y="86.00" font-size="2.4" text-anchor="start" class="t" data-dim="P07.length" data-value="3075">3075</text>
+<text x="144.00" y="86.00" font-size="2.4" text-anchor="start" class="t" data-dim="P07.width" data-value="145">145</text>
+<text x="158.00" y="86.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="89.40" font-size="1.9" text-anchor="start" class="t">both ends cut plumb; end rafters fixed to the outside of the corner posts</text>
+<text x="22.00" y="94.00" font-size="2.4" text-anchor="start" class="t">P08</text>
+<text x="34.00" y="94.00" font-size="2.4" text-anchor="start" class="t">Knee gusset, low side</text>
+<text x="94.00" y="94.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="94.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="128.00" y="94.00" font-size="2.4" text-anchor="start" class="t" data-dim="P08.length" data-value="400">400</text>
+<text x="144.00" y="94.00" font-size="2.4" text-anchor="start" class="t" data-dim="P08.width" data-value="549">549</text>
+<text x="158.00" y="94.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="97.40" font-size="1.9" text-anchor="start" class="t">five-sided, CH-003; face grain vertical</text>
+<text x="22.00" y="102.00" font-size="2.4" text-anchor="start" class="t">P09</text>
+<text x="34.00" y="102.00" font-size="2.4" text-anchor="start" class="t">Knee gusset, high side</text>
+<text x="94.00" y="102.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="102.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="128.00" y="102.00" font-size="2.4" text-anchor="start" class="t" data-dim="P09.length" data-value="400">400</text>
+<text x="144.00" y="102.00" font-size="2.4" text-anchor="start" class="t" data-dim="P09.width" data-value="549">549</text>
+<text x="158.00" y="102.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="105.40" font-size="1.9" text-anchor="start" class="t">five-sided, CH-003</text>
+<text x="22.00" y="110.00" font-size="2.4" text-anchor="start" class="t">P10</text>
+<text x="34.00" y="110.00" font-size="2.4" text-anchor="start" class="t">Bottom rail</text>
+<text x="94.00" y="110.00" font-size="2.4" text-anchor="start" class="t">treated 45x95</text>
+<text x="118.00" y="110.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="110.00" font-size="2.4" text-anchor="start" class="t" data-dim="P10.length" data-value="4460">4460</text>
+<text x="144.00" y="110.00" font-size="2.4" text-anchor="start" class="t" data-dim="P10.width" data-value="95">95</text>
+<text x="158.00" y="110.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="113.40" font-size="1.9" text-anchor="start" class="t">on edge on the skid, outside the posts; runs 80 mm past the end frames</text>
+<text x="22.00" y="118.00" font-size="2.4" text-anchor="start" class="t">P11</text>
+<text x="34.00" y="118.00" font-size="2.4" text-anchor="start" class="t">Mid rail</text>
+<text x="94.00" y="118.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="118.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="118.00" font-size="2.4" text-anchor="start" class="t" data-dim="P11.length" data-value="4460">4460</text>
+<text x="144.00" y="118.00" font-size="2.4" text-anchor="start" class="t" data-dim="P11.width" data-value="95">95</text>
+<text x="158.00" y="118.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="121.40" font-size="1.9" text-anchor="start" class="t">on edge on the outer face of the posts</text>
+<text x="22.00" y="126.00" font-size="2.4" text-anchor="start" class="t">P12</text>
+<text x="34.00" y="126.00" font-size="2.4" text-anchor="start" class="t">Eave rail</text>
+<text x="94.00" y="126.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="126.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="126.00" font-size="2.4" text-anchor="start" class="t" data-dim="P12.length" data-value="4460">4460</text>
+<text x="144.00" y="126.00" font-size="2.4" text-anchor="start" class="t" data-dim="P12.width" data-value="95">95</text>
+<text x="158.00" y="126.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="129.40" font-size="1.9" text-anchor="start" class="t">on edge under the rafters; carries the wall straps</text>
+<text x="22.00" y="134.00" font-size="2.4" text-anchor="start" class="t">P13</text>
+<text x="34.00" y="134.00" font-size="2.4" text-anchor="start" class="t">Centre stud, front wall</text>
+<text x="94.00" y="134.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="134.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="134.00" font-size="2.4" text-anchor="start" class="t" data-dim="P13.length" data-value="1684">1684</text>
+<text x="144.00" y="134.00" font-size="2.4" text-anchor="start" class="t" data-dim="P13.width" data-value="95">95</text>
+<text x="158.00" y="134.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="137.40" font-size="1.9" text-anchor="start" class="t">95 face in the wall; top cut to the slope</text>
+<text x="22.00" y="142.00" font-size="2.4" text-anchor="start" class="t">P14</text>
+<text x="34.00" y="142.00" font-size="2.4" text-anchor="start" class="t">Door stud, low side</text>
+<text x="94.00" y="142.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="142.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="142.00" font-size="2.4" text-anchor="start" class="t" data-dim="P14.length" data-value="1584">1584</text>
+<text x="144.00" y="142.00" font-size="2.4" text-anchor="start" class="t" data-dim="P14.width" data-value="95">95</text>
+<text x="158.00" y="142.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="145.40" font-size="1.9" text-anchor="start" class="t">top cut to the slope</text>
+<text x="22.00" y="150.00" font-size="2.4" text-anchor="start" class="t">P15</text>
+<text x="34.00" y="150.00" font-size="2.4" text-anchor="start" class="t">Door stud, high side</text>
+<text x="94.00" y="150.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="150.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="150.00" font-size="2.4" text-anchor="start" class="t" data-dim="P15.length" data-value="1785">1785</text>
+<text x="144.00" y="150.00" font-size="2.4" text-anchor="start" class="t" data-dim="P15.width" data-value="95">95</text>
+<text x="158.00" y="150.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="153.40" font-size="1.9" text-anchor="start" class="t">top cut to the slope</text>
+<text x="22.00" y="158.00" font-size="2.4" text-anchor="start" class="t">P16</text>
+<text x="34.00" y="158.00" font-size="2.4" text-anchor="start" class="t">Noggin, front wall</text>
+<text x="94.00" y="158.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="158.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="158.00" font-size="2.4" text-anchor="start" class="t" data-dim="P16.length" data-value="968">968</text>
+<text x="144.00" y="158.00" font-size="2.4" text-anchor="start" class="t" data-dim="P16.width" data-value="95">95</text>
+<text x="158.00" y="158.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="161.40" font-size="1.9" text-anchor="start" class="t">the plywood joint is on its centreline</text>
+<text x="22.00" y="166.00" font-size="2.4" text-anchor="start" class="t">P17</text>
+<text x="34.00" y="166.00" font-size="2.4" text-anchor="start" class="t">Noggin, rear wall</text>
+<text x="94.00" y="166.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="166.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="166.00" font-size="2.4" text-anchor="start" class="t" data-dim="P17.length" data-value="520">520</text>
+<text x="144.00" y="166.00" font-size="2.4" text-anchor="start" class="t" data-dim="P17.width" data-value="95">95</text>
+<text x="158.00" y="166.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="169.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="22.00" y="174.00" font-size="2.4" text-anchor="start" class="t">P18</text>
+<text x="34.00" y="174.00" font-size="2.4" text-anchor="start" class="t">Door head</text>
+<text x="94.00" y="174.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="118.00" y="174.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="174.00" font-size="2.4" text-anchor="start" class="t" data-dim="P18.length" data-value="800">800</text>
+<text x="144.00" y="174.00" font-size="2.4" text-anchor="start" class="t" data-dim="P18.width" data-value="95">95</text>
+<text x="158.00" y="174.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="34.00" y="177.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="22.00" y="182.00" font-size="2.4" text-anchor="start" class="t">P19</text>
+<text x="34.00" y="182.00" font-size="2.4" text-anchor="start" class="t">Front lower panel, pop-hole side</text>
+<text x="94.00" y="182.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="182.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="182.00" font-size="2.4" text-anchor="start" class="t" data-dim="P19.length" data-value="1110">1110</text>
+<text x="144.00" y="182.00" font-size="2.4" text-anchor="start" class="t" data-dim="P19.width" data-value="1185">1185</text>
+<text x="158.00" y="182.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="185.40" font-size="1.9" text-anchor="start" class="t">pop hole 450 x 450 cut from the bottom edge</text>
+<text x="22.00" y="190.00" font-size="2.4" text-anchor="start" class="t">P20</text>
+<text x="34.00" y="190.00" font-size="2.4" text-anchor="start" class="t">Front lower panel, high side</text>
+<text x="94.00" y="190.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="190.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="190.00" font-size="2.4" text-anchor="start" class="t" data-dim="P20.length" data-value="1110">1110</text>
+<text x="144.00" y="190.00" font-size="2.4" text-anchor="start" class="t" data-dim="P20.width" data-value="1185">1185</text>
+<text x="158.00" y="190.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="193.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="22.00" y="198.00" font-size="2.4" text-anchor="start" class="t">P21</text>
+<text x="34.00" y="198.00" font-size="2.4" text-anchor="start" class="t">Front upper panel, low side</text>
+<text x="94.00" y="198.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="198.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="198.00" font-size="2.4" text-anchor="start" class="t" data-dim="P21.length" data-value="1110">1110</text>
+<text x="144.00" y="198.00" font-size="2.4" text-anchor="start" class="t" data-dim="P21.width" data-value="400">400</text>
+<text x="158.00" y="198.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="201.40" font-size="1.9" text-anchor="start" class="t">top edge on the roof slope, under the end rafter</text>
+<text x="22.00" y="206.00" font-size="2.4" text-anchor="start" class="t">P22</text>
+<text x="34.00" y="206.00" font-size="2.4" text-anchor="start" class="t">Front upper panel, high side</text>
+<text x="94.00" y="206.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="206.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="206.00" font-size="2.4" text-anchor="start" class="t" data-dim="P22.length" data-value="1110">1110</text>
+<text x="144.00" y="206.00" font-size="2.4" text-anchor="start" class="t" data-dim="P22.width" data-value="650">650</text>
+<text x="158.00" y="206.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="209.40" font-size="1.9" text-anchor="start" class="t">top edge on the roof slope</text>
+<text x="22.00" y="214.00" font-size="2.4" text-anchor="start" class="t">P23</text>
+<text x="34.00" y="214.00" font-size="2.4" text-anchor="start" class="t">Rear lower panel</text>
+<text x="94.00" y="214.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="214.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="128.00" y="214.00" font-size="2.4" text-anchor="start" class="t" data-dim="P23.length" data-value="662">662</text>
+<text x="144.00" y="214.00" font-size="2.4" text-anchor="start" class="t" data-dim="P23.width" data-value="1185">1185</text>
+<text x="158.00" y="214.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="217.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="22.00" y="222.00" font-size="2.4" text-anchor="start" class="t">P24</text>
+<text x="34.00" y="222.00" font-size="2.4" text-anchor="start" class="t">Rear upper panel, low side</text>
+<text x="94.00" y="222.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="118.00" y="222.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="128.00" y="222.00" font-size="2.4" text-anchor="start" class="t" data-dim="P24.length" data-value="662">662</text>
+<text x="144.00" y="222.00" font-size="2.4" text-anchor="start" class="t" data-dim="P24.width" data-value="299">299</text>
+<text x="158.00" y="222.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="34.00" y="225.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="222.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Part</text>
+<text x="234.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Name</text>
+<text x="294.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Material</text>
+<text x="318.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Qty</text>
+<text x="328.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Length</text>
+<text x="344.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Width</text>
+<text x="358.00" y="32.00" font-size="2.6" text-anchor="start" class="t b">Thk</text>
+<line x1="222.00" y1="33.50" x2="417.00" y2="33.50" class="thin"/>
+<text x="222.00" y="38.00" font-size="2.4" text-anchor="start" class="t">P25</text>
+<text x="234.00" y="38.00" font-size="2.4" text-anchor="start" class="t">Rear upper panel, middle</text>
+<text x="294.00" y="38.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="38.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="328.00" y="38.00" font-size="2.4" text-anchor="start" class="t" data-dim="P25.length" data-value="895">895</text>
+<text x="344.00" y="38.00" font-size="2.4" text-anchor="start" class="t" data-dim="P25.width" data-value="501">501</text>
+<text x="358.00" y="38.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="41.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="222.00" y="46.00" font-size="2.4" text-anchor="start" class="t">P26</text>
+<text x="234.00" y="46.00" font-size="2.4" text-anchor="start" class="t">Rear upper panel, high side</text>
+<text x="294.00" y="46.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="46.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="328.00" y="46.00" font-size="2.4" text-anchor="start" class="t" data-dim="P26.length" data-value="662">662</text>
+<text x="344.00" y="46.00" font-size="2.4" text-anchor="start" class="t" data-dim="P26.width" data-value="650">650</text>
+<text x="358.00" y="46.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="49.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="222.00" y="54.00" font-size="2.4" text-anchor="start" class="t">P27</text>
+<text x="234.00" y="54.00" font-size="2.4" text-anchor="start" class="t">Door</text>
+<text x="294.00" y="54.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="54.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="328.00" y="54.00" font-size="2.4" text-anchor="start" class="t" data-dim="P27.length" data-value="895">895</text>
+<text x="344.00" y="54.00" font-size="2.4" text-anchor="start" class="t" data-dim="P27.width" data-value="1185">1185</text>
+<text x="358.00" y="54.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="57.40" font-size="1.9" text-anchor="start" class="t">lay-on, hinged on the low side; ledges outside</text>
+<text x="222.00" y="62.00" font-size="2.4" text-anchor="start" class="t">P28</text>
+<text x="234.00" y="62.00" font-size="2.4" text-anchor="start" class="t">Door ledge</text>
+<text x="294.00" y="62.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="318.00" y="62.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="328.00" y="62.00" font-size="2.4" text-anchor="start" class="t" data-dim="P28.length" data-value="855">855</text>
+<text x="344.00" y="62.00" font-size="2.4" text-anchor="start" class="t" data-dim="P28.width" data-value="95">95</text>
+<text x="358.00" y="62.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="234.00" y="65.40" font-size="1.9" text-anchor="start" class="t">flat on the door&#x27;s outer face</text>
+<text x="222.00" y="70.00" font-size="2.4" text-anchor="start" class="t">P29</text>
+<text x="234.00" y="70.00" font-size="2.4" text-anchor="start" class="t">Pop-hole door</text>
+<text x="294.00" y="70.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="70.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="328.00" y="70.00" font-size="2.4" text-anchor="start" class="t" data-dim="P29.length" data-value="570">570</text>
+<text x="344.00" y="70.00" font-size="2.4" text-anchor="start" class="t" data-dim="P29.width" data-value="570">570</text>
+<text x="358.00" y="70.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="73.40" font-size="1.9" text-anchor="start" class="t">slides up in the guides; cord to a cleat</text>
+<text x="222.00" y="78.00" font-size="2.4" text-anchor="start" class="t">P30</text>
+<text x="234.00" y="78.00" font-size="2.4" text-anchor="start" class="t">Pop-hole guide spacer</text>
+<text x="294.00" y="78.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="78.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="328.00" y="78.00" font-size="2.4" text-anchor="start" class="t" data-dim="P30.length" data-value="1160">1160</text>
+<text x="344.00" y="78.00" font-size="2.4" text-anchor="start" class="t" data-dim="P30.width" data-value="40">40</text>
+<text x="358.00" y="78.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="81.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="222.00" y="86.00" font-size="2.4" text-anchor="start" class="t">P31</text>
+<text x="234.00" y="86.00" font-size="2.4" text-anchor="start" class="t">Pop-hole guide cover</text>
+<text x="294.00" y="86.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="86.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="328.00" y="86.00" font-size="2.4" text-anchor="start" class="t" data-dim="P31.length" data-value="1160">1160</text>
+<text x="344.00" y="86.00" font-size="2.4" text-anchor="start" class="t" data-dim="P31.width" data-value="80">80</text>
+<text x="358.00" y="86.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="89.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="222.00" y="94.00" font-size="2.4" text-anchor="start" class="t">P32</text>
+<text x="234.00" y="94.00" font-size="2.4" text-anchor="start" class="t">Batten</text>
+<text x="294.00" y="94.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="318.00" y="94.00" font-size="2.4" text-anchor="start" class="t">8</text>
+<text x="328.00" y="94.00" font-size="2.4" text-anchor="start" class="t" data-dim="P32.length" data-value="4690">4690</text>
+<text x="344.00" y="94.00" font-size="2.4" text-anchor="start" class="t" data-dim="P32.width" data-value="95">95</text>
+<text x="358.00" y="94.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="234.00" y="97.40" font-size="1.9" text-anchor="start" class="t">flat on the rafters, 150 mm past the end rafters</text>
+<text x="222.00" y="102.00" font-size="2.4" text-anchor="start" class="t">P33</text>
+<text x="234.00" y="102.00" font-size="2.4" text-anchor="start" class="t">Roof sheet</text>
+<text x="294.00" y="102.00" font-size="2.4" text-anchor="start" class="t">steel sheet</text>
+<text x="318.00" y="102.00" font-size="2.4" text-anchor="start" class="t">5</text>
+<text x="328.00" y="102.00" font-size="2.4" text-anchor="start" class="t" data-dim="P33.length" data-value="3175">3175</text>
+<text x="344.00" y="102.00" font-size="2.4" text-anchor="start" class="t" data-dim="P33.width" data-value="1090">1090</text>
+<text x="358.00" y="102.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="234.00" y="105.40" font-size="1.9" text-anchor="start" class="t">trapezoidal steel, ribs down the slope, anti-condensation backing; last sheet trimmed to 330</text>
+<text x="222.00" y="110.00" font-size="2.4" text-anchor="start" class="t">P34</text>
+<text x="234.00" y="110.00" font-size="2.4" text-anchor="start" class="t">Wall sheet, high side</text>
+<text x="294.00" y="110.00" font-size="2.4" text-anchor="start" class="t">steel sheet</text>
+<text x="318.00" y="110.00" font-size="2.4" text-anchor="start" class="t">5</text>
+<text x="328.00" y="110.00" font-size="2.4" text-anchor="start" class="t" data-dim="P34.length" data-value="1805">1805</text>
+<text x="344.00" y="110.00" font-size="2.4" text-anchor="start" class="t" data-dim="P34.width" data-value="1090">1090</text>
+<text x="358.00" y="110.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="234.00" y="113.40" font-size="1.9" text-anchor="start" class="t">ribs vertical, on the rails</text>
+<text x="222.00" y="118.00" font-size="2.4" text-anchor="start" class="t">P35</text>
+<text x="234.00" y="118.00" font-size="2.4" text-anchor="start" class="t">Wall sheet, low side</text>
+<text x="294.00" y="118.00" font-size="2.4" text-anchor="start" class="t">steel sheet</text>
+<text x="318.00" y="118.00" font-size="2.4" text-anchor="start" class="t">5</text>
+<text x="328.00" y="118.00" font-size="2.4" text-anchor="start" class="t" data-dim="P35.length" data-value="1295">1295</text>
+<text x="344.00" y="118.00" font-size="2.4" text-anchor="start" class="t" data-dim="P35.width" data-value="1090">1090</text>
+<text x="358.00" y="118.00" font-size="2.4" text-anchor="start" class="t">1</text>
+<text x="234.00" y="121.40" font-size="1.9" text-anchor="start" class="t">ribs vertical; cut out for the nest units (CH-003)</text>
+<text x="222.00" y="126.00" font-size="2.4" text-anchor="start" class="t">P36</text>
+<text x="234.00" y="126.00" font-size="2.4" text-anchor="start" class="t">Perch ledger</text>
+<text x="294.00" y="126.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="318.00" y="126.00" font-size="2.4" text-anchor="start" class="t">2</text>
+<text x="328.00" y="126.00" font-size="2.4" text-anchor="start" class="t" data-dim="P36.length" data-value="1777">1777</text>
+<text x="344.00" y="126.00" font-size="2.4" text-anchor="start" class="t" data-dim="P36.width" data-value="95">95</text>
+<text x="358.00" y="126.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="234.00" y="129.40" font-size="1.9" text-anchor="start" class="t">on the inner face of the posts</text>
+<text x="222.00" y="134.00" font-size="2.4" text-anchor="start" class="t">P37</text>
+<text x="234.00" y="134.00" font-size="2.4" text-anchor="start" class="t">Perch</text>
+<text x="294.00" y="134.00" font-size="2.4" text-anchor="start" class="t">C24 45x95</text>
+<text x="318.00" y="134.00" font-size="2.4" text-anchor="start" class="t">5</text>
+<text x="328.00" y="134.00" font-size="2.4" text-anchor="start" class="t" data-dim="P37.length" data-value="2030">2030</text>
+<text x="344.00" y="134.00" font-size="2.4" text-anchor="start" class="t" data-dim="P37.width" data-value="95">95</text>
+<text x="358.00" y="134.00" font-size="2.4" text-anchor="start" class="t">45</text>
+<text x="234.00" y="137.40" font-size="1.9" text-anchor="start" class="t">on edge, top edges rounded to 10 mm radius; all at one height</text>
+<text x="222.00" y="142.00" font-size="2.4" text-anchor="start" class="t">P38</text>
+<text x="234.00" y="142.00" font-size="2.4" text-anchor="start" class="t">Nest back, lower</text>
+<text x="294.00" y="142.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="142.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="142.00" font-size="2.4" text-anchor="start" class="t" data-dim="P38.length" data-value="654">654</text>
+<text x="344.00" y="142.00" font-size="2.4" text-anchor="start" class="t" data-dim="P38.width" data-value="155">155</text>
+<text x="358.00" y="142.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="145.40" font-size="1.9" text-anchor="start" class="t">screwed to the bottom rail</text>
+<text x="222.00" y="150.00" font-size="2.4" text-anchor="start" class="t">P39</text>
+<text x="234.00" y="150.00" font-size="2.4" text-anchor="start" class="t">Nest back, upper</text>
+<text x="294.00" y="150.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="150.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="150.00" font-size="2.4" text-anchor="start" class="t" data-dim="P39.length" data-value="654">654</text>
+<text x="344.00" y="150.00" font-size="2.4" text-anchor="start" class="t" data-dim="P39.width" data-value="450">450</text>
+<text x="358.00" y="150.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="153.40" font-size="1.9" text-anchor="start" class="t">two entrances 250 x 250 from the bottom edge</text>
+<text x="222.00" y="158.00" font-size="2.4" text-anchor="start" class="t">P40</text>
+<text x="234.00" y="158.00" font-size="2.4" text-anchor="start" class="t">Nest floor</text>
+<text x="294.00" y="158.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="158.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="158.00" font-size="2.4" text-anchor="start" class="t" data-dim="P40.length" data-value="478">478</text>
+<text x="344.00" y="158.00" font-size="2.4" text-anchor="start" class="t" data-dim="P40.width" data-value="618">618</text>
+<text x="358.00" y="158.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="161.40" font-size="1.9" text-anchor="start" class="t">slopes 8 deg down to the egg channel; nest pad on top</text>
+<text x="222.00" y="166.00" font-size="2.4" text-anchor="start" class="t">P41</text>
+<text x="234.00" y="166.00" font-size="2.4" text-anchor="start" class="t">Nest end</text>
+<text x="294.00" y="166.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="166.00" font-size="2.4" text-anchor="start" class="t">8</text>
+<text x="328.00" y="166.00" font-size="2.4" text-anchor="start" class="t" data-dim="P41.length" data-value="496">496</text>
+<text x="344.00" y="166.00" font-size="2.4" text-anchor="start" class="t" data-dim="P41.width" data-value="538">538</text>
+<text x="358.00" y="166.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="169.40" font-size="1.9" text-anchor="start" class="t">six-sided, CH-004</text>
+<text x="222.00" y="174.00" font-size="2.4" text-anchor="start" class="t">P42</text>
+<text x="234.00" y="174.00" font-size="2.4" text-anchor="start" class="t">Nest partition</text>
+<text x="294.00" y="174.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="174.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="174.00" font-size="2.4" text-anchor="start" class="t" data-dim="P42.length" data-value="350">350</text>
+<text x="344.00" y="174.00" font-size="2.4" text-anchor="start" class="t" data-dim="P42.width" data-value="499">499</text>
+<text x="358.00" y="174.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="177.40" font-size="1.9" text-anchor="start" class="t">four-sided, CH-004</text>
+<text x="222.00" y="182.00" font-size="2.4" text-anchor="start" class="t">P43</text>
+<text x="234.00" y="182.00" font-size="2.4" text-anchor="start" class="t">Nest front</text>
+<text x="294.00" y="182.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="182.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="182.00" font-size="2.4" text-anchor="start" class="t" data-dim="P43.length" data-value="618">618</text>
+<text x="344.00" y="182.00" font-size="2.4" text-anchor="start" class="t" data-dim="P43.width" data-value="299">299</text>
+<text x="358.00" y="182.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="185.40" font-size="1.9" text-anchor="start" class="t">50 mm egg gap under it</text>
+<text x="222.00" y="190.00" font-size="2.4" text-anchor="start" class="t">P44</text>
+<text x="234.00" y="190.00" font-size="2.4" text-anchor="start" class="t">Egg channel lip</text>
+<text x="294.00" y="190.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="190.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="190.00" font-size="2.4" text-anchor="start" class="t" data-dim="P44.length" data-value="618">618</text>
+<text x="344.00" y="190.00" font-size="2.4" text-anchor="start" class="t" data-dim="P44.width" data-value="78">78</text>
+<text x="358.00" y="190.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="193.40" font-size="1.9" text-anchor="start" class="t"></text>
+<text x="222.00" y="198.00" font-size="2.4" text-anchor="start" class="t">P45</text>
+<text x="234.00" y="198.00" font-size="2.4" text-anchor="start" class="t">Egg channel cover</text>
+<text x="294.00" y="198.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="198.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="198.00" font-size="2.4" text-anchor="start" class="t" data-dim="P45.length" data-value="654">654</text>
+<text x="344.00" y="198.00" font-size="2.4" text-anchor="start" class="t" data-dim="P45.width" data-value="138">138</text>
+<text x="358.00" y="198.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="201.40" font-size="1.9" text-anchor="start" class="t">hinged on the nest front</text>
+<text x="222.00" y="206.00" font-size="2.4" text-anchor="start" class="t">P46</text>
+<text x="234.00" y="206.00" font-size="2.4" text-anchor="start" class="t">Nest lid</text>
+<text x="294.00" y="206.00" font-size="2.4" text-anchor="start" class="t">birch ply 18</text>
+<text x="318.00" y="206.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="206.00" font-size="2.4" text-anchor="start" class="t" data-dim="P46.length" data-value="674">674</text>
+<text x="344.00" y="206.00" font-size="2.4" text-anchor="start" class="t" data-dim="P46.width" data-value="437">437</text>
+<text x="358.00" y="206.00" font-size="2.4" text-anchor="start" class="t">18</text>
+<text x="234.00" y="209.40" font-size="1.9" text-anchor="start" class="t">hinged at the wall</text>
+<text x="222.00" y="214.00" font-size="2.4" text-anchor="start" class="t">P47</text>
+<text x="234.00" y="214.00" font-size="2.4" text-anchor="start" class="t">Tow and anchor plate</text>
+<text x="294.00" y="214.00" font-size="2.4" text-anchor="start" class="t">steel 60x8</text>
+<text x="318.00" y="214.00" font-size="2.4" text-anchor="start" class="t">4</text>
+<text x="328.00" y="214.00" font-size="2.4" text-anchor="start" class="t" data-dim="P47.length" data-value="310">310</text>
+<text x="344.00" y="214.00" font-size="2.4" text-anchor="start" class="t" data-dim="P47.width" data-value="60">60</text>
+<text x="358.00" y="214.00" font-size="2.4" text-anchor="start" class="t">8</text>
+<text x="234.00" y="217.40" font-size="1.9" text-anchor="start" class="t">galvanised flat bar; 2 holes 13 mm for M12, 1 hole 18 mm for a shackle</text>
+<text x="22.00" y="236.00" font-size="2.5" text-anchor="start" class="t">Lengths of timber parts are on the long edge; cut-list.csv gives the stock to allow for angled ends.</text>
+<text x="22.00" y="241.00" font-size="2.5" text-anchor="start" class="t">Plywood outlines with holes and notches: design/cad/plywood-parts.dxf. Shapes: CH-003 and CH-004.</text>
+</svg>

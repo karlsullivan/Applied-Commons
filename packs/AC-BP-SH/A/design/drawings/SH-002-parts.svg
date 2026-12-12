@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-002 Parts</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;900&quot;, &quot;P01.width&quot;: &quot;95&quot;, &quot;P02.length&quot;: &quot;580&quot;, &quot;P02.width&quot;: &quot;95&quot;, &quot;P03.length&quot;: &quot;197&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;441&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;610&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.length&quot;: &quot;280&quot;, &quot;P06.top&quot;: &quot;197&quot;, &quot;P06.width&quot;: &quot;200&quot;, &quot;P07.length&quot;: &quot;510&quot;, &quot;P07.width&quot;: &quot;450&quot;}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-002&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-002  Parts</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:5 on A3. Do not scale from a screen. Sheet 2 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="39.00" font-size="3.0" text-anchor="start" class="t b">P01 Beam: qty 2, C24 45 x 95, length 900</text>
+<rect x="30.00" y="42.00" width="180.00" height="19.00" class="timber"/>
+<line x1="30.00" y1="61.00" x2="30.00" y2="67.50" class="thin"/>
+<line x1="210.00" y1="61.00" x2="210.00" y2="67.50" class="thin"/>
+<line x1="30.00" y1="66.00" x2="210.00" y2="66.00" class="dim"/>
+<line x1="29.00" y1="67.00" x2="31.00" y2="65.00" class="dim"/>
+<line x1="209.00" y1="67.00" x2="211.00" y2="65.00" class="dim"/>
+<text x="120.00" y="65.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01.length" data-value="900">900</text>
+<line x1="210.00" y1="42.00" x2="215.50" y2="42.00" class="thin"/>
+<line x1="210.00" y1="61.00" x2="215.50" y2="61.00" class="thin"/>
+<line x1="214.00" y1="42.00" x2="214.00" y2="61.00" class="dim"/>
+<line x1="213.00" y1="43.00" x2="215.00" y2="41.00" class="dim"/>
+<line x1="213.00" y1="62.00" x2="215.00" y2="60.00" class="dim"/>
+<text x="213.00" y="51.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 213.00 51.50)" data-dim="P01.width" data-value="95">95</text>
+<text x="30.00" y="78.00" font-size="3.0" text-anchor="start" class="t b">P05 Stretcher: qty 2, C24 45 x 95, length 610</text>
+<rect x="30.00" y="81.00" width="122.00" height="19.00" class="timber"/>
+<line x1="30.00" y1="100.00" x2="30.00" y2="106.50" class="thin"/>
+<line x1="152.00" y1="100.00" x2="152.00" y2="106.50" class="thin"/>
+<line x1="30.00" y1="105.00" x2="152.00" y2="105.00" class="dim"/>
+<line x1="29.00" y1="106.00" x2="31.00" y2="104.00" class="dim"/>
+<line x1="151.00" y1="106.00" x2="153.00" y2="104.00" class="dim"/>
+<text x="91.00" y="104.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P05.length" data-value="610">610</text>
+<line x1="152.00" y1="81.00" x2="157.50" y2="81.00" class="thin"/>
+<line x1="152.00" y1="100.00" x2="157.50" y2="100.00" class="thin"/>
+<line x1="156.00" y1="81.00" x2="156.00" y2="100.00" class="dim"/>
+<line x1="155.00" y1="82.00" x2="157.00" y2="80.00" class="dim"/>
+<line x1="155.00" y1="101.00" x2="157.00" y2="99.00" class="dim"/>
+<text x="155.00" y="90.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 155.00 90.50)" data-dim="P05.width" data-value="95">95</text>
+<text x="30.00" y="117.00" font-size="3.0" text-anchor="start" class="t b">P02 Leg: qty 8, C24 45 x 95, 580 on each edge, ends parallel at 15 deg to square (606 mm of stock)</text>
+<polygon points="30.00,139.00 145.95,139.00 151.04,120.00 35.09,120.00" class="timber"/>
+<text x="88.00" y="130.50" font-size="2.6" text-anchor="middle" class="t">580 along each edge</text>
+<text x="30.00" y="156.00" font-size="3.0" text-anchor="start" class="t b">P03 Cleat: qty 4, C24 45 x 95, laid flat across the leg tops; 2 counterbored holes</text>
+<polygon points="30.00,168.00 69.34,168.00 69.34,159.00 30.00,159.00" class="timber"/>
+<line x1="30.00" y1="168.00" x2="30.00" y2="174.50" class="thin"/>
+<line x1="69.40" y1="168.00" x2="69.40" y2="174.50" class="thin"/>
+<line x1="30.00" y1="173.00" x2="69.40" y2="173.00" class="dim"/>
+<line x1="29.00" y1="174.00" x2="31.00" y2="172.00" class="dim"/>
+<line x1="68.40" y1="174.00" x2="70.40" y2="172.00" class="dim"/>
+<text x="49.70" y="172.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P03.length" data-value="197">197</text>
+<text x="30.00" y="185.00" font-size="3.0" text-anchor="start" class="t b">P04 Spreader: qty 4, C24 45 x 95, ends at 15 degrees, opposite ways; length on the long (bottom) edge</text>
+<polygon points="30.00,207.00 118.11,207.00 113.02,188.00 35.09,188.00" class="timber"/>
+<line x1="30.00" y1="207.00" x2="30.00" y2="213.50" class="thin"/>
+<line x1="118.20" y1="207.00" x2="118.20" y2="213.50" class="thin"/>
+<line x1="30.00" y1="212.00" x2="118.20" y2="212.00" class="dim"/>
+<line x1="29.00" y1="213.00" x2="31.00" y2="211.00" class="dim"/>
+<line x1="117.20" y1="213.00" x2="119.20" y2="211.00" class="dim"/>
+<text x="74.10" y="211.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.length" data-value="441">441</text>
+<circle cx="104.52" cy="193.00" r="1.00" class="hole"/>
+<circle cx="106.93" cy="202.00" r="1.00" class="hole"/>
+<circle cx="43.59" cy="193.00" r="1.00" class="hole"/>
+<circle cx="41.17" cy="202.00" r="1.00" class="hole"/>
+<text x="124.20" y="194.00" font-size="2.4" text-anchor="start" class="t">4 holes, 10 mm counterbore 10 deep on the inner face</text>
+<text x="240.00" y="40.00" font-size="3.0" text-anchor="start" class="t b">P06 Gusset: qty 4, birch plywood 18</text>
+<polygon points="287.65,50.00 287.65,59.00 295.95,90.00 240.00,90.00 248.31,59.00 248.31,50.00" class="ply"/>
+<circle cx="253.31" cy="54.50" r="1.00" class="hole"/>
+<circle cx="282.65" cy="54.50" r="1.00" class="hole"/>
+<circle cx="279.42" cy="65.00" r="1.00" class="hole"/>
+<circle cx="282.10" cy="75.00" r="1.00" class="hole"/>
+<circle cx="284.78" cy="85.00" r="1.00" class="hole"/>
+<circle cx="256.53" cy="65.00" r="1.00" class="hole"/>
+<circle cx="253.85" cy="75.00" r="1.00" class="hole"/>
+<circle cx="251.17" cy="85.00" r="1.00" class="hole"/>
+<line x1="240.00" y1="90.00" x2="240.00" y2="96.50" class="thin"/>
+<line x1="296.00" y1="90.00" x2="296.00" y2="96.50" class="thin"/>
+<line x1="240.00" y1="95.00" x2="296.00" y2="95.00" class="dim"/>
+<line x1="239.00" y1="96.00" x2="241.00" y2="94.00" class="dim"/>
+<line x1="295.00" y1="96.00" x2="297.00" y2="94.00" class="dim"/>
+<text x="268.00" y="94.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P06.length" data-value="280">280</text>
+<line x1="296.00" y1="50.00" x2="301.50" y2="50.00" class="thin"/>
+<line x1="296.00" y1="90.00" x2="301.50" y2="90.00" class="thin"/>
+<line x1="300.00" y1="50.00" x2="300.00" y2="90.00" class="dim"/>
+<line x1="299.00" y1="51.00" x2="301.00" y2="49.00" class="dim"/>
+<line x1="299.00" y1="91.00" x2="301.00" y2="89.00" class="dim"/>
+<text x="299.00" y="70.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 299.00 70.00)" data-dim="P06.width" data-value="200">200</text>
+<line x1="248.30" y1="50.00" x2="248.30" y2="44.50" class="thin"/>
+<line x1="287.70" y1="50.00" x2="287.70" y2="44.50" class="thin"/>
+<line x1="248.30" y1="46.00" x2="287.70" y2="46.00" class="dim"/>
+<line x1="247.30" y1="47.00" x2="249.30" y2="45.00" class="dim"/>
+<line x1="286.70" y1="47.00" x2="288.70" y2="45.00" class="dim"/>
+<text x="268.00" y="45.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P06.top" data-value="197">197</text>
+<text x="240.00" y="104.00" font-size="2.4" text-anchor="start" class="t">8 holes: 2 into the cleat, 3 into each leg on its centreline.</text>
+<text x="240.00" y="117.00" font-size="3.0" text-anchor="start" class="t b">P07 Web: qty 2, birch plywood 18 (drawn 1:6.7)</text>
+<rect x="240.00" y="120.00" width="76.50" height="67.50" class="ply"/>
+<circle cx="244.50" cy="123.38" r="0.80" class="hole"/>
+<circle cx="244.50" cy="180.38" r="0.80" class="hole"/>
+<circle cx="267.00" cy="123.38" r="0.80" class="hole"/>
+<circle cx="267.00" cy="180.38" r="0.80" class="hole"/>
+<circle cx="289.50" cy="123.38" r="0.80" class="hole"/>
+<circle cx="289.50" cy="180.38" r="0.80" class="hole"/>
+<circle cx="312.00" cy="123.38" r="0.80" class="hole"/>
+<circle cx="312.00" cy="180.38" r="0.80" class="hole"/>
+<line x1="240.00" y1="187.50" x2="240.00" y2="194.00" class="thin"/>
+<line x1="316.50" y1="187.50" x2="316.50" y2="194.00" class="thin"/>
+<line x1="240.00" y1="192.50" x2="316.50" y2="192.50" class="dim"/>
+<line x1="239.00" y1="193.50" x2="241.00" y2="191.50" class="dim"/>
+<line x1="315.50" y1="193.50" x2="317.50" y2="191.50" class="dim"/>
+<text x="278.25" y="191.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P07.length" data-value="510">510</text>
+<line x1="316.50" y1="120.00" x2="322.00" y2="120.00" class="thin"/>
+<line x1="316.50" y1="187.50" x2="322.00" y2="187.50" class="thin"/>
+<line x1="320.50" y1="120.00" x2="320.50" y2="187.50" class="dim"/>
+<line x1="319.50" y1="121.00" x2="321.50" y2="119.00" class="dim"/>
+<line x1="319.50" y1="188.50" x2="321.50" y2="186.50" class="dim"/>
+<text x="319.50" y="153.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 319.50 153.75)" data-dim="P07.width" data-value="450">450</text>
+<text x="240.00" y="199.50" font-size="2.4" text-anchor="start" class="t">2 rows of 4 holes, 22.5 mm and 402.5 mm below the top edge.</text>
+<text x="30.00" y="262.00" font-size="2.6" text-anchor="start" class="t">Hole positions for marking or CNC: design/cad/plywood-parts.dxf.</text>
+</svg>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="canonical" href="https://karlsullivan.github.io/Applied-Commons/packs/AC-BP-SH/A/pack.html"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</title><style>body{font-family:DejaVu Sans,Arial,sans-serif;max-width:1100px;margin:auto;padding:1em;color:#111;line-height:1.45}.banner{background:#c00000;color:#fff;padding:.7em 1em;font-weight:bold}table{border-collapse:collapse;margin:.6em 0;font-size:.85em}td,th{border:1px solid #999;padding:.25em .4em;vertical-align:top}th{background:#eee}figure{margin:1em 0}figure svg{width:100%;height:auto;border:1px solid #ccc}code{background:#f2f2f2;padding:0 .2em}section{border-top:2px solid #333;margin-top:2em}@media print{.banner{color:#c00000;background:none;border:2px solid #c00000}section{page-break-before:always}}</style></head><body>
+<div class="banner" role="alert">DRAFT, NOT BUILD-READY: independent review and physical tests are outstanding. See the review and release status below.</div>
+<nav><a href="#summary">Summary</a> | <a href="#drawings">Drawings</a> | <a href="#basis">Design basis</a> | <a href="#materials">Materials</a> | <a href="#assembly">Assembly</a> | <a href="#calc">Calculations</a> | <a href="#risk">Risk</a> | <a href="#review">Review</a> | <a href="#commissioning">Commissioning</a> | <a href="#operation">Operation</a> | <a href="#maintenance">Maintenance</a> | <a href="#economics">Economics</a> | <a href="#sources">Sources</a></nav>
+<section id="summary"><h2>AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</h2>
+<p><strong>Status: DRAFT, NOT BUILD-READY.</strong> The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in <code>manifest.json</code> under <code>status.blockers</code>.</p>
+<p>A pair of sawhorses for timber preparation: holding stock for marking out, crosscutting and ripping, breaking down plywood sheets, and holding assemblies too big for the bench. Each is a 900 mm beam, 700 mm high, on two splayed end frames. The beam is the wearing part: saw into it, and replace it when it is worn. It is the second item in the proving ground's workshop stage, after the workbench (AC-BP-WB), and is built from the same timber, plywood and screws.</p>
+<table><thead><tr><th>Size (each)</th><th>beam 900 mm long, top 700 mm above the floor; feet 497 mm apart across the beam</th></tr></thead><tbody><tr><td>Duty (each)</td><td>150 kg spread along the beam; 100 kg at mid-beam (a person kneeling on stock); 200 N along and 150 N across at the top</td></tr><tr><td>Mass</td><td>about 13 kg each</td></tr><tr><td>Materials (pair)</td><td>3 lengths of 45 x 95 C24 at 3600 mm; part of 1 plywood sheet 1525 x 1525 x 18; 48 screws 5 x 45, 24 screws 5 x 70, 4 screws 6 x 100; no glue</td></tr><tr><td>Cost (pair)</td><td>Total 138.05 EUR (Estonia, retail, prices checked 2026-12-10).</td></tr><tr><td>Saw safety</td><td>no steel in the top 45 mm of the beam: a blade that cuts into it does not reach a screw</td></tr><tr><td>Stability</td><td>45 kg on the end of the beam tips the empty sawhorse; pushed across the top, it tips at about 45 N empty</td></tr><tr><td>Calculations</td><td>all strength, stiffness and stability checks pass (largest utilisation 0.82); see engineering/calculations/results.md</td></tr></tbody></table>
+<h3>Contents</h3>
+<ul><li><code>pack.html</code>: everything below in one file that opens offline.</li><li><code>design-basis.md</code>: use, duty, assumptions, limits, acceptance criteria.</li><li><code>design/parameters.json</code>: the controlled dimensions. All derived files come from it.</li><li><code>design/drawings/</code>: SH-001 general arrangement, SH-002 parts, SH-003 joints and fixings, SH-004 cutting plans (SVG, A3).</li><li><code>design/cad/</code>: <code>sawhorse.scad</code> (OpenSCAD), <code>sawhorse.stl</code> (3D model of one sawhorse), <code>plywood-parts.dxf</code> (gusset and web outlines and holes).</li><li><code>materials/</code>: <code>bom.csv</code>, <code>cut-list.csv</code>, <code>stock-plan.csv</code>, <code>prices.csv</code> (dated sources), <code>tools.csv</code>, <code>procurement.md</code>.</li><li><code>construction/instructions.md</code> with step figures.</li><li><code>engineering/</code>: <code>calculations/</code> (<code>calc.py</code>, results), <code>risk-assessment.md</code>, <code>review.md</code>.</li><li><code>commissioning/</code>: <code>acceptance-tests.md</code> and <code>test-record.csv</code>.</li><li><code>operation/</code>: operating guide and maintenance.</li><li><code>economics/</code>, <code>evidence/</code>, <code>sources/</code>, <code>ATTRIBUTION.md</code>, <code>CHANGELOG.md</code>, <code>LICENSE.md</code>.</li><li><code>tools/</code>: <code>build.py</code> regenerates every derived file; <code>check.py</code> runs the deterministic checks; <code>test_pack.py</code> proves the checks catch what they are meant to catch.</li></ul>
+<h3>Changing a dimension</h3>
+<p>Edit <code>design/parameters.json</code>, then run <code>python3 tools/build.py</code> and <code>python3 tools/check.py</code>. The drawings, cut list, stock plan, BOM, CAD, calculations, instructions and tests change together. A hand edit to any derived file fails the check.</p></section>
+<section id="drawings"><h1>Drawings</h1><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-001 General arrangement</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;beam_length&quot;: &quot;900&quot;, &quot;beam_overhang&quot;: &quot;100&quot;, &quot;cleat_length&quot;: &quot;197&quot;, &quot;foot_spread&quot;: &quot;497&quot;, &quot;height&quot;: &quot;700&quot;, &quot;splay_deg&quot;: &quot;15&quot;, &quot;spreader_top&quot;: &quot;200&quot;, &quot;web_length&quot;: &quot;510&quot;}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-001&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-001  General arrangement</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10 (isometric not to scale) on A3. Do not scale from a screen. Sheet 1 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">SIDE VIEW</text>
+<polygon points="54.50,100.00 105.50,100.00 105.50,55.00 54.50,55.00" class="ply"/>
+<polygon points="45.00,120.00 49.50,120.00 49.50,64.00 45.00,64.00" class="timber"/>
+<polygon points="110.50,120.00 115.00,120.00 115.00,64.00 110.50,64.00" class="timber"/>
+<polygon points="35.00,59.50 125.00,59.50 125.00,50.00 35.00,50.00" class="timber"/>
+<polygon points="49.50,100.00 110.50,100.00 110.50,90.50 49.50,90.50" class="timber"/>
+<polygon points="45.00,64.00 54.50,64.00 54.50,59.50 45.00,59.50" class="timber"/>
+<polygon points="105.50,64.00 115.00,64.00 115.00,59.50 105.50,59.50" class="timber"/>
+<polygon points="43.20,79.50 45.00,79.50 45.00,59.50 43.20,59.50" class="ply"/>
+<polygon points="115.00,79.50 116.80,79.50 116.80,59.50 115.00,59.50" class="ply"/>
+<polygon points="49.50,109.50 54.00,109.50 54.00,100.00 49.50,100.00" class="timber"/>
+<polygon points="106.00,109.50 110.50,109.50 110.50,100.00 106.00,100.00" class="timber"/>
+<polygon points="45.00,120.00 49.50,120.00 49.50,64.00 45.00,64.00" class="timber"/>
+<polygon points="110.50,120.00 115.00,120.00 115.00,64.00 110.50,64.00" class="timber"/>
+<line x1="32.00" y1="120.00" x2="128.00" y2="120.00" class="thin"/>
+<line x1="35.00" y1="120.00" x2="35.00" y2="129.50" class="thin"/>
+<line x1="125.00" y1="120.00" x2="125.00" y2="129.50" class="thin"/>
+<line x1="35.00" y1="128.00" x2="125.00" y2="128.00" class="dim"/>
+<line x1="34.00" y1="129.00" x2="36.00" y2="127.00" class="dim"/>
+<line x1="124.00" y1="129.00" x2="126.00" y2="127.00" class="dim"/>
+<text x="80.00" y="127.00" font-size="2.5" text-anchor="middle" class="t" data-dim="beam_length" data-value="900">900</text>
+<line x1="35.00" y1="50.00" x2="35.00" y2="43.50" class="thin"/>
+<line x1="45.00" y1="50.00" x2="45.00" y2="43.50" class="thin"/>
+<line x1="35.00" y1="45.00" x2="45.00" y2="45.00" class="dim"/>
+<line x1="34.00" y1="46.00" x2="36.00" y2="44.00" class="dim"/>
+<line x1="44.00" y1="46.00" x2="46.00" y2="44.00" class="dim"/>
+<text x="40.00" y="44.00" font-size="2.5" text-anchor="middle" class="t" data-dim="beam_overhang" data-value="100">100</text>
+<line x1="35.00" y1="50.00" x2="27.50" y2="50.00" class="thin"/>
+<line x1="35.00" y1="120.00" x2="27.50" y2="120.00" class="thin"/>
+<line x1="29.00" y1="50.00" x2="29.00" y2="120.00" class="dim"/>
+<line x1="28.00" y1="51.00" x2="30.00" y2="49.00" class="dim"/>
+<line x1="28.00" y1="121.00" x2="30.00" y2="119.00" class="dim"/>
+<text x="28.00" y="85.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 28.00 85.00)" data-dim="height" data-value="700">700</text>
+<line x1="125.00" y1="100.00" x2="132.50" y2="100.00" class="thin"/>
+<line x1="125.00" y1="120.00" x2="132.50" y2="120.00" class="thin"/>
+<line x1="131.00" y1="100.00" x2="131.00" y2="120.00" class="dim"/>
+<line x1="130.00" y1="101.00" x2="132.00" y2="99.00" class="dim"/>
+<line x1="130.00" y1="121.00" x2="132.00" y2="119.00" class="dim"/>
+<text x="130.00" y="110.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 130.00 110.00)" data-dim="spreader_top" data-value="200">200</text>
+<line x1="54.50" y1="55.00" x2="54.50" y2="43.50" class="thin"/>
+<line x1="105.50" y1="55.00" x2="105.50" y2="43.50" class="thin"/>
+<line x1="54.50" y1="45.00" x2="105.50" y2="45.00" class="dim"/>
+<line x1="53.50" y1="46.00" x2="55.50" y2="44.00" class="dim"/>
+<line x1="104.50" y1="46.00" x2="106.50" y2="44.00" class="dim"/>
+<text x="80.00" y="44.00" font-size="2.5" text-anchor="middle" class="t" data-dim="web_length" data-value="510">510</text>
+<text x="155.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">END VIEW</text>
+<polygon points="189.68,59.50 189.68,64.00 193.83,79.50 165.85,79.50 170.01,64.00 170.01,59.50" class="ply"/>
+<polygon points="179.84,64.00 189.68,64.00 204.68,120.00 194.85,120.00" class="timber"/>
+<polygon points="164.84,120.00 155.00,120.00 170.01,64.00 179.84,64.00" class="timber"/>
+<polygon points="157.81,109.50 201.87,109.50 199.32,100.00 160.36,100.00" class="timber"/>
+<polygon points="170.01,64.00 189.68,64.00 189.68,59.50 170.01,59.50" class="timber"/>
+<polygon points="182.09,100.00 183.89,100.00 183.89,55.00 182.09,55.00" class="ply"/>
+<polygon points="157.81,109.50 201.87,109.50 199.32,100.00 160.36,100.00" class="timber"/>
+<polygon points="177.59,100.00 182.09,100.00 182.09,90.50 177.59,90.50" class="timber"/>
+<polygon points="179.84,64.00 189.68,64.00 204.68,120.00 194.85,120.00" class="timber"/>
+<polygon points="164.84,120.00 155.00,120.00 170.01,64.00 179.84,64.00" class="timber"/>
+<polygon points="170.01,64.00 189.68,64.00 189.68,59.50 170.01,59.50" class="timber"/>
+<polygon points="189.68,59.50 189.68,64.00 193.83,79.50 165.85,79.50 170.01,64.00 170.01,59.50" class="ply"/>
+<polygon points="177.59,59.50 182.09,59.50 182.09,50.00 177.59,50.00" class="timber"/>
+<line x1="152.00" y1="120.00" x2="207.68" y2="120.00" class="thin"/>
+<line x1="155.00" y1="120.00" x2="155.00" y2="129.50" class="thin"/>
+<line x1="204.68" y1="120.00" x2="204.68" y2="129.50" class="thin"/>
+<line x1="155.00" y1="128.00" x2="204.68" y2="128.00" class="dim"/>
+<line x1="154.00" y1="129.00" x2="156.00" y2="127.00" class="dim"/>
+<line x1="203.68" y1="129.00" x2="205.68" y2="127.00" class="dim"/>
+<text x="179.84" y="127.00" font-size="2.5" text-anchor="middle" class="t" data-dim="foot_spread" data-value="497">497</text>
+<line x1="170.01" y1="59.50" x2="170.01" y2="46.00" class="thin"/>
+<line x1="189.68" y1="59.50" x2="189.68" y2="46.00" class="thin"/>
+<line x1="170.01" y1="47.50" x2="189.68" y2="47.50" class="dim"/>
+<line x1="169.01" y1="48.50" x2="171.01" y2="46.50" class="dim"/>
+<line x1="188.68" y1="48.50" x2="190.68" y2="46.50" class="dim"/>
+<text x="179.84" y="46.50" font-size="2.5" text-anchor="middle" class="t" data-dim="cleat_length" data-value="197">197</text>
+<text x="208.68" y="92.00" font-size="2.6" text-anchor="start" class="t">splay 15 deg</text>
+<text x="30.00" y="138.00" font-size="3.0" text-anchor="start" class="t b">PLAN</text>
+<polygon points="49.50,188.87 54.00,188.87 54.00,144.81 49.50,144.81" class="timber"/>
+<polygon points="106.00,188.87 110.50,188.87 110.50,144.81 106.00,144.81" class="timber"/>
+<polygon points="49.50,169.09 110.50,169.09 110.50,164.59 49.50,164.59" class="timber"/>
+<polygon points="45.00,166.84 49.50,166.84 49.50,142.00 45.00,142.00" class="timber"/>
+<polygon points="45.00,191.68 49.50,191.68 49.50,166.84 45.00,166.84" class="timber"/>
+<polygon points="110.50,166.84 115.00,166.84 115.00,142.00 110.50,142.00" class="timber"/>
+<polygon points="110.50,191.68 115.00,191.68 115.00,166.84 110.50,166.84" class="timber"/>
+<polygon points="45.00,176.68 54.50,176.68 54.50,157.01 45.00,157.01" class="timber"/>
+<polygon points="105.50,176.68 115.00,176.68 115.00,157.01 105.50,157.01" class="timber"/>
+<polygon points="43.20,180.83 45.00,180.83 45.00,152.85 43.20,152.85" class="ply"/>
+<polygon points="115.00,180.83 116.80,180.83 116.80,152.85 115.00,152.85" class="ply"/>
+<polygon points="54.50,164.59 105.50,164.59 105.50,162.79 54.50,162.79" class="ply"/>
+<polygon points="35.00,169.09 125.00,169.09 125.00,164.59 35.00,164.59" class="timber"/>
+<text x="230.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">ISOMETRIC</text>
+<polygon points="334.40,53.53 334.40,57.54 331.20,69.49 352.77,81.95 349.57,66.30 349.57,62.29" class="part" style="fill:#c0b59d"/>
+<polygon points="352.77,81.95 354.16,81.15 350.96,65.50 349.57,66.30" class="part" style="fill:#ddd1b5"/>
+<polygon points="349.57,66.30 350.96,65.50 350.96,61.49 349.57,62.29" class="part" style="fill:#d0c5ab"/>
+<polygon points="349.57,62.29 350.96,61.49 335.79,52.73 334.40,53.53" class="part" style="fill:#e0d4b7"/>
+<polygon points="338.52,63.92 330.93,59.54 319.36,102.72 326.95,107.10" class="part" style="fill:#c6bfb0"/>
+<polygon points="338.52,63.92 341.99,61.92 334.40,57.54 330.93,59.54" class="part" style="fill:#e7dfcd"/>
+<polygon points="326.95,107.10 330.42,105.10 341.99,61.92 338.52,63.92" class="part" style="fill:#c8c1b1"/>
+<polygon points="350.09,120.46 357.67,124.84 346.10,68.30 338.52,63.92" class="part" style="fill:#c6bfb0"/>
+<polygon points="357.67,124.84 361.14,122.84 349.57,66.30 346.10,68.30" class="part" style="fill:#e4dcca"/>
+<polygon points="346.10,68.30 349.57,66.30 341.99,61.92 338.52,63.92" class="part" style="fill:#e7dfcd"/>
+<polygon points="350.07,106.65 320.03,89.31 318.06,96.63 352.03,116.24" class="part" style="fill:#c6bfb0"/>
+<polygon points="350.07,106.65 353.54,104.65 323.50,87.30 320.03,89.31" class="part" style="fill:#e7dfcd"/>
+<polygon points="352.03,116.24 355.50,114.24 353.54,104.65 350.07,106.65" class="part" style="fill:#e4dcca"/>
+<polygon points="342.25,66.52 327.08,57.76 327.08,61.77 342.25,70.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="342.25,66.52 349.57,62.29 334.40,53.53 327.08,57.76" class="part" style="fill:#e7dfcd"/>
+<polygon points="342.25,70.53 349.57,66.30 349.57,62.29 342.25,66.52" class="part" style="fill:#d7d0bf"/>
+<polygon points="293.60,119.90 332.93,97.20 332.93,57.13 293.60,79.84" class="part" style="fill:#d0c5ab"/>
+<polygon points="332.93,57.13 331.54,56.33 292.21,79.04 293.60,79.84" class="part" style="fill:#e0d4b7"/>
+<polygon points="293.60,79.84 292.21,79.04 292.21,119.10 293.60,119.90" class="part" style="fill:#c0b59d"/>
+<polygon points="306.50,131.80 276.46,114.46 274.50,121.78 308.47,141.40" class="part" style="fill:#c6bfb0"/>
+<polygon points="306.50,131.80 309.97,129.80 279.93,112.45 276.46,114.46" class="part" style="fill:#e7dfcd"/>
+<polygon points="308.47,141.40 311.94,139.39 309.97,129.80 306.50,131.80" class="part" style="fill:#e4dcca"/>
+<polygon points="293.22,124.13 340.25,96.98 340.25,88.52 293.22,115.67" class="part" style="fill:#d7d0bf"/>
+<polygon points="340.25,88.52 336.78,86.51 289.75,113.67 293.22,115.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="293.22,115.67 289.75,113.67 289.75,122.13 293.22,124.13" class="part" style="fill:#c6bfb0"/>
+<polygon points="288.01,93.08 280.43,88.70 268.86,131.88 276.44,136.26" class="part" style="fill:#c6bfb0"/>
+<polygon points="288.01,93.08 291.48,91.08 283.90,86.70 280.43,88.70" class="part" style="fill:#e7dfcd"/>
+<polygon points="276.44,136.26 279.91,134.26 291.48,91.08 288.01,93.08" class="part" style="fill:#c8c1b1"/>
+<polygon points="299.58,149.62 307.17,154.00 295.60,97.46 288.01,93.08" class="part" style="fill:#c6bfb0"/>
+<polygon points="307.17,154.00 310.64,152.00 299.07,95.46 295.60,97.46" class="part" style="fill:#e4dcca"/>
+<polygon points="295.60,97.46 299.07,95.46 291.48,91.08 288.01,93.08" class="part" style="fill:#e7dfcd"/>
+<polygon points="295.60,93.45 280.43,84.70 280.43,88.70 295.60,97.46" class="part" style="fill:#c6bfb0"/>
+<polygon points="295.60,93.45 302.92,89.22 287.75,80.47 280.43,84.70" class="part" style="fill:#e7dfcd"/>
+<polygon points="295.60,97.46 302.92,93.23 302.92,89.22 295.60,93.45" class="part" style="fill:#d7d0bf"/>
+<polygon points="279.04,85.50 279.04,89.50 275.84,101.46 297.41,113.91 294.21,98.26 294.21,94.25" class="part" style="fill:#c0b59d"/>
+<polygon points="297.41,113.91 298.80,113.11 295.60,97.46 294.21,98.26" class="part" style="fill:#ddd1b5"/>
+<polygon points="294.21,98.26 295.60,97.46 295.60,93.45 294.21,94.25" class="part" style="fill:#d0c5ab"/>
+<polygon points="294.21,94.25 295.60,93.45 280.43,84.70 279.04,85.50" class="part" style="fill:#e0d4b7"/>
+<polygon points="282.04,94.53 351.43,54.46 351.43,46.00 282.04,86.07" class="part" style="fill:#d7d0bf"/>
+<polygon points="351.43,46.00 347.96,44.00 278.57,84.07 282.04,86.07" class="part" style="fill:#e7dfcd"/>
+<polygon points="282.04,86.07 278.57,84.07 278.57,92.52 282.04,94.53" class="part" style="fill:#c6bfb0"/>
+<text x="240.00" y="170.00" font-size="3.0" text-anchor="start" class="t b">PARTS FOR ONE SAWHORSE (the pack makes 2)</text>
+<text x="240.00" y="176.00" font-size="2.6" text-anchor="start" class="t">P01  Beam  x1  900 x 95 x 45</text>
+<text x="240.00" y="181.00" font-size="2.6" text-anchor="start" class="t">P02  Leg  x4  580 x 95 x 45</text>
+<text x="240.00" y="186.00" font-size="2.6" text-anchor="start" class="t">P03  Cleat  x2  197 x 95 x 45</text>
+<text x="240.00" y="191.00" font-size="2.6" text-anchor="start" class="t">P04  Spreader  x2  441 x 95 x 45</text>
+<text x="240.00" y="196.00" font-size="2.6" text-anchor="start" class="t">P05  Stretcher  x1  610 x 95 x 45</text>
+<text x="240.00" y="201.00" font-size="2.6" text-anchor="start" class="t">P06  Gusset  x2  280 x 200 x 18</text>
+<text x="240.00" y="206.00" font-size="2.6" text-anchor="start" class="t">P07  Web  x1  510 x 450 x 18</text>
+<text x="240.00" y="214.00" font-size="2.6" text-anchor="start" class="t">Mass about 13 kg each. Fixings: SH-003. Cutting: SH-004.</text>
+</svg>
+<figcaption>design/drawings/SH-001-general-arrangement.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-002 Parts</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;900&quot;, &quot;P01.width&quot;: &quot;95&quot;, &quot;P02.length&quot;: &quot;580&quot;, &quot;P02.width&quot;: &quot;95&quot;, &quot;P03.length&quot;: &quot;197&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;441&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;610&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.length&quot;: &quot;280&quot;, &quot;P06.top&quot;: &quot;197&quot;, &quot;P06.width&quot;: &quot;200&quot;, &quot;P07.length&quot;: &quot;510&quot;, &quot;P07.width&quot;: &quot;450&quot;}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-002&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-002  Parts</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:5 on A3. Do not scale from a screen. Sheet 2 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="39.00" font-size="3.0" text-anchor="start" class="t b">P01 Beam: qty 2, C24 45 x 95, length 900</text>
+<rect x="30.00" y="42.00" width="180.00" height="19.00" class="timber"/>
+<line x1="30.00" y1="61.00" x2="30.00" y2="67.50" class="thin"/>
+<line x1="210.00" y1="61.00" x2="210.00" y2="67.50" class="thin"/>
+<line x1="30.00" y1="66.00" x2="210.00" y2="66.00" class="dim"/>
+<line x1="29.00" y1="67.00" x2="31.00" y2="65.00" class="dim"/>
+<line x1="209.00" y1="67.00" x2="211.00" y2="65.00" class="dim"/>
+<text x="120.00" y="65.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01.length" data-value="900">900</text>
+<line x1="210.00" y1="42.00" x2="215.50" y2="42.00" class="thin"/>
+<line x1="210.00" y1="61.00" x2="215.50" y2="61.00" class="thin"/>
+<line x1="214.00" y1="42.00" x2="214.00" y2="61.00" class="dim"/>
+<line x1="213.00" y1="43.00" x2="215.00" y2="41.00" class="dim"/>
+<line x1="213.00" y1="62.00" x2="215.00" y2="60.00" class="dim"/>
+<text x="213.00" y="51.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 213.00 51.50)" data-dim="P01.width" data-value="95">95</text>
+<text x="30.00" y="78.00" font-size="3.0" text-anchor="start" class="t b">P05 Stretcher: qty 2, C24 45 x 95, length 610</text>
+<rect x="30.00" y="81.00" width="122.00" height="19.00" class="timber"/>
+<line x1="30.00" y1="100.00" x2="30.00" y2="106.50" class="thin"/>
+<line x1="152.00" y1="100.00" x2="152.00" y2="106.50" class="thin"/>
+<line x1="30.00" y1="105.00" x2="152.00" y2="105.00" class="dim"/>
+<line x1="29.00" y1="106.00" x2="31.00" y2="104.00" class="dim"/>
+<line x1="151.00" y1="106.00" x2="153.00" y2="104.00" class="dim"/>
+<text x="91.00" y="104.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P05.length" data-value="610">610</text>
+<line x1="152.00" y1="81.00" x2="157.50" y2="81.00" class="thin"/>
+<line x1="152.00" y1="100.00" x2="157.50" y2="100.00" class="thin"/>
+<line x1="156.00" y1="81.00" x2="156.00" y2="100.00" class="dim"/>
+<line x1="155.00" y1="82.00" x2="157.00" y2="80.00" class="dim"/>
+<line x1="155.00" y1="101.00" x2="157.00" y2="99.00" class="dim"/>
+<text x="155.00" y="90.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 155.00 90.50)" data-dim="P05.width" data-value="95">95</text>
+<text x="30.00" y="117.00" font-size="3.0" text-anchor="start" class="t b">P02 Leg: qty 8, C24 45 x 95, 580 on each edge, ends parallel at 15 deg to square (606 mm of stock)</text>
+<polygon points="30.00,139.00 145.95,139.00 151.04,120.00 35.09,120.00" class="timber"/>
+<text x="88.00" y="130.50" font-size="2.6" text-anchor="middle" class="t">580 along each edge</text>
+<text x="30.00" y="156.00" font-size="3.0" text-anchor="start" class="t b">P03 Cleat: qty 4, C24 45 x 95, laid flat across the leg tops; 2 counterbored holes</text>
+<polygon points="30.00,168.00 69.34,168.00 69.34,159.00 30.00,159.00" class="timber"/>
+<line x1="30.00" y1="168.00" x2="30.00" y2="174.50" class="thin"/>
+<line x1="69.40" y1="168.00" x2="69.40" y2="174.50" class="thin"/>
+<line x1="30.00" y1="173.00" x2="69.40" y2="173.00" class="dim"/>
+<line x1="29.00" y1="174.00" x2="31.00" y2="172.00" class="dim"/>
+<line x1="68.40" y1="174.00" x2="70.40" y2="172.00" class="dim"/>
+<text x="49.70" y="172.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P03.length" data-value="197">197</text>
+<text x="30.00" y="185.00" font-size="3.0" text-anchor="start" class="t b">P04 Spreader: qty 4, C24 45 x 95, ends at 15 degrees, opposite ways; length on the long (bottom) edge</text>
+<polygon points="30.00,207.00 118.11,207.00 113.02,188.00 35.09,188.00" class="timber"/>
+<line x1="30.00" y1="207.00" x2="30.00" y2="213.50" class="thin"/>
+<line x1="118.20" y1="207.00" x2="118.20" y2="213.50" class="thin"/>
+<line x1="30.00" y1="212.00" x2="118.20" y2="212.00" class="dim"/>
+<line x1="29.00" y1="213.00" x2="31.00" y2="211.00" class="dim"/>
+<line x1="117.20" y1="213.00" x2="119.20" y2="211.00" class="dim"/>
+<text x="74.10" y="211.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.length" data-value="441">441</text>
+<circle cx="104.52" cy="193.00" r="1.00" class="hole"/>
+<circle cx="106.93" cy="202.00" r="1.00" class="hole"/>
+<circle cx="43.59" cy="193.00" r="1.00" class="hole"/>
+<circle cx="41.17" cy="202.00" r="1.00" class="hole"/>
+<text x="124.20" y="194.00" font-size="2.4" text-anchor="start" class="t">4 holes, 10 mm counterbore 10 deep on the inner face</text>
+<text x="240.00" y="40.00" font-size="3.0" text-anchor="start" class="t b">P06 Gusset: qty 4, birch plywood 18</text>
+<polygon points="287.65,50.00 287.65,59.00 295.95,90.00 240.00,90.00 248.31,59.00 248.31,50.00" class="ply"/>
+<circle cx="253.31" cy="54.50" r="1.00" class="hole"/>
+<circle cx="282.65" cy="54.50" r="1.00" class="hole"/>
+<circle cx="279.42" cy="65.00" r="1.00" class="hole"/>
+<circle cx="282.10" cy="75.00" r="1.00" class="hole"/>
+<circle cx="284.78" cy="85.00" r="1.00" class="hole"/>
+<circle cx="256.53" cy="65.00" r="1.00" class="hole"/>
+<circle cx="253.85" cy="75.00" r="1.00" class="hole"/>
+<circle cx="251.17" cy="85.00" r="1.00" class="hole"/>
+<line x1="240.00" y1="90.00" x2="240.00" y2="96.50" class="thin"/>
+<line x1="296.00" y1="90.00" x2="296.00" y2="96.50" class="thin"/>
+<line x1="240.00" y1="95.00" x2="296.00" y2="95.00" class="dim"/>
+<line x1="239.00" y1="96.00" x2="241.00" y2="94.00" class="dim"/>
+<line x1="295.00" y1="96.00" x2="297.00" y2="94.00" class="dim"/>
+<text x="268.00" y="94.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P06.length" data-value="280">280</text>
+<line x1="296.00" y1="50.00" x2="301.50" y2="50.00" class="thin"/>
+<line x1="296.00" y1="90.00" x2="301.50" y2="90.00" class="thin"/>
+<line x1="300.00" y1="50.00" x2="300.00" y2="90.00" class="dim"/>
+<line x1="299.00" y1="51.00" x2="301.00" y2="49.00" class="dim"/>
+<line x1="299.00" y1="91.00" x2="301.00" y2="89.00" class="dim"/>
+<text x="299.00" y="70.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 299.00 70.00)" data-dim="P06.width" data-value="200">200</text>
+<line x1="248.30" y1="50.00" x2="248.30" y2="44.50" class="thin"/>
+<line x1="287.70" y1="50.00" x2="287.70" y2="44.50" class="thin"/>
+<line x1="248.30" y1="46.00" x2="287.70" y2="46.00" class="dim"/>
+<line x1="247.30" y1="47.00" x2="249.30" y2="45.00" class="dim"/>
+<line x1="286.70" y1="47.00" x2="288.70" y2="45.00" class="dim"/>
+<text x="268.00" y="45.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P06.top" data-value="197">197</text>
+<text x="240.00" y="104.00" font-size="2.4" text-anchor="start" class="t">8 holes: 2 into the cleat, 3 into each leg on its centreline.</text>
+<text x="240.00" y="117.00" font-size="3.0" text-anchor="start" class="t b">P07 Web: qty 2, birch plywood 18 (drawn 1:6.7)</text>
+<rect x="240.00" y="120.00" width="76.50" height="67.50" class="ply"/>
+<circle cx="244.50" cy="123.38" r="0.80" class="hole"/>
+<circle cx="244.50" cy="180.38" r="0.80" class="hole"/>
+<circle cx="267.00" cy="123.38" r="0.80" class="hole"/>
+<circle cx="267.00" cy="180.38" r="0.80" class="hole"/>
+<circle cx="289.50" cy="123.38" r="0.80" class="hole"/>
+<circle cx="289.50" cy="180.38" r="0.80" class="hole"/>
+<circle cx="312.00" cy="123.38" r="0.80" class="hole"/>
+<circle cx="312.00" cy="180.38" r="0.80" class="hole"/>
+<line x1="240.00" y1="187.50" x2="240.00" y2="194.00" class="thin"/>
+<line x1="316.50" y1="187.50" x2="316.50" y2="194.00" class="thin"/>
+<line x1="240.00" y1="192.50" x2="316.50" y2="192.50" class="dim"/>
+<line x1="239.00" y1="193.50" x2="241.00" y2="191.50" class="dim"/>
+<line x1="315.50" y1="193.50" x2="317.50" y2="191.50" class="dim"/>
+<text x="278.25" y="191.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P07.length" data-value="510">510</text>
+<line x1="316.50" y1="120.00" x2="322.00" y2="120.00" class="thin"/>
+<line x1="316.50" y1="187.50" x2="322.00" y2="187.50" class="thin"/>
+<line x1="320.50" y1="120.00" x2="320.50" y2="187.50" class="dim"/>
+<line x1="319.50" y1="121.00" x2="321.50" y2="119.00" class="dim"/>
+<line x1="319.50" y1="188.50" x2="321.50" y2="186.50" class="dim"/>
+<text x="319.50" y="153.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 319.50 153.75)" data-dim="P07.width" data-value="450">450</text>
+<text x="240.00" y="199.50" font-size="2.4" text-anchor="start" class="t">2 rows of 4 holes, 22.5 mm and 402.5 mm below the top edge.</text>
+<text x="30.00" y="262.00" font-size="2.6" text-anchor="start" class="t">Hole positions for marking or CNC: design/cad/plywood-parts.dxf.</text>
+</svg>
+<figcaption>design/drawings/SH-002-parts.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-003 Joints and fixings</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;screw_count.S5x45&quot;: &quot;48&quot;, &quot;screw_count.S5x70&quot;: &quot;24&quot;, &quot;screw_count.S6x100&quot;: &quot;4&quot;, &quot;steel_free&quot;: &quot;50&quot;}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-003&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-003  Joints and fixings</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:5 on A3. Do not scale from a screen. Sheet 3 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">A  End frame from outside: gusset holes (red) and spreader holes behind</text>
+<polygon points="99.35,59.00 99.35,68.00 107.66,99.00 51.70,99.00 60.01,68.00 60.01,59.00" class="ply"/>
+<polygon points="79.68,68.00 99.35,68.00 129.36,180.00 109.69,180.00" class="timber"/>
+<polygon points="49.67,180.00 30.00,180.00 60.01,68.00 79.68,68.00" class="timber"/>
+<polygon points="35.63,159.00 123.73,159.00 118.64,140.00 40.72,140.00" class="timber"/>
+<polygon points="60.01,68.00 99.35,68.00 99.35,59.00 60.01,59.00" class="timber"/>
+<polygon points="35.63,159.00 123.73,159.00 118.64,140.00 40.72,140.00" class="timber"/>
+<polygon points="79.68,68.00 99.35,68.00 129.36,180.00 109.69,180.00" class="timber"/>
+<polygon points="49.67,180.00 30.00,180.00 60.01,68.00 79.68,68.00" class="timber"/>
+<polygon points="60.01,68.00 99.35,68.00 99.35,59.00 60.01,59.00" class="timber"/>
+<polygon points="99.35,59.00 99.35,68.00 107.66,99.00 51.70,99.00 60.01,68.00 60.01,59.00" class="ply"/>
+<circle cx="65.01" cy="63.50" r="1.00" class="hole"/>
+<circle cx="94.35" cy="63.50" r="1.00" class="hole"/>
+<circle cx="91.12" cy="74.00" r="1.00" class="hole"/>
+<circle cx="93.80" cy="84.00" r="1.00" class="hole"/>
+<circle cx="96.48" cy="94.00" r="1.00" class="hole"/>
+<circle cx="68.24" cy="74.00" r="1.00" class="hole"/>
+<circle cx="65.56" cy="84.00" r="1.00" class="hole"/>
+<circle cx="62.88" cy="94.00" r="1.00" class="hole"/>
+<circle cx="110.15" cy="145.00" r="1.00" class="hid"/>
+<circle cx="112.56" cy="154.00" r="1.00" class="hid"/>
+<circle cx="49.21" cy="145.00" r="1.00" class="hid"/>
+<circle cx="46.80" cy="154.00" r="1.00" class="hid"/>
+<line x1="27.00" y1="180.00" x2="132.36" y2="180.00" class="thin"/>
+<text x="175.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">B  Side view at an end frame: screws into the beam and the stretcher</text>
+<polygon points="175.00,59.00 255.00,59.00 255.00,40.00 175.00,40.00" class="timber"/>
+<polygon points="195.00,180.00 204.00,180.00 204.00,68.00 195.00,68.00" class="timber"/>
+<polygon points="195.00,68.00 214.00,68.00 214.00,59.00 195.00,59.00" class="timber"/>
+<polygon points="204.00,159.00 213.00,159.00 213.00,140.00 204.00,140.00" class="timber"/>
+<polygon points="204.00,140.00 255.00,140.00 255.00,121.00 204.00,121.00" class="timber"/>
+<polygon points="191.40,99.00 195.00,99.00 195.00,59.00 191.40,59.00" class="ply"/>
+<polygon points="214.00,140.00 255.00,140.00 255.00,50.00 214.00,50.00" class="ply"/>
+<line x1="206.00" y1="64.00" x2="206.00" y2="50.00" class="hole"/>
+<rect x="205.00" y="64.00" width="2.00" height="4.00" class="hole"/>
+<line x1="211.00" y1="64.00" x2="211.00" y2="50.00" class="hole"/>
+<rect x="210.00" y="64.00" width="2.00" height="4.00" class="hole"/>
+<line x1="208.50" y1="152.00" x2="208.50" y2="132.00" class="hole"/>
+<rect x="207.30" y="152.00" width="2.40" height="7.00" class="hole"/>
+<circle cx="220.00" cy="54.50" r="0.80" class="hole"/>
+<circle cx="220.00" cy="130.50" r="0.80" class="hole"/>
+<circle cx="250.00" cy="54.50" r="0.80" class="hole"/>
+<circle cx="250.00" cy="130.50" r="0.80" class="hole"/>
+<line x1="255.00" y1="40.00" x2="260.50" y2="40.00" class="thin"/>
+<line x1="255.00" y1="50.00" x2="260.50" y2="50.00" class="thin"/>
+<line x1="259.00" y1="40.00" x2="259.00" y2="50.00" class="dim"/>
+<line x1="258.00" y1="41.00" x2="260.00" y2="39.00" class="dim"/>
+<line x1="258.00" y1="51.00" x2="260.00" y2="49.00" class="dim"/>
+<text x="258.00" y="45.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 258.00 45.00)" data-dim="steel_free" data-value="50">50</text>
+<text x="265.00" y="44.00" font-size="2.4" text-anchor="start" class="t">no steel in the top 45 mm of the beam</text>
+<text x="30.00" y="190.00" font-size="2.7" text-anchor="start" class="t">C  Gusset P06 to the cleat and legs: 5 x 45 through the plywood, 3 mm pilot; 2 into the cleat, 3 into each leg on its centreline.</text>
+<text x="30.00" y="197.00" font-size="2.7" text-anchor="start" class="t">D  Spreader P04 to each leg: 2 screws 5 x 70 from the spreader&#x27;s inner face, 10 mm counterbore 10 deep, so the tip stops inside the leg.</text>
+<text x="30.00" y="204.00" font-size="2.7" text-anchor="start" class="t">E  Cleat P03 to the beam: 2 screws 5 x 70 up through each cleat, 10 mm counterbore 20 deep from below, 55 mm and 80 mm from the leg&#x27;s outer face.</text>
+<text x="30.00" y="211.00" font-size="2.7" text-anchor="start" class="t">F  Spreader P04 to the stretcher P05: 1 screw 6 x 100 up through each spreader, 12 mm counterbore 35 deep from below, 4 mm pilot.</text>
+<text x="30.00" y="218.00" font-size="2.7" text-anchor="start" class="t">G  Web P07 to the beam and the stretcher: 5 x 45, 2 rows of 4, from the web face into the side of each.</text>
+<text x="30.00" y="225.00" font-size="2.7" text-anchor="start" class="t">Screw counts for the pair: 5 x 45: 48; 5 x 70: 24; 6 x 100: 4 (see materials/bom.csv).</text>
+<text x="30.00" y="232.00" font-size="2.7" text-anchor="start" class="t">No glue: the beam comes off for replacement (operation/maintenance.md).</text>
+</svg>
+<figcaption>design/drawings/SH-003-joints.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-004 Cutting plans</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-004&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-004  Cutting plans</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:20 (timber), 1:15 (sheet) on A3. Do not scale from a screen. Sheet 4 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">Timber 45 x 95 C24, stock length 3600 mm: 3 lengths for the pair (kerf 3, 10 mm trimmed from each end)</text>
+<text x="26.00" y="43.50" font-size="2.8" text-anchor="end" class="t">1</text>
+<rect x="30.00" y="40.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="40.00" width="45.00" height="4.75" class="timber"/>
+<text x="53.00" y="43.60" font-size="2.2" text-anchor="middle" class="t">P01 900</text>
+<rect x="75.65" y="40.00" width="45.00" height="4.75" class="timber"/>
+<text x="98.15" y="43.60" font-size="2.2" text-anchor="middle" class="t">P01 900</text>
+<rect x="120.80" y="40.00" width="30.50" height="4.75" class="timber"/>
+<text x="136.05" y="43.60" font-size="2.2" text-anchor="middle" class="t">P05 610</text>
+<rect x="151.45" y="40.00" width="30.50" height="4.75" class="timber"/>
+<text x="166.70" y="43.60" font-size="2.2" text-anchor="middle" class="t">P05 610</text>
+<rect x="182.10" y="40.00" width="22.05" height="4.75" class="timber"/>
+<text x="193.13" y="43.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<text x="26.00" y="57.50" font-size="2.8" text-anchor="end" class="t">2</text>
+<rect x="30.00" y="54.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="45.65" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="60.95" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="76.10" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="91.40" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="106.55" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="121.85" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="137.00" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="152.30" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="167.45" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="182.75" y="54.00" width="22.05" height="4.75" class="timber"/>
+<text x="193.78" y="57.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<text x="26.00" y="71.50" font-size="2.8" text-anchor="end" class="t">3</text>
+<rect x="30.00" y="68.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="68.00" width="30.30" height="4.75" class="timber"/>
+<text x="45.65" y="71.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="60.95" y="68.00" width="30.30" height="4.75" class="timber"/>
+<text x="76.10" y="71.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="91.40" y="68.00" width="30.30" height="4.75" class="timber"/>
+<text x="106.55" y="71.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="121.85" y="68.00" width="22.05" height="4.75" class="timber"/>
+<text x="132.88" y="71.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<rect x="144.05" y="68.00" width="22.05" height="4.75" class="timber"/>
+<text x="155.08" y="71.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<rect x="166.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="171.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<rect x="176.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="181.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<rect x="186.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="191.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<rect x="196.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="201.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<text x="30.00" y="94.00" font-size="3.0" text-anchor="start" class="t b">Plywood sheet 1: 1525 x 1525 x 18</text>
+<rect x="30.00" y="98.00" width="101.67" height="101.67" class="part"/>
+<rect x="30.33" y="98.33" width="34.00" height="30.00" class="ply"/>
+<text x="47.33" y="113.33" font-size="2.4" text-anchor="middle" class="t">P07 510 x 450</text>
+<rect x="64.53" y="98.33" width="34.00" height="30.00" class="ply"/>
+<text x="81.53" y="113.33" font-size="2.4" text-anchor="middle" class="t">P07 510 x 450</text>
+<rect x="98.73" y="98.33" width="18.67" height="13.33" class="ply"/>
+<text x="108.07" y="105.00" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<rect x="30.33" y="128.53" width="18.67" height="13.33" class="ply"/>
+<text x="39.67" y="135.20" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<rect x="49.20" y="128.53" width="18.67" height="13.33" class="ply"/>
+<text x="58.53" y="135.20" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<rect x="68.07" y="128.53" width="18.67" height="13.33" class="ply"/>
+<text x="77.40" y="135.20" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<text x="30.00" y="205.67" font-size="2.4" text-anchor="start" class="t">Cut each gusset from its rectangle to the outline on SH-002. Legs: mark both angled ends from one edge before cutting.</text>
+</svg>
+<figcaption>design/drawings/SH-004-cutting-plans.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="60mm" viewBox="0 0 100 60">
+<rect x="0.5" y="0.5" width="99" height="59" rx="3" fill="#fff" stroke="#000" stroke-width="0.6"/>
+<text x="7" y="11" font-family="Arial, Helvetica, sans-serif" font-size="5.2" font-weight="bold">AC-BP-SH revision A</text>
+<text x="7" y="18" font-family="Arial, Helvetica, sans-serif" font-size="3.6" font-weight="normal">Sawhorse, one of a pair</text>
+<text x="7" y="27" font-family="Arial, Helvetica, sans-serif" font-size="3.4" font-weight="bold">Rated load, between the end frames:</text>
+<text x="7" y="32" font-family="Arial, Helvetica, sans-serif" font-size="3.4" font-weight="normal">150 kg spread, or 100 kg at one point</text>
+<text x="7" y="39" font-family="Arial, Helvetica, sans-serif" font-size="3.4" font-weight="bold">Not a step or platform.</text>
+<text x="7" y="46" font-family="Arial, Helvetica, sans-serif" font-size="3.0" font-weight="normal">Maker ____________  Built ________</text>
+<text x="7" y="53" font-family="Arial, Helvetica, sans-serif" font-size="2.6" font-weight="normal">Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<g transform="translate(72 8)"><rect width="24.750000000000004" height="24.750000000000004" fill="#fff"/><path transform="scale(0.55)" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM29 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM32 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM29 11h1v1h-1zM32 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM38 12h1v1h-1zM39 12h1v1h-1zM40 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM39 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM37 14h1v1h-1zM38 14h1v1h-1zM40 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM36 15h1v1h-1zM37 15h1v1h-1zM38 15h1v1h-1zM39 15h1v1h-1zM40 15h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM27 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM36 18h1v1h-1zM37 18h1v1h-1zM38 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM37 19h1v1h-1zM38 19h1v1h-1zM39 19h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM34 20h1v1h-1zM38 20h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM38 21h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM40 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM35 23h1v1h-1zM36 23h1v1h-1zM40 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM36 25h1v1h-1zM38 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM37 26h1v1h-1zM40 26h1v1h-1zM4 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM38 27h1v1h-1zM40 27h1v1h-1zM4 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM13 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM36 29h1v1h-1zM37 29h1v1h-1zM38 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM29 30h1v1h-1zM31 30h1v1h-1zM34 30h1v1h-1zM39 30h1v1h-1zM40 30h1v1h-1zM4 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM36 31h1v1h-1zM37 31h1v1h-1zM38 31h1v1h-1zM39 31h1v1h-1zM40 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM18 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM38 32h1v1h-1zM39 32h1v1h-1zM40 32h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM26 33h1v1h-1zM29 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h1v1h-1zM39 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM14 35h1v1h-1zM18 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM25 36h1v1h-1zM26 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM39 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM14 37h1v1h-1zM15 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM18 37h1v1h-1zM20 37h1v1h-1zM22 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM14 38h1v1h-1zM19 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM23 38h1v1h-1zM24 38h1v1h-1zM25 38h1v1h-1zM27 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM33 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM40 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM15 39h1v1h-1zM17 39h1v1h-1zM18 39h1v1h-1zM20 39h1v1h-1zM21 39h1v1h-1zM22 39h1v1h-1zM23 39h1v1h-1zM24 39h1v1h-1zM27 39h1v1h-1zM33 39h1v1h-1zM34 39h1v1h-1zM36 39h1v1h-1zM37 39h1v1h-1zM38 39h1v1h-1zM39 39h1v1h-1zM40 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM13 40h1v1h-1zM18 40h1v1h-1zM19 40h1v1h-1zM20 40h1v1h-1zM22 40h1v1h-1zM24 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM30 40h1v1h-1zM31 40h1v1h-1zM32 40h1v1h-1zM35 40h1v1h-1zM37 40h1v1h-1zM40 40h1v1h-1z" fill="#000"/></g>
+<text x="84.375" y="35.25" font-family="Arial, Helvetica, sans-serif" font-size="1.9" text-anchor="middle">pack page</text>
+</svg>
+<figcaption>design/drawings/nameplate.svg</figcaption></figure></section>
+<section id="basis"><h1>Design basis</h1><h2>Design basis: AC-BP-SH revision A</h2>
+<h3>Need and use</h3>
+<p>The second workshop item after the workbench (AC-BP-WB). A pair of sawhorses holds timber and sheet material for marking out and cutting, and holds assemblies too large for the bench. It unlocks timber preparation: crosscutting and ripping stock to size with a handsaw or a circular saw, and breaking down 2440 x 1220 sheets. Capabilities: <code>ws-woodworking</code>, <code>ws-hand-tools-fastening</code>.</p>
+<p>Users are adults doing ordinary workshop tasks. A competent amateur builds the pair from the workbench's materials with the same tools, plus a drill bit for counterbores. It is not a step, platform or scaffold trestle: standing on it is outside the basis.</p>
+<h3>Form</h3>
+<p>A trestle: a replaceable beam on two end frames (SH-001).</p>
+<ul><li><strong>Beam:</strong> 45 x 95 on edge, 900 mm long, 100 mm beyond each end frame. It is the wearing part. Its screws enter from below and from the side, and no steel comes within 45 mm of its top (the nearest is 50 mm down), so a blade that cuts into the beam does not reach a screw.</li><li><strong>End frames:</strong> two legs splayed 15 degrees from vertical in the end view, meeting under the beam; a cleat laid flat across their tops carries the beam; an 18 mm plywood gusset on the outer face ties legs and cleat; a spreader 200 mm above the floor ties the legs against spreading.</li><li><strong>Stretcher and web:</strong> a stretcher on edge rests on the two spreaders, and an 18 mm plywood web is screwed to the side of the beam and the stretcher. Along the beam, the working force goes down the web to the spreaders, so the legs are short cantilevers rather than long ones.</li></ul>
+<p>All cuts are square or at one angle (15 degrees); there are no compound angles, mortises or bevels along a length.</p>
+<h3>Duty (each sawhorse)</h3>
+<table><thead><tr><th>Item</th><th>Value</th><th>Duration class</th></tr></thead><tbody><tr><td>Distributed load along the beam (stacked timber, a workpiece)</td><td>150 kg</td><td>medium-term</td></tr><tr><td>Point load at mid-beam (a person kneeling on stock while sawing)</td><td>100 kg</td><td>short-term</td></tr><tr><td>Horizontal working force at the top, along the beam (sawing)</td><td>200 N</td><td>short-term</td></tr><tr><td>Horizontal working force at the top, across the beam</td><td>150 N</td><td>short-term</td></tr><tr><td>Point load on the end of the beam, empty sawhorse</td><td>25 kg, must not tip with a factor of 1.5</td><td>short-term</td></tr></tbody></table>
+<p>Loads are factored by 1.5 (EN 1990, variable actions) for the strength checks; deflections are computed under unfactored loads. The material values, screw model and service class are those of AC-BP-WB revision B. The loads are engineering judgement for a workshop sawhorse, not values from a standard: no product standard for sawhorses was found.</p>
+<h3>Size and variants</h3>
+<p>Controlled dimensions (from <code>design/parameters.json</code>): height 700, beam length 900, overhang 100, splay 15 degrees, spreader top 200, gusset height 200. Each can be changed within the limits in the parameters file; every derived file is regenerated, including the calculations, which must still pass. The timber section and plywood thickness are fixed in this revision because the screw positions are set out for them.</p>
+<h3>Environment and materials</h3>
+<ul><li>Service class 2 (EN 1995-1-1): sheltered, possibly unheated. Brief outdoor use in dry weather is acceptable; outdoor storage is not.</li><li>Timber: C24 to EN 338, planed, kiln dried, 45 x 95.</li><li>Plywood: birch, 18 mm, EN 636-2 or EN 636-3.</li><li>Fasteners: zinc-plated countersunk Torx wood screws, 5 x 45, 5 x 70 and 6 x 100.</li><li>No glue: the beam must come off for replacement, and the frames are screwed.</li></ul>
+<h3>Assumptions and limits</h3>
+<ul><li>The sawhorses stand on a level, firm floor.</li><li>Loads sit between the end frames. The beam's overhang carries no more than 25 kg.</li><li>Stability is checked on the empty sawhorse for an end load, and with the distributed duty load in place for the across-beam working force. Pushing an empty sawhorse is a limit of use.</li></ul>
+<h3>Acceptance criteria</h3>
+<ol><li>Calculations: every strength, stiffness and stability check at a utilisation of 1.0 or less (current maximum 0.82).</li><li>Consistency: <code>tools/check.py</code> passes, so the drawings, cut list, BOM, CAD and instructions match the parameters.</li><li>Physical, after building (commissioning/acceptance-tests.md): no rocking, and the two beam tops level within 2 mm; deflection under the point load within the predicted limit, with no residual set over 1 mm; no joint movement; the end load does not tip it; no steel within 45 mm of the beam top.</li><li>Release: an independent review recorded in <code>engineering/review.md</code>, with no open safety blockers.</li></ol></section>
+<section id="materials"><h1>Materials</h1><h2>Bill of materials</h2><table><thead><tr><th>line</th><th>item</th><th>parts</th><th>description</th><th>qty_required</th><th>unit_required</th><th>purchase_qty</th><th>purchase_unit</th><th>unit_price_eur</th><th>line_total_eur</th><th>vat</th><th>price_date</th><th>supplier</th><th>make_buy_reuse</th><th>notes</th></tr></thead><tbody><tr><td>1</td><td>T45x95</td><td>P01-P05</td><td>Planed spruce C24 (EN 338), 45 x 95 mm, kiln dried</td><td>10.42</td><td>m</td><td>10.80</td><td>m</td><td>2.68</td><td>28.94</td><td>incl. 24%</td><td>2026-12-10</td><td>Keila Ehituspood</td><td>buy</td><td>3 lengths of 3600 mm; see stock-plan.csv; offcuts from AC-BP-WB are usable; price for lengths 2700-5400 mm; seller states the price applies to goods in stock</td></tr><tr><td>2</td><td>PLY18</td><td>P06 P07</td><td>Birch plywood 18 mm, 1525 x 1525 mm, BB/BB</td><td>1</td><td>sheet</td><td>1</td><td>sheet</td><td>73.11</td><td>73.11</td><td>incl. 24%</td><td>2026-12-10</td><td>Bregvald</td><td>buy</td><td>uses part of the sheet; an AC-BP-WB offcut may cover it; see procurement.md; bond class not stated on the page: confirm EN 314-2 class 2 or 3 before buying (see procurement.md)</td></tr><tr><td>3</td><td>S5x45</td><td>plywood to timber</td><td>Wood screw, countersunk, Torx, 5.0 x 45 mm, yellow zinc</td><td>48</td><td>pcs</td><td>1</td><td>box of 250</td><td>10.00</td><td>10.00</td><td>not shown</td><td>2026-12-10</td><td>Nordfix</td><td>buy</td><td>SH-003; category page price; VAT basis not shown there</td></tr><tr><td>4</td><td>S5x70</td><td>cleat to beam, spreader to legs</td><td>Wood screw, countersunk, Torx, 5.0 x 70 mm, yellow zinc</td><td>24</td><td>pcs</td><td>1</td><td>box of 200</td><td>12.00</td><td>12.00</td><td>not shown</td><td>2026-12-10</td><td>Nordfix</td><td>buy</td><td>SH-003; category page price; VAT basis not shown there (the same shop&#x27;s product pages show VAT-inclusive prices)</td></tr><tr><td>5</td><td>S6x100</td><td>spreader to stretcher</td><td>Wood screw, countersunk, Torx, 6.0 x 100 mm, yellow zinc</td><td>4</td><td>pcs</td><td>1</td><td>box of 100</td><td>14.00</td><td>14.00</td><td>incl. 24%</td><td>2026-12-10</td><td>Nordfix</td><td>buy</td><td>SH-003; page shows 11.29 EUR without VAT</td></tr></tbody></table><p>Total 138.05 EUR (Estonia, retail, prices checked 2026-12-10).</p><h2>Cut list</h2><table><thead><tr><th>part</th><th>name</th><th>material</th><th>qty</th><th>length_mm</th><th>width_mm</th><th>thickness_mm</th><th>stock_mm</th><th>notes</th></tr></thead><tbody><tr><td>P01</td><td>Beam</td><td>T45x95</td><td>2</td><td>900</td><td>95</td><td>45</td><td>900</td><td>on edge; the wearing part</td></tr><tr><td>P02</td><td>Leg</td><td>T45x95</td><td>8</td><td>580</td><td>95</td><td>45</td><td>606</td><td>ends parallel, at 15 degrees to square; length on each edge</td></tr><tr><td>P03</td><td>Cleat</td><td>T45x95</td><td>4</td><td>197</td><td>95</td><td>45</td><td>197</td><td>laid flat across the leg tops; 2 counterbored holes</td></tr><tr><td>P04</td><td>Spreader</td><td>T45x95</td><td>4</td><td>441</td><td>95</td><td>45</td><td>441</td><td>ends at 15 degrees, opposite ways; length on the long (bottom) edge</td></tr><tr><td>P05</td><td>Stretcher</td><td>T45x95</td><td>2</td><td>610</td><td>95</td><td>45</td><td>610</td><td>on edge, on the spreaders</td></tr><tr><td>P06</td><td>Gusset</td><td>PLY18</td><td>4</td><td>280</td><td>200</td><td>18</td><td></td><td>six-sided, see SH-002; face grain across</td></tr><tr><td>P07</td><td>Web</td><td>PLY18</td><td>2</td><td>510</td><td>450</td><td>18</td><td></td><td>face grain along</td></tr></tbody></table><h2>Stock plan</h2><table><thead><tr><th>stock</th><th>board</th><th>stock_length_mm</th><th>cuts</th><th>used_mm</th><th>offcut_mm</th></tr></thead><tbody><tr><td>T45x95</td><td>1</td><td>3600</td><td>P01 900 + P01 900 + P05 610 + P05 610 + P04 441</td><td>3476</td><td>104</td></tr><tr><td>T45x95</td><td>2</td><td>3600</td><td>P02 606 + P02 606 + P02 606 + P02 606 + P02 606 + P04 441</td><td>3489</td><td>91</td></tr><tr><td>T45x95</td><td>3</td><td>3600</td><td>P02 606 + P02 606 + P02 606 + P04 441 + P04 441 + P03 197 + P03 197 + P03 197 + P03 197</td><td>3515</td><td>65</td></tr><tr><td>PLY18</td><td>1</td><td>1525 x 1525</td><td>P07 510 x 450 + P07 510 x 450 + P06 280 x 200 + P06 280 x 200 + P06 280 x 200 + P06 280 x 200</td><td></td><td></td></tr></tbody></table><h2>Tools (reusable, not in the BOM)</h2><table><thead><tr><th>tool</th><th>purpose</th><th>essential</th><th>alternative</th><th>note</th></tr></thead><tbody><tr><td>Tape measure (3 m or more)</td><td>marking</td><td>yes</td><td></td><td></td></tr><tr><td>Combination or speed square</td><td>marking square ends</td><td>yes</td><td></td><td></td></tr><tr><td>Sliding bevel or a saw with an angle scale</td><td>marking and cutting the leg and spreader angles</td><td>yes</td><td></td><td>set it once for all eight legs</td></tr><tr><td>Pencil and marking knife</td><td>marking</td><td>yes</td><td></td><td></td></tr><tr><td>Circular saw or mitre saw with a fine timber blade</td><td>cutting timber</td><td>yes</td><td>hand saw and mitre box (slower)</td><td></td></tr><tr><td>Jigsaw</td><td>cutting the gusset outlines</td><td>yes</td><td>hand saw</td><td></td></tr><tr><td>Drill/driver with Torx bits T25 and T30</td><td>driving screws</td><td>yes</td><td></td><td></td></tr><tr><td>Drill bits 3 mm and 4 mm with a countersink</td><td>pilot holes</td><td>yes</td><td></td><td></td></tr><tr><td>Flat or Forstner bits 10 mm and 12 mm, with a depth stop</td><td>counterbores</td><td>yes</td><td>brad-point bit with tape as a depth mark</td><td>the counterbore depths keep screw tips out of the beam&#x27;s top and inside the legs</td></tr><tr><td>Clamps (at least 2; 300 mm or more)</td><td>holding parts</td><td>yes</td><td></td><td></td></tr><tr><td>Stop block (a clamped offcut)</td><td>cutting equal lengths</td><td>yes</td><td></td><td></td></tr><tr><td>Sanding block</td><td>easing edges</td><td>yes</td><td></td><td></td></tr><tr><td>Eye protection and hearing protection</td><td>safety</td><td>yes</td><td></td><td></td></tr><tr><td>Dust mask (FFP2)</td><td>safety when sanding</td><td>yes</td><td></td><td></td></tr></tbody></table><h2>Procurement</h2>
+<p>Prices and their sources are in <code>prices.csv</code>: retail, Estonia, EUR, read on 2026-12-10 for AC-BP-WB. A price that could not be confirmed is shown as <strong>unknown</strong> in <code>bom.csv</code>, never as zero. Prices change, so check them before buying.</p>
+<p>The pack uses the workbench's materials on purpose: buy them together, or make the sawhorses from the workbench's leftovers.</p>
+<h3>Specifications to ask for</h3>
+<ul><li><strong>Timber:</strong> planed (kalibreeritud) spruce or pine, <strong>strength class C24</strong> (EN 338), 45 x 95 mm, kiln dried. Choose straight lengths without large edge knots for the legs and the beam. Ungraded timber is not equivalent: the calculations assume C24.</li><li><strong>Plywood:</strong> birch, 18 mm, bonding <strong>class 2 or 3</strong> (EN 314-2) for an unheated building. The pair uses a small part of a 1525 x 1525 sheet (SH-004); an offcut from the workbench's sheet will often do.</li><li><strong>Screws:</strong> countersunk wood screws with Torx drive, zinc-plated: 5.0 x 45, 5.0 x 70, 6.0 x 100. Other brands of the same size are accepted substitutions; longer screws are not, because the lengths keep steel out of the beam's top and inside the legs. Do not use drywall screws.</li></ul>
+<h3>Make, buy or reuse</h3>
+<p>Everything is bought or comes from the workbench's leftovers. Sound reclaimed timber of the same section and grade may be used for the end frames, if it is straight, free of rot and free of old fasteners; old nails in the beam would meet the saw. Record any reuse as an as-built change.</p></section>
+<section id="assembly"><h1>Assembly</h1><h2>Construction instructions: AC-BP-SH revision A</h2>
+<p><strong>DRAFT, NOT BUILD-READY.</strong> These steps have not been checked by an independent reviewer or by a physical build.</p>
+<p>The steps make one sawhorse; make the second the same way. Time: an estimate, not a measured figure, is 3 to 4 hours for the pair's cutting and 2 hours to assemble each, for one competent person. Work on the workbench (AC-BP-WB).</p>
+<h3>Before you start</h3>
+<ul><li>Tools: see materials/tools.csv. Material: see materials/bom.csv.</li><li>Safety: wear eye and hearing protection when sawing and drilling, and a dust mask when sanding. Clamp the workpiece; never hold it by hand while sawing. Keep both hands behind the saw's cutting line.</li><li>All dimensions are in millimetres. Let the timber stand in the workshop for a few days before cutting.</li></ul>
+<h3>Parts (for the pair)</h3>
+<table><thead><tr><th>part</th><th>name</th><th>material</th><th>qty</th><th>length_mm</th><th>width_mm</th><th>thickness_mm</th><th>stock_mm</th><th>notes</th></tr></thead><tbody><tr><td>P01</td><td>Beam</td><td>T45x95</td><td>2</td><td>900</td><td>95</td><td>45</td><td>900</td><td>on edge; the wearing part</td></tr><tr><td>P02</td><td>Leg</td><td>T45x95</td><td>8</td><td>580</td><td>95</td><td>45</td><td>606</td><td>ends parallel, at 15 degrees to square; length on each edge</td></tr><tr><td>P03</td><td>Cleat</td><td>T45x95</td><td>4</td><td>197</td><td>95</td><td>45</td><td>197</td><td>laid flat across the leg tops; 2 counterbored holes</td></tr><tr><td>P04</td><td>Spreader</td><td>T45x95</td><td>4</td><td>441</td><td>95</td><td>45</td><td>441</td><td>ends at 15 degrees, opposite ways; length on the long (bottom) edge</td></tr><tr><td>P05</td><td>Stretcher</td><td>T45x95</td><td>2</td><td>610</td><td>95</td><td>45</td><td>610</td><td>on edge, on the spreaders</td></tr><tr><td>P06</td><td>Gusset</td><td>PLY18</td><td>4</td><td>280</td><td>200</td><td>18</td><td></td><td>six-sided, see SH-002; face grain across</td></tr><tr><td>P07</td><td>Web</td><td>PLY18</td><td>2</td><td>510</td><td>450</td><td>18</td><td></td><td>face grain along</td></tr></tbody></table>
+<h3>Steps</h3>
+<ol><li><strong>Cut the timber.</strong> Follow SH-004 and materials/stock-plan.csv: 3 lengths of 3600 mm.</li></ol>
+<ul><li>P01 beam 900 and P05 stretcher 610: square ends.</li><li>P02 legs: 580 along each edge, both ends cut at 15 degrees from square and parallel to each other, so that each leg is a long parallelogram (SH-002). Set a bevel gauge or the saw to 15 degrees once, mark all eight legs from one edge, and cut them with a stop block. Each uses 606 mm of stock.</li><li>P03 cleats: 197, square ends.</li><li>P04 spreaders: 441 on the long edge, both ends at 15 degrees, sloping inwards towards the short edge (a trapezoid, SH-002). <figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step 1: End frame: legs, cleat and gusset</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-1&quot;, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Step 1: End frame: legs, cleat and gusset</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-SH revision A, DRAFT.</text>
+<polygon points="57.43,55.05 51.09,51.39 41.41,87.50 47.75,91.16" class="part" style="fill:#c48e69"/>
+<polygon points="57.43,55.05 60.33,53.37 53.99,49.71 51.09,51.39" class="part" style="fill:#e4a67a"/>
+<polygon points="47.75,91.16 50.65,89.49 60.33,53.37 57.43,55.05" class="part" style="fill:#c68f6a"/>
+<polygon points="67.11,102.34 73.45,106.00 63.77,58.71 57.43,55.05" class="part" style="fill:#c48e69"/>
+<polygon points="73.45,106.00 76.35,104.32 66.67,57.04 63.77,58.71" class="part" style="fill:#e1a379"/>
+<polygon points="63.77,58.71 66.67,57.04 60.33,53.37 57.43,55.05" class="part" style="fill:#e4a67a"/>
+<polygon points="63.77,55.36 51.09,48.04 51.09,51.39 63.77,58.71" class="part" style="fill:#c48e69"/>
+<polygon points="63.77,55.36 69.90,51.82 57.21,44.50 51.09,48.04" class="part" style="fill:#e4a67a"/>
+<polygon points="63.77,58.71 69.90,55.17 69.90,51.82 63.77,55.36" class="part" style="fill:#d59a72"/>
+<polygon points="49.92,48.71 49.92,52.06 47.25,62.05 65.29,72.47 62.61,59.38 62.61,56.03" class="part" style="fill:#c48e69"/>
+<polygon points="65.29,72.47 66.45,71.80 63.77,58.71 62.61,59.38" class="part" style="fill:#e1a379"/>
+<polygon points="62.61,59.38 63.77,58.71 63.77,55.36 62.61,56.03" class="part" style="fill:#d59a72"/>
+<polygon points="62.61,56.03 63.77,55.36 51.09,48.04 49.92,48.71" class="part" style="fill:#e4a67a"/>
+</svg>
+</figure></li></ul>
+<ol><li><strong>Cut and drill the plywood.</strong> Cut the P07 web 510 x 450. Cut each P06 gusset from a 280 x 200 rectangle to the six-sided outline on SH-002: top edge 197, square for 45 mm down, then sloping out to the full width. Mark and drill the holes (3 mm, countersunk) from SH-002 or plywood-parts.dxf.</li><li><strong>Counterbore the timber parts</strong> before assembly (SH-003):</li></ol>
+<ul><li>each cleat P03: two holes on the middle of its length, 55 and 80 mm from the edge that will face outwards, from the face that will be underneath: counterbore 10 mm diameter, 20 mm deep, then a 3 mm hole through;</li><li>each spreader P04: four holes on the face that will be inside, positions on SH-002: counterbore 10 mm diameter, 10 mm deep, then 3 mm through; and one hole up through the middle of its long (bottom) edge, in the middle of its thickness: counterbore 12 mm diameter, 35 mm deep, then 4 mm through.</li></ul>
+<ol><li><strong>Assemble an end frame.</strong> Lay two legs on the bench, outer faces up, with their top ends on one straight line and their inner top corners touching. Lay a gusset on them, its top edge 45 mm (the cleat's thickness) above the line of the leg tops and its sloping edges flush with the legs' outer edges: the gusset sets the splay. Drive three 5 x 45 screws through the gusset into each leg. Turn the frame over, gusset down. Put a cleat on the gusset's top strip, tight against both leg tops, its ends flush with the gusset's edges and its counterbores facing the legs. Clamp it, turn the frame back over and drive two 5 x 45 screws through the gusset into the cleat. <figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step 2: Spreader onto the legs</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-2&quot;, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Step 2: Spreader onto the legs</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-SH revision A, DRAFT.</text>
+<polygon points="72.89,87.44 47.77,72.93 46.13,79.06 74.54,95.46" class="part" style="fill:#c48e69"/>
+<polygon points="72.89,87.44 75.80,85.76 50.67,71.25 47.77,72.93" class="part" style="fill:#e4a67a"/>
+<polygon points="74.54,95.46 77.44,93.78 75.80,85.76 72.89,87.44" class="part" style="fill:#e1a379"/>
+<polygon points="57.43,55.05 51.09,51.39 41.41,87.50 47.75,91.16" class="part" style="fill:#c6bfb0"/>
+<polygon points="57.43,55.05 60.33,53.37 53.99,49.71 51.09,51.39" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.75,91.16 50.65,89.49 60.33,53.37 57.43,55.05" class="part" style="fill:#c8c1b1"/>
+<polygon points="67.11,102.34 73.45,106.00 63.77,58.71 57.43,55.05" class="part" style="fill:#c6bfb0"/>
+<polygon points="73.45,106.00 76.35,104.32 66.67,57.04 63.77,58.71" class="part" style="fill:#e4dcca"/>
+<polygon points="63.77,58.71 66.67,57.04 60.33,53.37 57.43,55.05" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,55.36 51.09,48.04 51.09,51.39 63.77,58.71" class="part" style="fill:#c6bfb0"/>
+<polygon points="63.77,55.36 69.90,51.82 57.21,44.50 51.09,48.04" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,58.71 69.90,55.17 69.90,51.82 63.77,55.36" class="part" style="fill:#d7d0bf"/>
+<polygon points="49.92,48.71 49.92,52.06 47.25,62.05 65.29,72.47 62.61,59.38 62.61,56.03" class="part" style="fill:#c0b59d"/>
+<polygon points="65.29,72.47 66.45,71.80 63.77,58.71 62.61,59.38" class="part" style="fill:#ddd1b5"/>
+<polygon points="62.61,59.38 63.77,58.71 63.77,55.36 62.61,56.03" class="part" style="fill:#d0c5ab"/>
+<polygon points="62.61,56.03 63.77,55.36 51.09,48.04 49.92,48.71" class="part" style="fill:#e0d4b7"/>
+</svg>
+</figure></li><li><strong>Fit the spreader.</strong> With the frame gusset down, place a spreader across the legs' inner faces, long edge down, its top 200 mm above the feet and its ends flush with the legs' outer edges. Drive two 5 x 70 screws through its counterbores into each leg. Check the outside width at the feet: 497 mm.</li><li><strong>Make the second end frame</strong> the same way, and check that the two match by laying one on the other. <figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step 3: Second end frame, the same</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-3&quot;, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Step 3: Second end frame, the same</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-SH revision A, DRAFT.</text>
+<polygon points="96.23,21.97 96.23,25.32 93.55,35.32 111.59,45.74 108.91,32.65 108.91,29.30" class="part" style="fill:#c48e69"/>
+<polygon points="111.59,45.74 112.75,45.07 110.08,31.98 108.91,32.65" class="part" style="fill:#e1a379"/>
+<polygon points="108.91,32.65 110.08,31.98 110.08,28.63 108.91,29.30" class="part" style="fill:#d59a72"/>
+<polygon points="108.91,29.30 110.08,28.63 97.39,21.30 96.23,21.97" class="part" style="fill:#e4a67a"/>
+<polygon points="99.67,30.66 93.33,27.00 83.65,63.11 89.99,66.78" class="part" style="fill:#c48e69"/>
+<polygon points="99.67,30.66 102.57,28.99 96.23,25.32 93.33,27.00" class="part" style="fill:#e4a67a"/>
+<polygon points="89.99,66.78 92.89,65.10 102.57,28.99 99.67,30.66" class="part" style="fill:#c68f6a"/>
+<polygon points="109.35,77.95 115.69,81.61 106.01,34.32 99.67,30.66" class="part" style="fill:#c48e69"/>
+<polygon points="115.69,81.61 118.59,79.94 108.91,32.65 106.01,34.32" class="part" style="fill:#e1a379"/>
+<polygon points="106.01,34.32 108.91,32.65 102.57,28.99 99.67,30.66" class="part" style="fill:#e4a67a"/>
+<polygon points="109.33,66.40 84.20,51.89 82.56,58.02 110.97,74.42" class="part" style="fill:#c48e69"/>
+<polygon points="109.33,66.40 112.23,64.72 87.11,50.22 84.20,51.89" class="part" style="fill:#e4a67a"/>
+<polygon points="110.97,74.42 113.87,72.75 112.23,64.72 109.33,66.40" class="part" style="fill:#e1a379"/>
+<polygon points="102.79,32.83 90.10,25.51 90.10,28.86 102.79,36.19" class="part" style="fill:#c48e69"/>
+<polygon points="102.79,32.83 108.91,29.30 96.23,21.97 90.10,25.51" class="part" style="fill:#e4a67a"/>
+<polygon points="102.79,36.19 108.91,32.65 108.91,29.30 102.79,32.83" class="part" style="fill:#d59a72"/>
+<polygon points="72.89,87.44 47.77,72.93 46.13,79.06 74.54,95.46" class="part" style="fill:#c6bfb0"/>
+<polygon points="72.89,87.44 75.80,85.76 50.67,71.25 47.77,72.93" class="part" style="fill:#e7dfcd"/>
+<polygon points="74.54,95.46 77.44,93.78 75.80,85.76 72.89,87.44" class="part" style="fill:#e4dcca"/>
+<polygon points="57.43,55.05 51.09,51.39 41.41,87.50 47.75,91.16" class="part" style="fill:#c6bfb0"/>
+<polygon points="57.43,55.05 60.33,53.37 53.99,49.71 51.09,51.39" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.75,91.16 50.65,89.49 60.33,53.37 57.43,55.05" class="part" style="fill:#c8c1b1"/>
+<polygon points="67.11,102.34 73.45,106.00 63.77,58.71 57.43,55.05" class="part" style="fill:#c6bfb0"/>
+<polygon points="73.45,106.00 76.35,104.32 66.67,57.04 63.77,58.71" class="part" style="fill:#e4dcca"/>
+<polygon points="63.77,58.71 66.67,57.04 60.33,53.37 57.43,55.05" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,55.36 51.09,48.04 51.09,51.39 63.77,58.71" class="part" style="fill:#c6bfb0"/>
+<polygon points="63.77,55.36 69.90,51.82 57.21,44.50 51.09,48.04" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,58.71 69.90,55.17 69.90,51.82 63.77,55.36" class="part" style="fill:#d7d0bf"/>
+<polygon points="49.92,48.71 49.92,52.06 47.25,62.05 65.29,72.47 62.61,59.38 62.61,56.03" class="part" style="fill:#c0b59d"/>
+<polygon points="65.29,72.47 66.45,71.80 63.77,58.71 62.61,59.38" class="part" style="fill:#ddd1b5"/>
+<polygon points="62.61,59.38 63.77,58.71 63.77,55.36 62.61,56.03" class="part" style="fill:#d0c5ab"/>
+<polygon points="62.61,56.03 63.77,55.36 51.09,48.04 49.92,48.71" class="part" style="fill:#e0d4b7"/>
+</svg>
+</figure></li><li><strong>Fit the beam.</strong> Lay the beam upside down on the bench. Stand both end frames upside down on it, cleats on the beam, with the legs' outer faces 700 mm apart, so that the beam overhangs 100 mm at each end, and the beam on the middle of each cleat. Square the frames to the beam. Drive two 5 x 70 screws through each cleat's counterbores into the beam. <figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step 4: Beam onto the cleats</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-4&quot;, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Step 4: Beam onto the cleats</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-SH revision A, DRAFT.</text>
+<polygon points="96.23,21.97 96.23,25.32 93.55,35.32 111.59,45.74 108.91,32.65 108.91,29.30" class="part" style="fill:#c0b59d"/>
+<polygon points="111.59,45.74 112.75,45.07 110.08,31.98 108.91,32.65" class="part" style="fill:#ddd1b5"/>
+<polygon points="108.91,32.65 110.08,31.98 110.08,28.63 108.91,29.30" class="part" style="fill:#d0c5ab"/>
+<polygon points="108.91,29.30 110.08,28.63 97.39,21.30 96.23,21.97" class="part" style="fill:#e0d4b7"/>
+<polygon points="99.67,30.66 93.33,27.00 83.65,63.11 89.99,66.78" class="part" style="fill:#c6bfb0"/>
+<polygon points="99.67,30.66 102.57,28.99 96.23,25.32 93.33,27.00" class="part" style="fill:#e7dfcd"/>
+<polygon points="89.99,66.78 92.89,65.10 102.57,28.99 99.67,30.66" class="part" style="fill:#c8c1b1"/>
+<polygon points="109.35,77.95 115.69,81.61 106.01,34.32 99.67,30.66" class="part" style="fill:#c6bfb0"/>
+<polygon points="115.69,81.61 118.59,79.94 108.91,32.65 106.01,34.32" class="part" style="fill:#e4dcca"/>
+<polygon points="106.01,34.32 108.91,32.65 102.57,28.99 99.67,30.66" class="part" style="fill:#e7dfcd"/>
+<polygon points="109.33,66.40 84.20,51.89 82.56,58.02 110.97,74.42" class="part" style="fill:#c6bfb0"/>
+<polygon points="109.33,66.40 112.23,64.72 87.11,50.22 84.20,51.89" class="part" style="fill:#e7dfcd"/>
+<polygon points="110.97,74.42 113.87,72.75 112.23,64.72 109.33,66.40" class="part" style="fill:#e4dcca"/>
+<polygon points="102.79,32.83 90.10,25.51 90.10,28.86 102.79,36.19" class="part" style="fill:#c6bfb0"/>
+<polygon points="102.79,32.83 108.91,29.30 96.23,21.97 90.10,25.51" class="part" style="fill:#e7dfcd"/>
+<polygon points="102.79,36.19 108.91,32.65 108.91,29.30 102.79,32.83" class="part" style="fill:#d7d0bf"/>
+<polygon points="72.89,87.44 47.77,72.93 46.13,79.06 74.54,95.46" class="part" style="fill:#c6bfb0"/>
+<polygon points="72.89,87.44 75.80,85.76 50.67,71.25 47.77,72.93" class="part" style="fill:#e7dfcd"/>
+<polygon points="74.54,95.46 77.44,93.78 75.80,85.76 72.89,87.44" class="part" style="fill:#e4dcca"/>
+<polygon points="57.43,55.05 51.09,51.39 41.41,87.50 47.75,91.16" class="part" style="fill:#c6bfb0"/>
+<polygon points="57.43,55.05 60.33,53.37 53.99,49.71 51.09,51.39" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.75,91.16 50.65,89.49 60.33,53.37 57.43,55.05" class="part" style="fill:#c8c1b1"/>
+<polygon points="67.11,102.34 73.45,106.00 63.77,58.71 57.43,55.05" class="part" style="fill:#c6bfb0"/>
+<polygon points="73.45,106.00 76.35,104.32 66.67,57.04 63.77,58.71" class="part" style="fill:#e4dcca"/>
+<polygon points="63.77,58.71 66.67,57.04 60.33,53.37 57.43,55.05" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,55.36 51.09,48.04 51.09,51.39 63.77,58.71" class="part" style="fill:#c6bfb0"/>
+<polygon points="63.77,55.36 69.90,51.82 57.21,44.50 51.09,48.04" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,58.71 69.90,55.17 69.90,51.82 63.77,55.36" class="part" style="fill:#d7d0bf"/>
+<polygon points="49.92,48.71 49.92,52.06 47.25,62.05 65.29,72.47 62.61,59.38 62.61,56.03" class="part" style="fill:#c0b59d"/>
+<polygon points="65.29,72.47 66.45,71.80 63.77,58.71 62.61,59.38" class="part" style="fill:#ddd1b5"/>
+<polygon points="62.61,59.38 63.77,58.71 63.77,55.36 62.61,56.03" class="part" style="fill:#d0c5ab"/>
+<polygon points="62.61,56.03 63.77,55.36 51.09,48.04 49.92,48.71" class="part" style="fill:#e0d4b7"/>
+<polygon points="52.43,56.26 110.47,22.75 110.47,15.68 52.43,49.19" class="part" style="fill:#d59a72"/>
+<polygon points="110.47,15.68 107.57,14.00 49.53,47.51 52.43,49.19" class="part" style="fill:#e4a67a"/>
+<polygon points="52.43,49.19 49.53,47.51 49.53,54.58 52.43,56.26" class="part" style="fill:#c48e69"/>
+</svg>
+</figure></li><li><strong>Fit the stretcher.</strong> Lay the sawhorse on its side. Put the stretcher on the two spreaders, under the beam and in line with it, its ends flush with the spreaders' outer faces. Clamp it and drive one 6 x 100 screw up through each spreader's bottom counterbore into it. <figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step 5: Stretcher onto the spreaders</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-5&quot;, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Step 5: Stretcher onto the spreaders</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-SH revision A, DRAFT.</text>
+<polygon points="96.23,21.97 96.23,25.32 93.55,35.32 111.59,45.74 108.91,32.65 108.91,29.30" class="part" style="fill:#c0b59d"/>
+<polygon points="111.59,45.74 112.75,45.07 110.08,31.98 108.91,32.65" class="part" style="fill:#ddd1b5"/>
+<polygon points="108.91,32.65 110.08,31.98 110.08,28.63 108.91,29.30" class="part" style="fill:#d0c5ab"/>
+<polygon points="108.91,29.30 110.08,28.63 97.39,21.30 96.23,21.97" class="part" style="fill:#e0d4b7"/>
+<polygon points="99.67,30.66 93.33,27.00 83.65,63.11 89.99,66.78" class="part" style="fill:#c6bfb0"/>
+<polygon points="99.67,30.66 102.57,28.99 96.23,25.32 93.33,27.00" class="part" style="fill:#e7dfcd"/>
+<polygon points="89.99,66.78 92.89,65.10 102.57,28.99 99.67,30.66" class="part" style="fill:#c8c1b1"/>
+<polygon points="109.35,77.95 115.69,81.61 106.01,34.32 99.67,30.66" class="part" style="fill:#c6bfb0"/>
+<polygon points="115.69,81.61 118.59,79.94 108.91,32.65 106.01,34.32" class="part" style="fill:#e4dcca"/>
+<polygon points="106.01,34.32 108.91,32.65 102.57,28.99 99.67,30.66" class="part" style="fill:#e7dfcd"/>
+<polygon points="109.33,66.40 84.20,51.89 82.56,58.02 110.97,74.42" class="part" style="fill:#c6bfb0"/>
+<polygon points="109.33,66.40 112.23,64.72 87.11,50.22 84.20,51.89" class="part" style="fill:#e7dfcd"/>
+<polygon points="110.97,74.42 113.87,72.75 112.23,64.72 109.33,66.40" class="part" style="fill:#e4dcca"/>
+<polygon points="102.79,32.83 90.10,25.51 90.10,28.86 102.79,36.19" class="part" style="fill:#c6bfb0"/>
+<polygon points="102.79,32.83 108.91,29.30 96.23,21.97 90.10,25.51" class="part" style="fill:#e7dfcd"/>
+<polygon points="102.79,36.19 108.91,32.65 108.91,29.30 102.79,32.83" class="part" style="fill:#d7d0bf"/>
+<polygon points="72.89,87.44 47.77,72.93 46.13,79.06 74.54,95.46" class="part" style="fill:#c6bfb0"/>
+<polygon points="72.89,87.44 75.80,85.76 50.67,71.25 47.77,72.93" class="part" style="fill:#e7dfcd"/>
+<polygon points="74.54,95.46 77.44,93.78 75.80,85.76 72.89,87.44" class="part" style="fill:#e4dcca"/>
+<polygon points="61.78,81.02 101.12,58.31 101.12,51.23 61.78,73.95" class="part" style="fill:#d59a72"/>
+<polygon points="101.12,51.23 98.22,49.56 58.88,72.27 61.78,73.95" class="part" style="fill:#e4a67a"/>
+<polygon points="61.78,73.95 58.88,72.27 58.88,79.34 61.78,81.02" class="part" style="fill:#c48e69"/>
+<polygon points="57.43,55.05 51.09,51.39 41.41,87.50 47.75,91.16" class="part" style="fill:#c6bfb0"/>
+<polygon points="57.43,55.05 60.33,53.37 53.99,49.71 51.09,51.39" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.75,91.16 50.65,89.49 60.33,53.37 57.43,55.05" class="part" style="fill:#c8c1b1"/>
+<polygon points="67.11,102.34 73.45,106.00 63.77,58.71 57.43,55.05" class="part" style="fill:#c6bfb0"/>
+<polygon points="73.45,106.00 76.35,104.32 66.67,57.04 63.77,58.71" class="part" style="fill:#e4dcca"/>
+<polygon points="63.77,58.71 66.67,57.04 60.33,53.37 57.43,55.05" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,55.36 51.09,48.04 51.09,51.39 63.77,58.71" class="part" style="fill:#c6bfb0"/>
+<polygon points="63.77,55.36 69.90,51.82 57.21,44.50 51.09,48.04" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,58.71 69.90,55.17 69.90,51.82 63.77,55.36" class="part" style="fill:#d7d0bf"/>
+<polygon points="49.92,48.71 49.92,52.06 47.25,62.05 65.29,72.47 62.61,59.38 62.61,56.03" class="part" style="fill:#c0b59d"/>
+<polygon points="65.29,72.47 66.45,71.80 63.77,58.71 62.61,59.38" class="part" style="fill:#ddd1b5"/>
+<polygon points="62.61,59.38 63.77,58.71 63.77,55.36 62.61,56.03" class="part" style="fill:#d0c5ab"/>
+<polygon points="62.61,56.03 63.77,55.36 51.09,48.04 49.92,48.71" class="part" style="fill:#e0d4b7"/>
+<polygon points="52.43,56.26 110.47,22.75 110.47,15.68 52.43,49.19" class="part" style="fill:#d7d0bf"/>
+<polygon points="110.47,15.68 107.57,14.00 49.53,47.51 52.43,49.19" class="part" style="fill:#e7dfcd"/>
+<polygon points="52.43,49.19 49.53,47.51 49.53,54.58 52.43,56.26" class="part" style="fill:#c6bfb0"/>
+</svg>
+</figure></li><li><strong>Fit the web.</strong> With the sawhorse still on its side, lay the web against the side of the beam and the stretcher, its top edge 50 mm below the top of the beam and its bottom edge flush with the bottom of the stretcher, centred between the cleats. Drive two rows of 4 screws 5 x 45 through the web, one row into the beam and one into the stretcher. <figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step 6: Web onto the beam and the stretcher</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-6&quot;, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Step 6: Web onto the beam and the stretcher</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-SH revision A, DRAFT.</text>
+<polygon points="96.23,21.97 96.23,25.32 93.55,35.32 111.59,45.74 108.91,32.65 108.91,29.30" class="part" style="fill:#c0b59d"/>
+<polygon points="111.59,45.74 112.75,45.07 110.08,31.98 108.91,32.65" class="part" style="fill:#ddd1b5"/>
+<polygon points="108.91,32.65 110.08,31.98 110.08,28.63 108.91,29.30" class="part" style="fill:#d0c5ab"/>
+<polygon points="108.91,29.30 110.08,28.63 97.39,21.30 96.23,21.97" class="part" style="fill:#e0d4b7"/>
+<polygon points="99.67,30.66 93.33,27.00 83.65,63.11 89.99,66.78" class="part" style="fill:#c6bfb0"/>
+<polygon points="99.67,30.66 102.57,28.99 96.23,25.32 93.33,27.00" class="part" style="fill:#e7dfcd"/>
+<polygon points="89.99,66.78 92.89,65.10 102.57,28.99 99.67,30.66" class="part" style="fill:#c8c1b1"/>
+<polygon points="109.35,77.95 115.69,81.61 106.01,34.32 99.67,30.66" class="part" style="fill:#c6bfb0"/>
+<polygon points="115.69,81.61 118.59,79.94 108.91,32.65 106.01,34.32" class="part" style="fill:#e4dcca"/>
+<polygon points="106.01,34.32 108.91,32.65 102.57,28.99 99.67,30.66" class="part" style="fill:#e7dfcd"/>
+<polygon points="109.33,66.40 84.20,51.89 82.56,58.02 110.97,74.42" class="part" style="fill:#c6bfb0"/>
+<polygon points="109.33,66.40 112.23,64.72 87.11,50.22 84.20,51.89" class="part" style="fill:#e7dfcd"/>
+<polygon points="110.97,74.42 113.87,72.75 112.23,64.72 109.33,66.40" class="part" style="fill:#e4dcca"/>
+<polygon points="102.79,32.83 90.10,25.51 90.10,28.86 102.79,36.19" class="part" style="fill:#c6bfb0"/>
+<polygon points="102.79,32.83 108.91,29.30 96.23,21.97 90.10,25.51" class="part" style="fill:#e7dfcd"/>
+<polygon points="102.79,36.19 108.91,32.65 108.91,29.30 102.79,32.83" class="part" style="fill:#d7d0bf"/>
+<polygon points="62.10,77.48 94.99,58.49 94.99,24.98 62.10,43.97" class="part" style="fill:#d59a72"/>
+<polygon points="94.99,24.98 93.83,24.31 60.94,43.30 62.10,43.97" class="part" style="fill:#e4a67a"/>
+<polygon points="62.10,43.97 60.94,43.30 60.94,76.81 62.10,77.48" class="part" style="fill:#c48e69"/>
+<polygon points="72.89,87.44 47.77,72.93 46.13,79.06 74.54,95.46" class="part" style="fill:#c6bfb0"/>
+<polygon points="72.89,87.44 75.80,85.76 50.67,71.25 47.77,72.93" class="part" style="fill:#e7dfcd"/>
+<polygon points="74.54,95.46 77.44,93.78 75.80,85.76 72.89,87.44" class="part" style="fill:#e4dcca"/>
+<polygon points="61.78,81.02 101.12,58.31 101.12,51.23 61.78,73.95" class="part" style="fill:#d7d0bf"/>
+<polygon points="101.12,51.23 98.22,49.56 58.88,72.27 61.78,73.95" class="part" style="fill:#e7dfcd"/>
+<polygon points="61.78,73.95 58.88,72.27 58.88,79.34 61.78,81.02" class="part" style="fill:#c6bfb0"/>
+<polygon points="57.43,55.05 51.09,51.39 41.41,87.50 47.75,91.16" class="part" style="fill:#c6bfb0"/>
+<polygon points="57.43,55.05 60.33,53.37 53.99,49.71 51.09,51.39" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.75,91.16 50.65,89.49 60.33,53.37 57.43,55.05" class="part" style="fill:#c8c1b1"/>
+<polygon points="67.11,102.34 73.45,106.00 63.77,58.71 57.43,55.05" class="part" style="fill:#c6bfb0"/>
+<polygon points="73.45,106.00 76.35,104.32 66.67,57.04 63.77,58.71" class="part" style="fill:#e4dcca"/>
+<polygon points="63.77,58.71 66.67,57.04 60.33,53.37 57.43,55.05" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,55.36 51.09,48.04 51.09,51.39 63.77,58.71" class="part" style="fill:#c6bfb0"/>
+<polygon points="63.77,55.36 69.90,51.82 57.21,44.50 51.09,48.04" class="part" style="fill:#e7dfcd"/>
+<polygon points="63.77,58.71 69.90,55.17 69.90,51.82 63.77,55.36" class="part" style="fill:#d7d0bf"/>
+<polygon points="49.92,48.71 49.92,52.06 47.25,62.05 65.29,72.47 62.61,59.38 62.61,56.03" class="part" style="fill:#c0b59d"/>
+<polygon points="65.29,72.47 66.45,71.80 63.77,58.71 62.61,59.38" class="part" style="fill:#ddd1b5"/>
+<polygon points="62.61,59.38 63.77,58.71 63.77,55.36 62.61,56.03" class="part" style="fill:#d0c5ab"/>
+<polygon points="62.61,56.03 63.77,55.36 51.09,48.04 49.92,48.71" class="part" style="fill:#e0d4b7"/>
+<polygon points="52.43,56.26 110.47,22.75 110.47,15.68 52.43,49.19" class="part" style="fill:#d7d0bf"/>
+<polygon points="110.47,15.68 107.57,14.00 49.53,47.51 52.43,49.19" class="part" style="fill:#e7dfcd"/>
+<polygon points="52.43,49.19 49.53,47.51 49.53,54.58 52.43,56.26" class="part" style="fill:#c6bfb0"/>
+</svg>
+</figure></li><li><strong>Finish.</strong> Stand the sawhorse up. Round over exposed edges and sand off splinters. Write on the beam: "No steel in the top 45 mm: set the saw to cut no deeper." Print design/drawings/nameplate.svg at full size (100 x 60 mm) on weatherproof label stock, fill in maker and build date, and fix it to the outside of an end frame's gusset.</li><li><strong>Make the second sawhorse</strong>, then commission both: commissioning/acceptance-tests.md.</li></ol>
+<h3>Inspection points</h3>
+<ul><li>After step 1: the eight legs lie on top of each other with edges and ends flush.</li><li>After step 3: every cleat counterbore is 10 mm diameter, 20 mm deep; a deeper counterbore puts the screw tip closer to the beam top.</li><li>After step 6: the end frames match; the feet are 497 mm apart outside.</li><li>After step 9: the sawhorse stands without rocking; no screw head stands proud.</li></ul></section>
+<section id="calc"><h1>Calculations</h1><h2>Calculation results: AC-BP-SH revision A (one sawhorse)</h2>
+<p>Generated by tools/build.py with engineering/calculations/calc.py. Digital checks only: they predict, they do not prove. Physical tests are in commissioning/acceptance-tests.md.</p>
+<p>Self-weight 13 kg. Duty: 150 kg distributed on the beam, 100 kg at mid-beam, 200 N along the beam and 150 N across it at the top, 25 kg on the end of the beam.</p>
+<table><thead><tr><th>Check</th><th>What</th><th>Design action</th><th>Resistance</th><th>Unit</th><th>Utilisation</th><th>Result</th><th>Note</th></tr></thead><tbody><tr><td>BEAM-UDL</td><td>Beam: bending under the distributed duty load</td><td>2.47</td><td>16.18</td><td>N/mm2</td><td>0.15</td><td>pass</td><td>span 605 mm</td></tr><tr><td>BEAM-UDL-SLS</td><td>Beam: deflection under the distributed duty load (limit span/200)</td><td>0.12</td><td>3.02</td><td>mm</td><td>0.04</td><td>pass</td><td></td></tr><tr><td>BEAM-POINT</td><td>Beam: bending under the point duty load at midspan</td><td>3.29</td><td>18.20</td><td>N/mm2</td><td>0.18</td><td>pass</td><td></td></tr><tr><td>BEAM-KERFED</td><td>Beam cut down to the steel-free depth: bending under the point load at a saw kerf</td><td>11.87</td><td>20.70</td><td>N/mm2</td><td>0.57</td><td>pass</td><td>section 45 x 50</td></tr><tr><td>BEAM-SHEAR</td><td>Beam: shear with the point load next to an end frame</td><td>1.35</td><td>2.77</td><td>N/mm2</td><td>0.49</td><td>pass</td><td></td></tr><tr><td>BEARING</td><td>Cleat: bearing of the beam on it and of it on the leg tops</td><td>0.29</td><td>2.16</td><td>N/mm2</td><td>0.13</td><td>pass</td><td></td></tr><tr><td>LEG</td><td>Leg: compression with bending from the foot thrust (interaction)</td><td>0.07</td><td>1.00</td><td>-</td><td>0.07</td><td>pass</td><td>N 1333 N, thrust 345 N, k_c 0.85</td></tr><tr><td>SPREADER-SCREWS</td><td>Spreader to leg: thrust at the foot on 2 screws 5 x 70</td><td>172.50</td><td>657.13</td><td>N</td><td>0.26</td><td>pass</td><td>mode f</td></tr><tr><td>GUSSET-SCREWS</td><td>Gusset to legs: across-beam force at the top (6 screws 5 x 45)</td><td>78.30</td><td>531.48</td><td>N</td><td>0.15</td><td>pass</td><td></td></tr><tr><td>WEB-SHEAR</td><td>Web: shear under the along-beam force (rolling shear value, conservative)</td><td>0.04</td><td>1.75</td><td>N/mm2</td><td>0.02</td><td>pass</td><td></td></tr><tr><td>WEB-SCREWS</td><td>Web to beam and to stretcher: along-beam force on 4 screws per row</td><td>75.00</td><td>531.48</td><td>N</td><td>0.14</td><td>pass</td><td></td></tr><tr><td>BEAM-SCREWS</td><td>Cleat to beam: uplift from the along-beam force with the across force (2 screws 5 x 70 per cleat)</td><td>0.01</td><td>1.00</td><td>-</td><td>0.01</td><td>pass</td><td>uplift 265 N per cleat</td></tr><tr><td>STRETCHER-SCREW</td><td>Spreader to stretcher: uplift and shear on 1 screw 6 x 100 per end</td><td>0.05</td><td>1.00</td><td>-</td><td>0.05</td><td>pass</td><td></td></tr><tr><td>LEG-ALONG</td><td>Legs: bending about the thin axis from the along-beam force</td><td>0.36</td><td>18.20</td><td>N/mm2</td><td>0.02</td><td>pass</td><td></td></tr><tr><td>TIP-END</td><td>Stability: 25 kg on the end of the beam, empty sawhorse, factor 1.5</td><td>367.88</td><td>445.97</td><td>N</td><td>0.82</td><td>pass</td><td></td></tr><tr><td>TIP-LOADED</td><td>Stability: across-beam working force with the distributed duty load in place, factor 1.5</td><td>225.00</td><td>567.39</td><td>N</td><td>0.40</td><td>pass</td><td></td></tr></tbody></table>
+<h3>Stability</h3>
+<p>The empty sawhorse tips with 446 N (45 kg) on the end of the beam. Pushed at the top, the empty sawhorse tips at 45 N across the beam and 64 N along it. The limits of use are 30 N across and 42 N along (tipping force divided by 1.5). With the 150 kg distributed duty load on it, it tips at 567 N across.</p>
+<h3>Predictions to check in commissioning</h3>
+<ul><li>Beam, point load at mid-span: 0.13 mm</li><li>Beam, distributed load: 0.12 mm</li></ul>
+<h3>Screw capacities</h3>
+<ul><li>S5x45 plywood to timber: F_v,Rk 768 N (mode d), F_v,Rd 531 N</li><li>S5x70 cleat to beam: F_v,Rk 949 N (mode f), F_v,Rd 657 N; withdrawal 45 mm, F_ax,Rd 1678 N</li><li>S5x70 spreader to leg: F_v,Rk 949 N (mode f), F_v,Rd 657 N</li><li>S6x100 spreader to stretcher: F_v,Rk 1268 N (mode f), F_v,Rd 878 N; withdrawal 40 mm, F_ax,Rd 1984 N</li></ul>
+<h3>Assumptions</h3>
+<ul><li>Loads are variable actions with gamma_Q = 1.5; the distributed load is medium-term, the point load and horizontal forces short-term. Deflections under unfactored loads.</li><li>Service class 2 (sheltered, possibly unheated); plywood EN 636-2 or EN 636-3.</li><li>The beam spans between the cleat centrelines as a simply supported 45 x 95 member on edge carrying the whole distributed load on the span; the overhangs, which relieve it, and the web, which stiffens it, are ignored.</li><li>Each end frame is checked for the point load directly over it plus half the distributed load.</li><li>Leg thrust: the floor is taken as frictionless, so the spreader carries the whole horizontal thrust at the feet and the legs bend between the foot and the spreader.</li><li>Across the beam the end frame acts as a triangle: the gusset and cleat carry the force at the top into the legs; the gusset screws take the shear and the moment from the beam top down to the screw group's centroid.</li><li>Along the beam the horizontal force goes through the web to the stretcher and the spreaders; the legs bend as cantilevers from the spreader level to the floor. The overturning couple is taken in full both by the beam-to-cleat screws and by the stretcher-to-spreader screws, each in withdrawal (a conservative double count).</li><li>Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's (lower than birch plywood's). Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only. Combined loading: EN 1995-1-1 8.7.3, (F_ax/R_ax)^2 + (F_v/R_v)^2.</li><li>Stability: the empty sawhorse on a level floor tips about the outer faces of the legs; self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2).</li><li>The horizontal working forces are used for the strength checks and, with the distributed duty load in place, for a loaded tipping check. Pushing an empty sawhorse is a limit of use (tipping force divided by the safety factor), not a pass or fail check.</li></ul>
+<h3>Result</h3>
+<p>All strength, stiffness and stability checks pass.</p></section>
+<section id="risk"><h1>Risk assessment</h1><h2>Risk assessment</h2>
+<p>Scope: building, using and maintaining the sawhorses. Hazard level: <strong>low</strong>. Their hazards come from the saws used on them, from a sawhorse tipping or collapsing under work, and from misuse as a step. Likelihood (L) and severity (S) are rated 1 (low) to 3 (high) before and after controls. The ratings are a drafting judgement that the independent review should check.</p>
+<table><thead><tr><th>#</th><th>Hazard</th><th>Phase</th><th>L x S before</th><th>Controls in this pack</th><th>L x S after</th></tr></thead><tbody><tr><td>1</td><td>Saw blade strikes a screw in the beam: kickback, broken teeth thrown</td><td>use</td><td>2 x 3</td><td>no steel within 45 mm of the beam top (SH-003, calculated steel-free depth); counterbore depths inspected (T6); saw depth limit written on the beam and in the operating guide</td><td>1 x 3</td></tr><tr><td>2</td><td>Offcut drops and pinches the blade (kickback)</td><td>use</td><td>2 x 3</td><td>operating guide: support both sides of a cut, use battens for sheets</td><td>1 x 3</td></tr><tr><td>3</td><td>Sawhorse tips while sawing</td><td>use</td><td>2 x 2</td><td>splayed legs; tipping by calculation (end load, loaded working force) and tested (T5); push limits in the operating guide</td><td>1 x 2</td></tr><tr><td>4</td><td>Collapse under a kneeling person</td><td>use</td><td>1 x 3</td><td>point load checked with partial factors, also with the beam cut down to the steel-free depth; test T3</td><td>1 x 2</td></tr><tr><td>5</td><td>Used as a step or platform; fall</td><td>misuse</td><td>2 x 3</td><td>operating guide prohibits it</td><td>1 x 3</td></tr><tr><td>6</td><td>Saw cuts, kickback, dust and drill slips while building</td><td>build</td><td>2 x 3</td><td>instructions, "Before you start": clamp the work, guards, eye, hearing and dust protection, pilot holes</td><td>1 x 3</td></tr><tr><td>7</td><td>Screws loosen; the beam shifts</td><td>use</td><td>1 x 2</td><td>maintenance checks; test T4</td><td>1 x 1</td></tr><tr><td>8</td><td>Splinters</td><td>use</td><td>2 x 1</td><td>edges rounded and sanded (step 10)</td><td>1 x 1</td></tr></tbody></table>
+<p>Item 1 is the hazard particular to a sawhorse with a sacrificial beam, and it is controlled in the geometry rather than by instruction alone. The residual risk is acceptable for workshop sawhorses built for one's own use; a sawhorse made for sale would need the seller to consider EU general product safety duties, which is outside this pack.</p></section>
+<section id="review"><h1>Review</h1><h2>Review record</h2>
+<p><strong>Status: no review yet.</strong> This pack revision has not been reviewed by anyone other than the run that generated it. It must not be released as build-ready until the record below is complete.</p>
+<h3>Required before release</h3>
+<ol><li><strong>Deterministic checks:</strong> <code>python3 tools/check.py</code> passes on the exact revision being released. The result and the manifest hash go in the review record.</li><li><strong>Independent review:</strong> by a reviewer that is not the generating run, with access to every file in this folder. For this low-hazard item, a bounded AI review is acceptable where policy permits. It should cover:</li></ol>
+<ul><li>the duty and assumptions (design-basis.md);</li><li>the calculations and whether they match the drawn geometry, in particular the load paths along and across the beam;</li><li>the steel-free depth: screw lengths, counterbore depths and positions (SH-003);</li><li>buildability: the order of assembly, access for every screw, and the angle cuts;</li><li>tipping and the push limits in the operating guide;</li><li>any missing or unclear dimension, and the honesty of the cost and status claims.</li></ul>
+<ol><li><strong>Human decision:</strong> the maintainer accepts or rejects the review and grants package maturity. The generating run may not grant it.</li></ol>
+<h3>Record format</h3>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Reviewer identity and type</td><td></td></tr><tr><td>Scope</td><td></td></tr><tr><td>Revision and manifest sha256</td><td></td></tr><tr><td>Date</td><td></td></tr><tr><td>Findings and exceptions</td><td></td></tr><tr><td>Blockers</td><td></td></tr><tr><td>Recommendation (approve, revise, reject)</td><td></td></tr></tbody></table>
+<h3>Reviews</h3>
+<p>None yet.</p></section>
+<section id="commissioning"><h1>Commissioning</h1><h2>Commissioning and acceptance tests: AC-BP-SH revision A</h2>
+<p>Run these tests on each sawhorse after building and before first use. Record each result in <code>test-record.csv</code> with the date, the tester, the revision and any as-built changes. Then file the record and photographs under <code>evidence/</code> through AC's evidence ingestion. A test passes only on a measured result: a test that was not done is recorded as not done, never as a pass.</p>
+<p>Equipment: a tape measure, a straightedge of at least 1.2 m, a steel rule with a fixed reference, known weights (for example six 25 kg sandbags), a hanging scale reading to at least 250 N, and a helper.</p>
+<p>Safety for the load tests: load gradually and keep feet out from under the beam. Stop at once if anything cracks or moves.</p>
+<table><thead><tr><th>Test</th><th>Procedure</th><th>Acceptance</th></tr></thead><tbody><tr><td>T1 Level and rocking</td><td>Stand both sawhorses on a flat floor, beams parallel. Press each end of each beam. Lay the straightedge across both beams.</td><td>No rocking; the two beam tops level within 2 mm.</td></tr><tr><td>T2 Distributed load</td><td>Spread 150 kg along the beam between the end frames. Leave it 10 minutes, unload and measure the beam's mid-span height against the starting value.</td><td>No cracking or joint movement; residual 1 mm or less.</td></tr><tr><td>T3 Point load</td><td>Measure the beam's mid-span height from a fixed reference. Put 100 kg on a short board across the middle of the beam. Measure, unload, and measure again after 10 minutes.</td><td>Deflection 0.7 mm or less (calculated 0.1 mm; the limit allows 1.5 times the calculation plus 0.5 mm for reading). Residual 1 mm or less.</td></tr><tr><td>T4 Working forces</td><td>With 150 kg on the beam and the feet blocked, pull the top of the beam along its length with 200 N on the scale, then across it with 150 N.</td><td>No visible joint movement; the beam returns to within 1 mm of where it started.</td></tr><tr><td>T5 End load</td><td>With the sawhorse empty, hang or place 25 kg on the end of the beam, over its last 50 mm. A helper stands by.</td><td>It does not tip. (The calculation gives tipping at about 45 kg.)</td></tr><tr><td>T6 Steel-free top</td><td>Before step 7 of the instructions, measure each cleat counterbore's depth; after step 9, measure the height of the upper row of web screws below the beam top.</td><td>Counterbores 10 mm diameter, 20 mm deep, within 2 mm; no screw within 45 mm of the beam top.</td></tr></tbody></table>
+<p>When T1 to T6 pass on both sawhorses, the result can support an application for package maturity level 5 (prototyped) at the next review. A failed test opens a correction task against the failed criterion.</p></section>
+<section id="operation"><h1>Operating guide</h1><h2>Operating guide: AC-BP-SH revision A</h2>
+<h3>Limits of use (each sawhorse)</h3>
+<table><thead><tr><th>Limit</th><th>Value</th></tr></thead><tbody><tr><td>Load spread along the beam</td><td>150 kg at most</td></tr><tr><td>Load at one point on the beam</td><td>100 kg at most (a person kneeling on stock)</td></tr><tr><td>Load on the beam's overhang</td><td>25 kg at most; keep loads between the end frames</td></tr><tr><td>Push or pull at the top of an empty sawhorse</td><td>30 N across, 42 N along</td></tr><tr><td>Saw depth into the beam</td><td>no more than 45 mm</td></tr><tr><td>Environment</td><td>sheltered; brief outdoor use in dry weather</td></tr></tbody></table>
+<h3>Using the pair</h3>
+<ul><li>Set the two sawhorses parallel, on level ground, with the work resting across both beams.</li><li>For a crosscut, support both sides of the cut so the offcut does not drop and pinch the blade; for sheet material, add a third support or sacrificial battens across the beams.</li><li>Set a circular saw to cut 5 to 10 mm deeper than the stock. Cutting into the beam is expected; cutting deeper than 45 mm can reach a screw.</li><li>The empty sawhorse tips at about 45 N pushed across the top. Loaded with 150 kg it takes about 567 N.</li></ul>
+<h3>Do not</h3>
+<ul><li>stand, sit or climb on a sawhorse, or use the pair as a scaffold or platform;</li><li>put heavy loads on the overhanging ends of the beam;</li><li>leave them outdoors.</li></ul></section>
+<section id="maintenance"><h1>Maintenance</h1><h2>Maintenance</h2>
+<table><thead><tr><th>Interval</th><th>Task</th></tr></thead><tbody><tr><td>Monthly, in regular use</td><td>Check for rocking and loose screws; tighten them.</td></tr><tr><td>Every 6 months</td><td>Check the legs and the beam for splits, the plywood for delamination.</td></tr><tr><td>When the beam is cut to 45 mm deep anywhere, or is split</td><td>Replace the beam (below).</td></tr></tbody></table>
+<h3>Replacing the beam</h3>
+<p>Lay the sawhorse on its side. Remove the web's upper row of screws, then the two 6 x 100 screws up through the spreaders (so the stretcher can drop away from under the cleats), then the four 5 x 70 screws up through the cleats. Lift the beam off. Cut a new P01 to the cut list, fit it as in steps 7 to 9 of the instructions, and drive the web screws at least 20 mm from the old holes.</p>
+<p><strong>Spares:</strong> a few screws of each size; a beam blank.</p>
+<p><strong>Troubleshooting</strong></p>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Remedy</th></tr></thead><tbody><tr><td>Rocks</td><td>uneven floor, or a foot cut short</td><td>shim the short foot</td></tr><tr><td>Sways along the beam</td><td>loose web or stretcher screws</td><td>tighten them</td></tr><tr><td>Legs spread</td><td>loose spreader screws</td><td>tighten; replace a split spreader</td></tr></tbody></table>
+<p><strong>Failure modes to record as evidence:</strong> any split, loose joint, tip-over or blade strike, with the date, the load and a photograph. These feed the next revision.</p></section>
+<section id="economics"><h1>Economics</h1><h2>Productive economics</h2>
+<p>The sawhorses produce nothing by themselves. They enable timber preparation for every later workshop build. No output, saving or revenue is claimed for them.</p>
+<table><thead><tr><th>Quantity</th><th>Status</th></tr></thead><tbody><tr><td>Material cost</td><td>from dated retail prices: see <code>materials/bom.csv</code> and the total in <code>README.md</code>; leftovers from the workbench reduce it</td></tr><tr><td>Labour to build</td><td>estimated 7 to 8 hours for the pair, one competent person (a drafting estimate, not a measurement)</td></tr><tr><td>Tools</td><td>assumed already owned (materials/tools.csv)</td></tr><tr><td>Life</td><td>not known; the beam is a wearing part and is replaced</td></tr><tr><td>Output</td><td>none claimed</td></tr></tbody></table>
+<h3>To record when they are built</h3>
+<ul><li>actual material cost and any reused material;</li><li>actual hours, by step;</li><li>the as-built revision and any changes;</li><li>later: beams replaced, and any failures.</li></ul></section>
+<section id="evidence"><h1>Evidence</h1><h2>Evidence</h2>
+<p>There is <strong>no physical evidence</strong> for this revision yet: it has not been built or tested.</p>
+<p>Physical evidence enters AC only through the authorised evidence path: test records (commissioning/test-record.csv), dated photographs, and the as-built revision. It is never inferred from a digital check. Do not put files here by hand to claim a test. A record added here is a draft until AC ingests and reviews it.</p></section>
+<section id="sources"><h1>Sources</h1><h2>Sources</h2>
+<h3>Standards and data (cited, not redistributed)</h3>
+<ul><li>EN 1995-1-1:2004+A2:2014, Eurocode 5: design of timber structures, general rules. Used for the strength, connection and stability method.</li><li>EN 1990:2002, basis of structural design: partial factor 1.5 on variable actions.</li><li>EN 338:2016, structural timber, strength classes: C24 values.</li><li>Metsä Wood, plywood technical data for concrete formwork (18 mm, standard lay-up, EN 789 values): plywood bending, stiffness and rolling shear.</li><li>EN 314-2 and EN 636: plywood bonding class and use class.</li></ul>
+<h3>Designs consulted for the form</h3>
+<ul><li>David M. MacMillan, "Sawhorses", Circuitous Root, 2020: https://circuitousroot.com/dmm/posts-2020/post-2020-05-18-sawhorses/index.html (CC BY-SA 4.0 page text). Consulted for the general form only; nothing is copied.</li></ul>
+<h3>Shared with AC-BP-WB</h3>
+<ul><li>Material prices, the screw model and the material values come from AC-BP-WB revision B (<code>packs/AC-BP-WB/B</code>).</li></ul></section>
+<section id="selection"><h1>Design selection</h1><h2>Design selection: adopt, adapt or invent</h2>
+<p><strong>Decision: invent (engineer a simple design).</strong></p>
+<table><thead><tr><th>Route</th><th>Considered</th><th>Finding</th></tr></thead><tbody><tr><td>Adopt a complete open design</td><td>Screened on 2026-12-12 (<code>../research/G-01-adopt-screen.md</code>).</td><td>None passes: plans are all rights reserved, paid, or not open source. The nearest, David M. MacMillan's sawhorse (Circuitous Root), has CC BY-SA 4.0 page text and drawings described as open source hardware without a named licence.</td></tr><tr><td>Adapt that design</td><td>Considered.</td><td>Adapting its files would put this design under CC BY-SA 4.0 instead of CERN-OHL-S-2.0, and its form (A-frame, splayed legs, plywood gussets) is generic. It needs US lumber and has no calculations.</td></tr><tr><td>Invent</td><td>Selected.</td><td>A trestle of the workbench's timber section and plywood, with a replaceable beam kept free of steel in its top 45 mm, end frames of one angle, and a plywood web for stiffness along the beam. Every dimension, part and screw is specified and checked. No file or drawing from another design is used.</td></tr></tbody></table></section>
+<section id="attribution"><h1>Attribution</h1><h2>Attribution</h2>
+<ul><li>Design, calculations, drawings and documents: Applied Commons. Revision A was drafted by an AI engineering run (Claude, in a maintainer's Claude Code session) for independent review. It is not certified by any person or body.</li><li>Material values: EN 338:2016 (C24) and Metsä Wood's published technical data for 18 mm birch plywood. The method follows EN 1995-1-1. These are cited, not copied; see <code>sources/sources.md</code>.</li><li>No third-party design is used. The general form of a splayed-leg sawhorse is traditional; David M. MacMillan's open sawhorse design was consulted (see <code>sources/sources.md</code>).</li><li>Prices: the public retail listings named in <code>materials/prices.csv</code>, read on the date given there.</li></ul></section>
+<section id="changelog"><h1>Change log</h1><h2>Change log</h2>
+<h3>Revision A (draft, 2026-12-12)</h3>
+<ul><li>First issue. A pair of trestle sawhorses of 45 x 95 C24 and 18 mm birch plywood, screwed, with a replaceable beam kept free of steel in its top 45 mm.</li><li>Every derived file is generated from <code>design/parameters.json</code> by <code>tools/build.py</code> and checked by <code>tools/check.py</code>.</li><li>Open: independent review; physical build and tests.</li></ul></section>
+<p>Offline copy: this file needs no network. Editable sources are in the pack folder; file hashes are in manifest.json.</p></body></html>

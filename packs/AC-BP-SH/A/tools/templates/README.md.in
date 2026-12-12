@@ -1,0 +1,35 @@
+# {{id}} revision {{revision}}: {{title}}
+
+**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+
+A pair of sawhorses for timber preparation: holding stock for marking out, crosscutting and ripping, breaking down plywood sheets, and holding assemblies too big for the bench. Each is a {{beam_length}} mm beam, {{height}} mm high, on two splayed end frames. The beam is the wearing part: saw into it, and replace it when it is worn. It is the second item in the proving ground's workshop stage, after the workbench (AC-BP-WB), and is built from the same timber, plywood and screws.
+
+| | |
+|---|---|
+| Size (each) | beam {{beam_length}} mm long, top {{height}} mm above the floor; feet {{foot_spread}} mm apart across the beam |
+| Duty (each) | {{dist_kg}} kg spread along the beam; {{point_kg}} kg at mid-beam (a person kneeling on stock); {{h_length}} N along and {{h_width}} N across at the top |
+| Mass | about {{mass_kg}} kg each |
+| Materials (pair) | {{n_boards}} lengths of 45 x 95 C24 at {{stock_length}} mm; part of {{n_sheets}} plywood sheet 1525 x 1525 x 18; {{n_s5x45}} screws 5 x 45, {{n_s5x70}} screws 5 x 70, {{n_s6x100}} screws 6 x 100; no glue |
+| Cost (pair) | {{cost_line}} |
+| Saw safety | no steel in the top {{steel_free}} mm of the beam: a blade that cuts into it does not reach a screw |
+| Stability | {{end_tip_kg}} kg on the end of the beam tips the empty sawhorse; pushed across the top, it tips at about {{tip_width_N}} N empty |
+| Calculations | {{calc_result}} (largest utilisation {{max_util}}); see engineering/calculations/results.md |
+
+## Contents
+
+- `pack.html`: everything below in one file that opens offline.
+- `design-basis.md`: use, duty, assumptions, limits, acceptance criteria.
+- `design/parameters.json`: the controlled dimensions. All derived files come from it.
+- `design/drawings/`: SH-001 general arrangement, SH-002 parts, SH-003 joints and fixings, SH-004 cutting plans (SVG, A3).
+- `design/cad/`: `sawhorse.scad` (OpenSCAD), `sawhorse.stl` (3D model of one sawhorse), `plywood-parts.dxf` (gusset and web outlines and holes).
+- `materials/`: `bom.csv`, `cut-list.csv`, `stock-plan.csv`, `prices.csv` (dated sources), `tools.csv`, `procurement.md`.
+- `construction/instructions.md` with step figures.
+- `engineering/`: `calculations/` (`calc.py`, results), `risk-assessment.md`, `review.md`.
+- `commissioning/`: `acceptance-tests.md` and `test-record.csv`.
+- `operation/`: operating guide and maintenance.
+- `economics/`, `evidence/`, `sources/`, `ATTRIBUTION.md`, `CHANGELOG.md`, `LICENSE.md`.
+- `tools/`: `build.py` regenerates every derived file; `check.py` runs the deterministic checks; `test_pack.py` proves the checks catch what they are meant to catch.
+
+## Changing a dimension
+
+Edit `design/parameters.json`, then run `python3 tools/build.py` and `python3 tools/check.py`. The drawings, cut list, stock plan, BOM, CAD, calculations, instructions and tests change together. A hand edit to any derived file fails the check.

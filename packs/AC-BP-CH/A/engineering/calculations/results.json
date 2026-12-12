@@ -1,0 +1,1002 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Actions: snow s = mu1 Ce Ct sk (EN 1991-1-3) on plan area, medium-term; wind peak pressure qp(z) for terrain category II (EN 1991-1-4, z0 = 0.05 m, zmin = 2 m, kr = 0.19, co = 1), short-term; point loads instantaneous; perch and nest loads long-term. gamma_G 1.35 (0.9 favourable), gamma_Q 1.5, psi0 snow 0.7, wind 0.6.",
+    "Snow sk and wind vb,0 are the values in design/parameters.json; the Estonian national annex values were not available to this draft and must be confirmed (design-basis.md).",
+    "Wind cpe,10 for the monopitch roof are from EN 1991-1-4 Table 7.3a as read for this draft, interpolated linearly in pitch between 5 and 15 degrees; walls D/E from Table 7.1 by h/d with the 0.85 lack-of-correlation factor; cpi +0.2 or -0.3, whichever is worse; overhang underside +0.8 on the windward eave. These values must be checked against the standard before release.",
+    "Service class 3, kdef 2.0. Untreated members C24 (EN 338); treated members (skids, posts, sills, bottom rails) of unstated grade designed as C18.",
+    "Across the house, the long-wall wind goes through the posts (simply supported between the base bolt and the roof) to the roof diaphragm (battens, sheets and steel X straps in the end bays) and down the two end walls. The intermediate frames carry gravity and uplift only; the knee gussets carry shear at the post top, not frame moments.",
+    "End-wall racking: plywood shear walls with fastener capacity per EN 1995-1-1 9.2.4.2 (Method A); the openings are allowed for by the perforated-shear-wall reduction C0 = r/(3 - 2r), r = 1/(1 + A0/(h sum Li)) (AWC SDPWS 4.3, not part of Eurocode 5), with hold-down at the corner posts only. A reviewer must accept or replace this model.",
+    "Along the house, half the end-wall wind goes to the roof plane and the corner-post tops, then through the eave rails to one steel X strap per long wall in the front bay, and into the skids through the bottom rails; the other half goes through the end sill to the corner-post bases and the post bolts.",
+    "Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, no rope effect for screws; bolts with the rope effect from 40 mm washers, limited to 25 %) with effective diameters 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws), f_u 500 N/mm2; plywood embedment taken as the timber's; thin steel plate rules (8.2.3) for the perforated strap. Withdrawal 8.7.2. Bolts M10 and M12 property class 4.6; steel plate between thin and thick interpolated (8.2.3).",
+    "Steel straps: 40 x 1.5 perforated galvanised strap, steel S250GD, net section with two 5 mm holes across; the strap's own data sheet governs when bought.",
+    "Skids: each two-lamination skid (90 x 195, C18) spans the house length carrying half the loaded house with a dynamic factor while towed over a hollow; laminations screwed, not glued, so only the sum of the two lamination capacities is used.",
+    "Towing: start-up pull = friction coefficient x (house + hens) x mass factor, x dynamic factor; a two-leg bridle from the front plates shares it equally; the bridle angle increases each leg's force. The bridle apex is free, so towing does not twist the house (stated, not proven; acceptance test T6 checks the diagonals after towing).",
+    "Stability (EQU): the house tips about the leeward skid's outer face or lifts bodily; anchors at the four skid ends with straps at 45 degrees in plan and elevation; only the two windward anchors resist tipping; all four resist sliding with the ground friction coefficient. Anchor capacity is the design value in design/parameters.json and must be shown on site by the pull test (T5).",
+    "The roof and wall sheets and their screws are designed by their supplier's span and fixing tables for the batten spacing used; this calculation does not check the sheet."
+  ],
+  "checks": [
+    {
+      "action": 3.711,
+      "id": "BATTEN-SNOW",
+      "notes": "span 936 mm, 455 mm of roof each",
+      "pass": true,
+      "resistance": 15.267,
+      "title": "Batten bending, snow",
+      "unit": "N/mm2",
+      "utilisation": 0.243
+    },
+    {
+      "action": 11.12,
+      "id": "BATTEN-POINT",
+      "notes": "EN 1991-1-1 roof category H point load",
+      "pass": true,
+      "resistance": 21.139,
+      "title": "Batten bending, 1 kN person at mid-span",
+      "unit": "N/mm2",
+      "utilisation": 0.526
+    },
+    {
+      "action": 1.22,
+      "id": "BATTEN-SLS",
+      "notes": "limit span/150",
+      "pass": true,
+      "resistance": 6.24,
+      "title": "Batten deflection, snow, final",
+      "unit": "mm",
+      "utilisation": 0.196
+    },
+    {
+      "action": 805.63,
+      "id": "BATTEN-UPLIFT",
+      "notes": "cpe -2.5, cpi +0.2; 1 S6x100 per crossing",
+      "pass": true,
+      "resistance": 1852.362,
+      "title": "Batten screw withdrawal, edge zone uplift",
+      "unit": "N",
+      "utilisation": 0.435
+    },
+    {
+      "action": 7.559,
+      "id": "RAFTER-BEND",
+      "notes": "plan span 2125 mm, 841 mm of roof each",
+      "pass": true,
+      "resistance": 12.082,
+      "title": "Rafter bending, snow",
+      "unit": "N/mm2",
+      "utilisation": 0.626
+    },
+    {
+      "action": 0.77,
+      "id": "RAFTER-SHEAR",
+      "notes": "k_cr 0.67",
+      "pass": true,
+      "resistance": 2.0,
+      "title": "Rafter shear at the post",
+      "unit": "N/mm2",
+      "utilisation": 0.385
+    },
+    {
+      "action": 0.525,
+      "id": "RAFTER-BEARING",
+      "notes": "k_c,90 1.5 (C24, on a support)",
+      "pass": true,
+      "resistance": 1.875,
+      "title": "Rafter bearing on the post top",
+      "unit": "N/mm2",
+      "utilisation": 0.28
+    },
+    {
+      "action": 4.64,
+      "id": "RAFTER-SLS",
+      "notes": "limit span/200",
+      "pass": true,
+      "resistance": 10.891,
+      "title": "Rafter deflection, snow, final",
+      "unit": "mm",
+      "utilisation": 0.426
+    },
+    {
+      "action": 0.226,
+      "id": "POST-COMB",
+      "notes": "eq. 6.23; height 1865 mm, k_c 0.55",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "High-side post, wind across plus snow, buckling",
+      "unit": "-",
+      "utilisation": 0.226
+    },
+    {
+      "action": 358.107,
+      "id": "GUSSET-POST",
+      "notes": "16 S5x45; eccentricities 26 and 255 mm",
+      "pass": true,
+      "resistance": 424.667,
+      "title": "Knee gusset screws into the post, uplift and wind",
+      "unit": "N",
+      "utilisation": 0.843
+    },
+    {
+      "action": 250.029,
+      "id": "GUSSET-RAFTER",
+      "notes": "6 S5x45, group centred over the post",
+      "pass": true,
+      "resistance": 424.667,
+      "title": "Knee gusset screws into the rafter",
+      "unit": "N",
+      "utilisation": 0.589
+    },
+    {
+      "action": 1363.032,
+      "id": "POST-BOLT",
+      "notes": "M10 4.6 through skid (90) and post (95)",
+      "pass": true,
+      "resistance": 3288.64,
+      "title": "Post-to-skid bolt, uplift",
+      "unit": "N",
+      "utilisation": 0.414
+    },
+    {
+      "action": 0.539,
+      "id": "WASHER-BEARING",
+      "notes": "40 mm washer, 3 f_c,90 (8.5.2)",
+      "pass": true,
+      "resistance": 3.554,
+      "title": "Post bolt washer bearing, wind across",
+      "unit": "N/mm2",
+      "utilisation": 0.152
+    },
+    {
+      "action": 1.845,
+      "id": "ENDWALL-RACKING-FRONT",
+      "notes": "Method A with perforated-wall factor C0 0.84",
+      "pass": true,
+      "resistance": 5.255,
+      "title": "End wall racking, front",
+      "unit": "kN",
+      "utilisation": 0.351
+    },
+    {
+      "action": 1.845,
+      "id": "ENDWALL-RACKING-REAR",
+      "notes": "Method A with perforated-wall factor C0 0.42",
+      "pass": true,
+      "resistance": 2.649,
+      "title": "End wall racking, rear",
+      "unit": "kN",
+      "utilisation": 0.696
+    },
+    {
+      "action": 2451.698,
+      "id": "ENDWALL-HOLDDOWN",
+      "notes": "M10 bolt",
+      "pass": true,
+      "resistance": 3288.64,
+      "title": "Corner post hold-down plus its roof uplift",
+      "unit": "N",
+      "utilisation": 0.746
+    },
+    {
+      "action": 1983.573,
+      "id": "ROOF-STRAP",
+      "notes": "40 x 1.5 S250GD, net section",
+      "pass": true,
+      "resistance": 11250.0,
+      "title": "Roof X strap tension",
+      "unit": "N",
+      "utilisation": 0.176
+    },
+    {
+      "action": 330.596,
+      "id": "ROOF-STRAP-SCREWS",
+      "notes": "6 CS5x40 each end",
+      "pass": true,
+      "resistance": 511.099,
+      "title": "Roof strap screws into the end batten",
+      "unit": "N",
+      "utilisation": 0.647
+    },
+    {
+      "action": 1553.573,
+      "id": "WALL-STRAP",
+      "notes": "strap at 62 deg",
+      "pass": true,
+      "resistance": 11250.0,
+      "title": "Long-wall X strap tension, wind along",
+      "unit": "N",
+      "utilisation": 0.138
+    },
+    {
+      "action": 258.929,
+      "id": "WALL-STRAP-SCREWS",
+      "notes": "6 CS5x40 each end",
+      "pass": true,
+      "resistance": 511.099,
+      "title": "Wall strap screws into the rails",
+      "unit": "N",
+      "utilisation": 0.507
+    },
+    {
+      "action": 359.308,
+      "id": "RAIL-POST-SCREW",
+      "notes": "2 S6x100 at each corner post",
+      "pass": true,
+      "resistance": 682.649,
+      "title": "Eave rail to corner post, wind along",
+      "unit": "N",
+      "utilisation": 0.526
+    },
+    {
+      "action": 0.249,
+      "id": "BOTTOM-RAIL-SCREWS",
+      "notes": "3 S6x160 in the front bay, 2 take the lift; eq. 8.28",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Bottom rail to skid, strap foot (shear and withdrawal)",
+      "unit": "-",
+      "utilisation": 0.249
+    },
+    {
+      "action": 1.86,
+      "id": "RAIL-WIND",
+      "notes": "cpe -1.2 zone A, 650 mm of sheet",
+      "pass": true,
+      "resistance": 16.442,
+      "title": "Mid rail bending across, corner suction",
+      "unit": "N/mm2",
+      "utilisation": 0.113
+    },
+    {
+      "action": 3.7,
+      "id": "END-SILL",
+      "notes": "between the corner posts",
+      "pass": true,
+      "resistance": 12.331,
+      "title": "End sill bending out of plane",
+      "unit": "N/mm2",
+      "utilisation": 0.3
+    },
+    {
+      "action": 6.269,
+      "id": "SKID-BRIDGE",
+      "notes": "each skid spans the house length",
+      "pass": true,
+      "resistance": 11.825,
+      "title": "Skid bending, house towed over a hollow",
+      "unit": "N/mm2",
+      "utilisation": 0.53
+    },
+    {
+      "action": 6369.895,
+      "id": "TOW-PLATE-BOLTS",
+      "notes": "2 M12, n_ef 1.67",
+      "pass": true,
+      "resistance": 7674.02,
+      "title": "Tow plate bolts, start-up pull",
+      "unit": "N",
+      "utilisation": 0.83
+    },
+    {
+      "action": 6369.895,
+      "id": "TOW-PLATE-STEEL",
+      "notes": "EN 1993-1-1 6.2.3",
+      "pass": true,
+      "resistance": 87091.2,
+      "title": "Tow plate net section at the shackle hole",
+      "unit": "N",
+      "utilisation": 0.073
+    },
+    {
+      "action": 2.054,
+      "id": "PERCH-BEND",
+      "notes": "span 1985 mm",
+      "pass": true,
+      "resistance": 11.125,
+      "title": "Perch bending, full of hens plus a landing",
+      "unit": "N/mm2",
+      "utilisation": 0.185
+    },
+    {
+      "action": 2.804,
+      "id": "PERCH-SLS",
+      "notes": "limit span/200",
+      "pass": true,
+      "resistance": 9.925,
+      "title": "Perch deflection, full, final",
+      "unit": "mm",
+      "utilisation": 0.282
+    },
+    {
+      "action": 0.922,
+      "id": "LEDGER-BEND",
+      "notes": "spans between posts",
+      "pass": true,
+      "resistance": 11.125,
+      "title": "Perch ledger bending",
+      "unit": "N/mm2",
+      "utilisation": 0.083
+    },
+    {
+      "action": 296.679,
+      "id": "LEDGER-SCREWS",
+      "notes": "2 S6x100 per post",
+      "pass": true,
+      "resistance": 1025.731,
+      "title": "Ledger to post screws",
+      "unit": "N",
+      "utilisation": 0.289
+    },
+    {
+      "action": 0.122,
+      "id": "NEST-SCREWS",
+      "notes": "8 S5x45; unit 12 kg, 4 hens, lid leaned on",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Nest unit to rails (shear and withdrawal)",
+      "unit": "-",
+      "utilisation": 0.122
+    },
+    {
+      "action": 5.335,
+      "id": "STAB-ANCHOR",
+      "notes": "wind on the high side",
+      "pass": true,
+      "resistance": 8.0,
+      "title": "Anchor tension against the anchor's design capacity",
+      "unit": "kN",
+      "utilisation": 0.667
+    },
+    {
+      "action": 5.335,
+      "id": "STAB-STRAP",
+      "notes": "LC of the ratchet strap",
+      "pass": true,
+      "resistance": 20.0,
+      "title": "Anchor strap tension against its lashing capacity",
+      "unit": "kN",
+      "utilisation": 0.267
+    },
+    {
+      "action": 5335.181,
+      "id": "STAB-PLATE-BOLTS",
+      "notes": "force at 45 deg to the grain",
+      "pass": true,
+      "resistance": 8142.687,
+      "title": "Plate bolts under the anchor pull",
+      "unit": "N",
+      "utilisation": 0.655
+    },
+    {
+      "action": 5.17,
+      "id": "SKID-UPLIFT",
+      "notes": "60 % of the roof uplift on the windward skid",
+      "pass": true,
+      "resistance": 9.197,
+      "title": "Skid bending between the anchors, uplift",
+      "unit": "N/mm2",
+      "utilisation": 0.562
+    }
+  ],
+  "loads": {
+    "g_roof_kN_m2": 0.082,
+    "qp_kN_m2": 0.494,
+    "self_weight_kN": 5.597,
+    "snow_roof_kN_m2": 1.6,
+    "z_ref_mm": 2292.332
+  },
+  "mass_kg": 570.52,
+  "pack": "AC-BP-CH",
+  "parameters_sha256_12": "d808b40329e5",
+  "predictions": {
+    "perch_40kg_deflection_mm": 1.808,
+    "rafter_snow_deflection_mm": 4.64,
+    "tow_force_kN": 5.731,
+    "tow_force_per_plate_design_kN": 6.37
+  },
+  "revision": "A",
+  "rules": [
+    {
+      "pass": true,
+      "provided": "5.99 hens/m2 (8.34 m2)",
+      "required": "<= 6 hens/m2",
+      "rule": "Stocking density inside",
+      "source": "Reg. (EU) 2020/464 Annex I Part IV"
+    },
+    {
+      "pass": true,
+      "provided": "203 mm",
+      "required": ">= 180 mm",
+      "rule": "Perch length per hen",
+      "source": "Reg. (EU) 2020/464 Annex I Part IV"
+    },
+    {
+      "pass": true,
+      "provided": "6.2",
+      "required": "<= 7",
+      "rule": "Hens per nest",
+      "source": "Reg. (EU) 2020/464 Annex I Part IV"
+    },
+    {
+      "pass": true,
+      "provided": "300 mm",
+      "required": ">= 300 mm",
+      "rule": "Clear space between perches",
+      "source": "Directive 1999/74/EC Art. 4 (guidance below 350 hens)"
+    },
+    {
+      "pass": true,
+      "provided": "200 mm front, 853 mm to the next post",
+      "required": ">= 200 mm",
+      "rule": "Perch to wall",
+      "source": "Directive 1999/74/EC Art. 4 (guidance below 350 hens)"
+    },
+    {
+      "pass": true,
+      "provided": "450 x 450 mm",
+      "required": ">= 400 x 350 mm",
+      "rule": "Pop-hole size",
+      "source": "Directive 1999/74/EC Art. 4 (guidance below 350 hens)"
+    },
+    {
+      "pass": true,
+      "provided": "450 mm",
+      "required": ">= 334 mm",
+      "rule": "Pop-hole length per floor area",
+      "source": "Reg. (EU) 2020/464 Art. 15"
+    },
+    {
+      "pass": true,
+      "provided": "15%",
+      "required": ">= 10% of floor",
+      "rule": "Permanent ventilation opening",
+      "source": "AC design rule (about 1/10 of the floor, practical guidance)"
+    },
+    {
+      "pass": true,
+      "provided": "100 mm",
+      "required": ">= 80 mm",
+      "rule": "Perches above the nest entrances",
+      "source": "AC design rule (hens roost on the highest place)"
+    },
+    {
+      "pass": true,
+      "provided": "200 m2 paddock, operating guide",
+      "required": ">= 4 m2 per hen",
+      "rule": "Outdoor area",
+      "source": "Reg. (EU) 2020/464 Annex I Part IV"
+    }
+  ],
+  "screws": {
+    "CS5x40 strap to timber": {
+      "FvRd": 511.099
+    },
+    "M10 post bolt": {
+      "FvRd": 3288.64
+    },
+    "M12 plate bolt": {
+      "FvRd": 4595.969
+    },
+    "S5x45 ply to timber": {
+      "FvRd": 424.667
+    },
+    "S6x100 45 to 55": {
+      "FaxRd": 1852.362,
+      "FvRd": 682.649,
+      "lef": 49
+    },
+    "S6x160 rail to skid": {
+      "FaxRd": 2037.895,
+      "FvRd": 652.738,
+      "lef": 59
+    }
+  },
+  "setouts": [
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J1 gusset to post",
+      "member": "post, uplift along grain to its top end",
+      "ok": true,
+      "provided": 60,
+      "required": 60.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J1 gusset to post",
+      "member": "post, uplift along grain to its top end",
+      "ok": true,
+      "provided": 30,
+      "required": 25.0,
+      "rule": "a1"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J1 gusset to post",
+      "member": "post, uplift along grain to its top end",
+      "ok": true,
+      "provided": 35,
+      "required": 15,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S5x45",
+      "joint": "J1 gusset to post",
+      "member": "post, wind across the grain (both edges loaded)",
+      "ok": true,
+      "provided": 35,
+      "required": 35.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S5x45",
+      "joint": "J1 gusset to post",
+      "member": "post, wind across the grain (both edges loaded)",
+      "ok": true,
+      "provided": 25,
+      "required": 20.0,
+      "rule": "a2"
+    },
+    {
+      "alpha": 77.307,
+      "fastener": "S5x45",
+      "joint": "J2 gusset to rafter",
+      "member": "rafter, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 40,
+      "required": 34.511,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 77.307,
+      "fastener": "S5x45",
+      "joint": "J2 gusset to rafter",
+      "member": "rafter, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 45,
+      "required": 19.878,
+      "rule": "a2"
+    },
+    {
+      "alpha": 77.307,
+      "fastener": "S5x45",
+      "joint": "J2 gusset to rafter",
+      "member": "rafter, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 60,
+      "required": 15,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J2 gusset to rafter",
+      "member": "rafter, wind along the grain",
+      "ok": true,
+      "provided": 43.9,
+      "required": 25.0,
+      "rule": "a1"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J2 gusset to rafter",
+      "member": "rafter, wind along the grain",
+      "ok": true,
+      "provided": 425.396,
+      "required": 60.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "M10",
+      "joint": "J4 post to skid",
+      "member": "post, uplift along the grain to its bottom end",
+      "ok": true,
+      "provided": 80.0,
+      "required": 80.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "M10",
+      "joint": "J4 post to skid",
+      "member": "skid, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 60,
+      "required": 40.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "M10",
+      "joint": "J4 post to skid",
+      "member": "skid, snow across the grain to its bottom edge",
+      "ok": true,
+      "provided": 135,
+      "required": 40.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "M10",
+      "joint": "J4 post to skid",
+      "member": "corner post, end-wall wind across the grain (x)",
+      "ok": true,
+      "provided": 47.5,
+      "required": 40.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J5 rail to post",
+      "member": "post, wall-bracing force across the grain (x)",
+      "ok": true,
+      "provided": 47.5,
+      "required": 42.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x100",
+      "joint": "J5 rail to post",
+      "member": "rail, force along the grain to its end",
+      "ok": true,
+      "provided": 127.5,
+      "required": 72.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J5 rail to post",
+      "member": "rail, strap uplift across the grain",
+      "ok": true,
+      "provided": 47.5,
+      "required": 42.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 62.448,
+      "fastener": "CS5x40",
+      "joint": "J6 wall strap to rail",
+      "member": "rail, strap force at 62 deg to the grain",
+      "ok": true,
+      "provided": 35,
+      "required": 32.732,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 62.448,
+      "fastener": "CS5x40",
+      "joint": "J6 wall strap to rail",
+      "member": "rail, strap force at 62 deg to the grain",
+      "ok": true,
+      "provided": 35,
+      "required": 15,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 62.448,
+      "fastener": "CS5x40",
+      "joint": "J6 wall strap to rail",
+      "member": "rail, strap force at 62 deg to the grain",
+      "ok": true,
+      "provided": 25,
+      "required": 19.433,
+      "rule": "a2"
+    },
+    {
+      "alpha": 62.448,
+      "fastener": "CS5x40",
+      "joint": "J6 wall strap to rail",
+      "member": "rail, strap force at 62 deg to the grain",
+      "ok": true,
+      "provided": 30,
+      "required": 22.313,
+      "rule": "a1"
+    },
+    {
+      "alpha": 62.448,
+      "fastener": "CS5x40",
+      "joint": "J6 wall strap to rail",
+      "member": "rail, strap force at 62 deg to the grain",
+      "ok": true,
+      "provided": 235,
+      "required": 46.564,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x160",
+      "joint": "J7 bottom rail to skid",
+      "member": "rail and skid, force along the grain",
+      "ok": true,
+      "provided": 22.5,
+      "required": 18.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x160",
+      "joint": "J7 bottom rail to skid",
+      "member": "rail and skid, force along the grain",
+      "ok": true,
+      "provided": 300,
+      "required": 30.0,
+      "rule": "a1"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x160",
+      "joint": "J7 bottom rail to skid",
+      "member": "rail and skid, force along the grain",
+      "ok": true,
+      "provided": 150,
+      "required": 72.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x100",
+      "joint": "J8 batten to rafter",
+      "member": "rafter, diaphragm force along the grain",
+      "ok": true,
+      "provided": 22.5,
+      "required": 18.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J8 batten to rafter",
+      "member": "batten, diaphragm force across the grain",
+      "ok": true,
+      "provided": 47.5,
+      "required": 42.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "CS5x40",
+      "joint": "J9 roof strap to batten",
+      "member": "batten, strap force across the grain",
+      "ok": true,
+      "provided": 47.5,
+      "required": 35.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "CS5x40",
+      "joint": "J9 roof strap to batten",
+      "member": "batten, strap force across the grain",
+      "ok": true,
+      "provided": 150,
+      "required": 35.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J10 end rafter to corner post",
+      "member": "rafter, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 50,
+      "required": 42.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J10 end rafter to corner post",
+      "member": "rafter, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 45,
+      "required": 24.0,
+      "rule": "a2"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J10 end rafter to corner post",
+      "member": "rafter, uplift across the grain to its top edge",
+      "ok": true,
+      "provided": 50,
+      "required": 18,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x100",
+      "joint": "J10 end rafter to corner post",
+      "member": "corner post, uplift along the grain to its top end",
+      "ok": true,
+      "provided": 125,
+      "required": 72.0,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J10 end rafter to corner post",
+      "member": "corner post, diaphragm force across the grain (y)",
+      "ok": true,
+      "provided": 47.5,
+      "required": 42.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J11 ledger to post",
+      "member": "ledger, perch load across the grain to its top edge",
+      "ok": true,
+      "provided": 50,
+      "required": 42.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J11 ledger to post",
+      "member": "ledger, perch load across the grain to its top edge",
+      "ok": true,
+      "provided": 45,
+      "required": 18,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S6x100",
+      "joint": "J11 ledger to post",
+      "member": "ledger, perch load across the grain to its top edge",
+      "ok": true,
+      "provided": 45,
+      "required": 24.0,
+      "rule": "a1"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x100",
+      "joint": "J11 ledger to post",
+      "member": "post, perch load along the grain",
+      "ok": true,
+      "provided": 25,
+      "required": 18.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S6x100",
+      "joint": "J11 ledger to post",
+      "member": "post, perch load along the grain",
+      "ok": true,
+      "provided": 45,
+      "required": 18.0,
+      "rule": "a2"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S5x45",
+      "joint": "J12 nest back to rail",
+      "member": "rail, nest weight across the grain to its bottom edge",
+      "ok": true,
+      "provided": 47.5,
+      "required": 35.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S5x45",
+      "joint": "J12 nest back to rail",
+      "member": "rail, nest weight across the grain to its bottom edge",
+      "ok": true,
+      "provided": 47.5,
+      "required": 15,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 90,
+      "fastener": "S5x45",
+      "joint": "J12 nest back to rail",
+      "member": "plywood back, weight towards its bottom edge",
+      "ok": true,
+      "provided": 47.5,
+      "required": 35.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "M12",
+      "joint": "J13 tow plate to skid",
+      "member": "skid, tow along the grain to its end",
+      "ok": true,
+      "provided": 110,
+      "required": 84,
+      "rule": "a3t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "M12",
+      "joint": "J13 tow plate to skid",
+      "member": "skid, tow along the grain to its end",
+      "ok": true,
+      "provided": 100,
+      "required": 60.0,
+      "rule": "a1"
+    },
+    {
+      "alpha": 90,
+      "fastener": "M12",
+      "joint": "J13 tow plate to skid",
+      "member": "skid, anchor pull down across the grain",
+      "ok": true,
+      "provided": 88.667,
+      "required": 48.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 90,
+      "fastener": "M12",
+      "joint": "J13 tow plate to skid",
+      "member": "skid, anchor pull down across the grain",
+      "ok": true,
+      "provided": 85,
+      "required": 36,
+      "rule": "a4c"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J14 end wall plywood to framing",
+      "member": "plywood, racking parallel to the panel edge",
+      "ok": true,
+      "provided": 20,
+      "required": 15.0,
+      "rule": "a4t"
+    },
+    {
+      "alpha": 0,
+      "fastener": "S5x45",
+      "joint": "J14 end wall plywood to framing",
+      "member": "sill, racking along the grain",
+      "ok": true,
+      "provided": 30,
+      "required": 15,
+      "rule": "a4c"
+    }
+  ],
+  "stability": {
+    "anchor_tension_kN": 5.335,
+    "cases": [
+      {
+        "H_kN": 3.899,
+        "T_kN": 2.974,
+        "V_kN": 5.076,
+        "name": "wind on the low side"
+      },
+      {
+        "H_kN": 3.899,
+        "T_kN": 5.335,
+        "V_kN": 8.894,
+        "name": "wind on the high side"
+      },
+      {
+        "H_kN": 1.916,
+        "T_kN": 2.139,
+        "V_kN": 6.692,
+        "name": "wind on an end"
+      }
+    ],
+    "governing_case": "wind on the high side",
+    "unanchored_gust_m_s": 14.219,
+    "unanchored_mode": "sliding, wind on the high side"
+  },
+  "strength_pass": true
+}

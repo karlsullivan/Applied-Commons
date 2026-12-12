@@ -1,0 +1,502 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Loads are variable actions with gamma_Q = 1.5. The distributed load (wet trays standing for weeks) is medium-term; the point load and horizontal forces are short-term; where a short-term load acts with the distributed load, k_mod for short-term is used (EN 1995-1-1 3.1.3(2)).",
+    "Service class from the parameters (3 by default): a propagation bench is watered daily and stands in air above 85 % RH for much of the season. k_def is applied to the whole distributed load (psi_2 = 1), which is conservative.",
+    "Slats span between the long-rail centrelines, simply supported. The whole point load is put on one slat at mid-span (no sharing with the next slat).",
+    "Each upper long rail carries half the top's distributed load and, separately, the whole point load; it is checked simply supported between the side-leg centrelines, and as a cantilever over the end (the end rails, which also carry the end slats, are ignored).",
+    "The side leg takes the rail's reaction plus the whole point load, pinned at both ends over its full height, buckling about its thin axis (the rails' bracing is ignored).",
+    "Along the bench each side frame takes half the horizontal force through one brace between the long rails, lapped on both side legs and fixed with one screw at each end. The upper long rail takes the force from the deck into one side leg; the brace takes it to the other side leg at mid-height; that leg carries it to the floor. Conservatively one corner's upper rail-to-leg screws take the whole half force, with the gravity load at the same time; each leg is checked in bending over the larger of foot-to-brace and brace-to-rail. Feet are pinned. No portal action is counted.",
+    "Across the bench each end frame takes half the horizontal force: the end slat's screws carry it from the deck into the upper end rail, the rail carries it into one end leg, the brace (between the end rails, lapped on both end legs, one screw at each end) carries it to the other end leg at mid-height, and that leg carries it to the floor. The braces put no vertical force into any rail, so no leg top is a loaded end.",
+    "The end-leg-to-side-leg tie screws locate the two legs at a corner; no load is assigned to them.",
+    "Screw lateral capacity: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect), effective diameter 3.4 mm, f_u = 500 N/mm2, predrilled. Set-out: EN 1995-1-1 Table 8.2 for predrilled holes (screws of 6 mm or less follow the nail rules, 8.7.1) with d = 5 mm, every distance taken for the force direction at that joint; the build stops if one is short (table in results.md).",
+    "Timber: strength graded C18 (EN 338) is the design basis, because graded treated C24 was not found in Estonian retail; C24 is the sensitivity run.",
+    "Stability: the empty bench on a level floor tips about the outer faces of its legs; self-weight from the mean density of C24 (420 kg/m3), which understates the mass of treated timber delivered wet and is conservative for tipping."
+  ],
+  "checks": [
+    {
+      "action": 0.337,
+      "id": "SLAT-UDL",
+      "notes": "span 695 mm",
+      "pass": true,
+      "resistance": 11.45,
+      "title": "Slat: bending under the distributed duty load",
+      "unit": "N/mm2",
+      "utilisation": 0.029
+    },
+    {
+      "action": 8.312,
+      "id": "SLAT-POINT",
+      "notes": "whole point load on one slat",
+      "pass": true,
+      "resistance": 12.331,
+      "title": "Slat: bending under the point load at mid-span, with the distributed load",
+      "unit": "N/mm2",
+      "utilisation": 0.674
+    },
+    {
+      "action": 0.803,
+      "id": "SLAT-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.831,
+      "title": "Slat: shear with the point load next to a rail",
+      "unit": "N/mm2",
+      "utilisation": 0.439
+    },
+    {
+      "action": 1.057,
+      "id": "SLAT-POINT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 4.633,
+      "title": "Slat: deflection under the point load (limit span/150)",
+      "unit": "mm",
+      "utilisation": 0.228
+    },
+    {
+      "action": 0.168,
+      "id": "SLAT-UDL-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 3.475,
+      "title": "Slat: final deflection under the distributed load, with creep (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.048
+    },
+    {
+      "action": 2.187,
+      "id": "RAIL-UDL",
+      "notes": "span 1436 mm",
+      "pass": true,
+      "resistance": 9.861,
+      "title": "Upper long rail: bending under half the distributed load",
+      "unit": "N/mm2",
+      "utilisation": 0.222
+    },
+    {
+      "action": 9.994,
+      "id": "RAIL-POINT",
+      "notes": "",
+      "pass": true,
+      "resistance": 10.619,
+      "title": "Upper long rail: bending under the point load at mid-span, with the distributed load",
+      "unit": "N/mm2",
+      "utilisation": 0.941
+    },
+    {
+      "action": 4.092,
+      "id": "RAIL-CANT",
+      "notes": "cantilever 182 mm",
+      "pass": true,
+      "resistance": 10.619,
+      "title": "Upper long rail: bending over the end, point load at the end",
+      "unit": "N/mm2",
+      "utilisation": 0.385
+    },
+    {
+      "action": 1.041,
+      "id": "RAIL-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.831,
+      "title": "Upper long rail: shear at a side leg",
+      "unit": "N/mm2",
+      "utilisation": 0.569
+    },
+    {
+      "action": 2.199,
+      "id": "RAIL-UDL-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 7.182,
+      "title": "Upper long rail: final deflection under the distributed load, with creep (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.306
+    },
+    {
+      "action": 2.093,
+      "id": "RAIL-POINT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 4.788,
+      "title": "Upper long rail: deflection under the point load (limit span/300)",
+      "unit": "mm",
+      "utilisation": 0.437
+    },
+    {
+      "action": 3.016,
+      "id": "END-RAIL",
+      "notes": "span 555 mm",
+      "pass": true,
+      "resistance": 10.619,
+      "title": "Upper end rail: bending under the point load at mid-span",
+      "unit": "N/mm2",
+      "utilisation": 0.284
+    },
+    {
+      "action": 0.465,
+      "id": "LEG",
+      "notes": "N 1988 N, k_c 0.63",
+      "pass": true,
+      "resistance": 6.101,
+      "title": "Side leg: compression with buckling about the thin axis",
+      "unit": "N/mm2",
+      "utilisation": 0.076
+    },
+    {
+      "action": 397.599,
+      "id": "JOINT-VERT",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "Upper long rail to its legs at a corner: the rail's reaction and the point load on 5 screws (4 into the side leg, 1 into the end leg)",
+      "unit": "N per screw",
+      "utilisation": 0.814
+    },
+    {
+      "action": 367.875,
+      "id": "JOINT-END-VERT",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "End rail to end leg: half the point load on 2 screws",
+      "unit": "N per screw",
+      "utilisation": 0.753
+    },
+    {
+      "action": 398.729,
+      "id": "RACK-LENGTH",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "Along the bench: upper rail-to-leg screws at a corner, half the along-bench force with the gravity load (conservative: one corner takes it)",
+      "unit": "N per screw",
+      "utilisation": 0.816
+    },
+    {
+      "action": 5.0,
+      "id": "DECK-ALONG",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "Along the bench: the force from the slats into the long rails (60 screws)",
+      "unit": "N per screw",
+      "utilisation": 0.01
+    },
+    {
+      "action": 0.036,
+      "id": "SIDE-BRACE",
+      "notes": "N 154 N, angle 12.6 deg, k_c 0.18",
+      "pass": true,
+      "resistance": 1.78,
+      "title": "Side brace: axial force with buckling about the thin axis over its whole length",
+      "unit": "N/mm2",
+      "utilisation": 0.02
+    },
+    {
+      "action": 153.706,
+      "id": "SIDE-BRACE-SCREW",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "Side brace to side leg: the brace force on 1 screw per end",
+      "unit": "N per screw",
+      "utilisation": 0.315
+    },
+    {
+      "action": 0.708,
+      "id": "SIDE-LEG-BEND",
+      "notes": "M 47904 Nmm",
+      "pass": true,
+      "resistance": 10.619,
+      "title": "Side leg: bending where the brace force enters (half the along-bench force over the larger of foot-to-brace and brace-to-rail)",
+      "unit": "N/mm2",
+      "utilisation": 0.067
+    },
+    {
+      "action": 37.5,
+      "id": "DECK-ACROSS",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "Across the bench: deck to end frame through the end slat's 2 screws",
+      "unit": "N per screw",
+      "utilisation": 0.077
+    },
+    {
+      "action": 0.02,
+      "id": "BRACE",
+      "notes": "N 85 N, angle 28.4 deg, k_c 0.70",
+      "pass": true,
+      "resistance": 6.739,
+      "title": "End brace: axial force with buckling about the thin axis over its whole length",
+      "unit": "N/mm2",
+      "utilisation": 0.003
+    },
+    {
+      "action": 85.289,
+      "id": "BRACE-SCREW",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "End brace to end leg: the brace force on 1 screw per end",
+      "unit": "N per screw",
+      "utilisation": 0.175
+    },
+    {
+      "action": 369.781,
+      "id": "RACK-WIDTH",
+      "notes": "",
+      "pass": true,
+      "resistance": 488.704,
+      "title": "Across the bench: upper end-rail screws at one end leg, the across-bench force with half the point load",
+      "unit": "N per screw",
+      "utilisation": 0.757
+    },
+    {
+      "action": 0.369,
+      "id": "END-LEG-BEND",
+      "notes": "M 24994 Nmm",
+      "pass": true,
+      "resistance": 10.619,
+      "title": "End leg: bending where the brace force enters (the across-bench force over the larger of foot-to-brace and brace-to-rail)",
+      "unit": "N/mm2",
+      "utilisation": 0.035
+    },
+    {
+      "action": 150.0,
+      "id": "TIP-WIDTH",
+      "notes": "",
+      "pass": true,
+      "resistance": 218.098,
+      "title": "Stability: across-bench working force at the top, empty bench, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.688
+    },
+    {
+      "action": 300.0,
+      "id": "TIP-LENGTH",
+      "notes": "",
+      "pass": true,
+      "resistance": 544.047,
+      "title": "Stability: along-bench working force at the top, empty bench, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.551
+    },
+    {
+      "action": 1471.5,
+      "id": "TIP-EDGE",
+      "notes": "",
+      "pass": true,
+      "resistance": 2852.052,
+      "title": "Stability: 100 kg pressed on the front edge, empty bench, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.516
+    },
+    {
+      "action": 1471.5,
+      "id": "TIP-END",
+      "notes": "",
+      "pass": true,
+      "resistance": 5179.326,
+      "title": "Stability: 100 kg pressed on the end of the top, empty bench, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.284
+    }
+  ],
+  "grade": "C18",
+  "mass_kg": 58.15,
+  "pack": "AC-BP-PB",
+  "parameters_sha256_12": "4ed86d311e6c",
+  "predictions": {
+    "rail_point_deflection_mm": 2.093,
+    "rail_udl_deflection_mm": 0.733,
+    "rail_udl_final_mm": 2.199,
+    "slat_point_deflection_mm": 1.057
+  },
+  "revision": "A",
+  "screw": {
+    "FvRd": 488.7,
+    "FvRk": 907.59,
+    "kmod": 0.7,
+    "mode": "f"
+  },
+  "sensitivity": {
+    "all_pass": true,
+    "governing": "RACK-LENGTH",
+    "grade": "C24",
+    "max_util": 0.78
+  },
+  "setout": [
+    {
+      "basis": "a4t at 90 deg: loaded edge: the along-bench force crosses the slat's grain",
+      "distance": "slat screws: from the slat's edges",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a2 at 90 deg: across the grain",
+      "distance": "slat screws: spacing across the slat",
+      "minimum_mm": 20.0,
+      "value_mm": 25.0
+    },
+    {
+      "basis": "a3c at 90 deg: unloaded end",
+      "distance": "slat screws: from the slat's end",
+      "minimum_mm": 35.0,
+      "value_mm": 42.5
+    },
+    {
+      "basis": "a4c at 0 deg: force along the rail's grain",
+      "distance": "slat screws: from the long rail's faces",
+      "minimum_mm": 15.0,
+      "value_mm": 22.5
+    },
+    {
+      "basis": "a4c at 0 deg: the across-bench force runs along the slat's grain",
+      "distance": "end slat screws: from the end slat's edges",
+      "minimum_mm": 15.0,
+      "value_mm": 28.2
+    },
+    {
+      "basis": "a4c at 0 deg: force along the end rail's grain",
+      "distance": "end slat screws: from the end rail's faces",
+      "minimum_mm": 15.0,
+      "value_mm": 22.5
+    },
+    {
+      "basis": "a4t at 90 deg: loaded edge, any horizontal force",
+      "distance": "rail-to-leg groups: from the side leg's faces",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a1 at 0 deg: along the grain",
+      "distance": "rail-to-leg groups: spacing along the leg",
+      "minimum_mm": 25.0,
+      "value_mm": 25.0
+    },
+    {
+      "basis": "a1 at 0 deg: along the grain",
+      "distance": "rail-to-leg groups: spacing along the rail",
+      "minimum_mm": 25.0,
+      "value_mm": 25.0
+    },
+    {
+      "basis": "a4t at 90 deg: loaded edge: the vertical load",
+      "distance": "rail-to-leg and end-rail groups: from the rail's lower edge",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a4c at 90 deg: unloaded edge",
+      "distance": "rail-to-leg and end-rail groups: from the rail's top edge",
+      "minimum_mm": 15.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a3t at 90 deg: horizontal forces cross the leg's grain; the vertical load is downward (a3,c, same value); the braces put no vertical force into the rails",
+      "distance": "rail-to-leg and end-rail groups: from the leg's top",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end: the along-bench force runs along the rail",
+      "distance": "lower long rail: group from the rail's end",
+      "minimum_mm": 60.0,
+      "value_mm": 80.0
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end: the across-bench force runs along the rail",
+      "distance": "end-rail groups: from the end rail's end",
+      "minimum_mm": 60.0,
+      "value_mm": 60.0
+    },
+    {
+      "basis": "a4t at 90 deg: loaded edge: horizontal force across the leg's grain",
+      "distance": "end-rail groups: from the end leg's faces",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end: the brace works in tension and compression",
+      "distance": "end brace screw: from the brace's end cut, along the grain",
+      "minimum_mm": 60.0,
+      "value_mm": 61.4
+    },
+    {
+      "basis": "a4t at 62 deg: loaded edge, force at the brace angle to the leg's grain",
+      "distance": "end brace screw: from the end leg's faces",
+      "minimum_mm": 32.6,
+      "value_mm": 41.0
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end",
+      "distance": "side brace screw: from the brace's end cut, along the grain",
+      "minimum_mm": 60.0,
+      "value_mm": 94.8
+    },
+    {
+      "basis": "a4t at 77 deg: loaded edge, force at the brace angle to the leg's grain",
+      "distance": "side brace screw: from the side leg's faces",
+      "minimum_mm": 34.5,
+      "value_mm": 47.5
+    },
+    {
+      "basis": "a4c at 0 deg: force along the brace's grain",
+      "distance": "brace screws: from the brace's edges",
+      "minimum_mm": 15.0,
+      "value_mm": 47.5
+    },
+    {
+      "basis": "a4c at 0 deg: locating only",
+      "distance": "tie screws: from the side leg's faces",
+      "minimum_mm": 15.0,
+      "value_mm": 22.5
+    },
+    {
+      "basis": "a1 at 0 deg: locating only",
+      "distance": "tie screws: spacing along the legs",
+      "minimum_mm": 25.0,
+      "value_mm": 160.0
+    },
+    {
+      "basis": "a4c at 0 deg: force along the leg's grain",
+      "distance": "upper rail to end leg: from the end leg's faces",
+      "minimum_mm": 15.0,
+      "value_mm": 22.5
+    }
+  ],
+  "stability": {
+    "edge_length_N": 5179.326,
+    "edge_width_N": 2852.052,
+    "length": {
+      "operating_limit_N": 362.698,
+      "tipping_force_N": 544.047
+    },
+    "width": {
+      "operating_limit_N": 145.399,
+      "tipping_force_N": 218.098
+    }
+  },
+  "strength_pass": true,
+  "trays": [
+    {
+      "fit": 14,
+      "name": "Standard seed tray"
+    },
+    {
+      "fit": 30,
+      "name": "Half seed tray"
+    },
+    {
+      "fit": 6,
+      "name": "Module tray 31 x 53"
+    },
+    {
+      "fit": 4,
+      "name": "Crate or tray 60 x 40"
+    }
+  ]
+}

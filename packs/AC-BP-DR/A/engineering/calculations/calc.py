@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Load, connection and stability calculations for AC-BP-DR (one drying rack).
+
+The geometry comes from tools/build.py, so a change to design/parameters.json
+changes these results in the same build.
+
+Method: limit states after EN 1990 and EN 1995-1-1 (Eurocode 5), service
+class 3 (outdoors), simplified for a stack of boards on a timber foundation.
+Snow after EN 1991-1-3 and wind after EN 1991-1-4 with the characteristic
+values in design/parameters.json (assumed; the Estonian national annex values
+are a release blocker). Material values: C24 from EN 338:2016 Table 1 for the
+45 x 95 parts and for the treated 95 x 95 beams (which must be bought as C24).
+Assumptions are listed in ASSUMPTIONS and copied into results.md. These are
+digital checks only: they do not replace the physical tests in
+commissioning/acceptance-tests.md.
+"""
+import math
+
+G = 9.81
+
+# EN 338:2016 Table 1, strength class C24 (N/mm2, kg/m3)
+C24 = {"fmk": 24.0, "fc0k": 21.0, "fc90k": 2.5, "fvk": 4.0, "E0mean": 11000.0,
+       "E005": 7400.0, "rho_k": 350.0, "rho_mean": 420.0}
+# EN 1995-1-1 Table 3.1 (solid timber, service class 3) and Table 3.2
+KMOD = {"permanent": 0.50, "long": 0.55, "medium": 0.65, "short": 0.70, "instantaneous": 0.90}
+KDEF = 2.0
+GAMMA_M = 1.3
+GAMMA_G, GAMMA_G_FAV, GAMMA_Q = 1.35, 0.9, 1.5
+KCR = 0.67
+PSI2 = {"stack": 0.8, "snow": 0.2}
+# EN 1991-1-4 Table 4.1: terrain category -> (z0, zmin) in m
+TERRAIN = {"0": (0.003, 1.0), "I": (0.01, 1.0), "II": (0.05, 2.0), "III": (0.3, 5.0), "IV": (1.0, 10.0)}
+RHO_AIR = 1.25
+SCREW_D = 6.0
+SCREW_D_EF = 4.0
+SCREW_FU = 500.0
+LEF_MAX = 40.0      # mm of thread counted in withdrawal: the thinnest pointside member is a 45 mm block
+
+ASSUMPTIONS = [
+    "Service class 3 throughout (outdoors). k_mod: stack load long-term (it stays for months), snow medium-term, wind short-term (EN 1995-1-1 Table 3.1); k_def 2.0.",
+    "The stacked boards are a variable (storage) action with gamma_Q 1.5 and psi_2 0.8; snow gamma_Q 1.5, psi_2 0.2; self-weight gamma_G 1.35, or 0.9 where it helps.",
+    "Green stack load: every course filled edge to edge with boards of the maximum thickness, at the design green density (basic density x (1 + green moisture content), rounded up; see design-basis.md).",
+    "Stability uses the lightest likely stack: boards of the typical thickness, dried, at the minimum dry density, with the gaps between courses.",
+    "Each sticker line carries the stack over its share of the length; the roof and its snow reach the stack only at the four roof-bearer lines, by the statics of the purlins.",
+    "Foundation beam: simply supported between the pier centres with the stack load spread over the stack width, the overhangs relieving the span; the 390 mm pier blocks, which shorten the real span, are ignored.",
+    "Snow on the roof: s = mu_1 x C_e x C_t x s_k with C_e = C_t = 1 (EN 1991-1-3). The roof sheet's own span is not calculated: the seller's span table must cover the purlin spacing and overhang (design-basis.md).",
+    "Wind: v_b = v_b,0 (c_dir = c_season = 1); peak pressure q_p at the roof height or z_min (EN 1991-1-4 4.5). Roof uplift: c_p,net of a monopitch canopy fully blocked beneath (EN 1991-1-4 Table 7.6, phi = 1), on the whole roof; local c_p for the purlin screws. Across the stack: c_f on the gross side area (gaps between courses ignored).",
+    "The roof is held down only by the straps to the ground anchors: its uplift does not load the stack. An anchor's resistance is the proof load it held on site (T4), so the check compares the design strap force with the proof load.",
+    "Windward straps take the stated share of a bearer's uplift (centre of pressure towards the windward edge).",
+    "Tipping is about the outer edge of the leeward pier blocks; the windward blocks are not tied to the beams and do not count. Sliding: the stops stop the beams sliding on the blocks, so the rack slides only on the gravel pads, with the blocks' weight.",
+    "Lateral restraint of the roof on the stack: friction of the roof's weight and the strap pretension.",
+    "Screw set-out: EN 1995-1-1 Table 8.2, predrilled, for every fastener in every member it passes, with the direction of the force it carries. Stops carry force along the beam grain one way (the pier pushes the stop towards its marked end); seats, purlins and roofing screws carry the roof's sideways forces along and across the grain both ways, so both ends and both edges count as loaded. Horizontal forces reach the piers only through a stop's end bearing on a block face in compression; no screw sits closer to a loaded timber end than a3,t.",
+    "Sideways roof forces: wind across on the roof edge (c_f on the edge area) or friction along the roof (c_fr = wind_friction_cfr on both faces, EN 1991-1-4 7.5), shared equally by the purlin crossings.",
+    "Screws: EN 1995-1-1 8.7.2 withdrawal over at most 40 mm of thread (the thinnest pointside member); 8.2.2 single shear (Johansen, beta = 1, no rope effect) with an effective diameter of 4.0 mm for 6 mm screws, f_u 500 N/mm2, as in AC-BP-WB and AC-BP-SH.",
+]
+
+
+def _kh(h):
+    return min((150.0 / h) ** 0.2, 1.3)
+
+
+def check(cid, title, action, resistance, unit, notes=""):
+    util = action / resistance if resistance > 0 else float("inf")
+    return {"id": cid, "title": title, "action": action, "resistance": resistance,
+            "unit": unit, "utilisation": util, "pass": util <= 1.0, "notes": notes}
+
+
+def johansen_single_shear(t1, t2, d, fh, my):
+    """EN 1995-1-1 eq. (8.6), timber-to-timber, beta = 1, no rope effect."""
+    b = 1.0
+    r = t2 / t1
+    modes = {
+        "a": fh * t1 * d,
+        "b": fh * t2 * d,
+        "c": fh * t1 * d / (1 + b) * (math.sqrt(b + 2 * b * b * (1 + r + r * r) + b ** 3 * r * r) - b * (1 + r)),
+        "d": 1.05 * fh * t1 * d / (2 + b) * (math.sqrt(2 * b * (1 + b) + 4 * b * (2 + b) * my / (fh * d * t1 * t1)) - b),
+        "e": 1.05 * fh * t2 * d / (1 + 2 * b) * (math.sqrt(2 * b * b * (1 + b) + 4 * b * (1 + 2 * b) * my / (fh * d * t2 * t2)) - b),
+        "f": 1.15 * math.sqrt(2 * b / (1 + b)) * math.sqrt(2 * my * fh * d),
+    }
+    mode = min(modes, key=modes.get)
+    return modes[mode], mode
+
+
+def shear_capacity(t1, t2):
+    d = SCREW_D_EF
+    fh = 0.082 * (1 - 0.01 * d) * C24["rho_k"]
+    my = 0.3 * SCREW_FU * d ** 2.6
+    fvrk, mode = johansen_single_shear(t1, t2, d, fh, my)
+    return {"FvRk": fvrk, "mode": mode, "FvRd": KMOD["short"] * fvrk / GAMMA_M}
+
+
+def withdrawal_capacity(lef):
+    """EN 1995-1-1 eq. (8.38)-(8.40), screw axis at 90 degrees to the grain."""
+    d = SCREW_D
+    fax = 0.52 * d ** -0.5 * lef ** -0.1 * C24["rho_k"] ** 0.8
+    rk = fax * d * lef * min(d / 8.0, 1.0)
+    return {"FaxRk": rk, "FaxRd": KMOD["short"] * rk / GAMMA_M, "lef": lef}
+
+
+def peak_pressure(vb, cat, z):
+    z0, zmin = TERRAIN[cat]
+    z = max(z, zmin)
+    kr = 0.19 * (z0 / 0.05) ** 0.07
+    vm = kr * math.log(z / z0) * vb
+    iv = 1.0 / math.log(z / z0)
+    return (1 + 7 * iv) * 0.5 * RHO_AIR * vm * vm, z
+
+
+def fmd(kmod, h):
+    return kmod * C24["fmk"] * _kh(h) / GAMMA_M
+
+
+def purlin_reactions(xa, xb, x1, x2):
+    """Shares of a uniform load on [xa, xb] carried at supports x1 < x2."""
+    ln = xb - xa
+    xc = (xa + xb) / 2
+    r2 = (xc - x1) / (x2 - x1)
+    return (1 - r2), r2, ln
+
+
+def run(geo):
+    p, d, fx = geo["p"], geo["duty"], geo["raw"]["fixing"]
+    t, h, bs = p["timber_thickness"], p["timber_depth"], p["beam_section"]
+    L, W, Hs = p["stack_length"], p["stack_width"], p["stack_height"]
+    tb, tmax, ts = p["board_thickness_typical"], p["board_thickness_max"], p["sticker_thickness"]
+    res = {"checks": [], "predictions": {}, "stability": {}, "screws": {}, "loads": {}, "assumptions": ASSUMPTIONS}
+    C, lo = res["checks"], res["loads"]
+    E = C24["E0mean"]
+
+    # ---- loads (kN, m)
+    V = L * W * Hs * 1e-9
+    stack_green = d["green_density_kg_m3"] * tmax / (tmax + ts) * V * G / 1000
+    stack_dry = d["dry_density_min_kg_m3"] * tb / (tb + ts) * V * G / 1000
+    roof = geo["roof_mass_kg"] * G / 1000
+    found = geo["found_mass_kg"] * G / 1000
+    blocks = geo["block_mass_kg"] * G / 1000
+    roof_area = geo["roof_length"] * 2 * geo["ysh"] * 1e-6
+    s_roof = d["snow_shape_mu1"] * d["snow_ground_kN_m2"]
+    snow = s_roof * roof_area
+    qp, zw = peak_pressure(d["basic_wind_velocity_m_s"], d["terrain_category"], geo["top"] / 1000)
+    uplift = qp * d["wind_uplift_cp_net"] * roof_area / 1000
+    n = p["sticker_lines"]
+    hb = p["pier_blocks"] * geo["block_h"]
+    areas = [(L * (geo["z_top"] - geo["zf"]) * 1e-6, (geo["zf"] + geo["z_top"]) / 2000),
+             (geo["roof_length"] * (geo["top"] - geo["z_top"]) * 1e-6, (geo["z_top"] + geo["top"]) / 2000),
+             (n * (geo["block_w"] * hb + bs * bs) * 1e-6, hb / 2000)]
+    side_area = sum(a for a, _ in areas)
+    side = qp * d["wind_force_cf_stack"] * side_area / 1000
+    m_side = qp * d["wind_force_cf_stack"] * sum(a * z for a, z in areas) / 1000
+    lo.update({"stack_green_kN": stack_green, "stack_dry_kN": stack_dry, "roof_kN": roof, "found_kN": found,
+               "blocks_kN": blocks, "roof_area_m2": roof_area, "snow_roof_kN_m2": s_roof, "snow_kN": snow,
+               "qp_Pa": qp, "z_wind_m": zw, "uplift_kN": uplift, "side_area_m2": side_area, "side_kN": side})
+
+    # ---- share of the stack, roof and snow on each sticker line
+    xs, sp = geo["xs"], geo["sticker_spacing"]
+    trib = [(xs[0] + sp / 2) if i == 0 else ((L - xs[-1] + sp / 2) if i == n - 1 else sp) for i in range(n)]
+    roof_share = [0.0] * n
+    bl = geo["bearer_lines"]
+    xb_list = []
+    for (xa, xb), (i1, i2) in (((geo["xr0"], geo["xm"]), (bl[0], bl[1])), ((geo["xm"], geo["xr1"]), (bl[2], bl[3]))):
+        r1, r2, ln = purlin_reactions(xa, xb, xs[i1], xs[i2])
+        roof_share[i1] += r1 * ln / geo["roof_length"]
+        roof_share[i2] += r2 * ln / geo["roof_length"]
+        xb_list.append((xa, xb, xs[i1], xs[i2], r1 * ln, r2 * ln))
+    beam_self = bs * bs * W * 1e-9 * 480 * G / 1000
+
+    def line(i):
+        st_ = stack_green * trib[i] / L
+        return st_, snow * roof_share[i], roof * roof_share[i]
+    lines = [line(i) for i in range(n)]
+    i_g = max(range(n), key=lambda i: GAMMA_Q * (lines[i][0] + lines[i][1]) + GAMMA_G * lines[i][2])
+    st_g, sn_g, rf_g = lines[i_g]
+
+    # ---- foundation beam
+    l_b = 2 * geo["yp"]
+    a_b = W / 2 - geo["yp"]
+    Wsec = bs ** 3 / 6
+    I_b = bs ** 4 / 12
+
+    def beam_moment(F):            # F in kN spread over W; result kNmm
+        w = F / W
+        return max(abs(w * l_b ** 2 / 8 - w * a_b ** 2 / 2), w * a_b ** 2 / 2)
+    F_mt = GAMMA_Q * (st_g + sn_g) + GAMMA_G * (rf_g + beam_self)
+    F_lt = GAMMA_Q * st_g + GAMMA_G * (rf_g + beam_self)
+    C.append(check("BEAM-BEND-MT", "Foundation beam: bending, stack + snow + roof (line %d)" % (i_g + 1),
+                   beam_moment(F_mt) * 1000 / Wsec, fmd(KMOD["medium"], bs), "N/mm2",
+                   "pier centres %.0f mm" % l_b))
+    C.append(check("BEAM-BEND-LT", "Foundation beam: bending, stack + roof, long-term",
+                   beam_moment(F_lt) * 1000 / Wsec, fmd(KMOD["long"], bs), "N/mm2"))
+    V_b = F_mt / W * l_b / 2 * 1000
+    C.append(check("BEAM-SHEAR", "Foundation beam: shear at a pier",
+                   1.5 * V_b / (KCR * bs * bs), KMOD["medium"] * C24["fvk"] / GAMMA_M, "N/mm2"))
+
+    def defl(F):                   # mm, F in kN spread over W, simply supported on l_b
+        w = F * 1000 / W
+        return 5 * w * l_b ** 4 / (384 * E * I_b)
+    d_inst = defl(st_g + sn_g + rf_g)
+    d_fin = defl(st_g) * (1 + PSI2["stack"] * KDEF) + defl(sn_g) * (1 + PSI2["snow"] * KDEF) + defl(rf_g) * (1 + KDEF)
+    C.append(check("BEAM-SLS", "Foundation beam: final deflection with creep (limit span/150)", d_fin, l_b / 150, "mm"))
+    res["predictions"]["foundation_beam_deflection_mm"] = d_inst
+
+    # ---- piers and ground
+    R_d = F_mt / 2 + GAMMA_G * beam_self / 2
+    fc90d = 1.0 * KMOD["medium"] * C24["fc90k"] / GAMMA_M
+    C.append(check("PIER-BEARING", "Foundation beam bearing on a pier block (compression across the grain)",
+                   R_d * 1000 / (bs * geo["block_len"]), fc90d, "N/mm2"))
+    pad = geo["raw"]["stock"]["pad"]
+    blk_pier = p["pier_blocks"] * geo["raw"]["stock"]["block_mass_kg"] * G / 1000
+    C.append(check("GROUND", "Gravel pad on the ground: pressure under the most loaded pier (design value to confirm on site)",
+                   (R_d + GAMMA_G * blk_pier) / (pad[0] * pad[1] * 1e-6), d["soil_bearing_design_kPa"], "kPa"))
+    res["predictions"]["pier_load_kN"] = (st_g + sn_g + rf_g + beam_self) / 2 + blk_pier
+
+    # ---- stickers
+    nc = geo["n_courses"]
+    F_st = GAMMA_Q * (st_g * (nc - 1) / nc + sn_g) + GAMMA_G * rf_g
+    C.append(check("STICKER-CRUSH", "Bottom sticker layer: compression across the grain under the stack",
+                   F_st * 1000 / (t * W * d["board_fill_fraction"]), fc90d, "N/mm2"))
+
+    # ---- purlins under snow
+    run_ = geo["run"]
+    trib_y = max(run_, run_ / 2 + h / 2 + p["roof_side_overhang"])
+    sheet_kn_m2 = geo["raw"]["stock"]["sheet_mass_kg_m2"] * G / 1000
+    w_d = (GAMMA_Q * s_roof + GAMMA_G * sheet_kn_m2) * trib_y / 1000          # kN/m = N/mm
+    w_c = (s_roof + sheet_kn_m2) * trib_y / 1000
+    spans = [(x2 - x1, max(x1 - xa, xb - x2)) for xa, xb, x1, x2, _, _ in xb_list]
+    l_p = max(s for s, _ in spans)
+    c_p = max(c for _, c in spans)
+    M_p = max(w_d * l_p ** 2 / 8, w_d * c_p ** 2 / 2)                # Nmm (w in N/mm)
+    W_p = h * t ** 2 / 6
+    I_p = h * t ** 3 / 12
+    C.append(check("PURLIN-BEND", "Purlin (laid flat): bending under snow, span %.0f mm, cantilever %.0f mm" % (l_p, c_p),
+                   M_p / W_p, fmd(KMOD["medium"], t), "N/mm2"))
+    wcn = w_c                     # N/mm
+    dsp = 5 * wcn * l_p ** 4 / (384 * E * I_p) * (1 + PSI2["snow"] * KDEF)
+    dca = wcn * c_p ** 4 / (8 * E * I_p) * (1 + PSI2["snow"] * KDEF)
+    C.append(check("PURLIN-SLS", "Purlin: final deflection under snow (limit span/150, cantilever 2 x length/150)",
+                   max(dsp / (l_p / 150), dca / (2 * c_p / 150)), 1.0, "-",
+                   "span %.1f mm, cantilever %.1f mm" % (dsp, dca)))
+
+    # ---- uplift: purlin screws, bearers, straps, anchors
+    ax = withdrawal_capacity(min(LEF_MAX, fx["S6x100_thread"]))
+    res["screws"]["S6x100 withdrawal"] = ax
+    trib_x = max(max(r1, r2) for _, _, _, _, r1, r2 in xb_list)              # purlin length on one bearer, mm
+    F_cross = GAMMA_Q * qp * d["wind_cp_local_fixings"] * trib_y * trib_x * 1e-6
+    C.append(check("PURLIN-SCREWS", "Purlin to seat, seat to seat, seat or purlin to bearer: uplift with the local c_p, %d screw 6 x 100 at each interface" % fx["screws_per_crossing"],
+                   F_cross / fx["screws_per_crossing"], ax["FaxRd"], "N", "the same force passes each interface of a seat stack"))
+    # sideways forces at a crossing: wind across on the roof edge, friction along the roof
+    n_cross = geo["n_cross"]
+    roof_edge = qp * d["wind_force_cf_stack"] * (geo["roof_length"] * (geo["top"] - geo["z_top"]) * 1e-6) / 1000
+    roof_fric = qp * d["wind_friction_cfr"] * 2 * roof_area / 1000
+    sv_c = shear_capacity(t, 100.0 - t)
+    res["screws"]["S6x100 crossing (shear)"] = {"lef": 0.0, "FaxRd": 0.0, "FvRd": sv_c["FvRd"], "mode": sv_c["mode"]}
+    C.append(check("CROSSING-SHEAR", "Purlin and seat screws: sideways roof force (wind across the roof edge, or friction along the roof) shared by the %d crossings" % n_cross,
+                   GAMMA_Q * max(roof_edge, roof_fric) * 1000 / n_cross, sv_c["FvRd"], "N", "mode %s" % sv_c["mode"]))
+    yl = W / 2 + p["bearer_end_projection"] / 2
+    ys = [-W / 2 + h / 2, 0.0, W / 2 - h / 2]
+    tys = [run_ / 2 + h / 2 + p["roof_side_overhang"], run_, run_ / 2 + h / 2 + p["roof_side_overhang"]]
+    Pk = [GAMMA_Q * qp * d["wind_uplift_cp_net"] * ty * trib_x * 1e-6 for ty in tys]       # N
+    M_bu = sum(Pk) / 2 * yl - sum(P * (yl - abs(y)) for P, y in zip(Pk, ys) if y < 0)
+    C.append(check("BEARER-UPLIFT", "Roof bearer: bending between the strap loops under uplift",
+                   M_bu / (bs ** 3 / 6), fmd(KMOD["short"], bs), "N/mm2", "treated 95 x 95"))
+    roof_bearer_share = roof * trib_x / geo["roof_length"] * 1000                         # N
+    U_b = sum(Pk) - GAMMA_G_FAV * roof_bearer_share
+    F_strap = max(0.0, U_b) * d["uplift_windward_share"]
+    res["predictions"]["strap_design_force_N"] = F_strap
+    C.append(check("STRAP", "Strap at the windward end of a bearer: design force against its lashing capacity",
+                   F_strap, d["strap_LC_daN"] * 10.0, "N", "LC from the strap's EN 12195-2 label"))
+    C.append(check("ANCHOR", "Ground anchor: design force against the proof load it must hold on site (T4)",
+                   F_strap, d["anchor_proof_N"], "N"))
+    n_straps = 2 * len(bl)
+    roof_side = qp * d["wind_force_cf_stack"] * areas[1][0] / 1000
+    C.append(check("ROOF-SLIDE", "Roof on the stack: wind across against friction from its weight and the strap pretension",
+                   GAMMA_Q * roof_side, d["friction_timber_concrete"] * (GAMMA_G_FAV * roof + n_straps * d["strap_pretension_N"] / 1000),
+                   "kN", "friction coefficient %s, timber on timber taken as low as timber on concrete" % d["friction_timber_concrete"]))
+
+    # ---- stops
+    sv = shear_capacity(t, SCREWS_T2(fx))
+    res["screws"]["S6x100 stop to beam (shear)"] = {"lef": 0.0, "FaxRd": 0.0, "FvRd": sv["FvRd"], "mode": sv["mode"]}
+    n_beams = n
+    C.append(check("STOP-SCREWS", "Stops: wind across on the %d engaged stops, 2 screws 6 x 100 each, in shear" % n_beams,
+                   GAMMA_Q * side * 1000 / (n_beams * fx["screws_per_stop"]), sv["FvRd"], "N", "mode %s" % sv["mode"]))
+
+    # ---- screw set-out, EN 1995-1-1 Table 8.2 (computed in tools/build.py setout())
+    for r in geo.get("setout", []):
+        worst = max(r["items"], key=lambda it: it[2] / it[1])
+        C.append(check("SETOUT-" + r["joint"].split()[0].replace("/", "-") + "-" + r["member"].split()[0],
+                       "Set-out, %s, in %s: %s" % (r["joint"], r["member"], worst[0]),
+                       worst[2], worst[1], "mm", "required vs actual; force %s" % r["force"]))
+
+    # ---- stability: dried stack, wind across, roof anchored
+    lever = geo["tip_lever"] / 1000
+    W_res = stack_dry + found
+    M_ot = GAMMA_Q * m_side
+    M_res = GAMMA_G_FAV * W_res * lever
+    st = res["stability"]
+    st["overturning_kNm"] = M_ot
+    st["restoring_kNm"] = M_res
+    st["ballast_kg"] = (GAMMA_Q * uplift - GAMMA_G_FAV * roof) / GAMMA_G_FAV / G * 1000
+    C.append(check("TIP", "Stability: dried stack, design wind across, about the leeward pier edge",
+                   M_ot, M_res, "kNm", "lever %.0f mm" % geo["tip_lever"]))
+    C.append(check("SLIDE", "Stability: dried stack sliding on the gravel pads under the design wind",
+                   GAMMA_Q * side, d["friction_concrete_gravel"] * GAMMA_G_FAV * (W_res + blocks), "kN"))
+    stab = ("TIP", "SLIDE", "ROOF-SLIDE")
+    res["strength_pass"] = all(c["pass"] for c in C if c["id"] not in stab)
+    res["all_pass"] = all(c["pass"] for c in C)
+    return res
+
+
+def SCREWS_T2(fx):
+    """Pointside penetration of a 6 x 100 screw through a 45 mm stop into the beam."""
+    return 100.0 - 45.0
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+    import build  # noqa: E402
+    pack = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    geo = build.geometry(build.load_parameters(pack))
+    for c in run(geo)["checks"]:
+        print("%-16s %6.2f  %s" % (c["id"], c["utilisation"], "pass" if c["pass"] else "FAIL"))

@@ -1,0 +1,351 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Service class 3 throughout (outdoors). k_mod: stack load long-term (it stays for months), snow medium-term, wind short-term (EN 1995-1-1 Table 3.1); k_def 2.0.",
+    "The stacked boards are a variable (storage) action with gamma_Q 1.5 and psi_2 0.8; snow gamma_Q 1.5, psi_2 0.2; self-weight gamma_G 1.35, or 0.9 where it helps.",
+    "Green stack load: every course filled edge to edge with boards of the maximum thickness, at the design green density (basic density x (1 + green moisture content), rounded up; see design-basis.md).",
+    "Stability uses the lightest likely stack: boards of the typical thickness, dried, at the minimum dry density, with the gaps between courses.",
+    "Each sticker line carries the stack over its share of the length; the roof and its snow reach the stack only at the four roof-bearer lines, by the statics of the purlins.",
+    "Foundation beam: simply supported between the pier centres with the stack load spread over the stack width, the overhangs relieving the span; the 390 mm pier blocks, which shorten the real span, are ignored.",
+    "Snow on the roof: s = mu_1 x C_e x C_t x s_k with C_e = C_t = 1 (EN 1991-1-3). The roof sheet's own span is not calculated: the seller's span table must cover the purlin spacing and overhang (design-basis.md).",
+    "Wind: v_b = v_b,0 (c_dir = c_season = 1); peak pressure q_p at the roof height or z_min (EN 1991-1-4 4.5). Roof uplift: c_p,net of a monopitch canopy fully blocked beneath (EN 1991-1-4 Table 7.6, phi = 1), on the whole roof; local c_p for the purlin screws. Across the stack: c_f on the gross side area (gaps between courses ignored).",
+    "The roof is held down only by the straps to the ground anchors: its uplift does not load the stack. An anchor's resistance is the proof load it held on site (T4), so the check compares the design strap force with the proof load.",
+    "Windward straps take the stated share of a bearer's uplift (centre of pressure towards the windward edge).",
+    "Tipping is about the outer edge of the leeward pier blocks; the windward blocks are not tied to the beams and do not count. Sliding: the stops stop the beams sliding on the blocks, so the rack slides only on the gravel pads, with the blocks' weight.",
+    "Lateral restraint of the roof on the stack: friction of the roof's weight and the strap pretension.",
+    "Screw set-out: EN 1995-1-1 Table 8.2, predrilled, for every fastener in every member it passes, with the direction of the force it carries. Stops carry force along the beam grain one way (the pier pushes the stop towards its marked end); seats, purlins and roofing screws carry the roof's sideways forces along and across the grain both ways, so both ends and both edges count as loaded. Horizontal forces reach the piers only through a stop's end bearing on a block face in compression; no screw sits closer to a loaded timber end than a3,t.",
+    "Sideways roof forces: wind across on the roof edge (c_f on the edge area) or friction along the roof (c_fr = wind_friction_cfr on both faces, EN 1991-1-4 7.5), shared equally by the purlin crossings.",
+    "Screws: EN 1995-1-1 8.7.2 withdrawal over at most 40 mm of thread (the thinnest pointside member); 8.2.2 single shear (Johansen, beta = 1, no rope effect) with an effective diameter of 4.0 mm for 6 mm screws, f_u 500 N/mm2, as in AC-BP-WB and AC-BP-SH."
+  ],
+  "checks": [
+    {
+      "action": 10.885,
+      "id": "BEAM-BEND-MT",
+      "notes": "pier centres 1100 mm",
+      "pass": true,
+      "resistance": 13.148,
+      "title": "Foundation beam: bending, stack + snow + roof (line 3)",
+      "unit": "N/mm2",
+      "utilisation": 0.828
+    },
+    {
+      "action": 6.871,
+      "id": "BEAM-BEND-LT",
+      "notes": "",
+      "pass": true,
+      "resistance": 11.125,
+      "title": "Foundation beam: bending, stack + roof, long-term",
+      "unit": "N/mm2",
+      "utilisation": 0.618
+    },
+    {
+      "action": 1.516,
+      "id": "BEAM-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.0,
+      "title": "Foundation beam: shear at a pier",
+      "unit": "N/mm2",
+      "utilisation": 0.758
+    },
+    {
+      "action": 4.086,
+      "id": "BEAM-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 7.333,
+      "title": "Foundation beam: final deflection with creep (limit span/150)",
+      "unit": "mm",
+      "utilisation": 0.557
+    },
+    {
+      "action": 0.211,
+      "id": "PIER-BEARING",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.25,
+      "title": "Foundation beam bearing on a pier block (compression across the grain)",
+      "unit": "N/mm2",
+      "utilisation": 0.169
+    },
+    {
+      "action": 40.826,
+      "id": "GROUND",
+      "notes": "",
+      "pass": true,
+      "resistance": 100,
+      "title": "Gravel pad on the ground: pressure under the most loaded pier (design value to confirm on site)",
+      "unit": "kPa",
+      "utilisation": 0.408
+    },
+    {
+      "action": 0.299,
+      "id": "STICKER-CRUSH",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.25,
+      "title": "Bottom sticker layer: compression across the grain under the stack",
+      "unit": "N/mm2",
+      "utilisation": 0.239
+    },
+    {
+      "action": 8.786,
+      "id": "PURLIN-BEND",
+      "notes": "",
+      "pass": true,
+      "resistance": 15.267,
+      "title": "Purlin (laid flat): bending under snow, span 1185 mm, cantilever 592 mm",
+      "unit": "N/mm2",
+      "utilisation": 0.575
+    },
+    {
+      "action": 0.615,
+      "id": "PURLIN-SLS",
+      "notes": "span 4.9 mm, cantilever 2.9 mm",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Purlin: final deflection under snow (limit span/150, cantilever 2 x length/150)",
+      "unit": "-",
+      "utilisation": 0.615
+    },
+    {
+      "action": 1158.737,
+      "id": "PURLIN-SCREWS",
+      "notes": "the same force passes each interface of a seat stack",
+      "pass": true,
+      "resistance": 1543.133,
+      "title": "Purlin to seat, seat to seat, seat or purlin to bearer: uplift with the local c_p, 1 screw 6 x 100 at each interface",
+      "unit": "N",
+      "utilisation": 0.751
+    },
+    {
+      "action": 92.129,
+      "id": "CROSSING-SHEAR",
+      "notes": "mode f",
+      "pass": true,
+      "resistance": 682.649,
+      "title": "Purlin and seat screws: sideways roof force (wind across the roof edge, or friction along the roof) shared by the 12 crossings",
+      "unit": "N",
+      "utilisation": 0.135
+    },
+    {
+      "action": 5.598,
+      "id": "BEARER-UPLIFT",
+      "notes": "treated 95 x 95",
+      "pass": true,
+      "resistance": 14.159,
+      "title": "Roof bearer: bending between the strap loops under uplift",
+      "unit": "N/mm2",
+      "utilisation": 0.395
+    },
+    {
+      "action": 1597.187,
+      "id": "STRAP",
+      "notes": "LC from the strap's EN 12195-2 label",
+      "pass": true,
+      "resistance": 4000.0,
+      "title": "Strap at the windward end of a bearer: design force against its lashing capacity",
+      "unit": "N",
+      "utilisation": 0.399
+    },
+    {
+      "action": 1597.187,
+      "id": "ANCHOR",
+      "notes": "",
+      "pass": true,
+      "resistance": 2000,
+      "title": "Ground anchor: design force against the proof load it must hold on site (T4)",
+      "unit": "N",
+      "utilisation": 0.799
+    },
+    {
+      "action": 1.106,
+      "id": "ROOF-SLIDE",
+      "notes": "friction coefficient 0.4, timber on timber taken as low as timber on concrete",
+      "pass": true,
+      "resistance": 1.285,
+      "title": "Roof on the stack: wind across against friction from its weight and the strap pretension",
+      "unit": "kN",
+      "utilisation": 0.86
+    },
+    {
+      "action": 368.621,
+      "id": "STOP-SCREWS",
+      "notes": "mode f",
+      "pass": true,
+      "resistance": 682.649,
+      "title": "Stops: wind across on the 7 engaged stops, 2 screws 6 x 100 each, in shear",
+      "unit": "N",
+      "utilisation": 0.54
+    },
+    {
+      "action": 30.0,
+      "id": "SETOUT-J1-P04",
+      "notes": "required vs actual; force along grain, one way",
+      "pass": true,
+      "resistance": 30,
+      "title": "Set-out, J1 stop to beam, 2 x 6x100, in P04 stop: a1 spacing along grain",
+      "unit": "mm",
+      "utilisation": 1.0
+    },
+    {
+      "action": 30.0,
+      "id": "SETOUT-J1-P01",
+      "notes": "required vs actual; force along grain, both ways",
+      "pass": true,
+      "resistance": 30,
+      "title": "Set-out, J1 stop to beam, 2 x 6x100, in P01 beam: a1 spacing along grain",
+      "unit": "mm",
+      "utilisation": 1.0
+    },
+    {
+      "action": 72.0,
+      "id": "SETOUT-J2-P04",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 75,
+      "title": "Set-out, J2 seat to bearer, 1 x 6x100, in P04 seat: a3,t end (both ends loaded)",
+      "unit": "mm",
+      "utilisation": 0.96
+    },
+    {
+      "action": 30.0,
+      "id": "SETOUT-J2-P03",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 30,
+      "title": "Set-out, J2 seat to bearer, 1 x 6x100, in P03 bearer: a1 spacing along grain",
+      "unit": "mm",
+      "utilisation": 1.0
+    },
+    {
+      "action": 30.0,
+      "id": "SETOUT-J3-P04",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 30,
+      "title": "Set-out, J3 upper seat to lower seat, 1 x 6x100, in P04 seats: a1 spacing along grain",
+      "unit": "mm",
+      "utilisation": 1.0
+    },
+    {
+      "action": 42.0,
+      "id": "SETOUT-J4-P05",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 47.5,
+      "title": "Set-out, J4 purlin to seat or bearer, 1 x 6x100, in P05 purlin: a4,t edge (both edges loaded)",
+      "unit": "mm",
+      "utilisation": 0.884
+    },
+    {
+      "action": 30.0,
+      "id": "SETOUT-J4-P04",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 30,
+      "title": "Set-out, J4 purlin to seat or bearer, 1 x 6x100, in P04 seat: a1 spacing along grain",
+      "unit": "mm",
+      "utilisation": 1.0
+    },
+    {
+      "action": 42.0,
+      "id": "SETOUT-J4-P03",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 47.5,
+      "title": "Set-out, J4 purlin to seat or bearer, 1 x 6x100, in P03 bearer (low purlin): a4,t edge (both edges loaded)",
+      "unit": "mm",
+      "utilisation": 0.884
+    },
+    {
+      "action": 24.0,
+      "id": "SETOUT-J5-P05",
+      "notes": "required vs actual; force along grain/across grain, both ways",
+      "pass": true,
+      "resistance": 47.5,
+      "title": "Set-out, J5 sheet to purlin, roofing screws 4.8, in P05 purlin: a4,t edge (both edges loaded)",
+      "unit": "mm",
+      "utilisation": 0.505
+    },
+    {
+      "action": 30.0,
+      "id": "SETOUT-J4-J5-P05",
+      "notes": "required vs actual; force along grain, both ways",
+      "pass": true,
+      "resistance": 95.0,
+      "title": "Set-out, J4/J5 roofing screw beside a purlin screw, in P05 purlin: a1 spacing along grain",
+      "unit": "mm",
+      "utilisation": 0.316
+    },
+    {
+      "action": 5.526,
+      "id": "TIP",
+      "notes": "lever 745 mm",
+      "pass": true,
+      "resistance": 9.136,
+      "title": "Stability: dried stack, design wind across, about the leeward pier edge",
+      "unit": "kNm",
+      "utilisation": 0.605
+    },
+    {
+      "action": 5.161,
+      "id": "SLIDE",
+      "notes": "",
+      "pass": true,
+      "resistance": 6.587,
+      "title": "Stability: dried stack sliding on the gravel pads under the design wind",
+      "unit": "kN",
+      "utilisation": 0.784
+    }
+  ],
+  "loads": {
+    "blocks_kN": 4.67,
+    "found_kN": 0.468,
+    "qp_Pa": 470.619,
+    "roof_area_m2": 8.36,
+    "roof_kN": 0.903,
+    "side_area_m2": 5.623,
+    "side_kN": 3.44,
+    "snow_kN": 13.376,
+    "snow_roof_kN_m2": 1.6,
+    "stack_dry_kN": 13.158,
+    "stack_green_kN": 38.033,
+    "uplift_kN": 5.508,
+    "z_wind_m": 2.0
+  },
+  "pack": "AC-BP-DR",
+  "parameters_sha256_12": "4d9fae2948be",
+  "predictions": {
+    "foundation_beam_deflection_mm": 1.886,
+    "pier_load_kN": 5.534,
+    "strap_design_force_N": 1597.187
+  },
+  "rack_mass_kg": 707.36,
+  "revision": "A",
+  "screws": {
+    "S6x100 crossing (shear)": {
+      "FaxRd": 0.0,
+      "FvRd": 682.65,
+      "lef": 0.0,
+      "mode": "f"
+    },
+    "S6x100 stop to beam (shear)": {
+      "FaxRd": 0.0,
+      "FvRd": 682.65,
+      "lef": 0.0,
+      "mode": "f"
+    },
+    "S6x100 withdrawal": {
+      "FaxRd": 1543.13,
+      "FaxRk": 2865.82,
+      "lef": 40.0
+    }
+  },
+  "stability": {
+    "ballast_kg": 843.77,
+    "overturning_kNm": 5.53,
+    "restoring_kNm": 9.14
+  },
+  "strength_pass": true
+}

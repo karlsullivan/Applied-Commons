@@ -1,0 +1,436 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Loads are variable actions with gamma_Q = 1.5. Stored goods (shelves, timber, sheets) are long-term (k_mod 0.7); the point load and the horizontal forces are short-term (k_mod 0.9), and a combination takes the k_mod of its shortest action.",
+    "Service class 2 (sheltered, possibly unheated); plywood EN 636-2 or EN 636-3.",
+    "Deflections: instantaneous under unfactored loads, final = instantaneous x (1 + psi_2 k_def) = x 1.64 for stored goods (psi_2 0.8, k_def 0.8).",
+    "Slats and sills are checked as simply supported between frame centres (conservative: they are continuous). Every frame's rung takes 1.25 times the load on one frame spacing (the interior reaction of a two-span beam), so the end frames are checked as if they were interior.",
+    "Rungs span between the screw lines at the post centres. Slat reactions are taken as a uniform load on the rung.",
+    "The bottom rungs stand on the floor, as the posts do: the lowest timber level and the sheets bear straight on the floor through them, so their screws carry no stored load.",
+    "Sills: the sheet load is spread over one sheet width (1525 mm) on the sills, which are checked as simply supported between frame centres.",
+    "Posts: a rung lapped on one side of a post loads it 45 mm off its centreline (half the rung plus half the post), so each post is checked for compression with that bending about its thin axis. Buckling about the thin axis uses the longest height between slat levels or from the floor to the first slat level, where the slats hold the posts along the rack; about the deep axis it uses the full height.",
+    "Along the rack, the horizontal force and the initial inclination of all vertical loads (EN 1995-1-1 5.4.4, 1/200) go to the two back panels; each panel's screws carry its share as a horizontal force and as the vertical couple between the panel's two screw lines.",
+    "Across the rack, each frame carries its own horizontal force without the wall: the design force on one frame is 1.5 x the 300 N pull at the top shelf plus 1/200 of the frame's design vertical load (EN 1995-1-1 5.4.4). The two braces make the shelf zone above the lower shelf a rigid truss. Below it, the front and middle posts act as columns pinned at the floor and held rigidly at the lower brace (the rungs there add no stiffness), with second-order amplification from the frame's vertical load and E_0,05. The rear post hangs between the top and bottom rungs and takes no horizontal load. Brace and post forces at the eccentric brace ends are small and are not added to the post check.",
+    "Sway: the lower posts bending (E_0,mean) plus the slip of the brace screws (K_ser, EN 1995-1-1 Table 7.1) in both braces; limit: height / 300.",
+    "The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. A bracket sits at every stud behind the top rail; each is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight), its two 5 x 90 screws in withdrawal in the stud (EN 1995-1-1 8.7.2) and its two 5 x 45 screws in shear in the rail (8.2.3, thin steel plate). Prying of the bracket leg is not modelled. The top rail carries a frame's force to the nearest stud as a cantilever of one stud spacing (conservative).",
+    "Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 2.8 mm (4 mm screws), 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's. Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only; eq. (8.38) is given for d >= 6 mm and is applied to the 4 and 5 mm screws as an estimate in place of the maker's declared value (EN 14592).",
+    "Screws into the edge of 18 mm plywood (Gridfinity shelf): EN 1995-1-1 gives no rule; half the face capacity is used, as judgement. The 4 x 30 screws of the hanging cleat reach 12 mm into the shelf back, less than the 6 d of EN 1995-1-1 8.7.2: their withdrawal value is also halved.",
+    "Gridfinity shelf load: 0.5 kg per grid unit, from full bins of steel screws. A 1 x 1 bin 6 units tall holds about 39 x 39 x 35 mm; steel screws pile at about 4 g/cm3 (half the density of steel), so about 0.2 kg; a bin 12 units tall about 0.45 kg. Long-term.",
+    "Gridfinity shelf on the cleat: the weight hangs on the 45 degree bevel, which can only push the shelf top towards the wall (no friction credited); the bottom of the shelf back bears on the cleat below. The shelf leans out if its load acts farther from the top contact than the height between the contacts: the check takes all the load on the front row of bins, with the tipping factor.",
+    "Wall cleats: the bevel pushes each cleat down and towards the wall, so its 5 x 90 screws into the studs carry shear only (Johansen, plywood 18 mm on C18, lining not counted). Between studs a cleat bends both down and towards the wall (45 degree bevel, no friction), under the larger of the line load and one loaded shelf at mid-span; its section is taken as the short face by the plywood thickness. Set-out of the wall screws: 4 d from the stud edges (EN 1995-1-1 Table 8.6, axial) and 7 d above the cleat's loaded edge, 3 d below its top (8.3.1.3).",
+    "Stability: the empty, unanchored rack on a level floor tips forward about the front faces of the front posts. Stored goods all sit behind that line, so loading the rack only makes it more stable; the empty rack is the worst case. Self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2)."
+  ],
+  "checks": [
+    {
+      "action": 1.945,
+      "id": "SLAT-UDL",
+      "notes": "span 1130 mm",
+      "pass": true,
+      "resistance": 16.442,
+      "title": "Slat: bending under the shelf load (5 slats per shelf)",
+      "unit": "N/mm2",
+      "utilisation": 0.118
+    },
+    {
+      "action": 1.143,
+      "id": "SLAT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 5.65,
+      "title": "Slat: final deflection under the shelf load (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.202
+    },
+    {
+      "action": 8.427,
+      "id": "SLAT-POINT",
+      "notes": "",
+      "pass": true,
+      "resistance": 21.139,
+      "title": "Slat: point load at mid-span on one slat, with the shelf load",
+      "unit": "N/mm2",
+      "utilisation": 0.399
+    },
+    {
+      "action": 3.108,
+      "id": "RUNG",
+      "notes": "shelf 1839 N, timber 775 N per rung, span 610 mm",
+      "pass": true,
+      "resistance": 14.159,
+      "title": "Rung: bending under the larger of a shelf and a timber level's share",
+      "unit": "N/mm2",
+      "utilisation": 0.22
+    },
+    {
+      "action": 0.722,
+      "id": "RUNG-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.154,
+      "title": "Rung: shear at the post",
+      "unit": "N/mm2",
+      "utilisation": 0.335
+    },
+    {
+      "action": 344.883,
+      "id": "RUNG-SCREWS",
+      "notes": "mode f; joint reaction 920 N",
+      "pass": true,
+      "resistance": 511.099,
+      "title": "Rung to post: largest joint reaction on 4 screws 5 x 70",
+      "unit": "N",
+      "utilisation": 0.675
+    },
+    {
+      "action": 0.129,
+      "id": "BEARING",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.683,
+      "title": "Slat on rung: compression perpendicular to the grain under the shelf load",
+      "unit": "N/mm2",
+      "utilisation": 0.077
+    },
+    {
+      "action": 7.205,
+      "id": "SILL",
+      "notes": "",
+      "pass": true,
+      "resistance": 16.442,
+      "title": "Sill: bending under the sheet load spread over a sheet's width (2 sills)",
+      "unit": "N/mm2",
+      "utilisation": 0.438
+    },
+    {
+      "action": 0.308,
+      "id": "POST",
+      "notes": "N 4765 N, k_c 0.52, buckling length 950 mm",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Post: compression with the lapped rung's eccentric reaction (interaction)",
+      "unit": "-",
+      "utilisation": 0.308
+    },
+    {
+      "action": 0.874,
+      "id": "REAR-POST",
+      "notes": "lean force 193 N",
+      "pass": true,
+      "resistance": 14.159,
+      "title": "Rear post: sheets leaning on one post, between the bottom and top rungs",
+      "unit": "N/mm2",
+      "utilisation": 0.062
+    },
+    {
+      "action": 0.015,
+      "id": "PANEL-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.755,
+      "title": "Back panel: shear along the rack (rolling shear value, conservative)",
+      "unit": "N/mm2",
+      "utilisation": 0.009
+    },
+    {
+      "action": 50.393,
+      "id": "PANEL-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 531.477,
+      "title": "Back panel to posts: couple and shear on 11 screws 5 x 45 per edge",
+      "unit": "N",
+      "utilisation": 0.095
+    },
+    {
+      "action": 0.515,
+      "id": "RACK-POST",
+      "notes": "H 516 N on one frame; posts held at 1038 mm; amplification 1.11; M 297 Nm; N 6410 N",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Racking across: lower front or middle post, compression with bending (interaction)",
+      "unit": "-",
+      "utilisation": 0.515
+    },
+    {
+      "action": 0.127,
+      "id": "RACK-BRACE",
+      "notes": "brace force 544 N at 19 degrees, length 619 mm",
+      "pass": true,
+      "resistance": 11.926,
+      "title": "Racking across: brace in compression, buckling out of the frame",
+      "unit": "N/mm2",
+      "utilisation": 0.011
+    },
+    {
+      "action": 272.002,
+      "id": "RACK-BRACE-SCREWS",
+      "notes": "mode f",
+      "pass": true,
+      "resistance": 657.127,
+      "title": "Racking across: brace end, 2 screws 5 x 70",
+      "unit": "N",
+      "utilisation": 0.414
+    },
+    {
+      "action": 2.234,
+      "id": "RACK-SWAY",
+      "notes": "",
+      "pass": true,
+      "resistance": 6.483,
+      "title": "Racking across: sway at the top of one frame under 344 N (limit height/300)",
+      "unit": "mm",
+      "utilisation": 0.345
+    },
+    {
+      "action": 257.858,
+      "id": "RAIL-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 2642.532,
+      "title": "Top rail to rear post: one frame's horizontal force in withdrawal on 2 screws 6 x 100",
+      "unit": "N",
+      "utilisation": 0.098
+    },
+    {
+      "action": 9.651,
+      "id": "RAIL-BEND",
+      "notes": "516 N, 600 mm",
+      "pass": true,
+      "resistance": 21.139,
+      "title": "Top rail between a rear post and a stud bracket: one frame's force on a cantilever of one stud spacing",
+      "unit": "N/mm2",
+      "utilisation": 0.457
+    },
+    {
+      "action": 257.858,
+      "id": "ANCHOR-STUD",
+      "notes": "76 mm into the stud past a 12 mm lining",
+      "pass": true,
+      "resistance": 2488.512,
+      "title": "Wall anchor: one frame's force in withdrawal on the bracket's 2 screws 5 x 90 in a stud",
+      "unit": "N",
+      "utilisation": 0.104
+    },
+    {
+      "action": 257.858,
+      "id": "ANCHOR-RAIL",
+      "notes": "",
+      "pass": true,
+      "resistance": 657.127,
+      "title": "Wall anchor: one frame's force in shear on the bracket's 2 screws 5 x 45 in the rail",
+      "unit": "N",
+      "utilisation": 0.392
+    },
+    {
+      "action": 20.0,
+      "id": "SETOUT-STUD",
+      "notes": "",
+      "pass": true,
+      "resistance": 22.5,
+      "title": "Wall screws: edge distance in the stud, 4 d (EN 1995-1-1 Table 8.6)",
+      "unit": "mm",
+      "utilisation": 0.889
+    },
+    {
+      "action": 450.0,
+      "id": "TIP-FRONT",
+      "notes": "",
+      "pass": true,
+      "resistance": 613.677,
+      "title": "Stability: empty, unanchored rack pulled forward at the top shelf, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.733
+    },
+    {
+      "action": 450.0,
+      "id": "TIP-ALONG",
+      "notes": "",
+      "pass": true,
+      "resistance": 2083.738,
+      "title": "Stability: empty, unanchored rack pushed along at the top shelf, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.216
+    },
+    {
+      "action": 0.677,
+      "id": "GF-BASE",
+      "notes": "9.0 kg of bins",
+      "pass": true,
+      "resistance": 19.892,
+      "title": "Gridfinity shelf: base spanning between the cheeks under the bins",
+      "unit": "N/mm2",
+      "utilisation": 0.034
+    },
+    {
+      "action": 41.628,
+      "id": "GF-CHEEK-SCREWS",
+      "notes": "edge factor 0.5",
+      "pass": true,
+      "resistance": 159.654,
+      "title": "Gridfinity shelf: base to cheek, half the load on 2 screws 4 x 40 in the base edge",
+      "unit": "N",
+      "utilisation": 0.261
+    },
+    {
+      "action": 37.245,
+      "id": "GF-BACK-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 159.654,
+      "title": "Gridfinity shelf: cheek to back, shear and moment on 3 screws 4 x 40 in the back's edge",
+      "unit": "N",
+      "utilisation": 0.233
+    },
+    {
+      "action": 0.92,
+      "id": "GF-LEAN",
+      "notes": "load 132 mm from the top contact, contacts 216 mm apart",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Gridfinity shelf: leaning out off the cleat, all load on the front row, factor 1.5",
+      "unit": "-",
+      "utilisation": 0.92
+    },
+    {
+      "action": 0.058,
+      "id": "GF-HANG-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Gridfinity shelf: hanging cleat to back, shear and pull-off on 4 screws 4 x 30 (interaction)",
+      "unit": "-",
+      "utilisation": 0.058
+    },
+    {
+      "action": 255.06,
+      "id": "WALL-CLEAT-SCREWS",
+      "notes": "mode d",
+      "pass": true,
+      "resistance": 386.558,
+      "title": "Wall cleat: 40 kg/m on 3 screws 5 x 90 into the studs, shear",
+      "unit": "N",
+      "utilisation": 0.66
+    },
+    {
+      "action": 13.563,
+      "id": "CLEAT-SPAN",
+      "notes": "span 600 mm",
+      "pass": true,
+      "resistance": 19.892,
+      "title": "Wall cleat between studs: bending down and towards the wall together",
+      "unit": "N/mm2",
+      "utilisation": 0.682
+    },
+    {
+      "action": 50.0,
+      "id": "SETOUT-CLEAT",
+      "notes": "",
+      "pass": true,
+      "resistance": 53,
+      "title": "Wall cleat: screw 7 d above the loaded edge and 3 d below the top of the wall face (8.3.1.3)",
+      "unit": "mm",
+      "utilisation": 0.943
+    }
+  ],
+  "mass_kg": 240.55,
+  "pack": "AC-BP-ST",
+  "parameters_sha256_12": "ded51dbe510f",
+  "predictions": {
+    "board_22mm_sag_final_mm": 0.355,
+    "design_horizontal_force_N": 618.527,
+    "frame_racking_force_N": 515.717,
+    "frame_sway_mm": 2.234,
+    "gf_base_final_deflection_mm": 0.077,
+    "gf_shelf_load_kg": 9.0,
+    "rung_deflection_mm": 0.252,
+    "slat_point_deflection_mm": 1.858,
+    "slat_udl_final_deflection_mm": 1.143
+  },
+  "revision": "A",
+  "screws": {
+    "S4x30 hanging cleat to back": {
+      "FaxRd": 284.23,
+      "FaxRk": 527.86,
+      "FvRd": 260.1,
+      "FvRk": 483.05,
+      "kmod": 0.7,
+      "lef": 12,
+      "mode": "c",
+      "t1": 17.1,
+      "t2": 12
+    },
+    "S4x40 into a plywood edge (before the edge factor)": {
+      "FvRd": 319.31,
+      "FvRk": 593.0,
+      "kmod": 0.7,
+      "mode": "d",
+      "t1": 17.1,
+      "t2": 22
+    },
+    "S5x45 back panel to post": {
+      "FvRd": 531.48,
+      "FvRk": 767.69,
+      "kmod": 0.9,
+      "mode": "d",
+      "t1": 17.1,
+      "t2": 27
+    },
+    "S5x45 bracket to rail (thin plate)": {
+      "FvRd": 657.13,
+      "FvRk": 949.18,
+      "kmod": 0.9,
+      "mode": "thin plate b"
+    },
+    "S5x70 brace to post, short-term": {
+      "FvRd": 657.13,
+      "FvRk": 949.18,
+      "kmod": 0.9,
+      "mode": "f",
+      "t1": 35,
+      "t2": 35
+    },
+    "S5x70 rung to post": {
+      "FvRd": 511.1,
+      "FvRk": 949.18,
+      "kmod": 0.7,
+      "mode": "f",
+      "t1": 35,
+      "t2": 35
+    },
+    "S5x90 bracket to stud": {
+      "FaxRd": 2488.51,
+      "FaxRk": 3594.52,
+      "lef": 75.5
+    },
+    "S5x90 cleat to stud": {
+      "FvRd": 386.56,
+      "FvRk": 717.89,
+      "kmod": 0.7,
+      "mode": "d",
+      "t1": 17.1,
+      "t2": 60
+    },
+    "S6x100 rear rail to post": {
+      "FaxRd": 2642.53,
+      "FaxRk": 3816.99,
+      "FvRd": 877.69,
+      "FvRk": 1267.78,
+      "kmod": 0.9,
+      "lef": 55,
+      "mode": "f",
+      "t1": 45,
+      "t2": 55
+    }
+  },
+  "stability": {
+    "along": {
+      "operating_limit_N": 1389.2,
+      "tipping_force_N": 2083.7
+    },
+    "front": {
+      "operating_limit_N": 409.1,
+      "tipping_force_N": 613.7
+    }
+  },
+  "strength_pass": true
+}

@@ -1,0 +1,72 @@
+# Design basis: {{id}} revision {{revision}}
+
+## Need and use
+
+Boards sawn from the proving ground's own logs (spruce, pine, birch) must dry before they are used for building or joinery. Air drying outdoors costs no energy and brings boards to about 20% moisture, low enough that stain and decay fungi stop growing and good enough for unheated buildings and outdoor work (FPL-GTR-117). Kiln drying (AC library item X002) is a later, separate step. The rack is the conditioning stage of AC process route PROC08 (saw and condition timber) under capability CAP04; it uses the moisture meter W030. Capability: `ws-woodworking`.
+
+Users are adults stacking and unstacking boards by hand. A competent amateur builds it with the workshop's hand and power tools. It is not a shelter, a store for people or a climbing frame.
+
+## Form
+
+A stack of boards on stickers, on a raised foundation, under a strapped-down roof (DR-001).
+
+- **Piers:** {{n_piers}} piers of {{pier_blocks}} hollow concrete blocks ({{block}}) on compacted gravel pads ({{pad}}), two under each foundation beam, {{pier_centres}} mm apart. No timber touches the ground.
+- **Foundation beams:** {{P01.qty}} treated 95 x 95 beams across the stack, one under every sticker line, their tops {{zf}} mm above the pads: inside the 460 to 610 mm that FPL-GTR-117 recommends so that wind clears the moist air from under the stack. A block screwed under each beam ("stop") keeps it from sliding off its piers.
+- **Stack:** boards up to {{stack_length}} mm long laid edge to edge across a width of {{stack_width}} mm, with {{sticker_lines}} sticker lines at {{sticker_spacing}} mm. Stickers are {{sticker_t}} x 45 mm, ripped from dry C24 45 x 95, all one thickness, each layer exactly over the beams. The first course lies directly on the beams.
+- **Roof:** two frames, each of two treated 95 x 95 bearers across the top sticker layer, seat blocks and three purlins along the stack; {{n_sheets}} trapezoidal steel sheets screwed to the purlins with the ribs down a {{slope}} degree slope. The roof overhangs the board ends by {{end_overhang}} mm (FPL-GTR-117: about 300 mm) and the sides by {{side_overhang}} mm, and leaves a ventilated gap of at least 95 mm over the top course.
+- **Hold-down:** a ratchet strap round each end of each bearer to a ground anchor beside the stack ({{n_straps}} in all). The roof is too light to stay on by its weight: weighting it instead would need about {{ballast_kg}} kg of ballast on it.
+
+All cuts are square. The only machining is ripping stickers and drilling pilot holes.
+
+Screws are set out to EN 1995-1-1 Table 8.2 for the direction of the force each carries (results.md): the blocks are {{P04.length}} mm long so a screw sits {{hole1}} mm (12d) from either end, and every 6 mm screw in a 95 mm face sits on the centreline, 47.5 mm from both edges, because the roof's sideways forces reverse. That is why the roof bearers are 95 x 95 (a 45 mm edge cannot hold a screw loaded across it) and why each crossing has one screw. Horizontal forces reach the piers only through a stop's end bearing on a block.
+
+## Duty (one rack)
+
+| Item | Value | Basis |
+|---|---|---|
+| Green boards | up to {{green_kg}} kg: {{board_max}} mm boards, courses edge to edge, {{stack_height}} mm high, {{green_density}} kg/m3 | green density = basic density x (1 + green moisture content), rounded up (below) |
+| Dried boards, for stability | about {{dry_kg}} kg: {{board_typ}} mm boards at {{dry_density}} kg/m3 | lightest likely full stack |
+| Snow on the roof | {{s_roof}} kN/m2 = 0.8 x s_k, s_k = {{sk}} kN/m2 | EN 1991-1-3; s_k assumed (below) |
+| Wind | v_b,0 = {{vb}} m/s, terrain category {{terrain}}, q_p = {{qp}} Pa | EN 1991-1-4; v_b,0 assumed (below) |
+| Roof uplift | c_p,net = {{cp_up}} on the whole roof | EN 1991-1-4 Table 7.6, monopitch canopy fully blocked beneath |
+| Wind across the stack | c_f = {{cf}} on the gross side area | EN 1991-1-4, walls of a box, gaps ignored |
+
+Green density. Basic densities (oven-dry mass per green volume) from IPCC Good Practice Guidance for LULUCF Table 3A.1.9-1: Norway spruce 0.40, Scots pine 0.42, birch 0.51 t/m3. Green moisture contents from FPL-GTR-117 Table 1 for the nearest North American species: pine sapwood up to 134% (red pine), spruce sapwood 113% (black spruce), birch 89% (paper birch). Hence spruce about 850, all-sapwood pine about 980 and birch about 960 kg/m3; the design uses {{green_density}}.
+
+Snow and wind. The Estonian national annexes to EN 1991-1-3 and EN 1991-1-4 were not available to this run (they are sold by EVS). A secondary source gives older Estonian ground snow loads of 125 to 175 kg/m2 by region; s_k = {{sk}} kN/m2 is taken above that. v_b,0 = {{vb}} m/s and open terrain (category {{terrain}}) are a conservative assumption, not a national value. **Both must be confirmed from the national annexes before release.**
+
+Loads are factored by 1.35 (self-weight, 0.9 where it helps) and 1.5 (stack, snow, wind) for the strength and stability checks (EN 1990). Deflections use unfactored loads with creep.
+
+## Size and variants
+
+Controlled dimensions (from `design/parameters.json`): stack length {{stack_length}}, width {{stack_width}}, height {{stack_height}}, {{sticker_lines}} sticker lines, pier inset {{pier_inset}}, roof side overhang {{side_overhang}}, typical and maximum board thickness {{board_typ}} and {{board_max}}. Each can be changed within the limits in the parameters file; every derived file is regenerated, including the calculations, which must still pass. The timber sections are fixed in this revision.
+
+The width is set by stability, not by drying: a narrower stack of dried spruce tips or slides in the design wind.
+
+## Environment and materials
+
+- Service class 3 (EN 1995-1-1), outdoors. Use class 3.2 (EN 335) for the foundation beams: outdoors, above ground, often wet.
+- Foundation beams and roof bearers: pressure-treated 95 x 95, strength class C24, treated for use class 3 or better (Nordic NTR class AB). Spruce takes treatment poorly; treated pine is preferred where it can be bought. Cut ends treated on site.
+- Stickers, purlins, blocks: planed C24 spruce 45 x 95, kiln dried, the workshop's stock. Under the roof; replaceable.
+- Roof: trapezoidal steel sheet, about 0.5 mm and 20 mm profile, zinc or coated. Its span over {{sheet_cover}}-wide sheets on purlins about 650 mm apart, with about 300 mm overhang beyond the outer purlin, must be inside the seller's span table for {{s_roof}} kN/m2 snow.
+- Screws: corrosion class C4 coated 6 x 100 (EN 1995-1-1 Table 4.1 asks for Fe/Zn 25c or equivalent in service class 3) and roofing screws with EPDM washers.
+- Ground anchors: screw-in, galvanised, each proof-tested on site to {{anchor_proof}} N.
+
+## Assumptions and limits
+
+- A level, firm, well-drained site; ground under the pads able to carry the design pressure ({{soil_kpa}} kPa design value), which excludes peat and soft clay.
+- Boards no longer than the stack, no thicker than {{board_max}} mm, no higher than {{stack_height}} mm above the beams.
+- The straps are on and tight whenever the roof is on.
+- Snow deeper than {{snow_clear}} mm on the roof is cleared.
+
+## Standards
+
+- `ac-build-pack-docs` (AC): documentation set and Open Know-How manifest (`okh.yml`), nameplate (`design/drawings/nameplate.svg`). STEP export, QR code and the PDF are added to all packs later by the lead session; this revision ships OpenSCAD and STL.
+- EN 1990, EN 1991-1-3, EN 1991-1-4, EN 1995-1-1, EN 338, EN 335, EN 12195-2 (cited, not redistributed).
+
+## Acceptance criteria
+
+1. Calculations: every strength, stiffness and stability check at a utilisation of 1.0 or less (current maximum {{max_util}}, {{max_util_id}}).
+2. Consistency: `tools/check.py` passes, so the drawings, cut list, BOM, CAD and instructions match the parameters.
+3. Physical, after building (commissioning/acceptance-tests.md): pier tops in one plane within 3 mm; stops clear of the blocks; stickers plumb; every anchor holds {{anchor_proof}} N; the roof sheds water clear of the stack; settlement under the first full load 5 mm or less.
+4. Release: an independent review recorded in `engineering/review.md`, with no open safety blockers, and the national snow and wind values confirmed.

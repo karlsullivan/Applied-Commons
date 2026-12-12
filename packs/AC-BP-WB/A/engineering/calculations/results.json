@@ -1,0 +1,199 @@
+{
+  "all_pass": false,
+  "assumptions": [
+    "Loads are variable actions with gamma_Q = 1.5; the distributed load is medium-term, the point load and horizontal forces short-term.",
+    "Service class 2 (sheltered, unheated building, not outdoors); plywood must then be EN 636-2 or EN 636-3.",
+    "Plywood is checked in its weaker (crosswise) direction, so face-grain orientation does not matter for the check.",
+    "The top spans between the centrelines of the long rails as a simply supported plate strip; a point load acts on an effective width of patch + span/2 (a simplified plate assumption, checked physically by test T4).",
+    "Each long rail is checked for half the distributed load and, separately, the whole point load at midspan, simply supported between leg centrelines.",
+    "One leg is checked for half the distributed load plus the whole point load, pinned at both ends over its full length.",
+    "Screw lateral capacity uses an effective diameter of 4.0 mm and f_u = 500 N/mm2 (both conservative for 6.0 mm wood screws), predrilled, no rope effect.",
+    "Racking: the top and shelf act as stiff diaphragms; the horizontal force is shared equally by the four legs; joint moments assume double curvature between the rings plus the leg stub below the lower ring.",
+    "Stability: the bench stands on its four legs on a level floor and tips about the outer faces of the legs; self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2)."
+  ],
+  "checks": [
+    {
+      "action": 2.674,
+      "id": "TOP-UDL",
+      "notes": "",
+      "pass": true,
+      "resistance": 22.733,
+      "title": "Top: bending under the distributed duty load",
+      "unit": "N/mm2",
+      "utilisation": 0.118
+    },
+    {
+      "action": 0.743,
+      "id": "TOP-UDL-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.525,
+      "title": "Top: deflection under the distributed duty load (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.294
+    },
+    {
+      "action": 8.424,
+      "id": "TOP-POINT",
+      "notes": "effective width 452 mm",
+      "pass": true,
+      "resistance": 25.575,
+      "title": "Top: bending under the point duty load at mid-depth",
+      "unit": "N/mm2",
+      "utilisation": 0.329
+    },
+    {
+      "action": 0.143,
+      "id": "TOP-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.755,
+      "title": "Top: rolling (planar) shear under the point load",
+      "unit": "N/mm2",
+      "utilisation": 0.081
+    },
+    {
+      "action": 1.873,
+      "id": "TOP-POINT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 3.367,
+      "title": "Top: deflection under the point duty load (limit span/150)",
+      "unit": "mm",
+      "utilisation": 0.556
+    },
+    {
+      "action": 4.973,
+      "id": "RAIL-LONG",
+      "notes": "",
+      "pass": true,
+      "resistance": 18.205,
+      "title": "Long rail: bending, worse of half the distributed load and the point load",
+      "unit": "N/mm2",
+      "utilisation": 0.273
+    },
+    {
+      "action": 0.443,
+      "id": "RAIL-LONG-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 3.05,
+      "title": "Long rail: deflection under the point load (limit span/300)",
+      "unit": "mm",
+      "utilisation": 0.145
+    },
+    {
+      "action": 2.011,
+      "id": "RAIL-SHORT",
+      "notes": "",
+      "pass": true,
+      "resistance": 18.205,
+      "title": "Short rail: bending under the point load at midspan",
+      "unit": "N/mm2",
+      "utilisation": 0.11
+    },
+    {
+      "action": 0.344,
+      "id": "LEG",
+      "notes": "k_c 0.93",
+      "pass": true,
+      "resistance": 13.467,
+      "title": "Leg: compression with buckling (EN 1995-1-1 6.3.2)",
+      "unit": "N/mm2",
+      "utilisation": 0.026
+    },
+    {
+      "action": 367.875,
+      "id": "JOINT-VERT",
+      "notes": "",
+      "pass": true,
+      "resistance": 877.692,
+      "title": "Rail-leg joint: point load next to one joint, shared by its screws",
+      "unit": "N per screw",
+      "utilisation": 0.419
+    },
+    {
+      "action": 646.173,
+      "id": "RACK-LENGTH",
+      "notes": "",
+      "pass": true,
+      "resistance": 877.692,
+      "title": "Racking along the length: worst screw at the lower joint of the long rails",
+      "unit": "N per screw",
+      "utilisation": 0.736
+    },
+    {
+      "action": 454.265,
+      "id": "RACK-WIDTH",
+      "notes": "",
+      "pass": true,
+      "resistance": 877.692,
+      "title": "Racking along the width: worst screw at the lower joint of the short rails",
+      "unit": "N per screw",
+      "utilisation": 0.518
+    },
+    {
+      "action": 225.0,
+      "id": "TIP-WIDTH",
+      "notes": "fails unless fixed to a wall or ballasted with 51 kg on the shelf",
+      "pass": false,
+      "resistance": 98.063,
+      "title": "Stability: horizontal force at the top across the width, unfixed and empty (needs 1.5 x duty)",
+      "unit": "N",
+      "utilisation": 2.294
+    },
+    {
+      "action": 450.0,
+      "id": "TIP-LENGTH",
+      "notes": "fails unless fixed to a wall or ballasted with 43 kg on the shelf",
+      "pass": false,
+      "resistance": 215.312,
+      "title": "Stability: horizontal force at the top across the length, unfixed and empty (needs 1.5 x duty)",
+      "unit": "N",
+      "utilisation": 2.09
+    },
+    {
+      "action": 1471.5,
+      "id": "TIP-EDGE",
+      "notes": "",
+      "pass": false,
+      "resistance": 1260.809,
+      "title": "Stability: vertical point load on the front edge, empty bench (needs 1.5 x duty)",
+      "unit": "N",
+      "utilisation": 1.167
+    }
+  ],
+  "mass_kg": 39.12,
+  "pack": "AC-BP-WB",
+  "parameters_sha256_12": "8bafd3ea106f",
+  "passes_when_fixed": true,
+  "predictions": {
+    "long_rail_point_deflection_mm": 0.443,
+    "top_point_deflection_mm": 1.873,
+    "top_udl_deflection_mm": 0.743
+  },
+  "revision": "A",
+  "screw": {
+    "FvRd": 877.69,
+    "FvRk": 1267.78,
+    "fh": 27.55,
+    "mode": "f",
+    "my": 5513.75
+  },
+  "stability": {
+    "edge_ballast_kg": 6.5,
+    "edge_point_N": 1260.8,
+    "length": {
+      "ballast_kg": 42.6,
+      "operating_limit_N": 143.5,
+      "required_N": 450.0,
+      "tipping_force_N": 215.3
+    },
+    "width": {
+      "ballast_kg": 50.6,
+      "operating_limit_N": 65.4,
+      "required_N": 225.0,
+      "tipping_force_N": 98.1
+    }
+  }
+}
