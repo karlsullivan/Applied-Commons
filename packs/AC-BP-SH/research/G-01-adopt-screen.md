@@ -8,6 +8,21 @@ open licence with no non-commercial clause, enough documentation to build
 without guessing, and a fit to the envelope (one person, hand tools, the
 workbench's timber and plywood).
 
+## What AC already holds
+
+Checked on 2026-12-12, after revision A was drawn (the check came late; it
+changes nothing):
+
+- `library_records` matching `saw ?horse|trestle|sawbuck|saw bench`: none.
+  The nearest item is H003 Workbench (AC-BP-WB), whose timber, plywood,
+  screws and price list this pack reuses.
+- `projects` and `findings` on sawhorses or trestles: none.
+- `standards`: `ac-build-pack-docs` applies; revision A carries its STEP
+  model, Open Know-How manifest and nameplate (the printable PDF is for a
+  release).
+
+AC lacked any sawhorse research, so the screen below is from the open web.
+
 ## Method
 
 Web searches for sawhorse and trestle plans with drawings and a stated
