@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>WB-002 Parts</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;1200&quot;, &quot;P01.width&quot;: &quot;600&quot;, &quot;P02.length&quot;: &quot;1100&quot;, &quot;P02.notch_x&quot;: &quot;140&quot;, &quot;P02.notch_y&quot;: &quot;135&quot;, &quot;P02.width&quot;: &quot;550&quot;, &quot;P03.length&quot;: &quot;882&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;1010&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;550&quot;, &quot;P05.width&quot;: &quot;95&quot;}, &quot;pack&quot;: &quot;AC-BP-WB&quot;, &quot;parameters_sha256_12&quot;: &quot;8bafd3ea106f&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;WB-002&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">WB-002  Parts</text>
+<text x="233.00" y="262.00" font-size="2.8" text-anchor="start" class="t">AC-BP-WB revision A: Timber workbench, screwed construction-timber frame</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10 on A3. Do not scale from a screen. Sheet 2 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 8bafd3ea106f. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="37.00" font-size="3.0" text-anchor="start" class="t b">P03 Leg lamina: qty 8, C24 45 x 95, length 882</text>
+<rect x="30.00" y="40.00" width="88.20" height="9.50" class="timber"/>
+<line x1="30.00" y1="49.50" x2="30.00" y2="57.00" class="thin"/>
+<line x1="118.20" y1="49.50" x2="118.20" y2="57.00" class="thin"/>
+<line x1="30.00" y1="55.50" x2="118.20" y2="55.50" class="dim"/>
+<line x1="29.00" y1="56.50" x2="31.00" y2="54.50" class="dim"/>
+<line x1="117.20" y1="56.50" x2="119.20" y2="54.50" class="dim"/>
+<text x="74.10" y="54.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P03.length" data-value="882">882</text>
+<line x1="118.20" y1="40.00" x2="124.70" y2="40.00" class="thin"/>
+<line x1="118.20" y1="49.50" x2="124.70" y2="49.50" class="thin"/>
+<line x1="123.20" y1="40.00" x2="123.20" y2="49.50" class="dim"/>
+<line x1="122.20" y1="41.00" x2="124.20" y2="39.00" class="dim"/>
+<line x1="122.20" y1="50.50" x2="124.20" y2="48.50" class="dim"/>
+<text x="122.20" y="44.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 122.20 44.75)" data-dim="P03.width" data-value="95">95</text>
+<text x="30.00" y="67.00" font-size="3.0" text-anchor="start" class="t b">P04 Long rail: qty 4, C24 45 x 95, length 1010</text>
+<rect x="30.00" y="70.00" width="101.00" height="9.50" class="timber"/>
+<line x1="30.00" y1="79.50" x2="30.00" y2="87.00" class="thin"/>
+<line x1="131.00" y1="79.50" x2="131.00" y2="87.00" class="thin"/>
+<line x1="30.00" y1="85.50" x2="131.00" y2="85.50" class="dim"/>
+<line x1="29.00" y1="86.50" x2="31.00" y2="84.50" class="dim"/>
+<line x1="130.00" y1="86.50" x2="132.00" y2="84.50" class="dim"/>
+<text x="80.50" y="84.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.length" data-value="1010">1010</text>
+<line x1="131.00" y1="70.00" x2="137.50" y2="70.00" class="thin"/>
+<line x1="131.00" y1="79.50" x2="137.50" y2="79.50" class="thin"/>
+<line x1="136.00" y1="70.00" x2="136.00" y2="79.50" class="dim"/>
+<line x1="135.00" y1="71.00" x2="137.00" y2="69.00" class="dim"/>
+<line x1="135.00" y1="80.50" x2="137.00" y2="78.50" class="dim"/>
+<text x="135.00" y="74.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 135.00 74.75)" data-dim="P04.width" data-value="95">95</text>
+<text x="30.00" y="97.00" font-size="3.0" text-anchor="start" class="t b">P05 Short rail: qty 4, C24 45 x 95, length 550</text>
+<rect x="30.00" y="100.00" width="55.00" height="9.50" class="timber"/>
+<line x1="30.00" y1="109.50" x2="30.00" y2="117.00" class="thin"/>
+<line x1="85.00" y1="109.50" x2="85.00" y2="117.00" class="thin"/>
+<line x1="30.00" y1="115.50" x2="85.00" y2="115.50" class="dim"/>
+<line x1="29.00" y1="116.50" x2="31.00" y2="114.50" class="dim"/>
+<line x1="84.00" y1="116.50" x2="86.00" y2="114.50" class="dim"/>
+<text x="57.50" y="114.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P05.length" data-value="550">550</text>
+<line x1="85.00" y1="100.00" x2="91.50" y2="100.00" class="thin"/>
+<line x1="85.00" y1="109.50" x2="91.50" y2="109.50" class="thin"/>
+<line x1="90.00" y1="100.00" x2="90.00" y2="109.50" class="dim"/>
+<line x1="89.00" y1="101.00" x2="91.00" y2="99.00" class="dim"/>
+<line x1="89.00" y1="110.50" x2="91.00" y2="108.50" class="dim"/>
+<text x="89.00" y="104.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 89.00 104.75)" data-dim="P05.width" data-value="95">95</text>
+<text x="30.00" y="134.00" font-size="3.0" text-anchor="start" class="t b">P01 Top: qty 1, birch plywood 18, 1200 x 600. Holes: 5 mm screws, countersunk.</text>
+<rect x="30.00" y="138.00" width="120.00" height="60.00" class="ply"/>
+<circle cx="42.50" cy="193.25" r="0.60" class="hole"/>
+<circle cx="56.07" cy="193.25" r="0.60" class="hole"/>
+<circle cx="69.64" cy="193.25" r="0.60" class="hole"/>
+<circle cx="83.21" cy="193.25" r="0.60" class="hole"/>
+<circle cx="96.79" cy="193.25" r="0.60" class="hole"/>
+<circle cx="110.36" cy="193.25" r="0.60" class="hole"/>
+<circle cx="123.93" cy="193.25" r="0.60" class="hole"/>
+<circle cx="137.50" cy="193.25" r="0.60" class="hole"/>
+<circle cx="42.50" cy="142.75" r="0.60" class="hole"/>
+<circle cx="56.07" cy="142.75" r="0.60" class="hole"/>
+<circle cx="69.64" cy="142.75" r="0.60" class="hole"/>
+<circle cx="83.21" cy="142.75" r="0.60" class="hole"/>
+<circle cx="96.79" cy="142.75" r="0.60" class="hole"/>
+<circle cx="110.36" cy="142.75" r="0.60" class="hole"/>
+<circle cx="123.93" cy="142.75" r="0.60" class="hole"/>
+<circle cx="137.50" cy="142.75" r="0.60" class="hole"/>
+<circle cx="37.25" cy="192.50" r="0.60" class="hole"/>
+<circle cx="37.25" cy="180.25" r="0.60" class="hole"/>
+<circle cx="37.25" cy="168.00" r="0.60" class="hole"/>
+<circle cx="37.25" cy="155.75" r="0.60" class="hole"/>
+<circle cx="37.25" cy="143.50" r="0.60" class="hole"/>
+<circle cx="142.75" cy="192.50" r="0.60" class="hole"/>
+<circle cx="142.75" cy="180.25" r="0.60" class="hole"/>
+<circle cx="142.75" cy="168.00" r="0.60" class="hole"/>
+<circle cx="142.75" cy="155.75" r="0.60" class="hole"/>
+<circle cx="142.75" cy="143.50" r="0.60" class="hole"/>
+<line x1="30.00" y1="198.00" x2="30.00" y2="205.50" class="thin"/>
+<line x1="150.00" y1="198.00" x2="150.00" y2="205.50" class="thin"/>
+<line x1="30.00" y1="204.00" x2="150.00" y2="204.00" class="dim"/>
+<line x1="29.00" y1="205.00" x2="31.00" y2="203.00" class="dim"/>
+<line x1="149.00" y1="205.00" x2="151.00" y2="203.00" class="dim"/>
+<text x="90.00" y="203.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01.length" data-value="1200">1200</text>
+<line x1="150.00" y1="138.00" x2="156.50" y2="138.00" class="thin"/>
+<line x1="150.00" y1="198.00" x2="156.50" y2="198.00" class="thin"/>
+<line x1="155.00" y1="138.00" x2="155.00" y2="198.00" class="dim"/>
+<line x1="154.00" y1="139.00" x2="156.00" y2="137.00" class="dim"/>
+<line x1="154.00" y1="199.00" x2="156.00" y2="197.00" class="dim"/>
+<text x="154.00" y="168.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 154.00 168.00)" data-dim="P01.width" data-value="600">600</text>
+<text x="90.00" y="168.00" font-size="2.6" text-anchor="middle" class="t">26 holes on the rail centrelines</text>
+<text x="180.00" y="134.00" font-size="3.0" text-anchor="start" class="t b">P02 Shelf: qty 1, birch plywood 18</text>
+<polygon points="194.00,193.00 276.00,193.00 276.00,179.50 290.00,179.50 290.00,151.50 276.00,151.50 276.00,138.00 194.00,138.00 194.00,151.50 180.00,151.50 180.00,179.50 194.00,179.50" class="ply"/>
+<circle cx="197.00" cy="190.75" r="0.60" class="hole"/>
+<circle cx="209.67" cy="190.75" r="0.60" class="hole"/>
+<circle cx="222.33" cy="190.75" r="0.60" class="hole"/>
+<circle cx="235.00" cy="190.75" r="0.60" class="hole"/>
+<circle cx="247.67" cy="190.75" r="0.60" class="hole"/>
+<circle cx="260.33" cy="190.75" r="0.60" class="hole"/>
+<circle cx="273.00" cy="190.75" r="0.60" class="hole"/>
+<circle cx="197.00" cy="140.25" r="0.60" class="hole"/>
+<circle cx="209.67" cy="140.25" r="0.60" class="hole"/>
+<circle cx="222.33" cy="140.25" r="0.60" class="hole"/>
+<circle cx="235.00" cy="140.25" r="0.60" class="hole"/>
+<circle cx="247.67" cy="140.25" r="0.60" class="hole"/>
+<circle cx="260.33" cy="140.25" r="0.60" class="hole"/>
+<circle cx="273.00" cy="140.25" r="0.60" class="hole"/>
+<circle cx="182.25" cy="176.50" r="0.60" class="hole"/>
+<circle cx="182.25" cy="165.50" r="0.60" class="hole"/>
+<circle cx="182.25" cy="154.50" r="0.60" class="hole"/>
+<circle cx="287.75" cy="176.50" r="0.60" class="hole"/>
+<circle cx="287.75" cy="165.50" r="0.60" class="hole"/>
+<circle cx="287.75" cy="154.50" r="0.60" class="hole"/>
+<line x1="180.00" y1="193.00" x2="180.00" y2="200.50" class="thin"/>
+<line x1="290.00" y1="193.00" x2="290.00" y2="200.50" class="thin"/>
+<line x1="180.00" y1="199.00" x2="290.00" y2="199.00" class="dim"/>
+<line x1="179.00" y1="200.00" x2="181.00" y2="198.00" class="dim"/>
+<line x1="289.00" y1="200.00" x2="291.00" y2="198.00" class="dim"/>
+<text x="235.00" y="198.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.length" data-value="1100">1100</text>
+<line x1="290.00" y1="138.00" x2="296.50" y2="138.00" class="thin"/>
+<line x1="290.00" y1="193.00" x2="296.50" y2="193.00" class="thin"/>
+<line x1="295.00" y1="138.00" x2="295.00" y2="193.00" class="dim"/>
+<line x1="294.00" y1="139.00" x2="296.00" y2="137.00" class="dim"/>
+<line x1="294.00" y1="194.00" x2="296.00" y2="192.00" class="dim"/>
+<text x="294.00" y="165.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 294.00 165.50)" data-dim="P02.width" data-value="550">550</text>
+<line x1="180.00" y1="193.00" x2="180.00" y2="208.50" class="thin"/>
+<line x1="194.00" y1="193.00" x2="194.00" y2="208.50" class="thin"/>
+<line x1="180.00" y1="207.00" x2="194.00" y2="207.00" class="dim"/>
+<line x1="179.00" y1="208.00" x2="181.00" y2="206.00" class="dim"/>
+<line x1="193.00" y1="208.00" x2="195.00" y2="206.00" class="dim"/>
+<text x="187.00" y="206.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.notch_x" data-value="140">140</text>
+<line x1="180.00" y1="179.50" x2="174.50" y2="179.50" class="thin"/>
+<line x1="180.00" y1="193.00" x2="174.50" y2="193.00" class="thin"/>
+<line x1="176.00" y1="179.50" x2="176.00" y2="193.00" class="dim"/>
+<line x1="175.00" y1="180.50" x2="177.00" y2="178.50" class="dim"/>
+<line x1="175.00" y1="194.00" x2="177.00" y2="192.00" class="dim"/>
+<text x="175.00" y="186.25" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 175.00 186.25)" data-dim="P02.notch_y" data-value="135">135</text>
+<text x="235.00" y="165.50" font-size="2.6" text-anchor="middle" class="t">20 holes</text>
+<text x="30.00" y="262.00" font-size="2.6" text-anchor="start" class="t">Hole coordinates for marking or CNC: design/cad/panels.dxf. Face grain of P01 along its length.</text>
+</svg>
