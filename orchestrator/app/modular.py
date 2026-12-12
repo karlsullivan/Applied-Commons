@@ -41,7 +41,10 @@ ROADMAP = "roadmap-revision"
 REVIEW = "standards-review"
 JOB_TYPES = (STANDARDS, VERIFY, MODULES, SYSTEMS, ROADMAP, REVIEW)
 PRIORITY = 0.88
-VERIFY_PRIORITY = 0.9
+#: Below research and review (maintainer decision 2026-12-12): checking a
+#: proposed standard waits for useful work, and runs one at a time
+#: (main.SINGLE_FLIGHT).
+VERIFY_PRIORITY = 0.4
 
 #: Keeping approved standards current (policy section 4e): a monthly
 #: standards-review of each against what has been found since, and a

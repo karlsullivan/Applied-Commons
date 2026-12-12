@@ -3281,3 +3281,43 @@ def test_a_review_consolidates_and_triages_its_questions(client):
         import main
         known = main._knowledge(cur, peer)
     assert known["related_conclusions"][0]["knowledge"]["open"] == ["Winter performance"]
+
+
+def test_the_record_carries_consolidated_knowledge_and_hides_superseded_findings(client):
+    pid = admitted_project(client)
+    [(gone,)] = sql("INSERT INTO findings (project_id, finding, confidence, status) "
+                    "VALUES (%s, 'Wrong figure', 0.8, 'superseded') RETURNING id", pid)
+    [(doubt,)] = sql("INSERT INTO findings (project_id, finding, confidence, status) "
+                     "VALUES (%s, 'Contested figure', 0.8, 'disputed') RETURNING id", pid)
+    record = client.get(f"/projects/{pid}/record").json()
+    assert record["knowledge"] is None
+    shown = {f["id"]: f["status"] for f in record["other_findings"]}
+    assert gone not in shown and shown[doubt] == "disputed"
+    run_job(client, "literature-collection", FINDINGS)
+    discover(client)
+    job = claim(client, APOLLO, ["project-review"]).json()["job"]
+    out = review_output("build")
+    out["review_knowledge"] = {"conclusions": ["Sustains 50 L/h (flow study)"],
+                               "recommended_design": "Two beds in parallel"}
+    r = client.post(f"/jobs/{job['id']}/complete", json={"worker": APOLLO, "output": out})
+    assert r.status_code == 200, r.text
+    knowledge = client.get(f"/projects/{pid}/record").json()["knowledge"]
+    assert knowledge["knowledge"]["recommended_design"] == "Two beds in parallel"
+
+
+def test_one_standard_verification_at_a_time_and_research_comes_first(client):
+    import modular
+    pid = project(client, code="SF-1")
+    first, second = (job(client, "standard-verification", pid) for _ in range(2))
+    research = job(client, "literature-collection", pid)
+    sql("UPDATE jobs SET priority = %s WHERE id IN (%s, %s)",
+        modular.VERIFY_PRIORITY, first, second)
+    assert modular.VERIFY_PRIORITY < 0.5
+    types = ["standard-verification", "literature-collection"]
+    got = claim(client, APOLLO, types).json()["job"]
+    assert got["id"] == research  # research before verification
+    got = claim(client, APOLLO, types).json()["job"]
+    assert got["job_type"] == "standard-verification"
+    assert claim(client, APOLLO, types).json()["job"] is None  # the other waits
+    sql("UPDATE jobs SET lease_until = NOW() - INTERVAL '1 minute' WHERE id = %s", got["id"])
+    assert claim(client, APOLLO, types).json()["job"] is not None  # a lapsed lease frees it

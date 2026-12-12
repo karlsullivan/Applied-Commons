@@ -2448,9 +2448,12 @@ def project_record(project_id: int):
                 "SELECT id, question, status, priority, created_at FROM questions "
                 "WHERE project_id = %s AND status <> 'candidate' "
                 "ORDER BY priority DESC NULLS LAST, id")
+            # A superseded finding is not knowledge; a disputed one is shown
+            # as disputed.
             findings = rows(
-                "SELECT question_id, finding, confidence, created_at FROM findings "
-                "WHERE project_id = %s ORDER BY id")
+                "SELECT id, question_id, finding, confidence, status, created_at "
+                "FROM findings WHERE project_id = %s AND status <> 'superseded' "
+                "ORDER BY id")
             for q in questions:
                 q["findings"] = [f for f in findings if f["question_id"] == q["id"]]
             return {
@@ -2492,6 +2495,13 @@ def project_record(project_id: int):
                 "safety": next(iter(rows(
                     "SELECT verdict, hazards, summary, created_at FROM safety_reviews "
                     "WHERE project_id = %s ORDER BY created_at DESC, id DESC LIMIT 1")), None),
+                # What the latest review consolidated from all research so far.
+                "knowledge": next(iter(rows(
+                    "SELECT output->'review'->'knowledge' AS knowledge, completed_at "
+                    "FROM jobs WHERE project_id = %s AND job_type = 'project-review' "
+                    "AND status = 'completed' "
+                    "AND jsonb_typeof(output->'review'->'knowledge') = 'object' "
+                    "ORDER BY completed_at DESC, id DESC LIMIT 1")), None),
             }
 
 
@@ -3706,6 +3716,10 @@ def graph_decision(kind: str, item_id: int, item: graph.GraphDecision):
 #: progress, discovery, literature) is not starved by a steady flow of
 #: higher-priority jobs (maintainer decision 2026-10-19). Capped, so a
 #: fresh verification or module job still goes first.
+#: Job types of which only one runs at a time: a standard verification can
+#: hold a long context for hours, and six at once filled the Spark's KV
+#: cache and stopped all other work (2026-12-12).
+SINGLE_FLIGHT = (modular.VERIFY,)
 AGING_PER_DAY = 0.01
 AGING_MAX = 0.15
 
@@ -3737,6 +3751,9 @@ def claim_job(item: JobClaim):
                     SELECT id
                     FROM jobs
                     WHERE job_type = ANY(%s)
+                      AND NOT (job_type = ANY(%s) AND EXISTS (
+                            SELECT 1 FROM jobs r WHERE r.job_type = jobs.job_type
+                              AND r.status = 'running' AND r.lease_until >= NOW()))
                       AND (
                             (
                                 status = 'queued'
@@ -3787,6 +3804,7 @@ def claim_job(item: JobClaim):
                 """,
                 (
                     item.job_types,
+                    list(SINGLE_FLIGHT),
                     item.worker,
                     sorted(_paused_job_types()),
                     AGING_PER_DAY,
