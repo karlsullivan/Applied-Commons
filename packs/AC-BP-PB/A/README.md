@@ -1,0 +1,46 @@
+# AC-BP-PB revision A: Seed propagation bench, slatted, for a greenhouse or polytunnel
+
+**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+
+A bench for raising seedlings in seed trays and module trays in a greenhouse or polytunnel. The top is 16 slats with 24 mm gaps, so water drains through and air moves under the trays. It stands 850 mm high, a working height for pricking out and watering, and is built for daily wetting: pressure-treated timber, stainless screws, feet on slabs. The tray sizes set the top (table below). It is item 7 (plant production) of the proving ground's roadmap and serves the seedling-nursery enterprise (AC library ENT09).
+
+| | |
+|---|---|
+| Size | top 1880 x 780 mm, 850 mm above the floor; feet 650 mm apart across the bench |
+| Tray fit | 16 x standard seed tray; 33 x half seed tray; 6 x module tray 31 x 53; 4 x crate or tray 60 x 40 |
+| Duty | 100 kg/m2 of wet trays over the whole top (147 kg); 100 kg at any one point; 200 N along and 100 N across at the top |
+| Service | service class 3 (EN 1995-1-1): wetted daily, humid air |
+| Mass | about 55 kg (dry timber; more when the treated timber is new and wet): a two-person lift |
+| Materials | 8 lengths of pressure-treated 45 x 95 C24 at 4200 mm; 152 stainless A2 screws 5 x 80; end-grain preservative; 4 slabs |
+| Cost | Total unknown: 175.90 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12. |
+| Stability | empty, it tips at about 204 N pushed across the top; 273 kg pressed on the front edge tips it |
+| Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.79, JOINT-VERT); see engineering/calculations/results.md |
+
+## Tray fit
+
+| Tray | Size (mm) | Fit on the top | Layout |
+|---|---|---|---|
+| Standard seed tray | 375 x 230 | 16 | 8 along x 2 across |
+| Half seed tray | 230 x 170 | 33 | 11 along x 3 across |
+| Module tray 31 x 53 | 530 x 310 | 6 | 3 along x 2 across |
+| Crate or tray 60 x 40 | 600 x 400 | 4 | 4 along x 1 across |
+
+## Contents
+
+- `pack.html`: everything below in one file that opens offline.
+- `design-basis.md`: use, duty, assumptions, limits, acceptance criteria.
+- `design/parameters.json`: the controlled dimensions and tray sizes. All derived files come from it.
+- `design/drawings/`: PB-001 general arrangement, PB-002 parts, PB-003 joints and fixings, PB-004 cutting plans (SVG, A3), and `nameplate.svg`.
+- `design/cad/`: `bench.scad` (OpenSCAD) and `bench.stl` (3D model). No sheet material, so no DXF.
+- `materials/`: `bom.csv`, `cut-list.csv`, `stock-plan.csv`, `prices.csv` (dated sources), `tools.csv`, `procurement.md`.
+- `construction/instructions.md` with step figures.
+- `engineering/`: `calculations/` (`calc.py`, results), `risk-assessment.md`, `review.md`.
+- `commissioning/`: `acceptance-tests.md` and `test-record.csv`.
+- `operation/`: operating guide and maintenance.
+- `okh.yml`: Open Know-How manifest. Standards: `ac-build-pack-docs`, `ac-transport-dimensions`.
+- `economics/`, `evidence/`, `sources/`, `ATTRIBUTION.md`, `CHANGELOG.md`, `LICENSE.md`.
+- `tools/`: `build.py` regenerates every derived file; `check.py` runs the deterministic checks; `test_pack.py` proves the checks catch what they are meant to catch.
+
+## Changing a dimension
+
+Edit `design/parameters.json`, then run `python3 tools/build.py` and `python3 tools/check.py`. The drawings, cut list, stock plan, BOM, CAD, calculations, instructions and tests change together. A hand edit to any derived file fails the check.
