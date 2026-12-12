@@ -3227,8 +3227,6 @@ def graph_need(need_id: int, max_bootstrap: int | None = None):
     with db() as conn:
         with conn.cursor() as cur:
             result = graph.need_detail(cur, need_id, max_bootstrap)
-            if result is not None:
-                result["packs"] = packs.listing(cur, need_id=need_id)
     if result is None:
         raise HTTPException(status_code=404, detail="not found")
     return result
@@ -3246,8 +3244,6 @@ def graph_capability(capability_id: int):
     with db() as conn:
         with conn.cursor() as cur:
             result = graph.capability_detail(cur, capability_id)
-            if result is not None:
-                result["packs"] = packs.listing(cur, capability_id=capability_id)
     if result is None:
         raise HTTPException(status_code=404, detail="not found")
     return result
@@ -3311,56 +3307,6 @@ def pack_reviews(pack_id: str | None = None, revision: str | None = None, limit:
                 "AND (%s::text IS NULL OR revision = %s) ORDER BY created_at DESC, id DESC LIMIT %s",
                 (pack_id, pack_id, revision, revision, max(1, min(limit, 200))))
             return cur.fetchall()
-
-
-@app.post("/packs")
-def register_pack(item: packs.Registration):
-    """Register a pack revision from its manifest and check report, linked
-    to the need, capabilities and library records it serves. Registering
-    the same revision again refreshes it, until maturity is granted."""
-    with db() as conn:
-        with conn.cursor() as cur:
-            status, body = packs.register(cur, item)
-        if status == 200:
-            conn.commit()
-    if status != 200:
-        raise HTTPException(status_code=status, detail=body["detail"])
-    return body
-
-
-@app.get("/packs")
-def pack_list(pack_id: str | None = None, capability: str | None = None,
-              need: str | None = None, library_record: str | None = None):
-    """Registered pack revisions with their links, granted maturity and
-    latest review, by pack, capability code, need code or library record."""
-    with db() as conn:
-        with conn.cursor() as cur:
-            ids = {}
-            for key, table, code in (("capability", "capabilities", capability),
-                                     ("need", "needs", need)):
-                if code is not None:
-                    cur.execute(f"SELECT id FROM {table} WHERE code = %s", (code,))
-                    row = cur.fetchone()
-                    if row is None:
-                        return []
-                    ids[key] = row["id"]
-            return packs.listing(cur, pack_id, ids.get("capability"), ids.get("need"),
-                                 library_record)
-
-
-@app.post("/packs/{pack_id}/revisions/{revision}/maturity")
-def grant_pack_maturity(pack_id: str, revision: str, item: packs.MaturityGrant):
-    """The maintainer grants package maturity to a registered revision (the
-    release gate): level 4 or more only with a passing check report and an
-    approving independent review of the same manifest."""
-    with db() as conn:
-        with conn.cursor() as cur:
-            status, body = packs.grant(cur, pack_id, revision, item)
-        if status == 200:
-            conn.commit()
-    if status != 200:
-        raise HTTPException(status_code=status, detail=body["detail"])
-    return body
 
 
 def _review_graph(cur, budget: int) -> list:
