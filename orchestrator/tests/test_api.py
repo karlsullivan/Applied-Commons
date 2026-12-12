@@ -3229,6 +3229,20 @@ def test_a_claimed_research_job_gets_what_ac_already_knows(client):
     assert '"revisions"' in job["input"]["output_format"]
 
 
+def test_a_job_queued_before_the_libraries_gets_them_when_claimed(client):
+    from research import LIBRARIES
+    pid = admitted_project(client)
+    discover(client)
+    old = ("Find sources. Use web search and page extraction. Work only from sources "
+           "you actually retrieved.")
+    sql("UPDATE jobs SET input = jsonb_set(input, '{instructions}', to_jsonb(%s::text)) "
+        "WHERE job_type = 'literature-collection' AND project_id = %s", old, pid)
+    job = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    assert job["input"]["instructions"].startswith(old)
+    assert job["input"]["instructions"].count(LIBRARIES) == 1
+    assert "'known' is what Applied Commons" in job["input"]["instructions"]
+
+
 def test_a_worker_revises_only_findings_it_was_shown(client):
     pid = admitted_project(client)
     other = project(client, code="OTHER-1")
