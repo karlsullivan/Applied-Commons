@@ -285,6 +285,8 @@ Software last. Standalone software is the lowest priority, and robotics stays in
 
 Parked priorities. The go/no-go review parked several of the maintainer's physical priorities (among them Maslow4 CNC, PAROL6, the OSE Power Cube and the poultry houses), because public material was not enough for a complete pack. Under Rev 2 that gap is the engineering work itself. They stay parked until the M2 gate exists, that is until the workbench package passes its independent review, and are then re-opened as engineering tasks through that gate.
 
+Packs are held in-house (maintainer decision 2026-12-12). Research may link out to other people's work, but anything called a pack, a build pack or an engineering package, holds its designs, bill of materials, instructions and descriptions in Applied Commons' own repository, not as links. A design compiled from public sources under section 4c is research: the site shows it as compiled research, never as a pack, and its links stay links. When a compiled design is chosen to become an engineering package, Applied Commons first copies every source file the package needs, where its licence allows, or redraws it; the package is not released until it has. The project stage "built" and the old-format build-pack job are renamed to match when the form field ships (M2).
+
 Research claims stay public. Project findings and library research claims stay on the public site, labelled as research claims, not verification. This departs on purpose from Rev 2's default of keeping research output internal: containment covers what someone might build from (packs and modules), and the claims are sourced.
 
 5. Focus and project limits
@@ -448,3 +450,7 @@ Applied Commons adopts the Development Instruction Rev 2.0 (section 4m), with co
 2026-12-11:
 
 Software-last applies to writing code, not to capturing knowledge: seven knowledge projects in the software categories are exempt until the form field gains a knowledge value (section 4m). Ceramics becomes its own capability, separate from metal casting. The maintainer settled the production library's reconciliation in one decision register: library links decided, a set of missing capabilities added to the graph as candidates, and a way for the maintainer to add library links by hand.
+
+2026-12-12:
+
+Packs are held in-house (section 4m): research may link out, but a pack holds its designs, bill of materials, instructions and descriptions in Applied Commons' own repository. Designs compiled from public sources are research, not packs, and the "built" stage is renamed with the form field in M2. A compiled design chosen for engineering has its source files copied or redrawn first.
