@@ -1,0 +1,44 @@
+# Construction instructions: {{id}} revision {{revision}}
+
+**DRAFT, NOT BUILD-READY.** These steps have not been checked by an independent reviewer or by a physical build.
+
+Two people. Time: an estimate, not a measured figure, of 4 to 5 working days. Build on level ground where the house will first stand, or on the workshop floor and tow it out.
+
+## Before you start
+
+- Tools: materials/tools.csv. Material: materials/bom.csv. Cutting: CH-006 and materials/stock-plan.csv.
+- Safety: eye and hearing protection for sawing and drilling; gloves for sheet and mesh edges; two people and a step ladder for the roof; never stand on the roof sheets between battens.
+- Treated timber: cut ends get an end-grain preservative; do not burn offcuts.
+- Pilot holes: {{pilot5}} mm for 5 mm screws, {{pilot6}} mm for 6 mm screws, in every screw position closer than 10 screw diameters to an end or edge. Screw positions are on CH-005; they meet EN 1995-1-1 Table 8.2.
+- All dimensions are in millimetres.
+
+## Parts
+
+{{cut_table}}
+
+## Steps
+
+1. **Skids.** Chamfer both ends of the four P01 laminations ({{P01.length}}) underneath, 150 long and 80 high (CH-003). Screw them in pairs face to face, 5 x 70 at 300 mm staggered, to make two 90 x 195 skids. Bolt a P47 plate to the outer face of each skid end with 2 M12 x 130, holes 110 and 210 mm from the skid end and 110 mm above its bottom; the plate's shackle hole stands {{nose}} mm plus 50 mm ahead of the house. Lay the skids parallel on level blocks, {{width}} mm apart outside, diagonals equal.
+   [figure step-1]
+2. **Frames.** Cut the posts P03 ({{P03.length}}) and P04 ({{P04.length}}) with the top at the roof pitch, {{pitch}} deg, and the rafters P07 ({{P07.length}}) with plumb ends. Lay each intermediate frame flat: post, rafter on the post top flush with the post's inner face, overhang {{ov}} mm at each end. Screw the knee gussets P08 and P09 to the face of the frame: 16 screws 5 x 45 into the post (2 columns 35 mm in from the post edges, rows 30 mm apart, the top row {{gp_top}} mm below the post top) and 6 into the rafter over the post (CH-005).
+   [figure step-2]
+3. **Stand the frames and corner posts.** Bolt each post to the inner face of its skid with one M10 x 200, {{bolt_z}} mm above the ground; the post foot stays {{pb}} mm clear of the ground. Frame spacing {{frame_spacing}} mm ({{n_frames}} frames, CH-003). Fix the corner posts P05 and P06 the same way. Fit the end sills P02 ({{P02.length}}) on edge between the corner posts, 30 mm above the ground, skew-screwed.
+   [figure step-3]
+4. **Rails and straps.** Fix the bottom rails P10 on edge on the skids with 6 x 160 screws at {{bottom_rail_spacing}} mm, the mid rails P11 (top {{mid_top}} mm above the ground) and the eave rails P12 under the rafters, all on the outer faces of the posts, {{rail_ext}} mm past the end frames, 6 x 100 screws (2 at each corner post). Fit one steel X strap in the front bay of each long wall, between the eave and bottom rails, {{strap_screws}} screws 5 x 40 at each end; tension by hand before the last screws. Fix the perch ledgers P36 to the inner faces of the posts, top {{led_top}} mm above the ground, 2 screws 6 x 100 per post.
+   [figure step-4]
+5. **End walls.** Fix the end rafters P07 to the outside of the corner posts with 6 x 100 screws. Frame the front wall with the centre stud P13 and noggins P16, the rear with the door studs P14 and P15, noggins P17 and the door head P18; the plywood joint is {{zj}} mm above the ground. Cut the plywood (CH-006, plywood-parts.dxf): front panels P19 (pop hole {{pop_w}} x {{pop_h}} from its bottom edge) to P22, rear panels P23 to P26. Paint the edges, then screw the panels on, 5 x 45 at 150 mm on all edges, 20 mm from the panel edge. Hang the door P27 with its ledges P28 ({{door_w}} mm clear opening). Fit the pop-hole guides P30 and P31 and the door P29, with the cord to a cleat.
+   [figure step-5]
+6. **Roof.** Screw the battens P32 flat across the rafters, {{n_rows}} rows at {{batten_max}} mm or less along the slope (CH-003), one 6 x 100 per crossing. Fit a steel X strap on the battens in each end bay. Fix {{n_rs}} roof sheets P33 ({{sheet_len}} long) with roofing screws in the troughs or crowns as the sheet supplier states, with filler strips at the eaves. Leave the eave gaps between the rafters open over the rails and cover them with mesh: these are the vents.
+   [figure step-6]
+7. **Walls and nests.** Fix the wall sheets P34 (high side) and P35 (low side, cut around the nest units) to the rails. Assemble each roll-away nest unit (CH-004) on the bench: backs P38 and P39 with the two entrances, ends P41, partition P42, floor P40 at {{nest_slope}} deg, front P43 with a {{egg_gap}} mm egg gap under it, egg-channel lip P44, channel cover P45, lid P46. Roll an egg down each nest floor before fitting: it must reach the channel without stopping. Screw each unit to the bottom and mid rails, 8 screws 5 x 45, {{nest_unit_kg}} kg each; the entrances face into the house, {{nest_floor}} mm above the ground. Lay a nest pad in each nest.
+   [figure step-7]
+8. **Perches, mesh, anchors.** Round the top edges of the perches P37 to 10 mm radius and fix them on edge across the ledgers with one 6 x 160 at each end, {{n_perches}} at {{perch_height}} mm. Staple 12.7 mm mesh over the eave vents. Fix the 500 mm mesh apron along the bottom of all walls, hinged on a batten so it lifts for towing; peg it at 500 mm when parked. Set 4 ground screw anchors and strap each plate to its anchor (CH-005). Print design/drawings/nameplate.svg at 100 x 60 mm on weatherproof label stock and fix it beside the rear door.
+   [figure step-8]
+9. **Commission:** commissioning/acceptance-tests.md.
+
+## Inspection points
+
+- After step 1: skid diagonals equal within 10 mm.
+- After step 3: posts plumb; frames at {{frame_spacing}} mm; every bolt tight with washers both sides.
+- After step 5: no gap over 12 mm anywhere in the end walls.
+- After step 7: egg roll test on every nest.
