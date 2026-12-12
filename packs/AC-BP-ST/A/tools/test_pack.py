@@ -125,6 +125,18 @@ def test_hand_edit_of_nameplate_fails():
     assert {"rebuild.derived_current", "manifest.hashes", "docs.okh_and_nameplate"} <= f, f
 
 
+def test_vendored_gridfinity_files_keep_licence_and_hashes():
+    p = copy()
+    man = json.load(open(os.path.join(p, "manifest.json"), encoding="utf-8"))
+    vend = {f["path"]: f for f in man["files"] if f["role"] == "vendored"}
+    assert "design/cad/gridfinity/LICENSE" in vend and "design/cad/gridfinity/gridfinity-rebuilt-baseplate.scad" in vend
+    assert all(f["licence"] in ("MIT", "CC0-1.0") and "@910e22d8607f" in f["upstream"] for f in vend.values())
+    edit(p, "design/cad/gridfinity/src/core/standard.scad", lambda s: s + "// edited\n")
+    os.remove(os.path.join(p, "design", "cad", "gridfinity", "LICENSE"))
+    f = failed(p)
+    assert {"manifest.hashes", "manifest.files_present"} <= f, f
+
+
 def test_unknown_price_is_shown_as_unknown_not_zero():
     p = copy()
     edit(p, "materials/prices.csv", lambda s: s.replace(",14.00,", ",,"))

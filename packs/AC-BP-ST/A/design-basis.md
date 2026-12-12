@@ -25,7 +25,7 @@ One rack serves all three in one footprint: the timber zone and the shelves shar
 - **Shelves:** 5 slats laid flat on the rungs at 950 mm, 1400 mm and the top, 10 mm apart, each one piece the length of the rack.
 - **Sheet slot:** between the middle posts and the rear posts, 200 mm clear. Sheets stand on 2 sills (140 mm high) and pass under the top rungs with 140 mm to spare. The slot is open at both ends: sheets slide in and out along the rack.
 - **Bracing:** along the rack, 18 mm plywood back panels on the middle posts of the two end bays (they also line the slot). Across the rack, two diagonal braces in every frame, one in each shelf panel between the front and middle posts, on the face opposite the rungs. A brace in the frame plane can only go where nothing has to pass through the frames: the timber below the lower shelf and the sheets in the slot slide in along the rack. So the braces make the shelf zone a rigid truss, and below it the front and middle posts stand as columns held by that truss. Each frame carries its own horizontal force; the wall anchors only stop the rack tipping.
-- **Cleat wall and Gridfinity shelves** (ST-005): 5 rows of 18 mm plywood French cleats, 1200 mm long, 200 mm apart, screwed to the wall beside the rack, and 4 shelves that hang on them anywhere. Each shelf is a plywood tray whose base takes a 6 x 3 Gridfinity baseplate (42 mm grid). The baseplate and bins are printed from the upstream Gridfinity files (MIT), not copied into this pack. Small parts then live in bins on the wall instead of in boxes on the shelves, and the shelves can move as needs change.
+- **Cleat wall and Gridfinity shelves** (ST-005): 5 rows of 18 mm plywood French cleats, 1200 mm long, 200 mm apart, screwed to the wall beside the rack, and 4 shelves that hang on them anywhere. Each shelf is a plywood tray whose base takes a 6 x 3 Gridfinity baseplate (42 mm grid). The baseplate and bins are printed from the Gridfinity OpenSCAD files held in design/cad/gridfinity/ (MIT, copied unchanged from upstream with its licence). Small parts then live in bins on the wall instead of in boxes on the shelves, and the shelves can move as needs change.
 
 The braces' ends are cut plumb at 19 and 22 degrees, and the cleats are ripped at 45 degrees; every other cut is square. There are no notches and no glue.
 
@@ -61,7 +61,7 @@ Controlled dimensions (from `design/parameters.json`): length 3575, bays 3, heig
 - Plywood: birch, 18 mm, EN 636-2 or EN 636-3.
 - Fasteners: zinc-plated countersunk Torx wood screws, 4 x 30, 4 x 40, 5 x 45, 5 x 70 and 6 x 100; concrete screws hex 6.3 x 80 (anchors) and countersunk 7.5 x 72 (cleats).
 - Wall anchors: one steel angle bracket per frame with two concrete screws; each anchor must carry at least 1000 N (design value) in that wall.
-- Gridfinity baseplates and bins: printed in PLA from the upstream files.
+- Gridfinity baseplates and bins: printed in PLA from design/cad/gridfinity/.
 
 ## Assumptions and limits
 

@@ -75,12 +75,12 @@ shelving with drawings and a stated licence, and the Open Source Ecology wiki.
 | 2 | Woodcraft Magazine "Lumber & sheet goods storage rack"; Wood Magazine lumber storage rack | paid plans | not read | Excluded. |
 | 3 | Rockler, Woodcraft "freestanding lumber rack", I Like To Make Stuff, Instructables "Free-standing lumber rack" | no licence found on the pages read | varies | Excluded (all rights reserved by default). |
 | 4 | Open Source Ecology wiki, search "lumber rack shelving" | | no rack, sheet storage or shelving design found | Not a candidate. |
-| 5 | Gridfinity (Zachary Freedman, Voidstar Lab): 42 mm grid of baseplates and printed bins; generator kennetek/gridfinity-rebuilt-openscad, revision 910e22d8607f | MIT (repository LICENSE: copyright 2023 Kenneth Hodson, based on Gridfinity, MIT, copyright 2023 Zachary Freedman and Voidstar Lab LLC) | parametric OpenSCAD baseplates and bins | **Adopt by reference** for small parts: the shelf is sized to the grid; bins and baseplates are printed from upstream, not copied into the pack. |
+| 5 | Gridfinity (Zachary Freedman, Voidstar Lab): 42 mm grid of baseplates and printed bins; generator kennetek/gridfinity-rebuilt-openscad, revision 910e22d8607f | MIT (repository LICENSE: copyright 2023 Kenneth Hodson, based on Gridfinity, MIT, copyright 2023 Zachary Freedman and Voidstar Lab LLC) | parametric OpenSCAD baseplates and bins | **Adopt** for small parts: the shelf is sized to the grid; the baseplate and bin files are copied unchanged into the pack (design/cad/gridfinity/) with the MIT notice. |
 | 6 | French cleat wall | generic technique, no licence needed | | **Adopt** as a technique: cleat wall and cleat-hung shelf designed here (ST-005). |
 
 No rack design passes the adopt tests. **Invent** the rack: ladder frames of the
 workshop's timber, every part, screw and check specified. For small parts,
-adopt Gridfinity by reference on a cleat-hung shelf designed here.
+adopt Gridfinity (files held in the pack) on a cleat-hung shelf designed here.
 
 ## Sources (read 2026-12-12)
 

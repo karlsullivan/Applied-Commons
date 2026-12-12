@@ -21,7 +21,7 @@
 
 ## Small-parts storage
 
-- Gridfinity, by Zachary Freedman (Voidstar Lab), a modular storage system on a 42 mm grid. The pack sizes its shelf to the grid and points to the openly licensed OpenSCAD generator for the baseplates and bins: kennetek, gridfinity-rebuilt-openscad, MIT licence (copyright 2023 Kenneth Hodson; based on Gridfinity, MIT, copyright 2023 Zachary Freedman and Voidstar Lab LLC), https://github.com/kennetek/gridfinity-rebuilt-openscad, revision 910e22d8607fd7f5f51ad5e5cbc5287a76810bfd. Referenced, not copied: print from the upstream files.
+- Gridfinity, by Zachary Freedman (Voidstar Lab), a modular storage system on a 42 mm grid. The pack sizes its shelf to the grid and holds the OpenSCAD generator for the baseplates and bins in `design/cad/gridfinity/`, copied unchanged from kennetek, gridfinity-rebuilt-openscad, MIT licence (copyright 2023 Kenneth Hodson; based on Gridfinity, MIT, copyright 2023 Zachary Freedman and Voidstar Lab LLC), https://github.com/kennetek/gridfinity-rebuilt-openscad, revision 910e22d8607fd7f5f51ad5e5cbc5287a76810bfd. The upstream LICENSE is kept in that folder.
 - French cleat: a generic joinery technique (two strips ripped at 45 degrees, one on the wall, one on the hung item). No design is copied.
 
 ## Shared with AC-BP-WB and AC-BP-SH

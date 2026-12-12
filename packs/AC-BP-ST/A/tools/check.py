@@ -92,6 +92,15 @@ def check_manifest(pack, r):
     r.add("manifest.hashes", not bad, "changed since the manifest was built: %s" % ", ".join(sorted(bad)) if bad else "")
     nolic = [p for p, f in listed.items() if not f.get("licence")]
     r.add("manifest.licences", not nolic, ", ".join(nolic))
+    # vendored third-party files: own licence (not the pack's), a recorded upstream, and the upstream LICENSE kept
+    vend = {p: f for p, f in listed.items() if f.get("role") == "vendored"}
+    errs = [p for p, f in vend.items() if f.get("licence") in ("CERN-OHL-S-2.0", "CC-BY-SA-4.0", "GPL-3.0-or-later")
+            or "@" not in f.get("upstream", "")]
+    lic = [p for p in vend if p.endswith("/LICENSE")]
+    if vend and not lic:
+        errs.append("no upstream LICENSE among the vendored files")
+    errs += ["%s is not the MIT notice" % p for p in lic if p in present and "MIT License" not in read(pack, p)]
+    r.add("manifest.vendored", not errs, "; ".join(errs))
     return man
 
 
