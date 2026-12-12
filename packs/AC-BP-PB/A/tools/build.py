@@ -64,13 +64,13 @@ FIXED_SECTION = (45, 95)      # the screw set-out is drawn for this section
 SCREW = "S5x80A2"
 DENSITY_C24_MEAN = 420.0      # kg/m3, EN 338:2016 (dry; treated timber is heavier when delivered wet)
 # Screw set-out (mm), fixed for the 45 x 95 section.
-LEG_GROUP_X = (30.0, 65.0)    # long rail to side leg: from the leg's outer (end-facing) face
-GROUP_Z = (35.0, 70.0)        # below the rail top, every rail-to-leg group
-END_GROUP_Y = (35.0, 65.0)    # end rail to end leg: from the end of the rail
-SLAT_X = (30.0, 65.0)         # slat to long rail: from the slat's edge nearer x = 0
-BRACE_Z = (35.0, 70.0)        # brace to end rail: from the brace's end cut, measured vertically
+D_NOM = 5.0                   # screw diameter for EN 1995-1-1 Table 8.2 set-out
+LEG_GROUP_X = (35.0, 60.0)    # long rail to side leg: from the leg's outer (end-facing) face
+GROUP_Z = (35.0, 60.0)        # below the rail top, every rail-to-leg group (rail bottom edge 35 = 7d, loaded)
+END_GROUP_Y = (60.0,)         # end rail to end leg: one column, 12d from the rail end (loaded end)
+SLAT_X = (35.0, 60.0)         # slat to long rail: from the slat's edge nearer x = 0 (7d from each edge)
 END_SLAT_Y = 150.0            # end slat to end rail: either side of the bench's centreline
-TIE_Z = 80.0                  # tie screws: either side of mid-height between the rails
+TIE_Z = 80.0                  # tie screws: either side of mid-height between the rails, at most
 B_SCREW_Z = 52.5              # upper long rail to end leg: below the rail top, between the end-rail screws
 PB_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
 STANDARDS = ["ac-build-pack-docs", "ac-transport-dimensions"]
@@ -170,6 +170,16 @@ def _seg_dist(p1, q1, p2, q2):
     return math.sqrt(dot(sub(c1, c2), sub(c1, c2)))
 
 
+def ec5_min(kind, alpha_deg, d=D_NOM):
+    """EN 1995-1-1 Table 8.2, predrilled holes: minimum spacing (a1 along the
+    grain, a2 across), end (a3t loaded, a3c unloaded) and edge (a4t loaded,
+    a4c unloaded) distances; alpha is the angle between force and grain."""
+    a = math.radians(alpha_deg)
+    return {"a1": (4 + abs(math.cos(a))) * d, "a2": (3 + abs(math.sin(a))) * d,
+            "a3t": (7 + 5 * math.cos(a)) * d, "a3c": 7 * d,
+            "a4t": (3 + 4 * math.sin(a)) * d, "a4c": 3 * d}[kind]
+
+
 def tray_fit(L, W, a, b):
     """Most trays a x b on an L x W top in one orientation, and that orientation."""
     n1 = int(L // a) * int(W // b)
@@ -193,7 +203,6 @@ def geometry(raw):
     L, W, H = c["length"], c["width"], c["height"]
     o, zl = c["slat_overhang"], c["lower_rail_top"]
     sl = fx["screw_length"]
-    e = 3 * t                          # outer face of a side leg, from the bench end
     zr = H - t                         # top of the rails and legs = underside of the slats
     zrb = zr - h                       # underside of the upper rails
     zlb = zl - h
@@ -212,18 +221,43 @@ def geometry(raw):
     if not 10 <= gap <= 35:
         raise SystemExit("slat gap %.1f mm is outside 10..35 mm" % gap)
     slat_x = [i * (h + gap) for i in range(n)]
+    # side legs: outer face 12.5 mm past the second slat's edge, half way between the
+    # positions where a slat screw's point would meet a rail-to-leg screw (SLAT_X, LEG_GROUP_X)
+    e = slat_x[1] + (LEG_GROUP_X[1] - LEG_GROUP_X[0]) / 2
+    if e - 2 * t < 0 or e - 1.5 * t > h - ec5_min("a4c", 0):
+        raise SystemExit("side leg position does not suit the slat layout")
 
-    # brace: a parallelogram with horizontal end cuts, lapping both end rails
-    zb, zt = zlb, zr
-    phi = math.atan((zt - zb) / (yr - yl))
-    for _ in range(60):
-        wh = h / math.sin(phi)
-        phi = math.atan((zt - zb) / (yr - yl - wh))
-    wh = h / math.sin(phi)
-    brace_poly = [(yl, zb), (yl + wh, zb), (yr, zt), (yr - wh, zt)]
+    # braces: in the plane of the rails, between the upper and lower rail,
+    # ends cut vertical and lapped on the legs' faces. The racking force enters
+    # each leg at mid-height, so no leg top is a loaded end.
+    def brace_band(u0, u1):
+        """Band of width h from (u0, zl) rising to (u1, zrb); returns angle, polygon, vertical depth."""
+        a = math.atan((zrb - zl) / (u1 - u0))
+        for _ in range(60):
+            a = math.atan((zrb - zl - h / math.cos(a)) / (u1 - u0))
+        v = h / math.cos(a)
+        rise = (u1 - u0) * math.tan(a)
+        return a, [(u0, zl), (u1, zl + rise), (u1, zrb), (u0, zl + v)], v
+
+    def brace_screw(u0, a, kind_alpha):
+        """One screw per brace end on the brace centreline, 12d along the grain from the
+        vertical end cut and inside the leg's loaded edge."""
+        du = math.ceil(ec5_min("a3t", 0) * math.cos(a)) + 1.0
+        if h - du < ec5_min("a4t", kind_alpha) - 1e-6:
+            raise SystemExit("brace at %.1f deg: no screw position meets both the brace end and the leg edge" % math.degrees(a))
+        return du
+
+    if zrb - zl < 2.5 * h:
+        raise SystemExit("too little height between the rails for the braces")
+    phi, brace_poly, wv = brace_band(yl, yr)               # end frame, y-z plane
     brace_far = [(W - y, z) for y, z in reversed(brace_poly)]
-    brace_edge = (zt - zb) / math.sin(phi)
-    brace_stock = brace_edge + h / math.tan(phi)
+    brace_edge = (yr - yl) / math.cos(phi)
+    brace_stock = brace_edge + h * math.tan(phi)
+    brace_du = brace_screw(yl, phi, 90 - math.degrees(phi))
+    phs, side_poly, whs = brace_band(e - t, L - e + t)     # side frame, x-z plane, ends in line with the lower rail's
+    side_edge = (L - 2 * e + 2 * t) / math.cos(phs)
+    side_stock = side_edge + h * math.tan(phs)
+    side_du = h / 2                # on the side leg's centreline; the brace runs on t past the leg
 
     parts = []
 
@@ -248,18 +282,24 @@ def geometry(raw):
     er_near = [box(e - 2 * t, yl, z0, e - t, yr, z0 + h) for z0 in (zrb, zlb)]
     part("P06", "End rail", yr - yl, h, t, er_near + [mirror_x(s, L) for s in er_near],
          "two at each end, upper and lower")
-    braces = [prism("x", 0, t, brace_poly), prism("x", L - t, L, brace_far)]
-    part("P07", "Brace", mm(brace_edge), h, t, braces,
-         "ends parallel, cut at %s deg to the long edges (%s deg from square); length on each edge" % (
-             fmt(round(math.degrees(phi), 1)), fmt(round(90 - math.degrees(phi), 1))), mm(brace_stock) + 1)
+    braces = [prism("x", e - 2 * t, e - t, brace_poly), prism("x", L - e + t, L - e + 2 * t, brace_far)]
+    part("P07", "End brace", mm(brace_edge), h, t, braces,
+         "between the end rails, lapped on both end legs; ends parallel, cut at %s deg to the long edges; length on each edge" % (
+             fmt(round(90 - math.degrees(phi), 1))), mm(brace_stock) + 1)
+    side_far = [(x, z) for x, z in side_poly]
+    sbraces = [prism("y", o, o + t, side_poly), prism("y", W - o - t, W - o, [(L - x, z) for x, z in side_far])]
+    part("P08", "Side brace", mm(side_edge), h, t, sbraces,
+         "between the long rails, lapped on both side legs, ends in line with the lower rail's; ends parallel, cut at %s deg to the long edges; length on each edge" % (
+             fmt(round(90 - math.degrees(phs), 1))), mm(side_stock) + 1)
 
-    # overlap check: no two solids may share volume
+    # overlap check: no two solids may share volume (bounding boxes; the braces
+    # lie between the rails in the rails' planes, so boxes are exact enough)
     allsol = [(pt["id"], s) for pt in parts for s in pt["solids"]]
     for i in range(len(allsol)):
         for j in range(i + 1, len(allsol)):
             a, b = bbox(allsol[i][1]), bbox(allsol[j][1])
             ov = [min(a[k + 3], b[k + 3]) - max(a[k], b[k]) for k in range(3)]
-            if min(ov) > 1e-6 and "P07" not in (allsol[i][0], allsol[j][0]):
+            if min(ov) > 1e-6:
                 raise SystemExit("parts %s and %s overlap" % (allsol[i][0], allsol[j][0]))
 
     # screws: (joint, start (x, y, z), direction) -----------------------
@@ -297,15 +337,26 @@ def geometry(raw):
                         grp.append((y_end + sy * dy, ztop - dz))
                 end_groups.append(grp)
     brace_pts = []
-    for z in [zb + dz for dz in BRACE_Z] + [zt - dz for dz in BRACE_Z]:
-        yc = yl + wh / 2 + (z - zb) / math.tan(phi)
+    for yc in (yl + brace_du, yr - brace_du):
+        z = zl + wv / 2 + (yc - yl) * math.tan(phi)
         brace_pts.append((yc, z))
-        add("brace to end rail", 0, yc, z, (1, 0, 0))
-        add("brace to end rail", L, W - yc, z, (-1, 0, 0))
+        add("end brace to end leg", e - 2 * t, yc, z, (1, 0, 0))
+        add("end brace to end leg", L - e + 2 * t, W - yc, z, (-1, 0, 0))
+    side_pts = []
+    for xc in (e + side_du, L - e - side_du):
+        z = zl + whs / 2 + (xc - e + t) * math.tan(phs)
+        side_pts.append((xc, z))
+        add("side brace to side leg", xc, o, z, (0, 1, 0))
+        add("side brace to side leg", L - xc, W - o, z, (0, -1, 0))
     zm = (zl + zrb) / 2
     tie_pts = []
+    # in the band at mid-height that the end brace leaves clear at both legs, 15 mm from its edges
+    half_free = (zrb - zl) / 2 - wv - t / 2 * math.tan(phi)
+    tie_z = min(TIE_Z, math.floor(half_free - 15.0))
+    if 2 * tie_z < ec5_min("a1", 0):
+        raise SystemExit("no room for the tie screws between the end brace's laps")
     for y in (yl + t / 2, yr - t / 2):
-        for z in (zm - TIE_Z, zm + TIE_Z):
+        for z in (zm - tie_z, zm + tie_z):
             tie_pts.append((y, z))
             add("end leg to side leg", e - t, y, z, (1, 0, 0))
             add("end leg to side leg", L - e + t, y, z, (-1, 0, 0))
@@ -315,12 +366,13 @@ def geometry(raw):
             raise SystemExit("the brace covers a tie screw position")
     joints = []
     for name in ("slat to long rail", "end slat to end rail", "long rail to side leg", "long rail to end leg",
-                 "end rail to end leg", "brace to end rail", "end leg to side leg"):
+                 "end rail to end leg", "end brace to end leg", "side brace to side leg", "end leg to side leg"):
         joints.append((SCREW, name, sum(1 for s in screws if s[0] == name)))
 
     # screw tips stay inside the timber they enter (pointside lengths)
     tips = {"slat to long rail": h, "long rail to side leg": t, "long rail to end leg": h, "end rail to end leg": t,
-            "brace to end rail": t, "end leg to side leg": h, "end slat to end rail": h}
+            "end brace to end leg": t, "end leg to side leg": h, "end slat to end rail": h,
+            "side brace to side leg": t}
     for name, depth in tips.items():
         if sl - t >= depth:
             raise SystemExit("%s screws would come through" % name)
@@ -335,28 +387,53 @@ def geometry(raw):
     if clash < 10.0:
         raise SystemExit("two screws come within %.1f mm of each other" % clash)
 
-    # set-out distances against the pack's minima (spacing, edge, end)
+    # set-out against EN 1995-1-1 Table 8.2 (predrilled; screws d <= 6 mm follow
+    # the nail rules, 8.7.1), each with the force direction it must take
+    ps, pe = math.degrees(phs), math.degrees(phi)
     setout = [
-        ("slat screws: from the slat's edges", SLAT_X[0], "edge"),
-        ("slat screws: spacing", SLAT_X[1] - SLAT_X[0], "spacing"),
-        ("slat screws: from the slat's end", o + t / 2, "end"),
-        ("slat screws: from the rail's faces", t / 2, "edge"),
-        ("rail-to-leg groups: from the leg's faces", min(LEG_GROUP_X[0], h - LEG_GROUP_X[1]), "edge"),
-        ("rail-to-leg groups: spacing", min(LEG_GROUP_X[1] - LEG_GROUP_X[0], GROUP_Z[1] - GROUP_Z[0]), "spacing"),
-        ("rail-to-leg groups: from the side leg's top", GROUP_Z[0], "end"),
-        ("rail-to-leg groups: from the rail's edges", min(GROUP_Z[0], h - GROUP_Z[1]), "edge"),
-        ("end rail groups: from the end rail's end", END_GROUP_Y[0], "end"),
-        ("end rail groups: from the end leg's faces", h - END_GROUP_Y[1], "edge"),
-        ("brace screws: from the brace's end, along the grain", BRACE_Z[0] / math.sin(phi), "end"),
-        ("brace screws: spacing along the brace", (BRACE_Z[1] - BRACE_Z[0]) / math.sin(phi), "spacing"),
-        ("brace screws: from the end rail's edges", min(BRACE_Z[0], h - BRACE_Z[1]), "edge"),
-        ("tie screws: from the side leg's faces", t / 2, "edge"),
-        ("upper rail to end leg: from the end leg's faces", t / 2, "edge"),
+        ("slat screws: from the slat's edges", min(SLAT_X[0], h - SLAT_X[1]), "a4t", 90,
+         "loaded edge: the along-bench force crosses the slat's grain"),
+        ("slat screws: spacing across the slat", SLAT_X[1] - SLAT_X[0], "a2", 90, "across the grain"),
+        ("slat screws: from the slat's end", o + t / 2, "a3c", 90, "unloaded end"),
+        ("slat screws: from the long rail's faces", t / 2, "a4c", 0, "force along the rail's grain"),
+        ("end slat screws: from the end slat's edges", min(e - 1.5 * t, h - (e - 1.5 * t)), "a4c", 0,
+         "the across-bench force runs along the slat's grain"),
+        ("end slat screws: from the end rail's faces", t / 2, "a4c", 0, "force along the end rail's grain"),
+        ("rail-to-leg groups: from the side leg's faces", min(LEG_GROUP_X[0], h - LEG_GROUP_X[1]), "a4t", 90,
+         "loaded edge, any horizontal force"),
+        ("rail-to-leg groups: spacing along the leg", GROUP_Z[1] - GROUP_Z[0], "a1", 0, "along the grain"),
+        ("rail-to-leg groups: spacing along the rail", LEG_GROUP_X[1] - LEG_GROUP_X[0], "a1", 0, "along the grain"),
+        ("rail-to-leg and end-rail groups: from the rail's lower edge", h - GROUP_Z[1], "a4t", 90,
+         "loaded edge: the vertical load"),
+        ("rail-to-leg and end-rail groups: from the rail's top edge", GROUP_Z[0], "a4c", 90, "unloaded edge"),
+        ("rail-to-leg and end-rail groups: from the leg's top", GROUP_Z[0], "a3t", 90,
+         "horizontal forces cross the leg's grain; the vertical load is downward (a3,c, same value); "
+         "the braces put no vertical force into the rails"),
+        ("lower long rail: group from the rail's end", t + LEG_GROUP_X[0], "a3t", 0,
+         "loaded end: the along-bench force runs along the rail"),
+        ("end-rail groups: from the end rail's end", END_GROUP_Y[0], "a3t", 0,
+         "loaded end: the across-bench force runs along the rail"),
+        ("end-rail groups: from the end leg's faces", min(END_GROUP_Y[0], h - END_GROUP_Y[0]), "a4t", 90,
+         "loaded edge: horizontal force across the leg's grain"),
+        ("end brace screw: from the brace's end cut, along the grain", brace_du / math.cos(phi), "a3t", 0,
+         "loaded end: the brace works in tension and compression"),
+        ("end brace screw: from the end leg's faces", min(brace_du, h - brace_du), "a4t", 90 - pe,
+         "loaded edge, force at the brace angle to the leg's grain"),
+        ("side brace screw: from the brace's end cut, along the grain", (side_du + t) / math.cos(phs), "a3t", 0,
+         "loaded end"),
+        ("side brace screw: from the side leg's faces", min(side_du, h - side_du), "a4t", 90 - ps,
+         "loaded edge, force at the brace angle to the leg's grain"),
+        ("brace screws: from the brace's edges", h / 2, "a4c", 0, "force along the brace's grain"),
+        ("tie screws: from the side leg's faces", t / 2, "a4c", 0, "locating only"),
+        ("tie screws: spacing along the legs", 2 * tie_z, "a1", 0, "locating only"),
+        ("upper rail to end leg: from the end leg's faces", t / 2, "a4c", 0, "force along the leg's grain"),
     ]
-    minimum = {"edge": fx["min_edge"], "spacing": fx["min_spacing"], "end": fx["min_end"]}
-    for name, v, kind in setout:
-        if v < minimum[kind] - 1e-9:
-            raise SystemExit("set-out: %s is %s mm, less than the %s minimum %s mm" % (name, fmt(v), kind, minimum[kind]))
+    setout = [(name, v, ec5_min(kind, a), "%s at %s deg: %s" % (kind, fmt(round(a)), why))
+              for name, v, kind, a, why in setout]
+    for name, v, need, basis in setout:
+        if v < need - 1e-6:
+            raise SystemExit("set-out (EN 1995-1-1 Table 8.2): %s is %s mm, less than %s mm (%s)" % (
+                name, fmt(round(v, 1)), fmt(round(need, 1)), basis))
 
     mass = 0.0
     for pt in parts:
@@ -371,9 +448,11 @@ def geometry(raw):
     return {
         "raw": raw, "p": c, "duty": d, "parts": parts, "joints": joints, "screws": screws,
         "count": {SCREW: len(screws)}, "e": e, "zr": zr, "zrb": zrb, "zl": zl, "zlb": zlb, "yl": yl, "yr": yr,
-        "n_slats": n, "gap": gap, "slat_x": slat_x, "phi": phi, "wh": wh, "brace_poly": brace_poly,
+        "n_slats": n, "gap": gap, "slat_x": slat_x, "phi": phi, "brace_v": wv, "brace_poly": brace_poly,
         "brace_edge": brace_edge, "brace_pts": brace_pts, "tie_pts": tie_pts, "leg_groups": leg_groups,
-        "end_groups": end_groups, "setout": setout, "minimum": minimum, "screw_clearance": clash,
+        "end_groups": end_groups, "setout": setout, "screw_clearance": clash, "tie_z": tie_z,
+        "brace_du": brace_du, "phs": phs, "side_v": whs, "side_poly": side_poly, "side_edge": side_edge,
+        "side_du": side_du, "side_pts": side_pts,
         "slat_span": yr - yl + t, "slat_pitch": h + gap,
         "rail_span": L - 2 * e - h, "rail_cantilever": e + h / 2,
         "end_rail_span": yr - yl - h, "leg_length": zr,
@@ -458,7 +537,7 @@ def bom(geo, prices, boards):
     stock_len = geo["raw"]["stock"]["timber_length"]
     timber_mm = sum(p["stock_length"] * p["qty"] for p in geo["parts"])
     lines = [
-        ("T45x95T", "P01-P07", timber_mm / 1000.0, "m", len(boards) * stock_len / 1000.0,
+        ("T45x95T", "P01-P08", timber_mm / 1000.0, "m", len(boards) * stock_len / 1000.0,
          "buy", "%d lengths of %s mm; see stock-plan.csv" % (len(boards), fmt(stock_len))),
         (SCREW, "all joints", screw_total(geo), "pcs", None, "buy", "PB-003"),
         ("PRES-END", "every cut end", 1, "bottle", 1, "buy", "brush onto every cut end and drilled hole"),
@@ -599,12 +678,28 @@ def keyed(geo, only=None):
     return out
 
 
+def _clip_h(poly, u0, sgn):
+    """Keep the part of a polygon where sgn * (u - u0) >= 0 (Sutherland-Hodgman, one edge)."""
+    out = []
+    for i, (ua, va) in enumerate(poly):
+        ub, vb = poly[(i + 1) % len(poly)]
+        ina, inb = sgn * (ua - u0) >= 0, sgn * (ub - u0) >= 0
+        if ina:
+            out.append((ua, va))
+        if ina != inb:
+            f = (u0 - ua) / (ub - ua)
+            out.append((u0, va + f * (vb - va)))
+    return out
+
+
 def draw_view(svg, geo, view, ox, oy, sc, only=None, clip=None, flip=False):
     items = []
     for pid, key, s in keyed(geo, only):
         out, depth = project(s, view)
         if clip:
-            out = [(min(max(u, clip[0]), clip[1]), v) for u, v in out]
+            out = _clip_h(_clip_h(out, clip[0], 1), clip[1], -1)
+            if len(out) < 3:
+                continue
         items.append((-depth, key, out))
     items.sort(key=lambda i: (i[0], i[1]))
     for _, _, out in items:
@@ -773,7 +868,7 @@ def drawing_ga(geo, meta):
                                                        for tr in geo["trays"][1::2]), 2.4, "start")
     # parts list
     ly = 244
-    svg.text(30, ly, "PARTS (pressure-treated 45 x 95, strength class C24)", 3, "start", "t b")
+    svg.text(30, ly, "PARTS (pressure-treated 45 x 95, strength graded C18 or better)", 3, "start", "t b")
     for i, pt in enumerate(geo["parts"]):
         svg.text(30, ly + 5 + i * 4.2, "%s  %s  x%d  %s x %s x %s" % (
             pt["id"], pt["name"], pt["per_bench"], fmt(pt["length"]), fmt(pt["width"]), fmt(pt["thickness"])), 2.5, "start")
@@ -829,7 +924,8 @@ def drawing_parts(geo, meta):
     holes = [(dy, dz) for dy in END_GROUP_Y for dz in GROUP_Z] + \
             [(pt["length"] - dy, dz) for dy in END_GROUP_Y for dz in GROUP_Z]
     _rect_part(svg, x, y, pt, 0.2, holes, "P06 End rail: qty %d, outer face, 1:5" % pt["qty"], "P06",
-               "4 holes at each end. The brace screws go through the brace, not these.")
+               "2 holes at each end, %s mm from the end, %s and %s mm below the top edge." % (
+                   fmt(END_GROUP_Y[0]), fmt(GROUP_Z[0]), fmt(GROUP_Z[1])))
     y += 46
     pt = part_of(geo, "P04")
     _rect_part(svg, x, y, pt, 0.2, [], "P04 Side leg: qty %d, 1:5, no holes" % pt["qty"], "P04",
@@ -838,30 +934,30 @@ def drawing_parts(geo, meta):
     x2, y2 = 225, 40
     pt = part_of(geo, "P05")
     zm = (geo["zl"] + geo["zrb"]) / 2
-    holes = [(zm + s * TIE_Z, t / 2) for s in (-1, 1)]
+    holes = [(zm + s * geo["tie_z"], t / 2) for s in (-1, 1)]
     _rect_part(svg, x2, y2, pt, 0.2, holes, "P05 End leg: qty %d, outer face, 1:5 (foot at left)" % pt["qty"], "P05",
                "2 holes %s mm from the edge that meets the side leg, %s and %s mm above the foot." % (
-                   fmt(t / 2), fmt(zm - TIE_Z), fmt(zm + TIE_Z)))
+                   fmt(t / 2), fmt(zm - geo["tie_z"]), fmt(zm + geo["tie_z"])))
     y2 += 45
-    pt = part_of(geo, "P07")
-    sc = 0.15
-    phi = geo["phi"]
-    edge = geo["brace_edge"]
-    off = h / math.tan(phi)
-    poly = [(0, 0), (edge, 0), (edge + off, h), (off, h)]
-    svg.text(x2, y2 - 3, "P07 Brace: qty %d, 1:6.7; ends parallel, %s deg to the long edges (%s mm of stock)" % (
-        pt["qty"], fmt(round(math.degrees(phi), 1)), fmt(pt["stock_length"])), 2.6, "start", "t b")
-    svg.poly([(x2 + u * sc, y2 + (h - v) * sc) for u, v in poly], "timber")
-    for k, dz in enumerate(BRACE_Z):
-        s_al = dz / math.sin(phi)
-        for u0 in (s_al + h / 2 / math.tan(phi), edge - s_al + h / 2 / math.tan(phi)):
-            svg.circle(x2 + u0 * sc, y2 + h / 2 * sc, 0.9)
-    svg.dim_h(x2, x2 + edge * sc, y2 + h * sc, 4, pt["length"], "P07.length")
-    svg.dims["P07.width"] = fmt(pt["width"])
-    svg.text(x2, y2 + h * sc + 11, "4 holes on the centreline, %s and %s mm from each end cut, measured along the centreline." % (
-        fmt(round(BRACE_Z[0] / math.sin(phi))), fmt(round(BRACE_Z[1] / math.sin(phi)))), 2.3, "start")
-    svg.text(x2, y2 + h * sc + 15, "Mark the cuts from the assembled end frame (instructions step 4).", 2.3, "start")
-    y2 += 45
+    for pid, ang, du, sc_b, scale in (("P07", geo["phi"], geo["brace_du"], 0.15, "1:6.7"),
+                                      ("P08", geo["phs"], geo["side_du"] + t, 0.1, "1:10")):
+        pt = part_of(geo, pid)
+        edge = pt["length"]
+        off = h * math.tan(ang)
+        poly = [(0, 0), (edge, 0), (edge + off, h), (off, h)]
+        svg.text(x2, y2 - 3, "%s %s: qty %d, %s; ends parallel, %s deg to the long edges (%s mm of stock)" % (
+            pid, pt["name"], pt["qty"], scale, fmt(round(90 - math.degrees(ang), 1)), fmt(pt["stock_length"])),
+            2.6, "start", "t b")
+        svg.poly([(x2 + u * sc_b, y2 + (h - v) * sc_b) for u, v in poly], "timber")
+        s_al = du / math.cos(ang)
+        for u0 in (off / 2 + s_al, off / 2 + edge - s_al):
+            svg.circle(x2 + u0 * sc_b, y2 + h / 2 * sc_b, 0.9)
+        svg.dim_h(x2, x2 + edge * sc_b, y2 + h * sc_b, 4, pt["length"], pid + ".length")
+        svg.dims[pid + ".width"] = fmt(pt["width"])
+        svg.text(x2, y2 + h * sc_b + 11, "1 hole at each end on the centreline, %s mm from the end cut along the centreline." % (
+            fmt(round(s_al))), 2.3, "start")
+        svg.text(x2, y2 + h * sc_b + 15, "Mark the cuts from the assembled frame (instructions steps 4 and 6).", 2.3, "start")
+        y2 += 45
     svg.text(x2, y2, "All holes: %s mm pilot through the outer part, countersunk. Screws %s: stainless" % (
         fmt(raw["fixing"]["pilot_hole"]), "5 x 80"), 2.6, "start")
     svg.text(x2, y2 + 5, "A2, see PB-003. Seal every cut end and drilled hole with end-grain preservative.", 2.6, "start")
@@ -887,7 +983,7 @@ def drawing_joints(geo, meta):
     for (yy, zz) in geo["tie_pts"]:
         svg.circle(ox + yy * sa, oy - zz * sa, 0.8)
     svg.line(ox - 3, oy, ox + W * sa + 3, oy, "thin")
-    svg.text(ox, oy + 6, "red: brace and tie screws; dashed: end rail screws under the brace", 2.2, "start")
+    svg.text(ox, oy + 6, "red: brace and tie screws; dashed: end rail screws", 2.2, "start")
     # B: side at a corner
     sb = 0.2
     bx, by = 170, 40 + H * sb
@@ -904,12 +1000,15 @@ def drawing_joints(geo, meta):
                 svg.line(bx + (x0 + dx) * sb, by - H * sb, bx + (x0 + dx) * sb, by - (H - fx["screw_length"]) * sb, "hole")
     for x_b in (e - t / 2,):
         svg.circle(bx + x_b * sb, by - (geo["zr"] - B_SCREW_Z) * sb, 0.8)
+    for (xx, zz) in geo["side_pts"]:
+        if xx < vw:
+            svg.circle(bx + xx * sb, by - zz * sb, 0.8)
     svg.line(bx - 3, by, bx + vw * sb + 3, by, "thin")
     # C: plan at a corner
     sc = 0.2
     cx, cy = 270, 40
     svg.text(268, 34, "C  Plan at a corner, slats removed except two", 3, "start", "t b")
-    vis = {"P02:0", "P02:1", "P04:0", "P04:1", "P05:0", "P05:1", "P06:0", "P07:0", "P03:0", "P03:1"}
+    vis = {"P02:0", "P02:1", "P04:0", "P04:1", "P05:0", "P05:1", "P06:0", "P07:0", "P03:0", "P03:1", "P08:0"}
     draw_view(svg, geo, "plan", cx, cy, sc, only=vis, clip=(0, vw), flip=True)
     for x0 in geo["slat_x"][:2]:
         svg.rect(cx + x0 * sc, cy, h * sc, W * sc, "hid")
@@ -926,9 +1025,12 @@ def drawing_joints(geo, meta):
         "D  Slat to each upper long rail: 2 screws per end, on the rail's centreline. The 2 end slats: 2 more into each end rail.",
         "E  Long rail to side leg: 4 screws per joint, %s and %s mm from the leg's outer face, %s and %s mm below the rail top." % (
             fmt(LEG_GROUP_X[0]), fmt(LEG_GROUP_X[1]), fmt(GROUP_Z[0]), fmt(GROUP_Z[1])),
-        "F  End rail to end leg: 4 screws per joint, %s and %s mm from the rail end. G  Brace to each end rail: 2 screws per end." % (
-            fmt(END_GROUP_Y[0]), fmt(END_GROUP_Y[1])),
+        "F  End rail to end leg: 2 screws per joint, %s mm from the rail end, %s and %s mm below the rail top." % (
+            fmt(END_GROUP_Y[0]), fmt(GROUP_Z[0]), fmt(GROUP_Z[1])),
+        "G  Braces: 1 screw through each end into the leg it laps, %s mm (end brace) and %s mm (side brace) from the leg's outer edge, on the brace's centreline." % (
+            fmt(geo["brace_du"]), fmt(geo["side_du"])),
         "H  End leg to side leg: 2 screws per corner through the end leg into the side leg, between the rails and clear of the brace. Upper long rail: 1 more screw into each end leg.",
+        "Spacings, edge and end distances meet EN 1995-1-1 Table 8.2 for the force direction at each joint (results.md, Screw set-out).",
     ]
     for i, t_ in enumerate(notes):
         svg.text(28, ny0 + i * 5, t_, 2.5, "start")
@@ -957,7 +1059,7 @@ def drawing_cutting(geo, meta, boards):
             svg.text(x + ln * sc / 2, yy + 7.5, fmt(ln), 1.9)
             x += (ln + s["kerf"]) * sc
     yb = y + len(boards) * 13 + 6
-    svg.text(30, yb, "Cut the long rails from the straightest lengths. Brace P07: cut from the assembled end frame (instructions step 4).", 2.5, "start")
+    svg.text(30, yb, "Cut the long rails from the straightest lengths. Braces P07 and P08: ends marked from the assembled frames (instructions steps 4 and 6).", 2.5, "start")
     svg.text(30, yb + 5, "Brush end-grain preservative onto every cut end the same day.", 2.5, "start")
     return svg.render(dict(meta, sheet="PB-004"))
 
@@ -986,8 +1088,8 @@ STEPS = [
     ("End frame: end legs and end rails", {"P05:0", "P05:1", "P06:0", "P06:1"}, {"P05:0", "P05:1", "P06:0", "P06:1"}),
     ("Brace onto the end frame", {"P05:0", "P05:1", "P06:0", "P06:1", "P07:0"}, {"P07:0"}),
     ("Second end frame, the same", {"P05", "P06", "P07"}, {"P05:2", "P05:3", "P06:2", "P06:3", "P07:1"}),
-    ("Side frames: side legs and long rails", {"P02", "P03", "P04"}, {"P02", "P03", "P04"}),
-    ("Join the end frames to the side frames", {"P02", "P03", "P04", "P05", "P06", "P07"}, {"P05", "P06", "P07"}),
+    ("Side frames: side legs, long rails and side brace", {"P02", "P03", "P04", "P08"}, {"P02", "P03", "P04", "P08"}),
+    ("Join the end frames to the side frames", {"P02", "P03", "P04", "P05", "P06", "P07", "P08"}, {"P05", "P06", "P07"}),
     ("Slats", None, {"P01"}),
 ]
 
@@ -1034,7 +1136,7 @@ def scad(geo):
              "module px(a0, a1, pts) { translate([a0, 0, 0]) rotate([90, 0, 90]) linear_extrude(a1 - a0) polygon(pts); }",
              "module py(a0, a1, pts) { translate([0, a1, 0]) rotate([90, 0, 0]) linear_extrude(a1 - a0) polygon(pts); }"]
     colours = {"P01": "OliveDrab", "P02": "DarkKhaki", "P03": "DarkKhaki", "P04": "Tan", "P05": "Wheat",
-               "P06": "DarkKhaki", "P07": "Peru"}
+               "P06": "DarkKhaki", "P07": "Peru", "P08": "Sienna"}
     for pt in geo["parts"]:
         lines.append("// %s %s" % (pt["id"], pt["name"]))
         for s in pt["solids"]:
@@ -1091,13 +1193,14 @@ def results_md(geo, res):
               "- Slat, %s kg at mid-span: %.2f mm" % (d["point_load_kg"], res["predictions"]["slat_point_deflection_mm"]),
               "- Upper long rail, distributed duty load, instantaneous: %.2f mm; final with creep: %.2f mm" % (
                   res["predictions"]["rail_udl_deflection_mm"], res["predictions"]["rail_udl_final_mm"]),
-              "", "## Sensitivity: ungraded timber", "",
-              "With C18 values (EN 338) in place of C24, the largest utilisation is %.2f (check %s)." % (
-                  res["c18"]["max_util"], res["c18"]["governing"]),
-              "", "## Screw set-out", "",
-              "| Distance | Value (mm) | Pack minimum (mm) |", "|---|---:|---:|"]
-    for name, v, kind in geo["setout"]:
-        lines.append("| %s | %s | %s (%s) |" % (name, fmt(round(v, 1)), fmt(geo["minimum"][kind]), kind))
+              "", "## Timber grade", "",
+              "The checks above use %s (EN 338). With %s values the largest utilisation is %.2f (check %s). Ungraded timber has no strength class and is not covered by either." % (
+                  res["grade"], res["sensitivity"]["grade"], res["sensitivity"]["max_util"], res["sensitivity"]["governing"]),
+              "", "## Screw set-out (EN 1995-1-1 Table 8.2, predrilled, d = %s mm)" % fmt(D_NOM), "",
+              "The build stops if any distance is short.", "",
+              "| Distance | Value (mm) | Table 8.2 minimum (mm) | Basis |", "|---|---:|---:|---|"]
+    for name, v, need, basis in geo["setout"]:
+        lines.append("| %s | %s | %s | %s |" % (name, fmt(round(v, 1)), fmt(round(need, 1)), basis))
     lines += ["", "Closest approach of two screw axes: %.1f mm." % geo["screw_clearance"], "",
               "## Screw capacity", "",
               "- %s, single shear, %s mm head side, %s mm point side: F_v,Rk %.0f N (mode %s), F_v,Rd %.0f N (k_mod %.2f)" % (
@@ -1320,7 +1423,10 @@ def context(geo, res, cuts, bom_rows, bsum, boards):
     tray_summary = "; ".join("%d x %s" % (tr["fit"], tr["name"].lower()) for tr in geo["trays"])
     ctx = {
         "width_fit": width_fit, "length_fit": length_fit, "tray_summary": tray_summary,
-        "brace_z1": fmt(BRACE_Z[0]), "brace_z2": fmt(BRACE_Z[1]), "lower_overhang": fmt(p["timber_thickness"]),
+        "brace_du": fmt(geo["brace_du"]), "side_du": fmt(geo["side_du"]),
+        "side_angle": fmt(round(math.degrees(geo["phs"]), 1)), "side_from_square": fmt(round(90 - math.degrees(geo["phs"]), 1)),
+        "grade": res["grade"], "alt_grade": res["sensitivity"]["grade"],
+        "lower_overhang": fmt(p["timber_thickness"]),
         "rail_outer": fmt(p["width"] - 2 * p["slat_overhang"]),
         "id": raw["id"], "revision": raw["revision"], "title": raw["title"], "quantity": raw["quantity"],
         "length": fmt(p["length"]), "width": fmt(p["width"]), "height": fmt(p["height"]),
@@ -1330,7 +1436,7 @@ def context(geo, res, cuts, bom_rows, bsum, boards):
         "leg_inset": fmt(geo["e"]), "end_leg_inset": fmt(geo["e"] - p["timber_thickness"]),
         "side_leg_spread": fmt(p["length"] - 2 * geo["e"]),
         "foot_spread": fmt(mm(geo["foot_spread_y"])), "rail_top": fmt(geo["zr"]),
-        "tie_z1": fmt(zm - TIE_Z), "tie_z2": fmt(zm + TIE_Z),
+        "tie_z1": fmt(zm - geo["tie_z"]), "tie_z2": fmt(zm + geo["tie_z"]),
         "brace_angle": fmt(round(math.degrees(geo["phi"]), 1)), "brace_from_square": fmt(round(90 - math.degrees(geo["phi"]), 1)),
         "mass_kg": fmt(round(geo["mass_kg"])),
         "n_boards": len(boards), "stock_length": fmt(raw["stock"]["timber_length"]),
@@ -1338,7 +1444,7 @@ def context(geo, res, cuts, bom_rows, bsum, boards):
         "pilot": fmt(fx["pilot_hole"]),
         "group_x1": fmt(LEG_GROUP_X[0]), "group_x2": fmt(LEG_GROUP_X[1]),
         "group_z1": fmt(GROUP_Z[0]), "group_z2": fmt(GROUP_Z[1]),
-        "end_y1": fmt(END_GROUP_Y[0]), "end_y2": fmt(END_GROUP_Y[1]),
+        "end_y1": fmt(END_GROUP_Y[0]),
         "slat_hole_end": fmt(p["slat_overhang"] + p["timber_thickness"] / 2), "end_slat_y": fmt(END_SLAT_Y),
         "q_kg_m2": d["distributed_load_kg_m2"], "q_total_kg": fmt(round(res["total_distributed_kg"])),
         "point_kg": d["point_load_kg"], "edge_kg": d["edge_point_load_kg"],
@@ -1355,7 +1461,7 @@ def context(geo, res, cuts, bom_rows, bsum, boards):
         "lim_rail": "%.1f" % (1.5 * res["predictions"]["rail_udl_deflection_mm"] + 0.5),
         "max_util": "%.2f" % max(c["utilisation"] for c in res["checks"]),
         "governing": max(res["checks"], key=lambda c: c["utilisation"])["id"],
-        "c18_util": "%.2f" % res["c18"]["max_util"],
+        "alt_util": "%.2f" % res["sensitivity"]["max_util"],
         "calc_result": "all strength, stiffness and stability checks pass" if res["all_pass"] else "A CHECK FAILS",
         "cost_line": summary_line(bsum), "known_total": money(bsum["known_total_eur"]),
         "unknown_items": ", ".join(bsum["unknown_items"]) or "none", "price_date": bsum["price_date"],
@@ -1423,7 +1529,7 @@ def make_manifest(pack, geo, res, bsum):
             "blockers": [
                 "no independent review recorded (engineering/review.md)",
                 "no physical test evidence (evidence/README.md)",
-                "treated timber offered without a stated strength class: C24 grading to be confirmed with the supplier (materials/procurement.md)",
+                "treated timber offered without a stated strength class: a graded C18 (or better) stamp to be confirmed with the supplier (materials/procurement.md)",
             ] + (["prices unknown for: %s" % ", ".join(bsum["unknown_items"])] if bsum["unknown_items"] else []),
         },
         "deliverables": {
@@ -1507,8 +1613,8 @@ def build(pack):
           "stability": {k: ({kk: round(vv, 3) for kk, vv in v.items()} if isinstance(v, dict) else round(v, 3))
                         for k, v in res["stability"].items()},
           "screw": {k: (round(v, 2) if isinstance(v, float) else v) for k, v in res["screw"].items()},
-          "c18": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res["c18"].items()},
-          "setout": [{"distance": n_, "value_mm": round(v, 1), "kind": k_} for n_, v, k_ in geo["setout"]],
+          "grade": res["grade"], "sensitivity": {k: (round(v, 3) if isinstance(v, float) else v) for k, v in res["sensitivity"].items()},
+          "setout": [{"distance": n_, "value_mm": round(v, 1), "minimum_mm": round(m_, 1), "basis": b_} for n_, v, m_, b_ in geo["setout"]],
           "trays": [{"name": tr["name"], "fit": tr["fit"]} for tr in geo["trays"]],
           "assumptions": res["assumptions"]}
     files["engineering/calculations/results.json"] = json.dumps(rj, indent=2, sort_keys=True) + "\n"

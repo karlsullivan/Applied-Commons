@@ -11,7 +11,7 @@ A bench for raising seedlings in seed trays and module trays in a greenhouse or 
 | Duty | {{q_kg_m2}} kg/m2 of wet trays over the whole top ({{q_total_kg}} kg); {{point_kg}} kg at any one point; {{h_length}} N along and {{h_width}} N across at the top |
 | Service | service class {{service_class}} (EN 1995-1-1): wetted daily, humid air |
 | Mass | about {{mass_kg}} kg (dry timber; more when the treated timber is new and wet): a two-person lift |
-| Materials | {{n_boards}} lengths of pressure-treated 45 x 95 C24 at {{stock_length}} mm; {{n_screws}} stainless A2 screws 5 x 80; end-grain preservative; 4 slabs |
+| Materials | {{n_boards}} lengths of pressure-treated 45 x 95, graded {{grade}} or better, at {{stock_length}} mm; {{n_screws}} stainless A2 screws 5 x 80; end-grain preservative; 4 slabs |
 | Cost | {{cost_line}} |
 | Stability | empty, it tips at about {{tip_width_N}} N pushed across the top; {{edge_tip_kg}} kg pressed on the front edge tips it |
 | Calculations | {{calc_result}} (largest utilisation {{max_util}}, {{governing}}); see engineering/calculations/results.md |

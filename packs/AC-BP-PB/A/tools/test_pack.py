@@ -98,12 +98,12 @@ def test_height_change_with_rebuild_passes_and_propagates():
 
 def test_length_change_updates_slats_and_rails():
     p = copy()
-    set_param(p, "controlled", "length", 2200)
+    set_param(p, "controlled", "length", 1850)
     assert build(p).returncode == 0
     assert failed(p) == set()
     c = cut(p)
-    assert c["P01"]["qty"] == "19" and c["P02"]["length_mm"] == "2200", c
-    assert stl_extent(p, 0) == 2200
+    assert c["P01"]["qty"] == "16" and c["P02"]["length_mm"] == "1850", c
+    assert stl_extent(p, 0) == 1850
 
 
 def test_width_change_updates_tray_fit():
@@ -112,13 +112,13 @@ def test_width_change_updates_tray_fit():
     assert build(p).returncode == 0
     assert failed(p) == set()
     assert cut(p)["P01"]["length_mm"] == "1000"
-    assert "| Standard seed tray | 375 x 230 | 20 |" in readf(p, "README.md")
+    assert "| Standard seed tray | 375 x 230 | 16 |" in readf(p, "README.md")
     assert stl_extent(p, 1) == 1000
 
 
 def test_hand_edit_of_tray_fit_fails():
     p = copy()
-    edit(p, "README.md", lambda s: s.replace("| Standard seed tray | 375 x 230 | 16 |", "| Standard seed tray | 375 x 230 | 18 |"))
+    edit(p, "README.md", lambda s: s.replace("| Standard seed tray | 375 x 230 | 14 |", "| Standard seed tray | 375 x 230 | 18 |"))
     assert "design.tray_fit_stated" in failed(p)
 
 
@@ -230,12 +230,21 @@ def test_out_of_range_parameter_is_refused():
     assert build(p).returncode != 0
 
 
-def test_a_stricter_end_distance_is_refused():
-    """The slat screws sit 42.5 mm from the slat ends: a 45 mm minimum must stop the build."""
+def test_a_short_table_8_2_distance_is_refused():
+    """Rail-to-leg rows at 35 and 70 mm leave 25 mm to the rail's loaded lower edge; Table 8.2 asks 35."""
     p = copy()
-    set_param(p, "fixing", "min_end", 45)
+    edit(p, "tools/build.py", lambda s: s.replace("GROUP_Z = (35.0, 60.0)", "GROUP_Z = (35.0, 70.0)", 1))
     proc = build(p)
-    assert proc.returncode != 0 and "set-out" in proc.stdout + proc.stderr
+    assert proc.returncode != 0 and "Table 8.2" in proc.stdout + proc.stderr
+
+
+def test_a_brace_screw_needing_loaded_end_distance_is_refused():
+    """The brace screw must sit 12d along the grain from its end cut; 7d (35 mm) must stop the build."""
+    p = copy()
+    edit(p, "tools/build.py", lambda s: s.replace(
+        'du = math.ceil(ec5_min("a3t", 0) * math.cos(a)) + 1.0', 'du = math.ceil(ec5_min("a3c", 0) * math.cos(a)) + 1.0', 1))
+    proc = build(p)
+    assert proc.returncode != 0 and "Table 8.2" in proc.stdout + proc.stderr
 
 
 def test_a_short_overhang_is_refused():

@@ -1,8 +1,9 @@
 part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,notes
-P01,Slat,T45x95T,16,780,95,45,780,laid flat across the long rails; the 2 end slats carry 2 more holes
-P02,Upper long rail,T45x95T,2,1880,95,45,1880,on edge; the slats rest on it
-P03,Lower long rail,T45x95T,2,1700,95,45,1700,on edge
+P01,Slat,T45x95T,15,780,95,45,780,laid flat across the long rails; the 2 end slats carry 2 more holes
+P02,Upper long rail,T45x95T,2,1800,95,45,1800,on edge; the slats rest on it
+P03,Lower long rail,T45x95T,2,1621.4,95,45,1621.4,on edge
 P04,Side leg,T45x95T,4,805,95,45,805,"95 face along the bench, behind the long rails"
 P05,End leg,T45x95T,4,805,95,45,805,"95 face across the bench, against the side leg's end"
 P06,End rail,T45x95T,4,650,95,45,650,"two at each end, upper and lower"
-P07,Brace,T45x95T,2,837,95,45,915,"ends parallel, cut at 50.9 deg to the long edges (39.1 deg from square); length on each edge"
+P07,End brace,T45x95T,2,739,95,45,792,"between the end rails, lapped on both end legs; ends parallel, cut at 61.6 deg to the long edges; length on each edge"
+P08,Side brace,T45x95T,2,1661,95,45,1684,"between the long rails, lapped on both side legs, ends in line with the lower rail's; ends parallel, cut at 77.4 deg to the long edges; length on each edge"

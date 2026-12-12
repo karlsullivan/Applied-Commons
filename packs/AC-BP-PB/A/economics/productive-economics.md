@@ -7,7 +7,7 @@ The bench produces nothing by itself. It holds trays for raising seedlings for t
 | Material cost | from dated retail prices: see `materials/bom.csv` and the total in `README.md`; two lines unknown |
 | Labour to build | estimated 6 hours, one competent person with a helper for lifting (a drafting estimate, not a measurement) |
 | Tools | assumed already owned (materials/tools.csv) |
-| Capacity | 16 standard seed trays or 6 module trays 31 x 53 at the default size (README) |
+| Capacity | 14 standard seed trays or 6 module trays 31 x 53 at the default size (README) |
 | Life | not known; treated timber for use class 3 and stainless screws are chosen for several seasons of daily wetting |
 | Output | none claimed |
 

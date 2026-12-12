@@ -9,12 +9,12 @@ license:
   documentation: "CC-BY-SA-4.0"
 licensor: "Applied Commons"
 documentation-language: "en"
-function: "Working-height slatted bench for seed trays and module trays in a greenhouse or polytunnel: drains and ventilates, carries 100 kg/m2 of wet trays over a 1880 x 780 mm top, 850 mm high."
+function: "Working-height slatted bench for seed trays and module trays in a greenhouse or polytunnel: drains and ventilates, carries 100 kg/m2 of wet trays over a 1800 x 780 mm top, 850 mm high."
 keywords: ["propagation bench", "greenhouse bench", "seed trays", "polytunnel", "timber"]
 bom: "materials/bom.csv"
 manufacturing-instructions: "construction/instructions.md"
 user-manual: "operation/operating-guide.md"
 design-files: ["design/cad/bench.scad", "design/cad/bench.stl", "design/parameters.json"]
 standard-compliance: ["ac-build-pack-docs", "ac-transport-dimensions"]
-outer-dimensions-mm: "1880 x 780 x 850"
-cost-eur: "Total unknown: 175.90 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12."
+outer-dimensions-mm: "1800 x 780 x 850"
+cost-eur: "Total unknown: 190.14 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12."

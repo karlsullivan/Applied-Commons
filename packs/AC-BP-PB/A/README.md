@@ -2,26 +2,26 @@
 
 **Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
 
-A bench for raising seedlings in seed trays and module trays in a greenhouse or polytunnel. The top is 16 slats with 24 mm gaps, so water drains through and air moves under the trays. It stands 850 mm high, a working height for pricking out and watering, and is built for daily wetting: pressure-treated timber, stainless screws, feet on slabs. The tray sizes set the top (table below). It is item 7 (plant production) of the proving ground's roadmap and serves the seedling-nursery enterprise (AC library ENT09).
+A bench for raising seedlings in seed trays and module trays in a greenhouse or polytunnel. The top is 15 slats with 26.8 mm gaps, so water drains through and air moves under the trays. It stands 850 mm high, a working height for pricking out and watering, and is built for daily wetting: pressure-treated timber, stainless screws, feet on slabs. The tray sizes set the top (table below). It is item 7 (plant production) of the proving ground's roadmap and serves the seedling-nursery enterprise (AC library ENT09).
 
 | | |
 |---|---|
-| Size | top 1880 x 780 mm, 850 mm above the floor; feet 650 mm apart across the bench |
-| Tray fit | 16 x standard seed tray; 33 x half seed tray; 6 x module tray 31 x 53; 4 x crate or tray 60 x 40 |
-| Duty | 100 kg/m2 of wet trays over the whole top (147 kg); 100 kg at any one point; 200 N along and 100 N across at the top |
+| Size | top 1800 x 780 mm, 850 mm above the floor; feet 650 mm apart across the bench |
+| Tray fit | 14 x standard seed tray; 30 x half seed tray; 6 x module tray 31 x 53; 4 x crate or tray 60 x 40 |
+| Duty | 100 kg/m2 of wet trays over the whole top (140 kg); 100 kg at any one point; 200 N along and 100 N across at the top |
 | Service | service class 3 (EN 1995-1-1): wetted daily, humid air |
-| Mass | about 55 kg (dry timber; more when the treated timber is new and wet): a two-person lift |
-| Materials | 8 lengths of pressure-treated 45 x 95 C24 at 4200 mm; 152 stainless A2 screws 5 x 80; end-grain preservative; 4 slabs |
-| Cost | Total unknown: 175.90 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12. |
-| Stability | empty, it tips at about 204 N pushed across the top; 273 kg pressed on the front edge tips it |
-| Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.79, JOINT-VERT); see engineering/calculations/results.md |
+| Mass | about 58 kg (dry timber; more when the treated timber is new and wet): a two-person lift |
+| Materials | 9 lengths of pressure-treated 45 x 95, graded C18 or better, at 4200 mm; 132 stainless A2 screws 5 x 80; end-grain preservative; 4 slabs |
+| Cost | Total unknown: 190.14 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12. |
+| Stability | empty, it tips at about 218 N pushed across the top; 291 kg pressed on the front edge tips it |
+| Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.94, RAIL-POINT); see engineering/calculations/results.md |
 
 ## Tray fit
 
 | Tray | Size (mm) | Fit on the top | Layout |
 |---|---|---|---|
-| Standard seed tray | 375 x 230 | 16 | 8 along x 2 across |
-| Half seed tray | 230 x 170 | 33 | 11 along x 3 across |
+| Standard seed tray | 375 x 230 | 14 | 7 along x 2 across |
+| Half seed tray | 230 x 170 | 30 | 10 along x 3 across |
 | Module tray 31 x 53 | 530 x 310 | 6 | 3 along x 2 across |
 | Crate or tray 60 x 40 | 600 x 400 | 4 | 4 along x 1 across |
 

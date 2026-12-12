@@ -6,7 +6,7 @@ The geometry comes from tools/build.py, so a change to design/parameters.json
 changes these results in the same build.
 
 Method: limit states after EN 1995-1-1 (Eurocode 5), simplified for a bench.
-Material values: C24 from EN 338:2016 Table 1 (C18 for the sensitivity run).
+Material values: C18 from EN 338:2016 Table 1 (C24 for the sensitivity run).
 k_mod and k_def from EN 1995-1-1 Tables 3.1 and 3.2 for the service class in
 the parameters (3 by default: a greenhouse bench is wetted daily). The screw
 model is the one used for AC-BP-SH. Assumptions are listed in ASSUMPTIONS and
@@ -20,6 +20,7 @@ G = 9.81
 # EN 338:2016 Table 1 (N/mm2, kg/m3)
 C24 = {"name": "C24", "fmk": 24.0, "fc0k": 21.0, "fvk": 4.0, "E0mean": 11000.0, "E005": 7400.0, "rho_k": 350.0}
 C18 = {"name": "C18", "fmk": 18.0, "fc0k": 18.0, "fvk": 3.4, "E0mean": 9000.0, "E005": 6000.0, "rho_k": 320.0}
+DESIGN, SENSITIVITY = C18, C24
 
 KMOD = {2: {"medium": 0.8, "short": 0.9}, 3: {"medium": 0.65, "short": 0.7}}   # EN 1995-1-1 Table 3.1, solid timber
 KDEF = {2: 0.8, 3: 2.0}                                                         # EN 1995-1-1 Table 3.2, solid timber
@@ -35,10 +36,11 @@ ASSUMPTIONS = [
     "Slats span between the long-rail centrelines, simply supported. The whole point load is put on one slat at mid-span (no sharing with the next slat).",
     "Each upper long rail carries half the top's distributed load and, separately, the whole point load; it is checked simply supported between the side-leg centrelines, and as a cantilever over the end (the end rails, which also carry the end slats, are ignored).",
     "The side leg takes the rail's reaction plus the whole point load, pinned at both ends over its full height, buckling about its thin axis (the rails' bracing is ignored).",
-    "Along the bench the two side frames (side legs with upper and lower long rails) resist the horizontal force as portal frames, shared equally by the four side legs; feet are pinned; joint moments as AC-BP-WB (double curvature between the rails plus the leg below the lower rail).",
-    "Across the bench each end frame takes half the horizontal force: the end slats' screws carry it from the deck into the upper end rail, the brace carries it to the lower end rail, and the end legs below the lower rail carry it to the floor as short cantilevers. The worst end-rail joint takes the brace's whole horizontal and vertical components plus the moment of half the force at the foot.",
+    "Along the bench each side frame takes half the horizontal force through one brace between the long rails, lapped on both side legs and fixed with one screw at each end. The upper long rail takes the force from the deck into one side leg; the brace takes it to the other side leg at mid-height; that leg carries it to the floor. Conservatively one corner's upper rail-to-leg screws take the whole half force, with the gravity load at the same time; each leg is checked in bending over the larger of foot-to-brace and brace-to-rail. Feet are pinned. No portal action is counted.",
+    "Across the bench each end frame takes half the horizontal force: the end slat's screws carry it from the deck into the upper end rail, the rail carries it into one end leg, the brace (between the end rails, lapped on both end legs, one screw at each end) carries it to the other end leg at mid-height, and that leg carries it to the floor. The braces put no vertical force into any rail, so no leg top is a loaded end.",
     "The end-leg-to-side-leg tie screws locate the two legs at a corner; no load is assigned to them.",
-    "Screw lateral capacity: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect), effective diameter 3.4 mm, f_u = 500 N/mm2, predrilled. Set-out: spacing at least 5d, edge distance at least 3d and end distance at least 7d (EN 1995-1-1 Table 8.2 values for predrilled holes with the force direction least favourable for spacing and unloaded edges and ends); the 7d to 12d loaded-end and loaded-edge values of Table 8.2 are not met at every screw, and the design forces there are small: listed for the reviewer.",
+    "Screw lateral capacity: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect), effective diameter 3.4 mm, f_u = 500 N/mm2, predrilled. Set-out: EN 1995-1-1 Table 8.2 for predrilled holes (screws of 6 mm or less follow the nail rules, 8.7.1) with d = 5 mm, every distance taken for the force direction at that joint; the build stops if one is short (table in results.md).",
+    "Timber: strength graded C18 (EN 338) is the design basis, because graded treated C24 was not found in Estonian retail; C24 is the sensitivity run.",
     "Stability: the empty bench on a level floor tips about the outer faces of its legs; self-weight from the mean density of C24 (420 kg/m3), which understates the mass of treated timber delivered wet and is conservative for tipping.",
 ]
 
@@ -167,19 +169,25 @@ def _run(geo, mat):
         n_v, len(leg_grp), n_v - len(leg_grp)), N / n_v, cap["FvRd"], "N per screw"))
     C.append(check("JOINT-END-VERT", "End rail to end leg: half the point load on %d screws" % len(end_grp),
                    GAMMA_Q * P / 2 / len(end_grp), cap["FvRd"], "N per screw"))
-    # along the bench: portal frames
+    # along the bench: one brace in each side frame, lapped on the side legs
     Fl = GAMMA_Q * d["horizontal_force_length_N"]
-    Vl = Fl / 4
-    zu, zlc = geo["upper_group_z"], geo["lower_group_z"]
-    m_up = Vl * (zu - zlc) / 2
-    m_lo = m_up + Vl * zlc
-    C.append(check("RACK-LENGTH", "Along the bench: worst screw at the lower joint of a side frame",
-                   max(group_force(leg_grp, m_up, Vl), group_force(leg_grp, m_lo, Vl)), cap["FvRd"], "N per screw",
-                   "joint moment %.0f Nmm" % m_lo))
+    phs = geo["phs"]
+    Ns = Fl / 2 / math.cos(phs)
+    n_up = len(leg_grp) + geo["joints_count"]["long rail to end leg"] // 4
+    C.append(check("RACK-LENGTH", "Along the bench: upper rail-to-leg screws at a corner, half the along-bench force with the gravity load (conservative: one corner takes it)",
+                   math.hypot(N / n_up, Fl / 2 / n_up), cap["FvRd"], "N per screw"))
     n_deck = geo["joints_count"]["slat to long rail"]
     C.append(check("DECK-ALONG", "Along the bench: the force from the slats into the long rails (%d screws)" % n_deck,
                    Fl / n_deck, cap["FvRd"], "N per screw"))
-    # across the bench: braced end frames
+    ks = kc(geo["side_edge"], t / math.sqrt(12), mat)
+    C.append(check("SIDE-BRACE", "Side brace: axial force with buckling about the thin axis over its whole length",
+                   Ns / (t * h), ks * fc0d, "N/mm2", "N %.0f N, angle %.1f deg, k_c %.2f" % (Ns, math.degrees(phs), ks)))
+    C.append(check("SIDE-BRACE-SCREW", "Side brace to side leg: the brace force on 1 screw per end", Ns, cap["FvRd"], "N per screw"))
+    zs = [z for _, z in geo["side_pts"]]
+    m_side = Fl / 2 * max(min(zs), geo["upper_group_z"] - max(zs))
+    C.append(check("SIDE-LEG-BEND", "Side leg: bending where the brace force enters (half the along-bench force over the larger of foot-to-brace and brace-to-rail)",
+                   m_side / (t * h ** 2 / 6), fmd("short", h), "N/mm2", "M %.0f Nmm" % m_side))
+    # across the bench: one brace in each end frame, lapped on the end legs
     Fe = GAMMA_Q * d["horizontal_force_width_N"] / 2
     phi = geo["phi"]
     Nb = Fe / math.cos(phi)
@@ -187,23 +195,22 @@ def _run(geo, mat):
     C.append(check("DECK-ACROSS", "Across the bench: deck to end frame through the end slat's %d screws" % n_es,
                    Fe / n_es, cap["FvRd"], "N per screw"))
     kb = kc(geo["brace_edge"], t / math.sqrt(12), mat)
-    C.append(check("BRACE", "Brace: axial force with buckling about the thin axis", Nb / (t * h), kb * fc0d, "N/mm2",
-                   "N %.0f N, angle %.1f deg" % (Nb, math.degrees(phi))))
-    C.append(check("BRACE-SCREWS", "Brace to end rail: brace force on 2 screws", Nb / 2, cap["FvRd"], "N per screw"))
-    res_force = math.hypot(Fe, Fe * math.tan(phi))
-    m_foot = Fe / 2 * zlc
-    C.append(check("RACK-WIDTH", "Across the bench: worst screw at a lower end-rail joint (brace force and foot moment)",
-                   group_force(end_grp, m_foot, res_force), cap["FvRd"], "N per screw"))
-    Mstub = Fe / 2 * zlc
-    C.append(check("END-LEG-STUB", "End leg below the lower rail: bending from the foot reaction",
-                   Mstub / (h * t ** 2 / 6), fmd("short", t), "N/mm2"))
+    C.append(check("BRACE", "End brace: axial force with buckling about the thin axis over its whole length", Nb / (t * h), kb * fc0d, "N/mm2",
+                   "N %.0f N, angle %.1f deg, k_c %.2f" % (Nb, math.degrees(phi), kb)))
+    C.append(check("BRACE-SCREW", "End brace to end leg: the brace force on 1 screw per end", Nb, cap["FvRd"], "N per screw"))
+    C.append(check("RACK-WIDTH", "Across the bench: upper end-rail screws at one end leg, the across-bench force with half the point load",
+                   math.hypot(GAMMA_Q * P / 2, Fe) / len(end_grp), cap["FvRd"], "N per screw"))
+    zb_ = [z for _, z in geo["brace_pts"]]
+    m_end = Fe * max(min(zb_), geo["upper_group_z"] - max(zb_))
+    C.append(check("END-LEG-BEND", "End leg: bending where the brace force enters (the across-bench force over the larger of foot-to-brace and brace-to-rail)",
+                   m_end / (t * h ** 2 / 6), fmd("short", h), "N/mm2", "M %.0f Nmm" % m_end))
     return C, pred, cap
 
 
 def run(geo):
     d = geo["duty"]
     geo = dict(geo, joints_count={name: n for _, name, n in geo["joints"]})
-    C, pred, cap = _run(geo, C24)
+    C, pred, cap = _run(geo, DESIGN)
     p = geo["p"]
     # ---- stability (empty bench)
     Wself = geo["mass_kg"] * G
@@ -223,13 +230,13 @@ def run(geo):
         d["edge_point_load_kg"], sf), sf * d["edge_point_load_kg"] * G, st["edge_width_N"], "N"))
     C.append(check("TIP-END", "Stability: %s kg pressed on the end of the top, empty bench, factor %s" % (
         d["edge_point_load_kg"], sf), sf * d["edge_point_load_kg"] * G, st["edge_length_N"], "N"))
-    c18, _, _ = _run(geo, C18)
-    worst = max(c18, key=lambda c: c["utilisation"])
+    alt, _, _ = _run(geo, SENSITIVITY)
+    worst = max(alt, key=lambda c: c["utilisation"])
     res = {"checks": C, "predictions": pred, "stability": st, "screw": cap, "assumptions": ASSUMPTIONS,
            "kmod": KMOD[d["service_class"]], "kdef": KDEF[d["service_class"]],
            "total_distributed_kg": d["distributed_load_kg_m2"] * p["length"] * p["width"] / 1e6,
-           "c18": {"max_util": worst["utilisation"], "governing": worst["id"],
-                   "all_pass": all(c["pass"] for c in c18)}}
+           "grade": DESIGN["name"], "sensitivity": {"grade": SENSITIVITY["name"], "max_util": worst["utilisation"], "governing": worst["id"],
+                   "all_pass": all(c["pass"] for c in alt)}}
     res["strength_pass"] = all(c["pass"] for c in C if not c["id"].startswith("TIP"))
     res["all_pass"] = all(c["pass"] for c in C)
     return res
@@ -245,4 +252,4 @@ if __name__ == "__main__":
     r = run(geo)
     for c in r["checks"]:
         print("%-16s %6.2f  %s  %s" % (c["id"], c["utilisation"], "pass" if c["pass"] else "FAIL", c["notes"]))
-    print("C18:", r["c18"])
+    print(r["grade"], "basis; sensitivity:", r["sensitivity"])
