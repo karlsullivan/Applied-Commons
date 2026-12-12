@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>DR-004 Cutting plans</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;pack&quot;: &quot;AC-BP-DR&quot;, &quot;parameters_sha256_12&quot;: &quot;4d9fae2948be&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;DR-004&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">DR-004  Cutting plans</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-DR revision A: timber drying rack</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:40 on A3. Do not scale from a screen. Sheet 4 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 4d9fae2948be. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">Treated 95 x 95, stock length 4800 mm: 4 lengths (kerf 3, 10 mm trimmed from each end)</text>
+<text x="40.00" y="44.00" font-size="2.6" text-anchor="end" class="t">1</text>
+<rect x="44.00" y="40.80" width="120.00" height="2.38" class="part"/>
+<rect x="44.25" y="40.80" width="37.50" height="2.38" class="treated"/>
+<text x="63.00" y="43.20" font-size="1.8" text-anchor="middle" class="t">P03 1500</text>
+<rect x="81.83" y="40.80" width="37.50" height="2.38" class="treated"/>
+<text x="100.58" y="43.20" font-size="1.8" text-anchor="middle" class="t">P03 1500</text>
+<rect x="119.40" y="40.80" width="37.50" height="2.38" class="treated"/>
+<text x="138.15" y="43.20" font-size="1.8" text-anchor="middle" class="t">P03 1500</text>
+<text x="167.00" y="43.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="40.00" y="51.00" font-size="2.6" text-anchor="end" class="t">2</text>
+<rect x="44.00" y="47.80" width="120.00" height="2.38" class="part"/>
+<rect x="44.25" y="47.80" width="37.50" height="2.38" class="treated"/>
+<text x="63.00" y="50.20" font-size="1.8" text-anchor="middle" class="t">P03 1500</text>
+<rect x="81.83" y="47.80" width="35.00" height="2.38" class="treated"/>
+<text x="99.33" y="50.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<rect x="116.90" y="47.80" width="35.00" height="2.38" class="treated"/>
+<text x="134.40" y="50.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<text x="167.00" y="50.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="40.00" y="58.00" font-size="2.6" text-anchor="end" class="t">3</text>
+<rect x="44.00" y="54.80" width="120.00" height="2.38" class="part"/>
+<rect x="44.25" y="54.80" width="35.00" height="2.38" class="treated"/>
+<text x="61.75" y="57.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<rect x="79.33" y="54.80" width="35.00" height="2.38" class="treated"/>
+<text x="96.83" y="57.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<rect x="114.40" y="54.80" width="35.00" height="2.38" class="treated"/>
+<text x="131.90" y="57.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<text x="167.00" y="57.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="40.00" y="65.00" font-size="2.6" text-anchor="end" class="t">4</text>
+<rect x="44.00" y="61.80" width="120.00" height="2.38" class="part"/>
+<rect x="44.25" y="61.80" width="35.00" height="2.38" class="treated"/>
+<text x="61.75" y="64.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<rect x="79.33" y="61.80" width="35.00" height="2.38" class="treated"/>
+<text x="96.83" y="64.20" font-size="1.8" text-anchor="middle" class="t">P01 1400</text>
+<text x="167.00" y="64.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="30.00" y="76.00" font-size="3.0" text-anchor="start" class="t b">C24 45 x 95, stock length 3600 mm: 27 lengths (kerf 3, 10 mm trimmed from each end)</text>
+<text x="40.00" y="84.00" font-size="2.6" text-anchor="end" class="t">1-4</text>
+<rect x="44.00" y="80.80" width="90.00" height="2.38" class="part"/>
+<rect x="44.25" y="80.80" width="55.00" height="2.38" class="timber"/>
+<text x="71.75" y="83.20" font-size="1.8" text-anchor="middle" class="t">P05 2200</text>
+<rect x="99.33" y="80.80" width="5.25" height="2.38" class="timber"/>
+<rect x="104.65" y="80.80" width="5.25" height="2.38" class="timber"/>
+<rect x="109.98" y="80.80" width="5.25" height="2.38" class="timber"/>
+<rect x="115.30" y="80.80" width="5.25" height="2.38" class="timber"/>
+<rect x="120.63" y="80.80" width="5.25" height="2.38" class="timber"/>
+<rect x="125.95" y="80.80" width="5.25" height="2.38" class="timber"/>
+<text x="137.00" y="83.60" font-size="2.4" text-anchor="start" class="t">x4</text>
+<text x="40.00" y="91.00" font-size="2.6" text-anchor="end" class="t">5</text>
+<rect x="44.00" y="87.80" width="90.00" height="2.38" class="part"/>
+<rect x="44.25" y="87.80" width="55.00" height="2.38" class="timber"/>
+<text x="71.75" y="90.20" font-size="1.8" text-anchor="middle" class="t">P05 2200</text>
+<rect x="99.33" y="87.80" width="5.25" height="2.38" class="timber"/>
+<rect x="104.65" y="87.80" width="5.25" height="2.38" class="timber"/>
+<text x="137.00" y="90.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="40.00" y="98.00" font-size="2.6" text-anchor="end" class="t">6</text>
+<rect x="44.00" y="94.80" width="90.00" height="2.38" class="part"/>
+<rect x="44.25" y="94.80" width="55.00" height="2.38" class="timber"/>
+<text x="71.75" y="97.20" font-size="1.8" text-anchor="middle" class="t">P05 2200</text>
+<text x="137.00" y="97.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="40.00" y="105.00" font-size="2.6" text-anchor="end" class="t">7-26</text>
+<rect x="44.00" y="101.80" width="90.00" height="2.38" class="part"/>
+<rect x="44.25" y="101.80" width="35.00" height="2.38" class="timber"/>
+<text x="61.75" y="104.20" font-size="1.8" text-anchor="middle" class="t">P02 1400</text>
+<rect x="79.33" y="101.80" width="35.00" height="2.38" class="timber"/>
+<text x="96.83" y="104.20" font-size="1.8" text-anchor="middle" class="t">P02 1400</text>
+<text x="137.00" y="104.60" font-size="2.4" text-anchor="start" class="t">x20</text>
+<text x="40.00" y="112.00" font-size="2.6" text-anchor="end" class="t">27</text>
+<rect x="44.00" y="108.80" width="90.00" height="2.38" class="part"/>
+<rect x="44.25" y="108.80" width="35.00" height="2.38" class="timber"/>
+<text x="61.75" y="111.20" font-size="1.8" text-anchor="middle" class="t">P02 1400</text>
+<text x="137.00" y="111.60" font-size="2.4" text-anchor="start" class="t">x1</text>
+<text x="30.00" y="129.00" font-size="2.6" text-anchor="start" class="t">P02: each 1400-type piece is one strip of 45 x 95, ripped into 4 stickers 21.5 thick (kerf 3) after cross-cutting.</text>
+<text x="30.00" y="135.00" font-size="2.6" text-anchor="start" class="t">P04 blocks are cut from the 45 x 95 lengths as shown. Treat every cut end of P01 and P03 with preservative before it goes outside.</text>
+</svg>
