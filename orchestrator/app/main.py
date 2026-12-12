@@ -2064,9 +2064,24 @@ def _apply_question_status(cur, job: dict, triage) -> int:
     return done
 
 
+def _with_libraries(cur, job: dict) -> dict:
+    """A research job queued before research.LIBRARIES existed gets it at
+    claim (any job whose instructions carry the common research text)."""
+    payload = job.get("input") or {}
+    text = payload.get("instructions")
+    if (not isinstance(text, str) or "Use web search and page extraction." not in text
+            or research.LIBRARIES in text):
+        return job
+    payload = dict(payload, instructions=text.rstrip() + " " + research.LIBRARIES)
+    cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",
+                (Jsonb(payload), job["id"]))
+    return cur.fetchone()
+
+
 def _refresh_on_claim(cur, job: dict) -> dict:
     """The job with its standards (and, for modules, the existing modules
     and the waiting, rejected and superseded standards) as they are now."""
+    job = _with_libraries(cur, job)
     if job["job_type"] in research.KNOWING and job.get("project_id"):
         payload = research.with_knowledge(
             job["job_type"], job["input"] or {},
