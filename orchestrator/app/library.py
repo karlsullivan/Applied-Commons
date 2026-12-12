@@ -755,7 +755,9 @@ def export(cur) -> Json:
 # ---------------------------------------------------------------------------
 
 RESEARCH = "library-research"
-RESEARCH_PRIORITY = 0.5
+#: Level with assessment (maintainer decision 2026-12-12): at 0.5 no library task
+#: ever ran, though they are the means-of-production work AC exists for.
+RESEARCH_PRIORITY = 0.75
 #: library-research jobs a calendar month (maintainer decision 2026-10-25).
 MONTHLY_QUOTA = 10
 #: Task kinds a research job can work, in the order they are taken (within
