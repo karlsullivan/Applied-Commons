@@ -10,12 +10,12 @@ One freestanding rack that holds the workshop's three kinds of stock: timber len
 | Timber | two levels, 95 and 500 mm above the floor, 515 mm deep; lengths up to 3600 mm; 200 kg each |
 | Sheets | slot 200 mm wide for 1525 x 1525 mm sheets on edge, open at both ends; 300 kg |
 | Shelves | at 950 and 1400 mm and on top (1945 mm); 5 slats each; 150 kg per shelf in each bay |
-| Cleat wall | 5 cleats 1200 mm long, 200 mm apart; 4 shelves for 6 x 3 Gridfinity units, 9 kg each |
+| Cleat wall | 5 cleats 1300 mm long, 200 mm apart; 4 shelves for 6 x 3 Gridfinity units, 9 kg each |
 | Mass | about 241 kg empty |
-| Materials | 33 lengths of 45 x 95 C24 at 3600 mm; 3 plywood sheets 1525 x 1525 x 18; 52 screws 5 x 45, 292 screws 5 x 70, 8 screws 6 x 100, 80 screws 4 x 40, 16 screws 4 x 30; 4 anchor brackets, 8 concrete screws hex 6.3 x 80, 20 concrete screws countersunk 7.5 x 72; PLA for the baseplates; no glue |
-| Cost | Total 665.06 EUR (Estonia, retail, prices checked 2026-12-12). |
-| Condition of use | Anchor the top rail to the wall at every frame before loading. Unanchored and empty, it tips forward at about 614 N at the top shelf. |
-| Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.92, GF-LEAN); see engineering/calculations/results.md |
+| Materials | 33 lengths of 45 x 95 C24 at 3600 mm; 3 plywood sheets 1525 x 1525 x 18; 56 screws 5 x 45, 292 screws 5 x 70, 8 screws 6 x 100, 80 screws 4 x 40, 16 screws 4 x 30; 27 screws 5 x 90 into the wall studs; 6 anchor brackets; PLA for the baseplates; no glue |
+| Cost | Total 652.71 EUR (Estonia, retail, prices checked 2026-12-12). |
+| Condition of use | Anchor the top rail to the wall studs before loading (timber-frame wall, studs at 600 mm). Unanchored and empty, it tips forward at about 614 N at the top shelf. |
+| Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.94, SETOUT-CLEAT); see engineering/calculations/results.md |
 
 ## Contents
 

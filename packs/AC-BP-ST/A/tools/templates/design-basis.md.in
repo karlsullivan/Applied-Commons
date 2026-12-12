@@ -59,13 +59,14 @@ Controlled dimensions (from `design/parameters.json`): length {{length}}, bays {
 - Service class 2 (EN 1995-1-1): inside a sheltered building that may be unheated. Plywood and kiln-dried timber regain moisture outdoors and in open sheds (Wood Handbook chapter 10); keep the rack in a closed building.
 - Timber: C24 to EN 338, planed, kiln dried, 45 x 95.
 - Plywood: birch, 18 mm, EN 636-2 or EN 636-3.
-- Fasteners: zinc-plated countersunk Torx wood screws, 4 x 30, 4 x 40, 5 x 45, 5 x 70 and 6 x 100; concrete screws {{cs63}} (anchors) and {{cs75}} (cleats).
-- Wall anchors: one steel angle bracket per frame with two concrete screws; each anchor must carry at least {{anchor_N}} N (design value) in that wall.
+- Fasteners: zinc-plated countersunk Torx wood screws, 4 x 30, 4 x 40, 5 x 45, 5 x 70, 5 x 90 (into the wall studs) and 6 x 100.
+- Wall anchors: a steel angle bracket at every stud behind the top rail, with two 5 x 90 screws into the stud (ANCHOR-STUD {{anchor_util}}).
+
 - Gridfinity baseplates and bins: printed in PLA from design/cad/gridfinity/.
 
 ## Assumptions and limits
 
-- The rack stands on a level, firm floor against a concrete or solid masonry wall; the cleat wall is on the same kind of wall.
+- The rack stands on a level, firm floor against a timber-frame wall: studs at {{stud_sp}} mm centres, at least {{stud_w}} x {{stud_d}} mm, grade unknown so taken as C18, lined with at most {{lining}} mm of wood-based board or bare. All wall fixings go into studs, without plugs. If the studs are at other centres, set stud_spacing in design/parameters.json and rebuild; if a fixing would miss a stud, fix a 45 x 95 nogging between the studs first and screw into that. A plasterboard lining is not covered: fix the brackets and cleats to timber packers screwed to the studs.
 - Stored goods sit behind the front faces of the front posts, so they make the rack more stable, never less.
 - The anchors stop tipping; they are not needed for strength. An unanchored, empty rack still tips forward at about {{tip_front_N}} N at the top shelf.
 - A Gridfinity shelf hangs on any row but the lowest and bears on the row below; deeper shelves lean out sooner (the check is at {{gf_lean}} for {{gf_y}} units deep with rows {{cleat_pitch}} mm apart).

@@ -12,9 +12,9 @@ One freestanding rack that holds the workshop's three kinds of stock: timber len
 | Shelves | at {{s1}} and {{s2}} mm and on top ({{top_z}} mm); {{slats}} slats each; {{shelf_kg}} kg per shelf in each bay |
 | Cleat wall | {{cleat_rows}} cleats {{cleat_length}} mm long, {{cleat_pitch}} mm apart; {{gf_n}} shelves for {{gf_x}} x {{gf_y}} Gridfinity units, {{gf_kg}} kg each |
 | Mass | about {{mass_kg}} kg empty |
-| Materials | {{n_boards}} lengths of 45 x 95 C24 at {{stock_length}} mm; {{n_sheets}} plywood sheets 1525 x 1525 x 18; {{n_s5x45}} screws 5 x 45, {{n_s5x70}} screws 5 x 70, {{n_s6x100}} screws 6 x 100, {{n_s4x40}} screws 4 x 40, {{n_s4x30}} screws 4 x 30; {{n_anchors}} anchor brackets, {{n_cs63}} concrete screws {{cs63}}, {{n_cs75}} concrete screws {{cs75}}; PLA for the baseplates; no glue |
+| Materials | {{n_boards}} lengths of 45 x 95 C24 at {{stock_length}} mm; {{n_sheets}} plywood sheets 1525 x 1525 x 18; {{n_s5x45}} screws 5 x 45, {{n_s5x70}} screws 5 x 70, {{n_s6x100}} screws 6 x 100, {{n_s4x40}} screws 4 x 40, {{n_s4x30}} screws 4 x 30; {{n_s5x90}} screws 5 x 90 into the wall studs; {{n_anchors}} anchor brackets; PLA for the baseplates; no glue |
 | Cost | {{cost_line}} |
-| Condition of use | Anchor the top rail to the wall at every frame before loading. Unanchored and empty, it tips forward at about {{tip_front_N}} N at the top shelf. |
+| Condition of use | Anchor the top rail to the wall studs before loading (timber-frame wall, studs at {{stud_sp}} mm). Unanchored and empty, it tips forward at about {{tip_front_N}} N at the top shelf. |
 | Calculations | {{calc_result}} (largest utilisation {{max_util}}, {{max_util_id}}); see engineering/calculations/results.md |
 
 ## Contents

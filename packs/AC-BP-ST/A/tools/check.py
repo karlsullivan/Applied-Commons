@@ -213,7 +213,7 @@ def check_consistency(pack, r, bom_rows):
     # fasteners: drawing counts against the BOM
     errs = []
     by_item = {b["item"]: b for b in bom_rows}
-    for item in ("S5x45", "S5x70", "S6x100", "CS63", "S4x40", "S4x30", "CS75"):
+    for item in ("S5x45", "S5x70", "S6x100", "S5x90", "S4x40", "S4x30"):
         need = joints.get("screw_count." + item)
         b = by_item.get(item)
         if b is None or need is None or b["qty_required"] != need:

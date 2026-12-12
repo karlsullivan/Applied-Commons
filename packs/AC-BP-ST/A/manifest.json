@@ -7,7 +7,7 @@
   "cost": {
     "complete": true,
     "currency": "EUR",
-    "known_total_eur": 665.06,
+    "known_total_eur": 652.71,
     "price_date": "2026-12-12",
     "region": "Estonia, retail",
     "unknown_items": []
@@ -61,7 +61,7 @@
     "tooling": "materials/tools.csv"
   },
   "dependencies": [
-    "a concrete or solid masonry wall for the anchors and the cleat wall",
+    "a timber-frame wall with studs at 600 mm centres (or set stud_spacing and rebuild) for the anchors and the cleat wall",
     "a 3D printer for the Gridfinity baseplates and bins (OpenSCAD files in design/cad/gridfinity/, MIT)"
   ],
   "files": [
@@ -73,11 +73,11 @@
       "sha256": "0728bd498b7d7a06ef1ea5162241115d53292faa649ffc2b1b5d10be320d204d"
     },
     {
-      "bytes": 1246,
+      "bytes": 1659,
       "licence": "CC-BY-SA-4.0",
       "path": "CHANGELOG.md",
       "role": "source",
-      "sha256": "d40a6d955bbe55f7f6d55154e5112ec6fae47beb69491a8aa17c58a27069472c"
+      "sha256": "339e043a15fc6993a69fdfaf9f07d4aee64865b0185401873d964419ba389699"
     },
     {
       "bytes": 1152,
@@ -87,11 +87,11 @@
       "sha256": "26f67334c6c61f158c2d67f38bc971ab6bd321157366be4d81ce22eda34137f7"
     },
     {
-      "bytes": 3726,
+      "bytes": 3724,
       "licence": "CC-BY-SA-4.0",
       "path": "README.md",
       "role": "derived",
-      "sha256": "418227bc02d4e95029b4ca2ba372ce050c5fa039b9631b42838374c1f9321979"
+      "sha256": "e3ef8f61de039a43674607771768685f163d92599c25230a13255304a08644e8"
     },
     {
       "bytes": 3103,
@@ -112,70 +112,70 @@
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-1.svg",
       "role": "derived",
-      "sha256": "c0c80c960d6a431652e27cff51c81634614248a85aa9e04175bd50c7990b554c"
+      "sha256": "46e2e68213db185ba646c7ec382d0686f13c94dd002eed6bc8429ff8a4426c3c"
     },
     {
       "bytes": 13664,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-2.svg",
       "role": "derived",
-      "sha256": "4d91025ed7dc893f253469b55bcaa5dd34a6bad7e2b1ac65c5240adbb9eb6c30"
+      "sha256": "4c4cd875a29078c69b221945942334c5b6378070ad869009bee22d771c8b4b39"
     },
     {
       "bytes": 15578,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-3.svg",
       "role": "derived",
-      "sha256": "e5e215ceb5c812703b7d7bc793e3fa377bbc7ad1f14fa612ba5de32e796c2407"
+      "sha256": "03b6d57aaf81cbb6896f5b45e3032f37df0c1453f069aea245f3836ce06d152a"
     },
     {
       "bytes": 16170,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-4.svg",
       "role": "derived",
-      "sha256": "f01100742892d2ff076926b8e056fc73266746594f98d9314f683f7fc731c583"
+      "sha256": "7be474fe29b38a5e9210371eef7c0f6484f23096bb2ec46cafd84ceef2e9925a"
     },
     {
       "bytes": 19878,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-5.svg",
       "role": "derived",
-      "sha256": "4dc14b5054d4d28debb4a6e81c1db2b2b218d125ad46c35d334a66bc3624e2d2"
+      "sha256": "c6ef8cac92fb9cc40740baf4e2b6c79e70edfe77d342b34291e64b4f49786221"
     },
     {
       "bytes": 9700,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-6.svg",
       "role": "derived",
-      "sha256": "bcaacd7eaace6572dd3b6f94fa65be875b0ae2bd04e70de4d5c2c573119b6eb6"
+      "sha256": "92c26a7f9c7e835eb56cc307ac64fc0dbf4108b35f982f74d1d27f8bf688ccc8"
     },
     {
-      "bytes": 10289,
+      "bytes": 10865,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/instructions.md",
       "role": "derived",
-      "sha256": "f84fd0878da60e1ddc527fe1fbbb5719683c358df4bd5a9bc1369e2d8286c53b"
+      "sha256": "b44d8a33a6ea434a1cff169b8e0a0a4cfdc4ff597d19ed9c7df45673643103d8"
     },
     {
-      "bytes": 8802,
+      "bytes": 9161,
       "licence": "CC-BY-SA-4.0",
       "path": "design-basis.md",
       "role": "derived",
-      "sha256": "3dec62a2e10797d7f924a670342e4c8e4e19dfc8c457428f405011131196b20a"
+      "sha256": "43fa61cfc11f9753182c62e86f63f2fc89fbdbb5af1df8c4255a7d1e8538453e"
     },
     {
       "bytes": 3643,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/cad/cleat-wall.scad",
       "role": "derived",
-      "sha256": "8fa795cbf58a94115c3be2c43f78b128f34db92e5648f67c8f9187b1b10d4083"
+      "sha256": "ffece0098bebaf805f64252c216df14b40062b080e08250d6a5f3b98f2090b3f"
     },
     {
       "bytes": 48569,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/cad/cleat-wall.stl",
       "role": "derived",
-      "sha256": "42749119cd91274a664112c29d3b3733993405eafefc8acb169f595b9fef1bca"
+      "sha256": "6eeb64dbe24fae0428dfa79473900ecfe305c678246f425f4a8c2c4fd8827c27"
     },
     {
       "bytes": 2208,
@@ -355,49 +355,49 @@
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/ST-001-general-arrangement.svg",
       "role": "derived",
-      "sha256": "b37957e30a15c92e85de55191a83dbc06a8d36c951fb820daf3815651ca65ce6"
+      "sha256": "8c6d64bfefb2351c837ceb57d18925adacf84ca150d985027f53c798234ea92b"
     },
     {
       "bytes": 17588,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/ST-002-parts.svg",
       "role": "derived",
-      "sha256": "1511c07047022badc98925e6e69d851714018b779e60656dbed6b4505ad11eed"
+      "sha256": "dcd739ecfc6ccc26ad7bb988d45e3a93144943c2d7629507d0c15a9b6accc4c9"
     },
     {
-      "bytes": 12419,
+      "bytes": 12884,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/ST-003-joints.svg",
       "role": "derived",
-      "sha256": "5265b83a574467492f1f25c6837ef5941b6d7cfed0ee6fe3ec16d8bb29f52868"
+      "sha256": "cc696ee18d4677d9a379850c811af143e4b686dc7bc76cfe6bb22cb842cc5ad7"
     },
     {
       "bytes": 10958,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/ST-004-cutting-plans.svg",
       "role": "derived",
-      "sha256": "b33d6c4f93c80b26c67bb553fe294e3370e6abe29d53549ad55d4e1072572875"
+      "sha256": "56792005300ca1bbbf05169116026e2abf330fcaa10f0f7dc056496a1c13cb16"
     },
     {
-      "bytes": 27437,
+      "bytes": 27600,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg",
       "role": "derived",
-      "sha256": "101cbd04a4c426f2a775bfeabb889978c87c26063c0a7fd00954c006bf1322f2"
+      "sha256": "c91a27ea169e33acca8c7ac591e065ade24f10766d1d3615561c44620232cbca"
     },
     {
       "bytes": 2368,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/nameplate.svg",
       "role": "derived",
-      "sha256": "c89dc89505e6d8891d6940f4a779808876824b88ebcef5528296d451f8d83562"
+      "sha256": "cfc0883dea1de51162780a76d3b08388fd53b6670c574e379562e7fc24f12128"
     },
     {
-      "bytes": 2233,
+      "bytes": 2355,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/parameters.json",
       "role": "source",
-      "sha256": "54904317a00690ec3515768b5d5c390ca7fb889d8b6f57a35d26adc2913b49a1"
+      "sha256": "ded51dbe510fb5766fb5b8f1db5b63489b977aae230288ffe53f48e7571e3c2d"
     },
     {
       "bytes": 752,
@@ -407,25 +407,25 @@
       "sha256": "3fe63663fb4bb81c5e028bf803bb78cb62bb552a0495db68230cfeb30784c14d"
     },
     {
-      "bytes": 23661,
+      "bytes": 26787,
       "licence": "GPL-3.0-or-later",
       "path": "engineering/calculations/calc.py",
       "role": "source",
-      "sha256": "0d85a7e0d0ef36c0a299c5878c9739ee96b74e76581dbd40d65d0f99bae90f38"
+      "sha256": "98321696fb73c10f7be26688bd1766459f480055936112c861b40db960e94ce1"
     },
     {
-      "bytes": 14007,
+      "bytes": 16673,
       "licence": "CC-BY-SA-4.0",
       "path": "engineering/calculations/results.json",
       "role": "derived",
-      "sha256": "98ccf07a110ab400d0423330b54eda440e6fee2f08c383ad13e317873d07ca19"
+      "sha256": "f355356e45d4845fa21ba993b005f97b5db2cf15c59171a26f7038835c252836"
     },
     {
-      "bytes": 10582,
+      "bytes": 12381,
       "licence": "CC-BY-SA-4.0",
       "path": "engineering/calculations/results.md",
       "role": "derived",
-      "sha256": "d1abb461ede00c464f27f79a94f1443ba97be5d4f821f9fad0a3f3137632e41b"
+      "sha256": "fd093fecba7f7471b5e46b7cdf7d8378682d98b6d781251aec28612444739a17"
     },
     {
       "bytes": 1506,
@@ -435,11 +435,11 @@
       "sha256": "d7281d1fb0aeb874fe6c88a56288a66d0ea17054dac3a8d84227a6d92bcaddaa"
     },
     {
-      "bytes": 3412,
+      "bytes": 3609,
       "licence": "CC-BY-SA-4.0",
       "path": "engineering/risk-assessment.md",
       "role": "source",
-      "sha256": "655329109e3b3517cb0d4c826ef8aba1f1631a2a1049f16f779784b37158719f"
+      "sha256": "20276b003583761122cfe2ab110660aca6bc936de6aee38fb34427ede2202279"
     },
     {
       "bytes": 420,
@@ -449,46 +449,46 @@
       "sha256": "286b4186ca8c181fd3a75469d9b7a0e2dbd7818406319088d331f0bc20abe7c3"
     },
     {
-      "bytes": 2781,
+      "bytes": 2604,
       "licence": "CERN-OHL-S-2.0",
       "path": "materials/bom.csv",
       "role": "derived",
-      "sha256": "11828dacf050fbf79ed6039b9c08154c8f086ad9ee4b042e50b465e38e25f1ea"
+      "sha256": "1d0ea8aa26a66d05ff46abd9a7bca4ae6be951616fa62ef4ab1943a901de73e7"
     },
     {
       "bytes": 1464,
       "licence": "CERN-OHL-S-2.0",
       "path": "materials/cut-list.csv",
       "role": "derived",
-      "sha256": "1879edec959f90ba01ff73cb3c05005b6fb51e0ea952c272b81bfa85c81a61ed"
+      "sha256": "e14264a999b3c408458043715be437883ec01f0f02ca4d3577e2beb9b0360396"
     },
     {
-      "bytes": 3024,
+      "bytes": 2810,
       "licence": "CERN-OHL-S-2.0",
       "path": "materials/prices.csv",
       "role": "source",
-      "sha256": "da7144e8a15a6951197de8c27758b840c7fb02447d780dac44572e4194c58bbc"
+      "sha256": "be5f94bad773495a7fdaa79d4840978f2e068b54862b2693ce7ca9d2083dfa96"
     },
     {
-      "bytes": 2908,
+      "bytes": 2575,
       "licence": "CERN-OHL-S-2.0",
       "path": "materials/procurement.md",
       "role": "source",
-      "sha256": "9b4947f653be0c318c5acede9833e24e7598ac04fb496564d6efc859f6626211"
+      "sha256": "948c0f679dad023568a0783f9b7d7bad8637702b6387cb1b7f18b626226896b5"
     },
     {
       "bytes": 1778,
       "licence": "CERN-OHL-S-2.0",
       "path": "materials/stock-plan.csv",
       "role": "derived",
-      "sha256": "e858563fd1888252106c2e40e57ec3c379af231ba28beb1f27bfaf5ed439ddbe"
+      "sha256": "5f10f6cba8c13cd9f985baa2fd76ff0b5ee5934bcfc17c29b38936ff5103a362"
     },
     {
-      "bytes": 1628,
+      "bytes": 1492,
       "licence": "CERN-OHL-S-2.0",
       "path": "materials/tools.csv",
       "role": "source",
-      "sha256": "4921199864267f5e098de0e0b5dcaf2209cb960da2d1061f96f12b72d8a82e59"
+      "sha256": "117eff53199f2add7bb23006a1f80c4a63e0140724dd1a2dd4089cbd80ad536a"
     },
     {
       "bytes": 936,
@@ -505,18 +505,18 @@
       "sha256": "70ee4bf24142a8f60e2607c030f67df6b04291bbadc17f1ff826ef7460c7c162"
     },
     {
-      "bytes": 2535,
+      "bytes": 2550,
       "licence": "CC-BY-SA-4.0",
       "path": "operation/operating-guide.md",
       "role": "derived",
-      "sha256": "6c6b2e8d74425703f14ef538cc0ced7c7842ffb09cd569c5d070e2d559cfacbc"
+      "sha256": "e191b3b450118e440f02fcdac83b06ff3105f416278fcf10f95ac73213c25cf9"
     },
     {
-      "bytes": 274968,
+      "bytes": 278430,
       "licence": "CC-BY-SA-4.0",
       "path": "pack.html",
       "role": "derived",
-      "sha256": "b1f55c7dfb77a4bb0ba43d1f361126130bb2d96d31f13aed22089695a762c033"
+      "sha256": "b36991ae9a8155d4b758c6b75d392a12e2163ad8fb92f799a8b1e8221a4584b7"
     },
     {
       "bytes": 1275,
@@ -533,32 +533,32 @@
       "sha256": "1a76a3789d359005fb038d17290be5c5ce9e5d1b770bb2c965391e7f06601c35"
     },
     {
-      "bytes": 104185,
+      "bytes": 106769,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "a81b995bf73b7cacdd031301fab0706129c32e8c4035381dea7e3105e91a61a4"
+      "sha256": "50bf8125399a1dc0f8b7c284ee80b96a35e01d24b6019278abfebff4532600f3"
     },
     {
-      "bytes": 20679,
+      "bytes": 20672,
       "licence": "GPL-3.0-or-later",
       "path": "tools/check.py",
       "role": "source",
-      "sha256": "172c66ef615bdafcc20a1d7d5ba88114fbce5d0182d880f9ecacd4ede6cd084a"
+      "sha256": "2ef5df572af5631a226722f8f4ab86902af973a5efe234869928e21a7ca63b67"
     },
     {
-      "bytes": 4519,
+      "bytes": 4652,
       "licence": "GPL-3.0-or-later",
       "path": "tools/review_request.py",
       "role": "source",
-      "sha256": "37c746caf155b8692877c4dae4e67d57b8a68cb9f4f75245c05508ce027ca273"
+      "sha256": "3cc6a00fca4b2ce07f01fc778e346569bee4c393b28fbbc6ed0467f60bc5ccf8"
     },
     {
-      "bytes": 3917,
+      "bytes": 3926,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/README.md.in",
       "role": "source",
-      "sha256": "0ecf9c5aef8d4eb87477d1c10f021108c25ab81e7134ae00d3ddcce8a9caa091"
+      "sha256": "ca98eecc9d6da9fa2883e9591d97f544696bcea6b382a66206b556103c3edcfc"
     },
     {
       "bytes": 3213,
@@ -568,32 +568,32 @@
       "sha256": "6483fce356abac8c5ed29c2b7c78a3df2dd30275df35bdf362cd78db21fa4073"
     },
     {
-      "bytes": 9299,
+      "bytes": 9709,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/design-basis.md.in",
       "role": "source",
-      "sha256": "a7c947570d097271337e97d73e4ae2b1c15c358ad33b71a03e5a64037b881d6f"
+      "sha256": "5c29538912cc92582bbcef51e16a342392214b214da1520d16acdc499b1aa32c"
     },
     {
-      "bytes": 8995,
+      "bytes": 9646,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/instructions.md.in",
       "role": "source",
-      "sha256": "507ba4cf8b7f1b2796af89257584ab7623f949554135e16b82222f564352de3b"
+      "sha256": "9de5a9ef2491d90769a59ff43b7a77bd116d2098454bdd5f53af03a6f966e093"
     },
     {
-      "bytes": 2664,
+      "bytes": 2667,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/operating-guide.md.in",
       "role": "source",
-      "sha256": "f972d25fc8af61604c67ff553c71d3be2db67240182a61f6c7c88ba49cdbd254"
+      "sha256": "42a425141d8118e43eb59981790fbb2342b470f5cc326e31b66fccc4b53e7427"
     },
     {
-      "bytes": 10959,
+      "bytes": 11427,
       "licence": "GPL-3.0-or-later",
       "path": "tools/test_pack.py",
       "role": "source",
-      "sha256": "487ea5b2219713672cf16f2e160580ab626c5c711f3e5fad78b0b437adc56097"
+      "sha256": "26d853c642d34477811c7a8debe4cfee57fe6bb990628611655e1d1ce0c0ea96"
     }
   ],
   "graph": {
@@ -616,10 +616,10 @@
     "software": "GPL-3.0-or-later",
     "vendored": "design/cad/gridfinity/: MIT (upstream LICENSE kept unchanged); threads.scad in it CC0-1.0"
   },
-  "parameters_sha256_12": "54904317a006",
+  "parameters_sha256_12": "ded51dbe510f",
   "revision": "A",
   "safety_constraints": [
-    "anchor the top rail to the wall at every frame before loading: the anchors stop the rack tipping",
+    "anchor the top rail to the wall studs before loading (a bracket at every stud behind the rail): the anchors stop the rack tipping",
     "hang Gridfinity shelves on any cleat row but the lowest; rated load per shelf on ST-005 and in operating-guide.md",
     "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
     "not a ladder: do not climb",
@@ -661,7 +661,7 @@
   ],
   "variant": {
     "bays": 3,
-    "cleat_length": 1200,
+    "cleat_length": 1300,
     "cleat_lowest": 900,
     "cleat_pitch": 200,
     "cleat_rows": 5,
@@ -679,6 +679,7 @@
     "slat_gap": 10,
     "slats_per_shelf": 5,
     "slot_width": 200,
+    "stud_spacing": 600,
     "timber_depth": 95,
     "timber_level_1": 95,
     "timber_level_2": 500,

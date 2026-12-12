@@ -32,7 +32,7 @@ FILES = [
     "design/cad/storage-rack.scad", "design/cad/cleat-wall.scad", "okh.yml", "../research/G-01-adopt-screen.md",
 ]
 FOCUS = [
-    "overturning: the empty, unanchored tipping check; the anchors (one per frame, 1000 N design each) only stop tipping, and the priced bracket and concrete screw publish no load values",
+    "overturning and the wall: the empty, unanchored tipping check; the anchors only stop tipping: brackets at every stud of a timber-frame wall (studs assumed 600 mm, 45 x 95, C18), 5 x 90 screws in withdrawal with eq. 8.38 extended below 6 mm, bracket prying not modelled, the rail as a cantilever to the nearest stud",
     "racking across the depth: shallow diagonal braces (about 19 and 22 degrees) in the shelf zone only, the lower front and middle posts as columns held by them, the notional force (300 N at the top shelf plus 1/200 of the vertical load) and the sway limit",
     "racking along the rack: two back panels fastened only along their vertical edges, and whether their uplift is carried as assumed",
     "the Gridfinity shelf: lean-out on the cleat with the load on the front row (no friction taken), screws into plywood edges at half capacity, 4 x 30 screws below 6d penetration, and the 0.5 kg per grid unit duty",

@@ -34,8 +34,9 @@ KCR = 0.67          # EN 1995-1-1 6.1.7, cracking factor for shear
 KC90 = 1.25         # EN 1995-1-1 6.1.5, continuous support, solid softwood
 CONT = 1.25         # interior support reaction of a continuous beam (two equal spans), used for all frames
 
-SCREW_D_EF = {"S5x45": 3.4, "S5x70": 3.4, "S6x100": 4.0, "S4x40": 2.8, "S4x30": 2.8}   # effective diameters, conservative
-SCREW_D = {"S5x45": 5.0, "S5x70": 5.0, "S6x100": 6.0, "S4x40": 4.0, "S4x30": 4.0}
+SCREW_D_EF = {"S5x45": 3.4, "S5x70": 3.4, "S6x100": 4.0, "S4x40": 2.8, "S4x30": 2.8, "S5x90": 3.4}   # effective diameters, conservative
+SCREW_D = {"S5x45": 5.0, "S5x70": 5.0, "S6x100": 6.0, "S4x40": 4.0, "S4x30": 4.0, "S5x90": 5.0}
+STUD_RHO_K = 320.0  # existing wall studs taken as C18 (EN 338), lower than the rack's C24: their grade is not known
 EDGE_FACTOR = 0.5   # screws into the edge of plywood: half the face value (judgement; EN 1995-1-1 gives no rule)
 K_SER_DIV = 23.0    # EN 1995-1-1 Table 7.1, screws in predrilled holes: K_ser = rho_m^1.5 d / 23
 SCREW_FU = 500.0
@@ -52,12 +53,12 @@ ASSUMPTIONS = [
     "Along the rack, the horizontal force and the initial inclination of all vertical loads (EN 1995-1-1 5.4.4, 1/200) go to the two back panels; each panel's screws carry its share as a horizontal force and as the vertical couple between the panel's two screw lines.",
     "Across the rack, each frame carries its own horizontal force without the wall: the design force on one frame is 1.5 x the 300 N pull at the top shelf plus 1/200 of the frame's design vertical load (EN 1995-1-1 5.4.4). The two braces make the shelf zone above the lower shelf a rigid truss. Below it, the front and middle posts act as columns pinned at the floor and held rigidly at the lower brace (the rungs there add no stiffness), with second-order amplification from the frame's vertical load and E_0,05. The rear post hangs between the top and bottom rungs and takes no horizontal load. Brace and post forces at the eccentric brace ends are small and are not added to the post check.",
     "Sway: the lower posts bending (E_0,mean) plus the slip of the brace screws (K_ser, EN 1995-1-1 Table 7.1) in both braces; limit: height / 300.",
-    "The wall anchors only stop the rack tipping. Each is checked, conservatively, for the frame's design horizontal force with no credit for self-weight. Its capacity in the wall is a site requirement (anchor_design_capacity_N): the bracket and the concrete screws chosen have no published load values (procurement.md).",
-    "Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 2.8 mm (4 mm screws), 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's. Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only.",
+    "The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. A bracket sits at every stud behind the top rail; each is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight), its two 5 x 90 screws in withdrawal in the stud (EN 1995-1-1 8.7.2) and its two 5 x 45 screws in shear in the rail (8.2.3, thin steel plate). Prying of the bracket leg is not modelled. The top rail carries a frame's force to the nearest stud as a cantilever of one stud spacing (conservative).",
+    "Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 2.8 mm (4 mm screws), 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's. Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only; eq. (8.38) is given for d >= 6 mm and is applied to the 4 and 5 mm screws as an estimate in place of the maker's declared value (EN 14592).",
     "Screws into the edge of 18 mm plywood (Gridfinity shelf): EN 1995-1-1 gives no rule; half the face capacity is used, as judgement. The 4 x 30 screws of the hanging cleat reach 12 mm into the shelf back, less than the 6 d of EN 1995-1-1 8.7.2: their withdrawal value is also halved.",
     "Gridfinity shelf load: %s kg per grid unit, from full bins of steel screws. A 1 x 1 bin 6 units tall holds about 39 x 39 x 35 mm; steel screws pile at about 4 g/cm3 (half the density of steel), so about 0.2 kg; a bin 12 units tall about 0.45 kg. Long-term." ,
     "Gridfinity shelf on the cleat: the weight hangs on the 45 degree bevel, which can only push the shelf top towards the wall (no friction credited); the bottom of the shelf back bears on the cleat below. The shelf leans out if its load acts farther from the top contact than the height between the contacts: the check takes all the load on the front row of bins, with the tipping factor.",
-    "Wall cleats: the bevel pushes each cleat down and towards the wall, so its concrete screws carry shear only, checked for bearing in the plywood; their capacity in the wall is a site requirement with the anchors'.",
+    "Wall cleats: the bevel pushes each cleat down and towards the wall, so its 5 x 90 screws into the studs carry shear only (Johansen, plywood 18 mm on C18, lining not counted). Between studs a cleat bends both down and towards the wall (45 degree bevel, no friction), under the larger of the line load and one loaded shelf at mid-span; its section is taken as the short face by the plywood thickness. Set-out of the wall screws: 4 d from the stud edges (EN 1995-1-1 Table 8.6, axial) and 7 d above the cleat's loaded edge, 3 d below its top (8.3.1.3).",
     "Stability: the empty, unanchored rack on a level floor tips forward about the front faces of the front posts. Stored goods all sit behind that line, so loading the rack only makes it more stable; the empty rack is the worst case. Self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2).",
 ]
 
@@ -82,22 +83,32 @@ def johansen_single_shear(t1, t2, d, fh, my):
     return modes[mode], mode
 
 
-def shear_capacity(item, t1, t2, kmod):
+def shear_capacity(item, t1, t2, kmod, rho_k=C24["rho_k"]):
     d = SCREW_D_EF[item]
-    fh = 0.082 * (1 - 0.01 * d) * C24["rho_k"]          # predrilled
+    fh = 0.082 * (1 - 0.01 * d) * rho_k          # predrilled
     my = 0.3 * SCREW_FU * d ** 2.6
     fvrk, mode = johansen_single_shear(t1, t2, d, fh, my)
     return {"FvRk": fvrk, "mode": mode, "FvRd": kmod * fvrk / GAMMA_M["connection"], "t1": t1, "t2": t2,
             "kmod": kmod}
 
 
-def withdrawal_capacity(item, lef, kmod):
+def withdrawal_capacity(item, lef, kmod, rho_k=C24["rho_k"]):
     """EN 1995-1-1 eq. (8.38)-(8.40), screw axis at 90 degrees to the grain."""
     d = SCREW_D[item]
-    fax = 0.52 * d ** -0.5 * lef ** -0.1 * C24["rho_k"] ** 0.8
+    fax = 0.52 * d ** -0.5 * lef ** -0.1 * rho_k ** 0.8
     kd = min(d / 8.0, 1.0)
     rk = fax * d * lef * kd
     return {"FaxRk": rk, "FaxRd": kmod * rk / GAMMA_M["connection"], "lef": lef}
+
+
+def thin_plate_shear(item, t2, kmod, rho_k=C24["rho_k"]):
+    """EN 1995-1-1 eq. (8.9), thin steel plate (t <= 0.5 d), single shear, no rope effect."""
+    d = SCREW_D_EF[item]
+    fh = 0.082 * (1 - 0.01 * d) * rho_k
+    my = 0.3 * SCREW_FU * d ** 2.6
+    ra, rb = 0.4 * fh * t2 * d, 1.15 * math.sqrt(2 * my * fh * d)
+    rk = min(ra, rb)
+    return {"FvRk": rk, "mode": "thin plate a" if ra <= rb else "thin plate b", "FvRd": kmod * rk / GAMMA_M["connection"], "kmod": kmod}
 
 
 def check(cid, title, action, resistance, unit, notes=""):
@@ -207,17 +218,11 @@ def run(geo):
     f_h = Vp / 2 / n_e
     C.append(check("PANEL-SCREWS", "Back panel to posts: couple and shear on %d screws 5 x 45 per edge" % n_e,
                    math.hypot(f_v, f_h), ps["FvRd"], "N"))
-    n_a = geo["n_anchors"]
-    Fa = Hd / n_a
-    C.append(check("ANCHOR", "Wall anchor: force across the rack per anchor (%d anchors) against the required anchor capacity" % n_a,
-                   Fa, d["anchor_design_capacity_N"], "N"))
+    res["predictions"]["design_horizontal_force_N"] = Hd
     rw = withdrawal_capacity("S6x100", geo["rail_screw_t2"], KMOD["short"])
     rv = shear_capacity("S6x100", t, geo["rail_screw_t2"], KMOD["short"])
     res["screws"]["S6x100 rear rail to post"] = dict(rv, **rw)
     n_rl = geo["rail_screws_per_post"]
-    C.append(check("RAIL-SCREWS", "Top rail to rear post: the anchor force in withdrawal on %d screws 6 x 100" % n_rl,
-                   Fa / n_rl, rw["FaxRd"], "N"))
-    res["predictions"]["design_horizontal_force_N"] = Hd
 
     # ---- racking across the depth: one frame, without the wall
     n_f = geo["n_frames"]
@@ -274,6 +279,24 @@ def run(geo):
         C.append(check("RACK-JOINTS", "Racking across, frame without braces: largest rung joint moment on 4 screws 5 x 70",
                        F_j, rb["FvRd"], "N", "joint moment %.0f Nm" % (M_j / 1000)))
 
+    # ---- wall anchors into the studs (timber-frame wall); each bracket and each rear post takes one frame's force
+    st_ = geo["stud"]
+    C.append(check("RAIL-SCREWS", "Top rail to rear post: one frame's horizontal force in withdrawal on %d screws 6 x 100" % n_rl,
+                   H_r / n_rl, rw["FaxRd"], "N"))
+    W_rw = h * t ** 2 / 6
+    C.append(check("RAIL-BEND", "Top rail between a rear post and a stud bracket: one frame's force on a cantilever of one stud spacing",
+                   H_r * st_["spacing"] / W_rw, fmd(KMOD["short"], t), "N/mm2", "%.0f N, %.0f mm" % (H_r, st_["spacing"])))
+    aw = withdrawal_capacity("S5x90", st_["pen_bracket"], KMOD["short"], STUD_RHO_K)
+    res["screws"]["S5x90 bracket to stud"] = aw
+    C.append(check("ANCHOR-STUD", "Wall anchor: one frame's force in withdrawal on the bracket's 2 screws 5 x 90 in a stud",
+                   H_r / 2, aw["FaxRd"], "N", "%.0f mm into the stud past a %.0f mm lining" % (st_["pen_bracket"], st_["lining"])))
+    ar = thin_plate_shear("S5x45", 45 - st_["bracket_t"], KMOD["short"])
+    res["screws"]["S5x45 bracket to rail (thin plate)"] = ar
+    C.append(check("ANCHOR-RAIL", "Wall anchor: one frame's force in shear on the bracket's 2 screws 5 x 45 in the rail",
+                   H_r / 2, ar["FvRd"], "N"))
+    C.append(check("SETOUT-STUD", "Wall screws: edge distance in the stud, 4 d (EN 1995-1-1 Table 8.6)",
+                   4 * SCREW_D["S5x90"], st_["width"] / 2, "mm"))
+
     # ---- stability of the empty, unanchored rack
     sf = d["tipping_safety_factor"]
     Htop = geo["top_z"]
@@ -325,12 +348,21 @@ def run(geo):
     res["screws"]["S4x30 hanging cleat to back"] = dict(hs, **hw)
     C.append(check("GF-HANG-SCREWS", "Gridfinity shelf: hanging cleat to back, shear and pull-off on %d screws 4 x 30 (interaction)" % w["n_hang"],
                    (F_sh / hs["FvRd"]) ** 2 + (F_pull / (EDGE_FACTOR * hw["FaxRd"])) ** 2, 1.0, "-"))
-    q_c = d["cleat_load_kg_per_m"] * G * w["Lc"] / 1000.0
-    f_hp = 0.11 * (1 - 0.01 * 7.5) * C24["rho_k"]
-    R_ws = KMOD["long"] * f_hp * tp * 7.5 / GAMMA_M["connection"]
-    C.append(check("WALL-CLEAT-SCREWS", "Wall cleat: %s kg/m on %d concrete screws, bearing in the plywood" % (
-        d["cleat_load_kg_per_m"], w["n_ws"]), GAMMA_Q * q_c / w["n_ws"], R_ws, "N",
-        "the screws' capacity in the wall is a site requirement"))
+    st_ = geo["stud"]
+    q_m = d["cleat_load_kg_per_m"] * G / 1000.0                   # N/mm
+    q_c = q_m * w["Lc"]
+    cs = shear_capacity("S5x90", tp, st_["pen_cleat"], KMOD["long"], STUD_RHO_K)
+    res["screws"]["S5x90 cleat to stud"] = cs
+    C.append(check("WALL-CLEAT-SCREWS", "Wall cleat: %s kg/m on %d screws 5 x 90 into the studs, shear" % (
+        d["cleat_load_kg_per_m"], w["n_ws"]), GAMMA_Q * q_c / w["n_ws"], cs["FvRd"], "N", "mode %s" % cs["mode"]))
+    s_ = st_["spacing"]
+    M_cl = GAMMA_Q * max(q_m * s_ ** 2 / 8, W_tot * s_ / 4)
+    hc = w["cl_short"]
+    C.append(check("CLEAT-SPAN", "Wall cleat between studs: bending down and towards the wall together",
+                   M_cl / (tp * hc ** 2 / 6) + M_cl / (hc * tp ** 2 / 6), fmd_ply, "N/mm2",
+                   "span %.0f mm" % s_))
+    C.append(check("SETOUT-CLEAT", "Wall cleat: screw 7 d above the loaded edge and 3 d below the top of the wall face (8.3.1.3)",
+                   10 * SCREW_D["S5x90"], hc, "mm"))
     res["predictions"]["gf_shelf_load_kg"] = W_gf / G
     res["assumptions"] = [a % d["gf_load_kg_per_unit"] if "%s kg per grid unit" in a else a for a in ASSUMPTIONS]
 

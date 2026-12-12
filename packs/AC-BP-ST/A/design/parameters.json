@@ -18,13 +18,14 @@
     "timber_thickness": 45,
     "timber_depth": 95,
     "ply_thickness": 18,
-    "cleat_length": 1200,
+    "cleat_length": 1300,
     "cleat_rows": 5,
     "cleat_pitch": 200,
     "cleat_lowest": 900,
     "gf_units_x": 6,
     "gf_units_y": 3,
-    "gf_shelves": 4
+    "gf_shelves": 4,
+    "stud_spacing": 600
   },
   "limits": {
     "length": [2400, 3577],
@@ -43,7 +44,8 @@
     "cleat_lowest": [300, 1500],
     "gf_units_x": [2, 12],
     "gf_units_y": [1, 4],
-    "gf_shelves": [1, 12]
+    "gf_shelves": [1, 12],
+    "stud_spacing": [300, 625]
   },
   "rules": {
     "max_frame_spacing": 1200,
@@ -72,7 +74,11 @@
     "counterbore_slat": [10, 10],
     "pilot_hole_4mm_screw": 2.5,
     "ply_edge_screw_spacing_max": 120,
-    "wall_screw_spacing_max": 400
+    "stud_width": 45,
+    "stud_depth_min": 95,
+    "wall_lining_max": 12,
+    "bracket_thickness": 2.5,
+    "cleat_end_beyond_stud": 50
   },
   "duty": {
     "shelf_load_kg_per_bay": 150,
@@ -81,7 +87,6 @@
     "point_load_kg": 50,
     "horizontal_force_N": 300,
     "initial_inclination": 0.005,
-    "anchor_design_capacity_N": 1000,
     "tipping_safety_factor": 1.5,
     "service_class": 2,
     "gf_load_kg_per_unit": 0.5,

@@ -137,6 +137,17 @@ def test_vendored_gridfinity_files_keep_licence_and_hashes():
     assert {"manifest.hashes", "manifest.files_present"} <= f, f
 
 
+def test_stud_spacing_change_propagates():
+    p = copy()
+    set_param(p, "controlled", "stud_spacing", 400)
+    assert build(p).returncode == 0
+    with open(os.path.join(p, "materials", "bom.csv"), encoding="utf-8") as f:
+        b = {r["item"]: r for r in csv.DictReader(f)}
+    # 5 rows x 4 studs a cleat + 9 brackets x 2
+    assert b["S5x90"]["qty_required"] == "38" and b["WALLFIX"]["qty_required"] == "9", (b["S5x90"], b["WALLFIX"])
+    assert not failed(p)
+
+
 def test_unknown_price_is_shown_as_unknown_not_zero():
     p = copy()
     edit(p, "materials/prices.csv", lambda s: s.replace(",14.00,", ",,"))

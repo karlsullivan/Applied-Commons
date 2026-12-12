@@ -19,12 +19,15 @@ Self-weight 240.5 kg. Duty: 150 kg on each shelf in each bay; 200 kg on each tim
 | REAR-POST | Rear post: sheets leaning on one post, between the bottom and top rungs | 0.87 | 14.16 | N/mm2 | 0.06 | pass | lean force 193 N |
 | PANEL-SHEAR | Back panel: shear along the rack (rolling shear value, conservative) | 0.02 | 1.75 | N/mm2 | 0.01 | pass |  |
 | PANEL-SCREWS | Back panel to posts: couple and shear on 11 screws 5 x 45 per edge | 50.39 | 531.48 | N | 0.09 | pass |  |
-| ANCHOR | Wall anchor: force across the rack per anchor (4 anchors) against the required anchor capacity | 154.63 | 1000.00 | N | 0.15 | pass |  |
-| RAIL-SCREWS | Top rail to rear post: the anchor force in withdrawal on 2 screws 6 x 100 | 77.32 | 2642.53 | N | 0.03 | pass |  |
 | RACK-POST | Racking across: lower front or middle post, compression with bending (interaction) | 0.52 | 1.00 | - | 0.52 | pass | H 516 N on one frame; posts held at 1038 mm; amplification 1.11; M 297 Nm; N 6410 N |
 | RACK-BRACE | Racking across: brace in compression, buckling out of the frame | 0.13 | 11.93 | N/mm2 | 0.01 | pass | brace force 544 N at 19 degrees, length 619 mm |
 | RACK-BRACE-SCREWS | Racking across: brace end, 2 screws 5 x 70 | 272.00 | 657.13 | N | 0.41 | pass | mode f |
 | RACK-SWAY | Racking across: sway at the top of one frame under 344 N (limit height/300) | 2.23 | 6.48 | mm | 0.34 | pass |  |
+| RAIL-SCREWS | Top rail to rear post: one frame's horizontal force in withdrawal on 2 screws 6 x 100 | 257.86 | 2642.53 | N | 0.10 | pass |  |
+| RAIL-BEND | Top rail between a rear post and a stud bracket: one frame's force on a cantilever of one stud spacing | 9.65 | 21.14 | N/mm2 | 0.46 | pass | 516 N, 600 mm |
+| ANCHOR-STUD | Wall anchor: one frame's force in withdrawal on the bracket's 2 screws 5 x 90 in a stud | 257.86 | 2488.51 | N | 0.10 | pass | 76 mm into the stud past a 12 mm lining |
+| ANCHOR-RAIL | Wall anchor: one frame's force in shear on the bracket's 2 screws 5 x 45 in the rail | 257.86 | 657.13 | N | 0.39 | pass |  |
+| SETOUT-STUD | Wall screws: edge distance in the stud, 4 d (EN 1995-1-1 Table 8.6) | 20.00 | 22.50 | mm | 0.89 | pass |  |
 | TIP-FRONT | Stability: empty, unanchored rack pulled forward at the top shelf, factor 1.5 | 450.00 | 613.68 | N | 0.73 | pass |  |
 | TIP-ALONG | Stability: empty, unanchored rack pushed along at the top shelf, factor 1.5 | 450.00 | 2083.74 | N | 0.22 | pass |  |
 | GF-BASE | Gridfinity shelf: base spanning between the cheeks under the bins | 0.68 | 19.89 | N/mm2 | 0.03 | pass | 9.0 kg of bins |
@@ -32,7 +35,9 @@ Self-weight 240.5 kg. Duty: 150 kg on each shelf in each bay; 200 kg on each tim
 | GF-BACK-SCREWS | Gridfinity shelf: cheek to back, shear and moment on 3 screws 4 x 40 in the back's edge | 37.25 | 159.65 | N | 0.23 | pass |  |
 | GF-LEAN | Gridfinity shelf: leaning out off the cleat, all load on the front row, factor 1.5 | 0.92 | 1.00 | - | 0.92 | pass | load 132 mm from the top contact, contacts 216 mm apart |
 | GF-HANG-SCREWS | Gridfinity shelf: hanging cleat to back, shear and pull-off on 4 screws 4 x 30 (interaction) | 0.06 | 1.00 | - | 0.06 | pass |  |
-| WALL-CLEAT-SCREWS | Wall cleat: 40 kg/m on 4 concrete screws, bearing in the plywood | 176.58 | 2459.32 | N | 0.07 | pass | the screws' capacity in the wall is a site requirement |
+| WALL-CLEAT-SCREWS | Wall cleat: 40 kg/m on 3 screws 5 x 90 into the studs, shear | 255.06 | 386.56 | N | 0.66 | pass | mode d |
+| CLEAT-SPAN | Wall cleat between studs: bending down and towards the wall together | 13.56 | 19.89 | N/mm2 | 0.68 | pass | span 600 mm |
+| SETOUT-CLEAT | Wall cleat: screw 7 d above the loaded edge and 3 d below the top of the wall face (8.3.1.3) | 50.00 | 53.00 | mm | 0.94 | pass |  |
 
 ## Stability
 
@@ -51,12 +56,15 @@ The empty, unanchored rack tips forward at 614 N pulled at the top shelf, and al
 
 ## Screw capacities
 
-- S4x30 hanging cleat to back: F_v,Rk 483 N (mode c), F_v,Rd 260 N (k_mod 0.7); withdrawal 12 mm, F_ax,Rd 284 N
+- S4x30 hanging cleat to back: F_v,Rk 483 N (mode c), F_v,Rd 260 N (k_mod 0.7) withdrawal 12 mm, F_ax,Rd 284 N
 - S4x40 into a plywood edge (before the edge factor): F_v,Rk 593 N (mode d), F_v,Rd 319 N (k_mod 0.7)
 - S5x45 back panel to post: F_v,Rk 768 N (mode d), F_v,Rd 531 N (k_mod 0.9)
+- S5x45 bracket to rail (thin plate): F_v,Rk 949 N (mode thin plate b), F_v,Rd 657 N (k_mod 0.9)
 - S5x70 brace to post, short-term: F_v,Rk 949 N (mode f), F_v,Rd 657 N (k_mod 0.9)
 - S5x70 rung to post: F_v,Rk 949 N (mode f), F_v,Rd 511 N (k_mod 0.7)
-- S6x100 rear rail to post: F_v,Rk 1268 N (mode f), F_v,Rd 878 N (k_mod 0.9); withdrawal 55 mm, F_ax,Rd 2643 N
+- S5x90 bracket to stud: withdrawal 76 mm, F_ax,Rd 2489 N
+- S5x90 cleat to stud: F_v,Rk 718 N (mode d), F_v,Rd 387 N (k_mod 0.7)
+- S6x100 rear rail to post: F_v,Rk 1268 N (mode f), F_v,Rd 878 N (k_mod 0.9) withdrawal 55 mm, F_ax,Rd 2643 N
 
 ## Assumptions
 
@@ -71,12 +79,12 @@ The empty, unanchored rack tips forward at 614 N pulled at the top shelf, and al
 - Along the rack, the horizontal force and the initial inclination of all vertical loads (EN 1995-1-1 5.4.4, 1/200) go to the two back panels; each panel's screws carry its share as a horizontal force and as the vertical couple between the panel's two screw lines.
 - Across the rack, each frame carries its own horizontal force without the wall: the design force on one frame is 1.5 x the 300 N pull at the top shelf plus 1/200 of the frame's design vertical load (EN 1995-1-1 5.4.4). The two braces make the shelf zone above the lower shelf a rigid truss. Below it, the front and middle posts act as columns pinned at the floor and held rigidly at the lower brace (the rungs there add no stiffness), with second-order amplification from the frame's vertical load and E_0,05. The rear post hangs between the top and bottom rungs and takes no horizontal load. Brace and post forces at the eccentric brace ends are small and are not added to the post check.
 - Sway: the lower posts bending (E_0,mean) plus the slip of the brace screws (K_ser, EN 1995-1-1 Table 7.1) in both braces; limit: height / 300.
-- The wall anchors only stop the rack tipping. Each is checked, conservatively, for the frame's design horizontal force with no credit for self-weight. Its capacity in the wall is a site requirement (anchor_design_capacity_N): the bracket and the concrete screws chosen have no published load values (procurement.md).
-- Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 2.8 mm (4 mm screws), 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's. Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only.
+- The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. A bracket sits at every stud behind the top rail; each is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight), its two 5 x 90 screws in withdrawal in the stud (EN 1995-1-1 8.7.2) and its two 5 x 45 screws in shear in the rail (8.2.3, thin steel plate). Prying of the bracket leg is not modelled. The top rail carries a frame's force to the nearest stud as a cantilever of one stud spacing (conservative).
+- Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 2.8 mm (4 mm screws), 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's. Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only; eq. (8.38) is given for d >= 6 mm and is applied to the 4 and 5 mm screws as an estimate in place of the maker's declared value (EN 14592).
 - Screws into the edge of 18 mm plywood (Gridfinity shelf): EN 1995-1-1 gives no rule; half the face capacity is used, as judgement. The 4 x 30 screws of the hanging cleat reach 12 mm into the shelf back, less than the 6 d of EN 1995-1-1 8.7.2: their withdrawal value is also halved.
 - Gridfinity shelf load: 0.5 kg per grid unit, from full bins of steel screws. A 1 x 1 bin 6 units tall holds about 39 x 39 x 35 mm; steel screws pile at about 4 g/cm3 (half the density of steel), so about 0.2 kg; a bin 12 units tall about 0.45 kg. Long-term.
 - Gridfinity shelf on the cleat: the weight hangs on the 45 degree bevel, which can only push the shelf top towards the wall (no friction credited); the bottom of the shelf back bears on the cleat below. The shelf leans out if its load acts farther from the top contact than the height between the contacts: the check takes all the load on the front row of bins, with the tipping factor.
-- Wall cleats: the bevel pushes each cleat down and towards the wall, so its concrete screws carry shear only, checked for bearing in the plywood; their capacity in the wall is a site requirement with the anchors'.
+- Wall cleats: the bevel pushes each cleat down and towards the wall, so its 5 x 90 screws into the studs carry shear only (Johansen, plywood 18 mm on C18, lining not counted). Between studs a cleat bends both down and towards the wall (45 degree bevel, no friction), under the larger of the line load and one loaded shelf at mid-span; its section is taken as the short face by the plywood thickness. Set-out of the wall screws: 4 d from the stud edges (EN 1995-1-1 Table 8.6, axial) and 7 d above the cleat's loaded edge, 3 d below its top (8.3.1.3).
 - Stability: the empty, unanchored rack on a level floor tips forward about the front faces of the front posts. Stored goods all sit behind that line, so loading the rack only makes it more stable; the empty rack is the worst case. Self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2).
 
 ## Result
