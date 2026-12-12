@@ -45,7 +45,7 @@ The steps make one sawhorse; make the second the same way. Time: an estimate, no
    [figure step-5]
 9. **Fit the web.** With the sawhorse still on its side, lay the web against the side of the beam and the stretcher, its top edge 50 mm below the top of the beam and its bottom edge flush with the bottom of the stretcher, centred between the cleats. Drive two rows of 4 screws 5 x 45 through the web, one row into the beam and one into the stretcher.
    [figure step-6]
-10. **Finish.** Stand the sawhorse up. Round over exposed edges and sand off splinters. Write on the beam: "No steel in the top 45 mm: set the saw to cut no deeper."
+10. **Finish.** Stand the sawhorse up. Round over exposed edges and sand off splinters. Write on the beam: "No steel in the top 45 mm: set the saw to cut no deeper." Print design/drawings/nameplate.svg at full size (100 x 60 mm) on weatherproof label stock, fill in maker and build date, and fix it to the outside of an end frame's gusset.
 11. **Make the second sawhorse**, then commission both: commissioning/acceptance-tests.md.
 
 ## Inspection points

@@ -184,6 +184,14 @@ def test_a_deeper_cleat_counterbore_is_refused():
     assert proc.returncode != 0 and "steel comes within" in proc.stdout + proc.stderr
 
 
+def test_an_open_step_solid_fails():
+    """A STEP shell with a face missing is not a solid."""
+    p = copy()
+    edit(p, "design/cad/sawhorse.step",
+         lambda s: re.sub(r"(CLOSED_SHELL\('',\()#\d+,", r"\1", s, count=1))
+    assert "docs_standard.step_okh_nameplate" in failed(p)
+
+
 def test_private_terms_are_caught():
     p = copy()
     edit(p, "CHANGELOG.md", lambda s: s + "\nBuilt at Secretfarm.\n")

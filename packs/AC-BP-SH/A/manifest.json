@@ -17,7 +17,8 @@
     "cad": [
       "design/cad/sawhorse.scad",
       "design/cad/sawhorse.stl",
-      "design/cad/plywood-parts.dxf"
+      "design/cad/plywood-parts.dxf",
+      "design/cad/sawhorse.step"
     ],
     "calculations": [
       "engineering/calculations/calc.py",
@@ -33,15 +34,19 @@
       "design/drawings/SH-001-general-arrangement.svg",
       "design/drawings/SH-002-parts.svg",
       "design/drawings/SH-003-joints.svg",
-      "design/drawings/SH-004-cutting-plans.svg"
+      "design/drawings/SH-004-cutting-plans.svg",
+      "design/drawings/nameplate.svg"
     ],
     "economics": "economics/productive-economics.md",
     "instructions": "construction/instructions.md",
+    "nameplate": "design/drawings/nameplate.svg",
     "offline": "pack.html",
+    "okh": "okh.yml",
     "operation": [
       "operation/operating-guide.md",
       "operation/maintenance.md"
     ],
+    "printable_pdf": "produced at release (ac-build-pack-docs); none for a draft",
     "procurement": "materials/procurement.md",
     "review": "engineering/review.md",
     "risk_assessment": "engineering/risk-assessment.md",
@@ -139,11 +144,11 @@
       "sha256": "32e6c37470c09d59d9b498de2cf0bc8defd8ca69b486d293d50a4f7542456e9d"
     },
     {
-      "bytes": 5912,
+      "bytes": 6086,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/instructions.md",
       "role": "derived",
-      "sha256": "28be9c1a2b15e27c2b6d378768f32593078c17d81fa1fdc8151e62ee23795d0b"
+      "sha256": "5d9b104cc5b4cc337e0fa20f0797553c03ac112ffdf6f48516d696a159178937"
     },
     {
       "bytes": 4469,
@@ -165,6 +170,13 @@
       "path": "design/cad/sawhorse.scad",
       "role": "derived",
       "sha256": "c8e6f827856a3ba2d26ef346f30547b8f6110cfc76777736591bec505b1114bd"
+    },
+    {
+      "bytes": 80253,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/sawhorse.step",
+      "role": "derived",
+      "sha256": "4b11a6b564a3df4353201b3b6adc75c082b0b61de4cf21777ec560c16e8ca93c"
     },
     {
       "bytes": 23391,
@@ -200,6 +212,13 @@
       "path": "design/drawings/SH-004-cutting-plans.svg",
       "role": "derived",
       "sha256": "9c393d80d957211420a4ca27a64343f31ec746ada3f8c7c6d92ec4e730e0fcda"
+    },
+    {
+      "bytes": 10940,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/nameplate.svg",
+      "role": "derived",
+      "sha256": "b50b4cb88a7c16be8a0393862ad67229f477c9ca3d556816ca2dd86f89d44235"
     },
     {
       "bytes": 1213,
@@ -300,6 +319,13 @@
       "sha256": "a6c1e728c90ddc616b1aaaf996aa5ebed17b360664006e8bf26a2e98f105c32f"
     },
     {
+      "bytes": 1286,
+      "licence": "CC-BY-SA-4.0",
+      "path": "okh.yml",
+      "role": "derived",
+      "sha256": "62988e693cbef4dae6384ee3f991ffc9451c993ad48306a1c4ce50525dcdc6e0"
+    },
+    {
       "bytes": 1220,
       "licence": "CC-BY-SA-4.0",
       "path": "operation/maintenance.md",
@@ -314,11 +340,11 @@
       "sha256": "b87dbe6eaa715c00ec11325d1ee1981b886f2d8eec1c09386116f5ca6f3d954a"
     },
     {
-      "bytes": 114695,
+      "bytes": 125880,
       "licence": "CC-BY-SA-4.0",
       "path": "pack.html",
       "role": "derived",
-      "sha256": "1b007dcba1959370f1075e13deaa56837537302ebfa64440b8436c4f663d35c3"
+      "sha256": "ad54e1015370c53f4490d9781ea4957ea5b693ef59c767ffe0ad92e6d44124b2"
     },
     {
       "bytes": 1027,
@@ -335,18 +361,25 @@
       "sha256": "7fa570ea14f272c4ae118d299c5be430a366c8ac0b58133a62dd8ca9094d16b5"
     },
     {
-      "bytes": 69643,
+      "bytes": 73637,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "d61b2227cb010c66159c56268cf2693ace114aa432510c96033a45ae1d1e709b"
+      "sha256": "ec182d1d59f7f106f110a139ce09c71d9ef0770b027ab301c33c888d715ef37b"
     },
     {
-      "bytes": 16677,
+      "bytes": 18751,
       "licence": "GPL-3.0-or-later",
       "path": "tools/check.py",
       "role": "source",
-      "sha256": "21b27842b7576bd89f785658dbf6ffe1e033c043272e7b2d2e032f0805fd96c3"
+      "sha256": "82e2dd8cfa2295847c5063abaa427f4de51b30e131e9063cc71083c0ae8d4ba3"
+    },
+    {
+      "bytes": 13232,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/packdocs.py",
+      "role": "source",
+      "sha256": "ae14b94deaac16d7c7a0ed97fa11307c127e0cb04525e5cd70f17979a6abff67"
     },
     {
       "bytes": 3584,
@@ -377,11 +410,11 @@
       "sha256": "38e9f2e97449af1a739a807a45659352a23637d9ae23983d861ba93e8be62045"
     },
     {
-      "bytes": 5418,
+      "bytes": 5592,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/instructions.md.in",
       "role": "source",
-      "sha256": "2472390b1ed8f1db58f5e08938764e4b24a4ae80bb126a418205826354f292e2"
+      "sha256": "6ee40717d615946e4f1602fecd3a198a145bc356ca7050a9f4e7741ed8d5b454"
     },
     {
       "bytes": 1330,
@@ -391,11 +424,11 @@
       "sha256": "4c5ef31c3321389b33c729eb5f34e5696e06ac0c87077eb219f0a2e0a3538b2d"
     },
     {
-      "bytes": 6643,
+      "bytes": 6932,
       "licence": "GPL-3.0-or-later",
       "path": "tools/test_pack.py",
       "role": "source",
-      "sha256": "4715864dfb642c9269ac08d8e089d0c5a39f8e8335bc07d88107156ddcb2e060"
+      "sha256": "4c1045ed47e40e7a049b512fc1911cd2e79305fd87b1449fd551810ba0a07c92"
     }
   ],
   "graph": {
@@ -426,6 +459,9 @@
     "see": "sources/selection.md",
     "upstream_revision": null
   },
+  "standards": [
+    "ac-build-pack-docs"
+  ],
   "status": {
     "blockers": [
       "no independent review recorded (engineering/review.md)",

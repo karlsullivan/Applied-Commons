@@ -317,6 +317,42 @@ def check_offline(pack, r):
     r.add("offline.complete", not missing, "pack.html lacks: %s" % ", ".join(missing) if missing else "")
 
 
+def check_docs_standard(pack, r, man):
+    """ac-build-pack-docs: a closed STEP solid per part, an OKH manifest, a nameplate."""
+    errs = []
+    text = read(pack, "design/cad/sawhorse.step")
+    ents = dict(re.findall(r"^#(\d+)=(.*);$", text, re.M))
+    breps = [k for k, v in ents.items() if v.startswith("MANIFOLD_SOLID_BREP(")]
+    for k in breps:
+        shell = ents[re.search(r",#(\d+)\)$", ents[k]).group(1)]
+        faces = re.findall(r"#(\d+)", shell)
+        uses, verts = {}, set()
+        for fk in faces:
+            bound = ents[re.match(r"ADVANCED_FACE\('',\(#(\d+)\)", ents[fk]).group(1)]
+            loop = ents[re.search(r"#(\d+)", bound).group(1)]
+            for oe in re.findall(r"#(\d+)", loop):
+                ek, sense = re.match(r"ORIENTED_EDGE\('',\*,\*,#(\d+),\.(T|F)\.\)", ents[oe]).groups()
+                uses.setdefault(ek, []).append(sense)
+                verts.update(re.findall(r"#(\d+)", ents[ek])[:2])
+        open_edges = [e for e, s in uses.items() if sorted(s) != ["F", "T"]]
+        if open_edges or len(verts) - len(uses) + len(faces) != 2:
+            errs.append("STEP solid #%s is not closed" % k)
+    n_scad = len(re.findall(r"^color\(", read(pack, "design/cad/sawhorse.scad"), re.M))
+    if not breps or len(breps) != n_scad:
+        errs.append("sawhorse.step has %d solids, sawhorse.scad %d" % (len(breps), n_scad))
+    okh = read(pack, "okh.yml")
+    for key in ("okhv:", "license:", "bom:", "manufacturing-instructions:", "documentation-home:"):
+        if key not in okh:
+            errs.append("okh.yml lacks %s" % key)
+    plate = read(pack, "design/drawings/nameplate.svg")
+    for s in (man.get("id", ""), "revision %s" % man.get("revision", ""), "CERN-OHL-S-2.0", "Rated load", "<path"):
+        if s not in plate:
+            errs.append("nameplate lacks %r" % s)
+    if "ac-build-pack-docs" not in (man.get("standards") or []):
+        errs.append("manifest does not list ac-build-pack-docs")
+    r.add("docs_standard.step_okh_nameplate", not errs, "; ".join(errs))
+
+
 def check_private(pack, r):
     terms = [t.strip().lower() for t in os.environ.get("AC_PRIVATE_TERMS", "").split(",") if t.strip()]
     hits = []
@@ -343,6 +379,7 @@ def run(pack):
     try:
         check_status(pack, r, man)
         check_offline(pack, r)
+        check_docs_standard(pack, r, man)
         check_private(pack, r)
     except (OSError, KeyError, ValueError) as e:
         r.add("files.readable_status", False, "%s: %s" % (type(e).__name__, e))

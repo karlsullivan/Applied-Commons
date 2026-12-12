@@ -28,6 +28,11 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import packdocs  # noqa: E402
+
+SITE = "https://karlsullivan.github.io/Applied-Commons/"
+REVISION_DATE = "2026-12-12"
 
 AUTHORED = [
     "LICENSE.md", "ATTRIBUTION.md", "CHANGELOG.md",
@@ -36,7 +41,7 @@ AUTHORED = [
     "engineering/calculations/calc.py", "engineering/risk-assessment.md", "engineering/review.md",
     "operation/maintenance.md", "economics/productive-economics.md",
     "evidence/README.md", "sources/sources.md", "sources/selection.md",
-    "tools/build.py", "tools/check.py", "tools/test_pack.py", "tools/review_request.py",
+    "tools/build.py", "tools/check.py", "tools/test_pack.py", "tools/review_request.py", "tools/packdocs.py",
     "tools/templates/README.md.in", "tools/templates/design-basis.md.in",
     "tools/templates/instructions.md.in", "tools/templates/acceptance-tests.md.in",
     "tools/templates/operating-guide.md.in",
@@ -48,6 +53,7 @@ DERIVED = [
     "design/drawings/SH-002-parts.svg",
     "design/drawings/SH-003-joints.svg",
     "design/drawings/SH-004-cutting-plans.svg",
+    "design/drawings/nameplate.svg", "okh.yml", "design/cad/sawhorse.step",
     "design/cad/sawhorse.scad", "design/cad/sawhorse.stl", "design/cad/plywood-parts.dxf",
     "materials/bom.csv", "materials/cut-list.csv", "materials/stock-plan.csv",
     "construction/instructions.md",
@@ -926,6 +932,72 @@ def dxf(geo):
 
 # --------------------------------------------------------------- documents
 
+def page_url(geo):
+    return SITE + "pack-%s.html" % geo["raw"]["id"].lower()
+
+
+def step_model(geo):
+    """One sawhorse as a STEP AP214 solid model, one solid per part."""
+    solids = [("%s %s" % (pt["id"], pt["name"]), [f for f, _ in _faces(s)])
+              for pt in geo["parts"] for s in pt["solids"]]
+    return packdocs.step(solids, "%s-%s" % (geo["raw"]["id"], geo["raw"]["revision"]), REVISION_DATE)
+
+
+def nameplate(geo):
+    """The label fixed to each built sawhorse (ac-build-pack-docs): 100 x 60 mm."""
+    raw, d = geo["raw"], geo["duty"]
+    qr, side = packdocs.qr_svg_group(page_url(geo), 72, 8, 0.55)
+    lines = [
+        (7, 11, 5.2, "bold", "%s revision %s" % (raw["id"], raw["revision"])),
+        (7, 18, 3.6, "normal", "Sawhorse, one of a pair"),
+        (7, 27, 3.4, "bold", "Rated load, between the end frames:"),
+        (7, 32, 3.4, "normal", "%d kg spread, or %d kg at one point" % (d["distributed_load_kg"], d["point_load_kg"])),
+        (7, 39, 3.4, "bold", "Not a step or platform."),
+        (7, 46, 3.0, "normal", "Maker ____________  Built ________"),
+        (7, 53, 2.6, "normal", "Licence CERN-OHL-S-2.0. Applied Commons."),
+    ]
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="60mm" viewBox="0 0 100 60">',
+           '<rect x="0.5" y="0.5" width="99" height="59" rx="3" fill="#fff" stroke="#000" stroke-width="0.6"/>']
+    for x, y, size, weight, text in lines:
+        out.append('<text x="%s" y="%s" font-family="Arial, Helvetica, sans-serif" font-size="%s" '
+                   'font-weight="%s">%s</text>' % (x, y, size, weight, html.escape(text)))
+    out.append(qr)
+    out.append('<text x="%s" y="%s" font-family="Arial, Helvetica, sans-serif" font-size="1.9" '
+               'text-anchor="middle">pack page</text>' % (72 + side / 2, 8 + side + 2.5))
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def okh(geo):
+    raw = geo["raw"]
+    return packdocs.okh_yml({
+        "okhv": "1.0",
+        "title": raw["title"],
+        "description": "A pair of sawhorses for timber preparation, built from 45 x 95 C24 timber, 18 mm birch "
+                       "plywood and screws; the beam is the wearing part and is replaceable.",
+        "version": raw["revision"],
+        "development-stage": "development (draft, not build-ready)",
+        "made": False,
+        "made-independently": False,
+        "date-created": REVISION_DATE,
+        "manifest-language": "en",
+        "documentation-language": "en",
+        "licensor": "Applied Commons",
+        "license": {"hardware": "CERN-OHL-S-2.0", "documentation": "CC-BY-SA-4.0",
+                    "software": "GPL-3.0-or-later"},
+        "documentation-home": page_url(geo),
+        "function": "Supports timber and sheet material for marking out, crosscutting and ripping.",
+        "keywords": ["sawhorse", "trestle", "workshop", "woodworking", "timber"],
+        "bom": "materials/bom.csv",
+        "tool-list": "materials/tools.csv",
+        "manufacturing-instructions": "construction/instructions.md",
+        "user-manual": "operation/operating-guide.md",
+        "design-files": ["design/cad/sawhorse.step", "design/cad/sawhorse.scad", "design/cad/sawhorse.stl",
+                         "design/cad/plywood-parts.dxf"],
+        "standards-used": ["EN 1995-1-1 (Eurocode 5)", "EN 338", "AC ac-build-pack-docs"],
+    })
+
+
 def render_template(pack, name, ctx):
     with open(os.path.join(pack, "tools", "templates", name), encoding="utf-8") as f:
         src = f.read()
@@ -1232,7 +1304,9 @@ def make_manifest(pack, geo, res, bsum):
         "deliverables": {
             "design_basis": "design-basis.md",
             "drawings": [q for q in DERIVED if q.startswith("design/drawings/")],
-            "cad": ["design/cad/sawhorse.scad", "design/cad/sawhorse.stl", "design/cad/plywood-parts.dxf"],
+            "cad": ["design/cad/sawhorse.scad", "design/cad/sawhorse.stl", "design/cad/plywood-parts.dxf", "design/cad/sawhorse.step"],
+            "okh": "okh.yml", "nameplate": "design/drawings/nameplate.svg",
+            "printable_pdf": "produced at release (ac-build-pack-docs); none for a draft",
             "schematics": {"applicable": False, "rationale": "no electrical, hydraulic or pneumatic parts"},
             "bom": "materials/bom.csv", "cut_list": "materials/cut-list.csv", "stock_plan": "materials/stock-plan.csv",
             "procurement": "materials/procurement.md", "tooling": "materials/tools.csv",
@@ -1254,6 +1328,7 @@ def make_manifest(pack, geo, res, bsum):
             "AI-generated calculations; no AI certification of safety",
         ],
         "dependencies": [],
+        "standards": ["ac-build-pack-docs"],
         "licences": {"hardware": "CERN-OHL-S-2.0", "documentation": "CC-BY-SA-4.0", "software": "GPL-3.0-or-later"},
         "files": files,
     }
@@ -1291,6 +1366,9 @@ def build(pack):
     files["design/cad/sawhorse.stl"] = stl(geo)
     files["design/cad/sawhorse.scad"] = scad(geo)
     files["design/cad/plywood-parts.dxf"] = dxf(geo)
+    files["design/cad/sawhorse.step"] = step_model(geo)
+    files["design/drawings/nameplate.svg"] = nameplate(geo)
+    files["okh.yml"] = okh(geo)
     rj = {"pack": raw["id"], "revision": raw["revision"], "parameters_sha256_12": geo["param_hash"],
           "mass_kg": round(geo["mass_kg"], 2), "all_pass": res["all_pass"], "strength_pass": res["strength_pass"],
           "checks": [dict(c, action=round(c["action"], 3), resistance=round(c["resistance"], 3),
