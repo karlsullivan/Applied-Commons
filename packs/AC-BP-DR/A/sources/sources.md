@@ -1,0 +1,35 @@
+# Sources
+
+## Drying practice
+
+- Forest Products Laboratory (1999). *Air Drying of Lumber*. General Technical Report FPL-GTR-117, USDA Forest Service, Madison, WI, 62 p. (revision of Rietz and Page, Agriculture Handbook 402, 1971). Copy read: https://eri.nau.edu/wp-content/uploads/2021/12/Air-Drying-of-Lumber.pdf ; catalogue entry: https://research.fs.usda.gov/treesearch/5739 .
+  - **Licence:** the report itself carries no copyright or licence statement. It is a work of the US Government (17 U.S.C. 105) and so not under copyright in the US; an archived Forest Service Treesearch page states that its publications are in the public domain (https://webarchive.library.unt.edu/eot2008/20080917223233/http://treesearch.fs.fed.us/pubs/fpl). Outside the US its status depends on local law. This pack uses its values, not its text or figures.
+  - Used for: foundation height 460 to 610 mm and posts with crossbeams aligned with the stickers; mud sills treated or decay resistant; piles not blocking airflow; roof sloped, projecting about 300 mm at the ends, weighted or fastened; stickers about 19 to 25 mm thick, dry, uniform and aligned; pile width and spacing (lines at least 0.6 m apart); site high, drained and clear; end coatings; air drying to 20 to 25% moisture, stain and decay stop at 20% or less; about 60 days to 20% for 25 mm lumber stacked in June or July in southern Wisconsin, 120 days or more if stacked in late autumn or winter; time rising with thickness to the power 1.5; oven-dry moisture method; green moisture contents (Table 1).
+
+- US Department of Agriculture, Farmers' Bulletin 1975, *Farm buildings from home-grown timber in the South* (1945), p. 15-16, "Drying": https://archive.org/details/CAT87205149 (US Government work). Piling on stickers under a roof to about 20%; drying times for 1- and 2-inch stock.
+- US Department of Agriculture, Farmers' Bulletin 1756, *Selection of lumber for farm and home building* (revised 1958), p. 37-38: shrinkage test for seasoning: https://archive.org/details/CAT87204757 (US Government work). Used in the operating guide.
+
+## Material data
+
+- IPCC (2003). *Good Practice Guidance for Land Use, Land-Use Change and Forestry*, Table 3A.1.9-1, basic wood densities, as reproduced by FAO: https://www.fao.org/4/j2132e/J2132e16.htm . Picea abies 0.40, Pinus sylvestris 0.42, Betula 0.51 t/m3.
+- EN 338:2016, structural timber strength classes: C24 values.
+
+## Standards (cited, not redistributed)
+
+- EN 1990:2002, basis of structural design: partial factors and combinations.
+- EN 1991-1-3:2003, snow loads: roof shape coefficient. Estonian national annex EVS-EN 1991-1-3:2006/NA:2006, not read: https://evs.ee/en/evs-en-1991-1-3-2006-na-2006-consolidated
+- EN 1991-1-4:2005, wind actions: peak velocity pressure, canopy roof pressure coefficients (Table 7.6), force coefficients. Estonian national annex EVS-EN 1991-1-4:2005/NA:2007, not read: https://evs.ee/en/evs-en-1991-1-4-2005-na-2007-consolidated
+- EN 1995-1-1:2004+A2:2014, Eurocode 5: service class 3, kmod, kdef, screw withdrawal, corrosion protection (Table 4.1).
+- EN 335:2013, use classes. EN 12195-2, web lashings (strap LC).
+
+## References consulted, all rights reserved (nothing copied)
+
+- University of Missouri Extension, G5550, "Air-Drying Lumber": https://extension.missouri.edu/g5550 (roof overhang, air gap under the roof, weights on the roof).
+- Oregon State University Extension, EM 8612, "Air and Shed Drying Lumber": https://extension.oregonstate.edu/catalog/pub/em-8612-air-shed-drying-lumber
+- Ohio State University, F-73: https://ohioline.osu.edu/factsheet/f-73
+- Oklahoma State University, "Practicalities in Air-Drying Lumber": https://extension.okstate.edu/fact-sheets/practicalities-in-air-drying-lumber.html
+- Popular Woodworking, "Air Drying Lumber": https://popularwoodworking.com/projects/air-drying-lumber
+
+## Prices
+
+- The retail listings named in `materials/prices.csv`. The C24 45 x 95 price is shared with AC-BP-WB and AC-BP-SH.

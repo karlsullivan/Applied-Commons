@@ -1,0 +1,72 @@
+# Design basis: AC-BP-DR revision A
+
+## Need and use
+
+Boards sawn from the proving ground's own logs (spruce, pine, birch) must dry before they are used for building or joinery. Air drying outdoors costs no energy and brings boards to about 20% moisture, low enough that stain and decay fungi stop growing and good enough for unheated buildings and outdoor work (FPL-GTR-117). Kiln drying (AC library item X002) is a later, separate step. The rack is the conditioning stage of AC process route PROC08 (saw and condition timber) under capability CAP04; it uses the moisture meter W030. Capability: `ws-woodworking`.
+
+Users are adults stacking and unstacking boards by hand. A competent amateur builds it with the workshop's hand and power tools. It is not a shelter, a store for people or a climbing frame.
+
+## Form
+
+A stack of boards on stickers, on a raised foundation, under a strapped-down roof (DR-001).
+
+- **Piers:** 14 piers of 2 hollow concrete blocks (390 x 190 x 190) on compacted gravel pads (450 x 450 x 100), two under each foundation beam, 1100 mm apart. No timber touches the ground.
+- **Foundation beams:** 7 treated 95 x 95 beams across the stack, one under every sticker line, their tops 475 mm above the pads: inside the 460 to 610 mm that FPL-GTR-117 recommends so that wind clears the moist air from under the stack. A block screwed under each beam ("stop") keeps it from sliding off its piers.
+- **Stack:** boards up to 3600 mm long laid edge to edge across a width of 1400 mm, with 7 sticker lines at 592.5 mm. Stickers are 21.5 x 45 mm, ripped from dry C24 45 x 95, all one thickness, each layer exactly over the beams. The first course lies directly on the beams.
+- **Roof:** two frames, each of two treated 95 x 95 bearers across the top sticker layer, seat blocks and three purlins along the stack; 4 trapezoidal steel sheets screwed to the purlins with the ribs down a 3.9 degree slope. The roof overhangs the board ends by 400 mm (FPL-GTR-117: about 300 mm) and the sides by 250 mm, and leaves a ventilated gap of at least 95 mm over the top course.
+- **Hold-down:** a ratchet strap round each end of each bearer to a ground anchor beside the stack (8 in all). The roof is too light to stay on by its weight: weighting it instead would need about 844 kg of ballast on it.
+
+All cuts are square. The only machining is ripping stickers and drilling pilot holes.
+
+Screws are set out to EN 1995-1-1 Table 8.2 for the direction of the force each carries (results.md): the blocks are 210 mm long so a screw sits 75 mm (12d) from either end, and every 6 mm screw in a 95 mm face sits on the centreline, 47.5 mm from both edges, because the roof's sideways forces reverse. That is why the roof bearers are 95 x 95 (a 45 mm edge cannot hold a screw loaded across it) and why each crossing has one screw. Horizontal forces reach the piers only through a stop's end bearing on a block.
+
+## Duty (one rack)
+
+| Item | Value | Basis |
+|---|---|---|
+| Green boards | up to 3880 kg: 50 mm boards, courses edge to edge, 1100 mm high, 1000 kg/m3 | green density = basic density x (1 + green moisture content), rounded up (below) |
+| Dried boards, for stability | about 1340 kg: 25 mm boards at 450 kg/m3 | lightest likely full stack |
+| Snow on the roof | 1.60 kN/m2 = 0.8 x s_k, s_k = 2.00 kN/m2 | EN 1991-1-3; s_k assumed (below) |
+| Wind | v_b,0 = 23 m/s, terrain category II, q_p = 471 Pa | EN 1991-1-4; v_b,0 assumed (below) |
+| Roof uplift | c_p,net = 1.4 on the whole roof | EN 1991-1-4 Table 7.6, monopitch canopy fully blocked beneath |
+| Wind across the stack | c_f = 1.3 on the gross side area | EN 1991-1-4, walls of a box, gaps ignored |
+
+Green density. Basic densities (oven-dry mass per green volume) from IPCC Good Practice Guidance for LULUCF Table 3A.1.9-1: Norway spruce 0.40, Scots pine 0.42, birch 0.51 t/m3. Green moisture contents from FPL-GTR-117 Table 1 for the nearest North American species: pine sapwood up to 134% (red pine), spruce sapwood 113% (black spruce), birch 89% (paper birch). Hence spruce about 850, all-sapwood pine about 980 and birch about 960 kg/m3; the design uses 1000.
+
+Snow and wind. The Estonian national annexes to EN 1991-1-3 and EN 1991-1-4 were not available to this run (they are sold by EVS). A secondary source gives older Estonian ground snow loads of 125 to 175 kg/m2 by region; s_k = 2.00 kN/m2 is taken above that. v_b,0 = 23 m/s and open terrain (category II) are a conservative assumption, not a national value. **Both must be confirmed from the national annexes before release.**
+
+Loads are factored by 1.35 (self-weight, 0.9 where it helps) and 1.5 (stack, snow, wind) for the strength and stability checks (EN 1990). Deflections use unfactored loads with creep.
+
+## Size and variants
+
+Controlled dimensions (from `design/parameters.json`): stack length 3600, width 1400, height 1100, 7 sticker lines, pier inset 150, roof side overhang 250, typical and maximum board thickness 25 and 50. Each can be changed within the limits in the parameters file; every derived file is regenerated, including the calculations, which must still pass. The timber sections are fixed in this revision.
+
+The width is set by stability, not by drying: a narrower stack of dried spruce tips or slides in the design wind.
+
+## Environment and materials
+
+- Service class 3 (EN 1995-1-1), outdoors. Use class 3.2 (EN 335) for the foundation beams: outdoors, above ground, often wet.
+- Foundation beams and roof bearers: pressure-treated 95 x 95, strength class C24, treated for use class 3 or better (Nordic NTR class AB). Spruce takes treatment poorly; treated pine is preferred where it can be bought. Cut ends treated on site.
+- Stickers, purlins, blocks: planed C24 spruce 45 x 95, kiln dried, the workshop's stock. Under the roof; replaceable.
+- Roof: trapezoidal steel sheet, about 0.5 mm and 20 mm profile, zinc or coated. Its span over 1100-wide sheets on purlins about 650 mm apart, with about 300 mm overhang beyond the outer purlin, must be inside the seller's span table for 1.60 kN/m2 snow.
+- Screws: corrosion class C4 coated 6 x 100 (EN 1995-1-1 Table 4.1 asks for Fe/Zn 25c or equivalent in service class 3) and roofing screws with EPDM washers.
+- Ground anchors: screw-in, galvanised, each proof-tested on site to 2000 N.
+
+## Assumptions and limits
+
+- A level, firm, well-drained site; ground under the pads able to carry the design pressure (100 kPa design value), which excludes peat and soft clay.
+- Boards no longer than the stack, no thicker than 50 mm, no higher than 1100 mm above the beams.
+- The straps are on and tight whenever the roof is on.
+- Snow deeper than 300 mm on the roof is cleared.
+
+## Standards
+
+- `ac-build-pack-docs` (AC): documentation set and Open Know-How manifest (`okh.yml`), nameplate (`design/drawings/nameplate.svg`). STEP export, QR code and the PDF are added to all packs later by the lead session; this revision ships OpenSCAD and STL.
+- EN 1990, EN 1991-1-3, EN 1991-1-4, EN 1995-1-1, EN 338, EN 335, EN 12195-2 (cited, not redistributed).
+
+## Acceptance criteria
+
+1. Calculations: every strength, stiffness and stability check at a utilisation of 1.0 or less (current maximum 1.00, SETOUT-J1-P04).
+2. Consistency: `tools/check.py` passes, so the drawings, cut list, BOM, CAD and instructions match the parameters.
+3. Physical, after building (commissioning/acceptance-tests.md): pier tops in one plane within 3 mm; stops clear of the blocks; stickers plumb; every anchor holds 2000 N; the roof sheds water clear of the stack; settlement under the first full load 5 mm or less.
+4. Release: an independent review recorded in `engineering/review.md`, with no open safety blockers, and the national snow and wind values confirmed.
