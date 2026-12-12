@@ -54,7 +54,7 @@ def main():
     files = {}
     for rel in FILES:
         with open(os.path.join(PACK, rel), encoding="utf-8") as f:
-            files[rel] = f.read()
+            files[rel.replace("../", "")] = f.read()      # AC takes paths inside the pack folder
     dims = {}
     for name in sorted(os.listdir(os.path.join(PACK, "design", "drawings"))):
         text = open(os.path.join(PACK, "design", "drawings", name), encoding="utf-8").read()
@@ -69,7 +69,7 @@ def main():
         "pack_id": man["id"], "revision": man["revision"], "title": man["title"],
         "manifest_sha256": manifest_sha, "commit": sys.argv[2] if len(sys.argv) > 2 else "",
         "location": "packs/%s/%s" % (man["id"], man["revision"]),
-        "requested_by": sys.argv[1], "hazard": "medium",
+        "requested_by": sys.argv[1], "hazard": "moderate",
         "files": files, "check_report": check.stdout[-20000:], "focus": FOCUS,
     }
     json.dump(body, sys.stdout)
