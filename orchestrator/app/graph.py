@@ -30,6 +30,7 @@ from typing import Any, ClassVar
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, field_validator
 
+import acceptance
 import research
 from modular import _Clipped
 
@@ -62,6 +63,22 @@ THRESHOLD_BASIS = ("ac-proposed", "external", "legal", "measured")
 MAP_FAMILIES = ("first-wave", "physical", "service", "organisation")
 MAP_KEY = r"^CM-[A-Z]{2,20}$"
 NODE_KEY = r"^[A-Z][A-Z0-9]{0,7}[0-9]{2}$"
+#: Map QA release 2026-12-13. How a value is known: evidenced, calculated
+#: from evidenced inputs, estimated, assumed for a stated scenario, unknown,
+#: or not applicable (acceptance.VALUE_STATES).
+VALUE_STATES = acceptance.VALUE_STATES
+COMPARE = (">=", "<=", "=")
+SET_KEY = r"^[a-z0-9][a-z0-9-]{1,39}$"
+SITE_KEY = r"^[a-z0-9][a-z0-9-]{1,59}$"
+#: When a dependency applies: to set the capability up, to build it, to
+#: run it, to maintain it, for consumables and replacements, for permits,
+#: for competence, or to recover after a failure ('' = not stated).
+DEPENDENCY_PHASES = ("", "establishment", "construction", "operating", "maintenance",
+                     "consumable", "regulatory", "competency", "emergency")
+#: What a route can be compared on (release section 7); every value has a state.
+ROUTE_PARAMETERS = ("inputs", "outputs", "capacity", "quality", "yield", "capital_cost",
+                    "operating_cost", "maintenance", "operating_life", "utilisation",
+                    "external_dependencies", "environmental_constraints", "economic_value")
 LICENCE_CLASSES = ("open", "share-alike", "non-commercial", "restricted", "none", "unknown")
 CONFIDENCE = ("low", "medium", "high", "unknown")
 DEPENDENCY_LEVELS = ("none", "low", "medium", "high", "unknown")
@@ -255,20 +272,55 @@ class SourceIn(_Clipped):
         }
 
 
+class ParamIn(_Clipped):
+    """One comparison value of a route (capacity, cost, life...), with how
+    it is known. Units, context, currency and price date make it comparable;
+    nothing is filled in that the evidence does not give."""
+    value: str = Field(default="", max_length=200)
+    unit: str = Field(default="", max_length=40)
+    state: str = "unknown"
+    basis: str = Field(default="", max_length=300)
+    source: str | None = None
+    context: str = Field(default="", max_length=300)
+    currency: str = Field(default="", max_length=8)
+    price_date: str = Field(default="", pattern=r"^(\d{4}(-\d{2}(-\d{2})?)?)?$")
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def _text(cls, value):
+        return "" if value is None else str(value)
+
+    @field_validator("state")
+    @classmethod
+    def _vstate(cls, value):
+        return _choice(value, VALUE_STATES, "unknown")
+
+
 class RouteIn(_Clipped):
     """One way to have a capability: done by hand, bought, hired or bought
     as a service, shared, restored, made, or a practice. It may point at an
-    implementation (a design) or an AC engineering pack."""
+    implementation (a design) or an AC engineering pack, and carry the
+    values it is compared on (ROUTE_PARAMETERS)."""
     name: str = Field(min_length=3, max_length=200)
     access: str = "other"
     note: str = Field(default="", max_length=600)
     implementation: str | None = None
     pack: str | None = Field(default=None, pattern=r"^AC-BP-[A-Z]{2,6}$")
+    parameters: dict[str, ParamIn] = Field(default_factory=dict)
 
     @field_validator("access")
     @classmethod
     def _access(cls, value):
         return _choice(value, ACCESS_MODES, "other")
+
+    @field_validator("parameters", mode="before")
+    @classmethod
+    def _params(cls, value):
+        value = value if isinstance(value, dict) else {}
+        unknown = sorted(set(value) - set(ROUTE_PARAMETERS))
+        if unknown:
+            raise ValueError(f"unknown route parameters {unknown}; use {ROUTE_PARAMETERS}")
+        return value
 
     @field_validator("implementation", mode="before")
     @classmethod
@@ -276,14 +328,64 @@ class RouteIn(_Clipped):
         return _code(value) if value else None
 
 
+class ValueIn(_Clipped):
+    """A capacity, performance, quality or reliability criterion of a level:
+    the metric, its target and how the target is known. An unknown target
+    names the research task that resolves it; it is never invented."""
+    metric: str = Field(min_length=2, max_length=200)
+    target: float | None = None
+    unit: str = Field(default="", max_length=40)
+    compare: str = ">="
+    state: str = "unknown"
+    basis: str = Field(default="", max_length=300)
+    source: str | None = None
+    locator: str = Field(default="", max_length=300)
+    research: str = Field(default="", max_length=120)
+    note: str = Field(default="", max_length=400)
+
+    @field_validator("compare")
+    @classmethod
+    def _compare(cls, value):
+        return value if value in COMPARE else ">="
+
+    @field_validator("state")
+    @classmethod
+    def _vstate(cls, value):
+        return _choice(value, VALUE_STATES, "unknown")
+
+
+class UnknownIn(_Clipped):
+    """An open question of a level: what is not known, why it matters, and
+    the research task that resolves it."""
+    question: str = Field(min_length=3, max_length=400)
+    significance: str = Field(default="", max_length=300)
+    research: str = Field(default="", max_length=120)
+
+
 class ThresholdIn(_Clipped):
-    """How a map threshold is accepted and where it comes from. The
-    condition itself is the need's minimum/baseline/improved text."""
+    """A service level of a map (release section 4.2): the outcome, the
+    demand and operating conditions it applies to, the capacity and
+    criteria it is accepted on, safety and regulatory limits in their
+    jurisdiction, how it is verified, the evidence needed and what is still
+    unknown. The required, conditional and alternative capabilities are the
+    level's rule. The condition in words is the need's
+    minimum/baseline/improved text."""
     acceptance: str = Field(default="", max_length=1000)
     basis: str = "ac-proposed"
     sources: list[str] = Field(default_factory=list, max_length=10)
     locator: str = Field(default="", max_length=300)
     note: str = Field(default="", max_length=600)
+    outcome: str = Field(default="", max_length=600)
+    demand: str = Field(default="", max_length=600)
+    conditions: str = Field(default="", max_length=600)
+    capacity: list[ValueIn] = Field(default_factory=list, max_length=12)
+    criteria: list[ValueIn] = Field(default_factory=list, max_length=16)
+    reliability: list[ValueIn] = Field(default_factory=list, max_length=8)
+    safety: str = Field(default="", max_length=1000)
+    jurisdiction: str = Field(default="", max_length=200)
+    verification: str = Field(default="", max_length=1000)
+    evidence: str = Field(default="", max_length=1000)
+    unknowns: list[UnknownIn] = Field(default_factory=list, max_length=16)
 
     @field_validator("basis")
     @classmethod
@@ -291,22 +393,47 @@ class ThresholdIn(_Clipped):
         return _choice(value, THRESHOLD_BASIS, "ac-proposed")
 
 
+class SetIn(_Clipped):
+    """The members a PER rule ranges over: food commodities, people, journey
+    classes, assets, loads..."""
+    unclipped: ClassVar[tuple[str, ...]] = ("members",)
+    members: list[str] = Field(min_length=1, max_length=40)
+    basis: str = Field(default="", max_length=300)
+    note: str = Field(default="", max_length=400)
+
+    @field_validator("members", mode="before")
+    @classmethod
+    def _members(cls, value):
+        items = _texts(value, 41, 120)
+        if len(set(items)) < len(items):
+            raise ValueError("a set member is listed twice")
+        return items
+
+
 class NodeIn(_Clipped):
-    """A map's logical node key (W01) on a canonical capability."""
+    """A map's logical node key (W01) on a canonical capability. covers
+    names, per set, the members this capability serves in this map."""
     key: str = Field(pattern=NODE_KEY)
     capability: str
     optional: bool = False
     note: str = Field(default="", max_length=600)
+    covers: dict[str, list[str]] = Field(default_factory=dict)
 
     @field_validator("capability", mode="before")
     @classmethod
     def _code(cls, value):
         return _code(value)
 
+    @field_validator("covers", mode="before")
+    @classmethod
+    def _covers(cls, value):
+        value = value if isinstance(value, dict) else {}
+        return {str(k): _texts(v, 40, 120) for k, v in value.items()}
+
 
 class RuleIn(_Clipped):
-    """A service bundle: expr is a node key or capability code, or
-    {"all": [...]} / {"any": [...]} of them."""
+    """A level's gate (acceptance.leaves): a node key or capability code,
+    or all / any / if / per of them."""
     level: str
     label: str = Field(default="", max_length=200)
     expr: Any
@@ -340,11 +467,25 @@ class MapIn(_Clipped):
     value: str = Field(default="", max_length=1000)
     library: list[str] = Field(default_factory=list, max_length=30)
     sources: list[str] = Field(default_factory=list, max_length=20)
+    #: The sets PER rules range over (food basket, people, journeys...).
+    sets: dict[str, SetIn] = Field(default_factory=dict, max_length=8)
+    #: The site profile that holds site facts for this map, so universal
+    #: fields stay free of one site's description (release section 11).
+    site_profile: str | None = Field(default=None, pattern=SITE_KEY)
 
     @field_validator("family")
     @classmethod
     def _family(cls, value):
         return _choice(value, MAP_FAMILIES, "first-wave")
+
+    @field_validator("sets", mode="before")
+    @classmethod
+    def _set_keys(cls, value):
+        value = value if isinstance(value, dict) else {}
+        bad = [k for k in value if not re.match(SET_KEY, str(k))]
+        if bad:
+            raise ValueError(f"set names must match {SET_KEY}: {bad}")
+        return value
 
     @field_validator("thresholds", mode="before")
     @classmethod
@@ -360,24 +501,14 @@ class MapIn(_Clipped):
 
 
 def rule_refs(expr: Any) -> list[str]:
-    """Every leaf of a rule expression; a malformed expression is a
-    ValueError."""
-    if isinstance(expr, str):
-        return [expr]
-    if isinstance(expr, dict) and len(expr) == 1 and next(iter(expr)) in ("all", "any"):
-        items = next(iter(expr.values()))
-        if not isinstance(items, list) or not items:
-            raise ValueError("an all/any needs a non-empty list")
-        return [r for item in items for r in rule_refs(item)]
-    raise ValueError(f"not a rule expression: {expr!r}")
+    """Every leaf of a rule expression (all, any, if, per); a malformed
+    expression is a ValueError."""
+    return acceptance.leaves(expr)
 
 
 def _canonical(expr: Any, keys: dict[str, str]) -> Any:
     """The expression with node keys replaced by capability codes."""
-    if isinstance(expr, str):
-        return keys.get(expr, _code(expr))
-    op, items = next(iter(expr.items()))
-    return {op: [_canonical(i, keys) for i in items]}
+    return acceptance.rename(expr, lambda leaf: keys.get(leaf, _code(leaf)))
 
 
 def check_map(m: MapIn, known: set[str], categories: set[str],
@@ -399,11 +530,22 @@ def check_map(m: MapIn, known: set[str], categories: set[str],
     for name in m.also_serves:
         if name.lower() not in categories:
             problems.append(f"no category named {name!r}")
-    for key in [*m.sources, *(s for t in m.thresholds.values() for s in t.sources)]:
+    values = [v for t in m.thresholds.values() for v in (*t.capacity, *t.criteria, *t.reliability)]
+    for key in [*m.sources, *(s for t in m.thresholds.values() for s in t.sources),
+                *(v.source for v in values if v.source)]:
         if key not in sources:
             problems.append(f"no source {key!r}")
+    for n in m.nodes:
+        for s, members in n.covers.items():
+            if s not in m.sets:
+                problems.append(f"node {n.key}: covers unknown set {s!r}")
+                continue
+            problems += [f"node {n.key}: {x!r} is not a member of set {s!r}"
+                         for x in members if x not in m.sets[s].members]
     rules = []
     for r in m.rules:
+        if r.level not in MAP_LEVELS:
+            problems.append(f"rule level {r.level!r} is not one of {MAP_LEVELS}")
         try:
             refs = rule_refs(r.expr)
         except ValueError as exc:
@@ -412,6 +554,8 @@ def check_map(m: MapIn, known: set[str], categories: set[str],
         for ref in refs:
             if ref not in keys and _code(ref) not in known:
                 problems.append(f"rule {r.level}: {ref!r} is neither a node nor a capability")
+        problems += [f"rule {r.level}: per over unknown set {s!r}"
+                     for s in acceptance.sets_named(r.expr) if s not in m.sets]
         rules.append({"level": r.level, "label": r.label, "note": r.note,
                       "expr": _canonical(r.expr, keys)})
     if problems:
@@ -594,6 +738,8 @@ class DependencyIn(_Clipped):
     any_group: str = Field(default="", pattern=r"^[a-z0-9-]{0,40}$")
     #: The route or situation the requirement applies to ('' = always).
     condition: str = Field(default="", max_length=300)
+    #: When it applies (DEPENDENCY_PHASES; '' = not stated).
+    phase: str = ""
 
     @field_validator("capability", "requires", mode="before")
     @classmethod
@@ -604,6 +750,13 @@ class DependencyIn(_Clipped):
     @classmethod
     def _kind(cls, value):
         return _choice(value, DEPENDENCY_KINDS, "requires")
+
+    @field_validator("phase")
+    @classmethod
+    def _phase(cls, value):
+        if value and value not in DEPENDENCY_PHASES:
+            raise ValueError(f"phase must be one of {DEPENDENCY_PHASES[1:]}")
+        return value
 
     @field_validator("state", mode="before")
     @classmethod
@@ -918,7 +1071,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
               ("capability_id", "requires_id"), {
             "capability_id": capability["id"], "requires_id": required["id"],
             "kind": d.kind, "note": d.note, "state": state, "source_id": source_id,
-            "locator": d.locator, "any_group": d.any_group, "condition": d.condition})
+            "locator": d.locator, "any_group": d.any_group, "condition": d.condition,
+            "phase": d.phase})
 
     for i in item.implementations:
         capability = up.lookup("capabilities", "code", i.capability)
@@ -1192,7 +1346,7 @@ def _dependencies(cur, where: str, params: tuple) -> list[dict]:
     cur.execute(
         "SELECT d.id, a.code AS capability, a.name AS capability_name, b.code AS requires, "
         "b.name AS requires_name, d.kind, d.note, d.state, d.locator, s.key AS source, d.status, "
-        "d.any_group, d.condition "
+        "d.any_group, d.condition, d.phase "
         "FROM capability_dependencies d JOIN capabilities a ON a.id = d.capability_id "
         "JOIN capabilities b ON b.id = d.requires_id "
         "LEFT JOIN graph_sources s ON s.id = d.source_id "
@@ -1385,6 +1539,8 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
         "graph_revision": seq["last_value"] if seq["is_called"] else 0,
         "includes": list(wanted),
         "scales": {"bootstrap": {f"B{k}": v for k, v in BOOTSTRAP.items()},
+                   "value_states": list(VALUE_STATES), "acceptance_states": list(acceptance.STATES),
+                   "approvals": list(acceptance.APPROVALS), "dependency_phases": list(DEPENDENCY_PHASES[1:]),
                    "evidence_maturity": {f"E{k}": v for k, v in MATURITY.items()},
                    "evidence_states": list(STATES), "validation_questions": VALIDATION},
         "categories": categories,
@@ -1392,14 +1548,20 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                                         "baseline_threshold", "improved_threshold",
                                         "improvements", "baseline_status", "baseline_note",
                                         "status", "map")},
-                   "category_id": n["category_id"]} for n in needs],
+                   "category_id": n["category_id"],
+                   # Acceptance state of each level as the records stand: with no
+                   # observation records yet, incomplete or defined (acceptance.py).
+                   "acceptance": ({lv: acceptance.level_state((n["map"].get("thresholds") or {}).get(lv))
+                                   for lv in MAP_LEVELS} if n.get("map") else {})}
+                  for n in needs],
         "capabilities": [_capability(c) for c in caps],
         "pending": pending,
         "problems": problems,
         "links": [{k: l[k] for k in ("capability", "category", "need", "relevance", "note",
                                      "state", "source", "locator")} for l in links],
         "dependencies": [{k: d[k] for k in ("capability", "requires", "kind", "note", "state",
-                                            "source", "locator", "any_group", "condition")}
+                                            "source", "locator", "any_group", "condition",
+                                            "phase")}
                          for d in deps],
         "implementations": [{**_implementation(i, supported),
                              "capability": cap_code[i["capability_id"]]} for i in impls],

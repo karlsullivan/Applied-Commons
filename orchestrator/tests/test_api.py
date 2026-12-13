@@ -3367,7 +3367,7 @@ def test_a_map_is_stored_with_rules_in_capability_codes(client):
     doc = client.get("/graph/export?candidates=true").json()
     [need] = doc["needs"]
     assert need["map"]["nodes"][1] == {"key": "WT02", "capability": "precision-turning",
-                                       "optional": True, "note": ""}
+                                       "optional": True, "note": "", "covers": {}}
     assert doc["problems"] == [] and doc["pending"] == []
 
 
@@ -3539,3 +3539,127 @@ def test_an_approved_map_keeps_the_edges_between_its_pending_nodes(client):
     assert {p["code"] for p in doc["pending"]} == {"pumping", "precision-turning", "metal-casting"}
     assert [(d["capability"], d["requires"]) for d in doc["dependencies"]] == [
         ("precision-turning", "metal-casting")]
+
+
+# ---------------------------------------------------------------------------
+# Capability-map QA release (2026-12-13): level definitions, IF, PER,
+# route parameters, dependency phases
+# ---------------------------------------------------------------------------
+
+
+def defined_level():
+    return {"outcome": "Safe water for drinking and cooking",
+            "demand": "Each person in the household", "conditions": "All year, including frost",
+            "capacity": [{"metric": "litres per person per day", "target": 15, "unit": "l",
+                          "state": "evidenced", "source": "gingery-shop-from-scrap",
+                          "locator": "p. 1"}],
+            "criteria": [{"metric": "E. coli", "target": None, "unit": "CFU/100 ml",
+                          "compare": "<=", "state": "unknown",
+                          "research": "map:CM-WATERTEST:WT-R1"}],
+            "safety": "Treatment verified before use", "jurisdiction": "Estonia (EU)",
+            "verification": "Metered for a week; one laboratory test",
+            "evidence": "Meter log and test report",
+            "unknowns": [{"question": "Winter yield of the source", "significance": "sets storage",
+                          "research": "map:CM-WATERTEST:WT-R1"}]}
+
+
+def levels_map(**changes):
+    m = water_map(
+        thresholds={"minimum": defined_level(), "baseline": {"acceptance": "Sampled monthly"}},
+        sets={"households": {"members": ["main house", "workshop"], "basis": "site profile"}},
+        nodes=[{"key": "WT01", "capability": "pumping",
+                "covers": {"households": ["main house", "workshop"]}},
+               {"key": "WT02", "capability": "precision-turning", "optional": True}],
+        rules=[{"level": "minimum", "expr": {"per": {"set": "households", "each": "WT01"}}},
+               {"level": "baseline", "expr": {"all": [
+                   "WT01", {"if": {"condition": "a pump is made locally", "then": "WT02"}}]}}],
+        site_profile="proving-ground-estonia")
+    m.update(changes)
+    return m
+
+
+def test_levels_hold_definitions_sets_and_conditions(client):
+    update = turning_update()
+    update["needs"][0]["map"] = levels_map()
+    result = post_graph(client, update)
+    assert result["skipped"] == [] and result["counts"]["maps_stored"] == 1
+    doc = client.get("/graph/export?candidates=true").json()
+    [need] = doc["needs"]
+    m = need["map"]
+    assert m["rules"][0]["expr"] == {"per": {"set": "households", "each": "pumping"}}
+    assert m["rules"][1]["expr"] == {"all": ["pumping", {"if": {
+        "condition": "a pump is made locally", "then": "precision-turning"}}]}
+    assert m["sets"]["households"]["members"] == ["main house", "workshop"]
+    assert m["nodes"][0]["covers"] == {"households": ["main house", "workshop"]}
+    mini = m["thresholds"]["minimum"]
+    assert mini["capacity"][0]["state"] == "evidenced" and mini["capacity"][0]["target"] == 15
+    assert mini["criteria"][0]["target"] is None and mini["criteria"][0]["compare"] == "<="
+    assert mini["unknowns"][0]["research"] == "map:CM-WATERTEST:WT-R1"
+    assert m["site_profile"] == "proving-ground-estonia"
+    # Nothing is observed yet: a complete definition is "defined", never met.
+    assert need["acceptance"] == {"minimum": "acceptance criteria defined",
+                                  "baseline": "acceptance criteria incomplete",
+                                  "improved": "acceptance criteria incomplete"}
+    assert "evidenced" in doc["scales"]["value_states"]
+    assert "maintenance" in doc["scales"]["dependency_phases"]
+    assert doc["problems"] == []
+
+
+def test_per_and_coverage_must_name_defined_sets(client):
+    update = turning_update()
+    update["needs"][0]["map"] = levels_map(
+        nodes=[{"key": "WT01", "capability": "pumping",
+                "covers": {"households": ["barn"], "loads": ["pump"]}}],
+        rules=[{"level": "minimum", "expr": {"per": {"set": "journeys", "each": "WT01"}}},
+               {"level": "baseline", "expr": {"if": {"condition": " ", "then": "WT01"}}},
+               {"level": "best", "expr": "WT01"}])
+    skipped = " | ".join(post_graph(client, update)["skipped"])
+    for reason in ("per over unknown set 'journeys'", "covers unknown set 'loads'",
+                   "'barn' is not a member of set 'households'", "an if needs a condition",
+                   "rule level 'best'"):
+        assert reason in skipped, reason
+    assert sql("SELECT map FROM needs") == [({},)]
+    # An unknown source behind a criterion is refused like any other.
+    update = turning_update()
+    level = defined_level()
+    level["capacity"][0]["source"] = "no-such-source"
+    update["needs"][0]["map"] = levels_map(thresholds={"minimum": level})
+    assert "no source 'no-such-source'" in " | ".join(post_graph(client, update)["skipped"])
+    # A set lists each member once; a value state is one of the six.
+    update = turning_update()
+    update["needs"][0]["map"] = levels_map(sets={"households": {"members": ["a", "a"]}})
+    assert client.post("/graph/updates", json=update).status_code == 422
+    update = turning_update()
+    level = defined_level()
+    level["capacity"][0]["state"] = "pretty sure"
+    update["needs"][0]["map"] = levels_map(thresholds={"minimum": level})
+    post_graph(client, update)
+    [(m,)] = sql("SELECT map FROM needs")
+    assert m["thresholds"]["minimum"]["capacity"][0]["state"] == "unknown"
+
+
+def test_route_parameters_and_dependency_phases(client):
+    update = turning_update()
+    update["dependencies"].append(
+        {"capability": "pumping", "requires": "metal-casting", "phase": "maintenance"})
+    update["capabilities"][2]["routes"] = [
+        {"name": "Buy a hand pump", "access": "purchase",
+         "parameters": {"capital_cost": {"value": 450, "unit": "EUR", "state": "estimated",
+                                         "currency": "EUR", "price_date": "2026-11",
+                                         "basis": "two quotes"},
+                        "operating_life": {"state": "bogus"}}}]
+    assert post_graph(client, update)["skipped"] == []
+    doc = client.get("/graph/export?candidates=true").json()
+    [pump] = [c for c in doc["capabilities"] if c["code"] == "pumping"]
+    p = pump["routes"][0]["parameters"]
+    assert p["capital_cost"]["value"] == "450" and p["capital_cost"]["state"] == "estimated"
+    assert p["operating_life"]["state"] == "unknown"
+    phases = {(d["capability"], d["requires"]): d["phase"] for d in doc["dependencies"]}
+    assert phases == {("pumping", "metal-casting"): "maintenance",
+                      ("precision-turning", "metal-casting"): ""}
+    bad = turning_update()
+    bad["capabilities"][2]["routes"] = [{"name": "Buy one", "parameters": {"colour": {"value": "red"}}}]
+    assert client.post("/graph/updates", json=bad).status_code == 422
+    bad = turning_update(dependencies=[
+        {"capability": "pumping", "requires": "metal-casting", "phase": "sometimes"}])
+    assert client.post("/graph/updates", json=bad).status_code == 422

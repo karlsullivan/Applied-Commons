@@ -21,27 +21,19 @@ from __future__ import annotations
 import collections
 import hashlib
 import json
+import os
 import re
+import sys
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-LEVELS = ("minimum", "baseline", "improved")
-RULE_OPS = ("all", "any", "if", "per")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+from acceptance import (APPROVALS, LEVEL_FIELDS, LEVELS, STATES, VALUE_STATES,  # noqa: E402,F401
+                        evaluate_level, leaves, mandatory, sets_named)
+
 DEP_KINDS = ("requires", "benefits-from", "feedback")
-VALUE_STATES = ("evidenced", "calculated", "estimated", "assumed", "unknown", "n/a")
-# Fields a complete level definition carries (section 4.2 of the release).
-LEVEL_FIELDS = ("outcome", "demand", "conditions", "capacity", "criteria", "safety",
-                "verification", "evidence", "unknowns")
-STATES = ("acceptance criteria incomplete", "acceptance criteria defined",
-          "implementation route selected", "implementation available", "validation pending",
-          "partially satisfied", "satisfied within a defined operating envelope",
-          "not satisfied", "unknown")
-# Approval steps, weakest first (section 12). A safety-critical capability
-# needs at least competent-person review, and regulatory approval where its
-# jurisdiction requires one, before any level using it can be satisfied.
-APPROVALS = ("research evidence", "preliminary design", "engineering verification",
-             "competent-person review", "regulatory approval", "physical testing",
-             "operational authorisation")
+DEP_PHASES = ("", "establishment", "construction", "operating", "maintenance", "consumable",
+              "regulatory", "competency", "emergency")
 SITE_WORDS = re.compile(r"\bproving ground\b|\bthe site\b|\bon site\b|\bbarn\b", re.I)
 AGENT_WORDS = re.compile(
     r"\b(I|we) (searched|found|could not|was unable|will|retrieved|looked)\b|\blet me\b|"
@@ -88,35 +80,12 @@ class Graph:
 
 
 def rule_refs(expr: Any) -> set[str]:
-    """Capability codes an expression names (strings are capability codes)."""
-    if isinstance(expr, str):
-        return {expr}
-    if not isinstance(expr, dict) or len(expr) != 1:
-        raise ValueError(f"not a rule expression: {str(expr)[:80]}")
-    (op, val), = expr.items()
-    if op not in RULE_OPS:
-        raise ValueError(f"unknown operator {op!r}")
-    if op in ("all", "any"):
-        if not isinstance(val, list) or not val:
-            raise ValueError(f"{op} needs a non-empty list")
-        return set().union(*(rule_refs(v) for v in val))
-    if op == "if":
-        if not isinstance(val, dict) or not str(val.get("condition") or "").strip() or "then" not in val:
-            raise ValueError("if needs a condition and then")
-        return rule_refs(val["then"])
-    if not isinstance(val, dict) or not val.get("set") or "each" not in val:
-        raise ValueError("per needs a set and each")
-    return rule_refs(val["each"])
+    """Capability codes an expression names (acceptance.leaves as a set)."""
+    return set(leaves(expr))
 
 
 def mandatory_refs(expr: Any) -> set[str]:
-    """Codes required unconditionally: inside all, outside any/if/per."""
-    if isinstance(expr, str):
-        return {expr}
-    (op, val), = expr.items()
-    if op == "all":
-        return set().union(*(mandatory_refs(v) for v in val))
-    return set()
+    return mandatory(expr)
 
 
 # --------------------------------------------------------------- inventory
@@ -202,6 +171,9 @@ def check_structure(g: Graph) -> list[Finding]:
             add(Finding("DEPANY", "warning", rec, "ANY groups hold alternatives of a requirement",
                         f"{d['kind']} edge in ANY group {d['any_group']!r}", "drop the group or make it a requirement",
                         "dependencies[].any_group"))
+        if d.get("phase", "") not in DEP_PHASES:
+            add(Finding("DEPPHASE", "error", rec, f"phase is one of {DEP_PHASES[1:]} or unstated",
+                        f"phase {d.get('phase')!r}", "use a defined phase", "dependencies[].phase"))
     groups = collections.defaultdict(list)
     for d in g.deps:
         if d.get("any_group"):
@@ -274,6 +246,7 @@ def check_map(g: Graph, need: dict) -> list[Finding]:
             add(Finding("REF", "error", f"{key} node {c}", "map nodes name existing capabilities",
                         "capability not in the export", "fix the node", f"needs[{need['code']}].map.nodes"))
     rules = mp.get("rules") or []
+    sets = mp.get("sets") or {}
     by_level = collections.defaultdict(list)
     referenced: set[str] = set()
     for r in rules:
@@ -304,6 +277,28 @@ def check_map(g: Graph, need: dict) -> list[Finding]:
                         f"{c} is optional but inside the {lv} ALL requirement",
                         "make the node mandatory, or state its condition with IF",
                         f"needs[{need['code']}].map.rules"))
+        for s in sets_named(r.get("expr")):
+            if s not in sets:
+                add(Finding("PERSET", "error", f"{rec}: per {s}", "a PER ranges over a set the map defines",
+                            f"no set {s!r}", "define the set's members", f"needs[{need['code']}].map.sets"))
+                continue
+            for x in sets[s].get("members") or []:
+                if not any(x in (n.get("covers") or {}).get(s, []) for n in nodes):
+                    add(Finding("PERGAP", "gap", f"{rec}: per {s}: {x}",
+                                "every member of a PER set has a capability that covers it",
+                                f"no node covers {x!r}", "name the capability that covers it, or "
+                                "record the gap as research", f"needs[{need['code']}].map.nodes[].covers"))
+    for n in nodes:
+        for s, members in (n.get("covers") or {}).items():
+            if s not in sets:
+                add(Finding("COVERS", "error", f"{key} node {n.get('key')}", "coverage names a defined set",
+                            f"covers unknown set {s!r}", "fix the set name", f"needs[{need['code']}].map.nodes[].covers"))
+                continue
+            for x in members:
+                if x not in (sets[s].get("members") or []):
+                    add(Finding("COVERS", "error", f"{key} node {n.get('key')}",
+                                "coverage names members of the set", f"{x!r} is not in {s!r}",
+                                "fix the member", f"needs[{need['code']}].map.nodes[].covers"))
     for lv in LEVELS:
         if not by_level.get(lv):
             add(Finding("NOLEVEL", "error", f"{key} {lv}", "every map has a minimum, baseline and improved gate",
@@ -428,125 +423,6 @@ def check_tasks(tasks: list[dict]) -> list[Finding]:
                                "no evidence requirement", "state the evidence required",
                                "library/tasks[].detail.evidence"))
     return out
-
-
-# --------------------------------------------------------------- acceptance
-
-def evaluate_level(level: dict, rule: Any, observed: dict, sets: dict | None = None,
-                   conditions: dict | None = None) -> tuple[str, list[str]]:
-    """The acceptance state of one map level, and the reasons for it.
-
-    level: the definition (thresholds.<level>): LEVEL_FIELDS; criteria and
-      capacity are lists of {metric, target, unit, compare (">=" or "<="), state}.
-    rule: the level's expression over capability codes.
-    observed: {"capabilities": {code: {"implementation": str|None,
-      "operating": bool, "evidence": "specific"|"general"|None,
-      "covers": {set: [members]}, "approval": one of APPROVALS or None,
-      "approval_required": one of APPROVALS (default competent-person review),
-      "safety_critical": bool}},
-      "measurements": {metric: {"value": number|None, "state": VALUE_STATES}},
-      "envelope": text}
-    sets: {name: [members]} for PER.  conditions: {condition text: bool} for IF.
-    """
-    sets = sets or {}
-    conditions = conditions or {}
-    why: list[str] = []
-    missing = [f for f in LEVEL_FIELDS if not level.get(f)]
-    if missing:
-        return STATES[0], ["definition missing " + ", ".join(missing)]
-    caps = (observed or {}).get("capabilities") or {}
-    if not caps and not (observed or {}).get("measurements"):
-        return STATES[1], ["nothing observed"]
-
-    def has(code: str, member: tuple[str, str] | None = None) -> bool:
-        o = caps.get(code) or {}
-        if not (o.get("implementation") and o.get("operating")):
-            return False            # a design, tool or route alone is not the capability
-        if member:
-            s, x = member
-            return x in (o.get("covers") or {}).get(s, [])
-        return True
-
-    partial_per: list[str] = []
-
-    def met(expr: Any, member: tuple[str, str] | None = None) -> bool | None:
-        """True, False, or None when a condition or set is not established."""
-        if isinstance(expr, str):
-            return has(expr, member)
-        (op, val), = expr.items()
-        if op in ("all", "any"):
-            parts = [met(v, member) for v in val]
-            if op == "all":
-                return False if False in parts else (None if None in parts else True)
-            return True if True in parts else (None if None in parts else False)
-        if op == "if":
-            c = conditions.get(val["condition"])
-            if c is None:
-                return None          # condition not established: unknown, never a pass
-            return met(val["then"], member) if c else True
-        members = sets.get(val["set"])
-        if not members:
-            return None              # the set is undefined: it cannot be covered
-        parts = [met(val["each"], (val["set"], x)) for x in members]
-        if True in parts and not all(p is True for p in parts):
-            partial_per.append(val["set"])
-        return False if False in parts else (None if None in parts else True)
-
-    topo = met(rule)
-    refs = rule_refs(rule)
-    selected = [c for c in refs if (caps.get(c) or {}).get("route")]
-    available = [c for c in refs if has(c)]
-    if topo is None:
-        why.append("a condition or set is not established")
-    elif not topo:
-        why.append("required capabilities not all operating")
-    if partial_per:
-        why.append("PER set covered only in part: " + ", ".join(partial_per))
-    general = [c for c in refs if has(c) and (caps[c].get("evidence") != "specific")]
-    if general:
-        why.append("only general or no evidence for " + ", ".join(sorted(general)))
-    unsafe = []
-    for c in sorted(refs):
-        o = caps.get(c) or {}
-        if o.get("safety_critical") and has(c):
-            need = o.get("approval_required") or "competent-person review"
-            got = o.get("approval")
-            if got not in APPROVALS or APPROVALS.index(got) < APPROVALS.index(need):
-                unsafe.append(c)
-    if unsafe:
-        why.append("safety approval missing for " + ", ".join(unsafe))
-    meas = (observed or {}).get("measurements") or {}
-    unknown, failed, passed = [], [], []
-    for c in list(level.get("criteria") or []) + list(level.get("capacity") or []):
-        if c.get("state") == "n/a":
-            continue
-        m = meas.get(c.get("metric")) or {}
-        v, st = m.get("value"), m.get("state")
-        if v is None or st not in ("evidenced", "calculated") or c.get("target") is None:
-            unknown.append(c.get("metric"))      # an unknown is never a pass
-            continue
-        ok = v >= c["target"] if c.get("compare", ">=") == ">=" else v <= c["target"]
-        (passed if ok else failed).append(c.get("metric"))
-    if unknown:
-        why.append("not measured, not evidenced or target unknown: " + ", ".join(map(str, unknown)))
-    if failed:
-        why.append("below target: " + ", ".join(map(str, failed)))
-    envelope = (observed or {}).get("envelope")
-    if topo is True and envelope and not (general or unsafe or unknown or failed):
-        return STATES[6], why
-    if failed:
-        return (STATES[5] if passed or topo is True else STATES[7]), why
-    if topo is None:
-        return STATES[8], why
-    if topo is False:
-        if partial_per:
-            return STATES[5], why
-        if available:
-            return STATES[3], why
-        return (STATES[2] if selected else STATES[1]), why
-    if not envelope:
-        why.append("no operating envelope stated")
-    return STATES[4], why
 
 
 # ------------------------------------------------------------ consolidation

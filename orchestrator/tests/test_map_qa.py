@@ -38,6 +38,10 @@ def test_baseline_fixture_is_satisfied():
     st, why = mapqa.evaluate_level(LEVEL, {"all": ["source", "treat"]},
                                    observed({"source": op(), "treat": op()}))
     assert st == SAT, why
+    # Without the operating envelope the observations hold for, it is not satisfied.
+    st, why = mapqa.evaluate_level(LEVEL, {"all": ["source", "treat"]},
+                                   observed({"source": op(), "treat": op()}, envelope=None))
+    assert st == "validation pending" and "no operating envelope stated" in why, why
 
 
 # 1. An available tool does not automatically satisfy a capability.
@@ -65,6 +69,9 @@ def test_optional_capability_only_applies_under_its_condition():
     st, _ = mapqa.evaluate_level(LV_NA, rule,
                                  observed(caps, {}), conditions={"livestock kept": True})
     assert st != SAT
+    # Whether livestock are kept is not established: unknown, never a pass.
+    st, why = mapqa.evaluate_level(LV_NA, rule, observed(caps, {}))
+    assert st == "unknown" and any("condition" in w for w in why), why
 
 
 def test_optional_node_inside_all_is_flagged():
