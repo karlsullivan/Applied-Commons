@@ -1,0 +1,16 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,notes
+P01,Post,T45x95,12,1900,95,45,1900,square ends; 95 mm face front to back
+P02,Long rung,T45x95,8,1018,95,45,1018,bottom and top of each frame; 12 counterbored holes
+P03,Short rung,T45x95,12,705,95,45,705,8 counterbored holes
+P04,Slat,T45x95,15,3575,95,45,3575,laid flat; a counterbored hole over each rung
+P05,Sill,T45x95,2,3575,95,45,3575,"laid flat on the bottom rungs, in the sheet slot"
+P06,Top rail,T45x95,1,3575,95,45,3575,on edge on the backs of the rear posts; carries the wall anchors
+P07,Back panel,PLY18,2,1175,1515,18,,end bays; face grain vertical
+P08,Lower brace,T45x95,4,744,95,45,776,"both ends cut plumb, 19 degrees off square and parallel; 4 counterbored holes"
+P09,Upper brace,T45x95,4,763,95,45,802,"both ends cut plumb, 22 degrees off square and parallel; 4 counterbored holes"
+P10,Wall cleat,PLY18,5,1300,71,18,,"ripped at 45 degrees from a 130 mm strip, two cleats a strip; bevel up, sloping down to the wall"
+P11,Shelf base,PLY18,4,253,127,18,,takes a 6 x 3 Gridfinity baseplate
+P12,Shelf back,PLY18,4,253,303,18,,between the cheeks
+P13,Shelf lip,PLY18,4,253,33,18,,in front of the base
+P14,Hanging cleat,PLY18,4,289,71,18,,"ripped at 45 degrees from a 130 mm strip, two cleats a strip; bevel down, sloping down to the wall"
+P15,Shelf cheek,PLY18,8,163,303,18,,tapers from 303 mm at the back to 33 mm at the front; two cheeks from one 163 x 336 piece cut on the diagonal
