@@ -1,0 +1,728 @@
+{
+ "graph_revision": 2663,
+ "accepted_revision": 2639,
+ "maturity": {
+  "unverified": [
+   {
+    "implementation": "afridev-hand-pump",
+    "capability": "water-lifting",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "aqua-aponix-barrel",
+    "capability": "food-aquaponics",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "aqua-blueprint-design-tools",
+    "capability": "food-aquaponics",
+    "claimed": "E2"
+   },
+   {
+    "implementation": "aqua-oasys-ywam",
+    "capability": "food-aquaponics",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "cargo-flattrike",
+    "capability": "trans-light-cargo",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "cargo-oho-trike",
+    "capability": "trans-light-cargo",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "cargo-upcycled-longjohn",
+    "capability": "trans-light-cargo",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "cargo-xtracycle",
+    "capability": "trans-light-cargo",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "carry-in-containers",
+    "capability": "water-distribution",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "clay-pot-with-lid-and-tap",
+    "capability": "safe-water-storage",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "cold-solar-cold-rooms-handbook",
+    "capability": "off-grid-cold-storage",
+    "claimed": "E2-E3"
+   },
+   {
+    "implementation": "cook-aprovecho-rocket-stove",
+    "capability": "clean-cooking",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "cook-diy-solar-cooker",
+    "capability": "clean-cooking",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "cook-ose-rocket-stove",
+    "capability": "clean-cooking",
+    "claimed": "E2"
+   },
+   {
+    "implementation": "cook-ose-teg-stove",
+    "capability": "clean-cooking",
+    "claimed": "E0-E1"
+   },
+   {
+    "implementation": "dfab-parol6",
+    "capability": "ws-digital-fabrication",
+    "claimed": "E2"
+   },
+   {
+    "implementation": "drive-ebics",
+    "capability": "trans-electric-drive-control",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "elec-ereuse",
+    "capability": "ws-electronics-repair",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "elec-ose-pv-line",
+    "capability": "elec-solar-pv-generation",
+    "claimed": "E0-E1"
+   },
+   {
+    "implementation": "evap-mitdlab-chamber",
+    "capability": "store-evaporative-cooling",
+    "claimed": "E2-E3"
+   },
+   {
+    "implementation": "fab-commodity-welder",
+    "capability": "ws-metal-fabrication-welding",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "food-pulp-it-seedling-pots",
+    "capability": "food-field-crops-soil-fertility",
+    "claimed": "E0"
+   },
+   {
+    "implementation": "grow-onecommunity-aquapini",
+    "capability": "winter-protected-cultivation",
+    "claimed": "E0"
+   },
+   {
+    "implementation": "h2s-presence-absence",
+    "capability": "water-quality-testing",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "heat-cold-climate-air-source-heat-pump",
+    "capability": "space-heating-cold-climate",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "hydro-openhydroponics",
+    "capability": "food-hydroponics",
+    "claimed": "E2"
+   },
+   {
+    "implementation": "lora-ttn",
+    "capability": "comms-sensor-network",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "mach-purchase-new",
+    "capability": "ws-machining",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "membrane-filtration-field-kit",
+    "capability": "water-quality-testing",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "mesh-serval",
+    "capability": "comms-offgrid-messaging",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "net-commodity-ptp-bridge",
+    "capability": "comms-site-network",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "off-open-meteo",
+    "capability": "comms-offline-knowledge",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "off-osmand",
+    "capability": "comms-offline-knowledge",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "poultry-atelier-paysan-house",
+    "capability": "food-small-livestock",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "poultry-farmhack-mobile-coop",
+    "capability": "food-small-livestock",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "pump-solar-steve-instructable",
+    "capability": "water-lifting",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "pwr-ose-universal-rotor",
+    "capability": "farm-shared-power-modules",
+    "claimed": "E0-E1"
+   },
+   {
+    "implementation": "san-bioreactor-uddt-ghe",
+    "capability": "san-excreta-treatment",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "san-creativenergie-biogas",
+    "capability": "san-excreta-treatment",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "san-diy-composting-toilet-gelfond",
+    "capability": "san-toilet-containment",
+    "claimed": "E0-E1"
+   },
+   {
+    "implementation": "san-mobile-kompoletten",
+    "capability": "san-toilet-containment",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "san-mofga-common-throne",
+    "capability": "san-toilet-containment",
+    "claimed": "E2-E3"
+   },
+   {
+    "implementation": "san-scaffolding-composting-toilets",
+    "capability": "san-toilet-containment",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "san-unhcr-d406-uddt",
+    "capability": "san-toilet-containment",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "san-vermiculture-eco-toilet",
+    "capability": "san-toilet-containment",
+    "claimed": "E0"
+   },
+   {
+    "implementation": "shel-bamboo-cbsw-base-bahay",
+    "capability": "shel-structure-envelope",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "shel-bamboo-house-city-univ",
+    "capability": "shel-structure-envelope",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "shel-open-building-institute",
+    "capability": "shel-structure-envelope",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "shel-ose-strawbale-house",
+    "capability": "shel-structure-envelope",
+    "claimed": "E0-E1"
+   },
+   {
+    "implementation": "snow-uaf-nanook-ev",
+    "capability": "trans-snow-travel",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "snow-used-snowmobile",
+    "capability": "trans-snow-travel",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "sodis",
+    "capability": "water-disinfection",
+    "claimed": "E2"
+   },
+   {
+    "implementation": "spring-box",
+    "capability": "water-acquisition",
+    "claimed": "E4"
+   },
+   {
+    "implementation": "turbidity-tube",
+    "capability": "water-quality-testing",
+    "claimed": "E3"
+   },
+   {
+    "implementation": "veh-openinverter-ev-conversion",
+    "capability": "trans-road-vehicle",
+    "claimed": "E2"
+   },
+   {
+    "implementation": "veh-used-4wd",
+    "capability": "trans-road-vehicle",
+    "claimed": "E5"
+   },
+   {
+    "implementation": "veh-woodpecker",
+    "capability": "trans-road-vehicle",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "vent-diy-hrv-saskatchewan",
+    "capability": "shel-ventilation-moisture",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "vent-openerv-tw4",
+    "capability": "shel-ventilation-moisture",
+    "claimed": "E1-E2"
+   },
+   {
+    "implementation": "vent-phico-double-flow",
+    "capability": "shel-ventilation-moisture",
+    "claimed": "E1"
+   },
+   {
+    "implementation": "waste-pulp-it-pressed-pulp",
+    "capability": "waste-solid-recovery",
+    "claimed": "E0"
+   },
+   {
+    "implementation": "water-first-flush-68mm-print",
+    "capability": "water-acquisition",
+    "claimed": "E0-E1"
+   },
+   {
+    "implementation": "wood-hand-and-power-tools",
+    "capability": "ws-woodworking",
+    "claimed": "E5"
+   }
+  ],
+  "claim_exceeds_support": [
+   {
+    "implementation": "aqua-ose-greenhouse",
+    "capability": "food-aquaponics",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "aqua-transfarm-baltic",
+    "capability": "food-aquaponics",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "bucket-and-windlass",
+    "capability": "water-lifting",
+    "claimed": "E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "cold-efa-low-carbon-cold-room",
+    "capability": "off-grid-cold-storage",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "cold-farmfreeze-hub",
+    "capability": "off-grid-cold-storage",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "cook-apeli-stove",
+    "capability": "clean-cooking",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "ctrl-project-aura",
+    "capability": "shel-indoor-climate-control",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "design-tespy",
+    "capability": "store-refrigeration-design",
+    "claimed": "E3-E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "dfab-smoothieware",
+    "capability": "ws-digital-fabrication",
+    "claimed": "E3-E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "elec-mk28hw-pump-controller",
+    "capability": "elec-power-conversion-control",
+    "claimed": "E0-E1",
+    "supported": "E0"
+   },
+   {
+    "implementation": "elec-openinverter-stm32-sine",
+    "capability": "elec-power-conversion-control",
+    "claimed": "E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "elec-openpaygo-token",
+    "capability": "elec-metering-payment",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "elec-openspare",
+    "capability": "ws-electronics-repair",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "elec-piggott-axial-flux-turbine",
+    "capability": "elec-small-wind-generation",
+    "claimed": "E3-E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "elec-seeed-turgo",
+    "capability": "elec-micro-hydro-generation",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "elec-uverter",
+    "capability": "elec-power-conversion-control",
+    "claimed": "E1",
+    "supported": "E0"
+   },
+   {
+    "implementation": "evap-coolveg",
+    "capability": "store-evaporative-cooling",
+    "claimed": "E3-E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "evap-smartcool-iot",
+    "capability": "store-evaporative-cooling",
+    "claimed": "E0-E1",
+    "supported": "E0"
+   },
+   {
+    "implementation": "fab-ose-cnc-torch-table",
+    "capability": "ws-metal-fabrication-welding",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "grain-ehgs-app",
+    "capability": "store-hermetic-dry-storage",
+    "claimed": "E0-E1",
+    "supported": "E0"
+   },
+   {
+    "implementation": "grow-umn-deep-winter-greenhouse",
+    "capability": "winter-protected-cultivation",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "hydro-openroots",
+    "capability": "food-hydroponics",
+    "claimed": "E0-E1",
+    "supported": "E0"
+   },
+   {
+    "implementation": "hydro-tidegrow",
+    "capability": "food-hydroponics",
+    "claimed": "E0-E1",
+    "supported": "E0"
+   },
+   {
+    "implementation": "hypochlorite-electrolysis",
+    "capability": "water-disinfection",
+    "claimed": "E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "info-cauldron",
+    "capability": "food-planning-distribution",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "jerrycan-storage",
+    "capability": "safe-water-storage",
+    "claimed": "E5",
+    "supported": "E4"
+   },
+   {
+    "implementation": "mach-milo-v2",
+    "capability": "ws-machining",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "mach-modulathe",
+    "capability": "ws-machining",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "mon-cellarwarden",
+    "capability": "store-cold-chain-monitoring",
+    "claimed": "E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "rope-pump",
+    "capability": "water-lifting",
+    "claimed": "E3-E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "san-double-vip-fossa-alterna",
+    "capability": "san-toilet-containment",
+    "claimed": "E3-E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "settle-and-decant",
+    "capability": "water-filtration",
+    "claimed": "E4",
+    "supported": "E3"
+   },
+   {
+    "implementation": "shel-earthbag-insulated-fill",
+    "capability": "shel-structure-envelope",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "store-cchrc-passive-fridge",
+    "capability": "store-ice-and-passive-cold",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "water-esp32-level-sensor",
+    "capability": "water-system-monitoring",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "water-knowflow-meter",
+    "capability": "water-quality-testing",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   },
+   {
+    "implementation": "water-usepa-treatment-models",
+    "capability": "water-community-treatment",
+    "claimed": "E1-E2",
+    "supported": "E1"
+   },
+   {
+    "implementation": "wood-maslow4-cnc",
+    "capability": "ws-woodworking",
+    "claimed": "E2-E3",
+    "supported": "E2"
+   }
+  ]
+ },
+ "maps_corrected": {
+  "CM-COMMS": [
+   "need minimum_threshold A phone that reaches the emergency number (112 in Estonia and the EU) and receives the national public warnings (EE-ALARM in Estonia) at the property. A device that reaches the emergency number and receives the national public warnings, at the property.",
+   "map geography the national ones where applied (112 and EE-ALARM in Estonia). the national ones where applied; the site profile names them.",
+   "need baseline_note based on Estonian warning channels and rural users' reports. 112 and EE-ALARM are Estonian specifics: review before reuse elsewhere. based on national warning channels and rural users' reports. The emergency number and warning channels of a place come from its site profile.",
+   "level minimum note Estonian channels; elsewhere use the national emergency number and warning system. The emergency number and warning channels are those of the place of use; the site profile names them.",
+   "need baseline_threshold a network covering the house, barns and workshop a network covering the buildings and work areas in use",
+   "metric baseline the network covers the house, barns and workshop the network covers the buildings and work areas in use",
+   "need improved_threshold Two independent internet paths, an off-grid messaging mesh with neighbours, and a long-range sensor network across the property. Communications survive the loss of any one path: two independent internet paths, messaging with neighbours that works without public networks, and remote readings from sensors across the property where the household needs them.",
+   "level improved outcome messaging with neighbours without networks, and sensors across the property. messaging with neighbours without public networks, and sensor readings from across the property where needed.",
+   "level improved acceptance mesh reach test off-grid messaging reach test",
+   "level improved verification mesh reach test off-grid messaging reach test",
+   "unknown improved What reach the off-grid mesh needs What reach off-grid messaging needs",
+   "node CO06 {\"optional\": true, \"note\": \"Any telemetry route that reaches the household; LoRaWAN is one. Required at the improved level only where readings from sensors elsewhere on the property must reach the household.\"}",
+   "cond improved comms-sensor-network readings from sensors elsewhere on the property must reach the household"
+  ],
+  "CM-WATER": [
+   "need improved_threshold with less labour, energy and cost, and built and repaired locally. with less labour, energy and cost; failures restored within a stated time.",
+   "node WA03 {\"optional\": true, \"note\": \"Only where the source does not deliver water by gravity.\"}",
+   "cond minimum water-lifting the source does not deliver water by gravity",
+   "cond baseline water-lifting the source does not deliver water by gravity",
+   "cond improved water-lifting the source does not deliver water by gravity",
+   "valuecond thermotolerant coliforms at the point of delivery (unchlorinated) the supply is not chlorinated",
+   "valuecond free residual chlorine at the point of delivery (chlorinated) the supply is chlorinated",
+   "valuecond treatment capacity where treatment is needed the source test finds a hazard that source protection does not control"
+  ],
+  "CM-SANITATION": [
+   "cover S07 waste-streams [\"animal manure\", \"clean organic waste\"]",
+   "node S07 {\"note\": \"Licensed removal is a route for every stream, including manure and clean organic waste.\"}",
+   "drop improved san-excreta-treatment",
+   "node S06 {\"optional\": true, \"note\": \"One route per stream: treat, or transfer to authorised treatment; competent design, monitoring, approval.\"}",
+   "valuecond treatment performance for faeces and sludge faeces or sludge are treated on site"
+  ],
+  "CM-FOOD": [
+   "drop minimum food-seed-commons",
+   "drop baseline food-seed-commons",
+   "node FD03 {\"note\": \"Required at the improved level: seed saved or obtained on open terms.\"}",
+   "cond baseline winter-protected-cultivation stored food does not cover winter fruit and vegetable needs",
+   "node FD10 {\"note\": \"Baseline only where stored food does not cover winter fruit and vegetable needs; required at the improved level for fresh greens through winter.\"}",
+   "need improved_threshold Most of the diet grown locally year-round with low external inputs: fertility returned from compost, manure, humus and urine; open-pollinated, saved or open-licensed seed; protected cultivation for winter greens. Most of the diet grown locally year-round with low external inputs: fertility returned from the household's own residues, seed saved or obtained on open terms, and fresh greens through winter under protected cultivation.",
+   "level improved conditions fertility returned from compost, manure and treated residues; open seed; fertility returned from the household's own residues; seed saved or obtained on open terms;"
+  ],
+  "CM-GOVERNANCE": [
+   "append baseline gov-succession-closure",
+   "node GOV09 {\"note\": \"Exit terms agreed from the minimum level; succession and closure planned at the improved level.\"}"
+  ],
+  "CM-PRESERVE": [
+   "per minimum food-basket a safe route for each selected food",
+   "valuecond refrigerated food temperature chilled storage is used",
+   "valuecond frozen food temperature frozen storage is used",
+   "valuecond low-acid foods canned only by tested pressure-canning procedures low-acid foods are canned"
+  ],
+  "CM-WORKSHOP": [
+   "cond improved ws-machining the parts need turned, milled or ground features",
+   "node W09 {\"optional\": true}"
+  ],
+  "CM-SOIL": [
+   "rename-if amendments are applied the soil assessment calls for amendments"
+  ]
+ },
+ "capabilities": {
+  "created": [
+   "elec-engine-generation"
+  ],
+  "revised": [
+   "elec-local-generation"
+  ]
+ },
+ "dependencies": [
+  {
+   "capability": "elec-battery-storage",
+   "requires": "elec-engine-generation",
+   "any_group": "",
+   "condition": "permitted generator route"
+  },
+  {
+   "capability": "elec-battery-storage",
+   "requires": "elec-local-generation",
+   "any_group": "supply",
+   "condition": "battery and inverter route"
+  },
+  {
+   "capability": "elec-battery-storage",
+   "requires": "elec-supply-access",
+   "any_group": "supply",
+   "condition": "battery and inverter route"
+  },
+  {
+   "capability": "elec-local-generation",
+   "requires": "elec-engine-generation",
+   "any_group": "generation",
+   "condition": ""
+  }
+ ],
+ "tasks_marked_generic": [
+  "map:CM-CARE:CARE-R1",
+  "map:CM-CARE:CARE-R2",
+  "map:CM-CARE:QA1",
+  "map:CM-CLOTHING:CLO-R2",
+  "map:CM-CLOTHING:CLO-R3",
+  "map:CM-CLOTHING:CLO-R4",
+  "map:CM-CLOTHING:QA1",
+  "map:CM-COMMS:QA1",
+  "map:CM-CONTINUITY:CON-R1",
+  "map:CM-CONTINUITY:CON-R2",
+  "map:CM-CONTINUITY:QA1",
+  "map:CM-ELECTRIC:EL-R2",
+  "map:CM-ELECTRIC:EL-R3",
+  "map:CM-ELECTRIC:EL-R4",
+  "map:CM-ELECTRIC:QA1",
+  "map:CM-EXCHANGE:EXC-R2",
+  "map:CM-EXCHANGE:EXC-R4",
+  "map:CM-EXCHANGE:QA1",
+  "map:CM-FOOD:FD-R1",
+  "map:CM-FOOD:FD-R3",
+  "map:CM-FOOD:QA1",
+  "map:CM-FOOD:QA2",
+  "map:CM-GOVERNANCE:GOV-R2",
+  "map:CM-GOVERNANCE:GOV-R3",
+  "map:CM-GOVERNANCE:QA1",
+  "map:CM-INFRA:INF-R1",
+  "map:CM-INFRA:INF-R2",
+  "map:CM-INFRA:INF-R3",
+  "map:CM-INFRA:QA1",
+  "map:CM-LIVELIHOOD:LIV-R1",
+  "map:CM-LIVELIHOOD:LIV-R2",
+  "map:CM-LIVELIHOOD:LIV-R3",
+  "map:CM-LIVELIHOOD:QA1",
+  "map:CM-MAINTENANCE:MNT-R1",
+  "map:CM-MAINTENANCE:MNT-R2",
+  "map:CM-MAINTENANCE:QA1",
+  "map:CM-MATERIALS:MAT-R2",
+  "map:CM-MATERIALS:MAT-R3",
+  "map:CM-MATERIALS:QA1",
+  "map:CM-MOBILITY:MOB-R2",
+  "map:CM-MOBILITY:MOB-R3",
+  "map:CM-MOBILITY:QA1",
+  "map:CM-PRESERVE:PR-R1",
+  "map:CM-PRESERVE:PR-R3",
+  "map:CM-PRESERVE:PR-R4",
+  "map:CM-PRESERVE:PR-R5",
+  "map:CM-PRESERVE:PR-R6",
+  "map:CM-PRESERVE:QA1",
+  "map:CM-SANITATION:QA1",
+  "map:CM-SANITATION:SA-R1",
+  "map:CM-SANITATION:SA-R3",
+  "map:CM-SANITATION:SA-R4",
+  "map:CM-SHARED:QA1",
+  "map:CM-SHARED:SHR-R2",
+  "map:CM-SHARED:SHR-R4",
+  "map:CM-SKILLS:QA1",
+  "map:CM-SKILLS:SKL-R1",
+  "map:CM-SKILLS:SKL-R2",
+  "map:CM-SOIL:QA1",
+  "map:CM-SOIL:SOIL-R1",
+  "map:CM-SOIL:SOIL-R2",
+  "map:CM-SOIL:SOIL-R3",
+  "map:CM-THERMAL:QA1",
+  "map:CM-THERMAL:TH-R1",
+  "map:CM-THERMAL:TH-R3",
+  "map:CM-THERMAL:TH-R4",
+  "map:CM-TIMBER:QA1",
+  "map:CM-TIMBER:TI-R1",
+  "map:CM-TIMBER:TI-R3",
+  "map:CM-TIMBER:TI-R5",
+  "map:CM-WATER:QA1",
+  "map:CM-WATER:QA2",
+  "map:CM-WATER:WA-R1",
+  "map:CM-WORKSHOP:QA1",
+  "map:CM-WORKSHOP:WS-R2",
+  "map:CM-WORKSHOP:WS-R3",
+  "map:CM-WORKSHOP:WS-R4",
+  "map:CM-WORKSHOP:WS-R5",
+  "map:CM-WORKSHOP:WS-R6"
+ ]
+}

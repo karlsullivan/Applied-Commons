@@ -1,0 +1,11 @@
+graph revision 2663
+inputs: export.json sha256 e01a622a2c12b75772e95ea110db4e4bd5425c4b73d75cde647967d85e13820e, tasks.json sha256 0fdf15637d57f7dd7c0cc3e14576423666306c82dffd0ac5c14086b3b5872659
+needs 23 (without map: household-health-and-home-safety)
+maps 22 {'candidate': 22}
+map entries 205, unique capabilities in maps 200, capabilities 235 {'candidate': 215, 'approved': 20}, in no map 35, in several maps 5
+routes 443 (to an implementation: 2), implementations 246, dependencies 412
+engineering packs referenced 6 ['AC-BP-CH', 'AC-BP-DR', 'AC-BP-PB', 'AC-BP-SH', 'AC-BP-ST', 'AC-BP-WB'], pack ideas 22, research tasks 181 (map tasks 112)
+research register: 112 map tasks, held 98, cited by no map value or unknown 33
+findings: errors 0, warnings 0, gaps 79
+  TASKEV/gap: 79
+non-conformances since the baseline: 142, closed 63, open 79
