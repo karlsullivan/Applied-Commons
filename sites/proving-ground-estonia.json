@@ -1,23 +1,60 @@
 {
  "key": "proving-ground-estonia",
+ "revision": 2,
+ "revised": "2026-12-13",
  "name": "Proving ground (Estonia)",
  "country": "Estonia",
  "jurisdiction": "Estonia (EU)",
  "summary": "The land where Applied Commons builds, measures and improves candidate designs in real use. Capability maps are written for any site; what is particular to this one is kept here.",
- "facts": [
-  {"topic": "Land", "statement": "About 3 ha of mixed field and forest.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
-  {"topic": "Buildings", "statement": "One usable barn, one ruined barn and one ruined house.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
+ "verified_assets": [],
+ "verified_conditions": [],
+ "existing_infrastructure": [
+  {"topic": "Buildings", "statement": "One usable barn without distributed power, one ruined barn and one ruined house.", "basis": "Maintainer, 2026-10-07; capability-map handover, 2026-12-13", "state": "reported, not verified"},
+  {"topic": "Electricity", "statement": "A grid pole and wire to an isolator box: a nominal 230 V / 20 A property connection (4.6 kVA nominal) about 150 m from the barn. No connection or distribution yet; the rating is not an approved usable load or a cable-sizing basis.", "basis": "Maintainer, 2026-10-07; capability-map handover, 2026-12-13", "state": "reported, not verified"},
+  {"topic": "Generator", "statement": "A portable generator.", "basis": "Capability-map handover, 2026-12-13", "state": "reported, not verified"},
   {"topic": "Water", "statement": "A well; its water is not clean or potable.", "basis": "Maintainer, 2026-10-07", "state": "reported, not tested"},
-  {"topic": "Electricity", "statement": "A grid pole and wire to an isolator box; no connection or distribution yet.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
-  {"topic": "Soil", "statement": "Black loamy topsoil over clay.", "basis": "Maintainer, 2026-12-12", "state": "reported, not tested"},
-  {"topic": "Timber", "statement": "Birch and maple available on the land.", "basis": "Outside review, 2026-12-12", "state": "reported, not verified"},
-  {"topic": "Climate", "statement": "Cold, high-latitude climate with short summers and frost in winter.", "basis": "Country level", "state": "general, not measured on site"}
+  {"topic": "Trench", "statement": "An existing trench passes the well.", "basis": "Capability-map handover, 2026-12-13", "state": "reported, not verified"}
  ],
  "constraints": [
+  "Existing buildings, the connection, the generator, the well and the trench are not assumed operational, accessible or sufficient until inspected; the generator is not assumed able to run every load.",
   "Clay subsoil is frost-susceptible and drains poorly: a gravel pad dug into it holds water and heaves, so foundations and pads are kept draining.",
   "The well is not a drinking-water source until it is treated and tested.",
   "There is no electricity on site until the grid connection is made or power is generated.",
+  "Reported high groundwater: no pit, septic tank, soakaway, wetland or below-ground store is assumed feasible until the hydrology is assessed.",
+  "Woodland soil is not assumed suitable for annual crops, nor its clearing lawful or environmentally appropriate; local timber species, volumes and strength grades are not assumed.",
+  "No approval is assumed for public access, food sales, childcare, commercial workshop activity or waste processing.",
   "Its location is published at country level only."
  ],
- "note": "Facts here are as reported and are not yet verified on site. Measurements replace them as trials record them."
+ "proposed_infrastructure": [
+  {"topic": "Power", "statement": "A grid connection, or generated power, with distribution to the usable barn.", "basis": "Maintainer, 2026-10-07", "state": "intended, not designed"},
+  {"topic": "Buildings", "statement": "The ruined barn and the ruined house restored.", "basis": "Maintainer, 2026-10-07", "state": "intended, not planned"}
+ ],
+ "assumptions": [
+  {"topic": "Land", "statement": "About 3 ha of mixed field and forest.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
+  {"topic": "Soil", "statement": "Black loamy topsoil over clay.", "basis": "Maintainer, 2026-12-12", "state": "reported, not tested"},
+  {"topic": "Timber", "statement": "Birch and maple on the land; species mix, quality and volume unverified.", "basis": "Outside review, 2026-12-12; capability-map handover, 2026-12-13", "state": "reported, not verified"},
+  {"topic": "Groundwater", "statement": "High groundwater.", "basis": "Capability-map handover, 2026-12-13", "state": "reported, not measured"},
+  {"topic": "Climate", "statement": "Cold, high-latitude climate with short summers and frost in winter.", "basis": "Country level", "state": "general, not measured on site"}
+ ],
+ "surveys": [
+  {"topic": "Condition survey", "statement": "A walkdown condition register of the buildings, trench and access.", "basis": "CM-INFRA, CM-THERMAL, CM-MAINTENANCE", "state": "not done"},
+  {"topic": "Electrical survey", "statement": "Connection capacity, earthing and the route to the barn checked by a qualified electrician; a measured load profile.", "basis": "CM-ELECTRIC, CM-CONTINUITY", "state": "not done"},
+  {"topic": "Well water", "statement": "A laboratory test of the well water and a sanitary inspection of the well.", "basis": "CM-WATER", "state": "not done"},
+  {"topic": "Groundwater and drainage", "statement": "Seasonal groundwater level and drainage, before any pit, tank, soakaway or below-ground store.", "basis": "CM-SANITATION, CM-PRESERVE, CM-INFRA", "state": "not done"},
+  {"topic": "Soil", "statement": "A representative soil test of each management zone.", "basis": "CM-SOIL, CM-FOOD", "state": "not done"},
+  {"topic": "Woodland", "statement": "Species, volume, quality and harvesting rights of the woodland.", "basis": "CM-TIMBER", "state": "not done"},
+  {"topic": "Access", "statement": "Access rights and seasonal access to the land and buildings.", "basis": "CM-INFRA, CM-MOBILITY", "state": "not done"},
+  {"topic": "Signal", "statement": "Mobile signal and internet service at the buildings.", "basis": "CM-COMMS", "state": "not done"}
+ ],
+ "demand": [
+  {"topic": "Trials", "statement": "Build, measure and improve Applied Commons candidate designs in real use.", "basis": "Maintainer, 2026-10-07", "state": "intended"},
+  {"topic": "Occupants, activities and loads", "statement": "Recorded when trials are planned.", "basis": "", "state": "unknown"}
+ ],
+ "jurisdiction_notes": [
+  "Estonian and EU law apply.",
+  "Emergency number 112; public warnings through EE-ALARM and kriis.ee.",
+  "National drinking-water requirements apply to any water used for drinking.",
+  "Building, sanitation, food-business and entity approvals depend on the activity."
+ ],
+ "note": "Nothing here is yet verified on site. Entries move to verified assets and conditions as surveys and trials record them."
 }

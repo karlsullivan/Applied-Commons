@@ -302,3 +302,16 @@ def _export(sabotage=False):
 
 def _findings(export, check):
     return [f for f in mapqa.run(export)["findings"] if f["check"] == check]
+
+
+def test_strict_targets_compare_strictly():
+    lv = copy.deepcopy(LEVEL)
+    lv["criteria"] = [{"metric": "turbidity", "target": 5, "unit": "NTU", "compare": "<",
+                       "state": "evidenced", "source": "s"}]
+    caps = {"source": op(), "treat": op()}
+    meas = dict(GOOD_MEAS, turbidity={"value": 5, "state": "evidenced"})
+    st, why = mapqa.evaluate_level(lv, {"all": ["source", "treat"]}, observed(caps, meas))
+    assert st != SAT and any("below target" in w for w in why), why
+    meas["turbidity"] = {"value": 4.9, "state": "evidenced"}
+    st, why = mapqa.evaluate_level(lv, {"all": ["source", "treat"]}, observed(caps, meas))
+    assert st == SAT, why

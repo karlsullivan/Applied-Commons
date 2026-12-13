@@ -28,6 +28,9 @@ LEVELS = ("minimum", "baseline", "improved")
 OPS = ("all", "any", "if", "per")
 #: How a value is known (release section 7).
 VALUE_STATES = ("evidenced", "calculated", "estimated", "assumed", "unknown", "n/a")
+#: How a measured value is compared with its target ("pass" criteria use = 1).
+COMPARE = {">=": lambda v, t: v >= t, "<=": lambda v, t: v <= t, "=": lambda v, t: v == t,
+           "<": lambda v, t: v < t, ">": lambda v, t: v > t}
 #: What a complete level definition states (release section 4.2). The
 #: required, conditional and alternative capabilities are the level's rule.
 LEVEL_FIELDS = ("outcome", "demand", "conditions", "capacity", "criteria", "safety",
@@ -121,7 +124,7 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
     """The acceptance state of one level, and the reasons for it.
 
     level: the definition (LEVEL_FIELDS); capacity and criteria are lists of
-      {metric, target, compare (">=", "<=" or "="), state}.
+      {metric, target, compare (COMPARE), state}.
     rule: the level's expression over capability codes.
     observed: {"capabilities": {code: {"route", "implementation",
       "operating": bool, "evidence": "specific"|"general"|None,
@@ -210,7 +213,7 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
             unknown.append(c.get("metric"))      # an unknown is never a pass
             continue
         cmp = c.get("compare") or ">="
-        ok = v >= c["target"] if cmp == ">=" else v <= c["target"] if cmp == "<=" else v == c["target"]
+        ok = COMPARE.get(cmp, COMPARE[">="])(v, c["target"])
         (passed if ok else failed).append(c.get("metric"))
     if unknown:
         why.append("not measured, not evidenced or target unknown: " + ", ".join(map(str, unknown)))

@@ -67,7 +67,7 @@ NODE_KEY = r"^[A-Z][A-Z0-9]{0,7}[0-9]{2}$"
 #: from evidenced inputs, estimated, assumed for a stated scenario, unknown,
 #: or not applicable (acceptance.VALUE_STATES).
 VALUE_STATES = acceptance.VALUE_STATES
-COMPARE = (">=", "<=", "=")
+COMPARE = tuple(acceptance.COMPARE)
 SET_KEY = r"^[a-z0-9][a-z0-9-]{1,39}$"
 SITE_KEY = r"^[a-z0-9][a-z0-9-]{1,59}$"
 #: When a dependency applies: to set the capability up, to build it, to
