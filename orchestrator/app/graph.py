@@ -25,7 +25,7 @@ evidence supports, E0 without any, whatever is claimed for it.
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, ClassVar
 
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, field_validator
@@ -47,7 +47,21 @@ PATHWAYS = ("purchase", "salvage", "recondition", "fabricate", "bootstrap",
             "experimental", "practice", "other")
 ROLES = ("candidate_implementation", "baseline", "alternative")
 RELEVANCE = ("required", "supporting")
-DEPENDENCY_KINDS = ("requires", "benefits-from")
+#: 'feedback' is a production or exchange loop (timber feeds the workshop
+#: that converts it): never a prerequisite, so it may close a cycle.
+DEPENDENCY_KINDS = ("requires", "benefits-from", "feedback")
+#: How a capability can be had (capability routes). A route is a way of
+#: getting the service, not a design: designs stay implementations.
+ACCESS_MODES = ("manual", "purchase", "hire", "service", "shared", "restore", "fabricate",
+                "practice", "other")
+#: Capability maps (needs.map, maintainer handovers 2026-12-13).
+MAP_LEVELS = ("minimum", "baseline", "improved")
+#: Where a threshold comes from: an AC planning proposal, an external
+#: source, a legal requirement, or a measured result.
+THRESHOLD_BASIS = ("ac-proposed", "external", "legal", "measured")
+MAP_FAMILIES = ("first-wave", "physical", "service", "organisation")
+MAP_KEY = r"^CM-[A-Z]{2,20}$"
+NODE_KEY = r"^[A-Z][A-Z0-9]{0,7}[0-9]{2}$"
 LICENCE_CLASSES = ("open", "share-alike", "non-commercial", "restricted", "none", "unknown")
 CONFIDENCE = ("low", "medium", "high", "unknown")
 DEPENDENCY_LEVELS = ("none", "low", "medium", "high", "unknown")
@@ -241,6 +255,202 @@ class SourceIn(_Clipped):
         }
 
 
+class RouteIn(_Clipped):
+    """One way to have a capability: done by hand, bought, hired or bought
+    as a service, shared, restored, made, or a practice. It may point at an
+    implementation (a design) or an AC engineering pack."""
+    name: str = Field(min_length=3, max_length=200)
+    access: str = "other"
+    note: str = Field(default="", max_length=600)
+    implementation: str | None = None
+    pack: str | None = Field(default=None, pattern=r"^AC-BP-[A-Z]{2,6}$")
+
+    @field_validator("access")
+    @classmethod
+    def _access(cls, value):
+        return _choice(value, ACCESS_MODES, "other")
+
+    @field_validator("implementation", mode="before")
+    @classmethod
+    def _impl(cls, value):
+        return _code(value) if value else None
+
+
+class ThresholdIn(_Clipped):
+    """How a map threshold is accepted and where it comes from. The
+    condition itself is the need's minimum/baseline/improved text."""
+    acceptance: str = Field(default="", max_length=1000)
+    basis: str = "ac-proposed"
+    sources: list[str] = Field(default_factory=list, max_length=10)
+    locator: str = Field(default="", max_length=300)
+    note: str = Field(default="", max_length=600)
+
+    @field_validator("basis")
+    @classmethod
+    def _basis(cls, value):
+        return _choice(value, THRESHOLD_BASIS, "ac-proposed")
+
+
+class NodeIn(_Clipped):
+    """A map's logical node key (W01) on a canonical capability."""
+    key: str = Field(pattern=NODE_KEY)
+    capability: str
+    optional: bool = False
+    note: str = Field(default="", max_length=600)
+
+    @field_validator("capability", mode="before")
+    @classmethod
+    def _code(cls, value):
+        return _code(value)
+
+
+class RuleIn(_Clipped):
+    """A service bundle: expr is a node key or capability code, or
+    {"all": [...]} / {"any": [...]} of them."""
+    level: str
+    label: str = Field(default="", max_length=200)
+    expr: Any
+    note: str = Field(default="", max_length=600)
+
+
+class MapIn(_Clipped):
+    """A need or enabling capability developed as a capability map. Its
+    structure (nodes, rules, references) is refused when over its limit,
+    never cut."""
+    unclipped: ClassVar[tuple[str, ...]] = ("nodes", "rules", "also_serves", "library",
+                                            "sources")
+    key: str = Field(pattern=MAP_KEY)
+    family: str = "first-wave"
+    primary: str = Field(default="", max_length=400)
+    also_serves: list[str] = Field(default_factory=list, max_length=12)
+    boundary: str = Field(default="", max_length=1500)
+    users: str = Field(default="", max_length=600)
+    geography: str = Field(default="", max_length=800)
+    assumptions: list[str] = Field(default_factory=list, max_length=20)
+    thresholds: dict[str, ThresholdIn] = Field(default_factory=dict)
+    metrics: list[str] = Field(default_factory=list, max_length=20)
+    nodes: list[NodeIn] = Field(default_factory=list, max_length=20)
+    rules: list[RuleIn] = Field(default_factory=list, max_length=8)
+    bootstrap: list[str] = Field(default_factory=list, max_length=20)
+    external_dependencies: list[str] = Field(default_factory=list, max_length=20)
+    bottlenecks: list[str] = Field(default_factory=list, max_length=20)
+    candidate_packs: list[str] = Field(default_factory=list, max_length=20)
+    validation_plan: list[str] = Field(default_factory=list, max_length=20)
+    safety_boundary: str = Field(default="", max_length=1500)
+    value: str = Field(default="", max_length=1000)
+    library: list[str] = Field(default_factory=list, max_length=30)
+    sources: list[str] = Field(default_factory=list, max_length=20)
+
+    @field_validator("family")
+    @classmethod
+    def _family(cls, value):
+        return _choice(value, MAP_FAMILIES, "first-wave")
+
+    @field_validator("thresholds", mode="before")
+    @classmethod
+    def _levels(cls, value):
+        value = value if isinstance(value, dict) else {}
+        return {k: v for k, v in value.items() if k in MAP_LEVELS}
+
+    @field_validator("assumptions", "metrics", "bootstrap", "external_dependencies",
+                     "bottlenecks", "candidate_packs", "validation_plan", mode="before")
+    @classmethod
+    def _lists(cls, value):
+        return _texts(value, 20, 600)
+
+
+def rule_refs(expr: Any) -> list[str]:
+    """Every leaf of a rule expression; a malformed expression is a
+    ValueError."""
+    if isinstance(expr, str):
+        return [expr]
+    if isinstance(expr, dict) and len(expr) == 1 and next(iter(expr)) in ("all", "any"):
+        items = next(iter(expr.values()))
+        if not isinstance(items, list) or not items:
+            raise ValueError("an all/any needs a non-empty list")
+        return [r for item in items for r in rule_refs(item)]
+    raise ValueError(f"not a rule expression: {expr!r}")
+
+
+def _canonical(expr: Any, keys: dict[str, str]) -> Any:
+    """The expression with node keys replaced by capability codes."""
+    if isinstance(expr, str):
+        return keys.get(expr, _code(expr))
+    op, items = next(iter(expr.items()))
+    return {op: [_canonical(i, keys) for i in items]}
+
+
+def check_map(m: MapIn, known: set[str], categories: set[str],
+              sources: set[str]) -> tuple[dict | None, list[str]]:
+    """The map as stored (rules in capability codes), or None and the
+    reasons it cannot be: a node key used twice, a capability, category or
+    source that does not exist, a rule that is not an all/any of known
+    capabilities. A broken reference is refused, never dropped."""
+    problems = []
+    keys: dict[str, str] = {}
+    for n in m.nodes:
+        if n.key in keys:
+            problems.append(f"node key {n.key} used twice")
+        keys[n.key] = n.capability
+        if n.capability not in known:
+            problems.append(f"node {n.key}: no capability {n.capability!r}")
+    if len(set(keys.values())) < len(keys):
+        problems.append("one capability under two node keys")
+    for name in m.also_serves:
+        if name.lower() not in categories:
+            problems.append(f"no category named {name!r}")
+    for key in [*m.sources, *(s for t in m.thresholds.values() for s in t.sources)]:
+        if key not in sources:
+            problems.append(f"no source {key!r}")
+    rules = []
+    for r in m.rules:
+        try:
+            refs = rule_refs(r.expr)
+        except ValueError as exc:
+            problems.append(f"rule {r.level}: {exc}")
+            continue
+        for ref in refs:
+            if ref not in keys and _code(ref) not in known:
+                problems.append(f"rule {r.level}: {ref!r} is neither a node nor a capability")
+        rules.append({"level": r.level, "label": r.label, "note": r.note,
+                      "expr": _canonical(r.expr, keys)})
+    if problems:
+        return None, problems
+    stored = m.model_dump(mode="json")
+    stored["rules"] = rules
+    return stored, []
+
+
+def requires_cycle(edges: list[tuple[str, str]]) -> list[str] | None:
+    """A cycle of hard dependencies among (capability, requires) edges, as
+    the list of codes around it, or None."""
+    graph_: dict[str, list[str]] = {}
+    for a, b in edges:
+        graph_.setdefault(a, []).append(b)
+    state: dict[str, int] = {}
+    path: list[str] = []
+
+    def visit(node: str) -> list[str] | None:
+        state[node] = 1
+        path.append(node)
+        for nxt in graph_.get(node, []):
+            if state.get(nxt) == 1:
+                return path[path.index(nxt):] + [nxt]
+            if nxt not in state:
+                found = visit(nxt)
+                if found:
+                    return found
+        path.pop()
+        state[node] = 2
+        return None
+    for node in sorted(graph_):
+        if node not in state:
+            found = visit(node)
+            if found:
+                return found
+    return None
+
+
 class NeedIn(_Clipped):
     code: str = Field(pattern=CODE)
     category: str = Field(min_length=2, max_length=160)
@@ -252,6 +462,7 @@ class NeedIn(_Clipped):
     improvements: list[str] = Field(default_factory=list)
     baseline_status: str = "unknown"
     baseline_note: str = Field(default="", max_length=1000)
+    map: MapIn | None = None
 
     @field_validator("code", mode="before")
     @classmethod
@@ -292,6 +503,7 @@ class CapabilityIn(_Clipped):
     confidence: str = "unknown"
     uncertainties: list[str] = Field(default_factory=list)
     safety_critical: bool = False
+    routes: list[RouteIn] = Field(default_factory=list, max_length=12)
 
     @field_validator("code", mode="before")
     @classmethod
@@ -338,7 +550,8 @@ class CapabilityIn(_Clipped):
                 "self_reproduction_fraction": self.self_reproduction_fraction,
                 "resilience": Jsonb(self.resilience), "failure_modes": Jsonb(self.failure_modes),
                 "confidence": self.confidence, "uncertainties": Jsonb(self.uncertainties),
-                "safety_critical": self.safety_critical}
+                "safety_critical": self.safety_critical,
+                "routes": Jsonb([r.model_dump(mode="json") for r in self.routes])}
 
 
 class LinkIn(_Clipped):
@@ -377,6 +590,10 @@ class DependencyIn(_Clipped):
     state: str = "INFERRED"
     source: str | None = None
     locator: str = Field(default="", max_length=300)
+    #: Edges of one capability sharing a group are alternatives (ANY).
+    any_group: str = Field(default="", pattern=r"^[a-z0-9-]{0,40}$")
+    #: The route or situation the requirement applies to ('' = always).
+    condition: str = Field(default="", max_length=300)
 
     @field_validator("capability", "requires", mode="before")
     @classmethod
@@ -689,12 +906,19 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         if capability["id"] == required["id"]:
             up.skip(f"{what}: a capability cannot require itself")
             continue
+        if d.kind == "requires":
+            loop = _requires_path(cur, required["id"], capability["id"])
+            if loop:
+                up.skip(f"{what}: would close a cycle of hard dependencies "
+                        f"({' -> '.join([d.capability, *loop])}); make one edge "
+                        "benefits-from or feedback")
+                continue
         state, source_id = up.evidence(d.state, d.source, what)
         _edge(up, "capability_dependencies", "capability_id, requires_id",
               ("capability_id", "requires_id"), {
             "capability_id": capability["id"], "requires_id": required["id"],
             "kind": d.kind, "note": d.note, "state": state, "source_id": source_id,
-            "locator": d.locator})
+            "locator": d.locator, "any_group": d.any_group, "condition": d.condition})
 
     for i in item.implementations:
         capability = up.lookup("capabilities", "code", i.capability)
@@ -757,9 +981,59 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
              a.locator, a.excerpt, a.basis, item.proposed_by, up.id))
         up.count("assessments_created")
 
+    # Maps last: their nodes and rules refer to capabilities this update may
+    # have created. A decided need keeps its map, as it keeps its text.
+    with_map = [n for n in item.needs if n.map is not None]
+    if with_map:
+        cur.execute("SELECT code FROM capabilities WHERE status <> 'rejected'")
+        known = {r["code"] for r in cur.fetchall()}
+        cur.execute("SELECT lower(name) AS name FROM need_categories")
+        categories = {r["name"] for r in cur.fetchall()}
+        cur.execute("SELECT key FROM graph_sources")
+        source_keys = {r["key"] for r in cur.fetchall()}
+        for n in with_map:
+            row = up.lookup("needs", "code", n.code)
+            if row is None:
+                continue
+            if row["status"] != "candidate":
+                up.count("maps_kept")
+                continue
+            stored, problems = check_map(n.map, known, categories, source_keys)
+            if stored is None:
+                for p in problems:
+                    up.skip(f"map {n.code}: {p}")
+                continue
+            cur.execute("UPDATE needs SET map = %s, updated_at = NOW(), "
+                        "revision = nextval('graph_revision') WHERE id = %s",
+                        (Jsonb(stored), row["id"]))
+            up.count("maps_stored")
+
     cur.execute("UPDATE graph_updates SET counts = %s WHERE id = %s",
                 (Jsonb({**up.counts, "skipped": len(up.skipped)}), up.id))
     return {"update_id": up.id, "counts": up.counts, "skipped": up.skipped}
+
+
+def _requires_path(cur, start: int, goal: int) -> list[str] | None:
+    """The codes along a path of active hard dependencies from ``start``
+    to ``goal``, or None."""
+    cur.execute(
+        """
+        WITH RECURSIVE walk(id, path) AS (
+            SELECT %s::bigint, ARRAY[%s::bigint]
+            UNION ALL
+            SELECT d.requires_id, w.path || d.requires_id
+            FROM capability_dependencies d JOIN walk w ON d.capability_id = w.id
+            WHERE d.kind = 'requires' AND d.status = 'active'
+              AND NOT d.requires_id = ANY(w.path)
+        )
+        SELECT path FROM walk WHERE id = %s LIMIT 1
+        """, (start, start, goal))
+    row = cur.fetchone()
+    if row is None:
+        return None
+    cur.execute("SELECT id, code FROM capabilities WHERE id = ANY(%s)", (row["path"],))
+    codes = {r["id"]: r["code"] for r in cur.fetchall()}
+    return [codes[i] for i in row["path"]]
 
 
 # ---------------------------------------------------------------------------
@@ -896,6 +1170,7 @@ def _capability(row: dict) -> dict[str, Any]:
                                "self_reproduction_fraction", "resilience", "failure_modes",
                                "confidence", "uncertainties", "safety_critical", "revision")}
     out["bootstrap"] = show_range(row["bootstrap_min"], row["bootstrap_max"], "B")
+    out["routes"] = row.get("routes") or []
     return out
 
 
@@ -916,7 +1191,8 @@ def _links(cur, where: str, params: tuple) -> list[dict]:
 def _dependencies(cur, where: str, params: tuple) -> list[dict]:
     cur.execute(
         "SELECT d.id, a.code AS capability, a.name AS capability_name, b.code AS requires, "
-        "b.name AS requires_name, d.kind, d.note, d.state, d.locator, s.key AS source, d.status "
+        "b.name AS requires_name, d.kind, d.note, d.state, d.locator, s.key AS source, d.status, "
+        "d.any_group, d.condition "
         "FROM capability_dependencies d JOIN capabilities a ON a.id = d.capability_id "
         "JOIN capabilities b ON b.id = d.requires_id "
         "LEFT JOIN graph_sources s ON s.id = d.source_id "
@@ -1049,8 +1325,41 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
     links = [l for l in _links(cur, "l.status = 'active' AND l.capability_id = ANY(%s)",
                                (cap_ids,))
              if l["need_id"] is None or l["need_id"] in need_ids]
-    deps = _dependencies(cur, "d.status = 'active' AND d.capability_id = ANY(%s) "
-                              "AND d.requires_id = ANY(%s)", (cap_ids, cap_ids))
+    # A map or an exported capability may refer to a capability not in this
+    # export (a candidate, when only approved records are exported): it is
+    # listed as pending, never dropped; a reference to a rejected or missing
+    # capability is a problem. An edge between two nodes of one exported map
+    # is kept, so the map can be drawn whole.
+    within = [[node.get("capability") for node in (n.get("map") or {}).get("nodes") or []]
+              for n in needs]
+    deps = _dependencies(cur, "d.status = 'active' AND (d.capability_id = ANY(%s) "
+                              "OR d.requires_id = ANY(%s) OR EXISTS (SELECT 1 FROM "
+                              "jsonb_array_elements(%s::jsonb) m(codes) WHERE m.codes ? a.code "
+                              "AND m.codes ? b.code))",
+                         (cap_ids, cap_ids, Jsonb(within)))
+    exported = {c["code"] for c in caps}
+    referenced = {d["capability"] for d in deps} | {d["requires"] for d in deps}
+    problems: list[str] = []
+    for n in needs:
+        m = n.get("map") or {}
+        for node in m.get("nodes") or []:
+            referenced.add(node.get("capability"))
+        for r in m.get("rules") or []:
+            try:
+                referenced.update(rule_refs(r.get("expr")))
+            except ValueError as exc:
+                problems.append(f"map {n['code']}: rule {r.get('level')}: {exc}")
+    referenced.discard(None)
+    cur.execute("SELECT code, name, status FROM capabilities WHERE code = ANY(%s)",
+                (sorted(referenced - exported),))
+    pending = [r for r in cur.fetchall() if r["status"] != "rejected"]
+    missing = referenced - exported - {p["code"] for p in pending}
+    problems += [f"reference to a rejected or missing capability {c!r}" for c in sorted(missing)]
+    deps = [d for d in deps if d["capability"] not in missing and d["requires"] not in missing]
+    loop = requires_cycle([(d["capability"], d["requires"]) for d in deps
+                           if d["kind"] == "requires"])
+    if loop:
+        problems.append("cycle of hard dependencies: " + " -> ".join(loop))
     cur.execute(
         "SELECT a.subject_type, a.subject_id, a.attribute, a.value, a.state, a.locator, "
         "a.excerpt, a.basis, a.assessor, s.key AS source FROM graph_assessments a "
@@ -1082,13 +1391,16 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
         "needs": [{**{k: n[k] for k in ("code", "name", "desired_state", "minimum_threshold",
                                         "baseline_threshold", "improved_threshold",
                                         "improvements", "baseline_status", "baseline_note",
-                                        "status")},
+                                        "status", "map")},
                    "category_id": n["category_id"]} for n in needs],
         "capabilities": [_capability(c) for c in caps],
+        "pending": pending,
+        "problems": problems,
         "links": [{k: l[k] for k in ("capability", "category", "need", "relevance", "note",
                                      "state", "source", "locator")} for l in links],
         "dependencies": [{k: d[k] for k in ("capability", "requires", "kind", "note", "state",
-                                            "source", "locator")} for d in deps],
+                                            "source", "locator", "any_group", "condition")}
+                         for d in deps],
         "implementations": [{**_implementation(i, supported),
                              "capability": cap_code[i["capability_id"]]} for i in impls],
         "assessments": assessments,

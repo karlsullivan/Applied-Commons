@@ -16,7 +16,7 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 DATABASE_URL = os.environ["DATABASE_URL"]
@@ -3599,6 +3599,89 @@ def library_tasks(status: str = "open", kind: str | None = None):
                         "FROM library_tasks WHERE status = %s AND (%s::text IS NULL OR kind = %s) "
                         "ORDER BY priority, key", (status, kind, kind))
             return cur.fetchall()
+
+
+class LibraryTaskIn(BaseModel):
+    """A research task on a capability map (handovers 2026-12-13): desk
+    research for AC's research workers (capability-gap) or observation,
+    survey and pilot work for a person (field-work)."""
+    key: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9:._-]{2,200}$")
+    kind: str = Field(pattern="^(capability-gap|field-work)$")
+    subject: str = Field(default="", max_length=300)
+    title: str = Field(min_length=3, max_length=500)
+    priority: int = Field(default=3, ge=1, le=5)
+    detail: dict[str, Any]
+
+    @model_validator(mode="after")
+    def _bounded(self):
+        missing = [f for f in library.GAP_FIELDS if not self.detail.get(f)]
+        if missing:
+            raise ValueError(f"task {self.key}: detail needs {', '.join(missing)}")
+        deps = self.detail.get("depends_on", [])
+        if not isinstance(deps, list) or not all(isinstance(d, str) for d in deps):
+            raise ValueError(f"task {self.key}: depends_on is a list of task keys")
+        if not isinstance(self.detail.get("active", True), bool):
+            raise ValueError(f"task {self.key}: active is true or false")
+        return self
+
+
+class LibraryTasksIn(BaseModel):
+    tasks: list[LibraryTaskIn] = Field(min_length=1, max_length=500)
+    decided_by: str = Field(min_length=2, max_length=200)
+
+
+@app.post("/library/tasks")
+def library_tasks_open(item: LibraryTasksIn):
+    """Open or revise capability-map research tasks, by key. An open task is
+    revised (activating it is a revision: detail.active); a closed one is
+    kept as decided. A task waits for the tasks in detail.depends_on, which
+    must exist or come in the same request and may not form a loop.
+    Nothing is written if any task is refused (422)."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            keys = [t.key for t in item.tasks]
+            if len(set(keys)) < len(keys):
+                raise HTTPException(status_code=422, detail="a task key is given twice")
+            cur.execute("SELECT key, kind, detail FROM library_tasks")
+            existing = {r["key"]: r for r in cur.fetchall()}
+            known = set(existing) | set(keys)
+            unknown = sorted({d for t in item.tasks for d in t.detail.get("depends_on", [])}
+                             - known)
+            if unknown:
+                raise HTTPException(status_code=422,
+                                    detail=f"depends on no such task: {', '.join(unknown)}")
+            waits = {k: list((r["detail"] or {}).get("depends_on") or [])
+                     for k, r in existing.items()}
+            waits.update({t.key: t.detail.get("depends_on", []) for t in item.tasks})
+            loop = graph.requires_cycle([(k, d) for k, ds in waits.items() for d in ds])
+            if loop:
+                raise HTTPException(status_code=422,
+                                    detail="tasks wait on each other: " + " -> ".join(loop))
+            clash = [t.key for t in item.tasks
+                     if t.key in existing and existing[t.key]["kind"] != t.kind]
+            if clash:
+                raise HTTPException(status_code=422,
+                                    detail=f"key held by a task of another kind: {clash[0]}")
+            report = {"opened": 0, "revised": 0, "kept": []}
+            for t in item.tasks:
+                detail = {**t.detail, "opened_by": item.decided_by}
+                cur.execute(
+                    """
+                    INSERT INTO library_tasks (key, kind, subject, title, detail, priority)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (key) DO UPDATE SET subject = EXCLUDED.subject,
+                        title = EXCLUDED.title, detail = EXCLUDED.detail,
+                        priority = EXCLUDED.priority
+                        WHERE library_tasks.status = 'open'
+                    RETURNING (xmax = 0) AS inserted
+                    """,
+                    (t.key, t.kind, t.subject, t.title, Jsonb(detail), t.priority))
+                row = cur.fetchone()
+                if row is None:
+                    report["kept"].append(t.key)
+                else:
+                    report["opened" if row["inserted"] else "revised"] += 1
+            return report
 
 
 @app.post("/library/records/{key:path}/review")

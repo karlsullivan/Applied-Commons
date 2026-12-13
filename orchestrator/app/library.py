@@ -765,7 +765,12 @@ MONTHLY_QUOTA = 10
 #: through the catalogue pipeline instead; cycles, scope, conflicts and
 #: package changes need a person.
 RESEARCHABLE = ("design-audit", "licence", "reconcile", "interface", "discovery",
-                "enterprise-evidence", "dependency")
+                "enterprise-evidence", "dependency", "capability-gap")
+#: What a capability-map research task states before it is opened
+#: (handovers 2026-12-13): the question, the decision it serves, where it
+#: stops, what it delivers and what happens next.
+GAP_FIELDS = ("map", "question", "decision", "boundaries", "deliverable", "stop_condition",
+              "next_action")
 RECOMMENDATIONS = ("evidence-sufficient", "more-research", "not-findable")
 _KIND_INSTRUCTIONS = {
     "design-audit": (
@@ -805,6 +810,14 @@ _KIND_INSTRUCTIONS = {
         "number, lead times, interchangeability and standard sizes, and how concentrated "
         "supply is. Attribute: supplier_count, lead_time_days, substitutability, "
         "concentration_risk or standard."),
+    "capability-gap": (
+        "Answer the question of a capability map node, within the boundaries in the task "
+        "detail, for the decision it names. Prefer established engineering manuals, "
+        "extension bulletins, standards and published field results. Report thresholds, "
+        "quantities, failure modes and maintenance burdens only as found, with place, date "
+        "and units; a figure from another climate or scale is context. Stop at the stop "
+        "condition and deliver what it names. Attribute: threshold_<name>, route, "
+        "failure_mode, maintenance, skill, input, safety_limit or source_manual."),
 }
 
 
@@ -888,6 +901,13 @@ def research_due(cur, budget: int) -> list[Json]:
             FROM library_tasks t
             WHERE t.status = 'open' AND t.kind = ANY(%s)
               AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.unit_key = %s || ':' || t.key)
+              -- staged research (handovers 2026-12-13): a task waits until it is
+              -- activated and the tasks it depends on are closed
+              AND COALESCE(t.detail->>'active', 'true') = 'true'
+              AND NOT EXISTS (
+                  SELECT 1 FROM library_tasks d
+                  WHERE d.status = 'open' AND jsonb_typeof(t.detail->'depends_on') = 'array'
+                    AND t.detail->'depends_on' ? d.key)
               -- a design already in the catalogue is audited by the catalogue pipeline
               AND NOT (t.kind = 'design-audit' AND EXISTS (
                   SELECT 1 FROM library_links l JOIN library_records r ON r.id = l.record_id
@@ -940,6 +960,17 @@ def research_input(cur, task: Json) -> Json:
         cur.execute("SELECT name, layer, COALESCE(track, 'need') AS track FROM need_categories "
                     "ORDER BY layer NULLS LAST, name")
         context["ac_categories"] = cur.fetchall()
+    if task["kind"] == "capability-gap":
+        detail = task.get("detail") or {}
+        codes = [c for c in detail.get("capabilities") or [] if isinstance(c, str)]
+        cur.execute("SELECT code, name, status, description, purpose, requires, produces, "
+                    "failure_modes, uncertainties, routes FROM capabilities "
+                    "WHERE code = ANY(%s) ORDER BY code", (codes,))
+        context["capabilities"] = cur.fetchall()
+        cur.execute("SELECT code, name, map->'thresholds' AS thresholds, "
+                    "map->'boundary' AS boundary, map->'assumptions' AS assumptions "
+                    "FROM needs WHERE map->>'key' = %s", (detail.get("map"),))
+        context["map"] = cur.fetchone()
     return {
         "task": {k: task[k] for k in ("key", "kind", "title", "detail")},
         "record": ({"key": subject["external_key"], "name": subject["name"],

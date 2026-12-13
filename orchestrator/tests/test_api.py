@@ -3335,3 +3335,207 @@ def test_one_standard_verification_at_a_time_and_research_comes_first(client):
     assert claim(client, APOLLO, types).json()["job"] is None  # the other waits
     sql("UPDATE jobs SET lease_until = NOW() - INTERVAL '1 minute' WHERE id = %s", got["id"])
     assert claim(client, APOLLO, types).json()["job"] is not None  # a lapsed lease frees it
+
+
+# ---------------------------------------------------------------------------
+# Capability maps (handovers 2026-12-13)
+# ---------------------------------------------------------------------------
+
+
+def water_map(**changes):
+    m = {"key": "CM-WATERTEST", "primary": "Water", "also_serves": ["Energy"],
+         "boundary": "One household's supply.",
+         "thresholds": {"minimum": {"acceptance": "Volume metered over a week",
+                                    "basis": "external", "sources": ["gingery-shop-from-scrap"]}},
+         "nodes": [{"key": "WT01", "capability": "pumping"},
+                   {"key": "WT02", "capability": "precision-turning", "optional": True}],
+         "rules": [{"level": "minimum", "label": "pumped supply",
+                    "expr": {"all": ["WT01", {"any": ["WT02", "metal-casting"]}]}}]}
+    m.update(changes)
+    return m
+
+
+def test_a_map_is_stored_with_rules_in_capability_codes(client):
+    update = turning_update()
+    update["needs"][0]["map"] = water_map()
+    result = post_graph(client, update)
+    assert result["counts"]["maps_stored"] == 1 and result["skipped"] == []
+    [(m,)] = sql("SELECT map FROM needs WHERE code = 'safe-drinking-water'")
+    assert m["key"] == "CM-WATERTEST" and m["thresholds"]["minimum"]["basis"] == "external"
+    assert m["rules"][0]["expr"] == {"all": ["pumping",
+                                             {"any": ["precision-turning", "metal-casting"]}]}
+    doc = client.get("/graph/export?candidates=true").json()
+    [need] = doc["needs"]
+    assert need["map"]["nodes"][1] == {"key": "WT02", "capability": "precision-turning",
+                                       "optional": True, "note": ""}
+    assert doc["problems"] == [] and doc["pending"] == []
+
+
+def test_a_map_with_a_broken_reference_is_refused_whole(client):
+    update = turning_update()
+    update["needs"][0]["map"] = water_map(
+        nodes=[{"key": "WT01", "capability": "pumping"}, {"key": "WT01", "capability": "nope"}],
+        also_serves=["Not a category"], sources=["no-such-source"],
+        rules=[{"level": "minimum", "expr": {"all": ["WT09"]}},
+               {"level": "baseline", "expr": {"maybe": ["WT01"]}}])
+    result = post_graph(client, update)
+    skipped = " | ".join(result["skipped"])
+    for reason in ("node key WT01 used twice", "no capability 'nope'", "no category named",
+                   "no source 'no-such-source'", "'WT09' is neither", "not a rule expression"):
+        assert reason in skipped, reason
+    assert sql("SELECT map FROM needs") == [({},)]
+    # A map cannot be cut: more nodes than the limit is a refusal.
+    too_many = turning_update()
+    too_many["needs"][0]["map"] = water_map(
+        nodes=[{"key": f"WT{i:02d}", "capability": "pumping"} for i in range(21)])
+    assert client.post("/graph/updates", json=too_many).status_code == 422
+
+
+def test_a_decided_need_keeps_its_map(client):
+    post_graph(client, turning_update())
+    approve(client, "needs", graph_id("needs", "safe-drinking-water"))
+    update = turning_update()
+    update["needs"][0]["map"] = water_map()
+    assert post_graph(client, update)["counts"]["maps_kept"] == 1
+    assert sql("SELECT map FROM needs") == [({},)]
+
+
+def test_hard_dependencies_cannot_close_a_cycle_but_feedback_can(client):
+    post_graph(client, turning_update())
+    back = turning_update(dependencies=[
+        {"capability": "metal-casting", "requires": "precision-turning"}])
+    result = post_graph(client, back)
+    assert "would close a cycle of hard dependencies (metal-casting -> precision-turning -> " \
+           "metal-casting)" in result["skipped"][0]
+    loop = turning_update(dependencies=[
+        {"capability": "metal-casting", "requires": "precision-turning", "kind": "feedback",
+         "note": "the lathe turns the patterns"}])
+    assert post_graph(client, loop)["skipped"] == []
+    doc = client.get("/graph/export?candidates=true").json()
+    assert {(d["capability"], d["kind"]) for d in doc["dependencies"]} == {
+        ("precision-turning", "requires"), ("metal-casting", "feedback")}
+    assert doc["problems"] == []
+
+
+def test_alternatives_and_conditions_are_exported(client):
+    update = turning_update(dependencies=[
+        {"capability": "pumping", "requires": "metal-casting", "any_group": "parts",
+         "condition": "a cast pump body"},
+        {"capability": "pumping", "requires": "precision-turning", "any_group": "parts"}])
+    post_graph(client, update)
+    doc = client.get("/graph/export?candidates=true").json()
+    deps = {d["requires"]: d for d in doc["dependencies"] if d["capability"] == "pumping"}
+    assert deps["metal-casting"]["any_group"] == "parts"
+    assert deps["metal-casting"]["condition"] == "a cast pump body"
+    assert deps["precision-turning"]["condition"] == ""
+
+
+def test_routes_are_kept_on_the_capability(client):
+    update = turning_update()
+    update["capabilities"][2]["routes"] = [
+        {"name": "Buy a hand pump", "access": "purchase", "implementation": "hand-pump-afridev"},
+        {"name": "Storage rack pack", "access": "fabricate", "pack": "AC-BP-ST"},
+        {"name": "Odd", "access": "teleport"}]
+    post_graph(client, update)
+    doc = client.get("/graph/export?candidates=true").json()
+    [pump] = [c for c in doc["capabilities"] if c["code"] == "pumping"]
+    assert [r["access"] for r in pump["routes"]] == ["purchase", "fabricate", "other"]
+    assert pump["routes"][1]["pack"] == "AC-BP-ST"
+    bad = turning_update()
+    bad["capabilities"][2]["routes"] = [{"name": "x pack", "pack": "../etc"}]
+    assert client.post("/graph/updates", json=bad).status_code == 422
+
+
+def test_the_approved_export_lists_what_it_refers_to_but_leaves_out(client):
+    update = turning_update()
+    update["needs"][0]["map"] = water_map()
+    post_graph(client, update)
+    approve(client, "capabilities", graph_id("capabilities", "pumping"))
+    approve(client, "capabilities", graph_id("capabilities", "precision-turning"))
+    approve(client, "needs", graph_id("needs", "safe-drinking-water"))
+    doc = client.get("/graph/export").json()
+    assert {c["code"] for c in doc["capabilities"]} == {"pumping", "precision-turning"}
+    # metal-casting is a candidate: named as pending, its edge kept.
+    assert [p["code"] for p in doc["pending"]] == ["metal-casting"]
+    assert doc["pending"][0]["status"] == "candidate"
+    assert [d["requires"] for d in doc["dependencies"]] == ["metal-casting"]
+    sql("UPDATE capabilities SET status = 'rejected' WHERE code = 'metal-casting'")
+    doc = client.get("/graph/export").json()
+    assert doc["pending"] == [] and doc["dependencies"] == []
+    assert doc["problems"] == ["reference to a rejected or missing capability 'metal-casting'"]
+
+
+def gap_task(key, **detail):
+    return {"key": key, "kind": "capability-gap", "subject": "pumping",
+            "title": f"Research {key}", "priority": 2,
+            "detail": {"map": "CM-WATERTEST", "node": "WT01", "capabilities": ["pumping"],
+                       "question": "q", "decision": "d", "boundaries": "b",
+                       "deliverable": "a table", "stop_condition": "s", "next_action": "n",
+                       **detail}}
+
+
+def open_tasks(client, *tasks):
+    return client.post("/library/tasks", json={"tasks": list(tasks),
+                                               "decided_by": "maintainer"})
+
+
+def test_map_research_tasks_are_bounded_and_staged(client):
+    unbounded = gap_task("map:CM-WATERTEST:WT-R1")
+    del unbounded["detail"]["stop_condition"]
+    assert open_tasks(client, unbounded).status_code == 422
+    assert open_tasks(client, gap_task("map:x:a", depends_on=["nope"])).status_code == 422
+    looped = open_tasks(client, gap_task("map:x:a", depends_on=["map:x:b"]),
+                        gap_task("map:x:b", depends_on=["map:x:a"]))
+    assert looped.status_code == 422 and "wait on each other" in looped.text
+    r = open_tasks(client, gap_task("map:x:first"),
+                   gap_task("map:x:second", depends_on=["map:x:first"]),
+                   gap_task("map:x:later", active=False),
+                   {**gap_task("map:x:site"), "kind": "field-work"})
+    assert r.status_code == 200, r.text
+    assert r.json() == {"opened": 4, "revised": 0, "kept": []}
+    # Only the active task with nothing to wait for is researched; field work
+    # is a person's.
+    keys = [j["unit_key"] for j in discover(client)["library_research"]]
+    assert keys == ["library-research:map:x:first"]
+    [(payload,)] = sql("SELECT input FROM jobs WHERE unit_key = 'library-research:map:x:first'")
+    assert [c["code"] for c in payload["context"]["capabilities"]] == []
+    assert "stop condition" in payload["instructions"]
+    [(first_id,)] = sql("SELECT id FROM library_tasks WHERE key = 'map:x:first'")
+    client.post(f"/library/tasks/{first_id}", json={"status": "done", "note": "answered",
+                                                     "decided_by": "maintainer"})
+    assert [j["unit_key"] for j in discover(client)["library_research"]] == [
+        "library-research:map:x:second"]
+    # Activating is a revision of an open task; a closed task is kept.
+    r = open_tasks(client, gap_task("map:x:later", active=True), gap_task("map:x:first"))
+    assert r.json() == {"opened": 0, "revised": 1, "kept": ["map:x:first"]}
+    assert [j["unit_key"] for j in discover(client)["library_research"]] == [
+        "library-research:map:x:later"]
+    assert sql("SELECT detail->>'opened_by' FROM library_tasks WHERE key = 'map:x:later'") == [
+        ("maintainer",)]
+
+
+def test_a_map_task_sees_its_capabilities_and_map(client):
+    update = turning_update()
+    update["needs"][0]["map"] = water_map()
+    post_graph(client, update)
+    open_tasks(client, gap_task("map:CM-WATERTEST:WT-R1"))
+    discover(client)
+    [(payload,)] = sql("SELECT input FROM jobs WHERE job_type = 'library-research'")
+    assert [c["code"] for c in payload["context"]["capabilities"]] == ["pumping"]
+    assert payload["context"]["map"]["code"] == "safe-drinking-water"
+    assert payload["context"]["map"]["thresholds"]["minimum"]["basis"] == "external"
+
+
+def test_an_approved_map_keeps_the_edges_between_its_pending_nodes(client):
+    update = turning_update()
+    update["needs"][0]["map"] = water_map(nodes=[
+        {"key": "WT01", "capability": "pumping"},
+        {"key": "WT02", "capability": "precision-turning"},
+        {"key": "WT03", "capability": "metal-casting", "optional": True}])
+    post_graph(client, update)
+    approve(client, "needs", graph_id("needs", "safe-drinking-water"))
+    doc = client.get("/graph/export").json()
+    assert doc["capabilities"] == [] and doc["problems"] == []
+    assert {p["code"] for p in doc["pending"]} == {"pumping", "precision-turning", "metal-casting"}
+    assert [(d["capability"], d["requires"]) for d in doc["dependencies"]] == [
+        ("precision-turning", "metal-casting")]
