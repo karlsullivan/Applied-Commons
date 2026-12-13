@@ -83,6 +83,9 @@ DENSITY_C24_MEAN = 420.0      # kg/m3, EN 338:2016
 PLY_MASS_M2 = 12.2            # kg/m2, 18 mm birch, Metsä Wood data
 RUNG_SCREW_Z = (35.0, 60.0)   # below the rung's top edge
 RAIL_SCREW_Z = 70.0           # one 5 x 90 through the top rail into each rear post, below the post top
+ANCHOR_Z = (30.0, 65.0)       # anchors: two 5 x 90 through the top rail into each stud, below the rail top
+ANCHOR_END = 60.0             # no anchor screw nearer the rail's end than this
+FRAME_CLEAR = 10.0            # a stud whose centreline is this close to a frame's post or rung gets no anchor screws
 PANEL_EDGE_Z = 35.0           # back panel screws: from the panel's top and bottom edges
 PANEL_EDGE_GAP = 5            # the back panel stops this far below the top rung
 LEVELS = ("timber_level_1", "timber_level_2", "shelf_level_1", "shelf_level_2", "height")
@@ -144,16 +147,24 @@ def bbox(pr):
     return tuple(min(p[k] for p in pts) for k in range(3)) + tuple(max(p[k] for p in pts) for k in range(3))
 
 
+def anchor_studs(L, zones, s, off):
+    """Studs at off + i s along a top rail of length L that can take anchor screws: clear of the
+    rail's ends and of every frame's rear post and top rung, which cover the rail's front face."""
+    xs = [off + i * s for i in range(int((L - off) // s) + 1)]
+    return [x for x in xs if ANCHOR_END <= x <= L - ANCHOR_END and
+            all(x < z0 - FRAME_CLEAR or x > z1 + FRAME_CLEAR for z0, z1 in zones)]
+
+
 def ec5_min(kind, alpha_deg, d=D_NOM):
     """EN 1995-1-1 minimum distances, predrilled. Table 8.2 (screws d <= 6 mm follow the nail
     rules, 8.7.1): spacing a1 along the grain, a2 across, end a3t loaded / a3c unloaded, edge
     a4t loaded / a4c unloaded; alpha is the angle between force and grain. Table 8.6, axially
-    loaded screws: a1CG end and a2CG edge distance of the thread's centre."""
+    loaded screws: a1ax spacing along the grain, a1CG end and a2CG edge distance of the thread's centre."""
     a = math.radians(alpha_deg)
     return {"a1": (4 + abs(math.cos(a))) * d, "a2": (3 + abs(math.sin(a))) * d,
             "a3t": (7 + 5 * math.cos(a)) * d, "a3c": 7 * d,
             "a4t": (3 + 4 * math.sin(a)) * d, "a4c": 3 * d,
-            "a1CG": 10 * d, "a2CG": 4 * d}[kind]
+            "a1ax": 7 * d, "a1CG": 10 * d, "a2CG": 4 * d}[kind]
 
 
 def geometry(raw):
@@ -362,7 +373,7 @@ def geometry(raw):
          "tapers from %s mm at the back to %s mm at the front; two cheeks from one %s x %s piece cut on the diagonal" % (
              fmt(back_h), fmt(lip_h), fmt(cheek_d), fmt(back_h + lip_h)),
          group="wall", nest=[(cheek_d, back_h + lip_h)] * (n_gf * q_))
-    # wall studs: the cleats and the anchor brackets are screwed into the studs only
+    # wall studs: the cleats and the top rail are screwed into the studs only
     s_st = c["stud_spacing"]
     n_ws = int((Lc - 2 * fx["cleat_end_beyond_stud"]) // s_st) + 1
     if n_ws < 2:
@@ -374,10 +385,17 @@ def geometry(raw):
     if cl_short - z_ws < 3 * dw:
         raise SystemExit("the cleat is too narrow for its wall screw edge distances")
     pen_cleat = SCREWS[WALL_SCREW] - tp - fx["wall_lining_max"]
-    pen_brk = SCREWS[WALL_SCREW] - fx["bracket_thickness"] - fx["wall_lining_max"]
-    if min(pen_cleat, pen_brk) < 6 * dw or SCREWS[WALL_SCREW] - fx["bracket_thickness"] > fx["stud_depth_min"]:
+    pen_rail = SCREWS[WALL_SCREW] - t - fx["wall_lining_max"]
+    if min(pen_cleat, pen_rail) < 6 * dw or SCREWS[WALL_SCREW] - t > fx["stud_depth_min"]:
         raise SystemExit("wall screw penetration into the stud is out of range")
-    n_anchors = int(math.ceil(c["length"] / s_st))   # a bracket at every stud behind the top rail
+    # the rail's front face is covered at each frame by the rear post and the top rung beside it;
+    # the studs can fall anywhere along the rail, so take every stud offset in 5 mm steps
+    frame_zones = [(xf[k], xf[k] + 2 * t) if k < n else (xf[k] - t, xf[k] + t) for k in range(n + 1)]
+    stud_sets = [anchor_studs(L, frame_zones, s_st, o) for o in range(0, int(s_st), 5)]
+    n_anchors, n_anchor_min = max(len(v) for v in stud_sets), min(len(v) for v in stud_sets)
+    if n_anchor_min < 2:
+        raise SystemExit("the top rail can land on fewer than two studs clear of the frames (%d)" % n_anchor_min)
+    rail_lever = max(min(abs(x - (xk + t / 2)) for x in v) for v in stud_sets for xk in xf)
     n_edge_b = max(2, int(math.ceil(Wi / fx["ply_edge_screw_spacing_max"])) + 1)
     n_hang = max(3, int(math.ceil(Wi / 100.0)) + 1)
     cheek_screws = {"base": 2, "back": 3, "lip": 1}
@@ -397,8 +415,7 @@ def geometry(raw):
         (WALL_SCREW, "top rail to rear post", n + 1),
         ("S5x45", "back panel to middle post", len(panels) * 2 * len(panel_z)),
         ("S5x70", "brace to post", sum(len(v) * len(brace_pts[pid]) for pid, v in braces.items())),
-        ("S5x45", "anchor bracket to top rail", n_anchors * 2),
-        (WALL_SCREW, "anchor bracket to stud", n_anchors * 2),
+        (WALL_SCREW, "top rail to stud", n_anchors * len(ANCHOR_Z)),
         (WALL_SCREW, "wall cleat to stud", n_rows * n_ws),
         ("S4x40", "cheek to base, back and lip", n_gf * 2 * sum(cheek_screws.values())),
         ("S4x40", "back and lip to base", n_gf * 2 * n_edge_b),
@@ -483,8 +500,11 @@ def geometry(raw):
         ("top rail screw: from the rear post's faces", t / 2, "a2CG", 0, "axial (Table 8.6)", False),
         ("top rail screw: from the rail's top edge", RAIL_SCREW_Z, "a4t", 90, "loaded edge: the rail hangs on the screws", False),
         ("top rail screw: from the rail's lower edge", h - RAIL_SCREW_Z, "a4c", 90, "unloaded edge", False),
-        ("anchor bracket screws: from the rail's faces", t / 2, "a4t", 90,
-         "not met: the anchor force crosses the rail's 45 mm top edge; splitting checked (EDGE-SPLIT)", True),
+        ("anchor screws: from the stud's faces", fx["stud_width"] / 2, "a2CG", 0, "axial (Table 8.6): the anchor force", False),
+        ("anchor screws: spacing along the stud", ANCHOR_Z[1] - ANCHOR_Z[0], "a1ax", 0, "axial (Table 8.6)", False),
+        ("anchor screws: from the rail's top and bottom edges", min(ANCHOR_Z[0], h - ANCHOR_Z[1]), "a4c", 90,
+         "the anchor force is axial; only the rail's weight acts across it", False),
+        ("anchor screws: from the rail's ends", ANCHOR_END, "a3t", 0, "any force along the rail", False),
     ]
     setout = [(name, v, ec5_min(kind, a), "%s at %s deg: %s" % (kind, fmt(round(a)), why), judged)
               for name, v, kind, a, why, judged in setout]
@@ -525,7 +545,8 @@ def geometry(raw):
         "rail_screw_t2": rail_t2, "rail_screws_per_post": 1, "n_anchors": n_anchors,
         "rung_cols": rung_cols, "setout": setout,
         "stud": {"spacing": s_st, "width": fx["stud_width"], "depth_min": fx["stud_depth_min"], "lining": fx["wall_lining_max"],
-                 "pen_cleat": pen_cleat, "pen_bracket": pen_brk, "bracket_t": fx["bracket_thickness"], "z_cleat_screw": z_ws,
+                 "pen_cleat": pen_cleat, "pen_rail": pen_rail, "z_cleat_screw": z_ws, "frame_zones": frame_zones,
+                 "n_anchor_min": n_anchor_min, "rail_lever": rail_lever,
                  "cleat_end": fx["cleat_end_beyond_stud"]},
         "post_free_length": max(c["shelf_level_1"], c["shelf_level_2"] - c["shelf_level_1"], H - c["shelf_level_2"]),
         "post_self_N": H * t * h * DENSITY_C24_MEAN * 1e-9 * 9.81,
@@ -658,11 +679,10 @@ def bom(geo, prices, boards, layout):
         ("T45x95", "P01-P06, P08, P09", timber_mm / 1000.0, "m", len(boards) * stock_len / 1000.0,
          "buy", "%d lengths of %s mm; see stock-plan.csv" % (len(boards), fmt(stock_len))),
         ("PLY18", "P07, P10-P15", len(layout), "sheet", len(layout), "buy", "see stock-plan.csv and ST-004"),
-        ("S5x45", "back panels, anchor brackets", screw_total(geo, "S5x45"), "pcs", None, "buy", "ST-003"),
+        ("S5x45", "back panels", screw_total(geo, "S5x45"), "pcs", None, "buy", "ST-003"),
         ("S5x70", "rungs, braces, slats, sills", screw_total(geo, "S5x70"), "pcs", None, "buy", "ST-003"),
-        ("WALLFIX", "anchors", geo["n_anchors"], "pcs", geo["n_anchors"], "buy",
-         "one at every stud behind the top rail (%s mm centres)" % fmt(geo["stud"]["spacing"])),
-        (WALL_SCREW, "top rail to rear posts; anchor brackets and wall cleats into the studs", screw_total(geo, WALL_SCREW), "pcs", None, "buy", "ST-003, ST-005"),
+        (WALL_SCREW, "top rail to rear posts; anchors: top rail into the wall studs; wall cleats into the studs",
+         screw_total(geo, WALL_SCREW), "pcs", None, "buy", "ST-003, ST-005"),
         ("S4x40", "Gridfinity shelves", screw_total(geo, "S4x40"), "pcs", None, "buy", "ST-005"),
         ("S4x30", "Gridfinity shelves", screw_total(geo, "S4x30"), "pcs", None, "buy", "ST-005"),
         ("PLA", "Gridfinity baseplates", 1, "pcs", 1, "make",
@@ -1139,18 +1159,16 @@ def drawing_joints(geo, meta):
     svg.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], "hid")
     svg.text(b[0] + 2, cv(0, H - 200)[1], "stud", 2.4, "start")
     svg.text(wall - 1, cv(0, H + 165)[1], "wall face", 2.4, "end")
-    br = [cv(geo["y_rail"][0], H), cv(geo["D"], H), cv(geo["D"], H + 150)]
-    for dz in (40, 100):
-        a, b = cv(geo["D"] - st_["bracket_t"], H + dz), cv(geo["D"] - st_["bracket_t"] + SCREWS[WALL_SCREW], H + dz)
-        svg.line(a[0], a[1], b[0], b[1], "hole")
-    svg.line(br[0][0], br[0][1] - 0.6, br[1][0], br[1][1] - 0.6, "frame")
-    svg.line(br[1][0] - 0.6, br[1][1], br[2][0] - 0.6, br[2][1], "frame")
+    for dz in ANCHOR_Z:
+        a, b = cv(geo["y_rail"][0], H - dz), cv(geo["y_rail"][0] + SCREWS[WALL_SCREW], H - dz)
+        svg.line(a[0], a[1], b[0], b[1], "hid")
     a, b = cv(geo["y_rail"][1], H - RAIL_SCREW_Z), cv(geo["y_rail"][1] - SCREWS[WALL_SCREW], H - RAIL_SCREW_Z)
     svg.line(a[0], a[1], b[0], b[1], "hole")
-    svg.text(cx, cy + 6, "rear post, top rung (dashed, beside it), top rail; angle bracket, long leg up the wall", 2.4, "start")
-    svg.text(cx, cy + 10, "1 x HBS 5 x 90 through the rail into each rear post, %s mm below the top;" % fmt(RAIL_SCREW_Z), 2.4, "start")
-    svg.text(cx, cy + 14, "2 x HBS 5 x 90 through the bracket into the stud, 40 and 100 mm above the rail", 2.4, "start")
-    # J: top rail on the wall, seen from behind the wall face, with the studs and brackets
+    svg.text(cx, cy + 6, "rear post, top rung (dashed, beside it), top rail against the wall", 2.4, "start")
+    svg.text(cx, cy + 10, "1 x HBS 5 x 90 through the rail into each rear post, %s mm below the top (red);" % fmt(RAIL_SCREW_Z), 2.4, "start")
+    svg.text(cx, cy + 14, "anchors between the frames (dashed): 2 x 5 x 90 into a stud, %s and %s mm down, %s mm in" % (
+        fmt(ANCHOR_Z[0]), fmt(ANCHOR_Z[1]), fmt(st_["pen_rail"])), 2.4, "start")
+    # J: top rail on the wall, seen from behind the wall face, with the studs and the anchor screws
     sj = 0.02
     jx, jy = 145, 266
     L_r = p["length"]
@@ -1163,26 +1181,30 @@ def drawing_joints(geo, meta):
     a, b = jv(0, H), jv(L_r, zb)
     svg.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], "timber")
     xs_st = [s_st / 2 + i * s_st for i in range(int((L_r - s_st / 2) // s_st) + 1)]
+    used = anchor_studs(L_r, st_["frame_zones"], s_st, s_st / 2)
     for xs in xs_st:
         for e in (-st_["width"] / 2, st_["width"] / 2):
             u, v0 = jv(xs + e, H + 400)
             svg.line(u, v0, u, jv(0, zb - 150)[1], "hid")
-        a, b = jv(xs - 32.5, H + 150), jv(xs + 32.5, H)
-        svg.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], "part")
-        for dz in (40, 100):
-            u, v = jv(xs, H + dz)
+    for xs in used:
+        for dz in ANCHOR_Z:
+            u, v = jv(xs, H - dz)
             hole(svg, u, v, 0.4)
-    if len(xs_st) > geo["n_anchors"]:
-        raise SystemExit("ST-003 J shows more brackets than the BOM holds")
+    for z0, z1 in st_["frame_zones"]:
+        a, b = jv(z0, H), jv(z1, zb)
+        svg.rect(a[0], a[1], b[0] - a[0], b[1] - a[1], "hid")
+    if len(used) > geo["n_anchors"]:
+        raise SystemExit("ST-003 J shows more anchor screws than the BOM holds")
     u0, u1 = jv(xs_st[0], 0)[0], jv(xs_st[1], 0)[0]
     yd = jv(0, H + 400)[1] - 2
     svg.line(u0, yd, u1, yd, "dim")
     svg.text((u0 + u1) / 2, yd - 1, "%s" % fmt(s_st), 2.2)
     for i_, t_ in enumerate((
-            "Studs (dashed) at %s mm centres, drawn with the first" % fmt(s_st),
-            "%s mm from the rail's end. A bracket on every stud" % fmt(s_st / 2),
-            "behind the rail (%d here), its two 5 x 90 screws on the" % len(xs_st),
-            "stud centreline, %s mm into the stud." % fmt(st_["pen_bracket"]))):
+            "Studs (dashed) at %s mm centres, the first drawn %s mm from" % (fmt(s_st), fmt(s_st / 2)),
+            "the rail's end; frames behind the rail dashed. Anchors: 2 screws",
+            "5 x 90 at every stud clear of the frames by %s mm and %s mm" % (fmt(FRAME_CLEAR), fmt(ANCHOR_END)),
+            "or more from the rail's ends (%d here; %d to %d as the studs fall)." % (
+                len(used), st_["n_anchor_min"], geo["n_anchors"]))):
         svg.text(jx, jy + 5 + 3.3 * i_, t_, 2.2, "start")
     svg.dims["stud_spacing"] = fmt(s_st)
     ny0 = 150
@@ -1195,9 +1217,10 @@ def drawing_joints(geo, meta):
             geo["panel_screws_per_edge"], fmt(PANEL_EDGE_Z)),
         "G  Top rail P06 to the rear posts: 1 screw 5 x 90 at each post, %s mm below the top, %s mm pilot." % (
             fmt(RAIL_SCREW_Z), fmt(fx["pilot_hole_5mm_screw"])),
-        "H  Wall anchors: a steel angle bracket at every stud behind the top rail (studs %s mm apart: %d brackets at most): 2 screws 5 x 45 down" % (
-            fmt(geo["stud"]["spacing"]), geo["n_anchors"]),
-        "   into the rail, 2 screws 5 x 90 through the long leg into the stud, on its centreline, no plugs. Find the studs first; fix only into studs.",
+        "H  Wall anchors: at every stud behind the top rail clear of the frames, 2 screws 5 x 90 through the rail into the stud, on its centreline, %s and %s mm" % (
+            fmt(ANCHOR_Z[0]), fmt(ANCHOR_Z[1])),
+        "   below the rail top, driven from the front of the rail; %d to %d studs as they fall (%s mm apart). Find the studs first; fix only into studs, no plugs." % (
+            geo["stud"]["n_anchor_min"], geo["n_anchors"], fmt(geo["stud"]["spacing"])),
         "I  Braces P08 and P09 on the face of each frame opposite the rungs, ends flush with the outer faces of the front and middle posts:",
         "   2 screws 5 x 70 at each end through %s mm counterbores, %s mm in from the post's outer face, %s mm apart one above the other," % (
             fmt(fx["counterbore_rung"][0]), fmt(BRACE_SCREW_IN), fmt(BRACE_SCREW_DZ)),
@@ -1762,7 +1785,8 @@ def context(geo, res, cuts, bom_rows, bsum, boards, layout):
         "mass_kg": fmt(round(geo["mass_kg"])),
         "n_boards": len(boards), "stock_length": fmt(raw["stock"]["timber_length"]), "n_sheets": len(layout),
         "n_s5x45": screw_total(geo, "S5x45"), "n_s5x70": screw_total(geo, "S5x70"),
-        "n_anchors": geo["n_anchors"], "stud_sp": fmt(geo["stud"]["spacing"]), "stud_w": fmt(geo["stud"]["width"]),
+        "n_anchors": geo["n_anchors"], "n_anchor_min": geo["stud"]["n_anchor_min"], "anchor_z1": fmt(ANCHOR_Z[0]), "anchor_z2": fmt(ANCHOR_Z[1]),
+        "anchor_pen": fmt(geo["stud"]["pen_rail"]), "frame_clear": fmt(FRAME_CLEAR), "anchor_end": fmt(ANCHOR_END), "stud_sp": fmt(geo["stud"]["spacing"]), "stud_w": fmt(geo["stud"]["width"]),
         "stud_d": fmt(geo["stud"]["depth_min"]), "lining": fmt(geo["stud"]["lining"]), "z_cs": fmt(geo["stud"]["z_cleat_screw"]),
         "cleat_end": fmt(geo["stud"]["cleat_end"]), "n_s5x90": screw_total(geo, WALL_SCREW),
         "anchor_util": "%.2f" % next(x["utilisation"] for x in res["checks"] if x["id"] == "ANCHOR-STUD"),
@@ -1941,7 +1965,7 @@ def make_manifest(pack, geo, res, bsum):
                          "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor %s; frames braced across the depth (RACK checks); anchors stop tipping" % geo["duty"]["tipping_safety_factor"]},
         "cost": bsum,
         "safety_constraints": [
-            "anchor the top rail to the wall studs before loading (a bracket at every stud behind the rail): the anchors stop the rack tipping",
+            "anchor the top rail to the wall studs before loading (2 screws 5 x 90 through the rail at every stud clear of the frames, at least 2 studs): the anchors stop the rack tipping",
             "hang Gridfinity shelves on any cleat row but the lowest; rated load per shelf on ST-005 and in operating-guide.md",
             "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
             "not a ladder: do not climb",

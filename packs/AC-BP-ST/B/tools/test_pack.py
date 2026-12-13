@@ -143,8 +143,8 @@ def test_stud_spacing_change_propagates():
     assert build(p).returncode == 0
     with open(os.path.join(p, "materials", "bom.csv"), encoding="utf-8") as f:
         b = {r["item"]: r for r in csv.DictReader(f)}
-    # 5 rows x 4 studs a cleat + 9 brackets x 2 + 4 top rail screws
-    assert b["S5x90"]["qty_required"] == "42" and b["WALLFIX"]["qty_required"] == "9", (b["S5x90"], b["WALLFIX"])
+    # 5 rows x 4 studs a cleat + up to 9 studs x 2 anchor screws + 4 top rail screws
+    assert b["S5x90"]["qty_required"] == "42", b["S5x90"]
     assert not failed(p)
 
 
@@ -301,6 +301,14 @@ def test_short_rung_end_distance_is_refused():
     edit(p, "tools/build.py", lambda s: s.replace("RUNG_END = 60.0", "RUNG_END = 35.0", 1))
     proc = build(p)
     assert proc.returncode != 0 and "Table 8.2" in proc.stdout + proc.stderr
+
+
+def test_too_few_clear_studs_is_refused():
+    """Frames that hide all but one stud behind the top rail: the anchors need at least two."""
+    p = copy()
+    edit(p, "tools/build.py", lambda s: s.replace("FRAME_CLEAR = 10.0", "FRAME_CLEAR = 400.0", 1))
+    proc = build(p)
+    assert proc.returncode != 0 and "fewer than two studs" in proc.stdout + proc.stderr
 
 
 def test_brace_screws_near_the_post_edge_are_refused():

@@ -300,10 +300,10 @@ def check_calculations(pack, r, bom_rows):
     # the anchors stop the rack tipping: the pack must say so everywhere it matters
     man = json.loads(read(pack, "manifest.json"))
     plate = read(pack, "design/drawings/nameplate.svg")
-    ok = (any(b["item"] == "WALLFIX" for b in bom_rows) and "**Anchor it.**" in guide
+    ok = (any(b["item"] == "S5x90" and "wall studs" in b.get("parts", "") for b in bom_rows) and "**Anchor it.**" in guide
           and "Anchored to the wall" in plate and any("anchor" in c for c in man.get("safety_constraints", [])))
     r.add("calc.anchor_required_stated", ok,
-          "BOM line WALLFIX, 'Anchor it.' in the operating guide, the nameplate and the manifest safety constraints must all require the anchors")
+          "BOM line S5x90 into the wall studs, 'Anchor it.' in the operating guide, the nameplate and the manifest safety constraints must all require the anchors")
 
 
 def check_status(pack, r, man):

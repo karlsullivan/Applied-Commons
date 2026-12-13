@@ -2,7 +2,7 @@
 
 ## Before use
 
-**Anchor it.** The top rail must be fixed to the wall studs, a bracket at every stud behind it, before anything is put on the rack. The anchors stop the rack tipping if it is pulled hard at the top or climbed. If the rack is moved, anchor it again before loading.
+**Anchor it.** The top rail must be fixed to the wall studs, two screws into every stud behind it clear of the frames, before anything is put on the rack. The anchors stop the rack tipping if it is pulled hard at the top or climbed. If the rack is moved, anchor it again before loading.
 
 ## Limits of use
 

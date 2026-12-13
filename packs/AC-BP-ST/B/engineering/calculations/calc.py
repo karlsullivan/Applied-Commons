@@ -65,9 +65,9 @@ ASSUMPTIONS = [
     "Along the rack, the horizontal force and the initial inclination of all vertical loads (EN 1995-1-1 5.4.4, 1/200) go to the two back panels; each panel's screws carry its share as a horizontal force and as the vertical couple between the panel's two screw lines.",
     "Across the rack, each frame carries its own horizontal force without the wall: the design force on one frame is 1.5 x the 300 N pull at the top shelf plus 1/200 of the frame's design vertical load (EN 1995-1-1 5.4.4). The two braces make the shelf zone above the lower shelf a rigid truss. Below it, the front and middle posts act as columns pinned at the floor and held rigidly at the lower brace (the rungs there add no stiffness), with second-order amplification from the frame's vertical load and E_0,05. The rear post hangs between the top and bottom rungs and takes no horizontal load. Brace and post forces at the eccentric brace ends are small and are not added to the post check.",
     "Sway: the lower posts bending (E_0,mean) plus the slip of the brace screws (K_ser, EN 1995-1-1 Table 7.1) in both braces; limit: height / 300.",
-    "The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. A bracket sits at every stud behind the top rail; each is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight), its two 5 x 90 screws in withdrawal in the stud (EN 1995-1-1 8.7.2) and its two 5 x 45 screws in shear in the rail (8.2.3, thin steel plate). Prying of the bracket leg is not modelled. The top rail carries a frame's force to the nearest stud as a cantilever of one stud spacing (conservative).",
+    "The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. Two 5 x 90 screws go through the top rail into every stud clear of the frames; the build takes every stud position along the wall and stops if fewer than two studs can be used. Each stud's pair is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight) in withdrawal: thread in the stud past the lining, head pull-through in the rail and the screw's tension. The top rail carries a frame's force to the nearest usable stud as a cantilever of the longest such distance over every stud position (conservative: the rail is continuous).",
     "Structural screws: every 5 mm screw is a Rotho Blaas HBS screw with an ETA (%s). Lateral: EN 1995-1-1 8.2.2 and 8.2.3 (Johansen, beta = 1, no rope effect) with the outer thread diameter as the effective diameter and the ETA's yield moment (5.4 Nm), as the ETA requires; plywood embedment taken as C24's. Withdrawal: F_ax,Rk = f_ax,k d l_ef (rho_k / 350)^0.8 with f_ax,k = 11.7 N/mm2, l_ef the threaded length b inside the pointside member; where the head side is timber, also head pull-through f_head,k d_k^2 (rho_k / 350)^0.8 with f_head,k = 10.5 N/mm2, and the screw's tensile strength (7.9 kN) over gamma_M2 1.25." % ETA_REF,
-    "Screw set-out: every frame screw is placed for EN 1995-1-1 Table 8.2 (lateral, predrilled) or Table 8.6 (axial), taking each distance for the force direction it carries; the table is in results.md and the build stops if a distance is short. Racking across the depth runs through the rung joints along the rungs, so each rung end has a 12 d loaded end. A 5 mm screw in a 45 mm face cannot have the 7 d loaded edge when the force crosses that face: the slat and sill screws (along-rack force), the back panel screws (their along-rack share) and the anchor bracket screws (the anchor force, across the top rail). Those screws are checked for splitting instead, EN 1995-1-1 8.1.4: F_90,Rk = 14 b (h_e / (1 - h_e / h))^0.5 with h = 45 mm, h_e = 22.5 mm and b the screw's penetration (EDGE-SPLIT).",
+    "Screw set-out: every frame screw is placed for EN 1995-1-1 Table 8.2 (lateral, predrilled) or Table 8.6 (axial), taking each distance for the force direction it carries; the table is in results.md and the build stops if a distance is short. Racking across the depth runs through the rung joints along the rungs, so each rung end has a 12 d loaded end. A 5 mm screw in a 45 mm face cannot have the 7 d loaded edge when the force crosses that face: the slat and sill screws (along-rack force), and the back panel screws (their along-rack share). Those screws are checked for splitting instead, EN 1995-1-1 8.1.4: F_90,Rk = 14 b (h_e / (1 - h_e / h))^0.5 with h = 45 mm, h_e = 22.5 mm and b the screw's penetration (EDGE-SPLIT).",
     "Gridfinity shelf screws (4 mm, not structural screws): Johansen with an effective diameter of 2.8 mm and f_u = 500 N/mm2; withdrawal by EN 1995-1-1 eq. (8.38), given for d >= 6 mm and applied here as an estimate.",
     "Screws into the edge of 18 mm plywood (Gridfinity shelf): EN 1995-1-1 gives no rule; half the face capacity is used, as judgement. The 4 x 30 screws of the hanging cleat reach 12 mm into the shelf back, less than the 6 d of EN 1995-1-1 8.7.2: their withdrawal value is also halved.",
     "Gridfinity shelf load: %s kg per grid unit, from full bins of steel screws. A 1 x 1 bin 6 units tall holds about 39 x 39 x 35 mm; steel screws pile at about 4 g/cm3 (half the density of steel), so about 0.2 kg; a bin 12 units tall about 0.45 kg. Long-term." ,
@@ -133,15 +133,6 @@ def withdrawal_capacity(item, lef, kmod, rho_k=C24["rho_k"], head_rho_k=None):
     kd = min(d / 8.0, 1.0)
     rk = fax * d * lef * kd
     return {"FaxRk": rk, "FaxRd": kmod * rk / GAMMA_M["connection"], "lef": lef}
-
-
-def thin_plate_shear(item, t2, kmod, rho_k=C24["rho_k"]):
-    """EN 1995-1-1 eq. (8.9), thin steel plate (t <= 0.5 d), single shear, no rope effect."""
-    d, my = _d_my(item)
-    fh = 0.082 * (1 - 0.01 * d) * rho_k
-    ra, rb = 0.4 * fh * t2 * d, 1.15 * math.sqrt(2 * my * fh * d)
-    rk = min(ra, rb)
-    return {"FvRk": rk, "mode": "thin plate a" if ra <= rb else "thin plate b", "FvRd": kmod * rk / GAMMA_M["connection"], "kmod": kmod}
 
 
 def check(cid, title, action, resistance, unit, notes=""):
@@ -318,23 +309,19 @@ def run(geo):
         C.append(check("RACK-JOINTS", "Racking across, frame without braces: largest rung joint moment on %d screws 5 x 70" % n_rs,
                        F_j, rb["FvRd"], "N", "joint moment %.0f Nm" % (M_j / 1000)))
 
-    # ---- wall anchors into the studs (timber-frame wall); each bracket and each rear post takes one frame's force
+    # ---- wall anchors into the studs (timber-frame wall); each stud's pair and each rear post takes one frame's force
     st_ = geo["stud"]
     C.append(check("RAIL-SCREWS", "Top rail to rear post: one frame's horizontal force in withdrawal on %d screw%s HBS 5 x 90" % (
                        n_rl, "" if n_rl == 1 else "s"),
                    H_r / n_rl, rw["FaxRd"], "N", "least of thread %.0f N, head pull-through and tension" % rw["FaxRd_thread"]))
     W_rw = h * t ** 2 / 6
-    C.append(check("RAIL-BEND", "Top rail between a rear post and a stud bracket: one frame's force on a cantilever of one stud spacing",
-                   H_r * st_["spacing"] / W_rw, fmd(KMOD["short"], t), "N/mm2", "%.0f N, %.0f mm" % (H_r, st_["spacing"])))
-    aw = withdrawal_capacity("S5x90", st_["pen_bracket"], KMOD["short"], STUD_RHO_K)
-    res["screws"]["S5x90 bracket to stud"] = aw
-    C.append(check("ANCHOR-STUD", "Wall anchor: one frame's force in withdrawal on the bracket's 2 screws HBS 5 x 90 in a stud",
-                   H_r / 2, aw["FaxRd"], "N", "%.0f mm into the stud past a %.0f mm lining; thread %.0f mm counted" % (
-                       st_["pen_bracket"], st_["lining"], aw["lef"])))
-    ar = thin_plate_shear("S5x45", 45 - st_["bracket_t"], KMOD["short"])
-    res["screws"]["S5x45 bracket to rail (thin plate)"] = ar
-    C.append(check("ANCHOR-RAIL", "Wall anchor: one frame's force in shear on the bracket's 2 screws 5 x 45 in the rail",
-                   H_r / 2, ar["FvRd"], "N"))
+    C.append(check("RAIL-BEND", "Top rail between a rear post and the nearest usable stud: one frame's force on a cantilever",
+                   H_r * st_["rail_lever"] / W_rw, fmd(KMOD["short"], t), "N/mm2", "%.0f N, %.0f mm" % (H_r, st_["rail_lever"])))
+    aw = withdrawal_capacity("S5x90", st_["pen_rail"], KMOD["short"], STUD_RHO_K, head_rho_k=C24["rho_k"])
+    res["screws"]["S5x90 top rail to stud"] = aw
+    C.append(check("ANCHOR-STUD", "Wall anchor: one frame's force in withdrawal on 2 screws HBS 5 x 90 through the rail into a stud",
+                   H_r / 2, aw["FaxRd"], "N", "%.0f mm into the stud past a %.0f mm lining; thread %.0f mm counted; least of thread %.0f N, head pull-through and tension" % (
+                       st_["pen_rail"], st_["lining"], aw["lef"], aw["FaxRd_thread"])))
     C.append(check("SETOUT-STUD", "Wall screws: edge distance in the stud, 4 d (EN 1995-1-1 Table 8.6)",
                    4 * SCREW_D["S5x90"], st_["width"] / 2, "mm"))
 
@@ -345,7 +332,6 @@ def run(geo):
     split = [
         ("slat and sill screws, the along-rack force at the top shelf", Hd / (n_sl * n_f), geo["slat_screw_t2"]),
         ("back panel screws, the along-rack share", f_h, geo["panel_screw_t2"]),
-        ("anchor bracket, both screws, one frame's force", H_r, 45 - st_["bracket_t"]),
     ]
     worst = max(split, key=lambda s_: s_[1] / f90_rd(s_[2]))
     C.append(check("EDGE-SPLIT", "Screws pushed across a 45 mm face: splitting (EN 1995-1-1 8.1.4), worst case",

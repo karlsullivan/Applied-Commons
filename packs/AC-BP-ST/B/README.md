@@ -12,8 +12,8 @@ One freestanding rack that holds the workshop's three kinds of stock: timber len
 | Shelves | at 950 and 1400 mm and on top (1945 mm); 5 slats each; 150 kg per shelf in each bay |
 | Cleat wall | 5 cleats 1300 mm long, 200 mm apart; 4 shelves for 6 x 3 Gridfinity units, 9 kg each |
 | Mass | about 241 kg empty |
-| Materials | 33 lengths of 45 x 95 C24 at 3600 mm; 3 plywood sheets 1525 x 1525 x 18; 56 structural screws 5 x 45, 196 5 x 70 and 31 5 x 90 (Rotho Blaas HBS, ETA-11/0030; the 5 x 90 for the top rail and into the wall studs), 80 screws 4 x 40, 16 screws 4 x 30; 6 anchor brackets; PLA for the baseplates; no glue |
-| Cost | Total unknown: 586.71 EUR for the priced lines, plus 3 line(s) without a price (S5x45, S5x70, S5x90). Estonia, retail, prices checked 2026-12-12. |
+| Materials | 33 lengths of 45 x 95 C24 at 3600 mm; 3 plywood sheets 1525 x 1525 x 18; 44 structural screws 5 x 45, 196 5 x 70 and 31 5 x 90 (Rotho Blaas HBS, ETA-11/0030; the 5 x 90 for the top rail and into the wall studs), 80 screws 4 x 40, 16 screws 4 x 30; PLA for the baseplates; no glue |
+| Cost | Total unknown: 578.61 EUR for the priced lines, plus 3 line(s) without a price (S5x45, S5x70, S5x90). Estonia, retail, prices checked 2026-12-12. |
 | Condition of use | Anchor the top rail to the wall studs before loading (timber-frame wall, studs at 600 mm). Unanchored and empty, it tips forward at about 614 N at the top shelf. |
 | Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.94, SETOUT-CLEAT); see engineering/calculations/results.md |
 
