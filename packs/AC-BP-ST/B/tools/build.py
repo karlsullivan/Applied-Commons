@@ -65,10 +65,15 @@ DERIVED = [
 PACK_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
 STANDARDS = ["ac-build-pack-docs"]
 FIXED_SECTION = (45, 95)      # the screw positions are set out for this section
-SCREWS = {"S5x45": 45, "S5x70": 70, "S6x100": 100, "S4x30": 30, "S4x40": 40, "S5x90": 90}
+SCREWS = {"S5x45": 45, "S5x70": 70, "S4x30": 30, "S4x40": 40, "S5x90": 90}
 WALL_SCREW = "S5x90"           # wood screw into the wall studs (anchors and cleats), no plugs
 WALL_SCREW_D = 5.0
-BRACE_SCREW_IN = (20.0, 52.0)  # brace screws over a post: this far from the post face towards the shelf zone
+# Screw set-out (mm), fixed for the 45 x 95 section and checked against EN 1995-1-1 Table 8.2
+# (lateral) and Table 8.6 (axial) in geometry().
+D_NOM = 5.0                   # every frame screw is 5 mm
+RUNG_END = 60.0               # rung to post: one column of screws this far from the rung's end (12 d)
+BRACE_SCREW_IN = 60.0         # brace to post: two screws this far from the post's outer face, where the brace end is cut
+BRACE_SCREW_DZ = 30.0         # the two brace screws at a post, one above the other
 BRACE_GAP = 5                 # clearance between a brace and the slats above and below
 GF_UPSTREAM = "https://github.com/kennetek/gridfinity-rebuilt-openscad"
 GF_UPSTREAM_REV = "910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
@@ -76,9 +81,9 @@ GF_DIR = "design/cad/gridfinity"   # vendored unchanged from GF_UPSTREAM at GF_U
 GF_LICENCE = {"src/external/threads-scad/threads.scad": "CC0-1.0"}  # its own header; the rest is MIT
 DENSITY_C24_MEAN = 420.0      # kg/m3, EN 338:2016
 PLY_MASS_M2 = 12.2            # kg/m2, 18 mm birch, Metsä Wood data
-RUNG_SCREW_Z = (35.0, 70.0)   # below the rung's top edge
-RUNG_SCREW_Y = (35.0, 60.0)   # from the front face of the post: 35 mm end distance in the rung at both ends
-RAIL_SCREW_Z = (30.0, 65.0)   # below the rail's top edge
+RUNG_SCREW_Z = (35.0, 60.0)   # below the rung's top edge
+RAIL_SCREW_Z = 70.0           # one 5 x 90 through the top rail into each rear post, below the post top
+PANEL_EDGE_Z = 35.0           # back panel screws: from the panel's top and bottom edges
 PANEL_EDGE_GAP = 5            # the back panel stops this far below the top rung
 LEVELS = ("timber_level_1", "timber_level_2", "shelf_level_1", "shelf_level_2", "height")
 LEVEL_USE = ("timber", "timber", "shelf", "shelf", "shelf")
@@ -137,6 +142,18 @@ def corners(pr):
 def bbox(pr):
     pts = [p for cap in corners(pr) for p in cap]
     return tuple(min(p[k] for p in pts) for k in range(3)) + tuple(max(p[k] for p in pts) for k in range(3))
+
+
+def ec5_min(kind, alpha_deg, d=D_NOM):
+    """EN 1995-1-1 minimum distances, predrilled. Table 8.2 (screws d <= 6 mm follow the nail
+    rules, 8.7.1): spacing a1 along the grain, a2 across, end a3t loaded / a3c unloaded, edge
+    a4t loaded / a4c unloaded; alpha is the angle between force and grain. Table 8.6, axially
+    loaded screws: a1CG end and a2CG edge distance of the thread's centre."""
+    a = math.radians(alpha_deg)
+    return {"a1": (4 + abs(math.cos(a))) * d, "a2": (3 + abs(math.sin(a))) * d,
+            "a3t": (7 + 5 * math.cos(a)) * d, "a3c": 7 * d,
+            "a4t": (3 + 4 * math.sin(a)) * d, "a4c": 3 * d,
+            "a1CG": 10 * d, "a2CG": 4 * d}[kind]
 
 
 def geometry(raw):
@@ -202,22 +219,26 @@ def geometry(raw):
         return (xf[k] + t, xf[k] + 2 * t) if k < n else (xf[k] - t, xf[k])
 
     posts, long_r, short_r = [], [], []
-    rung_joints = []         # (frame, x of the screw line, y, z top of the rung, part id)
+    # rung-to-post screws: one column per post, RUNG_END from the rung's end: from the front
+    # post's front face, from the middle and rear posts' rear faces (the short rungs end at
+    # the middle post; the long rungs pass it, and their screws line up with the short ones)
+    rung_cols = (y_fp[0] + RUNG_END, y_mp[1] - RUNG_END, y_rp[1] - RUNG_END)
+    rung_joints = []         # (frame, x of the screw line, y of the screw column, z top of the rung, part id)
     for k in range(n + 1):
         for (y0, y1) in (y_fp, y_mp, y_rp):
             posts.append(box(xf[k], xf[k] + t, y0, y1, 0, H))
         rx = rung_x(k)
         for z in (c["timber_level_1"], H):
             long_r.append(box(rx[0], rx[1], 0, y_rp[1], z - h, z))
-            for yc in (y_fp[0], y_mp[0], y_rp[0]):
+            for yc in rung_cols:
                 rung_joints.append((k, sum(rx) / 2, yc, z, "P02"))
         for z in (c["timber_level_2"], c["shelf_level_1"], c["shelf_level_2"]):
             short_r.append(box(rx[0], rx[1], 0, y_mp[1], z - h, z))
-            for yc in (y_fp[0], y_mp[0]):
+            for yc in rung_cols[:2]:
                 rung_joints.append((k, sum(rx) / 2, yc, z, "P03"))
     part("P01", "Post", "T45x95", H, h, t, posts, "square ends; 95 mm face front to back")
-    part("P02", "Long rung", "T45x95", y_rp[1], h, t, long_r, "bottom and top of each frame; 12 counterbored holes")
-    part("P03", "Short rung", "T45x95", y_mp[1], h, t, short_r, "8 counterbored holes")
+    part("P02", "Long rung", "T45x95", y_rp[1], h, t, long_r, "bottom and top of each frame; %d counterbored holes" % (3 * len(RUNG_SCREW_Z)))
+    part("P03", "Short rung", "T45x95", y_mp[1], h, t, short_r, "%d counterbored holes" % (2 * len(RUNG_SCREW_Z)))
     slats, slat_y = [], [h + i * (h + gap) + h / 2 for i in range(n_sl)]
     for z in (c["shelf_level_1"], c["shelf_level_2"], H):
         for yc in slat_y:
@@ -261,10 +282,11 @@ def geometry(raw):
         brace_def.append((pid, tt, v, za))
     braces = {pid: [] for pid, _, _, _ in brace_def}
     brace_pts = {}
-    brace_screw_y = [h - BRACE_SCREW_IN[1], h - BRACE_SCREW_IN[0], y_mp[0] + BRACE_SCREW_IN[0], y_mp[0] + BRACE_SCREW_IN[1]]
+    brace_screw_y = [y_fp[0] + BRACE_SCREW_IN, y_mp[1] - BRACE_SCREW_IN]   # one pair at each end, one screw above the other
     for pid, tt, v, za in brace_def:
         poly = [(0.0, za), (y_mp[1], za + y_mp[1] * tt), (y_mp[1], za + y_mp[1] * tt + v), (0.0, za + v)]
-        brace_pts[pid] = [(yy, za + v / 2 + yy * tt) for yy in brace_screw_y]
+        brace_pts[pid] = [(yy, za + v / 2 + yy * tt + dz) for yy in brace_screw_y
+                          for dz in (-BRACE_SCREW_DZ / 2, BRACE_SCREW_DZ / 2)]
         for (yy, zz) in brace_pts[pid]:
             post_lv = [c["timber_level_1"], c["timber_level_2"], c["shelf_level_1"], c["shelf_level_2"], H]
             for lv in post_lv:
@@ -279,7 +301,7 @@ def geometry(raw):
         blen = y_mp[1] / math.cos(math.atan(tt))
         brace_info[pid] = {"t": tt, "angle": ang, "length": blen, "za": za, "v": v}
         part(pid, "Lower brace" if pid == "P08" else "Upper brace", "T45x95", round(blen), h, t, braces[pid],
-             "both ends cut plumb, %.0f degrees off square and parallel; 4 counterbored holes" % ang,
+             "both ends cut plumb, %.0f degrees off square and parallel; %d counterbored holes" % (ang, len(brace_pts[pid])),
              stock_length=round(blen + h * tt))
 
     # cleat wall and Gridfinity shelves (a separate wall module; own coordinates:
@@ -367,14 +389,14 @@ def geometry(raw):
         m = max(2, int(math.ceil((hi - lo) / sp_max)) + 1)
         return [lo + i * (hi - lo) / (m - 1) for i in range(m)]
     rung_xc = [sum(rung_x(k)) / 2 for k in range(n + 1)]
-    panel_z = row(c["timber_level_1"] + 30, c["timber_level_1"] + panel_h - 30)
+    panel_z = row(c["timber_level_1"] + PANEL_EDGE_Z, c["timber_level_1"] + panel_h - PANEL_EDGE_Z)
     joints = [
-        ("S5x70", "rung to post", len(rung_joints) * len(RUNG_SCREW_Y) * len(RUNG_SCREW_Z)),
+        ("S5x70", "rung to post", len(rung_joints) * len(RUNG_SCREW_Z)),
         ("S5x70", "slat to rung", len(slats) * (n + 1)),
         ("S5x70", "sill to bottom rung", n_si * (n + 1)),
-        ("S6x100", "top rail to rear post", (n + 1) * len(RAIL_SCREW_Z)),
+        (WALL_SCREW, "top rail to rear post", n + 1),
         ("S5x45", "back panel to middle post", len(panels) * 2 * len(panel_z)),
-        ("S5x70", "brace to post", sum(len(v) for v in braces.values()) * len(brace_screw_y)),
+        ("S5x70", "brace to post", sum(len(v) * len(brace_pts[pid]) for pid, v in braces.items())),
         ("S5x45", "anchor bracket to top rail", n_anchors * 2),
         (WALL_SCREW, "anchor bracket to stud", n_anchors * 2),
         (WALL_SCREW, "wall cleat to stud", n_rows * n_ws),
@@ -395,6 +417,81 @@ def geometry(raw):
     slat_t2 = SCREWS["S5x70"] - (t - cb_s[1])
     if slat_t2 >= h or slat_t2 < 4 * 5:
         raise SystemExit("slat screw penetration %s mm is out of range" % fmt(slat_t2))
+    rail_t2 = SCREWS[WALL_SCREW] - t
+    if rail_t2 < 6 * D_NOM or rail_t2 >= h:
+        raise SystemExit("the top rail screw reaches %s mm into the rear post: out of range" % fmt(rail_t2))
+    # the rail screw's tip must clear the top rung's screws in the rear post
+    rail_clear = math.hypot(y_rail[1] - SCREWS[WALL_SCREW] - rung_cols[2],
+                            min(abs(RAIL_SCREW_Z - z) for z in RUNG_SCREW_Z))
+    if rail_clear < 10.0:
+        raise SystemExit("the top rail screw comes within %.1f mm of a rung screw" % rail_clear)
+
+    # set-out against EN 1995-1-1 Table 8.2 (lateral, predrilled; screws d <= 6 mm follow the nail
+    # rules, 8.7.1; plywood edges 8.3.1.3) and Table 8.6 (axial), each distance taken for the force
+    # direction it must carry. A 5 mm screw in a 45 mm face cannot meet the loaded edge (7 d = 35 mm)
+    # for a force across that face; those rows are marked judged and the screws are checked for
+    # splitting instead (calc.py EDGE-SPLIT).
+    slat_end = min(rung_xc[0], L - rung_xc[-1])
+    to_rung_end = min(slat_y[0], y_mp[1] - slat_y[-1], y_rp[1] - sill_y[-1])
+    setout = [
+        ("rung screws: from the rung's end", RUNG_END, "a3t", 0,
+         "loaded end: racking runs along the rung, and leaning sheets push the rear posts back", False),
+        ("rung screws: from the rung's top edge", RUNG_SCREW_Z[0], "a4t", 90, "loaded edge: the shelf load", False),
+        ("rung screws: from the rung's lower edge", h - RUNG_SCREW_Z[1], "a4c", 90,
+         "unloaded under the shelf load; racking runs along the rung (a4,t at 0 deg, same value)", False),
+        ("rung screws: spacing across the rung", RUNG_SCREW_Z[1] - RUNG_SCREW_Z[0], "a2", 90, "across the rung's grain", False),
+        ("rung screws: spacing along the post", RUNG_SCREW_Z[1] - RUNG_SCREW_Z[0], "a1", 0,
+         "the shelf load runs along the post's grain", False),
+        ("rung screws: from the post's faces", min(RUNG_END, h - RUNG_END), "a4t", 90,
+         "loaded edge: racking crosses the post's grain", False),
+        ("rung screws: from the post's top (top rungs)", RUNG_SCREW_Z[0], "a3t", 90,
+         "racking crosses the post's grain; the shelf load pushes away from the top (a3,c, same value)", False),
+        ("rung screws: from the post's foot (bottom rungs)", c["timber_level_1"] - RUNG_SCREW_Z[1], "a3t", 90,
+         "rung and post both stand on the floor: only horizontal force, across the post's grain", False),
+        ("slat and sill screws: from the slat's edges", h / 2, "a4t", 90,
+         "loaded edge: racking across the rack crosses the slat's grain", False),
+        ("slat and sill screws: from the slat's ends", slat_end, "a3t", 0, "loaded end: the along-rack force runs along the slat", False),
+        ("slat and sill screws: from the rung's ends", to_rung_end, "a3t", 0, "loaded end: racking runs along the rung", False),
+        ("slat and sill screws: from the rung's faces", t / 2, "a4t", 90,
+         "not met for the along-rack force, which crosses the rung's 45 mm edge; splitting checked (EDGE-SPLIT); "
+         "racking across runs along the rung (a4,c 15)", True),
+    ]
+    for pid, b in brace_info.items():
+        th = math.atan(b["t"])
+        ap = 90 - math.degrees(th)                    # angle between the brace force and the post's grain
+        setout += [
+            ("%s screws: from the brace's end cut, along the grain" % pid, BRACE_SCREW_IN / math.cos(th), "a3t", 0,
+             "loaded end: the brace works in tension and compression", False),
+            ("%s screws: from the post's faces" % pid, min(BRACE_SCREW_IN, h - BRACE_SCREW_IN), "a4t", ap,
+             "loaded edge, either face: force at %.0f deg to the post's grain" % ap, False),
+            ("%s screws: spacing along the post" % pid, BRACE_SCREW_DZ, "a1", ap, "the pair in one row along the post", False),
+            ("%s screws: spacing across the brace" % pid, BRACE_SCREW_DZ * math.cos(th), "a2", 0,
+             "force along the brace's grain", False),
+            ("%s screws: from the brace's edges" % pid, h / 2 - BRACE_SCREW_DZ / 2 * math.cos(th), "a4c", 0,
+             "force along the brace's grain", False),
+        ]
+    setout += [
+        ("panel screws: from the panel's top and bottom edges", PANEL_EDGE_Z, "a4t", 90,
+         "loaded edge (plywood, 8.3.1.3): the panel's vertical couple", False),
+        ("panel screws: spacing along the post", min(panel_z[i + 1] - panel_z[i] for i in range(len(panel_z) - 1)), "a1", 0,
+         "the vertical couple runs along the post's grain", False),
+        ("panel screws: from the post's faces and the panel's side edges", t / 2, "a4t", 90,
+         "not met for the along-rack share, which crosses the post's 45 mm face; splitting checked (EDGE-SPLIT); "
+         "the vertical couple runs along the grain and the edge (a4,c 15)", True),
+        ("top rail screw: from the rear post's top", RAIL_SCREW_Z, "a1CG", 0,
+         "axial (Table 8.6): the anchor force pulls the screw out of the post", False),
+        ("top rail screw: from the rear post's faces", t / 2, "a2CG", 0, "axial (Table 8.6)", False),
+        ("top rail screw: from the rail's top edge", RAIL_SCREW_Z, "a4t", 90, "loaded edge: the rail hangs on the screws", False),
+        ("top rail screw: from the rail's lower edge", h - RAIL_SCREW_Z, "a4c", 90, "unloaded edge", False),
+        ("anchor bracket screws: from the rail's faces", t / 2, "a4t", 90,
+         "not met: the anchor force crosses the rail's 45 mm top edge; splitting checked (EDGE-SPLIT)", True),
+    ]
+    setout = [(name, v, ec5_min(kind, a), "%s at %s deg: %s" % (kind, fmt(round(a)), why), judged)
+              for name, v, kind, a, why, judged in setout]
+    for name, v, need, basis, judged in setout:
+        if v < need - 1e-6 and not judged:
+            raise SystemExit("set-out (EN 1995-1-1 Table 8.2/8.6): %s is %s mm, less than %s mm (%s)" % (
+                name, fmt(round(v, 1)), fmt(round(need, 1)), basis))
 
     mass, my_, part_mass, frame_mass, gf_mass = 0.0, 0.0, {}, 0.0, 0.0
     for pt in parts:
@@ -424,8 +521,9 @@ def geometry(raw):
         "panel_screws_per_edge": len(panel_z), "panel_line_spacing": cc, "panel_screw_t2": SCREWS["S5x45"] - tp,
         "n_sills": n_si, "n_slats": len(slats),
         "bay_cc_length": cc, "frame_line_length": L, "rung_span": S + h, "slot_span": slot + tp + h,
-        "rung_screw_t1": rung_t1, "rung_screws_per_joint": len(RUNG_SCREW_Y) * len(RUNG_SCREW_Z), "rung_screw_t2": rung_t2, "slat_screw_t2": slat_t2,
-        "rail_screw_t2": SCREWS["S6x100"] - t, "rail_screws_per_post": len(RAIL_SCREW_Z), "n_anchors": n_anchors,
+        "rung_screw_t1": rung_t1, "rung_screws_per_joint": len(RUNG_SCREW_Z), "rung_screw_t2": rung_t2, "slat_screw_t2": slat_t2,
+        "rail_screw_t2": rail_t2, "rail_screws_per_post": 1, "n_anchors": n_anchors,
+        "rung_cols": rung_cols, "setout": setout,
         "stud": {"spacing": s_st, "width": fx["stud_width"], "depth_min": fx["stud_depth_min"], "lining": fx["wall_lining_max"],
                  "pen_cleat": pen_cleat, "pen_bracket": pen_brk, "bracket_t": fx["bracket_thickness"], "z_cleat_screw": z_ws,
                  "cleat_end": fx["cleat_end_beyond_stud"]},
@@ -436,7 +534,7 @@ def geometry(raw):
         "braces_per_frame": len(brace_def), "brace": brace_info, "brace_pts": brace_pts, "brace_screw_y": brace_screw_y,
         "brace_fix_z": sum(z for _, z in brace_pts["P08"][:2]) / 2, "post_lever": y_mp[0],
         "levels": [c[k] for k in LEVELS], "rung_screw_z": RUNG_SCREW_Z,
-        "rung_screw_dy": RUNG_SCREW_Y[1] - RUNG_SCREW_Y[0], "rung_screw_dz": RUNG_SCREW_Z[1] - RUNG_SCREW_Z[0],
+        "rung_screw_dy": 0.0, "rung_screw_dz": RUNG_SCREW_Z[1] - RUNG_SCREW_Z[0],
         "wall": {"Lc": Lc, "rows": n_rows, "pitch": pitch, "z_rows": z_rows, "gx": gx, "gy": gy, "n_gf": n_gf,
                  "Wi": Wi, "Di": Di, "Wo": Wo, "lip_h": lip_h, "back_h": back_h, "cheek_d": cheek_d,
                  "cl_long": cl_long, "cl_short": cl_short, "strip": strip, "y_wall": y_wall, "yc0": yc0, "yb0": yb0,
@@ -562,10 +660,9 @@ def bom(geo, prices, boards, layout):
         ("PLY18", "P07, P10-P15", len(layout), "sheet", len(layout), "buy", "see stock-plan.csv and ST-004"),
         ("S5x45", "back panels, anchor brackets", screw_total(geo, "S5x45"), "pcs", None, "buy", "ST-003"),
         ("S5x70", "rungs, braces, slats, sills", screw_total(geo, "S5x70"), "pcs", None, "buy", "ST-003"),
-        ("S6x100", "top rail", screw_total(geo, "S6x100"), "pcs", None, "buy", "ST-003"),
         ("WALLFIX", "anchors", geo["n_anchors"], "pcs", geo["n_anchors"], "buy",
          "one at every stud behind the top rail (%s mm centres)" % fmt(geo["stud"]["spacing"])),
-        (WALL_SCREW, "anchor brackets and wall cleats into the studs", screw_total(geo, WALL_SCREW), "pcs", None, "buy", "ST-003, ST-005"),
+        (WALL_SCREW, "top rail to rear posts; anchor brackets and wall cleats into the studs", screw_total(geo, WALL_SCREW), "pcs", None, "buy", "ST-003, ST-005"),
         ("S4x40", "Gridfinity shelves", screw_total(geo, "S4x40"), "pcs", None, "buy", "ST-005"),
         ("S4x30", "Gridfinity shelves", screw_total(geo, "S4x30"), "pcs", None, "buy", "ST-005"),
         ("PLA", "Gridfinity baseplates", 1, "pcs", 1, "make",
@@ -903,20 +1000,19 @@ def drawing_parts(geo, meta):
     svg.dim_h(x, x + pt["length"] * 0.1, y + 9.5, 5, pt["length"], "P01.length")
     svg.dim_v(y, y + 9.5, x + pt["length"] * 0.1, 4, pt["width"], "P01.width")
     y += 32
-    for pid, ys in (("P02", (geo["y_fp"], geo["y_mp"], geo["y_rp"])), ("P03", (geo["y_fp"], geo["y_mp"]))):
+    for pid, ys in (("P02", geo["rung_cols"]), ("P03", geo["rung_cols"][:2])):
         pt = part[pid]
         svg.text(x, y - 3, "%s %s: qty %d, C24 45 x 95, %s; holes: counterbore %s mm, %s deep, then %s mm through (1:10)" % (
             pid, pt["name"], pt["qty"], fmt(pt["length"]), fmt(fx["counterbore_rung"][0]), fmt(fx["counterbore_rung"][1]),
             fmt(fx["pilot_hole_5mm_screw"])), 3, "start", "t b")
         svg.rect(x, y, pt["length"] * 0.1, 9.5, "timber")
-        for (y0, y1) in ys:
-            for dy in RUNG_SCREW_Y:
-                for zz in RUNG_SCREW_Z:
-                    hole(svg, x + (y0 + dy) * 0.1, y + zz * 0.1, 0.6)
+        for yc in ys:
+            for zz in RUNG_SCREW_Z:
+                hole(svg, x + yc * 0.1, y + zz * 0.1, 0.6)
         svg.dim_h(x, x + pt["length"] * 0.1, y + 9.5, 5, pt["length"], pid + ".length")
         svg.dim_v(y, y + 9.5, x + pt["length"] * 0.1, 4, pt["width"], pid + ".width")
         svg.text(x + pt["length"] * 0.1 + 12, y + 4, "holes at %s mm from the front end;" % ", ".join(
-            fmt(a + dy) for a, b in ys for dy in RUNG_SCREW_Y), 2.4, "start")
+            fmt(yc) for yc in ys), 2.4, "start")
         svg.text(x + pt["length"] * 0.1 + 12, y + 8, "%s and %s mm below the top edge" % (
             fmt(RUNG_SCREW_Z[0]), fmt(RUNG_SCREW_Z[1])), 2.4, "start")
         y += 30
@@ -925,8 +1021,8 @@ def drawing_parts(geo, meta):
             ("P04", geo["rung_xc"], [47.5], "one hole over each rung on the centreline: counterbore %s mm, %s deep, then %s mm through" % (
                 fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1]), fmt(fx["pilot_hole_5mm_screw"]))),
             ("P05", geo["rung_xc"], [47.5], "as P04"),
-            ("P06", [xk + 22.5 for xk in geo["xf"]], RAIL_SCREW_Z, "2 holes at each rear post, %s and %s mm below the top edge, %s mm pilot, countersunk" % (
-                fmt(RAIL_SCREW_Z[0]), fmt(RAIL_SCREW_Z[1]), fmt(fx["pilot_hole_6mm_screw"])))):
+            ("P06", [xk + 22.5 for xk in geo["xf"]], [RAIL_SCREW_Z], "1 hole at each rear post, %s mm below the top edge, %s mm pilot, countersunk" % (
+                fmt(RAIL_SCREW_Z), fmt(fx["pilot_hole_5mm_screw"])))):
         pt = part[pid]
         svg.text(x, y - 3, "%s %s: qty %d, C24 45 x 95, %s (1:20); %s" % (pid, pt["name"], pt["qty"], fmt(pt["length"]), label),
                  3, "start", "t b")
@@ -951,8 +1047,8 @@ def drawing_parts(geo, meta):
     svg.dim_h(gx, gx + pt["length"] * sc3, gy + pt["width"] * sc3, 5, pt["length"], "P07.length")
     svg.dim_v(gy, gy + pt["width"] * sc3, gx + pt["length"] * sc3, 4, pt["width"], "P07.width")
     svg.text(gx, gy + pt["width"] * sc3 + 13, "2 rows of %d holes, 22.5 mm in from each side edge," % len(geo["panel_z"]), 2.4, "start")
-    svg.text(gx, gy + pt["width"] * sc3 + 17, "30 mm from top and bottom, evenly spaced; %s mm, countersunk." % fmt(
-        fx["pilot_hole_5mm_screw"]), 2.4, "start")
+    svg.text(gx, gy + pt["width"] * sc3 + 17, "%s mm from top and bottom, evenly spaced; %s mm, countersunk." % (
+        fmt(PANEL_EDGE_Z), fmt(fx["pilot_hole_5mm_screw"])), 2.4, "start")
     svg.text(gx, gy + pt["width"] * sc3 + 21, "Hole positions for marking or CNC: design/cad/plywood-parts.dxf.", 2.4, "start")
     # braces
     by = gy + pt["width"] * sc3 + 30
@@ -964,13 +1060,20 @@ def drawing_parts(geo, meta):
             pid, pt["name"], pt["qty"], fmt(Lb)), 3, "start", "t b")
         pts = [(0, 9.5), (Lb * 0.1, 9.5), ((Lb + o) * 0.1, 0), (o * 0.1, 0)]
         svg.poly([(gx + a, by + b) for a, b in pts], "timber")
-        for ys in geo["brace_screw_y"]:
-            hole(svg, gx + (o / 2 + ys / math.cos(math.atan(bi["t"]))) * 0.1, by + 4.75, 0.6)
+        th = math.atan(bi["t"])
+        # a pair at each end, BRACE_SCREW_IN from the plumb cut measured square to the post,
+        # BRACE_SCREW_DZ apart plumb: along the axis +-dz/2 sin, across it +-dz/2 cos
+        along = [o / 2 + ys / math.cos(th) + s * BRACE_SCREW_DZ / 2 * math.sin(th)
+                 for ys in geo["brace_screw_y"] for s in (-1, 1)]
+        across = [s * BRACE_SCREW_DZ / 2 * math.cos(th) for ys in geo["brace_screw_y"] for s in (-1, 1)]
+        for u, v in zip(along, across):
+            hole(svg, gx + u * 0.1, by + 4.75 - v * 0.1, 0.6)
         svg.dim_h(gx, gx + Lb * 0.1, by + 9.5, 5, Lb, pid + ".length")
         svg.dim_v(by, by + 9.5, gx + (Lb + o) * 0.1, 4, pt["width"], pid + ".width")
-        svg.text(gx, by + 20, "ends cut plumb: %.1f degrees off square, parallel; holes on the centreline at %s mm" % (
-            bi["angle"], ", ".join(fmt(round(o / 2 + ys / math.cos(math.atan(bi["t"])))) for ys in geo["brace_screw_y"])), 2.2, "start")
-        svg.text(gx, by + 23.5, "along the axis from the sharp corner at the left end; counterbore as P02", 2.2, "start")
+        svg.text(gx, by + 20, "ends plumb, %.1f deg off square, parallel; holes in pairs at %s mm along the axis" % (
+            bi["angle"], ", ".join(fmt(round(u)) for u in along)), 2.2, "start")
+        svg.text(gx, by + 23.5, "from the sharp corner at the left end, %s mm either side of the centreline; counterbore as P02" % (
+            fmt(round(BRACE_SCREW_DZ / 2 * math.cos(th), 1))), 2.2, "start")
         by += 33
     return svg.render(dict(meta, sheet="ST-002"))
 
@@ -988,9 +1091,8 @@ def drawing_joints(geo, meta):
     draw_items(svg, items_of(geo, keys), "end", ox, oy, sc)
     for (kk, xx, yy, zz, pid) in geo["rung_joints"]:
         if kk == k:
-            for dy in RUNG_SCREW_Y:
-                for dz in RUNG_SCREW_Z:
-                    hole(svg, ox + (yy + dy) * sc, oy - (zz - dz) * sc, 0.6)
+            for dz in RUNG_SCREW_Z:
+                hole(svg, ox + yy * sc, oy - (zz - dz) * sc, 0.6)
     for pid_ in ("P08", "P09"):
         for (yy, zz) in geo["brace_pts"][pid_]:
             hole(svg, ox + yy * sc, oy - zz * sc, 0.6)
@@ -1003,19 +1105,19 @@ def drawing_joints(geo, meta):
     svg.rect(bx + 45 * s2, by, 45 * s2, 150 * s2, "timber")
     cb = fx["counterbore_rung"]
     x_out = bx + 90 * s2
-    for dy in RUNG_SCREW_Y:
-        yy = by + dy * s2
-        svg.rect(x_out - cb[1] * s2, yy - cb[0] / 2 * s2, cb[1] * s2, cb[0] * s2, "hole")
-        svg.line(x_out - cb[1] * s2, yy, x_out - cb[1] * s2 - SCREWS["S5x70"] * s2, yy, "hole")
+    yy = by + RUNG_END * s2
+    svg.rect(x_out - cb[1] * s2, yy - cb[0] / 2 * s2, cb[1] * s2, cb[0] * s2, "hole")
+    svg.line(x_out - cb[1] * s2, yy, x_out - cb[1] * s2 - SCREWS["S5x70"] * s2, yy, "hole")
     yc = by + 47.5 * s2
     svg.text(bx + 22.5 * s2, by - 2, "post", 2.4)
     svg.text(bx + 67.5 * s2, by + 150 * s2 + 4, "rung", 2.4)
     svg.text(bx + 100 * s2, yc - 4, "5 x 70, counterbore %s dia, %s deep" % (fmt(cb[0]), fmt(cb[1])), 2.4, "start")
     svg.text(bx + 100 * s2, yc + 1, "tip %s mm into the post, %s mm short of its far face" % (
         fmt(geo["rung_screw_t2"]), fmt(45 - geo["rung_screw_t2"])), 2.4, "start")
-    svg.text(bx + 100 * s2, yc + 6, "4 per joint: %s and %s mm from the post's front face," % (
-        fmt(RUNG_SCREW_Y[0]), fmt(RUNG_SCREW_Y[1])), 2.4, "start")
-    svg.text(bx + 100 * s2, yc + 10, "%s and %s mm below the rung top" % (fmt(RUNG_SCREW_Z[0]), fmt(RUNG_SCREW_Z[1])), 2.4, "start")
+    svg.text(bx + 100 * s2, yc + 6, "2 per joint, one above the other, %s mm from the rung's end:" % fmt(RUNG_END), 2.4, "start")
+    svg.text(bx + 100 * s2, yc + 10, "front post: from its front face (drawn); middle and rear", 2.4, "start")
+    svg.text(bx + 100 * s2, yc + 14, "posts: from their rear faces; %s and %s mm below the rung top" % (
+        fmt(RUNG_SCREW_Z[0]), fmt(RUNG_SCREW_Z[1])), 2.4, "start")
     # C: top rear corner and anchor
     s5 = 0.2
     cx, cy = 290, 80 + 250 * s5
@@ -1043,11 +1145,10 @@ def drawing_joints(geo, meta):
         svg.line(a[0], a[1], b[0], b[1], "hole")
     svg.line(br[0][0], br[0][1] - 0.6, br[1][0], br[1][1] - 0.6, "frame")
     svg.line(br[1][0] - 0.6, br[1][1], br[2][0] - 0.6, br[2][1], "frame")
-    for dz in RAIL_SCREW_Z:
-        a, b = cv(geo["y_rail"][1], H - dz), cv(geo["y_rail"][1] - SCREWS["S6x100"], H - dz)
-        svg.line(a[0], a[1], b[0], b[1], "hole")
+    a, b = cv(geo["y_rail"][1], H - RAIL_SCREW_Z), cv(geo["y_rail"][1] - SCREWS[WALL_SCREW], H - RAIL_SCREW_Z)
+    svg.line(a[0], a[1], b[0], b[1], "hole")
     svg.text(cx, cy + 6, "rear post, top rung (dashed, beside it), top rail; angle bracket, long leg up the wall", 2.4, "start")
-    svg.text(cx, cy + 10, "2 x HBS 6 x 100 through the rail into each rear post;", 2.4, "start")
+    svg.text(cx, cy + 10, "1 x HBS 5 x 90 through the rail into each rear post, %s mm below the top;" % fmt(RAIL_SCREW_Z), 2.4, "start")
     svg.text(cx, cy + 14, "2 x HBS 5 x 90 through the bracket into the stud, 40 and 100 mm above the rail", 2.4, "start")
     # J: top rail on the wall, seen from behind the wall face, with the studs and brackets
     sj = 0.02
@@ -1090,23 +1191,25 @@ def drawing_joints(geo, meta):
         "D  Rungs P02 and P03 lap onto the side of the posts: on the inner side at the end frames, on the right-hand side at the others (ST-001).",
         "E  Slats P04 and sills P05 to each rung they cross: 1 screw 5 x 70 down through a %s mm counterbore %s deep, so it reaches %s mm into the rung." % (
             fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1]), fmt(geo["slat_screw_t2"])),
-        "F  Back panels P07 to the rear faces of the middle posts, end bays only: 5 x 45, 2 rows of %d, 22.5 mm from the panel's side edges." % geo["panel_screws_per_edge"],
-        "G  Top rail P06 to the rear posts: 2 screws 6 x 100 at each post, %s mm pilot." % fmt(fx["pilot_hole_6mm_screw"]),
+        "F  Back panels P07 to the rear faces of the middle posts, end bays only: 5 x 45, 2 rows of %d, 22.5 mm from the panel's side edges, %s mm from its top and bottom." % (
+            geo["panel_screws_per_edge"], fmt(PANEL_EDGE_Z)),
+        "G  Top rail P06 to the rear posts: 1 screw 5 x 90 at each post, %s mm below the top, %s mm pilot." % (
+            fmt(RAIL_SCREW_Z), fmt(fx["pilot_hole_5mm_screw"])),
         "H  Wall anchors: a steel angle bracket at every stud behind the top rail (studs %s mm apart: %d brackets at most): 2 screws 5 x 45 down" % (
             fmt(geo["stud"]["spacing"]), geo["n_anchors"]),
         "   into the rail, 2 screws 5 x 90 through the long leg into the stud, on its centreline, no plugs. Find the studs first; fix only into studs.",
         "I  Braces P08 and P09 on the face of each frame opposite the rungs, ends flush with the outer faces of the front and middle posts:",
-        "   2 screws 5 x 70 at each end through %s mm counterbores, %s and %s mm in from the post faces towards the shelves, on the brace centreline." % (
-            fmt(fx["counterbore_rung"][0]), fmt(BRACE_SCREW_IN[0]), fmt(BRACE_SCREW_IN[1])),
-        "Screws 5 x 45, 5 x 70, 5 x 90 and 6 x 100: Rotho Blaas HBS structural screws (ETA-11/0030), %s mm pilots for 5 mm, %s mm for 6 mm." % (
-            fmt(fx["pilot_hole_5mm_screw"]), fmt(fx["pilot_hole_6mm_screw"])),
-        "Screw counts: 5 x 45: %d; 5 x 70: %d; 6 x 100: %d; 5 x 90: %d, with the cleat wall's (see materials/bom.csv)." % (
-            screw_total(geo, "S5x45"), screw_total(geo, "S5x70"), screw_total(geo, "S6x100"), screw_total(geo, WALL_SCREW)),
+        "   2 screws 5 x 70 at each end through %s mm counterbores, %s mm in from the post's outer face, %s mm apart one above the other," % (
+            fmt(fx["counterbore_rung"][0]), fmt(BRACE_SCREW_IN), fmt(BRACE_SCREW_DZ)),
+        "   centred on the brace's centreline. Rung and brace screws meet the set-out of EN 1995-1-1 Table 8.2 (results.md, Screw set-out).",
+        "Screws 5 x 45, 5 x 70 and 5 x 90: Rotho Blaas HBS structural screws (ETA-11/0030), %s mm pilots." % fmt(fx["pilot_hole_5mm_screw"]),
+        "Screw counts: 5 x 45: %d; 5 x 70: %d; 5 x 90: %d, with the cleat wall's (see materials/bom.csv)." % (
+            screw_total(geo, "S5x45"), screw_total(geo, "S5x70"), screw_total(geo, WALL_SCREW)),
         "No glue: the rack comes apart for moving.",
     ]
     for i, t_ in enumerate(notes):
         svg.text(160, ny0 + i * 7, t_, 2.6, "start")
-    for item in ("S5x45", "S5x70", "S6x100", WALL_SCREW):
+    for item in ("S5x45", "S5x70", WALL_SCREW):
         svg.dims["screw_count." + item] = str(screw_total(geo, item))
     return svg.render(dict(meta, sheet="ST-003"))
 
@@ -1470,6 +1573,13 @@ def results_md(geo, res):
         if "FaxRd" in s:
             txt += " withdrawal %.0f mm, F_ax,Rd %.0f N" % (s["lef"], s["FaxRd"])
         lines.append("- " + txt)
+    lines += ["", "## Screw set-out (EN 1995-1-1 Table 8.2 lateral, Table 8.6 axial; predrilled, d = %s mm)" % fmt(D_NOM), "",
+              "The build stops if a distance is short. Rows marked judged cannot be met in a 45 mm face; "
+              "their screws are checked for splitting instead (EDGE-SPLIT).", "",
+              "| Distance | Value (mm) | Minimum (mm) | Basis |", "|---|---:|---:|---|"]
+    for name, v, need, basis, judged in geo["setout"]:
+        lines.append("| %s | %s | %s | %s%s |" % (name, fmt(round(v, 1)), fmt(round(need, 1)),
+                                                 "**judged:** " if judged else "", basis))
     lines += ["", "## Assumptions", ""]
     lines += ["- " + a for a in res["assumptions"]]
     lines += ["", "## Result", "",
@@ -1651,16 +1761,16 @@ def context(geo, res, cuts, bom_rows, bsum, boards, layout):
         "n_sills": geo["n_sills"], "panel_rows": geo["panel_screws_per_edge"],
         "mass_kg": fmt(round(geo["mass_kg"])),
         "n_boards": len(boards), "stock_length": fmt(raw["stock"]["timber_length"]), "n_sheets": len(layout),
-        "n_s5x45": screw_total(geo, "S5x45"), "n_s5x70": screw_total(geo, "S5x70"), "n_s6x100": screw_total(geo, "S6x100"),
+        "n_s5x45": screw_total(geo, "S5x45"), "n_s5x70": screw_total(geo, "S5x70"),
         "n_anchors": geo["n_anchors"], "stud_sp": fmt(geo["stud"]["spacing"]), "stud_w": fmt(geo["stud"]["width"]),
         "stud_d": fmt(geo["stud"]["depth_min"]), "lining": fmt(geo["stud"]["lining"]), "z_cs": fmt(geo["stud"]["z_cleat_screw"]),
         "cleat_end": fmt(geo["stud"]["cleat_end"]), "n_s5x90": screw_total(geo, WALL_SCREW),
         "anchor_util": "%.2f" % next(x["utilisation"] for x in res["checks"] if x["id"] == "ANCHOR-STUD"),
-        "pilot5": fmt(fx["pilot_hole_5mm_screw"]), "pilot6": fmt(fx["pilot_hole_6mm_screw"]),
+        "pilot5": fmt(fx["pilot_hole_5mm_screw"]), "rail_z": fmt(RAIL_SCREW_Z),
         "cb_rung": "%s mm diameter, %s mm deep" % (fmt(fx["counterbore_rung"][0]), fmt(fx["counterbore_rung"][1])),
         "cb_slat": "%s mm diameter, %s mm deep" % (fmt(fx["counterbore_slat"][0]), fmt(fx["counterbore_slat"][1])),
         "rung_z1": fmt(RUNG_SCREW_Z[0]), "rung_z2": fmt(RUNG_SCREW_Z[1]),
-        "rung_y1": fmt(RUNG_SCREW_Y[0]), "rung_y2": fmt(RUNG_SCREW_Y[1]),
+        "rung_end": fmt(RUNG_END),
         "rung_xc": ", ".join(fmt(v) for v in geo["rung_xc"]), "post_xc": ", ".join(fmt(v + 22.5) for v in geo["xf"]),
         "frame_x": ", ".join(fmt(v) for v in geo["xf"]),
         "shelf_kg": d["shelf_load_kg_per_bay"], "timber_kg": d["timber_level_load_kg"], "sheet_kg": d["sheet_load_kg"],
@@ -1684,7 +1794,7 @@ def context(geo, res, cuts, bom_rows, bsum, boards, layout):
                                                 max(geo["part_mass"].values())),
         "frame_mass": "%.1f" % geo["frame_mass"], "max_carry": raw["rules"]["max_carry_kg"],
         "brace_lo_angle": "%.0f" % geo["brace"]["P08"]["angle"], "brace_up_angle": "%.0f" % geo["brace"]["P09"]["angle"],
-        "brace_in1": fmt(BRACE_SCREW_IN[0]), "brace_in2": fmt(BRACE_SCREW_IN[1]),
+        "brace_in": fmt(BRACE_SCREW_IN), "brace_dz": fmt(BRACE_SCREW_DZ),
         "brace_lo_za": fmt(round(geo["brace"]["P08"]["za"])),
         "brace_lo_top": fmt(round(geo["brace"]["P08"]["za"] + geo["y_mp"][1] * geo["brace"]["P08"]["t"] + geo["brace"]["P08"]["v"])),
         "brace_up_za": fmt(round(geo["brace"]["P09"]["za"])),

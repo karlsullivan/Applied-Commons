@@ -59,7 +59,7 @@ Controlled dimensions (from `design/parameters.json`): length 3575, bays 3, heig
 - Service class 2 (EN 1995-1-1): inside a sheltered building that may be unheated. Plywood and kiln-dried timber regain moisture outdoors and in open sheds (Wood Handbook chapter 10); keep the rack in a closed building.
 - Timber: C24 to EN 338, planed, kiln dried, 45 x 95.
 - Plywood: birch, 18 mm, EN 636-2 or EN 636-3.
-- Fasteners: Rotho Blaas HBS structural screws (ETA-11/0030) wherever the frames, top rail, wall brackets and wall cleats carry load: 5 x 45, 5 x 70, 5 x 90 (into the wall studs) and 6 x 100, checked with the ETA's characteristic values. Zinc-plated countersunk Torx wood screws 4 x 30 and 4 x 40 in the Gridfinity shelves only.
+- Fasteners: Rotho Blaas HBS structural screws (ETA-11/0030) wherever the frames, top rail, wall brackets and wall cleats carry load: 5 x 45, 5 x 70 and 5 x 90 (top rail and wall studs), checked with the ETA's characteristic values. Their positions meet EN 1995-1-1 Table 8.2 (lateral) and Table 8.6 (axial) for the force each carries, except where a force crosses a 45 mm face (slat, sill, back panel and anchor bracket screws); those are checked for splitting instead (results.md, Screw set-out). Zinc-plated countersunk Torx wood screws 4 x 30 and 4 x 40 in the Gridfinity shelves only.
 - Wall anchors: a steel angle bracket at every stud behind the top rail, with two 5 x 90 screws into the stud (ANCHOR-STUD 0.15).
 
 - Gridfinity baseplates and bins: printed in PLA from design/cad/gridfinity/.

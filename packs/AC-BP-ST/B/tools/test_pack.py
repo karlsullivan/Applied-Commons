@@ -143,8 +143,8 @@ def test_stud_spacing_change_propagates():
     assert build(p).returncode == 0
     with open(os.path.join(p, "materials", "bom.csv"), encoding="utf-8") as f:
         b = {r["item"]: r for r in csv.DictReader(f)}
-    # 5 rows x 4 studs a cleat + 9 brackets x 2
-    assert b["S5x90"]["qty_required"] == "38" and b["WALLFIX"]["qty_required"] == "9", (b["S5x90"], b["WALLFIX"])
+    # 5 rows x 4 studs a cleat + 9 brackets x 2 + 4 top rail screws
+    assert b["S5x90"]["qty_required"] == "42" and b["WALLFIX"]["qty_required"] == "9", (b["S5x90"], b["WALLFIX"])
     assert not failed(p)
 
 
@@ -293,6 +293,22 @@ def test_levels_too_close_are_refused():
     set_param(p, "controlled", "shelf_level_2", 1650)
     proc = build(p)
     assert proc.returncode != 0 and "clear above" in proc.stdout + proc.stderr
+
+
+def test_short_rung_end_distance_is_refused():
+    """Rung screws 35 mm from the rung's end: Table 8.2 asks 12 d = 60 mm for the loaded end racking makes."""
+    p = copy()
+    edit(p, "tools/build.py", lambda s: s.replace("RUNG_END = 60.0", "RUNG_END = 35.0", 1))
+    proc = build(p)
+    assert proc.returncode != 0 and "Table 8.2" in proc.stdout + proc.stderr
+
+
+def test_brace_screws_near_the_post_edge_are_refused():
+    """Brace screws 20 mm from the post's inner face: Table 8.2 asks about 34 mm for the brace force."""
+    p = copy()
+    edit(p, "tools/build.py", lambda s: s.replace("BRACE_SCREW_IN = 60.0", "BRACE_SCREW_IN = 75.0", 1))
+    proc = build(p)
+    assert proc.returncode != 0 and "Table 8.2" in proc.stdout + proc.stderr
 
 
 def test_a_deeper_rung_counterbore_is_refused():

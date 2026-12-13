@@ -12,7 +12,7 @@ Self-weight 240.5 kg. Duty: 150 kg on each shelf in each bay; 200 kg on each tim
 | SLAT-POINT | Slat: point load at mid-span on one slat, with the shelf load | 8.43 | 21.14 | N/mm2 | 0.40 | pass |  |
 | RUNG | Rung: bending under the larger of a shelf and a timber level's share | 3.11 | 14.16 | N/mm2 | 0.22 | pass | shelf 1839 N, timber 775 N per rung, span 610 mm |
 | RUNG-SHEAR | Rung: shear at the post | 0.72 | 2.15 | N/mm2 | 0.34 | pass |  |
-| RUNG-SCREWS | Rung to post: largest joint reaction on 4 screws 5 x 70 | 344.88 | 751.37 | N | 0.46 | pass | mode f; joint reaction 920 N |
+| RUNG-SCREWS | Rung to post: largest joint reaction on 2 screws 5 x 70 | 689.77 | 751.37 | N | 0.92 | pass | mode f; joint reaction 920 N |
 | BEARING | Slat on rung: compression perpendicular to the grain under the shelf load | 0.13 | 1.68 | N/mm2 | 0.08 | pass |  |
 | SILL | Sill: bending under the sheet load spread over a sheet's width (2 sills) | 7.21 | 16.44 | N/mm2 | 0.44 | pass |  |
 | POST | Post: compression with the lapped rung's eccentric reaction (interaction) | 0.31 | 1.00 | - | 0.31 | pass | N 4765 N, k_c 0.52, buckling length 950 mm |
@@ -20,14 +20,16 @@ Self-weight 240.5 kg. Duty: 150 kg on each shelf in each bay; 200 kg on each tim
 | PANEL-SHEAR | Back panel: shear along the rack (rolling shear value, conservative) | 0.02 | 1.75 | N/mm2 | 0.01 | pass |  |
 | PANEL-SCREWS | Back panel to posts: couple and shear on 11 screws 5 x 45 per edge | 50.39 | 774.89 | N | 0.07 | pass |  |
 | RACK-POST | Racking across: lower front or middle post, compression with bending (interaction) | 0.52 | 1.00 | - | 0.52 | pass | H 516 N on one frame; posts held at 1038 mm; amplification 1.11; M 297 Nm; N 6410 N |
-| RACK-BRACE | Racking across: brace in compression, buckling out of the frame | 0.13 | 11.93 | N/mm2 | 0.01 | pass | brace force 544 N at 19 degrees, length 619 mm |
+| RACK-BRACE | Racking across: brace in compression, buckling out of the frame | 0.13 | 11.95 | N/mm2 | 0.01 | pass | brace force 544 N at 19 degrees, length 617 mm |
 | RACK-BRACE-SCREWS | Racking across: brace end, 2 screws 5 x 70 | 272.00 | 966.04 | N | 0.28 | pass | mode f |
-| RACK-SWAY | Racking across: sway at the top of one frame under 344 N (limit height/300) | 2.23 | 6.48 | mm | 0.34 | pass |  |
-| RAIL-SCREWS | Top rail to rear post: one frame's horizontal force in withdrawal on 2 screws HBS 6 x 100 | 257.86 | 1046.77 | N | 0.25 | pass | least of thread 2430 N, head pull-through and tension |
+| RACK-SWAY | Racking across: sway at the top of one frame under 344 N (limit height/300) | 2.24 | 6.48 | mm | 0.34 | pass |  |
+| RUNG-RACK | Rung to post: the largest joint reaction with one frame's racking force along the rung, on 2 screws 5 x 70 | 736.39 | 966.04 | N | 0.76 | pass | short-term; vertical 690 N and along the rung 258 N a screw |
+| RAIL-SCREWS | Top rail to rear post: one frame's horizontal force in withdrawal on 1 screw HBS 5 x 90 | 515.72 | 726.92 | N | 0.71 | pass | least of thread 1822 N, head pull-through and tension |
 | RAIL-BEND | Top rail between a rear post and a stud bracket: one frame's force on a cantilever of one stud spacing | 9.65 | 21.14 | N/mm2 | 0.46 | pass | 516 N, 600 mm |
 | ANCHOR-STUD | Wall anchor: one frame's force in withdrawal on the bracket's 2 screws HBS 5 x 90 in a stud | 257.86 | 1696.42 | N | 0.15 | pass | 76 mm into the stud past a 12 mm lining; thread 45 mm counted |
 | ANCHOR-RAIL | Wall anchor: one frame's force in shear on the bracket's 2 screws 5 x 45 in the rail | 257.86 | 966.04 | N | 0.27 | pass |  |
 | SETOUT-STUD | Wall screws: edge distance in the stud, 4 d (EN 1995-1-1 Table 8.6) | 20.00 | 22.50 | mm | 0.89 | pass |  |
+| EDGE-SPLIT | Screws pushed across a 45 mm face: splitting (EN 1995-1-1 8.1.4), worst case | 515.72 | 2763.26 | N | 0.19 | pass | slat and sill screws, the along-rack force at the top shelf 31 N / 2276 N; back panel screws, the along-rack share 14 N / 1755 N; anchor bracket, both screws, one frame's force 516 N / 2763 N |
 | TIP-FRONT | Stability: empty, unanchored rack pulled forward at the top shelf, factor 1.5 | 450.00 | 613.68 | N | 0.73 | pass |  |
 | TIP-ALONG | Stability: empty, unanchored rack pushed along at the top shelf, factor 1.5 | 450.00 | 2083.74 | N | 0.22 | pass |  |
 | GF-BASE | Gridfinity shelf: base spanning between the cheeks under the bins | 0.68 | 19.89 | N/mm2 | 0.03 | pass | 9.0 kg of bins |
@@ -64,7 +66,44 @@ The empty, unanchored rack tips forward at 614 N pulled at the top shelf, and al
 - S5x70 rung to post: F_v,Rk 1395 N (mode f), F_v,Rd 751 N (k_mod 0.7)
 - S5x90 bracket to stud: withdrawal 45 mm, F_ax,Rd 1696 N
 - S5x90 cleat to stud: F_v,Rk 1047 N (mode d), F_v,Rd 564 N (k_mod 0.7)
-- S6x100 rear rail to post: F_v,Rk 2017 N (mode f), F_v,Rd 1396 N (k_mod 0.9) withdrawal 50 mm, F_ax,Rd 1047 N
+- S5x90 top rail to rear post: F_v,Rk 1395 N (mode f), F_v,Rd 966 N (k_mod 0.9) withdrawal 45 mm, F_ax,Rd 727 N
+
+## Screw set-out (EN 1995-1-1 Table 8.2 lateral, Table 8.6 axial; predrilled, d = 5 mm)
+
+The build stops if a distance is short. Rows marked judged cannot be met in a 45 mm face; their screws are checked for splitting instead (EDGE-SPLIT).
+
+| Distance | Value (mm) | Minimum (mm) | Basis |
+|---|---:|---:|---|
+| rung screws: from the rung's end | 60 | 60 | a3t at 0 deg: loaded end: racking runs along the rung, and leaning sheets push the rear posts back |
+| rung screws: from the rung's top edge | 35 | 35 | a4t at 90 deg: loaded edge: the shelf load |
+| rung screws: from the rung's lower edge | 35 | 15 | a4c at 90 deg: unloaded under the shelf load; racking runs along the rung (a4,t at 0 deg, same value) |
+| rung screws: spacing across the rung | 25 | 20 | a2 at 90 deg: across the rung's grain |
+| rung screws: spacing along the post | 25 | 25 | a1 at 0 deg: the shelf load runs along the post's grain |
+| rung screws: from the post's faces | 35 | 35 | a4t at 90 deg: loaded edge: racking crosses the post's grain |
+| rung screws: from the post's top (top rungs) | 35 | 35 | a3t at 90 deg: racking crosses the post's grain; the shelf load pushes away from the top (a3,c, same value) |
+| rung screws: from the post's foot (bottom rungs) | 35 | 35 | a3t at 90 deg: rung and post both stand on the floor: only horizontal force, across the post's grain |
+| slat and sill screws: from the slat's edges | 47.5 | 35 | a4t at 90 deg: loaded edge: racking across the rack crosses the slat's grain |
+| slat and sill screws: from the slat's ends | 137.5 | 60 | a3t at 0 deg: loaded end: the along-rack force runs along the slat |
+| slat and sill screws: from the rung's ends | 142.5 | 60 | a3t at 0 deg: loaded end: racking runs along the rung |
+| slat and sill screws: from the rung's faces | 22.5 | 35 | **judged:** a4t at 90 deg: not met for the along-rack force, which crosses the rung's 45 mm edge; splitting checked (EDGE-SPLIT); racking across runs along the rung (a4,c 15) |
+| P08 screws: from the brace's end cut, along the grain | 63.3 | 60 | a3t at 0 deg: loaded end: the brace works in tension and compression |
+| P08 screws: from the post's faces | 35 | 34 | a4t at 71 deg: loaded edge, either face: force at 71 deg to the post's grain |
+| P08 screws: spacing along the post | 30 | 21.6 | a1 at 71 deg: the pair in one row along the post |
+| P08 screws: spacing across the brace | 28.4 | 15 | a2 at 0 deg: force along the brace's grain |
+| P08 screws: from the brace's edges | 33.3 | 15 | a4c at 0 deg: force along the brace's grain |
+| P09 screws: from the brace's end cut, along the grain | 64.9 | 60 | a3t at 0 deg: loaded end: the brace works in tension and compression |
+| P09 screws: from the post's faces | 35 | 33.5 | a4t at 68 deg: loaded edge, either face: force at 68 deg to the post's grain |
+| P09 screws: spacing along the post | 30 | 21.9 | a1 at 68 deg: the pair in one row along the post |
+| P09 screws: spacing across the brace | 27.7 | 15 | a2 at 0 deg: force along the brace's grain |
+| P09 screws: from the brace's edges | 33.6 | 15 | a4c at 0 deg: force along the brace's grain |
+| panel screws: from the panel's top and bottom edges | 35 | 35 | a4t at 90 deg: loaded edge (plywood, 8.3.1.3): the panel's vertical couple |
+| panel screws: spacing along the post | 144.5 | 25 | a1 at 0 deg: the vertical couple runs along the post's grain |
+| panel screws: from the post's faces and the panel's side edges | 22.5 | 35 | **judged:** a4t at 90 deg: not met for the along-rack share, which crosses the post's 45 mm face; splitting checked (EDGE-SPLIT); the vertical couple runs along the grain and the edge (a4,c 15) |
+| top rail screw: from the rear post's top | 70 | 50 | a1CG at 0 deg: axial (Table 8.6): the anchor force pulls the screw out of the post |
+| top rail screw: from the rear post's faces | 22.5 | 20 | a2CG at 0 deg: axial (Table 8.6) |
+| top rail screw: from the rail's top edge | 70 | 35 | a4t at 90 deg: loaded edge: the rail hangs on the screws |
+| top rail screw: from the rail's lower edge | 25 | 15 | a4c at 90 deg: unloaded edge |
+| anchor bracket screws: from the rail's faces | 22.5 | 35 | **judged:** a4t at 90 deg: not met: the anchor force crosses the rail's 45 mm top edge; splitting checked (EDGE-SPLIT) |
 
 ## Assumptions
 
@@ -80,7 +119,8 @@ The empty, unanchored rack tips forward at 614 N pulled at the top shelf, and al
 - Across the rack, each frame carries its own horizontal force without the wall: the design force on one frame is 1.5 x the 300 N pull at the top shelf plus 1/200 of the frame's design vertical load (EN 1995-1-1 5.4.4). The two braces make the shelf zone above the lower shelf a rigid truss. Below it, the front and middle posts act as columns pinned at the floor and held rigidly at the lower brace (the rungs there add no stiffness), with second-order amplification from the frame's vertical load and E_0,05. The rear post hangs between the top and bottom rungs and takes no horizontal load. Brace and post forces at the eccentric brace ends are small and are not added to the post check.
 - Sway: the lower posts bending (E_0,mean) plus the slip of the brace screws (K_ser, EN 1995-1-1 Table 7.1) in both braces; limit: height / 300.
 - The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. A bracket sits at every stud behind the top rail; each is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight), its two 5 x 90 screws in withdrawal in the stud (EN 1995-1-1 8.7.2) and its two 5 x 45 screws in shear in the rail (8.2.3, thin steel plate). Prying of the bracket leg is not modelled. The top rail carries a frame's force to the nearest stud as a cantilever of one stud spacing (conservative).
-- Structural screws: every 5 and 6 mm screw is a Rotho Blaas HBS screw with an ETA (ETA-11/0030 (Rotho Blaas HBS), issued 2022-01-18). Lateral: EN 1995-1-1 8.2.2 and 8.2.3 (Johansen, beta = 1, no rope effect) with the outer thread diameter as the effective diameter and the ETA's yield moment (5 mm: 5.4 Nm; 6 mm: 9.5 Nm), as the ETA requires; plywood embedment taken as C24's. Withdrawal: F_ax,Rk = f_ax,k d l_ef (rho_k / 350)^0.8 with f_ax,k = 11.7 N/mm2, l_ef the threaded length b inside the pointside member; where the head side is timber, also head pull-through f_head,k d_k^2 (rho_k / 350)^0.8 with f_head,k = 10.5 N/mm2, and the screw's tensile strength (5 mm: 7.9 kN; 6 mm: 11.3 kN) over gamma_M2 1.25.
+- Structural screws: every 5 mm screw is a Rotho Blaas HBS screw with an ETA (ETA-11/0030 (Rotho Blaas HBS), issued 2022-01-18). Lateral: EN 1995-1-1 8.2.2 and 8.2.3 (Johansen, beta = 1, no rope effect) with the outer thread diameter as the effective diameter and the ETA's yield moment (5.4 Nm), as the ETA requires; plywood embedment taken as C24's. Withdrawal: F_ax,Rk = f_ax,k d l_ef (rho_k / 350)^0.8 with f_ax,k = 11.7 N/mm2, l_ef the threaded length b inside the pointside member; where the head side is timber, also head pull-through f_head,k d_k^2 (rho_k / 350)^0.8 with f_head,k = 10.5 N/mm2, and the screw's tensile strength (7.9 kN) over gamma_M2 1.25.
+- Screw set-out: every frame screw is placed for EN 1995-1-1 Table 8.2 (lateral, predrilled) or Table 8.6 (axial), taking each distance for the force direction it carries; the table is in results.md and the build stops if a distance is short. Racking across the depth runs through the rung joints along the rungs, so each rung end has a 12 d loaded end. A 5 mm screw in a 45 mm face cannot have the 7 d loaded edge when the force crosses that face: the slat and sill screws (along-rack force), the back panel screws (their along-rack share) and the anchor bracket screws (the anchor force, across the top rail). Those screws are checked for splitting instead, EN 1995-1-1 8.1.4: F_90,Rk = 14 b (h_e / (1 - h_e / h))^0.5 with h = 45 mm, h_e = 22.5 mm and b the screw's penetration (EDGE-SPLIT).
 - Gridfinity shelf screws (4 mm, not structural screws): Johansen with an effective diameter of 2.8 mm and f_u = 500 N/mm2; withdrawal by EN 1995-1-1 eq. (8.38), given for d >= 6 mm and applied here as an estimate.
 - Screws into the edge of 18 mm plywood (Gridfinity shelf): EN 1995-1-1 gives no rule; half the face capacity is used, as judgement. The 4 x 30 screws of the hanging cleat reach 12 mm into the shelf back, less than the 6 d of EN 1995-1-1 8.7.2: their withdrawal value is also halved.
 - Gridfinity shelf load: 0.5 kg per grid unit, from full bins of steel screws. A 1 x 1 bin 6 units tall holds about 39 x 39 x 35 mm; steel screws pile at about 4 g/cm3 (half the density of steel), so about 0.2 kg; a bin 12 units tall about 0.45 kg. Long-term.

@@ -36,8 +36,8 @@ KCR = 0.67          # EN 1995-1-1 6.1.7, cracking factor for shear
 KC90 = 1.25         # EN 1995-1-1 6.1.5, continuous support, solid softwood
 CONT = 1.25         # interior support reaction of a continuous beam (two equal spans), used for all frames
 
-SCREW_D_EF = {"S5x45": 3.4, "S5x70": 3.4, "S6x100": 4.0, "S4x40": 2.8, "S4x30": 2.8, "S5x90": 3.4}   # effective diameters, conservative
-SCREW_D = {"S5x45": 5.0, "S5x70": 5.0, "S6x100": 6.0, "S4x40": 4.0, "S4x30": 4.0, "S5x90": 5.0}
+SCREW_D_EF = {"S5x45": 3.4, "S5x70": 3.4, "S4x40": 2.8, "S4x30": 2.8, "S5x90": 3.4}   # effective diameters, conservative
+SCREW_D = {"S5x45": 5.0, "S5x70": 5.0, "S4x40": 4.0, "S4x30": 4.0, "S5x90": 5.0}
 STUD_RHO_K = 320.0  # existing wall studs taken as C18 (EN 338), lower than the rack's C24: their grade is not known
 EDGE_FACTOR = 0.5   # screws into the edge of plywood: half the face value (judgement; EN 1995-1-1 gives no rule)
 K_SER_DIV = 23.0    # EN 1995-1-1 Table 7.1, screws in predrilled holes: K_ser = rho_m^1.5 d / 23
@@ -45,12 +45,11 @@ SCREW_FU = 500.0
 # Rotho Blaas HBS, ETA-11/0030 issued 2022-01-18, section 3: outer thread diameter d is the
 # effective diameter for lateral load; My,k and f_tens,k for carbon-steel HBS; f_ax,k 11.7 N/mm2
 # and f_head,k 10.5 N/mm2 at rho_a 350 kg/m3. Thread length b and head diameter d_k from the
-# Rotho Blaas HBS data sheet (codes HBS545, HBS570, HBS590, HBS6100).
+# Rotho Blaas HBS data sheet (codes HBS545, HBS570, HBS590).
 ETA_REF = "ETA-11/0030 (Rotho Blaas HBS), issued 2022-01-18"
 HBS = {"S5x45": {"code": "HBS545", "d": 5.0, "My": 5400.0, "ftens": 7900.0, "b": 24.0, "dk": 10.0},
        "S5x70": {"code": "HBS570", "d": 5.0, "My": 5400.0, "ftens": 7900.0, "b": 35.0, "dk": 10.0},
-       "S5x90": {"code": "HBS590", "d": 5.0, "My": 5400.0, "ftens": 7900.0, "b": 45.0, "dk": 10.0},
-       "S6x100": {"code": "HBS6100", "d": 6.0, "My": 9500.0, "ftens": 11300.0, "b": 50.0, "dk": 12.0}}
+       "S5x90": {"code": "HBS590", "d": 5.0, "My": 5400.0, "ftens": 7900.0, "b": 45.0, "dk": 10.0}}
 FAX_K, FHEAD_K, RHO_A = 11.7, 10.5, 350.0
 GAMMA_STEEL = 1.25  # EN 1993-1-1 gamma_M2 for the screw's own tensile strength
 
@@ -67,7 +66,8 @@ ASSUMPTIONS = [
     "Across the rack, each frame carries its own horizontal force without the wall: the design force on one frame is 1.5 x the 300 N pull at the top shelf plus 1/200 of the frame's design vertical load (EN 1995-1-1 5.4.4). The two braces make the shelf zone above the lower shelf a rigid truss. Below it, the front and middle posts act as columns pinned at the floor and held rigidly at the lower brace (the rungs there add no stiffness), with second-order amplification from the frame's vertical load and E_0,05. The rear post hangs between the top and bottom rungs and takes no horizontal load. Brace and post forces at the eccentric brace ends are small and are not added to the post check.",
     "Sway: the lower posts bending (E_0,mean) plus the slip of the brace screws (K_ser, EN 1995-1-1 Table 7.1) in both braces; limit: height / 300.",
     "The wall anchors only stop the rack tipping. The wall is timber frame: studs at the stated centres, at least 45 x 95, taken as C18; a lining of up to 12 mm (wood-based board) between stud and fixing gets no withdrawal or embedment credit. A bracket sits at every stud behind the top rail; each is checked, conservatively, for one whole frame's design horizontal force (no credit for self-weight), its two 5 x 90 screws in withdrawal in the stud (EN 1995-1-1 8.7.2) and its two 5 x 45 screws in shear in the rail (8.2.3, thin steel plate). Prying of the bracket leg is not modelled. The top rail carries a frame's force to the nearest stud as a cantilever of one stud spacing (conservative).",
-    "Structural screws: every 5 and 6 mm screw is a Rotho Blaas HBS screw with an ETA (%s). Lateral: EN 1995-1-1 8.2.2 and 8.2.3 (Johansen, beta = 1, no rope effect) with the outer thread diameter as the effective diameter and the ETA's yield moment (5 mm: 5.4 Nm; 6 mm: 9.5 Nm), as the ETA requires; plywood embedment taken as C24's. Withdrawal: F_ax,Rk = f_ax,k d l_ef (rho_k / 350)^0.8 with f_ax,k = 11.7 N/mm2, l_ef the threaded length b inside the pointside member; where the head side is timber, also head pull-through f_head,k d_k^2 (rho_k / 350)^0.8 with f_head,k = 10.5 N/mm2, and the screw's tensile strength (5 mm: 7.9 kN; 6 mm: 11.3 kN) over gamma_M2 1.25." % ETA_REF,
+    "Structural screws: every 5 mm screw is a Rotho Blaas HBS screw with an ETA (%s). Lateral: EN 1995-1-1 8.2.2 and 8.2.3 (Johansen, beta = 1, no rope effect) with the outer thread diameter as the effective diameter and the ETA's yield moment (5.4 Nm), as the ETA requires; plywood embedment taken as C24's. Withdrawal: F_ax,Rk = f_ax,k d l_ef (rho_k / 350)^0.8 with f_ax,k = 11.7 N/mm2, l_ef the threaded length b inside the pointside member; where the head side is timber, also head pull-through f_head,k d_k^2 (rho_k / 350)^0.8 with f_head,k = 10.5 N/mm2, and the screw's tensile strength (7.9 kN) over gamma_M2 1.25." % ETA_REF,
+    "Screw set-out: every frame screw is placed for EN 1995-1-1 Table 8.2 (lateral, predrilled) or Table 8.6 (axial), taking each distance for the force direction it carries; the table is in results.md and the build stops if a distance is short. Racking across the depth runs through the rung joints along the rungs, so each rung end has a 12 d loaded end. A 5 mm screw in a 45 mm face cannot have the 7 d loaded edge when the force crosses that face: the slat and sill screws (along-rack force), the back panel screws (their along-rack share) and the anchor bracket screws (the anchor force, across the top rail). Those screws are checked for splitting instead, EN 1995-1-1 8.1.4: F_90,Rk = 14 b (h_e / (1 - h_e / h))^0.5 with h = 45 mm, h_e = 22.5 mm and b the screw's penetration (EDGE-SPLIT).",
     "Gridfinity shelf screws (4 mm, not structural screws): Johansen with an effective diameter of 2.8 mm and f_u = 500 N/mm2; withdrawal by EN 1995-1-1 eq. (8.38), given for d >= 6 mm and applied here as an estimate.",
     "Screws into the edge of 18 mm plywood (Gridfinity shelf): EN 1995-1-1 gives no rule; half the face capacity is used, as judgement. The 4 x 30 screws of the hanging cleat reach 12 mm into the shelf back, less than the 6 d of EN 1995-1-1 8.7.2: their withdrawal value is also halved.",
     "Gridfinity shelf load: %s kg per grid unit, from full bins of steel screws. A 1 x 1 bin 6 units tall holds about 39 x 39 x 35 mm; steel screws pile at about 4 g/cm3 (half the density of steel), so about 0.2 kg; a bin 12 units tall about 0.45 kg. Long-term." ,
@@ -252,9 +252,9 @@ def run(geo):
     C.append(check("PANEL-SCREWS", "Back panel to posts: couple and shear on %d screws 5 x 45 per edge" % n_e,
                    math.hypot(f_v, f_h), ps["FvRd"], "N"))
     res["predictions"]["design_horizontal_force_N"] = Hd
-    rw = withdrawal_capacity("S6x100", geo["rail_screw_t2"], KMOD["short"], head_rho_k=C24["rho_k"])
-    rv = shear_capacity("S6x100", t, geo["rail_screw_t2"], KMOD["short"])
-    res["screws"]["S6x100 rear rail to post"] = dict(rv, **rw)
+    rw = withdrawal_capacity("S5x90", geo["rail_screw_t2"], KMOD["short"], head_rho_k=C24["rho_k"])
+    rv = shear_capacity("S5x90", t, geo["rail_screw_t2"], KMOD["short"])
+    res["screws"]["S5x90 top rail to rear post"] = dict(rv, **rw)
     n_rl = geo["rail_screws_per_post"]
 
     # ---- racking across the depth: one frame, without the wall
@@ -285,7 +285,7 @@ def run(geo):
         flat = min(geo["brace"].values(), key=lambda b: b["t"])
         th = math.atan(flat["t"])
         N_b = H_r / math.cos(th)
-        L_b = (geo["brace_screw_y"][2] + geo["brace_screw_y"][3] - geo["brace_screw_y"][0] - geo["brace_screw_y"][1]) / 2 / math.cos(th)
+        L_b = (geo["brace_screw_y"][1] - geo["brace_screw_y"][0]) / math.cos(th)
         C.append(check("RACK-BRACE", "Racking across: brace in compression, buckling out of the frame",
                        N_b / (t * h), kc(L_b, t / math.sqrt(12)) * fc0d_s, "N/mm2",
                        "brace force %.0f N at %.0f degrees, length %.0f mm" % (N_b, math.degrees(th), L_b)))
@@ -300,6 +300,12 @@ def run(geo):
         res["predictions"]["frame_sway_mm"] = sway
         C.append(check("RACK-SWAY", "Racking across: sway at the top of one frame under %.0f N (limit height/300)" % H_rk,
                        sway, geo["top_z"] / 300, "mm"))
+        # the racking force runs along the rungs between the brace ends: take a whole frame's
+        # force through the most loaded rung joint, with its shelf reaction
+        F_rr = math.hypot(GAMMA_Q * V_end / n_rs, H_r / n_rs)
+        C.append(check("RUNG-RACK", "Rung to post: the largest joint reaction with one frame's racking force along the rung, on %d screws 5 x 70" % n_rs,
+                       F_rr, rb["FvRd"], "N", "short-term; vertical %.0f N and along the rung %.0f N a screw" % (
+                           GAMMA_Q * V_end / n_rs, H_r / n_rs)))
     else:
         # no braces: only the rung joints resist sway (portal method, two posts per storey)
         lv = geo["levels"]
@@ -308,13 +314,14 @@ def run(geo):
         M_j = max(H_r / 2 * (st_h[i - 1] + (st_h[i] if i < len(st_h) else 0)) / 2 for i in range(1, len(zj)))
         dy, dz = geo["rung_screw_dy"], geo["rung_screw_dz"]
         r = math.hypot(dy / 2, dz / 2)
-        F_j = M_j / (4 * r) + GAMMA_Q * R_rung / 2 / n_rs
-        C.append(check("RACK-JOINTS", "Racking across, frame without braces: largest rung joint moment on 4 screws 5 x 70",
+        F_j = M_j / (n_rs * r) + GAMMA_Q * R_rung / 2 / n_rs
+        C.append(check("RACK-JOINTS", "Racking across, frame without braces: largest rung joint moment on %d screws 5 x 70" % n_rs,
                        F_j, rb["FvRd"], "N", "joint moment %.0f Nm" % (M_j / 1000)))
 
     # ---- wall anchors into the studs (timber-frame wall); each bracket and each rear post takes one frame's force
     st_ = geo["stud"]
-    C.append(check("RAIL-SCREWS", "Top rail to rear post: one frame's horizontal force in withdrawal on %d screws HBS 6 x 100" % n_rl,
+    C.append(check("RAIL-SCREWS", "Top rail to rear post: one frame's horizontal force in withdrawal on %d screw%s HBS 5 x 90" % (
+                       n_rl, "" if n_rl == 1 else "s"),
                    H_r / n_rl, rw["FaxRd"], "N", "least of thread %.0f N, head pull-through and tension" % rw["FaxRd_thread"]))
     W_rw = h * t ** 2 / 6
     C.append(check("RAIL-BEND", "Top rail between a rear post and a stud bracket: one frame's force on a cantilever of one stud spacing",
@@ -330,6 +337,19 @@ def run(geo):
                    H_r / 2, ar["FvRd"], "N"))
     C.append(check("SETOUT-STUD", "Wall screws: edge distance in the stud, 4 d (EN 1995-1-1 Table 8.6)",
                    4 * SCREW_D["S5x90"], st_["width"] / 2, "mm"))
+
+    # ---- screws whose force crosses a 45 mm face (Table 8.2 loaded edge not met): splitting, EN 1995-1-1 8.1.4
+    def f90_rd(b):
+        he, hh = t / 2, t
+        return KMOD["short"] * 14 * b * math.sqrt(he / (1 - he / hh)) / GAMMA_M["connection"]
+    split = [
+        ("slat and sill screws, the along-rack force at the top shelf", Hd / (n_sl * n_f), geo["slat_screw_t2"]),
+        ("back panel screws, the along-rack share", f_h, geo["panel_screw_t2"]),
+        ("anchor bracket, both screws, one frame's force", H_r, 45 - st_["bracket_t"]),
+    ]
+    worst = max(split, key=lambda s_: s_[1] / f90_rd(s_[2]))
+    C.append(check("EDGE-SPLIT", "Screws pushed across a 45 mm face: splitting (EN 1995-1-1 8.1.4), worst case",
+                   worst[1], f90_rd(worst[2]), "N", "; ".join("%s %.0f N / %.0f N" % (nm, f, f90_rd(b)) for nm, f, b in split)))
 
     # ---- stability of the empty, unanchored rack
     sf = d["tipping_safety_factor"]
