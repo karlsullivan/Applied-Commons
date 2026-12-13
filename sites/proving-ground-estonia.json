@@ -1,0 +1,23 @@
+{
+ "key": "proving-ground-estonia",
+ "name": "Proving ground (Estonia)",
+ "country": "Estonia",
+ "jurisdiction": "Estonia (EU)",
+ "summary": "The land where Applied Commons builds, measures and improves candidate designs in real use. Capability maps are written for any site; what is particular to this one is kept here.",
+ "facts": [
+  {"topic": "Land", "statement": "About 3 ha of mixed field and forest.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
+  {"topic": "Buildings", "statement": "One usable barn, one ruined barn and one ruined house.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
+  {"topic": "Water", "statement": "A well; its water is not clean or potable.", "basis": "Maintainer, 2026-10-07", "state": "reported, not tested"},
+  {"topic": "Electricity", "statement": "A grid pole and wire to an isolator box; no connection or distribution yet.", "basis": "Maintainer, 2026-10-07", "state": "reported, not verified"},
+  {"topic": "Soil", "statement": "Black loamy topsoil over clay.", "basis": "Maintainer, 2026-12-12", "state": "reported, not tested"},
+  {"topic": "Timber", "statement": "Birch and maple available on the land.", "basis": "Outside review, 2026-12-12", "state": "reported, not verified"},
+  {"topic": "Climate", "statement": "Cold, high-latitude climate with short summers and frost in winter.", "basis": "Country level", "state": "general, not measured on site"}
+ ],
+ "constraints": [
+  "Clay subsoil is frost-susceptible and drains poorly: a gravel pad dug into it holds water and heaves, so foundations and pads are kept draining.",
+  "The well is not a drinking-water source until it is treated and tested.",
+  "There is no electricity on site until the grid connection is made or power is generated.",
+  "Its location is published at country level only."
+ ],
+ "note": "Facts here are as reported and are not yet verified on site. Measurements replace them as trials record them."
+}
