@@ -500,9 +500,100 @@ def check_published(inv: dict, published: dict) -> list[Finding]:
 
 # --------------------------------------------------------------------- run
 
+def check_research_refs(g: Graph, tasks: list[dict]) -> list[Finding]:
+    """Every research reference in a map names a task that exists (section 13)."""
+    keys = {t.get("key") for t in tasks}
+    out = []
+    for m in g.maps:
+        key = m["map"].get("key") or m["code"]
+        for lv, d in (m["map"].get("thresholds") or {}).items():
+            for kind in ("capacity", "criteria", "reliability", "unknowns"):
+                for v in d.get(kind) or []:
+                    r = v.get("research")
+                    if r and r not in keys:
+                        out.append(Finding("RESREF", "error", f"{key} {lv} {kind}: {r}",
+                                           "a research reference names an existing task", "no such task",
+                                           "open the task or correct the reference",
+                                           f"needs[{m['code']}].map.thresholds.{lv}.{kind}"))
+    return out
+
+
+def _bare(x: Any) -> Any:
+    """A value as stored, for comparison: absent, null, {} and [] alike; numbers as floats."""
+    if isinstance(x, dict):
+        x = {k: _bare(y) for k, y in x.items()}
+        return {k: y for k, y in x.items() if y not in (None, {}, [])} or None
+    if isinstance(x, list):
+        return [_bare(y) for y in x] or None
+    if isinstance(x, (int, float)) and not isinstance(x, bool):
+        return float(x)
+    return x
+
+
+def _published_map(need: dict) -> dict:
+    """The parts of a map its published JSON must carry unchanged."""
+    m = need["map"]
+    return {"status": need.get("status"), "acceptance": need.get("acceptance"),
+            "site_profile": m.get("site_profile") or "",
+            "nodes": [{k: n.get(k) for k in ("key", "capability", "optional", "covers")}
+                      for n in m.get("nodes") or []],
+            "rules": [{"level": r.get("level"), "expr": r.get("expr")} for r in m.get("rules") or []],
+            "sets": {s: v.get("members") for s, v in (m.get("sets") or {}).items()},
+            "thresholds": {lv: {k: t.get(k) for k in (*LEVEL_FIELDS, "reliability", "jurisdiction")}
+                           for lv, t in (m.get("thresholds") or {}).items()}}
+
+
+def check_site(g: Graph, pages: dict[str, str | None]) -> list[Finding]:
+    """The published site against the canonical records (section 15): the
+    homepage count, the map index, and each map's JSON. pages maps a path
+    (index.html, capability-maps.html, capabilities-<code>.json) to its
+    text, or None where the site does not serve it."""
+    out = []
+    home = re.search(r"(\d+) needs mapped", pages.get("index.html") or "")
+    out += check_published(inventory(g), {"maps": int(home.group(1)) if home else -1})
+    listed = set(re.findall(r'href="capabilities-([a-z0-9-]+)\.html"', pages.get("capability-maps.html") or ""))
+    codes = {m["code"] for m in g.maps}
+    if listed != codes:
+        out.append(Finding("PUBINDEX", "error", "published capability-maps.html",
+                           "the map index lists every map and nothing else",
+                           f"missing {sorted(codes - listed)}, extra {sorted(listed - codes)}",
+                           "rebuild the site from the export", "capability-maps.html"))
+    for m in g.maps:
+        path = f"capabilities-{m['code']}.json"
+        text = pages.get(path)
+        if text is None:
+            out.append(Finding("PUBMISSING", "error", f"published {path}", "every map is published",
+                               "not served", "rebuild and publish the site", path))
+            continue
+        try:
+            pub = json.loads(text)
+            want, got = _published_map(m), _published_map({**pub, "map": pub})
+            differ = [k for k in want if json.dumps(_bare(want[k]), sort_keys=True)
+                      != json.dumps(_bare(got[k]), sort_keys=True)]
+        except (ValueError, TypeError, AttributeError) as exc:
+            differ = [f"unreadable ({exc})"]
+        if differ:
+            out.append(Finding("PUBMAP", "error", f"published {path}",
+                               "a published map is generated from its canonical record",
+                               "differs in " + ", ".join(differ), "rebuild and publish the site", path))
+    return out
+
+
+def close_out(baseline: list[dict], current: list[dict], evidence: str) -> list[dict]:
+    """The non-conformance register (D3): every finding of the baseline and
+    of this run, closed where this run no longer reports it."""
+    now = {f["id"] for f in current}
+    seen = {f["id"] for f in baseline}
+    return ([{**f, "status": "open" if f["id"] in now else "closed",
+              "verification": "" if f["id"] in now else evidence} for f in baseline]
+            + [{**f, "status": "open", "verification": ""} for f in current if f["id"] not in seen])
+
+
 def run(export: dict, tasks: list[dict] | None = None) -> dict:
     g = Graph.from_export(export)
     findings = check_structure(g) + check_text(g) + check_evidence(g) + check_tasks(tasks or [])
+    if tasks:
+        findings += check_research_refs(g, tasks)
     by = collections.Counter((f.check, f.severity) for f in findings)
     return {
         "inventory": inventory(g, tasks),

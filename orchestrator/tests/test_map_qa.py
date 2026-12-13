@@ -1,6 +1,7 @@
 """Map QA checks (ops/qa/mapqa.py): the release's ten mandatory cases, each
 with a passing and a failing fixture, plus the structural checks."""
 import copy
+import json
 import os
 import sys
 
@@ -315,3 +316,78 @@ def test_strict_targets_compare_strictly():
     meas["turbidity"] = {"value": 4.9, "state": "evidenced"}
     st, why = mapqa.evaluate_level(lv, {"all": ["source", "treat"]}, observed(caps, meas))
     assert st == SAT, why
+
+
+# ------------------------------------------- research references, site, register
+
+def test_research_reference_must_name_a_task():
+    ok = [{"key": "map:CM-WATER:W-R1"}]
+    assert not [f for f in mapqa.run(_export(), ok)["findings"] if f["check"] == "RESREF"]
+    bad = [f for f in mapqa.run(_export(), [{"key": "map:CM-T:other"}])["findings"]
+           if f["check"] == "RESREF"]
+    assert len(bad) == 3 and all(f["severity"] == "error" for f in bad)
+
+
+def _site(export):
+    """The pages a faithful build publishes for the fixture."""
+    pages = {"index.html": f"<p>{len(export['needs'])} needs mapped</p>",
+             "capability-maps.html": "".join(f'<a href="capabilities-{n["code"]}.html">x</a>'
+                                             for n in export["needs"])}
+    for n in export["needs"]:
+        m = n["map"]
+        pages[f"capabilities-{n['code']}.json"] = json.dumps({
+            "format": "applied-commons capability map 2", "map": m["key"], "need": n["code"],
+            "status": n["status"], "acceptance": n.get("acceptance"), "site_profile": "",
+            "nodes": [{**x, "name": x["capability"].title(), "covers": {}} for x in m["nodes"]],
+            "rules": [{**r, "label": "", "note": ""} for r in m["rules"]],
+            "sets": {}, "thresholds": m["thresholds"]})
+    return pages
+
+
+def test_published_site_must_match_the_records():
+    export = _export()
+    g = mapqa.Graph.from_export(export)
+    pages = _site(export)
+    assert mapqa.check_site(g, pages) == []
+    # a number stored as a float, or an absent field stored empty, is the same record
+    pub = json.loads(pages["capabilities-t-need.json"])
+    pub["thresholds"]["minimum"]["capacity"][0]["target"] = 15.0
+    pub["thresholds"]["minimum"]["reliability"] = []
+    pages["capabilities-t-need.json"] = json.dumps(pub)
+    assert mapqa.check_site(g, pages) == []
+    pub["rules"][0]["expr"] = {"all": ["source"]}
+    pub["nodes"][1]["optional"] = True
+    pages["capabilities-t-need.json"] = json.dumps(pub)
+    assert [(f.check, f.observed) for f in mapqa.check_site(g, pages)] == [
+        ("PUBMAP", "differs in nodes, rules")]
+
+
+def test_published_site_missing_map_index_or_count():
+    export = _export()
+    g = mapqa.Graph.from_export(export)
+    pages = _site(export) | {"capabilities-t-need.json": None, "capability-maps.html": "",
+                             "index.html": "<p>2 needs mapped</p>"}
+    assert sorted(f.check for f in mapqa.check_site(g, pages)) == ["COUNT", "PUBINDEX", "PUBMISSING"]
+    pages["capabilities-t-need.json"] = "{"
+    assert any(f.check == "PUBMAP" and "unreadable" in f.observed for f in mapqa.check_site(g, pages))
+
+
+def test_register_closes_only_what_is_no_longer_found():
+    a, b, c = ({"id": f"NCR-{x}", "check": x} for x in "ABC")
+    reg = mapqa.close_out([a, b], [b, c], "run 2")
+    assert [(f["id"], f["status"], f["verification"]) for f in reg] == [
+        ("NCR-A", "closed", "run 2"), ("NCR-B", "open", ""), ("NCR-C", "open", "")]
+
+
+def test_runner_writes_the_register_against_a_baseline(tmp_path):
+    import run_qa
+    src = tmp_path / "e.json"
+    src.write_text(json.dumps(_export(sabotage=True)))
+    assert run_qa.main(["--export", str(src), "--out", str(tmp_path / "base")]) == 1
+    src.write_text(json.dumps(_export()))
+    assert run_qa.main(["--export", str(src), "--out", str(tmp_path / "now"),
+                        "--baseline", str(tmp_path / "base")]) == 0
+    ncr = json.loads((tmp_path / "now" / "ncr.json").read_text())
+    assert ncr and {f["status"] for f in ncr} == {"closed"}
+    assert ncr[0]["verification"].startswith("not reported by run_qa.py at graph revision 1")
+    assert "closed 1, open 0" in (tmp_path / "now" / "summary.txt").read_text()

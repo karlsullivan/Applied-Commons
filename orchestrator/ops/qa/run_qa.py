@@ -8,12 +8,16 @@ DIR gets inventory.json (D1), findings.json (D3, the non-conformance list),
 consolidation.json (D6), the inputs as read (export.json, tasks.json) and
 summary.txt. dispositions.json, if given, adds root cause, status and
 residual risk to findings by id; a disposition never removes a finding.
-Exit status 1 when any error-class finding is open.
+--site URL checks the published site against the records (homepage count,
+map index, each map's JSON). --baseline DIR (an earlier DIR) adds ncr.json:
+every finding of that run and this one, closed where this run no longer
+reports it. Exit status 1 when any error-class finding is open.
 """
 import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,12 +41,33 @@ def get(api: str, path: str):
         return json.load(r)
 
 
+def page(site: str, path: str) -> str | None:
+    """A published page's text, or None where the site does not serve it."""
+    try:
+        with urllib.request.urlopen(site.rstrip("/") + "/" + path, timeout=60) as r:
+            return r.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+
+
+def add(res: dict, extra: list) -> None:
+    res["findings"] += [mapqa.asdict(f) for f in extra]
+    for f in extra:
+        res["summary"][{"error": "errors", "warning": "warnings", "gap": "gaps"}[f.severity]] += 1
+        k = f"{f.check}/{f.severity}"
+        res["summary"]["by_check"][k] = res["summary"]["by_check"].get(k, 0) + 1
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--api")
     p.add_argument("--export")
     p.add_argument("--tasks")
     p.add_argument("--published", help="JSON of counts the site shows")
+    p.add_argument("--site", help="the published site's address, to check it against the records")
+    p.add_argument("--baseline", help="an earlier --out directory: write ncr.json against it")
     p.add_argument("--dispositions")
     p.add_argument("--out", required=True)
     a = p.parse_args(argv)
@@ -56,12 +81,11 @@ def main(argv=None) -> int:
         tasks = tasks.get("tasks", [])
     res = mapqa.run(export, tasks)
     if a.published:
-        extra = mapqa.check_published(res["inventory"], json.load(open(a.published)))
-        res["findings"] += [mapqa.asdict(f) for f in extra]
-        res["summary"]["errors"] += sum(1 for f in extra if f.severity == "error")
-        for f in extra:
-            k = f"{f.check}/{f.severity}"
-            res["summary"]["by_check"][k] = res["summary"]["by_check"].get(k, 0) + 1
+        add(res, mapqa.check_published(res["inventory"], json.load(open(a.published))))
+    if a.site:
+        g = mapqa.Graph.from_export(export)
+        paths = ["index.html", "capability-maps.html"] + [f"capabilities-{m['code']}.json" for m in g.maps]
+        add(res, mapqa.check_site(g, {x: page(a.site, x) for x in paths}))
     disp = json.load(open(a.dispositions)) if a.dispositions else {}
     for f in res["findings"]:
         d = disp.get(f["id"]) or {}
@@ -73,6 +97,15 @@ def main(argv=None) -> int:
     outputs = (("export.json", export), ("tasks.json", tasks), ("inventory.json", res["inventory"]),
                ("findings.json", res["findings"]), ("consolidation.json", res["consolidation"]))
     texts = {n: json.dumps(d, indent=1, ensure_ascii=False, sort_keys=n != "findings.json") for n, d in outputs}
+    inv, s = res["inventory"], res["summary"]
+    import hashlib
+    digest = {n: hashlib.sha256(texts[n].encode()).hexdigest() for n in ("export.json", "tasks.json")}
+    ncr = None
+    if a.baseline:
+        ncr = mapqa.close_out(json.load(open(os.path.join(a.baseline, "findings.json"))), res["findings"],
+                              f"not reported by run_qa.py at graph revision {inv['graph_revision']} "
+                              f"(export.json sha256 {digest['export.json'][:16]})")
+        texts["ncr.json"] = json.dumps(ncr, indent=1, ensure_ascii=False)
     leaks = {n: place_names(t) for n, t in texts.items() if place_names(t)}
     if leaks:
         print(f"refusing to write: private place names in {leaks}", file=sys.stderr)
@@ -80,9 +113,6 @@ def main(argv=None) -> int:
     for name, text in texts.items():
         with open(os.path.join(a.out, name), "w") as fh:
             fh.write(text)
-    inv, s = res["inventory"], res["summary"]
-    import hashlib
-    digest = {n: hashlib.sha256(texts[n].encode()).hexdigest() for n in ("export.json", "tasks.json")}
     lines = [f"graph revision {inv['graph_revision']}",
              f"inputs: export.json sha256 {digest['export.json']}, tasks.json sha256 {digest['tasks.json']}",
              f"needs {inv['needs']} (without map: {', '.join(inv['needs_without_map']) or 'none'})",
@@ -97,6 +127,10 @@ def main(argv=None) -> int:
              f"(map tasks {inv['map_research_tasks']})",
              f"findings: errors {s['errors']}, warnings {s['warnings']}, gaps {s['gaps']}"]
     lines += [f"  {k}: {v}" for k, v in s["by_check"].items()]
+    if ncr is not None:
+        closed = sum(1 for f in ncr if f["status"] == "closed")
+        lines.append(f"non-conformances since the baseline: {len(ncr)}, closed {closed}, "
+                     f"open {len(ncr) - closed}")
     open(os.path.join(a.out, "summary.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
     open_errors = [f for f in res["findings"] if f["severity"] == "error" and f["status"] == "open"]
