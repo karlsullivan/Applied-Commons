@@ -579,6 +579,34 @@ def check_site(g: Graph, pages: dict[str, str | None]) -> list[Finding]:
     return out
 
 
+def research_register(g: Graph, tasks: list[dict]) -> list[dict]:
+    """The research readiness register (D7), read from the task queue: each
+    map task with its question, what it waits on, what it delivers and the
+    map values and unknowns it resolves (none: nothing in a map cites it)."""
+    resolves: dict[str, list[str]] = collections.defaultdict(list)
+    for m in g.maps:
+        key = m["map"].get("key") or m["code"]
+        for lv, d in (m["map"].get("thresholds") or {}).items():
+            for kind in ("capacity", "criteria", "reliability", "unknowns"):
+                for v in d.get(kind) or []:
+                    if v.get("research"):
+                        sig = f" ({v['significance']})" if v.get("significance") else ""
+                        resolves[v["research"]].append(
+                            f"{key} {lv} {kind}: {v.get('question') or v.get('metric') or ''}{sig}")
+    out = []
+    for t in tasks:
+        k = str(t.get("key") or "")
+        if not k.startswith("map:"):
+            continue
+        d = t.get("detail") or {}
+        out.append({"key": k, "map": d.get("map", ""), "nodes": d.get("node", ""),
+                    "status": t.get("status", ""), "held": d.get("held", ""),
+                    "question": d.get("question") or t.get("title", ""),
+                    "decision": d.get("decision", ""), "deliverable": d.get("deliverable", ""),
+                    "depends_on": d.get("depends_on") or [], "resolves": resolves.get(k, [])})
+    return sorted(out, key=lambda r: r["key"])
+
+
 def close_out(baseline: list[dict], current: list[dict], evidence: str) -> list[dict]:
     """The non-conformance register (D3): every finding of the baseline and
     of this run, closed where this run no longer reports it."""

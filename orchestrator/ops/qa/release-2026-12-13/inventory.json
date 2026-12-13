@@ -1,0 +1,577 @@
+{
+ "capabilities": 234,
+ "capabilities_by_status": {
+  "approved": 20,
+  "candidate": 214
+ },
+ "capabilities_in_no_map": [
+  "clean-cooking",
+  "elec-biomass-power",
+  "elec-metering-payment",
+  "elec-micro-hydro-generation",
+  "elec-power-conversion-control",
+  "elec-small-wind-generation",
+  "elec-solar-pv-generation",
+  "farm-shared-power-modules",
+  "farm-traction-earthmoving",
+  "food-processing-milling-pressing",
+  "food-small-ruminants-bees",
+  "health-first-aid",
+  "health-offline-reference",
+  "health-tick-borne-disease-prevention",
+  "irrigation-control",
+  "mat-ceramics",
+  "mat-essential-chemicals",
+  "mat-mineral-building-materials",
+  "safety-fire-co-alarms",
+  "safety-radon",
+  "san-greywater-treatment",
+  "san-urine-management",
+  "shel-indoor-air-cleaning",
+  "store-evaporative-cooling",
+  "store-ice-and-passive-cold",
+  "store-refrigeration-design",
+  "trans-asset-tracking",
+  "trans-electric-drive-control",
+  "trans-road-vehicle",
+  "trans-snow-travel",
+  "ws-casting-forging",
+  "ws-digital-fabrication",
+  "ws-electronics-repair",
+  "ws-polymer-recycling"
+ ],
+ "capabilities_in_several_maps": {
+  "env-soil-weather-monitoring": [
+   "CM-FOOD",
+   "CM-SOIL"
+  ],
+  "food-harvest-cleaning": [
+   "CM-FOOD",
+   "CM-PRESERVE"
+  ],
+  "soil-rotation-planning": [
+   "CM-FOOD",
+   "CM-SOIL"
+  ],
+  "soil-water-management": [
+   "CM-FOOD",
+   "CM-SOIL"
+  ],
+  "ws-woodworking": [
+   "CM-WORKSHOP",
+   "CM-TIMBER"
+  ]
+ },
+ "dependencies": 410,
+ "dependencies_by_kind": {
+  "benefits-from": 146,
+  "benefits-from/if": 6,
+  "feedback": 9,
+  "requires": 210,
+  "requires/any": 14,
+  "requires/if": 23,
+  "requires/if/any": 2
+ },
+ "graph_revision": 2639,
+ "implementations": 246,
+ "map_entries": 205,
+ "map_research_tasks": 112,
+ "maps": 22,
+ "maps_by_status": {
+  "candidate": 22
+ },
+ "needs": 23,
+ "needs_without_map": [
+  "household-health-and-home-safety"
+ ],
+ "pack_ideas": [
+  "access and condition survey",
+  "acquisition decision template",
+  "bicycle maintenance station",
+  "compost handling for clean inputs",
+  "delivery checklist",
+  "drainage inspection checklist",
+  "erosion observation",
+  "hand-tool garden preparation",
+  "inspection and return checklist",
+  "internal-use non-road garden cart (rated and tested before use)",
+  "irrigation monitoring",
+  "labelled offcut rack",
+  "lending agreement for local legal review",
+  "load inventory",
+  "material intake and inspection card",
+  "non-structural storage",
+  "removable signage",
+  "repair collection station",
+  "reusable-parts bins",
+  "sampling and plot log",
+  "shared asset record",
+  "site layout checklist"
+ ],
+ "packs_referenced": [
+  "AC-BP-CH",
+  "AC-BP-DR",
+  "AC-BP-PB",
+  "AC-BP-SH",
+  "AC-BP-ST",
+  "AC-BP-WB"
+ ],
+ "per_map": [
+  {
+   "dependencies_out": 1,
+   "dependencies_within": 12,
+   "entries": 8,
+   "map": "CM-MAINTENANCE",
+   "name": "Maintain productive assets and services",
+   "need": "asset-maintenance",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 18,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 3,
+   "dependencies_within": 10,
+   "entries": 9,
+   "map": "CM-CLOTHING",
+   "name": "Obtain, maintain and repair durable clothing",
+   "need": "durable-clothing",
+   "optional": 2,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 21,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 8,
+   "dependencies_within": 12,
+   "entries": 8,
+   "map": "CM-CONTINUITY",
+   "name": "Maintain essential services during disruptions",
+   "need": "essential-service-continuity",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 20,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 7,
+   "dependencies_within": 7,
+   "entries": 9,
+   "map": "CM-MOBILITY",
+   "name": "Move people and goods affordably and safely, year-round",
+   "need": "farm-transport-and-traction",
+   "optional": 7,
+   "packs": [
+    "bicycle maintenance station",
+    "delivery checklist",
+    "internal-use non-road garden cart (rated and tested before use)",
+    "load inventory"
+   ],
+   "research_tasks": 5,
+   "routes": 25,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 17,
+   "dependencies_within": 14,
+   "entries": 16,
+   "map": "CM-FOOD",
+   "name": "Enough nutritious food produced locally, year-round",
+   "need": "food-production-year-round",
+   "optional": 6,
+   "packs": [
+    "AC-BP-CH chicken house (draft)",
+    "AC-BP-PB",
+    "AC-BP-PB propagation bench (draft)"
+   ],
+   "research_tasks": 5,
+   "routes": 19,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 7,
+   "dependencies_within": 13,
+   "entries": 8,
+   "map": "CM-ELECTRIC",
+   "name": "Reliable and affordable electrical energy",
+   "need": "household-electricity-access",
+   "optional": 2,
+   "packs": [],
+   "research_tasks": 6,
+   "routes": 21,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 4,
+   "dependencies_within": 12,
+   "entries": 8,
+   "map": "CM-EXCHANGE",
+   "name": "Exchange locally produced goods and services",
+   "need": "local-exchange",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 20,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 11,
+   "dependencies_within": 23,
+   "entries": 12,
+   "map": "CM-WORKSHOP",
+   "name": "Make and repair tools, machines and spare parts locally",
+   "need": "local-make-and-repair",
+   "optional": 0,
+   "packs": [
+    "AC-BP-SH",
+    "AC-BP-SH sawhorse (draft)",
+    "AC-BP-ST",
+    "AC-BP-ST storage rack (draft)",
+    "AC-BP-WB",
+    "AC-BP-WB workbench (draft)"
+   ],
+   "research_tasks": 7,
+   "routes": 35,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 5,
+   "dependencies_within": 14,
+   "entries": 9,
+   "map": "CM-TIMBER",
+   "name": "Convert local timber into useful products",
+   "need": "local-timber-conversion",
+   "optional": 3,
+   "packs": [
+    "AC-BP-DR",
+    "AC-BP-DR timber drying rack (draft)",
+    "AC-BP-ST",
+    "AC-BP-ST storage rack (draft)"
+   ],
+   "research_tasks": 6,
+   "routes": 26,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 4,
+   "dependencies_within": 14,
+   "entries": 9,
+   "map": "CM-CARE",
+   "name": "Access practical household and care support",
+   "need": "practical-care-support",
+   "optional": 6,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 18,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 2,
+   "dependencies_within": 14,
+   "entries": 8,
+   "map": "CM-SKILLS",
+   "name": "Transfer practical skills and knowledge",
+   "need": "practical-skills-transfer",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 18,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 6,
+   "dependencies_within": 11,
+   "entries": 9,
+   "map": "CM-SOIL",
+   "name": "Maintain productive and fertile soils",
+   "need": "productive-soils",
+   "optional": 1,
+   "packs": [
+    "compost handling for clean inputs",
+    "erosion observation",
+    "hand-tool garden preparation",
+    "irrigation monitoring",
+    "sampling and plot log"
+   ],
+   "research_tasks": 5,
+   "routes": 22,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 2,
+   "dependencies_within": 0,
+   "entries": 8,
+   "map": "CM-COMMS",
+   "name": "Stay connected, warned and informed in a rural home",
+   "need": "rural-communication-and-information",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 2,
+   "routes": 5,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 2,
+   "dependencies_within": 16,
+   "entries": 13,
+   "map": "CM-WATER",
+   "name": "Reliable access to safe drinking water",
+   "need": "safe-drinking-water",
+   "optional": 4,
+   "packs": [],
+   "research_tasks": 4,
+   "routes": 9,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 2,
+   "dependencies_within": 13,
+   "entries": 9,
+   "map": "CM-SANITATION",
+   "name": "Safe sanitation and nutrient recovery",
+   "need": "safe-excreta-management",
+   "optional": 1,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 20,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 11,
+   "dependencies_within": 17,
+   "entries": 10,
+   "map": "CM-PRESERVE",
+   "name": "Preserve nutritious food throughout the year",
+   "need": "safe-food-storage",
+   "optional": 6,
+   "packs": [
+    "AC-BP-DR drying rack is for timber, not food"
+   ],
+   "research_tasks": 7,
+   "routes": 21,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 0,
+   "dependencies_within": 18,
+   "entries": 9,
+   "map": "CM-GOVERNANCE",
+   "name": "Establish and govern shared productive organisations",
+   "need": "shared-organisation-governance",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 18,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 8,
+   "dependencies_within": 14,
+   "entries": 9,
+   "map": "CM-SHARED",
+   "name": "Provide equitable access to shared productive assets",
+   "need": "shared-productive-assets",
+   "optional": 0,
+   "packs": [
+    "acquisition decision template",
+    "inspection and return checklist",
+    "lending agreement for local legal review",
+    "shared asset record"
+   ],
+   "research_tasks": 5,
+   "routes": 23,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 5,
+   "dependencies_within": 11,
+   "entries": 9,
+   "map": "CM-INFRA",
+   "name": "Build and maintain affordable site infrastructure",
+   "need": "site-infrastructure",
+   "optional": 1,
+   "packs": [
+    "access and condition survey",
+    "drainage inspection checklist",
+    "non-structural storage",
+    "removable signage",
+    "site layout checklist"
+   ],
+   "research_tasks": 5,
+   "routes": 28,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 5,
+   "dependencies_within": 12,
+   "entries": 8,
+   "map": "CM-LIVELIHOOD",
+   "name": "Generate sustainable local livelihoods",
+   "need": "sustainable-livelihoods",
+   "optional": 0,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 21,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 8,
+   "dependencies_within": 12,
+   "entries": 9,
+   "map": "CM-MATERIALS",
+   "name": "Recover useful materials from waste and surplus",
+   "need": "useful-materials-recovered",
+   "optional": 3,
+   "packs": [
+    "labelled offcut rack",
+    "material intake and inspection card",
+    "repair collection station",
+    "reusable-parts bins"
+   ],
+   "research_tasks": 5,
+   "routes": 19,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  },
+  {
+   "dependencies_out": 7,
+   "dependencies_within": 12,
+   "entries": 8,
+   "map": "CM-THERMAL",
+   "name": "Maintain warm, dry and healthy buildings year-round",
+   "need": "warm-dry-healthy-dwelling",
+   "optional": 2,
+   "packs": [],
+   "research_tasks": 5,
+   "routes": 25,
+   "rules": {
+    "baseline": 1,
+    "improved": 1,
+    "minimum": 1
+   },
+   "status": "candidate"
+  }
+ ],
+ "research_tasks": 181,
+ "routes": 438,
+ "routes_by_access": {
+  "fabricate": 17,
+  "hire": 6,
+  "manual": 116,
+  "other": 21,
+  "practice": 51,
+  "purchase": 79,
+  "restore": 13,
+  "service": 115,
+  "shared": 20
+ },
+ "routes_with_implementation": 2,
+ "unique_capabilities_in_maps": 200
+}

@@ -5,8 +5,8 @@
   run_qa.py --export E.json [--tasks T.json] --out DIR  read saved files
 
 DIR gets inventory.json (D1), findings.json (D3, the non-conformance list),
-consolidation.json (D6), the inputs as read (export.json, tasks.json) and
-summary.txt. dispositions.json, if given, adds root cause, status and
+consolidation.json (D6), research.json (D7, the map research tasks), the
+inputs as read (export.json, tasks.json) and summary.txt. dispositions.json, if given, adds root cause, status and
 residual risk to findings by id; a disposition never removes a finding.
 --site URL checks the published site against the records (homepage count,
 map index, each map's JSON). --baseline DIR (an earlier DIR) adds ncr.json:
@@ -94,8 +94,10 @@ def main(argv=None) -> int:
         f["status"] = d.get("status", "open")
         f["residual_risk"] = d.get("residual_risk", "")
     os.makedirs(a.out, exist_ok=True)
+    research = mapqa.research_register(mapqa.Graph.from_export(export), tasks)
     outputs = (("export.json", export), ("tasks.json", tasks), ("inventory.json", res["inventory"]),
-               ("findings.json", res["findings"]), ("consolidation.json", res["consolidation"]))
+               ("findings.json", res["findings"]), ("consolidation.json", res["consolidation"]),
+               ("research.json", research))
     texts = {n: json.dumps(d, indent=1, ensure_ascii=False, sort_keys=n != "findings.json") for n, d in outputs}
     inv, s = res["inventory"], res["summary"]
     import hashlib
@@ -125,6 +127,8 @@ def main(argv=None) -> int:
              f"engineering packs referenced {len(inv['packs_referenced'])} {inv['packs_referenced']}, "
              f"pack ideas {len(inv['pack_ideas'])}, research tasks {inv['research_tasks']} "
              f"(map tasks {inv['map_research_tasks']})",
+             f"research register: {len(research)} map tasks, held {sum(1 for r in research if r['held'])}, "
+             f"cited by no map value or unknown {sum(1 for r in research if not r['resolves'])}",
              f"findings: errors {s['errors']}, warnings {s['warnings']}, gaps {s['gaps']}"]
     lines += [f"  {k}: {v}" for k, v in s["by_check"].items()]
     if ncr is not None:

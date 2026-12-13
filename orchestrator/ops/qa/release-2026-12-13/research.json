@@ -1,0 +1,1781 @@
+[
+ {
+  "decision": "Referral routes.",
+  "deliverable": "Service map without sensitive data.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CARE:CARE-R1",
+  "map": "CM-CARE",
+  "nodes": "CARE01, CARE06",
+  "question": "Which public and private support services exist locally, how are they contacted and how accessible are they?",
+  "resolves": [
+   "CM-CARE minimum unknowns: Which local services and contacts exist (sets the referral routes)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Lawful scope of any pilot.",
+  "deliverable": "Obligation list confirmed with competent providers.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CARE:CARE-R2",
+  "map": "CM-CARE",
+  "nodes": "CARE07, CARE04",
+  "question": "Which safeguarding, childcare, professional-scope and accessibility obligations apply?",
+  "resolves": [
+   "CM-CARE minimum unknowns: Safeguarding and professional scope (bounds the support)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Pilot scope.",
+  "deliverable": "Pilot design reviewed with users.",
+  "depends_on": [
+   "map:CM-CARE:CARE-R1",
+   "map:CM-CARE:CARE-R2"
+  ],
+  "held": "waiting for map:CM-CARE:CARE-R1, map:CM-CARE:CARE-R2",
+  "key": "map:CM-CARE:CARE-R3",
+  "map": "CM-CARE",
+  "nodes": "CARE03",
+  "question": "What narrowly defined practical support do consenting users want?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Continue or stop.",
+  "deliverable": "Anonymised review.",
+  "depends_on": [
+   "map:CM-CARE:CARE-R3"
+  ],
+  "held": "waiting for map:CM-CARE:CARE-R3",
+  "key": "map:CM-CARE:CARE-R4",
+  "map": "CM-CARE",
+  "nodes": "CARE08, CARE09",
+  "question": "Did the pilot meet agreed outcomes, with manageable carer workload, affordability and continuity?",
+  "resolves": [
+   "CM-CARE improved capacity: user-defined participation outcomes met",
+   "CM-CARE improved reliability: support continued through staff or volunteer absence"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity, criteria and reliability of CM-CARE's three levels.",
+  "deliverable": "A table of targets with sources and states; no personal data.",
+  "depends_on": [
+   "map:CM-CARE:CARE-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-CARE:QA1",
+  "map": "CM-CARE",
+  "nodes": "CARE03, CARE08, CARE09",
+  "question": "For agreed routine support: what scheduling reliability, backup arrangement, referral response and carer workload count as adequate and safe, from community-based rehabilitation and care-quality guidance.",
+  "resolves": [
+   "CM-CARE baseline capacity: agreed tasks fulfilled",
+   "CM-CARE baseline criteria: missed support visits",
+   "CM-CARE baseline unknowns: Scheduling reliability that counts as adequate (sets the criteria)",
+   "CM-CARE improved criteria: carer workload",
+   "CM-CARE improved unknowns: Workload and respite that count as manageable (sets the criteria)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to set up repair capability.",
+  "deliverable": "Repair basket and seasonal needs list.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CLOTHING:CLO-R1",
+  "map": "CM-CLOTHING",
+  "nodes": "CLO01",
+  "question": "Which garment repairs and seasonal needs recur?",
+  "resolves": [
+   "CM-CLOTHING minimum unknowns: Seasonal clothing needs of the household (sets demand)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Learning materials.",
+  "deliverable": "Manual list with rights.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CLOTHING:CLO-R2",
+  "map": "CM-CLOTHING",
+  "nodes": "CLO04, CLO05",
+  "question": "Which established tailoring, mending and sewing-machine maintenance manuals exist, under what rights, and are they still safe?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Make, repair or buy.",
+  "deliverable": "Cost comparison.",
+  "depends_on": [
+   "map:CM-CLOTHING:CLO-R1"
+  ],
+  "held": "waiting for map:CM-CLOTHING:CLO-R1",
+  "key": "map:CM-CLOTHING:CLO-R3",
+  "map": "CM-CLOTHING",
+  "nodes": "CLO04, CLO05",
+  "question": "How do repair, replacement and simple sewing compare in cost for the basket?",
+  "resolves": [
+   "CM-CLOTHING baseline criteria: cost per successful repair relative to replacement",
+   "CM-CLOTHING baseline unknowns: Repair, replacement and sewing costs (decides making versus buying)",
+   "CM-CLOTHING improved criteria: service life relative to durable purchased alternatives"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "CLO08 route.",
+  "deliverable": "Supplier list and restrictions.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CLOTHING:CLO-R4",
+  "map": "CM-CLOTHING",
+  "nodes": "CLO08",
+  "question": "Where is certified protective clothing supplied locally, and what repair restrictions apply?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity and criteria of CM-CLOTHING's three levels.",
+  "deliverable": "A table of needs and targets with sources and states.",
+  "depends_on": [
+   "map:CM-CLOTHING:CLO-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-CLOTHING:QA1",
+  "map": "CM-CLOTHING",
+  "nodes": "CLO01, CLO04, CLO05",
+  "question": "What seasonal clothing and footwear a person needs in a cold climate with freezing winters, what service life makes a repair serviceable, and at what cost a repair or a made item is worthwhile against replacement, from public-health, extension and household-economics sources.",
+  "resolves": [
+   "CM-CLOTHING minimum capacity: washing and drying available",
+   "CM-CLOTHING baseline capacity: repair basket repaired or replaced",
+   "CM-CLOTHING baseline criteria: repairs still serviceable after use",
+   "CM-CLOTHING baseline unknowns: Repair durability and cost that count as worthwhile (sets the criteria)",
+   "CM-CLOTHING improved capacity: repeat products per year",
+   "CM-CLOTHING improved criteria: replacement purchases relative to baseline",
+   "CM-CLOTHING improved unknowns: Durability that counts as acceptable (sets the criteria)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Backup energy for communications.",
+  "deliverable": "Test record: device, autonomy, result.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-COMMS:CO-R1",
+  "map": "CM-COMMS",
+  "nodes": "CO07",
+  "question": "Do warnings, messaging and offline references keep working on backup energy, and is emergency access verified by a safe non-emergency method?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The minimum targets of CM-COMMS.",
+  "deliverable": "A table of targets with sources and states, and a safe verification method.",
+  "depends_on": [],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-COMMS:QA1",
+  "map": "CM-COMMS",
+  "nodes": "CO02, CO07, CO08",
+  "question": "What mobile signal level makes emergency calls dependable indoors and in work areas, how long the call path and warning reception must run on backup energy, and how both are verified without calling the emergency number.",
+  "resolves": [
+   "CM-COMMS minimum capacity: time the emergency call path and warning reception run on backup energy",
+   "CM-COMMS minimum criteria: mobile signal level for dependable calls indoors",
+   "CM-COMMS minimum unknowns: Signal level and backup endurance targets (complete the minimum)",
+   "CM-COMMS baseline capacity: time the devices that matter run on backup energy",
+   "CM-COMMS baseline unknowns: Backup endurance for the devices that matter (sets backup capacity)",
+   "CM-COMMS improved criteria: off-grid messaging reach to neighbours",
+   "CM-COMMS improved unknowns: What reach the off-grid mesh needs (sets the improved criterion)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Criticality list.",
+  "deliverable": "Dependency and single-point list.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CONTINUITY:CON-R1",
+  "map": "CM-CONTINUITY",
+  "nodes": "CON01",
+  "question": "Which services depend on which nodes, and where are single points of failure?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Scenarios to plan for.",
+  "deliverable": "Scenario register with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-CONTINUITY:CON-R2",
+  "map": "CM-CONTINUITY",
+  "nodes": "CON02",
+  "question": "Which disruption scenarios are credible locally, from Estonian emergency guidance and service records?",
+  "resolves": [
+   "CM-CONTINUITY baseline unknowns: Which scenarios are credible (selects the scenarios)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Fallback sizing.",
+  "deliverable": "Measured resource budget.",
+  "depends_on": [
+   "map:CM-CONTINUITY:CON-R1"
+  ],
+  "held": "waiting for map:CM-CONTINUITY:CON-R1",
+  "key": "map:CM-CONTINUITY:CON-R3",
+  "map": "CM-CONTINUITY",
+  "nodes": "CON04",
+  "question": "What does one critical service need to run on fallback, measured?",
+  "resolves": [
+   "CM-CONTINUITY baseline unknowns: Fallback resources for one service (sizes fallbacks)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Restoration improvements.",
+  "deliverable": "Exercise record and gaps.",
+  "depends_on": [
+   "map:CM-CONTINUITY:CON-R2",
+   "map:CM-CONTINUITY:CON-R3"
+  ],
+  "held": "waiting for map:CM-CONTINUITY:CON-R2, map:CM-CONTINUITY:CON-R3",
+  "key": "map:CM-CONTINUITY:CON-R4",
+  "map": "CM-CONTINUITY",
+  "nodes": "CON08",
+  "question": "What gaps does a safe exercise reveal?",
+  "resolves": [
+   "CM-CONTINUITY improved reliability: unmet service hours per event",
+   "CM-CONTINUITY improved unknowns: Improvement the exercises show (confirms the improved level)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity, criteria and reliability of CM-CONTINUITY's three levels.",
+  "deliverable": "A table by service with sources and states.",
+  "depends_on": [
+   "map:CM-CONTINUITY:CON-R2"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-CONTINUITY:QA1",
+  "map": "CM-CONTINUITY",
+  "nodes": "CON03, CON04, CON05",
+  "question": "For each essential service: what interruption households can tolerate, what restoration time and fallback duration apply, and what stock household preparedness guidance advises, from civil-protection and public-health sources.",
+  "resolves": [
+   "CM-CONTINUITY minimum unknowns: Tolerable interruption per service (sets the restoration targets)",
+   "CM-CONTINUITY baseline capacity: verified fallback duration at stated load, per service",
+   "CM-CONTINUITY baseline criteria: restoration time per service",
+   "CM-CONTINUITY improved capacity: verified fallback duration at stated load, per service",
+   "CM-CONTINUITY improved reliability: recovery time against the agreed target"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The basis for supply, distribution and backup decisions.",
+  "deliverable": "Load table (load, rating, start current, duty, season, critical class) and logged kWh and peak demand.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-ELECTRIC:EL-R1",
+  "map": "CM-ELECTRIC",
+  "nodes": "E01",
+  "question": "What loads will the barn, well and workshop run, with what rating, starting current, duty, season and criticality, and what do they draw over a winter month?",
+  "resolves": [
+   "CM-ELECTRIC minimum capacity: energy for essential loads",
+   "CM-ELECTRIC minimum capacity: peak simultaneous demand of essential loads",
+   "CM-ELECTRIC minimum unknowns: The essential loads and their energy and peak demand (sets capacity)",
+   "CM-ELECTRIC baseline capacity: energy for normal loads",
+   "CM-ELECTRIC baseline capacity: peak simultaneous demand including tool starting surges"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The boundary between a grid upgrade, qualified site distribution and owner work.",
+  "deliverable": "Process steps and responsible parties, sourced from operator and authority pages; list of qualified-only work.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-ELECTRIC:EL-R2",
+  "map": "CM-ELECTRIC",
+  "nodes": "E02, E05, E06",
+  "question": "How is a rural connection's capacity confirmed and upgraded with the Estonian distribution network operator (steps, documents, indicative cost structure), and which electrical work must a licensed designer and installer do under Estonian rules?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether independent generation is justified at all.",
+  "deliverable": "Lifecycle comparison with sourced prices, stated assumptions and sensitivity.",
+  "depends_on": [
+   "map:CM-ELECTRIC:EL-R1",
+   "map:CM-ELECTRIC:EL-R2"
+  ],
+  "held": "waiting for map:CM-ELECTRIC:EL-R1, map:CM-ELECTRIC:EL-R2",
+  "key": "map:CM-ELECTRIC:EL-R3",
+  "map": "CM-ELECTRIC",
+  "nodes": "E02, E03, E04",
+  "question": "For the measured load profile, how do a grid upgrade, on-site generation with storage and tool sharing or scheduling compare on lifecycle cost, reliability and dependency?",
+  "resolves": [
+   "CM-ELECTRIC improved criteria: lifecycle cost relative to grid-only service",
+   "CM-ELECTRIC improved unknowns: Grid upgrade, generation or shared tools for the profile (sets the route)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether a battery backup can sit in an unheated barn.",
+  "deliverable": "Table by chemistry: charge and storage temperature limits, enclosure and separation requirements, with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-ELECTRIC:EL-R4",
+  "map": "CM-ELECTRIC",
+  "nodes": "E04",
+  "question": "What do manufacturers and standards summaries say about charging and storing backup batteries below 0 °C (limits, heated enclosures, ventilation, fire separation)?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Backup duty and the outage plan.",
+  "deliverable": "Ranked critical-load list with required duration.",
+  "depends_on": [
+   "map:CM-ELECTRIC:EL-R1"
+  ],
+  "held": "waiting for map:CM-ELECTRIC:EL-R1",
+  "key": "map:CM-ELECTRIC:EL-R5",
+  "map": "CM-ELECTRIC",
+  "nodes": "E01, E04",
+  "question": "Which loads must run in an outage (water, food storage, communications, heating auxiliaries), for how long, in what order?",
+  "resolves": [
+   "CM-ELECTRIC baseline unknowns: Which loads are critical (sets the backup duty)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The backup and restore targets of CM-ELECTRIC.",
+  "deliverable": "A table of durations and restore times with sources and states.",
+  "depends_on": [
+   "map:CM-ELECTRIC:EL-R1",
+   "map:CM-ELECTRIC:EL-R5"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-ELECTRIC:QA1",
+  "map": "CM-ELECTRIC",
+  "nodes": "E04, E08",
+  "question": "For the agreed critical loads: how many hours of backup the minimum outage plan and the baseline backup route must cover, and what time to restore service counts as resilient.",
+  "resolves": [
+   "CM-ELECTRIC baseline capacity: backup duration for the critical loads",
+   "CM-ELECTRIC baseline criteria: service interruptions per year",
+   "CM-ELECTRIC baseline unknowns: Backup duration for the critical-load duty (sets backup capacity)",
+   "CM-ELECTRIC improved capacity: critical-load energy through the specified disruption",
+   "CM-ELECTRIC improved reliability: time to restore critical loads",
+   "CM-ELECTRIC improved unknowns: The disruption to design for (sets the improved targets)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Exchange pilot.",
+  "deliverable": "List of actual recurring items and suppliers.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-EXCHANGE:EXC-R1",
+  "map": "CM-EXCHANGE",
+  "nodes": "EXC01",
+  "question": "Which goods and services recur, and who supplies them locally?",
+  "resolves": [
+   "CM-EXCHANGE minimum unknowns: Which recurring goods and suppliers exist (sets demand)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to pool.",
+  "deliverable": "Delivered-cost comparison.",
+  "depends_on": [
+   "map:CM-EXCHANGE:EXC-R1"
+  ],
+  "held": "waiting for map:CM-EXCHANGE:EXC-R1",
+  "key": "map:CM-EXCHANGE:EXC-R2",
+  "map": "CM-EXCHANGE",
+  "nodes": "EXC03",
+  "question": "For one known item, how do individual, regional and group purchase compare on delivered cost?",
+  "resolves": [
+   "CM-EXCHANGE improved capacity: net delivered cost relative to individual purchase",
+   "CM-EXCHANGE improved unknowns: Individual, regional or group purchase (decides the route)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Records needed.",
+  "deliverable": "Trace record.",
+  "depends_on": [
+   "map:CM-EXCHANGE:EXC-R1"
+  ],
+  "held": "waiting for map:CM-EXCHANGE:EXC-R1",
+  "key": "map:CM-EXCHANGE:EXC-R3",
+  "map": "CM-EXCHANGE",
+  "nodes": "EXC04, EXC06, EXC07",
+  "question": "Can one transaction be traced from agreement to settlement, with a refund route?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to expand.",
+  "deliverable": "Rule list with authority sources and admin cost.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-EXCHANGE:EXC-R4",
+  "map": "CM-EXCHANGE",
+  "nodes": "EXC06, EXC07",
+  "question": "Which sales, consumer, tax and food rules apply in Estonia, and what do they cost to administer?",
+  "resolves": [
+   "CM-EXCHANGE baseline unknowns: Applicable sales, consumer, tax and food rules (bounds the exchange)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity and criteria of CM-EXCHANGE's three levels.",
+  "deliverable": "A table of service levels with sources and states.",
+  "depends_on": [
+   "map:CM-EXCHANGE:EXC-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-EXCHANGE:QA1",
+  "map": "CM-EXCHANGE",
+  "nodes": "EXC03, EXC05, EXC08",
+  "question": "For recurring goods: what fill rate, on-time delivery, order-error and dispute rates count as predictable service, and what administrative time per order is proportionate, from retail, cooperative and procurement guidance.",
+  "resolves": [
+   "CM-EXCHANGE baseline capacity: demand fill rate",
+   "CM-EXCHANGE baseline criteria: on-time and complete deliveries",
+   "CM-EXCHANGE baseline criteria: order errors",
+   "CM-EXCHANGE baseline unknowns: Service levels that count as predictable (sets the criteria)",
+   "CM-EXCHANGE improved criteria: administrative time per order",
+   "CM-EXCHANGE improved criteria: share of supply from the largest supplier"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which practices and tool routes to adopt for a first small plot.",
+  "deliverable": "Crop calendar table and practice list with sources; tool routes compared.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-FOOD:FD-R1",
+  "map": "CM-FOOD",
+  "nodes": "FD04, FD05, FD08",
+  "question": "What do established gardening and smallholding manuals (extension bulletins, USDA bulletins, Practical Action) give for a cold-temperate climate: crop calendar, soil preparation, sowing and transplanting, rotation, pest and weed management, and the tool routes (hand, shared tractor, implement)?",
+  "resolves": [
+   "CM-FOOD baseline unknowns: Field and garden yields in a cold climate (sets areas)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to extend the practice.",
+  "deliverable": "Plot record: area, crops, yield, losses, labour, inputs.",
+  "depends_on": [
+   "map:CM-FOOD:FD-R1"
+  ],
+  "held": "waiting for map:CM-FOOD:FD-R1",
+  "key": "map:CM-FOOD:FD-R2",
+  "map": "CM-FOOD",
+  "nodes": "FD01, FD06",
+  "question": "What did a small plot yield, lose and cost in labour and inputs over a season?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether the draft chicken house and husbandry plan meet them.",
+  "deliverable": "Requirement list with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-FOOD:FD-R3",
+  "map": "CM-FOOD",
+  "nodes": "FD11",
+  "question": "What feed, water, space and welfare requirements apply to a small laying flock in Estonia?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Completes the minimum and baseline criteria of CM-FOOD and the share that must come from store or purchase.",
+  "deliverable": "A table: nutrient or loss, reference value, unit, source with locator, state; a month by month supply sheet method.",
+  "depends_on": [],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-FOOD:QA1",
+  "map": "CM-FOOD",
+  "nodes": "FD12",
+  "question": "For a household's food basket: which micronutrients to track and at what reference intakes, how much is lost between harvest and plate in cold-climate storage, and what local production can supply in each month.",
+  "resolves": [
+   "CM-FOOD minimum capacity: food energy produced locally per person per day, after losses",
+   "CM-FOOD minimum criteria: micronutrient requirements",
+   "CM-FOOD minimum criteria: losses between harvest and plate",
+   "CM-FOOD minimum unknowns: Micronutrients to track and their reference intakes (completes the criteria)",
+   "CM-FOOD minimum unknowns: Losses in cold-climate storage by food group (sets losses)",
+   "CM-FOOD baseline criteria: share of the basket local production supplies, by month",
+   "CM-FOOD baseline unknowns: What local production can supply in each month (sets what must be stored or bought)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The improved targets of CM-FOOD and the condition for soilless growing in its rule.",
+  "deliverable": "A table of targets with sources and states; a route comparison with explicit unknowns.",
+  "depends_on": [
+   "map:CM-FOOD:QA1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-FOOD:QA2",
+  "map": "CM-FOOD",
+  "nodes": "FD10, FD14, FD15",
+  "question": "What share of the household basket counts as 'most' of the diet grown locally, how external inputs per area are measured, and how unheated cover compares with soilless growing for winter greens on cost, energy and labour.",
+  "resolves": [
+   "CM-FOOD improved capacity: share of the household basket grown locally",
+   "CM-FOOD improved criteria: external inputs per area",
+   "CM-FOOD improved criteria: seed that is saved, open-pollinated or open-licensed",
+   "CM-FOOD improved unknowns: What share counts as most of the diet (sets the improved target)",
+   "CM-FOOD improved unknowns: Whether soilless winter growing beats unheated cover (decides the condition in the improved rule)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Governance needs.",
+  "deliverable": "Inventory and gap list kept private where personal.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-GOVERNANCE:GOV-R1",
+  "map": "CM-GOVERNANCE",
+  "nodes": "GOV01, GOV02",
+  "question": "Who owns which assets, who would participate, in which activities, and where is authority unclear?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Structure choice.",
+  "deliverable": "Obligations and trade-offs, not a legal opinion.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-GOVERNANCE:GOV-R2",
+  "map": "CM-GOVERNANCE",
+  "nodes": "GOV02",
+  "question": "Which lawful organisational options apply, from official guidance and competent advice?",
+  "resolves": [
+   "CM-GOVERNANCE minimum unknowns: Lawful organisational options where applied (decides the structure)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Pilot agreement.",
+  "deliverable": "Template for participant and legal review.",
+  "depends_on": [
+   "map:CM-GOVERNANCE:GOV-R1",
+   "map:CM-GOVERNANCE:GOV-R2"
+  ],
+  "held": "waiting for map:CM-GOVERNANCE:GOV-R1, map:CM-GOVERNANCE:GOV-R2",
+  "key": "map:CM-GOVERNANCE:GOV-R3",
+  "map": "CM-GOVERNANCE",
+  "nodes": "GOV03, GOV04, GOV05",
+  "question": "What charter, delegation, asset ownership and financial control template suits the pilot?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Formalise or not.",
+  "deliverable": "Review record.",
+  "depends_on": [
+   "map:CM-GOVERNANCE:GOV-R3"
+  ],
+  "held": "waiting for map:CM-GOVERNANCE:GOV-R3",
+  "key": "map:CM-GOVERNANCE:GOV-R4",
+  "map": "CM-GOVERNANCE",
+  "nodes": "GOV05, GOV07, GOV09",
+  "question": "Do actual decisions and account reconciliation work, and are exit and dispute arrangements sound?",
+  "resolves": [
+   "CM-GOVERNANCE improved unknowns: Whether decisions and accounts hold up in a test (confirms the controls)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The criteria of CM-GOVERNANCE's baseline and improved levels.",
+  "deliverable": "A table of controls with sources and states.",
+  "depends_on": [
+   "map:CM-GOVERNANCE:GOV-R2"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-GOVERNANCE:QA1",
+  "map": "CM-GOVERNANCE",
+  "nodes": "GOV05, GOV08, GOV09",
+  "question": "What decision records, financial controls (approval limits, reconciliation interval, reserves), reporting and succession arrangements are proportionate for a small shared asset or service group, from cooperative guidance and applicable law where applied.",
+  "resolves": [
+   "CM-GOVERNANCE baseline criteria: interval between account reconciliations",
+   "CM-GOVERNANCE baseline unknowns: Controls proportionate to the group (sets the criteria)",
+   "CM-GOVERNANCE improved capacity: roles with a named successor",
+   "CM-GOVERNANCE improved reliability: overdue obligations"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which INF nodes need new work.",
+  "deliverable": "Crosswalk and missing-capability list.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-INFRA:INF-R1",
+  "map": "CM-INFRA",
+  "nodes": "INF01",
+  "question": "Which first-wave nodes and existing packs already cover infrastructure needs, and which capabilities are missing?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "INF03 route.",
+  "deliverable": "Decision matrix.",
+  "depends_on": [
+   "map:CM-INFRA:INF-R1",
+   "map:CM-INFRA:INF-R4"
+  ],
+  "held": "waiting for map:CM-INFRA:INF-R1, map:CM-INFRA:INF-R4",
+  "key": "map:CM-INFRA:INF-R2",
+  "map": "CM-INFRA",
+  "nodes": "INF03",
+  "question": "For a declared seasonal and load envelope, how do maintaining the existing route, gravel repair and a contractor compare?",
+  "resolves": [
+   "CM-INFRA baseline unknowns: Access route alternatives and their cost (decides the route)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "INF04 practice and approvals.",
+  "deliverable": "Applicable clauses and unresolved jurisdiction questions, not a transcription.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-INFRA:INF-R3",
+  "map": "CM-INFRA",
+  "nodes": "INF04",
+  "question": "What do ILO Building Rural Roads chapters 7-8 and local approval requirements say about drainage and access maintenance?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Repair priorities.",
+  "deliverable": "Inspection and cost log.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-INFRA:INF-R4",
+  "map": "CM-INFRA",
+  "nodes": "INF01, INF09",
+  "question": "What is the condition of the barn, routes and services through the seasons, and what do repairs cost?",
+  "resolves": [
+   "CM-INFRA minimum unknowns: Which existing assets are serviceable (decides between existing provision and new construction)",
+   "CM-INFRA improved capacity: usable area by activity after expansion",
+   "CM-INFRA improved criteria: maintenance cost per year relative to baseline",
+   "CM-INFRA improved unknowns: Lifecycle cost and downtime of each asset (sets the improved targets)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity, criteria and reliability of CM-INFRA's three levels.",
+  "deliverable": "A table of targets per level with sources and states.",
+  "depends_on": [
+   "map:CM-INFRA:INF-R3"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-INFRA:QA1",
+  "map": "CM-INFRA",
+  "nodes": "INF03, INF04, INF09",
+  "question": "For declared users, traffic and duties in a cold climate: what seasonal route availability, closure limits, drainage performance and time to restore access count as adequate service, from rural access and drainage guidance.",
+  "resolves": [
+   "CM-INFRA baseline capacity: route availability through the seasons for the declared traffic",
+   "CM-INFRA baseline criteria: closures of essential routes per year",
+   "CM-INFRA baseline unknowns: Route availability and closure limits (sets the criteria)",
+   "CM-INFRA improved criteria: unplanned closures per year",
+   "CM-INFRA improved reliability: time to restore essential access after a failure"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which candidate to pilot.",
+  "deliverable": "Candidate list with evidence state.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-LIVELIHOOD:LIV-R1",
+  "map": "CM-LIVELIHOOD",
+  "nodes": "LIV01, LIV02",
+  "question": "Which production candidates in AC's systems and enterprise records have real evidence, and which revenue assumptions are unsupported?",
+  "resolves": [
+   "CM-LIVELIHOOD minimum capacity: credible demand per season",
+   "CM-LIVELIHOOD minimum unknowns: Which production candidates have real demand (selects the candidate)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Pilot design.",
+  "deliverable": "Sourced price and cost table.",
+  "depends_on": [
+   "map:CM-LIVELIHOOD:LIV-R1"
+  ],
+  "held": "waiting for map:CM-LIVELIHOOD:LIV-R1",
+  "key": "map:CM-LIVELIHOOD:LIV-R2",
+  "map": "CM-LIVELIHOOD",
+  "nodes": "LIV03",
+  "question": "What comparable actual prices and resource costs exist for the chosen candidate?",
+  "resolves": [
+   "CM-LIVELIHOOD baseline capacity: delivered units per pilot period",
+   "CM-LIVELIHOOD baseline unknowns: Prices and costs for the candidate (sets the economics)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Pilot go or no-go.",
+  "deliverable": "Worksheet with unknowns marked.",
+  "depends_on": [
+   "map:CM-LIVELIHOOD:LIV-R2"
+  ],
+  "held": "waiting for map:CM-LIVELIHOOD:LIV-R2",
+  "key": "map:CM-LIVELIHOOD:LIV-R3",
+  "map": "CM-LIVELIHOOD",
+  "nodes": "LIV04, LIV07",
+  "question": "What costing and cashflow worksheet, with explicit unknowns, does the pilot need?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Stop, refine or scale.",
+  "deliverable": "Review against agreed criteria.",
+  "depends_on": [
+   "map:CM-LIVELIHOOD:LIV-R3"
+  ],
+  "held": "waiting for map:CM-LIVELIHOOD:LIV-R3",
+  "key": "map:CM-LIVELIHOOD:LIV-R4",
+  "map": "CM-LIVELIHOOD",
+  "nodes": "LIV08",
+  "question": "What did the pilot achieve, including downside and labour?",
+  "resolves": [
+   "CM-LIVELIHOOD improved reliability: periods with positive operating cash",
+   "CM-LIVELIHOOD improved unknowns: Measured pilot results (confirm sustainability)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The baseline and improved criteria of CM-LIVELIHOOD.",
+  "deliverable": "A table of tests with sources and states.",
+  "depends_on": [
+   "map:CM-LIVELIHOOD:LIV-R3"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-LIVELIHOOD:QA1",
+  "map": "CM-LIVELIHOOD",
+  "nodes": "LIV04, LIV07",
+  "question": "What contribution, return on owner labour, cash reserve and replacement provision count as sustainable for a small rural producer or service, and how avoided purchases are valued, from small-enterprise and cooperative guidance.",
+  "resolves": [
+   "CM-LIVELIHOOD baseline criteria: return on owner labour",
+   "CM-LIVELIHOOD baseline unknowns: Return on labour that counts as viable (sets the criteria)",
+   "CM-LIVELIHOOD improved capacity: operating cash reserve relative to peak working capital",
+   "CM-LIVELIHOOD improved criteria: share of sales from the largest customer"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Common register fields.",
+  "deliverable": "Node and field list.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MAINTENANCE:MNT-R1",
+  "map": "CM-MAINTENANCE",
+  "nodes": "MNT01",
+  "question": "Which maintenance nodes exist across the maps, and which asset fields are common?",
+  "resolves": [
+   "CM-MAINTENANCE minimum unknowns: Which assets are critical (sets coverage)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Maintenance plan for that class.",
+  "deliverable": "Task and interval list with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MAINTENANCE:MNT-R2",
+  "map": "CM-MAINTENANCE",
+  "nodes": "MNT03",
+  "question": "For one real asset class, what do its manuals give for tasks, intervals and competent-work restrictions?",
+  "resolves": [
+   "CM-MAINTENANCE baseline unknowns: Manufacturer intervals for each asset class (sets the tasks)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Workflow.",
+  "deliverable": "Pilot records.",
+  "depends_on": [
+   "map:CM-MAINTENANCE:MNT-R1"
+  ],
+  "held": "waiting for map:CM-MAINTENANCE:MNT-R1",
+  "key": "map:CM-MAINTENANCE:MNT-R3",
+  "map": "CM-MAINTENANCE",
+  "nodes": "MNT04, MNT06, MNT07",
+  "question": "Does a paper defect-to-release record work on representative assets?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Spares and renewal decisions.",
+  "deliverable": "Review from records.",
+  "depends_on": [
+   "map:CM-MAINTENANCE:MNT-R3"
+  ],
+  "held": "waiting for map:CM-MAINTENANCE:MNT-R3",
+  "key": "map:CM-MAINTENANCE:MNT-R4",
+  "map": "CM-MAINTENANCE",
+  "nodes": "MNT08",
+  "question": "What do real failure and downtime records show for spares and renewal?",
+  "resolves": [
+   "CM-MAINTENANCE improved criteria: maintenance cost relative to baseline at equal or better availability",
+   "CM-MAINTENANCE improved reliability: repeat faults per asset per year",
+   "CM-MAINTENANCE improved unknowns: Failure and downtime history (drives renewal decisions)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity, criteria and reliability of CM-MAINTENANCE's three levels.",
+  "deliverable": "A table by asset class with sources and states.",
+  "depends_on": [
+   "map:CM-MAINTENANCE:MNT-R2"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-MAINTENANCE:QA1",
+  "map": "CM-MAINTENANCE",
+  "nodes": "MNT03, MNT06, MNT08",
+  "question": "For the critical asset classes: which tasks and intervals manufacturers or statutory inspections set, what availability and time to restore count as adequate, and how renewal is planned over the asset's life.",
+  "resolves": [
+   "CM-MAINTENANCE baseline capacity: critical assets with defined tasks, intervals and spares",
+   "CM-MAINTENANCE baseline criteria: overdue critical maintenance tasks",
+   "CM-MAINTENANCE baseline reliability: time to restore a critical asset",
+   "CM-MAINTENANCE improved capacity: verified availability of critical services"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which recovery routes to set up.",
+  "deliverable": "Flow table with volumes and demand.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MATERIALS:MAT-R1",
+  "map": "CM-MATERIALS",
+  "nodes": "MAT01",
+  "question": "What material flows (workshop rejects, timber residues, surplus) arise, in what volumes, and who needs them?",
+  "resolves": [
+   "CM-MATERIALS minimum capacity: clean recoverable material segregated",
+   "CM-MATERIALS minimum unknowns: Which streams arise and in what quantity (sets capacity)",
+   "CM-MATERIALS baseline capacity: material reused or recycled, by stream"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Routes per stream.",
+  "deliverable": "Comparison per stream with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MATERIALS:MAT-R2",
+  "map": "CM-MATERIALS",
+  "nodes": "MAT04, MAT07",
+  "question": "How do reuse, repair and authorised regional outlets compare under the waste hierarchy and Estonian rules?",
+  "resolves": [
+   "CM-MATERIALS baseline unknowns: Reuse, repair and authorised outlets (decides routes)",
+   "CM-MATERIALS improved reliability: periods in which every recovered stream had an accepting outlet"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "MAT06 acceptance.",
+  "deliverable": "Evidence requirements and prohibited list.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MATERIALS:MAT-R3",
+  "map": "CM-MATERIALS",
+  "nodes": "MAT06",
+  "question": "What evidence is required to reuse known timber and metal in non-critical applications, and which substitutions are prohibited?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Which opportunities to rank.",
+  "deliverable": "Balance and ranked measured opportunities.",
+  "depends_on": [
+   "map:CM-MATERIALS:MAT-R1"
+  ],
+  "held": "waiting for map:CM-MATERIALS:MAT-R1",
+  "key": "map:CM-MATERIALS:MAT-R4",
+  "map": "CM-MATERIALS",
+  "nodes": "MAT09",
+  "question": "What is the measured mass and value balance of recovery?",
+  "resolves": [
+   "CM-MATERIALS improved capacity: verified avoided purchases and waste costs",
+   "CM-MATERIALS improved criteria: net value after labour and handling",
+   "CM-MATERIALS improved unknowns: Net value of each route (decides expansion)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The baseline and improved criteria of CM-MATERIALS.",
+  "deliverable": "A table by stream: screening, acceptance check, yield, rejection, source, state.",
+  "depends_on": [
+   "map:CM-MATERIALS:MAT-R3"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-MATERIALS:QA1",
+  "map": "CM-MATERIALS",
+  "nodes": "MAT02, MAT06, MAT08",
+  "question": "For each material stream: what screening identifies contamination or hazardous material, what acceptance checks make recovered stock or items fit for their use, and what recovery yield and rejection rates are typical, from reuse and recycling guidance.",
+  "resolves": [
+   "CM-MATERIALS baseline criteria: recovered material passing fitness checks",
+   "CM-MATERIALS baseline criteria: rejected or contaminated share, by stream",
+   "CM-MATERIALS baseline unknowns: Acceptance checks and contamination limits per stream (sets the criteria)",
+   "CM-MATERIALS improved criteria: safety incidents per year"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which transport routes to secure.",
+  "deliverable": "Trip and payload matrix with gaps.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MOBILITY:MOB-R1",
+  "map": "CM-MOBILITY",
+  "nodes": "MOB01",
+  "question": "Which trips and loads occur, how often, in which season, and where is there no service?",
+  "resolves": [
+   "CM-MOBILITY minimum unknowns: Which journeys and loads are essential (selects the journey classes that apply)",
+   "CM-MOBILITY baseline capacity: largest routine load moved"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Routes per trip type.",
+  "deliverable": "Comparison with actual costs.",
+  "depends_on": [
+   "map:CM-MOBILITY:MOB-R1"
+  ],
+  "held": "waiting for map:CM-MOBILITY:MOB-R1",
+  "key": "map:CM-MOBILITY:MOB-R2",
+  "map": "CM-MOBILITY",
+  "nodes": "MOB03, MOB05, MOB06",
+  "question": "How do a used bicycle, public transport, a shared vehicle, hired delivery and a site cart compare on actual cost and reliability?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Lawful routes.",
+  "deliverable": "Requirement list with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-MOBILITY:MOB-R3",
+  "map": "CM-MOBILITY",
+  "nodes": "MOB05, MOB07, MOB09",
+  "question": "Which traffic, vehicle and accessibility requirements apply, and which repair sources are established?",
+  "resolves": [
+   "CM-MOBILITY baseline unknowns: Vehicle, traffic and access rules (bounds the routes)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to pool.",
+  "deliverable": "Trial record.",
+  "depends_on": [
+   "map:CM-MOBILITY:MOB-R1"
+  ],
+  "held": "waiting for map:CM-MOBILITY:MOB-R1",
+  "key": "map:CM-MOBILITY:MOB-R4",
+  "map": "CM-MOBILITY",
+  "nodes": "MOB08",
+  "question": "Does pooling non-urgent deliveries cut cost and time without reducing access?",
+  "resolves": [
+   "CM-MOBILITY improved capacity: journeys and deliveries pooled or consolidated",
+   "CM-MOBILITY improved criteria: total transport cost relative to baseline",
+   "CM-MOBILITY improved unknowns: Savings consolidation achieves (sets the improved target)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity, criteria and reliability of CM-MOBILITY's three levels.",
+  "deliverable": "A table by journey class with sources and states.",
+  "depends_on": [
+   "map:CM-MOBILITY:MOB-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-MOBILITY:QA1",
+  "map": "CM-MOBILITY",
+  "nodes": "MOB01, MOB08",
+  "question": "For each journey class: what door-to-door time, cost per trip or delivery, missed-journey rate and seasonal availability count as adequate for rural households, from rural accessibility and transport guidance.",
+  "resolves": [
+   "CM-MOBILITY minimum criteria: missed essential journeys",
+   "CM-MOBILITY baseline criteria: door-to-door time per routine trip",
+   "CM-MOBILITY baseline criteria: cost per trip or delivery",
+   "CM-MOBILITY baseline reliability: seasonal availability of each route",
+   "CM-MOBILITY baseline unknowns: Agreed cost, time and availability (sets the criteria)",
+   "CM-MOBILITY improved reliability: missed journeys relative to baseline"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which storage routes the food basket needs.",
+  "deliverable": "Matrix with a source for every cell; incompatible pairs listed; cells without a source left unknown.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-PRESERVE:PR-R1",
+  "map": "CM-PRESERVE",
+  "nodes": "P03, P04, P05",
+  "question": "For the crops likely grown, what storage temperature, humidity, ventilation and storage period do extension sources give, and which crops must not be stored together?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The storage plan and its volumes.",
+  "deliverable": "Food basket by month with source (grown or bought).",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-PRESERVE:PR-R2",
+  "map": "CM-PRESERVE",
+  "nodes": "P01",
+  "question": "What does the household eat, how much and when, and what is grown or bought?",
+  "resolves": [
+   "CM-PRESERVE minimum capacity: usable kg-months stored",
+   "CM-PRESERVE minimum unknowns: Which foods the household stores (selects the foods)",
+   "CM-PRESERVE baseline capacity: usable kg-months stored against the basket",
+   "CM-PRESERVE improved capacity: usable kg-months stored against the basket"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether a passive store is worth building.",
+  "deliverable": "Studies with location, design, measured conditions and losses.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-PRESERVE:PR-R3",
+  "map": "CM-PRESERVE",
+  "nodes": "P04",
+  "question": "What published measurements exist of root cellar and cool-room performance in Nordic or Baltic climates?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Drying versus freezing per commodity.",
+  "deliverable": "Comparison table with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-PRESERVE:PR-R4",
+  "map": "CM-PRESERVE",
+  "nodes": "P05, P06",
+  "question": "Per commodity, how do drying and freezing compare on energy, equipment, labour and quality?",
+  "resolves": [
+   "CM-PRESERVE improved criteria: energy per usable kg",
+   "CM-PRESERVE improved unknowns: Drying or freezing on lifecycle cost (decides routes)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which preservation methods are allowed for which food.",
+  "deliverable": "Food-to-procedure table with source sections; foods with no tested procedure listed.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-PRESERVE:PR-R5",
+  "map": "CM-PRESERVE",
+  "nodes": "P07, P08",
+  "question": "Which tested fermentation and canning procedures (NCHFP and USDA) cover the basket's foods, and how is a pressure canner's gauge checked?",
+  "resolves": [
+   "CM-PRESERVE baseline unknowns: Tested procedures for the basket (decides the canning and fermentation routes)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether any sale route is lawful before it is planned.",
+  "deliverable": "Requirement list with authority sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-PRESERVE:PR-R6",
+  "map": "CM-PRESERVE",
+  "nodes": "P09",
+  "question": "What registration, hygiene, labelling and food-contact requirements apply to selling preserved or stored produce in Estonia?",
+  "resolves": [
+   "CM-PRESERVE improved unknowns: Requirements for selling food where applied (decides sale)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The baseline and improved targets of CM-PRESERVE.",
+  "deliverable": "A table by food group and route: loss, period, energy, labour, source, state.",
+  "depends_on": [
+   "map:CM-PRESERVE:PR-R2",
+   "map:CM-PRESERVE:PR-R3"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-PRESERVE:QA1",
+  "map": "CM-PRESERVE",
+  "nodes": "P01, P10",
+  "question": "For each food group of the basket: what storage loss over the intended period is achievable by each route, and how usable kg-months, energy and labour per usable kg are measured.",
+  "resolves": [
+   "CM-PRESERVE baseline criteria: storage loss by food group",
+   "CM-PRESERVE baseline unknowns: Losses each route achieves per food group (sets the targets)",
+   "CM-PRESERVE improved criteria: loss per usable kg relative to baseline"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity and criteria of CM-SANITATION.",
+  "deliverable": "A table of targets with sources and states.",
+  "depends_on": [
+   "map:CM-SANITATION:SA-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-SANITATION:QA1",
+  "map": "CM-SANITATION",
+  "nodes": "S02, S06",
+  "question": "How many users per toilet, which treatment performance (pathogen reduction, storage time) and which testing apply to the household's streams under the applicable rules.",
+  "resolves": [
+   "CM-SANITATION minimum capacity: users per toilet",
+   "CM-SANITATION baseline criteria: treatment performance for faeces and sludge",
+   "CM-SANITATION baseline unknowns: Treatment performance and testing required (completes the criteria)",
+   "CM-SANITATION improved criteria: pathogen reduction before reuse"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which sanitation pathways are lawful options for the site.",
+  "deliverable": "SSP step checklist; approval route and permitted options with authority sources.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-SANITATION:SA-R1",
+  "map": "CM-SANITATION",
+  "nodes": "S01, S06, S07",
+  "question": "Which WHO sanitation safety planning steps apply to one household or small site, and what approvals and requirements apply in Estonia to holding tanks, septic systems and dry toilets?",
+  "resolves": [
+   "CM-SANITATION minimum criteria: distance from toilet containment to water sources",
+   "CM-SANITATION minimum unknowns: The applicable approval route and setbacks (sets the criteria)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The SSP inputs.",
+  "deliverable": "Assessment notes from records and observation; no excavation.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-SANITATION:SA-R2",
+  "map": "CM-SANITATION",
+  "nodes": "S01",
+  "question": "What sanitation exists, who uses it, which streams arise, and what do records show of groundwater and the well's position?",
+  "resolves": [
+   "CM-SANITATION baseline capacity: volume by stream"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Pathway choice.",
+  "deliverable": "Comparison table with sources.",
+  "depends_on": [
+   "map:CM-SANITATION:SA-R1"
+  ],
+  "held": "waiting for map:CM-SANITATION:SA-R1",
+  "key": "map:CM-SANITATION:SA-R3",
+  "map": "CM-SANITATION",
+  "nodes": "S02, S04, S05, S06",
+  "question": "How do approved sewer, removal service and on-site options compare in a cold climate (frost, servicing access, cost)?",
+  "resolves": [
+   "CM-SANITATION baseline unknowns: Cold-climate options (decides routes)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether any recovery route is lawful.",
+  "deliverable": "Rule and evidence summary with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-SANITATION:SA-R4",
+  "map": "CM-SANITATION",
+  "nodes": "S08",
+  "question": "What evidence and rules govern composting clean organics, using manure, and recovering human-derived nutrients in Estonia?",
+  "resolves": [
+   "CM-SANITATION improved capacity: nutrients recovered and lawfully reused",
+   "CM-SANITATION improved unknowns: Which recovery is lawful where applied (decides reuse)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity, criteria and reliability of CM-SHARED's three levels.",
+  "deliverable": "A table of targets with sources and states.",
+  "depends_on": [
+   "map:CM-SHARED:SHR-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-SHARED:QA1",
+  "map": "CM-SHARED",
+  "nodes": "SHR04, SHR07, SHR08",
+  "question": "For the recorded demand: what fill rate, wait time, utilisation and downtime count as an adequate lending or shared-space service, and how replacement reserves are sized, from tool-library and equipment-sharing references.",
+  "resolves": [
+   "CM-SHARED baseline capacity: eligible requests fulfilled",
+   "CM-SHARED baseline criteria: wait time per request",
+   "CM-SHARED baseline criteria: downtime of shared assets",
+   "CM-SHARED baseline unknowns: Fill rate and wait time that count as predictable (sets the criteria)",
+   "CM-SHARED improved capacity: utilisation in available hours",
+   "CM-SHARED improved reliability: days per year without a usable asset for a recurring need"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Pilot inventory.",
+  "deliverable": "Asset list with owners and intended users.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-SHARED:SHR-R1",
+  "map": "CM-SHARED",
+  "nodes": "SHR01, SHR02, SHR03",
+  "question": "Which existing and regional assets could be shared, who owns them and who would use them?",
+  "resolves": [
+   "CM-SHARED minimum unknowns: Which shareable assets exist and who needs them (sets the inventory)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Asset mix.",
+  "deliverable": "Comparison with local costs and conditions.",
+  "depends_on": [
+   "map:CM-SHARED:SHR-R1"
+  ],
+  "held": "waiting for map:CM-SHARED:SHR-R1",
+  "key": "map:CM-SHARED:SHR-R2",
+  "map": "CM-SHARED",
+  "nodes": "SHR09",
+  "question": "For ten or fewer actual requests, how do owning, sharing and hiring compare locally?",
+  "resolves": [
+   "CM-SHARED baseline unknowns: Own, share or hire for actual requests (decides the asset mix)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Lending rules.",
+  "deliverable": "Pilot log and issues.",
+  "depends_on": [
+   "map:CM-SHARED:SHR-R1"
+  ],
+  "held": "waiting for map:CM-SHARED:SHR-R1",
+  "key": "map:CM-SHARED:SHR-R3",
+  "map": "CM-SHARED",
+  "nodes": "SHR06",
+  "question": "Does a paper checkout and return work for a small agreed group?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to continue.",
+  "deliverable": "Reconciliation and obligation list.",
+  "depends_on": [
+   "map:CM-SHARED:SHR-R3"
+  ],
+  "held": "waiting for map:CM-SHARED:SHR-R3",
+  "key": "map:CM-SHARED:SHR-R4",
+  "map": "CM-SHARED",
+  "nodes": "SHR08, SHR02",
+  "question": "What did the pilot cost, was access fair, and which insurance and legal obligations are unresolved?",
+  "resolves": [
+   "CM-SHARED improved criteria: access disparity between user groups",
+   "CM-SHARED improved unknowns: Costs, equity and obligations of each option (decides the portfolio)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity and criteria of CM-SKILLS's three levels.",
+  "deliverable": "A table by task with sources and states.",
+  "depends_on": [
+   "map:CM-SKILLS:SKL-R2"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-SKILLS:QA1",
+  "map": "CM-SKILLS",
+  "nodes": "SKL03, SKL06, SKL07",
+  "question": "For the priority tasks in the competency matrix: what observable performance, reassessment interval and supervision count as competent, and which tasks need an external credential where applied.",
+  "resolves": [
+   "CM-SKILLS baseline capacity: priority tasks with at least one competent person",
+   "CM-SKILLS baseline unknowns: Performance criteria per task (sets the rubric)",
+   "CM-SKILLS improved capacity: priority tasks with a trained successor",
+   "CM-SKILLS improved criteria: reassessments passed"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Training priorities.",
+  "deliverable": "Competency matrix.",
+  "depends_on": [
+   "map:CM-WORKSHOP:WS-R1"
+  ],
+  "held": "waiting for map:CM-WORKSHOP:WS-R1",
+  "key": "map:CM-SKILLS:SKL-R1",
+  "map": "CM-SKILLS",
+  "nodes": "SKL01",
+  "question": "Which competencies do the selected first-wave nodes and the job basket need?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Learning materials.",
+  "deliverable": "Reference list with flags.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-SKILLS:SKL-R2",
+  "map": "CM-SKILLS",
+  "nodes": "SKL02",
+  "question": "Which credible references and training or licensing requirements apply to the tasks, and where do historical texts differ from current safety practice?",
+  "resolves": [
+   "CM-SKILLS minimum unknowns: Which tasks are critical and which need a credential (sets the matrix)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Assessment method.",
+  "deliverable": "Reviewed rubric.",
+  "depends_on": [
+   "map:CM-SKILLS:SKL-R1"
+  ],
+  "held": "waiting for map:CM-SKILLS:SKL-R1",
+  "key": "map:CM-SKILLS:SKL-R3",
+  "map": "CM-SKILLS",
+  "nodes": "SKL03",
+  "question": "What rubric, reviewed by a competent person, assesses one task?",
+  "resolves": [
+   "CM-SKILLS baseline unknowns: A reviewed practical rubric (tests the method)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Procedure updates.",
+  "deliverable": "Pilot record and revised procedure.",
+  "depends_on": [
+   "map:CM-SKILLS:SKL-R3"
+  ],
+  "held": "waiting for map:CM-SKILLS:SKL-R3",
+  "key": "map:CM-SKILLS:SKL-R4",
+  "map": "CM-SKILLS",
+  "nodes": "SKL06, SKL08",
+  "question": "Does teach-back and demonstration transfer the task, and what errors occur?",
+  "resolves": [
+   "CM-SKILLS improved reliability: time to competence for a new learner",
+   "CM-SKILLS improved unknowns: Whether teach-back reproduces competence (confirms repeatability)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The baseline and improved criteria of CM-SOIL.",
+  "deliverable": "A table of indicators with target ranges per crop group, sampling interval, sources and states.",
+  "depends_on": [
+   "map:CM-SOIL:SOIL-R2"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-SOIL:QA1",
+  "map": "CM-SOIL",
+  "nodes": "SOIL02, SOIL05, SOIL09",
+  "question": "Which soil indicators (pH, organic matter, available nutrients, cover, infiltration), sampling intervals and nutrient-balance method apply to temperate garden and field soils, and what change over several seasons counts as stable or improving, from extension and soil-survey guidance.",
+  "resolves": [
+   "CM-SOIL baseline capacity: yield by crop",
+   "CM-SOIL baseline criteria: soil pH within the range for the planned crop",
+   "CM-SOIL baseline criteria: soil cover over the year",
+   "CM-SOIL baseline criteria: nutrient balance (inputs minus removals)",
+   "CM-SOIL baseline unknowns: Indicator targets and the nutrient-balance method (sets the criteria)",
+   "CM-SOIL improved criteria: organic matter change over the sampling interval",
+   "CM-SOIL improved criteria: purchased nutrient input per area relative to baseline",
+   "CM-SOIL improved criteria: erosion events per season",
+   "CM-SOIL improved unknowns: Sampling interval and the change that counts as improving (sets the improved criteria)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Remove overlap.",
+  "deliverable": "Overlap list.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-SOIL:SOIL-R1",
+  "map": "CM-SOIL",
+  "nodes": "SOIL03",
+  "question": "Which existing field and garden nodes and designs overlap the soil map?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Sampling plan and rotation.",
+  "deliverable": "Decision variables, applicable limits and laboratory access.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-SOIL:SOIL-R2",
+  "map": "CM-SOIL",
+  "nodes": "SOIL02, SOIL03",
+  "question": "What regional crop-specific soil testing, interpretation and rotation guidance exists, and where are laboratories?",
+  "resolves": [
+   "CM-SOIL minimum unknowns: Which indicators and laboratory methods apply regionally (decides the assessment)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "SOIL08 sources.",
+  "deliverable": "Comparison with evidence.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-SOIL:SOIL-R3",
+  "map": "CM-SOIL",
+  "nodes": "SOIL04, SOIL08",
+  "question": "How do bought compost, clean local residues and manure compare on contamination and nutrient evidence?",
+  "resolves": [
+   "CM-SOIL baseline unknowns: Compost, residues and manure compared (decides amendments)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether practices improve soil.",
+  "deliverable": "Measurement plan and baseline record.",
+  "depends_on": [
+   "map:CM-SOIL:SOIL-R2"
+  ],
+  "held": "waiting for map:CM-SOIL:SOIL-R2",
+  "key": "map:CM-SOIL:SOIL-R4",
+  "map": "CM-SOIL",
+  "nodes": "SOIL09",
+  "question": "What small comparative trial and baseline record would show a soil change?",
+  "resolves": [
+   "CM-SOIL improved capacity: yield by crop over several seasons relative to baseline",
+   "CM-SOIL improved unknowns: Comparative field measurement plan (decides the comparison)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The ventilation, moisture and overheating criteria of CM-THERMAL.",
+  "deliverable": "A table of targets with sources and states.",
+  "depends_on": [
+   "map:CM-THERMAL:TH-R4"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-THERMAL:QA1",
+  "map": "CM-THERMAL",
+  "nodes": "H04, H07, H08",
+  "question": "What ventilation rate per person (or CO2 proxy), relative humidity range and summer indoor temperature limit apply to dwellings in temperate and cold climates, from health or building guidance, independent of the ventilation technology.",
+  "resolves": [
+   "CM-THERMAL minimum criteria: ventilation in occupied rooms",
+   "CM-THERMAL minimum unknowns: Ventilation rate and summer limit (complete the criteria)",
+   "CM-THERMAL baseline capacity: occupied hours within the agreed temperature range",
+   "CM-THERMAL baseline criteria: ventilation in occupied rooms",
+   "CM-THERMAL baseline criteria: relative humidity in occupied rooms",
+   "CM-THERMAL baseline unknowns: Humidity range and agreed temperature range (complete the criteria)",
+   "CM-THERMAL improved criteria: ventilation in occupied rooms",
+   "CM-THERMAL improved reliability: recovery time to the agreed temperature after an outage"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which envelope measures to compare for the occupied building.",
+  "deliverable": "Table of measures: assembly conditions, moisture risks, ventilation consequences, source sections; measures needing qualified review flagged.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-THERMAL:TH-R1",
+  "map": "CM-THERMAL",
+  "nodes": "H02, H03, H04",
+  "question": "What do established northern-climate retrofit manuals recommend for insulating and airtightening existing timber and masonry buildings without moisture damage, and what ventilation must follow sealing?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The thermal baseline and the first repairs.",
+  "deliverable": "Condition notes with photos kept privately; temperature and RH logs.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-THERMAL:TH-R2",
+  "map": "CM-THERMAL",
+  "nodes": "H01, H08",
+  "question": "Where does water get in, where is it damp, how is the building ventilated and heated, and what temperatures and humidity do the occupied rooms reach in a cold month?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Heat-source selection.",
+  "deliverable": "Method, inputs and result with uncertainty; cost comparison.",
+  "depends_on": [
+   "map:CM-THERMAL:TH-R2"
+  ],
+  "held": "waiting for map:CM-THERMAL:TH-R2",
+  "key": "map:CM-THERMAL:TH-R3",
+  "map": "CM-THERMAL",
+  "nodes": "H01, H05",
+  "question": "What is a defensible heat-loss estimate for the surveyed building, and how do heat pump, wood and other approved sources compare on lifecycle cost and dependency?",
+  "resolves": [
+   "CM-THERMAL improved criteria: weather-normalised heating energy per floor area",
+   "CM-THERMAL improved unknowns: Heat loss and the heat-source comparison (sets the energy target)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "H04 route.",
+  "deliverable": "Comparison table with sources.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-THERMAL:TH-R4",
+  "map": "CM-THERMAL",
+  "nodes": "H04",
+  "question": "How do natural, extract and balanced ventilation with heat recovery compare in cold climates, including frost protection of heat exchangers and moisture control?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The baseline and improved criteria of CM-TIMBER.",
+  "deliverable": "A table by use and route with sources and states.",
+  "depends_on": [
+   "map:CM-TIMBER:TI-R1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-TIMBER:QA1",
+  "map": "CM-TIMBER",
+  "nodes": "T04, T05, T06",
+  "question": "For defined non-structural uses: what target moisture content, conversion yield from log to accepted stock, and reject rate are achievable and appropriate, by species group and drying route.",
+  "resolves": [
+   "CM-TIMBER minimum criteria: moisture content for indoor use",
+   "CM-TIMBER minimum unknowns: Moisture targets per use (completes the criteria)",
+   "CM-TIMBER baseline capacity: accepted stock per batch",
+   "CM-TIMBER baseline criteria: conversion yield, log to accepted stock",
+   "CM-TIMBER baseline criteria: moisture content at use",
+   "CM-TIMBER baseline criteria: rejects and defects",
+   "CM-TIMBER baseline unknowns: Yield and moisture targets (sets the criteria)",
+   "CM-TIMBER improved capacity: accepted stock per year",
+   "CM-TIMBER improved criteria: waste relative to baseline"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The drying procedure for the first tracked batch.",
+  "deliverable": "Procedure points with page references; applicability limits; site inputs needed.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-TIMBER:TI-R1",
+  "map": "CM-TIMBER",
+  "nodes": "T05, T06",
+  "question": "What does the USDA Forest Products Laboratory's Air drying of lumber say about yard layout, stacking, stickers, covers, drying-time factors and moisture measurement, and what limits its use for Baltic species and climate?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Bought timber or a local source.",
+  "deliverable": "Inventory table; rights noted; species uncertain marked.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-TIMBER:TI-R2",
+  "map": "CM-TIMBER",
+  "nodes": "T01, T03",
+  "question": "What timber is available (species, sizes, quantity, condition) and under what rights?",
+  "resolves": [
+   "CM-TIMBER minimum capacity: usable stock available"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "T04 route.",
+  "deliverable": "Comparison with sourced prices and yields.",
+  "depends_on": [
+   "map:CM-TIMBER:TI-R2"
+  ],
+  "held": "waiting for map:CM-TIMBER:TI-R2",
+  "key": "map:CM-TIMBER:TI-R3",
+  "map": "CM-TIMBER",
+  "nodes": "T04",
+  "question": "How do a regional sawmill, a mobile milling service and owning a small sawmill compare on cost, yield, safety and access for the inventoried volume?",
+  "resolves": [
+   "CM-TIMBER baseline unknowns: Milling route: own, mobile or regional (decides the condition on T04)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Whether the draft drying rack and procedure work.",
+  "deliverable": "Batch record: species, sizes, moisture over time, defects.",
+  "depends_on": [
+   "map:CM-TIMBER:TI-R1",
+   "map:CM-TIMBER:TI-R2"
+  ],
+  "held": "waiting for map:CM-TIMBER:TI-R1, map:CM-TIMBER:TI-R2",
+  "key": "map:CM-TIMBER:TI-R4",
+  "map": "CM-TIMBER",
+  "nodes": "T05, T06",
+  "question": "How does one stack dry on the draft rack: moisture readings over time, defects, losses?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether structural use is possible at all.",
+  "deliverable": "Route and standard name, sourced.",
+  "depends_on": [],
+  "held": "held until its stage opens",
+  "key": "map:CM-TIMBER:TI-R5",
+  "map": "CM-TIMBER",
+  "nodes": "T06",
+  "question": "Who can visually strength-grade timber in Estonia and under which standard, if structural use is ever proposed?",
+  "resolves": [
+   "CM-TIMBER improved unknowns: Structural grading route (decides structural use)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The baseline capacity targets of CM-WATER and the treatment scale (household or community).",
+  "deliverable": "A table: metric, value, unit, source with locator, state.",
+  "depends_on": [],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-WATER:QA1",
+  "map": "CM-WATER",
+  "nodes": "WA05, WA07, WA10, WA11",
+  "question": "For routine (not emergency) supply to a cold-climate rural household: how many litres per person per day for drinking, cooking and hygiene, how much safe storage bridges an outage, and what treatment capacity (litres per day) a household or shared plant needs.",
+  "resolves": [
+   "CM-WATER minimum unknowns: How many days of emergency reserve a household should hold (sets emergency storage)",
+   "CM-WATER baseline capacity: water per person per day for routine use",
+   "CM-WATER baseline capacity: safe storage per household",
+   "CM-WATER baseline capacity: treatment capacity where treatment is needed",
+   "CM-WATER baseline unknowns: Routine volume per person and storage per household (sets the baseline capacity)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The improved targets of CM-WATER and how routes are compared.",
+  "deliverable": "A table of targets with sources and states, and a measurement method for each.",
+  "depends_on": [
+   "map:CM-WATER:QA1"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-WATER:QA2",
+  "map": "CM-WATER",
+  "nodes": "WA12, WA13",
+  "question": "What availability over a year and what time to restore supply after a failure count as continuous supply for a household, and how labour, energy and cost per cubic metre are measured and compared between routes (bought, shared, self-built).",
+  "resolves": [
+   "CM-WATER improved capacity: labour per day to supply the household",
+   "CM-WATER improved capacity: energy per cubic metre delivered",
+   "CM-WATER improved criteria: cost per cubic metre delivered",
+   "CM-WATER improved reliability: supply availability over a year",
+   "CM-WATER improved reliability: time to restore supply after a failure",
+   "CM-WATER improved unknowns: What availability and restore time count as continuous (sets the improved targets)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "What to test for and which treatment classes are candidates.",
+  "deliverable": "Parameter list with reasons; laboratory list; hazard-to-treatment table with sources.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-WATER:WA-R1",
+  "map": "CM-WATER",
+  "nodes": "WA02, WA06, WA07",
+  "question": "Which microbial and chemical parameters must a private well test cover in Estonia, where are accredited laboratories, and which treatment classes address each hazard (WHO GDWQ)?",
+  "resolves": [
+   "CM-WATER baseline criteria: chemical contaminants the source test finds",
+   "CM-WATER baseline unknowns: Which hazards the source has, and so whether treatment is needed (decides the condition in the baseline rule)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Treatment selection (WA07).",
+  "deliverable": "Inspection notes and laboratory results.",
+  "depends_on": [
+   "map:CM-WATER:WA-R1"
+  ],
+  "held": "waiting for map:CM-WATER:WA-R1",
+  "key": "map:CM-WATER:WA-R2",
+  "map": "CM-WATER",
+  "nodes": "WA02, WA06",
+  "question": "What does a sanitary inspection of the well find, and what do accredited tests show?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The capacity and criteria of CM-WORKSHOP's three levels.",
+  "deliverable": "A table of targets per level with sources and states.",
+  "depends_on": [
+   "map:CM-WORKSHOP:WS-R1",
+   "map:CM-WORKSHOP:WS-R6"
+  ],
+  "held": "held until the maintainer opens targeted research (map QA release, 2026-12-13)",
+  "key": "map:CM-WORKSHOP:QA1",
+  "map": "CM-WORKSHOP",
+  "nodes": "W09, W11, W12",
+  "question": "For the recorded job basket: what share must be done locally, what lead time and repair success count as an adequate service, and what conformity and rework rates repeatable production must meet.",
+  "resolves": [
+   "CM-WORKSHOP minimum capacity: share of basket repair jobs done locally",
+   "CM-WORKSHOP minimum criteria: repair success rate",
+   "CM-WORKSHOP baseline capacity: share of the basket fulfilled (locally or by a specialist)",
+   "CM-WORKSHOP baseline capacity: median lead time per job",
+   "CM-WORKSHOP baseline criteria: jobs needing rework",
+   "CM-WORKSHOP baseline unknowns: Lead time and rework that count as adequate (sets the targets)",
+   "CM-WORKSHOP improved capacity: repeat units per month",
+   "CM-WORKSHOP improved criteria: defect rate"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "Which workshop nodes and routes to equip first, and which jobs to refer out.",
+  "deliverable": "Job basket table: job, frequency, acceptance criterion, nodes used, current route (buy, hire, make), unknowns.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-WORKSHOP:WS-R1",
+  "map": "CM-WORKSHOP",
+  "nodes": "W03, W05, W06, W10",
+  "question": "Which real jobs (repairs, fixtures, products) will the household and farm need done in the next year, and what does each need (drawing, tolerance, material, tools, time)?",
+  "resolves": [
+   "CM-WORKSHOP minimum unknowns: Which jobs the households actually need (sets the basket)"
+  ],
+  "status": "open"
+ },
+ {
+  "decision": "The W01 acceptance checklist for a workshop in an existing barn.",
+  "deliverable": "Checklist with the source section for each item; items that need qualified review flagged.",
+  "depends_on": [],
+  "held": "",
+  "key": "map:CM-WORKSHOP:WS-R2",
+  "map": "CM-WORKSHOP",
+  "nodes": "W01",
+  "question": "What do the ILO WISE manual and the ILO wood-workshop safety guide require or recommend for a small shared workshop's layout, circulation, dust and fume control, fire prevention, guarding and first aid?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Which route to take per node.",
+  "deliverable": "Comparison matrix per node with sourced prices and duty; unknown cells stated.",
+  "depends_on": [
+   "map:CM-WORKSHOP:WS-R1"
+  ],
+  "held": "waiting for map:CM-WORKSHOP:WS-R1",
+  "key": "map:CM-WORKSHOP:WS-R3",
+  "map": "CM-WORKSHOP",
+  "nodes": "W02, W04, W05, W07",
+  "question": "For each node the basket uses, how do manual tools, used commodity tools, hire or service and building compare on cost, duty, maintenance and safety?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether W08 and W09 stay regional.",
+  "deliverable": "Service list with contact route, capabilities, lead time and indicative price, sourced.",
+  "depends_on": [
+   "map:CM-WORKSHOP:WS-R1"
+  ],
+  "held": "waiting for map:CM-WORKSHOP:WS-R1",
+  "key": "map:CM-WORKSHOP:WS-R4",
+  "map": "CM-WORKSHOP",
+  "nodes": "W09, W08",
+  "question": "Which machining and qualified welding services operate regionally in Estonia, with what lead times, prices and job limits for the basket's parts?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "Whether to reuse an existing open design instead of designing one.",
+  "deliverable": "Design list: job matched, licence, revision, plans available, build evidence.",
+  "depends_on": [
+   "map:CM-WORKSHOP:WS-R1"
+  ],
+  "held": "waiting for map:CM-WORKSHOP:WS-R1",
+  "key": "map:CM-WORKSHOP:WS-R5",
+  "map": "CM-WORKSHOP",
+  "nodes": "W03, W07, W10",
+  "question": "Which L'Atelier Paysan designs match jobs in the basket, under what licence, with what build and field evidence?",
+  "resolves": [],
+  "status": "open"
+ },
+ {
+  "decision": "The W02 tool set and any outsourced metrology.",
+  "deliverable": "Tolerance table per job with the tool or service that verifies it.",
+  "depends_on": [
+   "map:CM-WORKSHOP:WS-R1"
+  ],
+  "held": "waiting for map:CM-WORKSHOP:WS-R1",
+  "key": "map:CM-WORKSHOP:WS-R6",
+  "map": "CM-WORKSHOP",
+  "nodes": "W02, W12",
+  "question": "Which measuring tools and reference standards does the basket need to verify its tolerances, and which can be checked by an outside service?",
+  "resolves": [
+   "CM-WORKSHOP baseline criteria: parts within the drawing's tolerance",
+   "CM-WORKSHOP improved criteria: repeat units within tolerance",
+   "CM-WORKSHOP improved unknowns: Tolerances each repeat part must hold (sets the criteria)"
+  ],
+  "status": "open"
+ }
+]

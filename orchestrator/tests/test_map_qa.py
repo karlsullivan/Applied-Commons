@@ -328,6 +328,27 @@ def test_research_reference_must_name_a_task():
     assert len(bad) == 3 and all(f["severity"] == "error" for f in bad)
 
 
+def test_research_register_lists_map_tasks_and_what_they_resolve():
+    lv = _level(capacity=[{"metric": "yield", "state": "unknown", "research": "map:CM-T:R1"}],
+                unknowns=[{"question": "winter yield", "significance": "sets storage",
+                           "research": "map:CM-T:R1"}])
+    export = _export()
+    export["needs"][0]["map"]["thresholds"]["minimum"] = lv
+    tasks = [{"key": "map:CM-T:R2", "status": "open", "title": "Orphan", "detail": {}},
+             {"key": "map:CM-T:R1", "status": "open", "detail": {
+                 "map": "CM-T", "node": "T01", "held": "held until targeted research",
+                 "question": "How much water in winter?", "decision": "storage size",
+                 "deliverable": "a sourced table", "depends_on": ["map:CM-T:R2"]}},
+             {"key": "lib:other", "status": "open"}]
+    reg = mapqa.research_register(mapqa.Graph.from_export(export), tasks)
+    assert [r["key"] for r in reg] == ["map:CM-T:R1", "map:CM-T:R2"]
+    r1, r2 = reg
+    assert r1["resolves"] == ["CM-T minimum capacity: yield",
+                              "CM-T minimum unknowns: winter yield (sets storage)"]
+    assert r1["held"] and r1["depends_on"] == ["map:CM-T:R2"] and r1["deliverable"]
+    assert r2["resolves"] == [] and r2["question"] == "Orphan"
+
+
 def _site(export):
     """The pages a faithful build publishes for the fixture."""
     pages = {"index.html": f"<p>{len(export['needs'])} needs mapped</p>",
@@ -391,3 +412,4 @@ def test_runner_writes_the_register_against_a_baseline(tmp_path):
     assert ncr and {f["status"] for f in ncr} == {"closed"}
     assert ncr[0]["verification"].startswith("not reported by run_qa.py at graph revision 1")
     assert "closed 1, open 0" in (tmp_path / "now" / "summary.txt").read_text()
+    assert json.loads((tmp_path / "now" / "research.json").read_text()) == []
