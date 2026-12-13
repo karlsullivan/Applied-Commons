@@ -84,7 +84,7 @@ def main(argv=None) -> int:
         add(res, mapqa.check_published(res["inventory"], json.load(open(a.published))))
     if a.site:
         g = mapqa.Graph.from_export(export)
-        paths = ["index.html", "capability-maps.html"] + [f"capabilities-{m['code']}.json" for m in g.maps]
+        paths = ["index.html", "capability-maps.html"] + [f"capabilities-{m['code']}.{x}" for m in g.maps for x in ("json", "html")]
         add(res, mapqa.check_site(g, {x: page(a.site, x) for x in paths}))
     disp = json.load(open(a.dispositions)) if a.dispositions else {}
     for f in res["findings"]:

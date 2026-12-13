@@ -57,7 +57,7 @@ def test_insufficient_capacity_is_not_satisfied():
     meas = dict(GOOD_MEAS, **{"litres per person per day": {"value": 9, "state": "evidenced"}})
     st, why = mapqa.evaluate_level(LEVEL, {"all": ["source", "treat"]},
                                    observed({"source": op(), "treat": op()}, meas))
-    assert st == "partially satisfied" and any("below target" in w for w in why)
+    assert st == "not satisfied" and any("target not met" in w for w in why), why
 
 
 # 3. An optional capability is not universally mandatory.
@@ -249,6 +249,80 @@ def test_map_tasks_are_checked_for_bounds():
     assert {f["check"] for f in found} == {"TASK", "TASKEV"}
 
 
+def _impl(code, claimed, supported, state=None):
+    em = {"claimed": claimed, "supported": supported, "level": int(supported[1:]) if supported else 0}
+    if state:
+        em["state"] = state
+    return {"code": code, "name": code, "capability": "source", "status": "candidate",
+            "safety_critical": False, "evidence_maturity": em}
+
+
+def test_maturity_claims_are_kept_but_marked_when_nothing_supports_them():
+    export = _export()
+    export["implementations"] = [_impl("a", "E3", None), _impl("b", "E4", "E3", "supported"),
+                                 _impl("c", "E3", None, "unverified"),
+                                 _impl("d", "E2-E4", "E3", "claim exceeds support"),
+                                 _impl("e", "E2", "E2", "supported")]
+    assert sorted(f["record"] for f in _findings(export, "EVCLAIM")) == [
+        "implementation a", "implementation b"]
+
+
+def test_generic_evidence_requirements_are_not_admissible():
+    def task(key, evidence, **kw):
+        return {"key": key, "kind": "capability-gap", "status": "open", "detail": {
+            "question": "q", "decision": "d", "deliverable": "x", "stop_condition": "s",
+            "boundaries": "b", "evidence": evidence, **kw}}
+    tasks = [task("map:CM-T:R1", "Published sources."), task("map:CM-T:R2", "Published sources."),
+             task("map:CM-T:R3", "Table 2 of the named bulletin"),
+             task("map:CM-T:R4", "Its own words", evidence_generic=True)]
+    found = [f for f in mapqa.run(_export(), tasks)["findings"] if f["check"] == "TASKEV"]
+    assert sorted(f["record"] for f in found) == ["task map:CM-T:R1", "task map:CM-T:R2",
+                                                  "task map:CM-T:R4"]
+    gaps = mapqa.run(_export(), tasks)["consolidation"]["research_gaps"]
+    assert gaps["generic_evidence_requirements"] == 3 and gaps["map_tasks_open"] == 4
+
+
+def test_a_higher_level_keeps_what_a_lower_one_requires():
+    export = _export()
+    rules = export["needs"][0]["map"]["rules"]
+    rules[1]["expr"] = {"all": ["source", {"if": {"condition": "treated", "then": "treat"}}]}
+    assert not _findings(export, "LEVELORDER")     # kept, under a condition
+    rules[1]["expr"] = {"all": ["source"]}
+    [f] = _findings(export, "LEVELORDER")
+    assert f["record"] == "CM-T baseline" and "treat" in f["observed"]
+
+
+def test_a_need_without_a_map_is_a_recorded_deferral():
+    export = _export()
+    export["needs"].append({"code": "household-health-and-home-safety", "name": "Health",
+                            "status": "candidate"})
+    assert not _findings(export, "NOMAP")
+    [d] = mapqa.run(export)["consolidation"]["deferred_scope"]
+    assert d["need"] == "household-health-and-home-safety" and "Deferred" in d["decision"]
+    export["needs"].append({"code": "other-need", "name": "Other", "status": "candidate"})
+    assert [f["record"] for f in _findings(export, "NOMAP")] == ["need other-need"]
+
+
+def test_site_words_in_a_need_threshold_are_flagged():
+    export = _export()
+    export["needs"][0]["baseline_threshold"] = "A network covering the house and barns."
+    assert _findings(export, "SITE")
+    export["needs"][0]["baseline_threshold"] = "112 in Estonia and the EU."
+    assert _findings(export, "SITE")
+
+
+def test_handover_lists_designs_no_route_points_to():
+    export = _export()
+    export["implementations"] = [_impl("lathe", "E2", "E2", "supported"),
+                                 _impl("mill", "E2", "E2", "supported")]
+    export["capabilities"][0]["routes"] = [{"name": "made", "access": "fabricate",
+                                            "implementation": "lathe"}, {"name": "manual"}]
+    h = mapqa.run(export)["consolidation"]["route_implementation_integration"]
+    assert h["routes_to_a_design"] == 1
+    assert h["capabilities_with_designs_on_no_route"] == [
+        {"capability": "source", "routes": ["made", "manual"], "designs_on_no_route": ["mill"]}]
+
+
 def test_runner_refuses_to_write_private_place_names(tmp_path, monkeypatch):
     import hashlib
     import json
@@ -312,7 +386,7 @@ def test_strict_targets_compare_strictly():
     caps = {"source": op(), "treat": op()}
     meas = dict(GOOD_MEAS, turbidity={"value": 5, "state": "evidenced"})
     st, why = mapqa.evaluate_level(lv, {"all": ["source", "treat"]}, observed(caps, meas))
-    assert st != SAT and any("below target" in w for w in why), why
+    assert st == "not satisfied" and any("target not met" in w for w in why), why
     meas["turbidity"] = {"value": 4.9, "state": "evidenced"}
     st, why = mapqa.evaluate_level(lv, {"all": ["source", "treat"]}, observed(caps, meas))
     assert st == SAT, why
@@ -362,7 +436,28 @@ def _site(export):
             "nodes": [{**x, "name": x["capability"].title(), "covers": {}} for x in m["nodes"]],
             "rules": [{**r, "label": "", "note": ""} for r in m["rules"]],
             "sets": {}, "thresholds": m["thresholds"]})
+        req = sum(1 for x in m["nodes"] if not x.get("optional"))
+        pages[f"capabilities-{n['code']}.html"] = (
+            f"<td>{req} required, {len(m['nodes']) - req} optional</td>"
+            + ("<b>Candidate map.</b>" if n["status"] == "candidate" else "")
+            + "".join(f'<h3 id="level-{lv}">{lv.title()} <span class="astate a-x">{s}</span></h3>'
+                      for lv, s in (n.get("acceptance") or {}).items()))
     return pages
+
+
+def test_a_published_map_page_shows_its_record_state():
+    export = _export()
+    export["needs"][0]["acceptance"] = {lv: "acceptance criteria defined" for lv in mapqa.LEVELS}
+    g = mapqa.Graph.from_export(export)
+    pages = _site(export)
+    assert mapqa.check_site(g, pages) == []
+    page = pages["capabilities-t-need.html"].replace("<b>Candidate map.</b>", "").replace(
+        'id="level-baseline">Baseline <span class="astate a-x">acceptance criteria defined',
+        'id="level-baseline">Baseline <span class="astate a-x">satisfied within a defined operating envelope')
+    [f] = mapqa.check_site(g, pages | {"capabilities-t-need.html": page})
+    assert f.check == "PUBHTML" and f.observed == (
+        "differs in status (record candidate), baseline acceptance (record "
+        "'acceptance criteria defined')")
 
 
 def test_published_site_must_match_the_records():

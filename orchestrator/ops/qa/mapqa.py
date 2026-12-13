@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import collections
 import hashlib
+import html
 import json
 import os
 import re
@@ -34,7 +35,12 @@ from acceptance import (APPROVALS, LEVEL_FIELDS, LEVELS, STATES, VALUE_STATES,  
 DEP_KINDS = ("requires", "benefits-from", "feedback")
 DEP_PHASES = ("", "establishment", "construction", "operating", "maintenance", "consumable",
               "regulatory", "competency", "emergency")
-SITE_WORDS = re.compile(r"\bproving ground\b|\bthe site\b|\bon site\b|\bbarn\b", re.I)
+SITE_WORDS = re.compile(r"\bproving ground\b|\bthe site\b(?! profile)|\bon site\b|\bbarns?\b|\bestonian?\b", re.I)
+#: Needs left without a map on purpose, and why (maintainer decisions).
+DEFERRED_SCOPE = {
+    "household-health-and-home-safety":
+        "Deferred capability-map scope gap (maintainer, closeout of the map QA release, "
+        "2026-12-13): no map is made in this release."}
 AGENT_WORDS = re.compile(
     r"\b(I|we) (searched|found|could not|was unable|will|retrieved|looked)\b|\blet me\b|"
     r"\bsearch results?\b|\bthe (agent|worker|assistant)\b|\bthis (task|job|run)\b|"
@@ -316,6 +322,21 @@ def check_map(g: Graph, need: dict) -> list[Finding]:
                         "in capabilities or in stated performance", "same capabilities, no performance criteria",
                         "state the improved performance or the added capability",
                         f"needs[{need['code']}].map.rules"))
+    # Levels build on each other: what a lower level requires outright, a
+    # higher one requires too (anywhere in its rule, PER and IF included).
+    order = [lv for lv in LEVELS if by_level.get(lv)]
+    for lo, hi in zip(order, order[1:]):
+        try:
+            dropped = (mandatory_refs(by_level[lo][0].get("expr"))
+                       - rule_refs(by_level[hi][0].get("expr")))
+        except ValueError:
+            continue
+        if dropped:
+            add(Finding("LEVELORDER", "warning", f"{key} {hi}",
+                        "a higher level keeps what a lower level requires",
+                        f"{lo} requires {', '.join(sorted(dropped))}; {hi} does not",
+                        f"add it to the {hi} gate, or state why the {hi} level drops it",
+                        f"needs[{need['code']}].map.rules"))
     for n in nodes:
         if n.get("capability") in g.caps and n.get("capability") not in referenced:
             if not any(d["requires"] == n["capability"] for d in g.deps if d["capability"] in referenced):
@@ -349,11 +370,16 @@ def check_map(g: Graph, need: dict) -> list[Finding]:
                     add(Finding("PROV", "error", f"{key} {lv} {kind}[{i}] {c.get('metric')}",
                                 "an evidenced or calculated value is traceable", "no source or basis",
                                 "cite the source or mark the value estimated", f"thresholds.{lv}.{kind}"))
-    text = " ".join(str(mp.get(f) or "") for f in ("geography", "boundary", "assumptions", "bottlenecks",
-                                                    "users", "primary"))
-    if SITE_WORDS.search(text):
-        add(Finding("SITE", "warning", f"{key}", "universal map fields hold no site description; "
-                    "site facts live in the site profile", "site-specific text in the map",
+    text = " ".join([*(str(mp.get(f) or "") for f in ("geography", "boundary", "assumptions",
+                                                       "bottlenecks", "users", "primary")),
+                     *(str(need.get(f"{lv}_threshold") or "") for lv in LEVELS),
+                     *(str(((mp.get("thresholds") or {}).get(lv) or {}).get("outcome") or "")
+                       for lv in LEVELS)])
+    hit = SITE_WORDS.search(text)
+    if hit:
+        add(Finding("SITE", "warning", f"{key}", "universal map fields hold no site or national "
+                    "description; site facts live in the site profile, national rules in the "
+                    "level's jurisdiction", f"site-specific text in the map: {hit.group(0)!r}",
                     "move it to the site profile and reference the profile", f"needs[{need['code']}].map"))
     return out
 
@@ -388,10 +414,16 @@ def check_evidence(g: Graph) -> list[Finding]:
     for i in g.impls.values():
         em = i.get("evidence_maturity") or {}
         claimed, supported = em.get("claimed"), em.get("supported")
-        if claimed and not supported:
+        high = max((int(x) for x in re.findall(r"E(\d)", str(claimed or ""))), default=None)
+        want = ("unverified" if not supported
+                else "claim exceeds support" if high is not None and high > int(supported[1:])
+                else "supported")
+        if claimed and em.get("state") != want:
             out.append(Finding("EVCLAIM", "gap", f"implementation {i['code']}",
-                               "evidence maturity is shown as supported, or as an unsupported claim",
-                               f"claimed {claimed}, supported none", "show it as claimed until assessed",
+                               "a maturity claim no assessment supports is marked as such",
+                               f"claimed {claimed}, supported {supported or 'none'}, "
+                               f"marked {em.get('state') or 'nothing'}",
+                               f"mark it {want}; only the supported level counts",
                                "implementations[].evidence_maturity"))
         if i.get("safety_critical") and i.get("status") == "approved" and not supported:
             out.append(Finding("SAFEEV", "error", f"implementation {i['code']}",
@@ -408,6 +440,8 @@ def check_tasks(tasks: list[dict]) -> list[Finding]:
             "deliverable": "expected deliverables", "stop_condition": "stopping conditions",
             "boundaries": "scope boundaries"}
     out = []
+    shared = collections.Counter(str((t.get("detail") or {}).get("evidence") or "").strip()
+                                 for t in tasks if t.get("kind") == "capability-gap")
     for t in tasks:
         if not str(t.get("key", "")).startswith("map:"):
             continue
@@ -417,10 +451,20 @@ def check_tasks(tasks: list[dict]) -> list[Finding]:
             out.append(Finding("TASK", "warning", f"task {t['key']}", "a research task is bounded",
                                "missing " + ", ".join(missing), "complete the task or retire it",
                                "library/tasks[].detail"))
-        if not d.get("evidence") and t.get("kind") == "capability-gap":
+        if t.get("kind") != "capability-gap" or t.get("status", "open") != "open":
+            continue
+        ev = str(d.get("evidence") or "").strip()
+        if not ev:
             out.append(Finding("TASKEV", "gap", f"task {t['key']}",
                                "a research task states what evidence answers it",
                                "no evidence requirement", "state the evidence required",
+                               "library/tasks[].detail.evidence"))
+        elif d.get("evidence_generic") or shared[ev] > 1:
+            # Research admission (library.research_due) refuses these.
+            out.append(Finding("TASKEV", "gap", f"task {t['key']}",
+                               "a research task states evidence requirements of its own before it runs",
+                               "generic evidence requirements: not admitted for research",
+                               "write the task's own evidence requirements before research opens",
                                "library/tasks[].detail.evidence"))
     return out
 
@@ -473,6 +517,77 @@ def consolidation(g: Graph) -> list[dict]:
              "safety_critical": bool(g.caps[c].get("safety_critical"))} for c in members],
             "closest_pairs": sorted(pairs, key=lambda p: -p["similarity"])[:8]})
     return out
+
+
+def handover(g: Graph, tasks: list[dict]) -> dict:
+    """What the capability architecture hands to consolidation (stage 1):
+    routes not yet tied to the designs AC holds, knowledge held twice, the
+    open research gaps, research that names a particular site, and the
+    needs deliberately left without a map."""
+    by_cap = collections.defaultdict(list)
+    for i in g.impls.values():
+        by_cap[i.get("capability")].append(i["code"])
+    unlinked = []
+    for code, c in sorted(g.caps.items()):
+        linked = {r.get("implementation") for r in c.get("routes") or []} - {None, ""}
+        spare = sorted(set(by_cap.get(code, [])) - linked)
+        if spare:
+            unlinked.append({"capability": code, "routes": [r.get("name") for r in c.get("routes") or []],
+                             "designs_on_no_route": spare})
+    where = collections.defaultdict(set)
+    for m in g.maps:
+        for n in m["map"].get("nodes") or []:
+            where[n["capability"]].add(m["map"]["key"])
+    names = collections.defaultdict(list)
+    for i in g.impls.values():
+        names[re.sub(r"\W+", " ", (i.get("name") or "").lower()).strip()].append(i["code"])
+    map_tasks = [t for t in tasks if str(t.get("key", "")).startswith("map:")
+                 and t.get("status", "open") == "open"]
+    ev = collections.Counter(str((t.get("detail") or {}).get("evidence") or "").strip()
+                             for t in tasks if t.get("kind") == "capability-gap")
+    def generic(t):
+        d = t.get("detail") or {}
+        e = str(d.get("evidence") or "").strip()
+        return bool(d.get("evidence_generic")) or (bool(e) and ev[e] > 1)
+    unknown_values = sum(1 for m in g.maps for t in (m["map"].get("thresholds") or {}).values()
+                         for k in ("capacity", "criteria", "reliability")
+                         for v in t.get(k) or [] if v.get("state") == "unknown")
+    site_tasks = []
+    for t in map_tasks:
+        d = t.get("detail") or {}
+        text = " ".join(str(x) for x in (t.get("title"), d.get("question"), d.get("inputs")))
+        hit = SITE_WORDS.search(text)
+        if hit:
+            site_tasks.append({"key": t["key"], "names": hit.group(0), "question": d.get("question") or t.get("title")})
+    return {
+        "route_implementation_integration": {
+            "routes": sum(len(c.get("routes") or []) for c in g.caps.values()),
+            "routes_to_a_design": sum(1 for c in g.caps.values() for r in c.get("routes") or []
+                                      if r.get("implementation")),
+            "capabilities_with_designs_on_no_route": unlinked},
+        "duplicate_knowledge": {
+            "capabilities_in_several_maps": {c: sorted(k) for c, k in sorted(where.items()) if len(k) > 1},
+            "designs_with_the_same_name": {n: sorted(c) for n, c in sorted(names.items()) if len(c) > 1}},
+        "research_gaps": {
+            "map_tasks_open": len(map_tasks),
+            "held": sum(1 for t in map_tasks if (t.get("detail") or {}).get("held")),
+            "generic_evidence_requirements": sum(1 for t in map_tasks if generic(t)),
+            "field_work": sum(1 for t in map_tasks if t.get("kind") == "field-work"),
+            "unknown_level_values": unknown_values,
+            "unverified_maturity_claims": sum(1 for i in g.impls.values()
+                                              if not (i.get("evidence_maturity") or {}).get("supported"))},
+        "site_specific_research": site_tasks,
+        "deferred_scope": [{"need": n["code"], "name": n.get("name"),
+                            "decision": DEFERRED_SCOPE.get(n["code"], "")}
+                           for n in g.needs if not n.get("map")],
+    }
+
+
+def check_scope(g: Graph) -> list[Finding]:
+    """A need without a map is a recorded decision, not an oversight."""
+    return [Finding("NOMAP", "gap", f"need {n['code']}", "every need has a map or a recorded deferral",
+                    "no map and no deferral", "make the map, or record the deferral", "needs[]")
+            for n in g.needs if not n.get("map") and n["code"] not in DEFERRED_SCOPE]
 
 
 STOP = {"with", "from", "that", "this", "their", "they", "where", "which", "when", "into", "each",
@@ -576,6 +691,25 @@ def check_site(g: Graph, pages: dict[str, str | None]) -> list[Finding]:
             out.append(Finding("PUBMAP", "error", f"published {path}",
                                "a published map is generated from its canonical record",
                                "differs in " + ", ".join(differ), "rebuild and publish the site", path))
+        page = pages.get(f"capabilities-{m['code']}.html")
+        if page is None:
+            continue
+        wrong = []
+        if ("<b>Candidate map.</b>" in page) != (m.get("status") == "candidate"):
+            wrong.append(f"status (record {m.get('status')})")
+        for lv, state in (m.get("acceptance") or {}).items():
+            shown = re.search(rf'id="level-{lv}">[^<]*<span class="astate[^"]*">([^<]*)</span>', page)
+            if not shown or html.unescape(shown.group(1)) != state:
+                wrong.append(f"{lv} acceptance (record {state!r})")
+        nodes = m["map"].get("nodes") or []
+        req = sum(1 for n in nodes if not n.get("optional"))
+        if f"{req} required, {len(nodes) - req} optional" not in page:
+            wrong.append("capability counts")
+        if wrong:
+            out.append(Finding("PUBHTML", "error", f"published capabilities-{m['code']}.html",
+                               "a map page shows its record's status, acceptance states and counts",
+                               "differs in " + ", ".join(wrong), "rebuild and publish the site",
+                               f"capabilities-{m['code']}.html"))
     return out
 
 
@@ -619,7 +753,8 @@ def close_out(baseline: list[dict], current: list[dict], evidence: str) -> list[
 
 def run(export: dict, tasks: list[dict] | None = None) -> dict:
     g = Graph.from_export(export)
-    findings = check_structure(g) + check_text(g) + check_evidence(g) + check_tasks(tasks or [])
+    findings = (check_structure(g) + check_text(g) + check_evidence(g) + check_tasks(tasks or [])
+                + check_scope(g))
     if tasks:
         findings += check_research_refs(g, tasks)
     by = collections.Counter((f.check, f.severity) for f in findings)
@@ -630,5 +765,5 @@ def run(export: dict, tasks: list[dict] | None = None) -> dict:
                     "warnings": sum(1 for f in findings if f.severity == "warning"),
                     "gaps": sum(1 for f in findings if f.severity == "gap"),
                     "by_check": {f"{c}/{s}": n for (c, s), n in sorted(by.items())}},
-        "consolidation": consolidation(g),
+        "consolidation": {"overlaps": consolidation(g), **handover(g, tasks or [])},
     }

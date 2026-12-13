@@ -770,7 +770,7 @@ RESEARCHABLE = ("design-audit", "licence", "reconcile", "interface", "discovery"
 #: (handovers 2026-12-13): the question, the decision it serves, where it
 #: stops, what it delivers and what happens next.
 GAP_FIELDS = ("map", "question", "decision", "boundaries", "deliverable", "stop_condition",
-              "next_action")
+              "next_action", "evidence")
 RECOMMENDATIONS = ("evidence-sufficient", "more-research", "not-findable")
 _KIND_INSTRUCTIONS = {
     "design-audit": (
@@ -908,6 +908,15 @@ def research_due(cur, budget: int) -> list[Json]:
                   SELECT 1 FROM library_tasks d
                   WHERE d.status = 'open' AND jsonb_typeof(t.detail->'depends_on') = 'array'
                     AND t.detail->'depends_on' ? d.key)
+              -- research admission (maintainer closeout 2026-12-13): a map task runs
+              -- only with evidence requirements of its own. Text marked generic,
+              -- or shared with another task, may wait on a held task, not run.
+              AND NOT (t.kind = 'capability-gap' AND (
+                  COALESCE(btrim(t.detail->>'evidence'), '') = ''
+                  OR COALESCE(t.detail->>'evidence_generic', 'false') = 'true'
+                  OR EXISTS (SELECT 1 FROM library_tasks o
+                             WHERE o.key <> t.key AND o.kind = t.kind
+                               AND btrim(o.detail->>'evidence') = btrim(t.detail->>'evidence'))))
               -- a design already in the catalogue is audited by the catalogue pipeline
               AND NOT (t.kind = 'design-audit' AND EXISTS (
                   SELECT 1 FROM library_links l JOIN library_records r ON r.id = l.record_id

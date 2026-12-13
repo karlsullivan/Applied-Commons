@@ -2298,6 +2298,7 @@ def test_a_graph_update_adds_candidates_under_the_existing_taxonomy(client):
     # Claimed E2-E3, but nothing independent supports it yet: E0.
     assert lathe["evidence_maturity"]["claimed"] == "E2-E3"
     assert lathe["evidence_maturity"]["level"] == 0
+    assert lathe["evidence_maturity"]["state"] == "unverified"
     assert lathe["validation"]["built"]["state"] == "SUPPORTED"
     assert lathe["validation"]["operating_duration"]["answer"] == "unknown"
     assert lathe["validation"]["independently_reproduced"]["state"] == "UNKNOWN"
@@ -2352,6 +2353,9 @@ def test_an_inference_never_becomes_fact(client):
                        ).json()["implementations"][0]
     assert lathe["evidence_maturity"]["supported"] == "E2"
     assert lathe["evidence_maturity"]["level"] == 2
+    # The claim (E2-E3) is kept; above E2 it is marked as exceeding its support.
+    assert lathe["evidence_maturity"]["claimed"] == "E2-E3"
+    assert lathe["evidence_maturity"]["state"] == "claim exceeds support"
     # Disagreement is kept: three claims about the same attribute.
     claims = lathe["assessments"]
     assert len(claims) == 3 and all(c["conflicted"] for c in claims)
@@ -3471,7 +3475,7 @@ def gap_task(key, **detail):
             "detail": {"map": "CM-WATERTEST", "node": "WT01", "capabilities": ["pumping"],
                        "question": "q", "decision": "d", "boundaries": "b",
                        "deliverable": "a table", "stop_condition": "s", "next_action": "n",
-                       **detail}}
+                       "evidence": f"the sources that answer {key}", **detail}}
 
 
 def open_tasks(client, *tasks):
@@ -3512,6 +3516,26 @@ def test_map_research_tasks_are_bounded_and_staged(client):
         "library-research:map:x:later"]
     assert sql("SELECT detail->>'opened_by' FROM library_tasks WHERE key = 'map:x:later'") == [
         ("maintainer",)]
+
+
+def test_a_map_task_runs_only_with_evidence_requirements_of_its_own(client):
+    generic = "Published sources, each cited with a locator."
+    none = gap_task("map:x:none")
+    del none["detail"]["evidence"]
+    assert open_tasks(client, none).status_code == 422
+    r = open_tasks(client, gap_task("map:x:own"),
+                   gap_task("map:x:shared-1", evidence=generic),
+                   gap_task("map:x:shared-2", evidence=generic),
+                   gap_task("map:x:marked", evidence="Its own words", evidence_generic=True))
+    assert r.status_code == 200, r.text
+    assert [j["unit_key"] for j in discover(client)["library_research"]] == [
+        "library-research:map:x:own"]
+    # Requirements written for one task admit it; the other keeps waiting
+    # while it is marked generic.
+    open_tasks(client, gap_task("map:x:shared-1", evidence="Table 3 of the named bulletin"),
+               gap_task("map:x:shared-2", evidence=generic, evidence_generic=True))
+    assert [j["unit_key"] for j in discover(client)["library_research"]] == [
+        "library-research:map:x:shared-1"]
 
 
 def test_a_map_task_sees_its_capabilities_and_map(client):

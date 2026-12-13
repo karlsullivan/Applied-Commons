@@ -13,12 +13,17 @@ BENEFITS_FROM and FEEDBACK are dependency kinds, never parts of a gate.
 
 A level is satisfied only within a stated operating envelope where every
 required capability has an operating implementation with evidence specific
-to it, every criterion has an evidenced or calculated value that meets its
-target, every PER set is covered member by member, every IF condition is
-established, and every safety-critical capability has the approval its
-jurisdiction requires. A design, a tool, a route, general evidence about a
-technology or a finished research task is never enough, and an unknown is
-never a pass.
+to it, every capacity, criterion and reliability value that applies has an
+evidenced or calculated value that meets its target, every PER set is
+covered member by member, every IF condition is established, and every
+safety-critical capability has the approval its jurisdiction requires. A
+design, a tool, a route, general evidence about a technology or a finished
+research task is never enough, and an unknown is never a pass.
+
+A value with a condition applies only where the condition holds (chlorine
+only in a chlorinated supply). A measured value that misses its target
+means the outcome is not achieved: not satisfied, whatever else passes.
+Partially satisfied is a PER set covered for some members, none failing.
 """
 from __future__ import annotations
 
@@ -123,8 +128,8 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
                    conditions: dict | None = None) -> tuple[str, list[str]]:
     """The acceptance state of one level, and the reasons for it.
 
-    level: the definition (LEVEL_FIELDS); capacity and criteria are lists of
-      {metric, target, compare (COMPARE), state}.
+    level: the definition (LEVEL_FIELDS); capacity, criteria and reliability
+      are lists of {metric, target, compare (COMPARE), state, condition}.
     rule: the level's expression over capability codes.
     observed: {"capabilities": {code: {"route", "implementation",
       "operating": bool, "evidence": "specific"|"general"|None,
@@ -132,7 +137,8 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
       "approval": one of APPROVALS, "approval_required": one of APPROVALS}},
       "measurements": {metric: {"value": number|None, "state": VALUE_STATES}},
       "envelope": the operating envelope the observations hold for}
-    sets: {name: [members]} for PER; conditions: {condition: bool} for IF.
+    sets: {name: [members]} for PER; conditions: {condition: bool} for IF
+      and for values with a condition.
     """
     sets = sets or {}
     conditions = conditions or {}
@@ -203,10 +209,18 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
     if unsafe:
         why.append("safety approval missing for " + ", ".join(unsafe))
     meas = observed.get("measurements") or {}
-    unknown, failed, passed = [], [], []
-    for c in list(level.get("criteria") or []) + list(level.get("capacity") or []):
+    unknown, failed = [], []
+    for c in [*(level.get("capacity") or []), *(level.get("criteria") or []),
+              *(level.get("reliability") or [])]:
         if c.get("state") == "n/a":
             continue
+        if c.get("condition"):
+            applies = conditions.get(c["condition"])
+            if applies is False:
+                continue                         # not this situation's value
+            if applies is None:
+                unknown.append(f"{c.get('metric')} (not established whether {c['condition']})")
+                continue
         m = meas.get(c.get("metric")) or {}
         v, st = m.get("value"), m.get("state")
         if v is None or st not in ("evidenced", "calculated") or c.get("target") is None:
@@ -214,16 +228,18 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
             continue
         cmp = c.get("compare") or ">="
         ok = COMPARE.get(cmp, COMPARE[">="])(v, c["target"])
-        (passed if ok else failed).append(c.get("metric"))
+        if not ok:
+            failed.append(c.get("metric"))
     if unknown:
-        why.append("not measured, not evidenced or target unknown: " + ", ".join(map(str, unknown)))
+        why.append("not measured, not evidenced or target unknown: "
+                   + ", ".join(dict.fromkeys(map(str, unknown))))
     if failed:
-        why.append("below target: " + ", ".join(map(str, failed)))
+        why.append("target not met: " + ", ".join(dict.fromkeys(map(str, failed))))
     envelope = observed.get("envelope")
     if topo is True and envelope and not (general or unsafe or unknown or failed):
         return STATES[6], why
     if failed:
-        return (STATES[5] if passed or topo is True else STATES[7]), why
+        return STATES[7], why
     if topo is None:
         return STATES[8], why
     if topo is False:

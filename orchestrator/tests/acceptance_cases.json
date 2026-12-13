@@ -1,0 +1,806 @@
+{
+ "source": "graph export at revision 2639 with the closeout corrections applied (ops/graph/2026-12-13-closeout); rules, levels and sets copied, not computed",
+ "maps": {
+  "CM-FOOD": {
+   "levels": {
+    "baseline": {
+     "rule": {
+      "all": [
+       "env-soil-weather-monitoring",
+       "soil-rotation-planning",
+       "food-sowing-transplanting",
+       "food-soil-preparation",
+       "food-field-crops-soil-fertility",
+       "food-pest-weed-management",
+       "food-harvest-cleaning",
+       {
+        "if": {
+         "condition": "stored food does not cover winter fruit and vegetable needs",
+         "then": "winter-protected-cultivation"
+        }
+       },
+       "food-planning-distribution"
+      ]
+     },
+     "level": {
+      "outcome": "A healthy diet available year-round.",
+      "demand": "Every person in the household.",
+      "conditions": "All year, including winter: fresh food from cover and field, the rest from store (CM-PRESERVE) or purchase.",
+      "capacity": [
+       {
+        "metric": "fruit and vegetables per person per day",
+        "target": 400.0,
+        "unit": "g",
+        "compare": ">=",
+        "state": "evidenced"
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "energy from total fat",
+        "target": 30.0,
+        "unit": "%",
+        "compare": "<=",
+        "state": "evidenced"
+       },
+       {
+        "metric": "energy from free sugars",
+        "target": 10.0,
+        "unit": "%",
+        "compare": "<",
+        "state": "evidenced"
+       },
+       {
+        "metric": "salt per person per day",
+        "target": 5.0,
+        "unit": "g",
+        "compare": "<",
+        "state": "evidenced"
+       },
+       {
+        "metric": "share of the basket local production supplies, by month",
+        "unit": "%",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "reliability": [],
+      "safety": "As minimum.",
+      "verification": "A year of household records of food from local production, store and purchase against the WHO targets.",
+      "evidence": "Basket plan and a year of household records.",
+      "unknowns": [
+       "What local production can supply in each month",
+       "Field and garden yields in a cold climate"
+      ]
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": []
+  },
+  "CM-COMMS": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "comms-public-warning",
+       "comms-emergency-calling"
+      ]
+     },
+     "level": {
+      "outcome": "Anyone at the property can reach emergency services and receives public warnings.",
+      "demand": "Every person at the property, including visitors.",
+      "conditions": "At any time, including power and network outages, in the house and the work areas where people spend time.",
+      "capacity": [
+       {
+        "metric": "time the emergency call path and warning reception run on backup energy",
+        "unit": "h",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "an emergency call can be placed from the house and each work area",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "assumed"
+       },
+       {
+        "metric": "national public warnings are received at the property",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "assumed"
+       },
+       {
+        "metric": "mobile signal level for dependable calls indoors",
+        "unit": "dBm",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "reliability": [],
+      "safety": "Emergency access is verified by safe non-emergency methods, never by calling the emergency number to test.",
+      "verification": "Coverage walk with the operator's test methods; warning reception confirmed at the property; outage test on backup energy.",
+      "evidence": "Coverage walk record, warning reception log, outage test record.",
+      "unknowns": [
+       "Signal level and backup endurance targets"
+      ]
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "comms-public-warning",
+       "comms-emergency-calling",
+       "comms-internet-backhaul",
+       "comms-site-network",
+       "comms-offline-knowledge",
+       "comms-offgrid-messaging",
+       {
+        "if": {
+         "condition": "readings from sensors elsewhere on the property must reach the household",
+         "then": "comms-sensor-network"
+        }
+       },
+       "comms-resilience-check"
+      ]
+     },
+     "level": {
+      "outcome": "Redundant and off-grid: two independent internet paths, messaging with neighbours without public networks, and sensor readings from across the property where needed.",
+      "demand": "The household and its neighbours.",
+      "conditions": "All year, including the loss of one internet path or of the mobile network.",
+      "capacity": [
+       {
+        "metric": "independent internet paths",
+        "target": 2.0,
+        "unit": "paths",
+        "compare": ">=",
+        "state": "assumed"
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "each path fails over to the other",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "assumed"
+       },
+       {
+        "metric": "off-grid messaging reach to neighbours",
+        "unit": "km",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "reliability": [],
+      "safety": "As minimum; radio use within licence-free rules where applied.",
+      "verification": "Failover test of each path; off-grid messaging reach test.",
+      "evidence": "Failover and reach test records.",
+      "unknowns": [
+       "What reach off-grid messaging needs"
+      ]
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "comms-emergency-calling"
+   ]
+  },
+  "CM-WATER": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "water-acquisition",
+       "water-source-protection",
+       {
+        "if": {
+         "condition": "the source does not deliver water by gravity",
+         "then": "water-lifting"
+        }
+       },
+       "water-distribution",
+       "safe-water-storage",
+       "water-quality-testing"
+      ]
+     },
+     "level": {
+      "outcome": "Enough water for drinking, cooking and personal hygiene during an emergency, safe at the point of delivery.",
+      "demand": "Every person in the households served, in an emergency only.",
+      "conditions": "A supply failure or emergency, in any season including freezing weather.",
+      "capacity": [
+       {
+        "metric": "water per person per day",
+        "target": 15.0,
+        "unit": "l",
+        "compare": ">=",
+        "state": "evidenced"
+       },
+       {
+        "metric": "distance from any household to the water point",
+        "target": 500.0,
+        "unit": "m",
+        "compare": "<=",
+        "state": "evidenced"
+       },
+       {
+        "metric": "queuing time at the water point",
+        "target": 30.0,
+        "unit": "min",
+        "compare": "<",
+        "state": "evidenced"
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "thermotolerant coliforms at the point of delivery (unchlorinated)",
+        "target": 10.0,
+        "unit": "CFU/100 ml",
+        "compare": "<",
+        "state": "evidenced",
+        "condition": "the supply is not chlorinated"
+       },
+       {
+        "metric": "free residual chlorine at the point of delivery (chlorinated)",
+        "target": 0.2,
+        "unit": "mg/l",
+        "compare": ">=",
+        "state": "evidenced",
+        "condition": "the supply is chlorinated"
+       },
+       {
+        "metric": "free residual chlorine at the point of delivery (chlorinated)",
+        "target": 0.5,
+        "unit": "mg/l",
+        "compare": "<=",
+        "state": "evidenced",
+        "condition": "the supply is chlorinated"
+       },
+       {
+        "metric": "turbidity at the point of delivery",
+        "target": 5.0,
+        "unit": "NTU",
+        "compare": "<",
+        "state": "evidenced"
+       },
+       {
+        "metric": "storage is clean and covered",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "evidenced"
+       }
+      ],
+      "reliability": [],
+      "safety": "Emergency thresholds are not routine potable requirements. Disinfectants are used to the product's instructions; no doses are given here.",
+      "verification": "Volume metered over a week; distance and queuing observed; point-of-delivery tests for faecal indicators, free residual chlorine and turbidity.",
+      "evidence": "Meter log, observations and dated test results with the method used.",
+      "unknowns": [
+       "How many days of emergency reserve a household should hold"
+      ]
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "water-acquisition",
+       "water-source-protection",
+       {
+        "if": {
+         "condition": "the source does not deliver water by gravity",
+         "then": "water-lifting"
+        }
+       },
+       "water-distribution",
+       "safe-water-storage",
+       "water-quality-testing",
+       "water-treatment-selection",
+       "water-operation-maintenance",
+       {
+        "if": {
+         "then": {
+          "any": [
+           "water-household-treatment",
+           "water-community-treatment"
+          ]
+         },
+         "condition": "the source test finds a hazard that source protection does not control"
+        }
+       }
+      ]
+     },
+     "level": {
+      "outcome": "Safe drinking water from a protected source, stored safely, available all year.",
+      "demand": "Drinking, cooking and personal hygiene for every person in the household.",
+      "conditions": "All year, including freezing winters and dry periods; the household's own or a shared source.",
+      "capacity": [
+       {
+        "metric": "water per person per day for routine use",
+        "unit": "l",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       },
+       {
+        "metric": "safe storage per household",
+        "unit": "l",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       },
+       {
+        "metric": "treatment capacity where treatment is needed",
+        "unit": "l/day",
+        "compare": ">=",
+        "state": "unknown",
+        "condition": "the source test finds a hazard that source protection does not control",
+        "target": null
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "E. coli or thermotolerant coliforms in any 100 ml sample at the point of use",
+        "target": 0.0,
+        "unit": "per 100 ml",
+        "compare": "=",
+        "state": "evidenced"
+       },
+       {
+        "metric": "chemical contaminants the source test finds",
+        "compare": "<=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "reliability": [],
+      "safety": "National drinking-water requirements apply. A microbial indicator or turbidity result is not proof that chemical contaminants are absent. Treatment is matched to the hazards the source test finds.",
+      "verification": "Source testing and point-of-use testing through the seasons, by an accredited laboratory.",
+      "evidence": "Laboratory results for source and point of use, sanitary inspection record, storage and maintenance log.",
+      "unknowns": [
+       "Which hazards the source has, and so whether treatment is needed",
+       "Routine volume per person and storage per household"
+      ]
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "water-acquisition",
+       "water-source-protection",
+       {
+        "if": {
+         "condition": "the source does not deliver water by gravity",
+         "then": "water-lifting"
+        }
+       },
+       "water-distribution",
+       "safe-water-storage",
+       "water-quality-testing",
+       "water-treatment-selection",
+       "water-operation-maintenance",
+       "water-system-monitoring",
+       {
+        "if": {
+         "then": {
+          "any": [
+           "water-household-treatment",
+           "water-community-treatment"
+          ]
+         },
+         "condition": "the source test finds a hazard that source protection does not control"
+        }
+       }
+      ]
+     },
+     "level": {
+      "outcome": "Safe water on or near the premises, continuously available, with less labour, energy and cost.",
+      "demand": "Every person in the household.",
+      "conditions": "All year, including freezing winters.",
+      "capacity": [
+       {
+        "metric": "labour per day to supply the household",
+        "unit": "min",
+        "compare": "<=",
+        "state": "unknown",
+        "target": null
+       },
+       {
+        "metric": "energy per cubic metre delivered",
+        "unit": "kWh/m³",
+        "compare": "<=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "E. coli or thermotolerant coliforms in any 100 ml sample at the point of use",
+        "target": 0.0,
+        "unit": "per 100 ml",
+        "compare": "=",
+        "state": "evidenced"
+       },
+       {
+        "metric": "cost per cubic metre delivered",
+        "unit": "EUR/m³",
+        "compare": "<=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "reliability": [
+       {
+        "metric": "supply availability over a year",
+        "unit": "%",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       },
+       {
+        "metric": "time to restore supply after a failure",
+        "unit": "h",
+        "compare": "<=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "safety": "As baseline.",
+      "verification": "Measured availability, energy, labour and cost over a year from the monitoring record.",
+      "evidence": "A year of monitoring records with test results.",
+      "unknowns": [
+       "What availability and restore time count as continuous"
+      ]
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "water-community-treatment",
+    "water-disinfection",
+    "water-filtration",
+    "water-household-treatment",
+    "water-operation-maintenance",
+    "water-source-protection",
+    "water-treatment-selection"
+   ]
+  },
+  "CM-SANITATION": {
+   "levels": {
+    "baseline": {
+     "rule": {
+      "all": [
+       "san-sanitation-safety-planning",
+       "san-toilet-containment",
+       "san-handwashing",
+       "san-operation-maintenance",
+       {
+        "per": {
+         "set": "waste-streams",
+         "each": {
+          "all": [
+           "san-stream-separation",
+           {
+            "any": [
+             "san-emptying-conveyance",
+             "san-excreta-treatment",
+             "san-lawful-disposal",
+             "san-nutrient-recovery"
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ]
+     },
+     "level": {
+      "outcome": "Every selected waste stream managed through approved containment, treatment or authorised removal; drinking water protected; maintenance demonstrated.",
+      "demand": "Each waste stream the household produces.",
+      "conditions": "All year, including frost and high groundwater.",
+      "capacity": [
+       {
+        "metric": "volume by stream",
+        "unit": "l/day",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "safely managed as defined by JMP SDG 6.2.1",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "evidenced"
+       },
+       {
+        "metric": "treatment performance for faeces and sludge",
+        "compare": ">=",
+        "state": "unknown",
+        "condition": "faeces or sludge are treated on site",
+        "target": null
+       }
+      ],
+      "reliability": [],
+      "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+      "verification": "Sanitation safety plan, site-specific approval and operational checks; records of collection, treatment and disposal through a winter.",
+      "evidence": "Safety plan, approval, collection and disposal records.",
+      "unknowns": [
+       "Treatment performance and testing required",
+       "Cold-climate options"
+      ]
+     }
+    }
+   },
+   "sets": {
+    "waste-streams": [
+     "faeces and urine",
+     "greywater",
+     "animal manure",
+     "clean organic waste"
+    ]
+   },
+   "covers": {
+    "san-stream-separation": {
+     "waste-streams": [
+      "faeces and urine",
+      "greywater",
+      "animal manure",
+      "clean organic waste"
+     ]
+    },
+    "san-emptying-conveyance": {
+     "waste-streams": [
+      "faeces and urine",
+      "greywater"
+     ]
+    },
+    "san-excreta-treatment": {
+     "waste-streams": [
+      "faeces and urine"
+     ]
+    },
+    "san-lawful-disposal": {
+     "waste-streams": [
+      "faeces and urine",
+      "greywater",
+      "animal manure",
+      "clean organic waste"
+     ]
+    },
+    "san-nutrient-recovery": {
+     "waste-streams": [
+      "animal manure",
+      "clean organic waste"
+     ]
+    }
+   },
+   "safety_critical": [
+    "san-emptying-conveyance",
+    "san-excreta-treatment",
+    "san-lawful-disposal",
+    "san-nutrient-recovery",
+    "san-operation-maintenance",
+    "san-sanitation-safety-planning",
+    "san-stream-separation"
+   ]
+  },
+  "CM-PRESERVE": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "store-storage-planning",
+       "food-harvest-cleaning",
+       {
+        "per": {
+         "set": "food-basket",
+         "each": {
+          "any": [
+           "store-hermetic-dry-storage",
+           "store-root-cellar",
+           "off-grid-cold-storage",
+           "store-drying",
+           "store-fermentation-canning",
+           "store-thermal-preservation"
+          ]
+         }
+        }
+       },
+       "store-packaging-traceability",
+       "store-cold-chain-monitoring"
+      ]
+     },
+     "level": {
+      "outcome": "A safe, commodity-appropriate storage route for selected staple and perishable foods; unsafe batches identified and discarded.",
+      "demand": "The foods the household selects.",
+      "conditions": "The storage period of each selected food.",
+      "capacity": [
+       {
+        "metric": "usable kg-months stored",
+        "unit": "kg-months",
+        "compare": ">=",
+        "state": "unknown",
+        "target": null
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "refrigerated food temperature",
+        "target": 4.0,
+        "unit": "°C",
+        "compare": "<=",
+        "state": "evidenced",
+        "condition": "chilled storage is used"
+       },
+       {
+        "metric": "frozen food temperature",
+        "target": -18.0,
+        "unit": "°C",
+        "compare": "<=",
+        "state": "evidenced",
+        "condition": "frozen storage is used"
+       },
+       {
+        "metric": "low-acid foods canned only by tested pressure-canning procedures",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "evidenced",
+        "condition": "low-acid foods are canned"
+       }
+      ],
+      "reliability": [],
+      "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+      "verification": "Product, conditions, batch, validated procedure where needed, inspection and discard rules recorded.",
+      "evidence": "Batch and storage records.",
+      "unknowns": [
+       "Which foods the household stores"
+      ]
+     }
+    }
+   },
+   "sets": {
+    "food-basket": [
+     "grains and pulses",
+     "roots and tubers",
+     "cabbages and hardy vegetables",
+     "apples and pears",
+     "berries and soft fruit",
+     "leafy and tender vegetables",
+     "meat and fish",
+     "milk and dairy",
+     "eggs"
+    ]
+   },
+   "covers": {
+    "store-hermetic-dry-storage": {
+     "food-basket": [
+      "grains and pulses"
+     ]
+    },
+    "store-root-cellar": {
+     "food-basket": [
+      "roots and tubers",
+      "cabbages and hardy vegetables",
+      "apples and pears"
+     ]
+    },
+    "off-grid-cold-storage": {
+     "food-basket": [
+      "berries and soft fruit",
+      "leafy and tender vegetables",
+      "meat and fish",
+      "milk and dairy",
+      "eggs"
+     ]
+    },
+    "store-drying": {
+     "food-basket": [
+      "grains and pulses",
+      "apples and pears",
+      "berries and soft fruit"
+     ]
+    },
+    "store-fermentation-canning": {
+     "food-basket": [
+      "cabbages and hardy vegetables"
+     ]
+    },
+    "store-thermal-preservation": {
+     "food-basket": [
+      "apples and pears",
+      "berries and soft fruit",
+      "leafy and tender vegetables",
+      "meat and fish"
+     ]
+    }
+   },
+   "safety_critical": [
+    "store-cold-chain-monitoring",
+    "store-drying",
+    "store-fermentation-canning",
+    "store-thermal-preservation"
+   ]
+  },
+  "CM-GOVERNANCE": {
+   "levels": {
+    "baseline": {
+     "rule": {
+      "all": [
+       "gov-purpose-scope",
+       "gov-ownership-legal",
+       "gov-membership-rights",
+       "gov-roles-authority",
+       "gov-finance-controls",
+       "gov-risk-accountability",
+       "gov-disputes-protection",
+       "gov-review-reporting",
+       "gov-succession-closure"
+      ]
+     },
+     "level": {
+      "outcome": "A suitable legal or operating structure, transparent decisions and accounts, controlled commitments, a complaint process and risk management are working.",
+      "demand": "The group's decisions, money and commitments.",
+      "conditions": "Regular operation.",
+      "capacity": [
+       {
+        "metric": "a suitable legal or operating structure in place",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "assumed"
+       }
+      ],
+      "criteria": [
+       {
+        "metric": "decisions recorded with documented authority",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "assumed"
+       },
+       {
+        "metric": "interval between account reconciliations",
+        "unit": "days",
+        "compare": "<=",
+        "state": "unknown",
+        "target": null
+       },
+       {
+        "metric": "a complaint process in use",
+        "target": 1.0,
+        "unit": "pass",
+        "compare": "=",
+        "state": "assumed"
+       }
+      ],
+      "reliability": [],
+      "safety": "Not legal advice: legal, tax, liability and insurance advice from competent advisers; confidential member finances and personal data stay private.",
+      "verification": "Decisions and transactions sampled; records reconciled; legal and insurance obligations and members' access to information verified.",
+      "evidence": "Sampled decisions, reconciled accounts, obligations record.",
+      "unknowns": [
+       "Controls proportionate to the group"
+      ]
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": []
+  }
+ }
+}

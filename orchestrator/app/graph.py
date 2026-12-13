@@ -342,6 +342,8 @@ class ValueIn(_Clipped):
     locator: str = Field(default="", max_length=300)
     research: str = Field(default="", max_length=120)
     note: str = Field(default="", max_length=400)
+    #: The situation the value applies in ('' = always), as an IF condition.
+    condition: str = Field(default="", max_length=300)
 
     @field_validator("compare")
     @classmethod
@@ -1258,9 +1260,16 @@ def decide(cur, kind: str, item_id: int, item: GraphDecision) -> tuple[int, dict
 
 def _maturity(row: dict, supported: int | None) -> dict[str, Any]:
     """Claimed and supported evidence maturity; the level is what
-    independent sourced evidence supports, E0 without any."""
-    return {"claimed": show_range(row["claimed_maturity_min"], row["claimed_maturity_max"], "E"),
+    independent sourced evidence supports, E0 without any. A claim is kept
+    as provenance and marked unverified where no assessment supports it, or
+    as exceeding its support; only the level counts anywhere."""
+    high = row["claimed_maturity_max"]
+    state = ("unverified" if supported is None
+             else "claim exceeds support" if high is not None and high > supported
+             else "supported")
+    return {"claimed": show_range(row["claimed_maturity_min"], high, "E"),
             "supported": None if supported is None else f"E{supported}",
+            "state": state,
             "level": supported or 0,
             "meaning": MATURITY[supported or 0]}
 
