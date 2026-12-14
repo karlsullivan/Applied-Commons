@@ -147,6 +147,25 @@ UPDATE capability_links l SET status = 'rejected', revision = nextval('graph_rev
 FROM need_categories c
 WHERE c.id = l.category_id AND c.track = 'retired' AND l.status <> 'rejected';
 
+-- The library's reconciled links to a retired category go the same way.
+UPDATE library_links l SET target_id = m.new,
+    note = btrim(COALESCE(l.note, '') || ' Moved from ' || o.name || ' by the taxonomy migration of 2026-12-14.')
+FROM tax_move m JOIN need_categories o ON o.id = m.old
+WHERE l.target_type = 'category' AND l.target_id = m.old AND l.status <> 'rejected'
+  AND NOT EXISTS (SELECT 1 FROM library_links d WHERE d.record_id = l.record_id
+                  AND d.target_type = 'category' AND d.target_id = m.new);
+UPDATE library_links l SET target_id = c.id,
+    note = btrim(COALESCE(l.note, '') || ' Moved from ' || o.name || ' by the taxonomy migration of 2026-12-14.')
+FROM need_categories o, need_categories c
+WHERE l.target_type = 'category' AND l.target_id = o.id AND l.status <> 'rejected'
+  AND o.name = 'Cold chain and storage' AND c.name = 'Food and nutrition'
+  AND NOT EXISTS (SELECT 1 FROM library_links d WHERE d.record_id = l.record_id
+                  AND d.target_type = 'category' AND d.target_id = c.id);
+UPDATE library_links l SET status = 'rejected', decided_by = 'taxonomy migration 2026-12-14',
+    decided_at = NOW(), note = btrim(COALESCE(l.note, '') || ' Duplicate after the taxonomy migration of 2026-12-14.')
+FROM need_categories c
+WHERE l.target_type = 'category' AND c.id = l.target_id AND c.track = 'retired' AND l.status <> 'rejected';
+
 -- Map text: category names in also_serves, by their new names; the
 -- cross-cutting continuity requirement is no longer listed as a need.
 CREATE TEMP TABLE tax_names (old TEXT PRIMARY KEY, new TEXT);
