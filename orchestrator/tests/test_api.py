@@ -2466,6 +2466,79 @@ def test_approval_follows_the_graph_and_needs_independent_checks(client):
                        ).status_code == 404
 
 
+def test_a_design_names_the_technology_it_realises(client):
+    """Capability -> technology -> engineering project (semantic
+    consolidation 2026-12-14): one level only, and approval stays per record."""
+    post_graph(client, turning_update())
+    result = post_graph(client, {
+        "origin": "maintainer", "proposed_by": "maintainer",
+        "implementations": [
+            {"code": "manual-turning", "capability": "precision-turning",
+             "name": "Manual turning on a lathe", "pathway": "practice"},
+            {"code": "open-lathe", "capability": "precision-turning", "name": "Open lathe design",
+             "pathway": "fabricate", "technology": "manual-turning"},
+            {"code": "chained", "capability": "precision-turning", "name": "Chained design",
+             "technology": "open-lathe"},
+            {"code": "itself", "capability": "precision-turning", "name": "Itself",
+             "technology": "itself"},
+            {"code": "nowhere", "capability": "precision-turning", "name": "Nowhere",
+             "technology": "no-such-technology"}]})
+    assert len(result["skipped"]) == 3, result["skipped"]
+
+    def technologies():
+        out = client.get("/graph/export?candidates=true").json()["implementations"]
+        return {i["code"]: i["technology"] for i in out}
+
+    assert technologies() == {"gingery-lathe": None, "hand-pump-afridev": None,
+                              "manual-turning": None, "open-lathe": "manual-turning",
+                              "chained": None, "itself": None, "nowhere": None}
+    # The cast lathe is another realisation of the same technology.
+    lathe = turning_update()["implementations"][0]
+    post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
+                        "implementations": [{**lathe, "technology": "manual-turning"}]})
+    # A technology with realisations does not become one itself.
+    result = post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
+                                 "implementations": [{
+                                     "code": "manual-turning", "capability": "precision-turning",
+                                     "name": "Manual turning on a lathe", "pathway": "practice",
+                                     "technology": "hand-pump-afridev"}]})
+    assert "stays a technology" in result["skipped"][0]
+    assert technologies()["manual-turning"] is None
+    assert technologies()["gingery-lathe"] == "manual-turning"
+    turning = graph_id("capabilities", "precision-turning")
+    detail = client.get(f"/graph/capabilities/{turning}").json()
+    assert {i["code"]: i["technology"] for i in detail["implementations"]}["open-lathe"] \
+        == "manual-turning"
+    # Approving the capability and the technology leaves the design a candidate.
+    assert approve(client, "capabilities", turning).status_code == 200
+    assert approve(client, "implementations",
+                   graph_id("implementations", "manual-turning")).status_code == 200
+    assert sql("SELECT status FROM implementations WHERE code = 'open-lathe'") == [("candidate",)]
+    # The export carries each decision, so a later one can carry it forward.
+    out = client.get("/graph/export?candidates=true").json()
+    assert {c["code"]: c["decided_by"] for c in out["capabilities"]}["precision-turning"] \
+        == "maintainer"
+    assert {i["code"]: i["decided_at"] is not None
+            for i in out["implementations"]}["manual-turning"]
+    # A capability retired into another stays listed, with where it went.
+    client.post(f"/graph/capabilities/{graph_id('capabilities', 'metal-casting')}/decision",
+                json={"decision": "rejected", "decided_by": "maintainer",
+                      "note": "Superseded: a technology of precision-turning."})
+    client.post(f"/graph/capabilities/{graph_id('capabilities', 'pumping')}/decision",
+                json={"decision": "rejected", "decided_by": "maintainer", "note": "Wrong."})
+    out = client.get("/graph/export?candidates=true").json()
+    assert [(r["code"], r["decision_note"]) for r in out["retired"]] == [
+        ("metal-casting", "Superseded: a technology of precision-turning.")]
+    # A rejected technology is not linked again.
+    client.post(f"/graph/implementations/{graph_id('implementations', 'chained')}/decision",
+                json={"decision": "rejected", "decided_by": "maintainer"})
+    result = post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
+                                 "implementations": [{
+                                     "code": "itself", "capability": "precision-turning",
+                                     "name": "Itself", "technology": "chained"}]})
+    assert len(result["skipped"]) == 1 and technologies()["itself"] is None
+
+
 def test_a_need_shows_its_capabilities_and_gaps_by_bootstrap_level(client):
     post_graph(client, turning_update())
     need = graph_id("needs", "safe-drinking-water")

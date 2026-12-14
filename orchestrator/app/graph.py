@@ -788,6 +788,9 @@ class ImplementationIn(_Clipped):
     role: str = "candidate_implementation"
     project_id: int | None = None
     module: str | None = None
+    #: The technology this realises (migration 030): the code of an
+    #: implementation that names no technology itself.
+    technology: str | None = None
     bootstrap_level: Any = None
     evidence_maturity: Any = None
     validation: dict[str, Answer] = Field(default_factory=dict)
@@ -802,6 +805,11 @@ class ImplementationIn(_Clipped):
     @classmethod
     def _code(cls, value):
         return _code(value)
+
+    @field_validator("technology", mode="before")
+    @classmethod
+    def _technology(cls, value):
+        return _code(value) if value else None
 
     @field_validator("pathway")
     @classmethod
@@ -1092,6 +1100,21 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         module = up.lookup("modules", "code", i.module) if i.module else None
         if i.module and module is None:
             up.skip(f"implementation {i.code}: no module {i.module!r}, kept without it")
+        technology = up.lookup("implementations", "code", i.technology) if i.technology else None
+        if i.technology and (technology is None or technology["status"] == "rejected"
+                             or technology["technology_id"] is not None
+                             or i.technology == i.code):
+            up.skip(f"implementation {i.code}: {i.technology!r} is not a usable technology "
+                    "(missing, rejected, itself a realisation, or the record itself), kept "
+                    "without it")
+            technology = None
+        if technology is not None:
+            up.cur.execute("SELECT count(*) AS n FROM implementations i JOIN implementations t "
+                           "ON t.id = i.technology_id WHERE t.code = %s", (i.code,))
+            if up.cur.fetchone()["n"]:
+                up.skip(f"implementation {i.code}: other records realise it, so it stays a "
+                        f"technology; {i.technology!r} not set")
+                technology = None
         validation = {}
         for key, answer in i.validation.items():
             state, source_id = up.evidence(answer.state, answer.source,
@@ -1104,6 +1127,7 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             "capability_id": capability["id"], "name": i.name, "description": i.description,
             "pathway": i.pathway, "role": i.role, "project_id": project_id,
             "module_id": module["id"] if module else None,
+            "technology_id": technology["id"] if technology else None,
             "bootstrap_min": boot[0], "bootstrap_max": boot[1],
             "claimed_maturity_min": claimed[0], "claimed_maturity_max": claimed[1],
             "validation": Jsonb(validation), "comparison": Jsonb(i.comparison),
@@ -1314,6 +1338,18 @@ def _assessments(cur, subject_type: str, subject_id: int) -> list[dict]:
     return rows
 
 
+def _technologies(cur, rows: list[dict]) -> list[dict]:
+    """Give each implementation row the code of the technology it realises."""
+    ids = sorted({r["technology_id"] for r in rows if r.get("technology_id")})
+    codes = {}
+    if ids:
+        cur.execute("SELECT id, code FROM implementations WHERE id = ANY(%s)", (ids,))
+        codes = {r["id"]: r["code"] for r in cur.fetchall()}
+    for r in rows:
+        r["technology"] = codes.get(r.get("technology_id"))
+    return rows
+
+
 def _implementation(row: dict, supported: dict[int, int]) -> dict[str, Any]:
     return {
         "id": row["id"], "code": row["code"], "name": row["name"], "status": row["status"],
@@ -1322,13 +1358,22 @@ def _implementation(row: dict, supported: dict[int, int]) -> dict[str, Any]:
         "bootstrap_min": row["bootstrap_min"], "bootstrap_max": row["bootstrap_max"],
         "evidence_maturity": _maturity(row, supported.get(row["id"])),
         "project_id": row["project_id"], "module_id": row["module_id"],
+        "technology_id": row.get("technology_id"), "technology": row.get("technology"),
         "licence_class": row["licence_class"], "safety_critical": row["safety_critical"],
         "validation": {k: row["validation"].get(k, {"answer": "", "state": "UNKNOWN"})
                        for k in VALIDATION},
         "comparison": row["comparison"], "requires": row["requires"],
         "external_dependencies": row["external_dependencies"],
         "failure_modes": row["failure_modes"], "revision": row["revision"],
+        **_decision(row),
     }
+
+
+def _decision(row: dict) -> dict[str, Any]:
+    """The last decision on a record, so a later one can carry it forward
+    (approval history, semantic consolidation 2026-12-14)."""
+    return {k: row.get(k) for k in ("decided_by", "decided_at", "decision_note",
+                                    "independent_check")}
 
 
 def _capability(row: dict) -> dict[str, Any]:
@@ -1338,6 +1383,7 @@ def _capability(row: dict) -> dict[str, Any]:
                                "confidence", "uncertainties", "safety_critical", "revision")}
     out["bootstrap"] = show_range(row["bootstrap_min"], row["bootstrap_max"], "B")
     out["routes"] = row.get("routes") or []
+    out.update(_decision(row))
     return out
 
 
@@ -1397,7 +1443,7 @@ def need_detail(cur, need_id: int, max_bootstrap: int | None = None) -> dict | N
     cap_ids = sorted({l["capability_id"] for l in links})
     cur.execute("SELECT * FROM implementations WHERE capability_id = ANY(%s) "
                 "AND status <> 'rejected' ORDER BY capability_id, code", (cap_ids,))
-    impls = cur.fetchall()
+    impls = _technologies(cur, cur.fetchall())
     supported = _supported(cur, [i["id"] for i in impls])
     capabilities, gaps = [], []
     for link in links:
@@ -1449,7 +1495,7 @@ def capability_detail(cur, capability_id: int) -> dict | None:
         return None
     cur.execute("SELECT * FROM implementations WHERE capability_id = %s ORDER BY code",
                 (capability_id,))
-    impls = cur.fetchall()
+    impls = _technologies(cur, cur.fetchall())
     supported = _supported(cur, [i["id"] for i in impls])
     implementations = []
     for i in impls:
@@ -1487,7 +1533,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
     need_ids = [n["id"] for n in needs]
     cur.execute("SELECT * FROM implementations WHERE status = ANY(%s) AND capability_id = ANY(%s) "
                 "ORDER BY code", (list(wanted), cap_ids))
-    impls = cur.fetchall()
+    impls = _technologies(cur, cur.fetchall())
     supported = _supported(cur, [i["id"] for i in impls])
     links = [l for l in _links(cur, "l.status = 'active' AND l.capability_id = ANY(%s)",
                                (cap_ids,))
@@ -1547,6 +1593,11 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
     for a in assessments:
         a["subject"] = codes[a.pop("subject_type")].get(a.pop("subject_id"))
     cap_code = codes["capability"]
+    # Capabilities retired into others (semantic consolidation 2026-12-14):
+    # their addresses stay, saying where the content went.
+    cur.execute("SELECT code, name, decided_at, decision_note FROM capabilities "
+                "WHERE status = 'rejected' AND decision_note LIKE 'Superseded%%' ORDER BY code")
+    retired = cur.fetchall()
     return {
         "format": "applied-commons capability graph 1",
         "graph_revision": seq["last_value"] if seq["is_called"] else 0,
@@ -1561,6 +1612,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                                         "baseline_threshold", "improved_threshold",
                                         "improvements", "baseline_status", "baseline_note",
                                         "status", "map")},
+                   **_decision(n),
                    "category_id": n["category_id"],
                    # Acceptance state of each level as the records stand: with no
                    # observation records yet, incomplete or defined (acceptance.py).
@@ -1569,6 +1621,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                   for n in needs],
         "capabilities": [_capability(c) for c in caps],
         "pending": pending,
+        "retired": retired,
         "problems": problems,
         "links": [{k: l[k] for k in ("capability", "category", "need", "relevance", "note",
                                      "state", "source", "locator")} for l in links],
@@ -1704,7 +1757,9 @@ def _review_record(cur, kind: str, row: dict) -> dict[str, Any]:
     supported = _supported(cur, [row["id"]])
     cur.execute("SELECT code, name, description FROM capabilities WHERE id = %s",
                 (row["capability_id"],))
-    return {**_implementation(row, supported), "capability": cur.fetchone()}
+    capability = cur.fetchone()
+    _technologies(cur, [row])
+    return {**_implementation(row, supported), "capability": capability}
 
 
 def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
