@@ -9,6 +9,7 @@ the activity needs them.
         --candidates  the three candidate maps (no approval affected)
         --all         also the approved maps: reopened, corrected and approved
                       again only on the maintainer's approval of the review
+        --approved-maps  the approved maps only (the candidate maps were done first)
     acceptance_plain.py --review API FILE      before and after, as Markdown
     acceptance_plain.py --rollback OUT/ API"""
 import copy
@@ -357,6 +358,8 @@ def main(argv):
         return review(argv[2].rstrip("/"), argv[3])
     api, out = argv[1].rstrip("/"), argv[2]
     keys = list(EDITS) if "--all" in argv else list(CANDIDATES)
+    if "--approved-maps" in argv:
+        keys = [k for k in EDITS if k not in CANDIDATES]
     os.makedirs(out, exist_ok=True)
     g = call(api, "GET", "/graph/export?candidates=true")
     json.dump(g, open(os.path.join(out, "pre.json"), "w"))

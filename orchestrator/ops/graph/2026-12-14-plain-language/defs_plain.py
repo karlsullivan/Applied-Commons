@@ -195,6 +195,44 @@ SPLIT_LINKS = [
      f"Separated from food-processing-milling-pressing {DAY}; needed where animals are milked."),
 ]
 
+# Candidates on the candidate maps (built 2026-12-14), made consistent with their
+# outcome-based acceptance before their independent review.
+MAPCAPS = {
+    "air-quality-assessment": (None,
+        "Smoke and carbon monoxide from cooking and heating, fine particles, damp and mould, radon "
+        "and fumes from indoor work traced to their sources and measured where it matters: "
+        "low-cost monitors for fine particles, carbon dioxide and humidity, and a long-term radon test.",
+        None),
+    "air-respiratory-protection": (None,
+        "Respiratory protective equipment chosen for the hazard (wood and mineral dust, smoke, "
+        "welding fume, mould spores, chemical vapour), fitted and fit-checked, worn for the task and "
+        "replaced as the maker advises; used where source control and ventilation do not remove the "
+        "hazard, never instead of them.",
+        None),
+    "health-primary-care-access": (None,
+        "Every household member registered with a primary care provider, such as a family doctor "
+        "or health centre, and able to reach it in every season: appointments, a telephone advice "
+        "line, remote consultation where offered. Long-term conditions, medicines and allergies "
+        "noted at home for anyone who has them.",
+        None),
+    "safety-fire-response": (None,
+        "Extinguishers and a fire blanket suited to the fires the home can have, kept by the "
+        "kitchen, heater and workshop and serviced; two ways out of sleeping areas that everyone "
+        "knows, a meeting point outside, and the rescue service called early.",
+        None),
+    "safety-home-hazard-control": (None,
+        "Falls, burns and scalds, poisoning, drowning, electrical and tool injuries prevented in "
+        "the home, yard and working areas: medicines, chemicals and fuels in their original "
+        "containers out of children's reach, stairs and icy paths made safe, hot surfaces guarded, "
+        "water made safe for small children, tools guarded and stored.",
+        None),
+    "food-basket-planning": (None,
+        "What the household eats over the year compared with its energy and nutrient needs, using "
+        "food composition tables, and with what is grown, stored and bought, so shortfalls show "
+        "before they matter.",
+        None),
+}
+
 # Approved and gated records: plain names and definitions, held for the maintainer's review.
 PLAIN = {
     "gov-purpose-scope": (None, "Purpose, members, beneficiaries and limits agreed by those taking part.", None),
@@ -312,7 +350,7 @@ def main(argv):
         return review(argv[2].rstrip("/"), argv[3])
     api, out = argv[1].rstrip("/"), argv[2]
     cand = "--candidates" in argv
-    table = TRIM if cand else PLAIN
+    table = TRIM if cand else MAPCAPS if "--mapcaps" in argv else PLAIN
     os.makedirs(out, exist_ok=True)
     g = call(api, "GET", "/graph/export?candidates=true")
     json.dump(g, open(os.path.join(out, "pre.json"), "w"))
@@ -397,7 +435,7 @@ def rollback(out, api):
     caps = {c["code"]: c for c in g["capabilities"]}
     now = {c["code"]: c for c in call(api, "GET", "/graph/export?candidates=true")["capabilities"]}
     ids = {c["code"]: c["id"] for c in call(api, "GET", "/graph/capabilities")}
-    codes = [k for k in list(TRIM) + list(PLAIN)
+    codes = [k for k in list(TRIM) + list(PLAIN) + list(MAPCAPS)
              if k in caps and any(now[k].get(f) != caps[k].get(f) for f in ("name", "description", "purpose"))]
     for k in codes:
         if now[k]["status"] == "approved":
