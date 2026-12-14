@@ -681,8 +681,12 @@ def _paused_job_types() -> frozenset:
     env = os.environ.get("PAUSED_JOB_TYPES")
     if env is not None:
         return frozenset(t.strip() for t in env.split(",") if t.strip())
+    # Broad catalogue expansion is suspended during consolidation (directive
+    # 2026-12-14, section 8): need briefs, discovery, assessment and audits.
     return frozenset({modular.MODULES, research.BUILD_PACK, research.PROGRESS,
-                      graph.REVIEW, modular.ROADMAP, modular.STANDARDS, modular.REVIEW})
+                      graph.REVIEW, modular.ROADMAP, modular.STANDARDS, modular.REVIEW,
+                      research.NEED_BRIEF, research.DISCOVERY, research.ASSESSMENT,
+                      audit.AUDIT})
 
 
 #: A failed job of these types is queued once more for a second round of
@@ -900,6 +904,17 @@ def _admit(cur) -> list:
     slots = research.max_active_projects() - cur.fetchone()["n"]
     if slots <= 0:
         return []
+    # Research addresses an existing capability requirement (semantic
+    # consolidation 2026-12-14, directive section 6): a candidate is admitted
+    # only when it realises a capability on an approved map.
+    on_map = ("""
+          AND EXISTS (
+              SELECT 1 FROM implementations i
+              JOIN capabilities cap ON cap.id = i.capability_id AND cap.status <> 'rejected'
+              JOIN needs n ON n.status = 'approved' AND n.map->'nodes'
+                   @> jsonb_build_array(jsonb_build_object('capability', cap.code))
+              WHERE i.project_id = p.id AND i.status <> 'rejected')"""
+              if research.admission_needs_map() else "")
     cur.execute(
         """
         SELECT DISTINCT ON (p.id) p.id, p.name, p.source_uris, a.composite,
@@ -907,7 +922,7 @@ def _admit(cur) -> list:
                (SELECT count(*) FROM evidence e WHERE e.project_id = p.id) AS evidence_rows
         FROM projects p JOIN assessments a ON a.project_id = p.id
         LEFT JOIN need_categories c ON c.id = p.category_id
-        WHERE p.status = 'candidate'
+        WHERE p.status = 'candidate'""" + on_map + """
         ORDER BY p.id, a.created_at DESC
         """
     )
@@ -2115,10 +2130,31 @@ def _with_libraries(cur, job: dict) -> dict:
     return cur.fetchone()
 
 
+#: Jobs whose workers research or propose records; they get the entity
+#: definitions at claim (semantic consolidation 2026-12-14, section 6).
+ENTITY_JOBS = frozenset({research.DISCOVERY, research.ASSESSMENT, research.LITERATURE,
+                         research.REVIEW, research.RELATIONS, research.PROGRESS,
+                         library.RESEARCH, graph.REVIEW})
+
+
+def _with_entities(cur, job: dict) -> dict:
+    """A research job's instructions with the entity definitions (added once,
+    so jobs queued before them get them too)."""
+    payload = job.get("input") or {}
+    text = payload.get("instructions")
+    if (job["job_type"] not in ENTITY_JOBS or not isinstance(text, str)
+            or research.ENTITIES in text):
+        return job
+    payload = dict(payload, instructions=text.rstrip() + " " + research.ENTITIES)
+    cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",
+                (Jsonb(payload), job["id"]))
+    return cur.fetchone()
+
+
 def _refresh_on_claim(cur, job: dict) -> dict:
     """The job with its standards (and, for modules, the existing modules
     and the waiting, rejected and superseded standards) as they are now."""
-    job = _with_libraries(cur, job)
+    job = _with_entities(cur, _with_libraries(cur, job))
     if job["job_type"] in research.KNOWING and job.get("project_id"):
         payload = research.with_knowledge(
             job["job_type"], job["input"] or {},

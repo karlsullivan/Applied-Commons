@@ -1026,8 +1026,24 @@ def store_research(cur, task_key: str, result: ResearchResult, assessor: str,
         (task_key, job_id, assessor[:200], result.summary, result.recommendation,
          Jsonb(result.remaining_gaps)))
     research_id = cur.fetchone()["id"]
-    stored = 0
+    stored, refused = 0, []
+    # A claim that a record matches a retired capability, or a technology or
+    # design as if it were a capability, is misclassified and not stored
+    # (semantic consolidation 2026-12-14, section 6).
+    cur.execute("SELECT code, status FROM capabilities")
+    caps = {r["code"]: r["status"] for r in cur.fetchall()}
+    cur.execute("SELECT code FROM implementations")
+    impls = {r["code"] for r in cur.fetchall()}
     for f in result.claims:
+        target = f.value.strip() if isinstance(f.value, str) else ""
+        if f.attribute in ("matches", "overlaps", "extends") and target:
+            if caps.get(target) == "rejected":
+                refused.append(f"{f.attribute} {target}: a retired capability")
+                continue
+            if target in impls and target not in caps:
+                refused.append(f"{f.attribute} {target}: a technology or design, "
+                               "not a capability")
+                continue
         key = f.record or (f"{origin}:{task['subject']}" if task["subject"] else None)
         record = _record(cur, key) if key and ":" in key else None
         cur.execute(
@@ -1037,7 +1053,7 @@ def store_research(cur, task_key: str, result: ResearchResult, assessor: str,
              f.state, f.source_uri, f.locator, f.excerpt, f.note))
         stored += 1
     return {"research_id": research_id, "findings": stored,
-            "recommendation": result.recommendation}
+            "recommendation": result.recommendation, **({"refused": refused} if refused else {})}
 
 
 def audit_summary(cur) -> Json | None:

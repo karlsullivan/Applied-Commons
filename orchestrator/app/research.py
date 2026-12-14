@@ -952,6 +952,31 @@ QUESTION_TRIAGE = ("answered", "duplicate", "dropped", "open")
 FINDING_REVISIONS = ("superseded", "disputed")
 #: Job types that receive what Applied Commons already knows when claimed
 #: (maintainer decision 2026-12-12: research builds on earlier research).
+#: How Applied Commons classifies knowledge (semantic consolidation
+#: 2026-12-14, section 6), added at claim to every job that researches or
+#: proposes records.
+ENTITIES = (
+    "How Applied Commons classifies knowledge: a need is an underlying human "
+    "requirement; a capability map combines the capabilities one outcome "
+    "requires; a capability is a function, named without a technology (for "
+    "example 'Lift water from a well'); a technology is a technical method that "
+    "provides a capability (a hand pump); an engineering project is a specific "
+    "design that realises a technology. Equipment, materials, processes, "
+    "standards and sources support these, and technical domains only classify "
+    "them. Enrich an existing record before proposing a new one, and name the "
+    "existing record a finding belongs to. Never propose a capability that names "
+    "a technology, a duplicate of an existing record, or a project only to fill "
+    "a category. Buying, sharing, restoring or contracting an existing solution "
+    "is a valid answer and needs no new engineering project.")
+
+
+def admission_needs_map() -> bool:
+    """Admit only a project that realises a capability on an approved map
+    (semantic consolidation 2026-12-14, directive section 6: research
+    addresses an existing capability requirement). ADMIT_OFF_MAP=1 lifts it."""
+    return os.environ.get("ADMIT_OFF_MAP", "").strip().lower() not in ("1", "true", "yes")
+
+
 KNOWING = (LITERATURE, ASSESSMENT, REVIEW)
 
 _KNOWN = (

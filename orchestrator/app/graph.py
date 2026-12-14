@@ -905,8 +905,11 @@ class GraphDecision(BaseModel):
 class _Update:
     """Code-to-id lookups and the outcome counts for one update."""
 
-    def __init__(self, cur, update_id: int, proposed_by: str):
+    def __init__(self, cur, update_id: int, proposed_by: str, agent: bool = False):
         self.cur, self.id, self.by = cur, update_id, proposed_by
+        #: An update from anyone but the maintainer is checked for misclassified
+        #: records (semantic consolidation 2026-12-14, section 6).
+        self.agent = agent
         self.counts: dict[str, int] = {}
         self.skipped: list[str] = []
         self._ids: dict[tuple[str, str], dict | None] = {}
@@ -1007,6 +1010,43 @@ def _range_value(attribute: str, value: Any) -> Any:
     return value
 
 
+def _plain(text: Any) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
+
+
+def _misfiled_capability(cur, code: str, name: str) -> str | None:
+    """Why an agent's capability is refused: it is a technology or design
+    Applied Commons already holds, or the same function as a live capability
+    (semantic consolidation 2026-12-14). None when it may be stored."""
+    plain = _plain(name)
+    cur.execute("SELECT code, name FROM implementations")
+    for r in cur.fetchall():
+        if r["code"] == code or (plain and _plain(r["name"]) == plain):
+            return (f"is the technology or design {r['code']}; propose it as an "
+                    "implementation of the capability it provides")
+    cur.execute("SELECT code, name FROM capabilities WHERE code <> %s AND status <> 'rejected'",
+                (code,))
+    for r in cur.fetchall():
+        if plain and _plain(r["name"]) == plain:
+            return f"is the capability {r['code']} again; enrich that record instead"
+    return None
+
+
+def _misfiled_implementation(cur, code: str, name: str, capability_id: int) -> str | None:
+    """Why an agent's implementation is refused: its code is a live
+    capability's, or it repeats an implementation of the same capability."""
+    cur.execute("SELECT 1 FROM capabilities WHERE code = %s AND status <> 'rejected'", (code,))
+    if cur.fetchone():
+        return "is a capability's code; an implementation needs a code of its own"
+    plain = _plain(name)
+    cur.execute("SELECT code, name FROM implementations WHERE capability_id = %s AND code <> %s "
+                "AND status <> 'rejected'", (capability_id, code))
+    for r in cur.fetchall():
+        if plain and _plain(r["name"]) == plain:
+            return f"is the implementation {r['code']} again; enrich that record instead"
+    return None
+
+
 def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
     if item.job_id is not None:
         cur.execute("SELECT 1 FROM jobs WHERE id = %s", (item.job_id,))
@@ -1017,7 +1057,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         "VALUES (%s, %s, %s, %s, %s, %s) RETURNING id",
         (item.origin, item.proposed_by, item.job_id, item.agent_run, item.summary,
          Jsonb(item.model_dump(mode="json"))))
-    up = _Update(cur, cur.fetchone()["id"], item.proposed_by)
+    up = _Update(cur, cur.fetchone()["id"], item.proposed_by,
+                 agent=item.origin != "maintainer")
 
     for s in item.sources:
         row = s.row()
@@ -1035,6 +1076,10 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         _upsert_node(up, "needs", n.code, {"category_id": category["id"], **n.fields()})
 
     for c in item.capabilities:
+        clash = _misfiled_capability(cur, c.code, c.name) if up.agent else None
+        if clash:
+            up.skip(f"capability {c.code}: {clash}")
+            continue
         _upsert_node(up, "capabilities", c.code, c.fields())
 
     for link in item.links:
@@ -1044,6 +1089,9 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         what = f"link {link.capability} -> {link.need or link.category}"
         if capability is None:
             up.skip(f"{what}: no capability {link.capability!r}")
+            continue
+        if up.agent and capability["status"] == "rejected":
+            up.skip(f"{what}: capability {link.capability} is retired")
             continue
         if link.need and need is None:
             up.skip(f"{what}: no need {link.need!r}")
@@ -1070,6 +1118,9 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         if capability is None or required is None:
             up.skip(f"{what}: unknown capability")
             continue
+        if up.agent and "rejected" in (capability["status"], required["status"]):
+            up.skip(f"{what}: a retired capability")
+            continue
         if capability["id"] == required["id"]:
             up.skip(f"{what}: a capability cannot require itself")
             continue
@@ -1092,6 +1143,11 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         capability = up.lookup("capabilities", "code", i.capability)
         if capability is None or capability["status"] == "rejected":
             up.skip(f"implementation {i.code}: no usable capability {i.capability!r}")
+            continue
+        clash = (_misfiled_implementation(cur, i.code, i.name, capability["id"])
+                 if up.agent else None)
+        if clash:
+            up.skip(f"implementation {i.code}: {clash}")
             continue
         project_id = i.project_id
         if project_id is not None and up.lookup("projects", "id", project_id) is None:
@@ -1142,6 +1198,9 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         subject = up.lookup(tables[a.subject_type], "code", a.subject)
         if subject is None:
             up.skip(f"{what}: no such {a.subject_type}")
+            continue
+        if up.agent and subject.get("status") == "rejected":
+            up.skip(f"{what}: a rejected or retired record")
             continue
         value = _range_value(a.attribute, a.value)
         if value is None:

@@ -28,6 +28,7 @@ def client():
     os.environ["DATABASE_URL"] = DB_URL
     os.environ.pop("JOB_TYPE_OWNERS", None)
     os.environ["PAUSED_JOB_TYPES"] = ""  # the Rev 2 pause has its own tests
+    os.environ["ADMIT_OFF_MAP"] = "1"  # admission's map requirement has its own test
     with psycopg.connect(DB_URL) as conn:
         conn.execute((ROOT / "database" / "schema.sql").read_text())
         for migration in sorted((ROOT / "database" / "migrations").glob("*.sql")):
@@ -3195,7 +3196,9 @@ def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
     monkeypatch.delenv("PAUSED_JOB_TYPES")
     assert set(discover(client)["paused"]) == {
         "module-synthesis", "build-pack", "need-progress", "graph-review",
-        "roadmap-revision", "standards-synthesis", "standards-review"}
+        "roadmap-revision", "standards-synthesis", "standards-review",
+        # broad catalogue expansion, suspended during consolidation (2026-12-14)
+        "need-brief", "candidate-discovery", "candidate-assessment", "catalogue-audit"}
     with psycopg.connect(DB_URL) as conn, conn.cursor() as cur:
         assert main._enqueue(cur, unit_key="p:1", job_type="build-pack",
                              priority=0.5, payload={}) is None
@@ -3815,3 +3818,109 @@ def test_route_parameters_and_dependency_phases(client):
     bad = turning_update(dependencies=[
         {"capability": "pumping", "requires": "metal-casting", "phase": "sometimes"}])
     assert client.post("/graph/updates", json=bad).status_code == 422
+
+
+
+# ---------------------------------------------------------------------------
+# Semantic consolidation 2026-12-14, section 6: agent admission and output
+# ---------------------------------------------------------------------------
+
+
+def test_admission_needs_a_capability_on_an_approved_map(client, monkeypatch):
+    monkeypatch.delenv("ADMIT_OFF_MAP")
+    seed_briefs()
+    discover(client, limit=1)
+    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
+    discover(client)
+    run_job(client, "candidate-assessment", strong_assessment())
+    assert discover(client)["admitted"] == []  # strong, but on no map
+    [(pid,)] = sql("SELECT id FROM projects")
+    update = turning_update()
+    update["implementations"][1]["project_id"] = pid  # it realises pumping
+    post_graph(client, update)
+    assert discover(client)["admitted"] == []  # pumping is on no approved map yet
+    sql("UPDATE needs SET status = 'approved', map = %s WHERE code = 'safe-drinking-water'",
+        json.dumps({"key": "CM-T", "nodes": [{"key": "T1", "capability": "pumping"}]}))
+    [admitted] = discover(client)["admitted"]
+    assert admitted["project_id"] == pid
+
+
+def test_misclassified_agent_records_are_refused(client):
+    post_graph(client, turning_update())
+    sql("UPDATE capabilities SET status = 'rejected', decision_note = 'Superseded 2026-12-14' "
+        "WHERE code = 'metal-casting'")
+    agent = {"origin": "applied-commons", "proposed_by": "ac-research worker (test)",
+             "summary": "classification"}
+    r = post_graph(client, {**agent, "capabilities": [
+        {"code": "afridev", "name": "Afridev hand pump"},    # a technology already held
+        {"code": "water-pumping", "name": "Pumping water"},  # the same function again
+        {"code": "gingery-lathe", "name": "Turn metal"},      # a design's code
+        {"code": "deburring", "name": "Deburr cut metal"}],   # well formed
+        "links": [{"capability": "metal-casting", "category": "Energy"}],
+        "dependencies": [{"capability": "precision-turning", "requires": "metal-casting"}],
+        "implementations": [
+            {"code": "pumping", "capability": "pumping", "name": "Pump", "pathway": "purchase"},
+            {"code": "afridev-2", "capability": "pumping", "name": "Afridev Hand-Pump",
+             "pathway": "purchase"},
+            {"code": "india-mark-ii", "capability": "pumping", "name": "India Mark II",
+             "pathway": "purchase"}],
+        "assessments": [{"subject_type": "capability", "subject": "metal-casting",
+                         "attribute": "bootstrap_level", "value": "B2", "state": "INFERRED"}]})
+    why = " | ".join(r["skipped"])
+    assert "capability afridev: is the technology or design hand-pump-afridev" in why
+    assert "capability water-pumping: is the capability pumping again" in why
+    assert "capability gingery-lathe: is the technology or design gingery-lathe" in why
+    assert "capability metal-casting is retired" in why
+    assert "dependency precision-turning -> metal-casting: a retired capability" in why
+    assert "implementation pumping: is a capability's code" in why
+    assert "implementation afridev-2: is the implementation hand-pump-afridev again" in why
+    assert "a rejected or retired record" in why
+    assert len(r["skipped"]) == 8
+    assert r["counts"].get("capabilities_created") == 1  # deburring
+    assert r["counts"].get("implementations_created") == 1  # india-mark-ii
+    # The maintainer's own updates are not second-guessed.
+    mine = post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
+                               "capabilities": [{"code": "afridev", "name": "Afridev hand pump"}]})
+    assert mine["skipped"] == [] and mine["counts"].get("capabilities_created") == 1
+
+
+def test_research_jobs_carry_the_entity_definitions_at_claim(client):
+    import research
+    pid = project(client)
+    lit, build = job(client, "literature-collection", pid), job(client, "build-pack", pid)
+    sql("UPDATE jobs SET input = '{\"instructions\": \"Research it.\"}'")
+    got = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    assert got["id"] == lit
+    assert got["input"]["instructions"].count(research.ENTITIES) == 1
+    assert "named without a technology" in research.ENTITIES
+    got = claim(client, APOLLO, ["build-pack"]).json()["job"]
+    assert got["id"] == build and research.ENTITIES not in got["input"]["instructions"]
+
+
+def test_a_reconciliation_naming_a_retired_capability_or_a_technology_is_refused(client):
+    client.post("/library/import", json=lib_package())
+    post_graph(client, turning_update())
+    sql("UPDATE capabilities SET status = 'rejected' WHERE code = 'metal-casting'")
+    r = client.post("/library/research", json={
+        "task_key": "reconcile:CAP15", "assessor": "ac-research worker (test)", "summary": "s",
+        "claims": [{"attribute": "matches", "value": "metal-casting", "state": "INFERRED"},
+                   {"attribute": "overlaps", "value": "gingery-lathe", "state": "INFERRED"},
+                   {"attribute": "matches", "value": "pumping", "state": "INFERRED"}]})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["findings"] == 1 and body["refused"] == [
+        "matches metal-casting: a retired capability",
+        "overlaps gingery-lathe: a technology or design, not a capability"]
+    assert sql("SELECT attribute, value FROM library_findings") == [("matches", "pumping")]
+
+
+def test_approval_does_not_propagate_through_the_hierarchy(client):
+    post_graph(client, turning_update())
+    sql("UPDATE needs SET map = %s WHERE code = 'safe-drinking-water'",
+        json.dumps({"key": "CM-T", "nodes": [{"key": "T1", "capability": "pumping"}]}))
+    assert approve(client, "needs", graph_id("needs", "safe-drinking-water")).status_code == 200
+    assert sql("SELECT status FROM capabilities WHERE code = 'pumping'") == [("candidate",)]
+    assert approve(client, "capabilities", graph_id("capabilities", "pumping")).status_code == 200
+    assert sql("SELECT status FROM implementations WHERE code = 'hand-pump-afridev'") == [
+        ("candidate",)]
+    assert sql("SELECT status FROM needs") == [("approved",)]
