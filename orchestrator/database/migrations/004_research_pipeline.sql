@@ -8,7 +8,10 @@ CREATE TABLE IF NOT EXISTS need_categories (
     scope TEXT NOT NULL
 );
 
-INSERT INTO need_categories (layer, name, scope) VALUES
+-- Seeds only a database the taxonomy migration (031) has not reached:
+-- deploys re-run every migration.
+INSERT INTO need_categories (layer, name, scope)
+SELECT * FROM (VALUES
     (1, 'Air and breathing', 'Breathable air, ventilation and protection from harmful airborne exposure.'),
     (1, 'Water', 'Sufficient, suitable water; collection, treatment, storage and delivery.'),
     (1, 'Food and nutrition', 'Food availability, nutritional adequacy, production, preparation and preservation.'),
@@ -29,6 +32,8 @@ INSERT INTO need_categories (layer, name, scope) VALUES
     (4, 'Autonomy and productive capability', 'Making meaningful choices, contributing through useful work and exercising control over daily life.'),
     (5, 'Creativity and discovery', 'Creative expression, scientific enquiry, exploration and developing personal potential.'),
     (5, 'Meaning and purposeful contribution', 'Personal growth, purposeful activity and contributing to something people value.')
+) AS v(layer, name, scope)
+WHERE NOT EXISTS (SELECT 1 FROM need_categories WHERE name = 'Healthy living environment')
 ON CONFLICT (name) DO NOTHING;
 
 ALTER TABLE projects

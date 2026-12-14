@@ -394,20 +394,21 @@ def _host(url: Any) -> str:
 
 #: Code hosts where the host alone says nothing; the owner/repo path must agree.
 CODE_HOSTS = {"github.com", "gitlab.com", "codeberg.org"}
-#: Proposed capability domains and the AC need or enabler categories they
-#: plausibly serve (editorial: candidates for review, never links).
+#: Proposed capability domains and the AC need categories or technical
+#: domains they plausibly serve (editorial: candidates for review, never links).
 DOMAIN_CATEGORIES = {
     "food": ["Food and nutrition"], "water": ["Water"],
     "sanitation": ["Sanitation and hygiene"], "energy": ["Energy"],
     "shelter": ["Shelter and thermal comfort"], "transport": ["Transport and logistics"],
     "textiles": ["Clothing and bodily protection"],
-    "digital": ["Computing and open data", "Communications and information",
-                "Instrumentation and control"],
-    "knowledge": ["Skills and know-how", "Learning, competence and achievement"],
+    "digital": ["Information, computing and communications",
+                "Measurement, instrumentation and control"],
+    "knowledge": ["Learning and competence"],
     "health": ["Physical and mental health", "Sanitation and hygiene"],
-    "environment": ["Environment and climate", "Materials and circularity"],
-    "workshop": ["Fabrication and tools"], "materials": ["Materials and circularity"],
-    "production": ["Fabrication and tools", "Autonomy and productive capability"],
+    "environment": ["Healthy living environment", "Materials and resource processing"],
+    "workshop": ["Manufacturing and fabrication"],
+    "materials": ["Materials and resource processing"],
+    "production": ["Manufacturing and fabrication", "Autonomy and self-determination"],
 }
 
 
@@ -494,7 +495,7 @@ def _canonical(cur) -> tuple[list[Json], list[Json], list[Json], list[Json]]:
         WHERE c.status <> 'rejected' GROUP BY c.id
         """)
     capabilities = cur.fetchall()
-    cur.execute("SELECT id, name FROM need_categories")
+    cur.execute("SELECT id, name FROM need_categories WHERE track <> 'retired'")
     categories = cur.fetchall()
     cur.execute("SELECT id, uri FROM graph_sources")
     return projects, capabilities, categories, cur.fetchall()
@@ -967,7 +968,7 @@ def research_input(cur, task: Json) -> Json:
             """)
         context["ac_capabilities"] = cur.fetchall()
         cur.execute("SELECT name, layer, COALESCE(track, 'need') AS track FROM need_categories "
-                    "ORDER BY layer NULLS LAST, name")
+                    "WHERE track <> 'retired' ORDER BY layer NULLS LAST, name")
         context["ac_categories"] = cur.fetchall()
     if task["kind"] == "capability-gap":
         detail = task.get("detail") or {}
@@ -1160,7 +1161,7 @@ def backlog_designs_without_project(cur) -> list[Json]:
         categories = [c for row in cur.fetchall() for c in DOMAIN_CATEGORIES.get(row["domain"], [])]
         out.append({
             "record_id": r["id"], "design": r["record_id"], "name": r["name"],
-            "categories": categories or ["Fabrication and tools"], "source_uris": urls,
+            "categories": categories or ["Manufacturing and fabrication"], "source_uris": urls,
             "summary": (f"{r['name']}: a design in the production library's audit backlog "
                         f"({audit.get('record_id') or audit.get('audit_id')}, "
                         f"{audit.get('workstream')}). {audit.get('acceptance_task')}"),

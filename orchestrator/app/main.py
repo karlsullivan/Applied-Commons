@@ -753,19 +753,22 @@ def _unit_exists(cur, unit_key) -> bool:
 
 
 def _focus_categories(cur) -> list:
-    """The focus-layer need categories, then the enablers (section 2a)."""
+    """The focus-layer need categories. Technical domains never generate
+    research (taxonomy directive 2026-12-14, section 3)."""
     cur.execute(
         "SELECT id, layer, name, scope, track FROM need_categories "
-        "WHERE layer = ANY(%s) OR track = %s ORDER BY layer NULLS LAST, id",
-        (list(research.DISCOVERY_LAYERS), research.ENABLER),
+        "WHERE track = 'need' AND layer = ANY(%s) ORDER BY layer, id",
+        (list(research.DISCOVERY_LAYERS),),
     )
     return cur.fetchall()
 
 
 def _need_layers(cur) -> dict[str, int]:
-    """Focus-layer need category name -> layer: what an enabler can serve."""
+    """Focus-layer need category name -> layer: what a technical-domain
+    project can serve."""
     cur.execute(
-        "SELECT name, layer FROM need_categories WHERE layer = ANY(%s) ORDER BY layer, id",
+        "SELECT name, layer FROM need_categories WHERE track = 'need' AND layer = ANY(%s) "
+        "ORDER BY layer, id",
         (list(research.DISCOVERY_LAYERS),),
     )
     return {r["name"]: r["layer"] for r in cur.fetchall()}
@@ -852,9 +855,7 @@ def _discover_candidates(cur, budget: int) -> list:
         known = _known_names(cur, category["id"])
         payload = {"category_id": category["id"],
                    **research.discovery_input(category, known, brief)}
-        priority = (research.ENABLER_DISCOVERY_PRIORITY
-                    if category["track"] == research.ENABLER
-                    else research.LAYER_SCORE[category["layer"]] * 0.6)
+        priority = research.LAYER_SCORE[category["layer"]] * 0.6
         job = _enqueue(cur, unit_key=key, job_type=research.DISCOVERY,
                        priority=priority, payload=payload)
         if job:
@@ -883,10 +884,10 @@ def _assess_candidates(cur, budget: int) -> list:
         if _unit_exists(cur, key):
             continue
         project["brief"] = _latest_brief(cur, project["category_id"])
-        if project["track"] == research.ENABLER:
+        if project["track"] == research.DOMAIN:
             options = options if options is not None else list(_need_layers(cur))
             project["serves_options"] = options
-            priority = research.ENABLER_ASSESSMENT_PRIORITY
+            priority = research.DOMAIN_ASSESSMENT_PRIORITY
         else:
             priority = research.LAYER_SCORE[project["layer"]] * 0.7
         job = _enqueue(cur, unit_key=key, job_type=research.ASSESSMENT,
@@ -919,12 +920,17 @@ def _admit(cur) -> list:
         """
         SELECT DISTINCT ON (p.id) p.id, p.name, p.source_uris, a.composite,
                a.scores, a.requirements, a.rationale, c.track, c.name AS category,
-               (SELECT count(*) FROM evidence e WHERE e.project_id = p.id) AS evidence_rows
+               (SELECT count(*) FROM evidence e WHERE e.project_id = p.id) AS evidence_rows,
+               EXISTS (SELECT 1 FROM need_categories sc WHERE sc.name = ANY(%s)
+                       AND (sc.id = p.category_id OR EXISTS (
+                           SELECT 1 FROM project_categories spc WHERE spc.project_id = p.id
+                           AND spc.category_id = sc.id AND spc.reason = %s))) AS software
         FROM projects p JOIN assessments a ON a.project_id = p.id
         LEFT JOIN need_categories c ON c.id = p.category_id
         WHERE p.status = 'candidate'""" + on_map + """
         ORDER BY p.id, a.created_at DESC
-        """
+        """,
+        (list(research.SOFTWARE_CATEGORIES), research.FORMER_PRIMARY),
     )
     eligible = [
         row for row in cur.fetchall()
@@ -933,10 +939,10 @@ def _admit(cur) -> list:
         and research.admission_case_made(row["requirements"])
         and len(row["source_uris"]) + row["evidence_rows"] >= research.ADMIT_MIN_SOURCES
     ]
-    # Enablers get a slight attention bump in the order (section 2a);
-    # the all-software categories go behind instead (section 4m).
+    # Standalone software goes behind (section 4m); technical domains get
+    # no bump (taxonomy directive 2026-12-14).
     eligible.sort(key=lambda r: (
-        -(r["composite"] + research.admission_attention(r["track"], r["category"])),
+        -(r["composite"] + research.admission_attention(r["software"])),
         r["id"]))
     admitted = []
     for row in eligible[:slots]:
@@ -1363,7 +1369,7 @@ def _relate_projects(cur, month: str | None = None) -> list:
     rows = sorted(cur.fetchall(), key=lambda r: -(r["score"] or 0))
     projects = [{"code": r["code"], "name": r["name"], "category": r["category"],
                  "track": r["track"], "summary": _clip(r["summary"], 240),
-                 **({"serves": r["serves"]} if r["track"] == research.ENABLER else {})}
+                 **({"serves": r["serves"]} if r["track"] == research.DOMAIN else {})}
                 for r in rows[:research.RELATIONS_MAX_PROJECTS]]
     cur.execute("SELECT pa.code AS a, pb.code AS b, r.kind FROM project_relations r "
                 "JOIN projects pa ON pa.id = r.a JOIN projects pb ON pb.id = r.b "
@@ -1440,7 +1446,7 @@ def categories():
             cur.execute(
                 """
                 SELECT c.id, c.layer, c.name, c.scope, COALESCE(c.track, 'need') AS track,
-                       COALESCE(c.layer = ANY(%s) OR c.track = %s, FALSE) AS focus,
+                       COALESCE(c.track = 'need' AND c.layer = ANY(%s), FALSE) AS focus,
                        b.brief, b.created_at AS brief_at, c.solved_at, c.solved_note,
                        g.requirements AS progress, g.summary AS progress_summary,
                        g.created_at AS progress_at
@@ -1451,9 +1457,10 @@ def categories():
                 LEFT JOIN LATERAL (
                     SELECT requirements, summary, created_at FROM need_progress
                     WHERE category_id = c.id ORDER BY created_at DESC, id DESC LIMIT 1) g ON TRUE
-                ORDER BY (COALESCE(c.track, 'need') = %s), c.layer NULLS LAST, c.name
+                WHERE COALESCE(c.track, 'need') <> 'retired'
+                ORDER BY (COALESCE(c.track, 'need') <> 'need'), c.layer NULLS LAST, c.name
                 """,
-                (list(research.DISCOVERY_LAYERS), research.ENABLER, research.ENABLER),
+                (list(research.DISCOVERY_LAYERS),),
             )
             rows = cur.fetchall()
     for row in rows:
@@ -1526,8 +1533,8 @@ def discover_focus(category_id: int, item: FocusedDiscovery):
 
 
 def _progress_facts(cur, category) -> tuple[list, list, list]:
-    """What could meet a need: its screened projects and the enablers
-    serving it, the modules of its domain, and the systems using them."""
+    """What could meet a need: its screened projects and the technical-domain
+    projects serving it, the modules of its domain, and the systems using them."""
     cur.execute(
         f"""
         SELECT p.id, p.code, p.name, p.status, {_STAGE_SQL} AS stage, p.summary,
@@ -1779,7 +1786,7 @@ def _projects_digest(cur, category_id=None, limit=120, detail=False) -> list[dic
                 "summary": _clip(r["summary"], 600 if detail else 300),
                 "climates": r["climates"], "licence": r["licence"],
                 "licence_class": r["licence_class"]}
-        if r["track"] == research.ENABLER:
+        if r["track"] == research.DOMAIN:
             item["serves"] = r["serves"]
         if detail:
             cur.execute("SELECT finding FROM findings WHERE project_id = %s "
@@ -2461,7 +2468,7 @@ def catalogue():
                        (SELECT COALESCE(jsonb_agg(c2.name ORDER BY c2.layer NULLS LAST, c2.name),
                                         '[]'::jsonb)
                         FROM project_categories pc JOIN need_categories c2 ON c2.id = pc.category_id
-                        WHERE pc.project_id = p.id) AS also_in,
+                        WHERE pc.project_id = p.id AND c2.track <> 'retired') AS also_in,
                        (SELECT COALESCE(jsonb_agg(jsonb_build_object(
                                    'id', m.id, 'code', m.code, 'name', m.name) ORDER BY m.id),
                                         '[]'::jsonb)
@@ -3250,16 +3257,17 @@ def _audit_catalogue(cur, month: str | None = None) -> list:
     cur.execute(
         """
         SELECT c.id, c.layer, c.name, COALESCE(c.track, 'need') AS track, c.solved_at,
-               COALESCE(c.layer = ANY(%s) OR c.track = %s, FALSE) AS focus,
+               COALESCE(c.track = 'need' AND c.layer = ANY(%s), FALSE) AS focus,
                b.brief, g.requirements AS progress
         FROM need_categories c
         LEFT JOIN LATERAL (SELECT brief FROM need_briefs WHERE category_id = c.id
                            ORDER BY created_at DESC, id DESC LIMIT 1) b ON TRUE
         LEFT JOIN LATERAL (SELECT requirements FROM need_progress WHERE category_id = c.id
                            ORDER BY created_at DESC, id DESC LIMIT 1) g ON TRUE
+        WHERE COALESCE(c.track, 'need') <> 'retired'
         ORDER BY c.layer NULLS LAST, c.name
         """,
-        (list(research.DISCOVERY_LAYERS), research.ENABLER),
+        (list(research.DISCOVERY_LAYERS),),
     )
     rows = cur.fetchall()
     cur.execute("SELECT category_id, status, count(*) AS n FROM projects "
@@ -3370,11 +3378,14 @@ def decide_gap(gap_id: int, item: Decision):
             cur.execute("UPDATE audit_gaps SET status = %s, decision_note = %s, "
                         "decided_at = NOW() WHERE id = %s",
                         (item.decision, item.note or None, gap_id))
-            job = None
+            job = category = None
             if item.decision == "approved" and gap["action"] == "discover" and gap["category_id"]:
+                # Discovery runs for a need category only, never a technical
+                # domain or a retired category (taxonomy directive 2026-12-14).
                 cur.execute("SELECT id, layer, name, scope, track FROM need_categories "
-                            "WHERE id = %s", (gap["category_id"],))
+                            "WHERE id = %s AND track = 'need'", (gap["category_id"],))
                 category = cur.fetchone()
+            if category is not None:
                 known = _known_names(cur, category["id"])
                 payload = {"category_id": category["id"],
                            **research.discovery_input(category, known,
@@ -3573,13 +3584,14 @@ class LibraryResearchIn(library.ResearchResult):
 def _library_backlog(cur) -> list:
     """Design-audit backlog designs enter the catalogue as maintainer
     priorities (maintainer decision 2026-10-25), linked to their design."""
-    cur.execute("SELECT id, name FROM need_categories")
+    cur.execute("SELECT id, name FROM need_categories WHERE track <> 'retired'")
     categories = {r["name"]: r["id"] for r in cur.fetchall()}
     cur.execute("SELECT name, layer FROM need_categories")
     layers = {r["name"]: r["layer"] for r in cur.fetchall()}
     added = []
     for d in library.backlog_designs_without_project(cur):
-        name = next((c for c in d["categories"] if c in categories), None)
+        name = next((c for c in map(research.current_category, d["categories"])
+                     if c in categories), None)
         if name is None:
             continue
         cid = categories[name]
@@ -3789,7 +3801,7 @@ class LibraryLinkIn(BaseModel):
 _LINK_TARGETS = {
     "project": "SELECT id FROM projects WHERE code = %s",
     "capability": "SELECT id FROM capabilities WHERE code = %s",
-    "category": "SELECT id FROM need_categories WHERE name = %s",
+    "category": "SELECT id FROM need_categories WHERE name = %s AND track <> 'retired'",
     "graph-source": "SELECT id FROM graph_sources WHERE key = %s",
     "module": "SELECT id FROM modules WHERE code = %s",
     "standard": "SELECT id FROM standards WHERE code = %s ORDER BY id DESC LIMIT 1",
@@ -3957,8 +3969,12 @@ def claim_job(item: JobClaim):
                                  THEN 1 ELSE 0 END
                         - CASE WHEN project_id IN (
                                        SELECT p.id FROM projects p
-                                       JOIN need_categories c ON c.id = p.category_id
-                                       WHERE c.name = ANY(%s) AND p.code <> ALL(%s))
+                                       JOIN need_categories c ON c.name = ANY(%s)
+                                       WHERE p.code <> ALL(%s) AND (c.id = p.category_id
+                                         OR EXISTS (SELECT 1 FROM project_categories pc
+                                                    WHERE pc.project_id = p.id
+                                                    AND pc.category_id = c.id
+                                                    AND pc.reason = %s)))
                                    OR input->>'category_id' IN (
                                        SELECT id::text FROM need_categories
                                        WHERE name = ANY(%s))
@@ -3988,6 +4004,7 @@ def claim_job(item: JobClaim):
                     AGING_MAX,
                     list(research.SOFTWARE_CATEGORIES),
                     list(research.KNOWLEDGE_PROJECTS),
+                    research.FORMER_PRIMARY,
                     list(research.SOFTWARE_CATEGORIES),
                     research.SOFTWARE_PENALTY,
                     item.worker,
@@ -4062,8 +4079,8 @@ def complete_job(job_id: int, item: JobComplete):
         with conn.cursor() as cur:
             cur.execute("SELECT job_type, input FROM jobs WHERE id = %s", (job_id,))
             row = cur.fetchone()
-            enabler = bool(row) and (row["input"] or {}).get("track") == research.ENABLER
-            need_layers = _need_layers(cur) if enabler else {}
+            domain = bool(row) and (row["input"] or {}).get("track") == research.DOMAIN
+            need_layers = _need_layers(cur) if domain else {}
     job_type = row["job_type"] if row else None
     section = (row["input"] or {}).get("section") if row else None
     try:
@@ -4106,12 +4123,14 @@ def complete_job(job_id: int, item: JobComplete):
         pack_review = (packs.PackReviewResult(**item.output)
                        if job_type == packs.REVIEW else None)
         if assessment is not None:
-            # Only an enabler lists the needs it serves (section 2a).
+            # Only a project filed under a technical domain lists the needs
+            # it serves; an old category name counts as its successor.
             assessment.serves = list(dict.fromkeys(
-                s for s in assessment.serves if s in need_layers)) if enabler else []
-            if enabler and not assessment.serves:
-                raise ValueError("an enabler's assessment must list the need "
-                                 "categories it serves, by name")
+                n for n in map(research.current_category, assessment.serves)
+                if n in need_layers)) if domain else []
+            if domain and not assessment.serves:
+                raise ValueError("a technical-domain project's assessment must list the "
+                                 "need categories it serves, by name")
     except (TypeError, ValueError, KeyError) as exc:
         raise HTTPException(
             status_code=422,
@@ -4311,8 +4330,8 @@ def _store_candidates(cur, job, discovery) -> dict:
 
 def _store_assessment(cur, job, assessment) -> dict:
     project_id = job["project_id"]
-    if assessment.serves:  # an enabler: it takes the layer of what it serves
-        layer = research.enabler_layer(assessment.serves, _need_layers(cur))
+    if assessment.serves:  # a domain project: it takes the layer of what it serves
+        layer = research.served_layer(assessment.serves, _need_layers(cur))
         cur.execute("UPDATE projects SET maslow_level = %s, serves = %s WHERE id = %s",
                     (layer, Jsonb(assessment.serves), project_id))
     else:

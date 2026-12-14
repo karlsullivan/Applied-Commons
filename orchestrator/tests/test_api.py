@@ -301,7 +301,7 @@ def test_status_endpoints_validate(client):
 # Autonomous research pipeline (rubric v1)
 # ---------------------------------------------------------------------------
 
-FOCUS_CATEGORIES = 26  # layers 1 and 2 of the needs taxonomy, plus 12 enablers
+FOCUS_CATEGORIES = 12  # layers 1 and 2 of the 18 needs; technical domains generate none
 
 
 def discover(client, limit=200):
@@ -365,7 +365,7 @@ def seed_briefs():
     from psycopg.types.json import Jsonb
 
     sql("INSERT INTO need_briefs (category_id, brief) "
-        "SELECT id, %s FROM need_categories WHERE layer <= 2 OR track = 'enabler'", Jsonb(BRIEF))
+        "SELECT id, %s FROM need_categories WHERE track = 'need' AND layer <= 2", Jsonb(BRIEF))
 
 
 def test_briefs_come_first_and_gate_discovery(client):
@@ -1023,7 +1023,7 @@ def test_build_instructions_cover_software_projects():
 
 
 # ---------------------------------------------------------------------------
-# Enablers (policy section 2a)
+# Taxonomy: 18 needs and six technical domains (directive 2026-12-14)
 # ---------------------------------------------------------------------------
 
 
@@ -1033,42 +1033,75 @@ def complete(client, job, output):
     return r
 
 
-def enabler_candidate(client, name="Solar Water Pump"):
-    """Discover one enabler candidate (enabler discovery queues first)."""
-    seed_briefs()
-    discover(client)
-    job = claim(client, APOLLO, ["candidate-discovery"]).json()["job"]
-    assert job["input"]["track"] == "enabler"
-    assert "essential human needs" in job["input"]["instructions"]
-    complete(client, job, candidates(name))
-    return job
+def domain_candidate(name="Solar Water Pump", category="Energy"):
+    """A candidate filed under a technical domain (no research generates one)."""
+    slug = research_slug(name)
+    [(pid,)] = sql("INSERT INTO projects (code, name, domain, summary, status, category_id, "
+                   "source_uris) VALUES (%s, %s, 'energy', %s, 'candidate', %s, %s) RETURNING id",
+                   slug, name, f"{name} is an open design.", category_id(category),
+                   json.dumps([f"https://example.org/{slug}"]))
+    return pid
 
 
-def test_enablers_are_screened_on_the_needs_they_serve(client):
+def test_the_taxonomy_has_18_needs_and_six_technical_domains(client):
+    assert dict(sql("SELECT track, count(*) FROM need_categories GROUP BY 1")) == {
+        "need": 18, "domain": 6, "retired": 8}
+    assert sorted(n for (n,) in sql("SELECT name FROM need_categories WHERE track = 'domain'")) == [
+        "Energy", "Information, computing and communications", "Manufacturing and fabrication",
+        "Materials and resource processing", "Measurement, instrumentation and control",
+        "Transport and logistics"]
+    assert sql("SELECT layer, name FROM need_categories WHERE track = 'need' AND layer = 2 "
+               "ORDER BY id") == [
+        (2, "Physical and mental health"), (2, "Personal safety and protection"),
+        (2, "Mobility and independence"), (2, "Economic and livelihood security"),
+        (2, "Healthy living environment")]
+    successors = dict(sql("SELECT c.name, s.name FROM need_categories c LEFT JOIN "
+                          "need_categories s ON s.id = c.successor_id WHERE c.track = 'retired'"))
+    assert successors["Reproductive and early-life needs"] == "Physical and mental health"
+    assert successors["Computing and open data"] == "Information, computing and communications"
+    assert successors["Cold chain and storage"] is None
+    assert successors["Continuity of essential services"] is None
+
+
+def test_technical_domains_generate_no_research(client):
+    from psycopg.types.json import Jsonb
+
+    # Every category briefed, technical domains and retired ones included.
+    sql("INSERT INTO need_briefs (category_id, brief) SELECT id, %s FROM need_categories",
+        Jsonb(BRIEF))
+    out = discover(client)
+    assert out["discovery"]
+    tracks = sql("SELECT DISTINCT c.track FROM jobs j JOIN need_categories c "
+                 "ON j.input->>'category_id' = c.id::text WHERE j.status = 'queued'")
+    assert tracks == [("need",)]
+
+
+def test_domain_projects_are_screened_on_the_needs_they_serve(client):
     import research
 
-    enabler_candidate(client)
-    assert sql("SELECT maslow_level FROM projects") == [(None,)]
+    domain_candidate()
     discover(client)
     job = claim(client, APOLLO, ["candidate-assessment"]).json()["job"]
-    assert job["priority"] == research.ENABLER_ASSESSMENT_PRIORITY
-    assert job["input"]["track"] == "enabler" and len(job["input"]["serves_options"]) == 14
+    assert job["priority"] == research.DOMAIN_ASSESSMENT_PRIORITY
+    assert job["input"]["track"] == "domain" and len(job["input"]["serves_options"]) == 12
     assert '"serves"' in job["input"]["output_format"]
     output = strong_assessment()
-    output["assessment"]["serves"] = ["Physical and mental health", "Water", "Not a category"]
+    # An old name counts as its successor; an unknown name is dropped.
+    output["assessment"]["serves"] = ["Physical and mental health", "Water", "Not a category",
+                                      "Environmental stability and resource security"]
     r = complete(client, job, output)
     [(level, serves, score)] = sql("SELECT maslow_level, serves, score FROM projects")
     assert level == 1  # Water is layer 1, the most basic it serves
-    assert serves == ["Physical and mental health", "Water"]
+    assert serves == ["Physical and mental health", "Water", "Healthy living environment"]
     assert score == r.json()["composite"] == research.composite_score(
         1, output["assessment"]["scores"])
     row = client.get("/catalogue").json()["projects"][0]
-    assert (row["track"], row["layer"], row["serves"]) == ("enabler", 1, serves)
+    assert (row["track"], row["layer"], row["serves"]) == ("domain", 1, serves)
 
 
-@pytest.mark.parametrize("serves", [[], ["Not a category"]])
-def test_an_enabler_screening_must_say_what_it_serves(client, serves):
-    enabler_candidate(client)
+@pytest.mark.parametrize("serves", [[], ["Not a category"], ["Continuity of essential services"]])
+def test_a_domain_screening_must_say_what_it_serves(client, serves):
+    domain_candidate()
     discover(client)
     output = strong_assessment()
     output["assessment"]["serves"] = serves
@@ -1091,36 +1124,29 @@ def test_a_need_screening_ignores_serves(client):
     assert sql("SELECT maslow_level, serves FROM projects") == [(1, [])]
 
 
-def test_enablers_get_a_slight_admission_bump(client, monkeypatch):
-    monkeypatch.setenv("MAX_ACTIVE_PROJECTS", "1")
-    enabler_candidate(client, "Solar Water Pump")
-    while True:  # the other enabler discoveries queue ahead of the needs
-        need_job = claim(client, APOLLO, ["candidate-discovery"]).json()["job"]
-        if "track" not in need_job["input"]:
-            break
-        complete(client, need_job, {"summary": "s", "candidates": []})
-    complete(client, need_job, candidates("Rope Pump"))
-    discover(client)
-    for _ in range(2):
-        job = claim(client, APOLLO, ["candidate-assessment"]).json()["job"]
-        if job["input"].get("track") == "enabler":
-            output = strong_assessment(cost=0.8)
-            output["assessment"]["serves"] = ["Water"]
-        else:
-            output = strong_assessment(cost=0.9)
-        complete(client, job, output)
-    scores = dict(sql("SELECT name, score FROM projects"))
-    assert scores["Rope Pump"] > scores["Solar Water Pump"]  # recorded honestly
-    assert len(discover(client)["admitted"]) == 1
-    assert sql("SELECT name FROM projects WHERE status = 'active'") == [("Solar Water Pump",)]
+def test_the_graph_uses_the_current_taxonomy(client):
+    result = post_graph(client, {
+        "origin": "maintainer", "proposed_by": "maintainer",
+        "capabilities": [{"code": "keep-food-cool", "name": "Keep food cool"}],
+        "links": [{"capability": "keep-food-cool", "category": "Cold chain and storage"},
+                  {"capability": "keep-food-cool", "category": "Fabrication and tools"}]})
+    assert any("Cold chain and storage" in s for s in result["skipped"])
+    assert sql("SELECT c.name FROM capability_links l JOIN need_categories c "
+               "ON c.id = l.category_id") == [("Manufacturing and fabrication",)]
 
 
 def test_software_categories_are_claimed_and_admitted_last(client):
     import research
-    computing = category_id("Computing and open data")
+    computing = category_id("Computing and open data")  # retired 2026-12-14
     soft = project(client, code="SOFT-1")
     hard = project(client, code="HARD-1")
-    sql("UPDATE projects SET category_id = %s WHERE id = %s", computing, soft)
+    # Filed under its successor; the earlier primary category is a listing.
+    sql("UPDATE projects SET category_id = %s WHERE id = %s",
+        category_id("Information, computing and communications"), soft)
+    sql("INSERT INTO project_categories (project_id, category_id, reason) VALUES (%s, %s, %s)",
+        soft, computing, research.FORMER_PRIMARY)
+    sql("INSERT INTO project_categories (project_id, category_id, reason) VALUES (%s, %s, %s)",
+        hard, computing, "found again by discovery job 1")
     sql("UPDATE projects SET category_id = %s WHERE id = %s", category_id(), hard)
     soft_job = job(client, "literature-collection", soft)
     hard_job = job(client, "literature-collection", hard)
@@ -1148,15 +1174,14 @@ def test_software_categories_are_claimed_and_admitted_last(client):
     sql("UPDATE jobs SET priority = 0.55, created_at = NOW() - INTERVAL '2 days' "
         "WHERE id = %s", kiwix_job)
     assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == kiwix_job
-    # Admission: no enabler bump, and behind other candidates.
-    assert research.admission_attention("enabler", "Mapping and geospatial") < 0
-    assert research.admission_attention("enabler", "Energy") == research.ENABLER_ATTENTION
-    assert research.admission_attention(None, "Water") == 0.0
+    # Admission: behind other candidates; a technical domain gets no bump.
+    assert research.admission_attention(True) < 0
+    assert research.admission_attention(False) == 0.0
 
 
 def test_the_briefly_deployed_sensing_category_is_removed(client):
-    sql("INSERT INTO need_categories (name, scope, track) "
-        "VALUES ('Sensing and monitoring', 'x', 'enabler')")
+    sql("INSERT INTO need_categories (layer, name, scope, track) "
+        "VALUES (2, 'Sensing and monitoring', 'x', 'need')")
     discover(client)  # queues its brief
     assert sql("SELECT count(*) FROM jobs j JOIN need_categories c "
                "ON j.input->>'category_id' = c.id::text "
@@ -1165,6 +1190,15 @@ def test_the_briefly_deployed_sensing_category_is_removed(client):
     assert sql("SELECT count(*) FROM need_categories "
                "WHERE name = 'Sensing and monitoring'") == [(0,)]
     assert sql("SELECT count(*) FROM jobs WHERE job_type = 'need-brief'") == [(FOCUS_CATEGORIES,)]
+
+
+def test_seed_migrations_do_not_bring_old_categories_back(client):
+    before = sql("SELECT id, name, track FROM need_categories ORDER BY id")
+    for name in ("004_research_pipeline.sql", "006_enablers.sql", "007_more_enablers.sql",
+                 "031_taxonomy.sql"):
+        with psycopg.connect(DB_URL) as conn:
+            conn.execute((ROOT / "database" / "migrations" / name).read_text())
+    assert sql("SELECT id, name, track FROM need_categories ORDER BY id") == before
 
 
 # ---------------------------------------------------------------------------
@@ -1904,15 +1938,16 @@ def test_categories_list_every_category_with_its_brief(client):
 
     [(cid,)] = sql("SELECT id FROM need_categories WHERE name = 'Water'")
     sql("INSERT INTO need_briefs (category_id, brief) VALUES (%s, %s)", cid, Jsonb(BRIEF))
-    cats = client.get("/categories").json()
-    assert len(cats) == sql("SELECT count(*) FROM need_categories")[0][0]
+    cats = client.get("/categories").json()  # retired categories are not listed
+    assert len(cats) == 24 == sql("SELECT count(*) FROM need_categories "
+                                  "WHERE track <> 'retired'")[0][0]
     water = next(c for c in cats if c["name"] == "Water")
     assert water["focus"] and water["brief"]["users"] == BRIEF["users"]
     assert all(c["brief"] is None for c in cats if c["name"] != "Water")
     assert {c["focus"] for c in cats if c["layer"] and c["layer"] > 2} == {False}
     tracks = [c["track"] for c in cats]
-    assert tracks == sorted(tracks, key=lambda t: t == "enabler")  # needs first
-    assert all(c["focus"] for c in cats if c["track"] == "enabler")
+    assert tracks == ["need"] * 18 + ["domain"] * 6  # needs first
+    assert not any(c["focus"] for c in cats if c["track"] != "need")
 
 
 def test_source_checks_are_due_recorded_and_shown(client):
@@ -2317,7 +2352,7 @@ def test_a_graph_update_adds_candidates_under_the_existing_taxonomy(client):
     # Everything arrives as a candidate, linked to the existing categories.
     assert {r[0] for r in sql("SELECT status FROM capabilities")} == {"candidate"}
     caps = {c["code"]: c for c in client.get("/graph/capabilities").json()}
-    assert caps["precision-turning"]["serves"] == ["Autonomy and productive capability", "Energy"]
+    assert caps["precision-turning"]["serves"] == ["Autonomy and self-determination", "Energy"]  # an old name stands for its successor
     assert caps["precision-turning"]["bootstrap"] == "B2"
     detail = client.get(f"/graph/capabilities/{caps['precision-turning']['id']}").json()
     assert detail["capability"]["resilience"]["grid_dependency"] == "medium"
@@ -2801,7 +2836,7 @@ def suggested(client, name, category, uris, priority=False):
 
 
 def test_a_merged_duplicate_hands_its_needs_sources_and_relations_to_the_survivor(client):
-    keep = suggested(client, "OpenMRS", "Computing and open data",
+    keep = suggested(client, "OpenMRS", "Information, computing and communications",
                      ["https://github.com/openmrs/openmrs-core"])
     dup = suggested(client, "OpenMRS EMR", "Physical and mental health",
                     ["https://openmrs.org", "https://github.com/openmrs/openmrs-core"],
@@ -2834,7 +2869,7 @@ def test_a_merged_duplicate_hands_its_needs_sources_and_relations_to_the_survivo
     survivor = rows[keep]
     # The better-fitting category is now its own; the earlier one is kept.
     assert survivor["category"] == "Physical and mental health"
-    assert survivor["also_in"] == ["Computing and open data"]
+    assert survivor["also_in"] == ["Information, computing and communications"]
     assert survivor["merged"] == [{"id": dup, "code": "c9-openmrs-emr", "name": "OpenMRS EMR"}]
     assert survivor["source_uris"] == ["https://github.com/openmrs/openmrs-core",
                                        "https://openmrs.org"]
@@ -3068,7 +3103,7 @@ def test_the_design_audit_backlog_enters_the_catalogue_once(client):
         "SELECT p.name, p.status, p.priority, c.name FROM projects p "
         "JOIN need_categories c ON c.id = p.category_id WHERE p.id = %s", added["project_id"])
     assert (name, status, priority, category) == ("Example pump", "candidate", True,
-                                                  "Fabrication and tools")
+                                                  "Manufacturing and fabrication")
     assert discover(client)["library_backlog"] == []
     assert sql("SELECT count(*) FROM projects WHERE name = 'Example pump'") == [(1,)]
 

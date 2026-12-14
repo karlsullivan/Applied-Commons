@@ -932,11 +932,14 @@ class _Update:
 
     def category(self, name: str | None) -> dict | None:
         """A category of the existing taxonomy, by name (any case): the
-        graph never adds a hierarchy of its own (section 2)."""
+        graph never adds a hierarchy of its own (section 2). A name the
+        taxonomy directive of 2026-12-14 replaced stands for its successor;
+        a retired category is never used."""
         key = ("need_categories", str(name).lower())
         if key not in self._ids:
-            self.cur.execute("SELECT * FROM need_categories WHERE lower(name) = lower(%s)",
-                             (str(name).strip(),))
+            self.cur.execute("SELECT * FROM need_categories WHERE lower(name) = lower(%s) "
+                             "AND track <> 'retired'",
+                             (research.current_category(str(name)) or "",))
             self._ids[key] = self.cur.fetchone()
         return self._ids[key]
 
@@ -1230,7 +1233,7 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
     if with_map:
         cur.execute("SELECT code FROM capabilities WHERE status <> 'rejected'")
         known = {r["code"] for r in cur.fetchall()}
-        cur.execute("SELECT lower(name) AS name FROM need_categories")
+        cur.execute("SELECT lower(name) AS name FROM need_categories WHERE track <> 'retired'")
         categories = {r["name"] for r in cur.fetchall()}
         cur.execute("SELECT key FROM graph_sources")
         source_keys = {r["key"] for r in cur.fetchall()}

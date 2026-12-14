@@ -78,23 +78,59 @@ STEERS = ("build", "park")
 DISCOVERY_LAYERS = (1, 2)
 DISCOVERY_PERIOD_DAYS = 14
 
-#: Enablers (policy section 2a): categories alongside the layers, such as
-#: energy, that many needs depend on. An enabler project takes the most
-#: basic layer among the needs it serves. It competes on the same rubric
-#: and thresholds, with a slight attention bump: its pipeline steps queue
-#: a little ahead, and ENABLER_ATTENTION is added to its composite when
-#: ordering admissions (the recorded composite is unchanged).
-ENABLER = "enabler"
-ENABLER_ATTENTION = 0.05
-ENABLER_DISCOVERY_PRIORITY = 0.65
-ENABLER_ASSESSMENT_PRIORITY = 0.75
+#: Technical domains (taxonomy directive 2026-12-14, section 3): Energy;
+#: Manufacturing and fabrication; Materials and resource processing;
+#: Transport and logistics; Information, computing and communications;
+#: Measurement, instrumentation and control. They classify knowledge and
+#: never generate research: briefs, discovery, progress and module synthesis
+#: run for need categories only. A project filed under a domain lists the
+#: needs it serves and takes the most basic layer among them.
+DOMAIN = "domain"
+DOMAIN_ASSESSMENT_PRIORITY = 0.75
+#: A category the directive retired keeps its row, id and history.
+RETIRED = "retired"
+#: The reason on a project's listing under its primary category from before
+#: the migration (project_categories).
+FORMER_PRIMARY = "primary category before the taxonomy migration of 2026-12-14"
+#: Category names in use before the directive -> the category holding their
+#: records now. None: reclassified record by record, or (continuity of
+#: essential services) a cross-cutting requirement, not a need.
+CATEGORY_RENAMES = {
+    "Reproductive and early-life needs": "Physical and mental health",
+    "Mobility and independent living": "Mobility and independence",
+    "Continuity of essential services": None,
+    "Environmental stability and resource security": "Healthy living environment",
+    "Communication and relationships": "Relationships and communication",
+    "Learning, competence and achievement": "Learning and competence",
+    "Autonomy and productive capability": "Autonomy and self-determination",
+    "Fabrication and tools": "Manufacturing and fabrication",
+    "Materials and circularity": "Materials and resource processing",
+    "Communications and information": "Information, computing and communications",
+    "Computing and open data": "Information, computing and communications",
+    "Instrumentation and control": "Measurement, instrumentation and control",
+    "Mapping and geospatial": None,
+    "Cold chain and storage": None,
+    "Environment and climate": "Healthy living environment",
+    "Skills and know-how": "Learning and competence",
+    "Finance and payments": "Economic and livelihood security",
+}
+
+
+def current_category(name: str | None) -> str | None:
+    """The category a name stands for now: an old name's successor (None
+    when it has none), any other name unchanged."""
+    key = (name or "").strip()
+    return next((new for old, new in CATEGORY_RENAMES.items() if old.lower() == key.lower()),
+                key)
 
 #: Standalone software is the lowest priority (maintainer decision
 #: 2026-12-10, AC Development Instruction Rev 2.0). Until projects carry a
-#: `form` field (M2), the three all-software categories stand in for it:
+#: `form` field (M2), the three all-software categories (retired by the
+#: taxonomy migration, matched on a project's primary category or its
+#: FORMER_PRIMARY listing) stand in for it:
 #: their jobs are claimed SOFTWARE_PENALTY behind other work of the same
-#: priority, and their candidates are admitted without the enabler bump
-#: and SOFTWARE_PENALTY behind other candidates. Recorded scores are
+#: priority, and their candidates are admitted SOFTWARE_PENALTY behind
+#: other candidates. Recorded scores are
 #: unchanged, and a maintainer priority still comes first.
 SOFTWARE_CATEGORIES = ("Computing and open data", "Mapping and geospatial",
                        "Finance and payments")
@@ -108,11 +144,10 @@ KNOWLEDGE_PROJECTS = ("c151-kiwix", "c153-openstreetmap-osm", "c153-organic-maps
                       "c151-humanitarian-data-exchange-hdx")
 
 
-def admission_attention(track: str | None, category: str | None) -> float:
-    """What is added to a candidate's composite when ordering admissions."""
-    if category in SOFTWARE_CATEGORIES:
-        return -SOFTWARE_PENALTY
-    return ENABLER_ATTENTION if track == ENABLER else 0.0
+def admission_attention(software: bool) -> float:
+    """What is added to a candidate's composite when ordering admissions:
+    standalone software goes behind; a technical domain gets no bump."""
+    return -SOFTWARE_PENALTY if software else 0.0
 
 #: Climate groups a project works in year-round (policy section 2b), broad
 #: Koeppen groups. Cold-climate projects are a target in their own right
@@ -203,7 +238,7 @@ class Assessment(BaseModel):
     requirements: dict[str, str]
     rationale: str = Field(min_length=20, max_length=4000)
     questions: list[str] = Field(default_factory=list, max_length=5)
-    #: Enablers only: the need categories it serves (by name).
+    #: Technical-domain projects only: the need categories it serves (by name).
     serves: list[str] = Field(default_factory=list, max_length=14)
     climates: list[str] = Field(default_factory=list, max_length=5)
 
@@ -610,8 +645,6 @@ _COMMON = (
 
 
 def need_brief_input(category: dict) -> dict[str, Any]:
-    if category.get("track") == ENABLER:
-        return _enabler_brief_input(category)
     return {
         "category": category["name"],
         "layer": category["layer"],
@@ -654,44 +687,14 @@ _BRIEF_FORMAT = (
 )
 
 
-def _enabler_brief_input(category: dict) -> dict[str, Any]:
-    return {
-        "category": category["name"],
-        "track": ENABLER,
-        "scope": category["scope"],
-        "instructions": (
-            f"Write a need brief for this enabler: {category['name']} - "
-            f"{category['scope']} An enabler is not a need in itself; it is "
-            f"something essential needs (water, food, sanitation, shelter, "
-            f"health, safety) depend on. Establish, from authoritative sources "
-            f"(IEA, ITU, IPCC, UN agencies, World Bank, peer-reviewed studies, "
-            f"field organisations): which essential needs depend on it, for "
-            f"whom and where, with numbers (users); how much its absence harms "
-            f"those needs (severity); what people currently do and what that "
-            f"costs (current_practice); the requirements a good open, locally "
-            f"buildable solution must meet to serve those needs, measurable "
-            f"where possible (for example 'powers a 50 W pump for 6 hours a "
-            f"day', 'under US$0.20 per kWh over its life'); practical "
-            f"constraints; and where existing solutions fall short (gaps). "
-            f"Frame every requirement by the essential need it serves. "
-            f"{_COLD_BRIEF}{_COMMON}"
-        ),
-        "output_format": _BRIEF_FORMAT,
-    }
-
-
 def discovery_input(category: dict, known: list[str],
                     brief: dict | None = None) -> dict[str, Any]:
     against = ("Prefer candidates that can meet the need brief's requirements "
                "within its constraints. " if brief else "")
-    enabler = category.get("track") == ENABLER
-    what = (f"that provide this enabler for essential human needs (water, food, "
-            f"sanitation, shelter, health, safety): " if enabler
-            else "that address this human need: ")
+    what = "that address this human need: "
     return {
         "category": category["name"],
         "layer": category["layer"],
-        **({"track": ENABLER} if enabler else {}),
         "scope": category["scope"],
         **({"need_brief": brief} if brief else {}),
         "already_known": known[:100],
@@ -721,12 +724,13 @@ def assessment_input(project: dict) -> dict[str, Any]:
         if brief else ""
     )
     options = project.get("serves_options") or []
-    enabler = project.get("track") == ENABLER
+    domain = project.get("track") == DOMAIN
     serves = (
-        "This is an enabler: in serves, list the need categories (from "
-        "serves_options, exact names) that it directly makes easier to meet, "
-        "most important first; score need_severity_reach on those needs. "
-        if enabler else ""
+        "This project is filed under a technical domain: in serves, list the "
+        "need categories (from serves_options, exact names) that it directly "
+        "makes easier to meet, most important first; score need_severity_reach "
+        "on those needs. "
+        if domain else ""
     )
     output_format = (
         '{"summary": "<one paragraph>", "assessment": {"scores": '
@@ -736,7 +740,7 @@ def assessment_input(project: dict) -> dict[str, Any]:
         '"demonstration": "", "burden_removed": "", '
         '"practical_independence": ""}, "rationale": "<why these scores>", '
         '"questions": ["<question>"], "climates": ["cold"]'
-        + (', "serves": ["<need category>"]' if enabler else "")
+        + (', "serves": ["<need category>"]' if domain else "")
         + '}, "evidence": [{"source_uri": "<url>", "title": "", '
         '"source_type": ""}]}'
     )
@@ -744,7 +748,7 @@ def assessment_input(project: dict) -> dict[str, Any]:
         "project": project["name"],
         "category": project["category"],
         "layer": project["layer"],
-        **({"track": ENABLER, "serves_options": options} if enabler else {}),
+        **({"track": DOMAIN, "serves_options": options} if domain else {}),
         "summary": project["summary"],
         "source_uris": project["source_uris"],
         **({"need_brief": brief} if brief else {}),
@@ -772,9 +776,9 @@ def assessment_input(project: dict) -> dict[str, Any]:
     }
 
 
-def enabler_layer(serves: list[str], layers: dict[str, int]) -> int | None:
-    """An enabler's layer: the most basic layer among the need categories
-    it serves (``layers`` maps category name to layer)."""
+def served_layer(serves: list[str], layers: dict[str, int]) -> int | None:
+    """A technical-domain project's layer: the most basic layer among the
+    need categories it serves (``layers`` maps category name to layer)."""
     served = [layers[name] for name in serves if name in layers]
     return min(served) if served else None
 
@@ -1101,8 +1105,8 @@ def relations_input(projects: list[dict], existing: list[dict]) -> dict[str, Any
         "instructions": (
             "Applied Commons catalogues open hardware and software projects "
             "that meet human needs (housing, water, food, health and more) and "
-            "the enablers they depend on (energy, fabrication, communications "
-            "and more). Relate the projects below to each other, so that a "
+            "the technical domains they draw on (energy, manufacturing, "
+            "communications and more). Relate the projects below to each other, so that a "
             "reader of one project finds the others it depends on or competes "
             "with. Kinds: uses (a needs, or is built with, b: a house design "
             "cut on a CNC router uses that router); enables (a makes b possible "
@@ -1110,7 +1114,8 @@ def relations_input(projects: list[dict], existing: list[dict]) -> dict[str, Any
             "enables an off-grid fridge); alternative (a and b meet the same "
             "need in different ways); part-of (a is a component or subsystem "
             "of b). Relate projects across categories as well as within them; "
-            "cross-category links (an enabler and the needs it serves) are the "
+            "cross-category links (a technical-domain project and the needs it "
+            "serves) are the "
             "most useful. Refer to projects only by the codes given; say why "
             "in one sentence. Do not repeat existing_relations. Prefer up to "
             "100 strong relations over many weak ones. Work from the catalogue; "
