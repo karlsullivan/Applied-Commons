@@ -30,7 +30,8 @@ WINTER = "stored food does not cover winter fruit and vegetable needs"
 SEED = "the varieties the crop plan needs cannot be obtained reliably"
 SOIL_WATER = "the soil water assessment shows irrigation or drainage is needed"
 LIVESTOCK = "small livestock are kept"
-RUMINANTS = "goats, sheep or bees are kept"
+RUMINANTS = "goats or sheep are kept"
+BEES = "bees are kept"
 OFF_PREMISES = "waste is emptied or piped off the premises"
 URINE = "urine is diverted"
 COOL_STORE = "food is held in chilled, frozen or cool humid storage"
@@ -137,7 +138,7 @@ def test_one_treatment_capability_serves_any_scale_at_the_water_baseline():
 # --------------------------------------------------------------------- food
 
 FOOD = {WINTER: True, SOIL_WATER: False, SEED: False, LIVESTOCK: False,
-        RUMINANTS: False}
+        RUMINANTS: False, BEES: False}
 
 
 def test_a_household_that_buys_its_seed_meets_the_improved_food_rule():
@@ -178,11 +179,22 @@ def test_irrigation_or_drainage_is_required_where_the_assessment_calls_for_it():
     assert state in MISSING and "required capabilities not all operating" in why
 
 
-def test_kept_goats_sheep_or_bees_need_their_husbandry_at_the_improved_level():
+def test_kept_goats_or_sheep_need_their_husbandry_at_the_improved_level():
     state, why = assess("CM-FOOD", "improved", conditions={**FOOD, RUMINANTS: True},
                         without={"food-seed-commons", "food-small-livestock",
-                                 "soil-water-management", "food-small-ruminants-bees"})
+                                 "soil-water-management", "food-small-ruminants-bees",
+                                 "food-beekeeping"})
     assert state in MISSING and "required capabilities not all operating" in why
+
+
+def test_kept_bees_need_beekeeping_but_not_ruminant_husbandry():
+    without = {"food-seed-commons", "food-small-livestock", "soil-water-management",
+               "food-small-ruminants-bees"}
+    state, why = assess("CM-FOOD", "improved", conditions={**FOOD, BEES: True},
+                        without=without | {"food-beekeeping"})
+    assert state in MISSING and "required capabilities not all operating" in why
+    state, _ = assess("CM-FOOD", "improved", conditions={**FOOD, BEES: True}, without=without)
+    assert state not in MISSING
 
 
 # --------------------------------------------------------------- sanitation
