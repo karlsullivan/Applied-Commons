@@ -1,5 +1,5 @@
 {
- "source": "graph export at revision 2890 with ops/graph/2026-12-14-corrections applied; rules, levels and sets copied, not computed",
+ "source": "graph export at revision 2890 with ops/graph/2026-12-14-corrections applied; rules, levels and sets copied, not computed. Gates added by the map portfolio decisions of 2026-12-14 (ops/graph/2026-12-14-portfolio): CM-FOOD improved, food-small-ruminants-bees where goats, sheep or bees are kept; CM-SANITATION baseline and improved, san-bathing-laundry.",
  "maps": {
   "CM-CLOTHING": {
    "levels": {
@@ -620,6 +620,12 @@
         "if": {
          "condition": "small livestock are kept",
          "then": "food-small-livestock"
+        }
+       },
+       {
+        "if": {
+         "then": "food-small-ruminants-bees",
+         "condition": "goats, sheep or bees are kept"
         }
        }
       ]
@@ -1923,6 +1929,7 @@
        "san-sanitation-safety-planning",
        "san-toilet-containment",
        "san-handwashing",
+       "san-bathing-laundry",
        "san-operation-maintenance",
        {
         "per": {
@@ -2058,6 +2065,7 @@
        "san-sanitation-safety-planning",
        "san-toilet-containment",
        "san-handwashing",
+       "san-bathing-laundry",
        "san-nutrient-recovery",
        "san-operation-maintenance",
        {
