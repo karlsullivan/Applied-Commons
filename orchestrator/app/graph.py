@@ -930,7 +930,11 @@ class _Update:
         return self._ids[key]
 
     def source(self, key: str | None) -> dict | None:
-        return self.lookup("graph_sources", "key", key) if key else None
+        """A source by key; an alias (a duplicate kept for its key) is
+        read as the source it duplicates."""
+        row = self.lookup("graph_sources", "key", key) if key else None
+        alias = row and (row["bibliographic"] or {}).get("alias_of")
+        return (self.lookup("graph_sources", "key", alias) or row) if alias else row
 
     def evidence(self, state: str, source_key: str | None, what: str) -> tuple[str, int | None]:
         """A SUPPORTED claim needs an independent source; without one it

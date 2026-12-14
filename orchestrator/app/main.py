@@ -112,6 +112,31 @@ class EvidenceIn(BaseModel):
     source_type: str | None = Field(default=None, max_length=100)
 
 
+def _store_evidence(cur, project_id, e: "EvidenceIn", job_id, worker) -> None:
+    """One row per project and source: a later job that reads the same
+    source again is added to the row's `jobs`, not stored as a new row."""
+    seen = {"job_id": job_id, "worker": worker}
+    cur.execute(
+        "SELECT id, metadata FROM evidence WHERE project_id IS NOT DISTINCT FROM %s "
+        "AND source_uri = %s ORDER BY id LIMIT 1 FOR UPDATE",
+        (project_id, e.source_uri))
+    row = cur.fetchone()
+    if row is None:
+        cur.execute(
+            "INSERT INTO evidence (project_id, source_uri, title, source_type, metadata) "
+            "VALUES (%s, %s, %s, %s, %s)",
+            (project_id, e.source_uri, e.title, e.source_type, Jsonb(seen)))
+        return
+    meta = row["metadata"] or {}
+    jobs = meta.get("jobs") or []
+    if meta.get("job_id") != job_id and all(j.get("job_id") != job_id for j in jobs):
+        meta = {**meta, "jobs": [*jobs, seen]}
+    cur.execute(
+        "UPDATE evidence SET title = COALESCE(title, %s), "
+        "source_type = COALESCE(source_type, %s), metadata = %s WHERE id = %s",
+        (e.title, e.source_type, Jsonb(meta), row["id"]))
+
+
 class JobComplete(BaseModel):
     worker: str
     output: dict[str, Any] = Field(default_factory=dict)
@@ -4082,21 +4107,7 @@ def complete_job(job_id: int, item: JobComplete):
                         ),
                     )
                 for e in evidence:
-                    cur.execute(
-                        """
-                        INSERT INTO evidence (
-                            project_id, source_uri, title, source_type, metadata
-                        )
-                        VALUES (%s, %s, %s, %s, %s);
-                        """,
-                        (
-                            result["project_id"],
-                            e.source_uri,
-                            e.title,
-                            e.source_type,
-                            Jsonb({"job_id": job_id, "worker": item.worker}),
-                        ),
-                    )
+                    _store_evidence(cur, result["project_id"], e, job_id, item.worker)
                 if job_type in research.KNOWING:
                     revised = _apply_revisions(cur, result, item.output.get("revisions"))
                     if revised:

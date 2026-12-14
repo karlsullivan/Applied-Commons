@@ -173,6 +173,35 @@ def test_complete_stores_findings_and_evidence_atomically(client):
     assert sql("SELECT status FROM jobs WHERE id = %s", jid) == [("completed",)]
 
 
+def test_rereading_a_source_adds_the_job_to_its_evidence_row(client):
+    pid = project(client)
+    qid = question(client, pid, "What flow rate?")
+    jids = []
+    for output in (RESULT,
+                   {"evidence": [{"source_uri": "https://example.org/a"},
+                                 {"source_uri": "https://example.org/a"},
+                                 {"source_uri": "https://example.org/b"}]}):
+        jid = client.post("/jobs", json={
+            "project_id": pid, "question_id": qid,
+            "job_type": "literature-collection"}).json()["id"]
+        claim(client, APOLLO, ["literature-collection"])
+        assert client.post(f"/jobs/{jid}/complete",
+                           json={"worker": APOLLO, "output": output}).status_code == 200
+        jids.append(jid)
+    rows = sql("SELECT source_uri, title, metadata FROM evidence ORDER BY id")
+    assert [(u, t) for u, t, _ in rows] == [
+        ("https://example.org/a", "Spec"), ("https://example.org/b", None)]
+    assert rows[0][2] == {"job_id": jids[0], "worker": APOLLO,
+                          "jobs": [{"job_id": jids[1], "worker": APOLLO}]}
+    # Another project citing the same source keeps its own row.
+    other = project(client, code="WATER-2")
+    jid = client.post("/jobs", json={"project_id": other,
+                                     "job_type": "literature-collection"}).json()["id"]
+    claim(client, APOLLO, ["literature-collection"])
+    client.post(f"/jobs/{jid}/complete", json={"worker": APOLLO, "output": RESULT})
+    assert sql("SELECT count(*) FROM evidence WHERE source_uri = 'https://example.org/a'") == [(2,)]
+
+
 @pytest.mark.parametrize("output", [
     {"findings": [{"finding": "f", "confidence": 1.5}]},
     {"evidence": [{"source_uri": "file:///etc/passwd"}]},
@@ -2384,6 +2413,19 @@ def test_decided_records_are_kept_and_gain_only_assessments(client):
     result = post_graph(client, turning_update())
     assert result["counts"]["capability_links_kept"] == 1
     assert sql("SELECT status FROM capability_links WHERE id = %s", link) == [("rejected",)]
+
+
+def test_a_claim_citing_an_alias_is_stored_against_its_source(client):
+    post_graph(client, turning_update())
+    post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer", "sources": [
+        {**GINGERY, "key": "https://example.org/gingery-shop",
+         "bibliographic": {"alias_of": GINGERY["key"]}}],
+        "assessments": [{"subject_type": "capability", "subject": "precision-turning",
+                         "attribute": "bootstrap_level", "value": "B2", "state": "SUPPORTED",
+                         "source": "https://example.org/gingery-shop"}]})
+    assert sql("SELECT s.key, a.state FROM graph_assessments a "
+               "JOIN graph_sources s ON s.id = a.source_id ORDER BY a.id DESC LIMIT 1") == [
+        (GINGERY["key"], "SUPPORTED")]
 
 
 def test_approval_follows_the_graph_and_needs_independent_checks(client):
