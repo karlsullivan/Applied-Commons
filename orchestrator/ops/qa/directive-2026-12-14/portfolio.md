@@ -95,3 +95,30 @@ With these, Sleep and rest, Creativity and discovery, and Meaning and purposeful
 6. Map 13, access to essential health care: needs the maintainer's decision on the clinical boundary before drafting.
 
 New maps are drafted as candidates through graph updates and approved as the others were.
+
+## Decisions, 2026-12-14
+
+The maintainer approved A, the placements, changes 4–10 subject to functional relevance ("do not force unmapped capabilities onto maps merely to achieve complete coverage") and the development of maps 11–13. Applied the same day, graph revision 3684 (`ops/graph/2026-12-14-portfolio/portfolio_apply.py`); all 22 maps approved again with their earlier decisions in the notes.
+
+| Change | Capability | Outcome |
+|---|---|---|
+| 4 | ws-digital-fabrication, ws-electronics-repair | Optional nodes W13, W14; fault response (W10) benefits from them |
+| 4 | ws-casting-forging | Optional node W15; machining already benefits from it |
+| 4 | mech-machine-power, mech-power-transmission | Not nodes: supporting capabilities, already required by machining, sawmilling and water lifting |
+| 5 | ws-polymer-recycling | Not added: its stock is MAT05 for plastics, its moulded parts are fabrication; for the legacy audit |
+| 6 | food-small-ruminants-bees | Optional node FD18, gated at improved where goats, sheep or bees are kept (as FD11) |
+| 6 | food-farm-tools-self-build | Not a node: soil preparation and weeding benefit from it |
+| 6 | food-planning-distribution | Retired into FD17 food-basket-planning with its implementations, dependency and link |
+| 7 | food-processing-milling-pressing | Not added: processing is not preservation; part of the meal preparation gap |
+| 8 | san-bathing-laundry | Node S12, gated at baseline and improved; shared with CLOTHING |
+| 9 | trans-snow-travel, farm-traction-earthmoving | Not nodes: on-site handling, site access routes and log extraction benefit from them |
+| 10 | mat-mineral-building-materials | Not a node: structure and foundations benefit from it |
+
+Map 13 covers physical and mental health, prevention, access to medicines, and maternal and infant health care. Clinical interventions and medical devices need appropriate evidence, competent review and the applicable regulatory compliance; technologies are shared across maps without sharing acceptance requirements.
+
+Coverage gaps, recorded and deferred:
+
+- Meal preparation: cooking, food processing (food-processing-milling-pressing) and kitchen hygiene; FOOD stops at harvest and PRESERVE at storage.
+- Healthy sleeping conditions: noise, light, bedding and sleep environment beyond THERMAL's warmth and draughts.
+- Environmental quality: outdoor air, noise and contamination beyond MATERIALS, SANITATION, SOIL and water source protection.
+- Broader education: formal and general education beyond SKILLS and offline knowledge.
