@@ -550,14 +550,26 @@ def merge_project(project_id: int, item: ProjectMerge):
                 "RETURNING id",
                 (f"project merged into #{keep['id']}", dup["id"]))
             stopped = [r["id"] for r in cur.fetchall()]
+            # Unanswered questions without findings go to the survivor: open
+            # if it is being researched, else candidates until it is admitted.
+            cur.execute(
+                "UPDATE questions q SET project_id = %s, status = CASE WHEN %s = 'active' "
+                "THEN 'open' ELSE 'candidate' END WHERE q.project_id = %s "
+                "AND q.status IN ('candidate', 'open') "
+                "AND NOT EXISTS (SELECT 1 FROM findings f WHERE f.question_id = q.id) "
+                "RETURNING q.id", (keep["id"], keep["status"], dup["id"]))
+            moved = [r["id"] for r in cur.fetchall()]
             cur.execute("UPDATE projects SET status = 'merged', merged_into = %s, "
                         "merged_at = NOW(), priority = FALSE WHERE id = %s",
                         (keep["id"], dup["id"]))
             _decide(cur, dup["id"], "merge",
                     f"merged into #{keep['id']} {keep['name']}"
-                    + (f" ({item.note})" if item.note else ""), research.MERGE_AUTHOR)
+                    + (f" ({item.note})" if item.note else "")
+                    + (f"; questions {', '.join(map(str, moved))} moved to it" if moved else ""),
+                    research.MERGE_AUTHOR)
         conn.commit()
-    return {"id": dup["id"], "merged_into": keep["id"], "stopped_jobs": stopped}
+    return {"id": dup["id"], "merged_into": keep["id"], "stopped_jobs": stopped,
+            "moved_questions": moved}
 
 
 # ---------------------------------------------------------------------------
@@ -3807,13 +3819,19 @@ def library_task_status(task_id: int, item: LibraryDecision):
         with conn.cursor() as cur:
             cur.execute("UPDATE library_tasks SET status = %s, note = %s, resolved_at = "
                         "CASE WHEN %s = 'open' THEN NULL ELSE NOW() END WHERE id = %s "
-                        "RETURNING id, status",
+                        "RETURNING id, key, status",
                         (item.status, f"{item.decided_by}: {item.note}".strip(), item.status,
                          task_id))
             row = cur.fetchone()
             if row is None:
                 raise HTTPException(status_code=404, detail="no such task")
-            return row
+            # A closed task's queued research job is not run.
+            if row["status"] != "open":
+                cur.execute(
+                    "UPDATE jobs SET status = 'failed', error = %s, completed_at = NOW(), "
+                    "lease_until = NULL WHERE unit_key = %s AND status = 'queued'",
+                    (f"task {row['status']}", f"{library.RESEARCH}:{row['key']}"))
+            return {"id": row["id"], "status": row["status"]}
 
 
 @app.post("/graph/{kind}/{item_id}/decision")

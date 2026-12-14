@@ -2737,11 +2737,20 @@ def test_a_merged_duplicate_hands_its_needs_sources_and_relations_to_the_survivo
     sql("INSERT INTO project_relations (a, b, kind, why) VALUES (%s, %s, 'alternative', 'x'), "
         "(%s, %s, 'alternative', 'y')", min(dup, other), max(dup, other), keep, dup)
     queued = job(client, "literature-collection", dup)
+    unanswered = question(client, dup, "What server footprint?", status="candidate")
+    researched = question(client, dup, "Which modules?")
+    sql("INSERT INTO findings (project_id, question_id, finding, confidence) "
+        "VALUES (%s, %s, 'Core plus forms.', 0.5)", dup, researched)
     r = client.post(f"/projects/{dup}/merge", json={
         "into": keep, "category_id": category_id("Physical and mental health"),
         "note": "same system"})
     assert r.status_code == 200, r.text
-    assert r.json() == {"id": dup, "merged_into": keep, "stopped_jobs": [queued]}
+    assert r.json() == {"id": dup, "merged_into": keep, "stopped_jobs": [queued],
+                        "moved_questions": [unanswered]}
+    # An unanswered question goes to the survivor, still a candidate there;
+    # one with findings stays with its research.
+    assert sql("SELECT id, project_id, status FROM questions ORDER BY id") == [
+        (unanswered, keep, "candidate"), (researched, dup, "open")]
     assert sql("SELECT status, error FROM jobs WHERE id = %s", queued) == [
         ("failed", f"project merged into #{keep}")]
     [(status, merged_into)] = sql("SELECT status, merged_into FROM projects WHERE id = %s", dup)
@@ -2761,6 +2770,7 @@ def test_a_merged_duplicate_hands_its_needs_sources_and_relations_to_the_survivo
     [(author, rationale)] = sql(
         "SELECT author, rationale FROM decisions WHERE project_id = %s", dup)
     assert author == "maintainer (merge)" and "same system" in rationale
+    assert f"questions {unanswered} moved" in rationale
     assert client.post(f"/projects/{dup}/merge", json={"into": keep}).status_code == 409
     assert client.post(f"/projects/{keep}/merge", json={"into": keep}).status_code == 422
     assert client.post(f"/projects/{keep}/merge", json={"into": 999}).status_code == 404
@@ -3549,6 +3559,9 @@ def test_map_research_tasks_are_bounded_and_staged(client):
     [(first_id,)] = sql("SELECT id FROM library_tasks WHERE key = 'map:x:first'")
     client.post(f"/library/tasks/{first_id}", json={"status": "done", "note": "answered",
                                                      "decided_by": "maintainer"})
+    # Its queued research job is not run.
+    assert sql("SELECT status, error FROM jobs WHERE unit_key = 'library-research:map:x:first'") == [
+        ("failed", "task done")]
     assert [j["unit_key"] for j in discover(client)["library_research"]] == [
         "library-research:map:x:second"]
     # Activating is a revision of an open task; a closed task is kept.
