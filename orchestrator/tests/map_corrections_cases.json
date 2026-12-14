@@ -1,0 +1,3436 @@
+{
+ "source": "graph export at revision 2890 with ops/graph/2026-12-14-corrections applied; rules, levels and sets copied, not computed",
+ "maps": {
+  "CM-CLOTHING": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "clo-needs-assessment",
+       "clo-fabric-supply",
+       "san-bathing-laundry",
+       "textile-clothing-production",
+       "clo-footwear-care",
+       {
+        "if": {
+         "then": "clo-protective-clothing",
+         "condition": "a hazard assessment shows an activity needs protective clothing"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "Each household member's essential seasonal clothing and footwear.",
+      "safety": "No DIY substitutes for certified PPE; no repairs that compromise certified footwear; protective clothing selected from a hazard assessment.",
+      "locator": "",
+      "outcome": "Essential seasonal clothing and suitable footwear accessible, with safe washing and drying and basic repair access.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "every member has essential clothing and footwear for each season",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "loads/week",
+        "basis": "",
+        "state": "unknown",
+        "metric": "washing and drying available",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-CLOTHING:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum acceptance",
+        "state": "assumed",
+        "metric": "a representative repair demonstrated",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "evidence": "Needs and condition inventory; repair record.",
+      "unknowns": [
+       {
+        "question": "Seasonal clothing needs of the household",
+        "research": "map:CM-CLOTHING:CLO-R1",
+        "significance": "sets demand"
+       }
+      ],
+      "acceptance": "Household-defined needs and condition inventory; demonstrate a representative repair.",
+      "conditions": "Every season, including freezing winters and wet periods.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Household-defined needs and condition inventory; a representative repair."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "clo-needs-assessment",
+       "clo-fabric-supply",
+       "san-bathing-laundry",
+       "textile-clothing-production",
+       "clo-footwear-care",
+       "clo-textile-reuse",
+       {
+        "if": {
+         "then": "clo-protective-clothing",
+         "condition": "a hazard assessment shows an activity needs protective clothing"
+        }
+       },
+       {
+        "if": {
+         "then": "clo-garment-assembly",
+         "condition": "the repair basket shows making simple garments or textiles is worthwhile"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The recurring garment and footwear failures in the repair basket.",
+      "safety": "No DIY substitutes for certified PPE; no repairs that compromise certified footwear; protective clothing selected from a hazard assessment.",
+      "locator": "",
+      "outcome": "Recurring common garment failures repaired or replaced affordably; simple garments and household textiles made or altered when worthwhile.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "repair basket repaired or replaced",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-CLOTHING:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "repairs still serviceable after use",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-CLOTHING:QA1"
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "cost per successful repair relative to replacement",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-CLOTHING:CLO-R3"
+       }
+      ],
+      "evidence": "Repair basket records: time, cost, fit and serviceability.",
+      "unknowns": [
+       {
+        "question": "Repair durability and cost that count as worthwhile",
+        "research": "map:CM-CLOTHING:QA1",
+        "significance": "sets the criteria"
+       },
+       {
+        "question": "Repair, replacement and sewing costs",
+        "research": "map:CM-CLOTHING:CLO-R3",
+        "significance": "decides making versus buying"
+       }
+      ],
+      "acceptance": "Representative repair and alteration basket, fit and use checks, actual costs and time.",
+      "conditions": "Through the year.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Representative repair and alteration basket with fit and use checks, actual cost and time."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "clo-needs-assessment",
+       "clo-fabric-supply",
+       "san-bathing-laundry",
+       "textile-clothing-production",
+       {
+        "if": {
+         "condition": "the repair basket shows making simple garments or textiles is worthwhile",
+         "then": "clo-garment-assembly"
+        }
+       },
+       "clo-footwear-care",
+       "clo-textile-reuse",
+       {
+        "if": {
+         "condition": "a hazard assessment shows an activity needs protective clothing",
+         "then": "clo-protective-clothing"
+        }
+       },
+       {
+        "if": {
+         "condition": "measured labour, cost and durability justify knitting or weaving",
+         "then": "clo-knit-weave"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The household's recurring clothing and textile needs.",
+      "safety": "No DIY substitutes for certified PPE; no repairs that compromise certified footwear; protective clothing selected from a hazard assessment.",
+      "locator": "",
+      "outcome": "Clothing and household textiles last longer at predictable cost, with less replacement.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "items",
+        "basis": "",
+        "state": "unknown",
+        "metric": "repeat products per year",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-CLOTHING:QA1",
+        "condition": "the repair basket shows making simple garments or textiles is worthwhile"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "garment service life relative to baseline",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-CLOTHING:CLO-R3"
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "replacement purchases relative to baseline",
+        "source": null,
+        "target": null,
+        "compare": "<",
+        "locator": "",
+        "research": "map:CM-CLOTHING:QA1"
+       }
+      ],
+      "evidence": "Repeat build, wear and cost comparison records.",
+      "unknowns": [
+       {
+        "question": "Durability that counts as acceptable",
+        "research": "map:CM-CLOTHING:QA1",
+        "significance": "sets the criteria"
+       }
+      ],
+      "acceptance": "Wear and use records over seasons; cost of durable purchase, repair and making compared.",
+      "conditions": "Several seasons of use.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Wear and use records over seasons; cost of durable purchase, repair and making compared."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "clo-protective-clothing"
+   ]
+  },
+  "CM-FOOD": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "env-soil-weather-monitoring",
+       "soil-rotation-planning",
+       "food-sowing-transplanting",
+       "food-soil-preparation",
+       {
+        "if": {
+         "condition": "the soil water assessment shows irrigation or drainage is needed",
+         "then": "soil-water-management"
+        }
+       },
+       "food-pest-weed-management",
+       "food-harvest-cleaning",
+       "food-basket-planning"
+      ]
+     },
+     "level": {
+      "note": "Humanitarian planning figure; age, population needs, seasonality and nutritional balance change individual requirements.",
+      "basis": "external",
+      "demand": "Every person in the households served. Sphere is a population planning figure: age, activity, pregnancy and illness change individual needs.",
+      "safety": "Food safety of produce: pesticides to label, manure handled for pathogen control; human-derived nutrients only by validated, authorised recovery (CM-SANITATION).",
+      "locator": "",
+      "outcome": "Enough food energy and nutrients for every person in the household, all year.",
+      "sources": [
+       "sphere-fsn-6-1"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "kcal",
+        "basis": "Sphere food assistance standard 6.1",
+        "state": "evidenced",
+        "metric": "food energy per person per day",
+        "source": "sphere-fsn-6-1",
+        "target": 2100.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1: 10-12%",
+        "state": "evidenced",
+        "metric": "energy from protein",
+        "source": "sphere-fsn-6-1",
+        "target": 10.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1: 10-12%",
+        "state": "evidenced",
+        "metric": "energy from protein",
+        "source": "sphere-fsn-6-1",
+        "target": 12.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1",
+        "state": "evidenced",
+        "metric": "energy from fat",
+        "source": "sphere-fsn-6-1",
+        "target": 17.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "the map's own share; the rest is stored, bought or shared",
+        "unit": "kcal",
+        "basis": "",
+        "state": "unknown",
+        "metric": "food energy produced locally per person per day, after losses",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA1",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "which micronutrients, at what reference intakes",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "micronutrient requirements",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA1",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "losses between harvest and plate",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Basket plan, composition source, crop and storage records.",
+      "unknowns": [
+       {
+        "question": "Micronutrients to track and their reference intakes",
+        "research": "map:CM-FOOD:QA1",
+        "significance": "completes the criteria"
+       },
+       {
+        "question": "Losses in cold-climate storage by food group",
+        "research": "map:CM-FOOD:QA1",
+        "significance": "sets losses"
+       }
+      ],
+      "acceptance": "Planning reference for a population, not an individual dietary target.",
+      "conditions": "All year, from local production with whatever is stored, bought or shared.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "A food basket plan with composition data compared with the reference; a season of production and loss records."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "env-soil-weather-monitoring",
+       "soil-rotation-planning",
+       "food-sowing-transplanting",
+       "food-soil-preparation",
+       {
+        "if": {
+         "condition": "the soil water assessment shows irrigation or drainage is needed",
+         "then": "soil-water-management"
+        }
+       },
+       "food-pest-weed-management",
+       "food-harvest-cleaning",
+       {
+        "if": {
+         "condition": "stored food does not cover winter fruit and vegetable needs",
+         "then": "winter-protected-cultivation"
+        }
+       },
+       "food-basket-planning"
+      ]
+     },
+     "level": {
+      "note": "Energy, protein, fat and micronutrient minimums carry over from the minimum level; Sphere's 12% protein ceiling is a ration-planning range and does not.",
+      "basis": "external",
+      "demand": "Every person in the household.",
+      "safety": "As minimum.",
+      "locator": "",
+      "outcome": "A healthy diet available year-round.",
+      "sources": [
+       "who-healthy-diet-2026"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "g",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "fruit and vegetables per person per day",
+        "source": "who-healthy-diet-2026",
+        "target": 400.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "kcal",
+        "basis": "Sphere food assistance standard 6.1",
+        "state": "evidenced",
+        "metric": "food energy per person per day",
+        "source": "sphere-fsn-6-1",
+        "target": 2100.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1: the 10% lower bound",
+        "state": "evidenced",
+        "metric": "energy from protein",
+        "source": "sphere-fsn-6-1",
+        "target": 10.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1",
+        "state": "evidenced",
+        "metric": "energy from total fat",
+        "source": "sphere-fsn-6-1",
+        "target": 17.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "energy from total fat",
+        "source": "who-healthy-diet-2026",
+        "target": 30.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "energy from free sugars",
+        "source": "who-healthy-diet-2026",
+        "target": 10.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "g",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "salt per person per day",
+        "source": "who-healthy-diet-2026",
+        "target": 5.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "share of the basket local production supplies, by month",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA1",
+        "condition": ""
+       },
+       {
+        "note": "which micronutrients, at what reference intakes",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "micronutrient requirements",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Basket plan and a year of household records.",
+      "unknowns": [
+       {
+        "question": "What local production can supply in each month",
+        "research": "map:CM-FOOD:QA1",
+        "significance": "sets what must be stored or bought"
+       },
+       {
+        "question": "Field and garden yields in a cold climate",
+        "research": "map:CM-FOOD:FD-R1",
+        "significance": "sets areas"
+       }
+      ],
+      "acceptance": "Dietary reference; local production alone is not claimed to meet it.",
+      "conditions": "All year, including winter: fresh food from cover and field, the rest from store (CM-PRESERVE) or purchase.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "A year of household records of food from local production, store and purchase against the WHO targets."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "env-soil-weather-monitoring",
+       "soil-rotation-planning",
+       "food-sowing-transplanting",
+       "food-soil-preparation",
+       {
+        "if": {
+         "condition": "the soil water assessment shows irrigation or drainage is needed",
+         "then": "soil-water-management"
+        }
+       },
+       "food-pest-weed-management",
+       {
+        "if": {
+         "condition": "the varieties the crop plan needs cannot be obtained reliably",
+         "then": "food-seed-commons"
+        }
+       },
+       "food-harvest-cleaning",
+       "winter-protected-cultivation",
+       "food-basket-planning",
+       {
+        "if": {
+         "condition": "small livestock are kept",
+         "then": "food-small-livestock"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Human-derived nutrients only by validated, authorised recovery (CM-SANITATION S08). Every nutrition criterion of the baseline level applies.",
+      "basis": "ac-proposed",
+      "demand": "Every person in the household.",
+      "safety": "As minimum; recovered human-derived nutrients only through CM-SANITATION S08.",
+      "locator": "",
+      "outcome": "Most of the diet grown locally all year with low external inputs.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "'most' in the need's improved threshold is not yet a number",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "share of the household basket grown locally",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA2",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "g",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "fruit and vegetables per person per day",
+        "source": "who-healthy-diet-2026",
+        "target": 400.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "kcal",
+        "basis": "Sphere food assistance standard 6.1",
+        "state": "evidenced",
+        "metric": "food energy per person per day",
+        "source": "sphere-fsn-6-1",
+        "target": 2100.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1: the 10% lower bound",
+        "state": "evidenced",
+        "metric": "energy from protein",
+        "source": "sphere-fsn-6-1",
+        "target": 10.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "Sphere food assistance standard 6.1",
+        "state": "evidenced",
+        "metric": "energy from total fat",
+        "source": "sphere-fsn-6-1",
+        "target": 17.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "external inputs per area",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA2",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's improved threshold",
+        "state": "assumed",
+        "metric": "seed for the crop plan secured before each season",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "which micronutrients, at what reference intakes",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "micronutrient requirements",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-FOOD:QA1",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "energy from total fat",
+        "source": "who-healthy-diet-2026",
+        "target": 30.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "energy from free sugars",
+        "source": "who-healthy-diet-2026",
+        "target": 10.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "g",
+        "basis": "WHO healthy diet",
+        "state": "evidenced",
+        "metric": "salt per person per day",
+        "source": "who-healthy-diet-2026",
+        "target": 5.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "evidence": "Two seasons of crop, input and basket records.",
+      "unknowns": [
+       {
+        "question": "What share counts as most of the diet",
+        "research": "map:CM-FOOD:QA2",
+        "significance": "sets the improved target"
+       },
+       {
+        "question": "Whether soilless winter growing beats unheated cover",
+        "research": "map:CM-FOOD:QA2",
+        "significance": "decides the condition in the improved rule"
+       }
+      ],
+      "acceptance": "Measured seasonal yields and inputs against the household food basket.",
+      "conditions": "All year; fertility returned from the household's own residues; seed secured each season, saved where the varieties cannot be obtained reliably; protected cultivation for winter greens.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Measured seasonal yields and inputs against the household food basket."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": []
+  },
+  "CM-ELECTRIC": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "elec-load-assessment",
+       {
+        "any": [
+         "elec-supply-access",
+         "elec-local-generation"
+        ]
+       },
+       "elec-site-distribution",
+       "elec-protection-isolation-transfer",
+       "elec-service-maintenance"
+      ]
+     },
+     "level": {
+      "note": "MTF tiers (ESMAP 2015) are references, not targets, and no substitute for local electrical law.",
+      "basis": "ac-proposed",
+      "demand": "The essential loads in the load inventory.",
+      "safety": "Electrical design, installation and verification are qualified work under local rules; no cable, earthing or protection values are given here. No backfeed.",
+      "locator": "",
+      "outcome": "Defined essential loads served safely under normal conditions, with an outage plan.",
+      "sources": [
+       "esmap-mtf-2015"
+      ],
+      "capacity": [
+       {
+        "note": "Reference only: MTF Tier 1 is at least 12 Wh a day",
+        "unit": "kWh/day",
+        "basis": "",
+        "state": "unknown",
+        "metric": "energy for essential loads",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:EL-R1"
+       },
+       {
+        "note": "Reference only: MTF Tier 1 is at least 3 W",
+        "unit": "kW",
+        "basis": "",
+        "state": "unknown",
+        "metric": "peak simultaneous demand of essential loads",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:EL-R1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "local electrical rules",
+        "state": "assumed",
+        "metric": "installation verified by a qualified person",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "outage plan exercised",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "evidence": "Load inventory, measurements, verification record, exercise record.",
+      "unknowns": [
+       {
+        "question": "The essential loads and their energy and peak demand",
+        "research": "map:CM-ELECTRIC:EL-R1",
+        "significance": "sets capacity"
+       }
+      ],
+      "acceptance": "Load inventory, measured power and operating duration, qualified electrical verification, contingency exercise.",
+      "conditions": "Normal supply; an outage plan for the essential loads.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Load inventory, measured power and operating duration, qualified electrical verification, contingency exercise."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "elec-load-assessment",
+       {
+        "any": [
+         "elec-supply-access",
+         "elec-local-generation"
+        ]
+       },
+       "elec-battery-storage",
+       "elec-site-distribution",
+       "elec-protection-isolation-transfer",
+       "elec-service-maintenance",
+       {
+        "if": {
+         "then": "elec-demand-management",
+         "condition": "measured peak demand exceeds the confirmed supply capacity"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Reference only: MTF Tier 3 is at least 200 W and 1 kWh a day, 8 hours including 3 in the evening.",
+      "basis": "ac-proposed",
+      "demand": "Normal household loads, the workshop's selected tools, and the agreed critical loads.",
+      "safety": "Electrical design, installation and verification are qualified work under local rules; no cable, earthing or protection values are given here. No backfeed.",
+      "locator": "",
+      "outcome": "Normal loads and selected productive tools served without unsafe overloads; a documented backup route covers the chosen critical-load duty.",
+      "sources": [
+       "esmap-mtf-2015"
+      ],
+      "capacity": [
+       {
+        "note": "Reference only: MTF Tier 3 is at least 1 kWh a day",
+        "unit": "kWh/day",
+        "basis": "",
+        "state": "unknown",
+        "metric": "energy for normal loads",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:EL-R1"
+       },
+       {
+        "note": "Reference only: MTF Tier 3 is at least 200 W",
+        "unit": "kVA",
+        "basis": "",
+        "state": "unknown",
+        "metric": "peak simultaneous demand including tool starting surges",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:EL-R1"
+       },
+       {
+        "note": "",
+        "unit": "h",
+        "basis": "",
+        "state": "unknown",
+        "metric": "backup duration for the critical loads",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "service interruptions per year",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:QA1"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's baseline threshold",
+        "state": "assumed",
+        "metric": "backup route transfer tested without backfeed",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "evidence": "Metering log, backup test record, verification record.",
+      "unknowns": [
+       {
+        "question": "Backup duration for the critical-load duty",
+        "research": "map:CM-ELECTRIC:QA1",
+        "significance": "sets backup capacity"
+       },
+       {
+        "question": "Which loads are critical",
+        "research": "map:CM-ELECTRIC:EL-R5",
+        "significance": "sets the backup duty"
+       }
+      ],
+      "acceptance": "Record delivered kWh, peak demand, service interruptions, power quality, backup test and costs.",
+      "conditions": "All seasons, including the winter peak; one documented backup route.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Delivered kWh, peak demand, interruptions, power quality, backup test and costs recorded."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "elec-load-assessment",
+       {
+        "any": [
+         "elec-supply-access",
+         "elec-local-generation"
+        ]
+       },
+       "elec-battery-storage",
+       "elec-site-distribution",
+       "elec-protection-isolation-transfer",
+       "elec-service-maintenance",
+       {
+        "if": {
+         "then": "elec-demand-management",
+         "condition": "measured peak demand exceeds the confirmed supply capacity"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Reference only: MTF Tier 5 is at least 2 kW and 8.2 kWh a day, 23 hours.",
+      "basis": "ac-proposed",
+      "demand": "The agreed critical loads through the specified disruption.",
+      "safety": "Electrical design, installation and verification are qualified work under local rules; no cable, earthing or protection values are given here. No backfeed.",
+      "locator": "",
+      "outcome": "Critical services survive the specified disruption; lower lifecycle cost or dependence shown without reducing safety or service.",
+      "sources": [
+       "esmap-mtf-2015"
+      ],
+      "capacity": [
+       {
+        "note": "Reference only: MTF Tier 5 is at least 8.2 kWh a day",
+        "unit": "kWh",
+        "basis": "",
+        "state": "unknown",
+        "metric": "critical-load energy through the specified disruption",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "lifecycle cost relative to grid-only service",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:EL-R3"
+       }
+      ],
+      "evidence": "Outage test record, seasonal logs, lifecycle analysis.",
+      "unknowns": [
+       {
+        "question": "The disruption to design for",
+        "research": "map:CM-ELECTRIC:QA1",
+        "significance": "sets the improved targets"
+       },
+       {
+        "question": "Grid upgrade, generation or shared tools for the profile",
+        "research": "map:CM-ELECTRIC:EL-R3",
+        "significance": "sets the route"
+       }
+      ],
+      "acceptance": "Controlled outage, transfer and recovery test; seasonal generation and load measurements; lifecycle sensitivity analysis.",
+      "conditions": "A specified outage, including a winter outage.",
+      "reliability": [
+       {
+        "note": "",
+        "unit": "min",
+        "basis": "",
+        "state": "unknown",
+        "metric": "time to restore critical loads",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-ELECTRIC:QA1"
+       }
+      ],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Controlled outage, transfer and recovery test; seasonal generation and load measurements; lifecycle sensitivity analysis."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "elec-battery-storage",
+    "elec-local-generation",
+    "elec-protection-isolation-transfer",
+    "elec-service-maintenance",
+    "elec-site-distribution"
+   ]
+  },
+  "CM-COMMS": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "comms-public-warning",
+       "comms-emergency-calling"
+      ]
+     },
+     "level": {
+      "note": "The emergency number and warning channels are those of the place of use; the site profile names them.",
+      "basis": "ac-proposed",
+      "demand": "Every person at the property, including visitors.",
+      "safety": "Emergency access is verified by safe non-emergency methods, never by calling the emergency number to test.",
+      "locator": "",
+      "outcome": "Anyone at the property can reach emergency services and receives public warnings.",
+      "sources": [
+       "kriis-threat-alert"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "h",
+        "basis": "",
+        "state": "unknown",
+        "metric": "time the emergency call path and warning reception run on backup energy",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-COMMS:QA1",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "an emergency call can be placed from the house and each work area",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "national public warnings are received at the property",
+        "source": "kriis-threat-alert",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "dBm",
+        "basis": "",
+        "state": "unknown",
+        "metric": "mobile signal level for dependable calls indoors",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-COMMS:QA1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Coverage walk record, warning reception log, outage test record.",
+      "unknowns": [
+       {
+        "question": "Signal level and backup endurance targets",
+        "research": "map:CM-COMMS:QA1",
+        "significance": "complete the minimum"
+       }
+      ],
+      "acceptance": "Verify emergency access by safe non-emergency methods; confirm warning reception at the property.",
+      "conditions": "At any time, including power and network outages, in the house and the work areas where people spend time.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Coverage walk with the operator's test methods; warning reception confirmed at the property; outage test on backup energy."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "comms-public-warning",
+       "comms-emergency-calling",
+       "comms-internet-backhaul",
+       "comms-site-network",
+       "comms-offline-knowledge",
+       "comms-resilience-check"
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The household and the buildings and work areas it uses.",
+      "safety": "As minimum.",
+      "locator": "",
+      "outcome": "Connected and informed: internet at the house, a network across the buildings, offline references, and communications that survive an outage.",
+      "sources": [
+       "err-rural-internet-2026"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "Mbps",
+        "basis": "the level rural users describe as adequate for home use",
+        "state": "evidenced",
+        "metric": "internet download speed at the house",
+        "source": "err-rural-internet-2026",
+        "target": 30.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "h",
+        "basis": "",
+        "state": "unknown",
+        "metric": "time the devices that matter run on backup energy",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-COMMS:QA1",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's baseline threshold",
+        "state": "assumed",
+        "metric": "the network covers the buildings and work areas in use",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's baseline threshold",
+        "state": "assumed",
+        "metric": "offline maps and references work without the internet",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "evidence": "Speed test log, coverage map, outage test record.",
+      "unknowns": [
+       {
+        "question": "Backup endurance for the devices that matter",
+        "research": "map:CM-COMMS:QA1",
+        "significance": "sets backup capacity"
+       }
+      ],
+      "acceptance": "Speed tests; coverage walk; outage test of backup energy and offline operation.",
+      "conditions": "All year, including outages of power or the network.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Speed tests; coverage walk; outage test of backup energy and offline operation."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "comms-public-warning",
+       "comms-emergency-calling",
+       "comms-internet-backhaul",
+       "comms-site-network",
+       "comms-offline-knowledge",
+       "comms-offgrid-messaging",
+       {
+        "if": {
+         "then": "comms-sensor-network",
+         "condition": "readings from sensors elsewhere on the property must reach the household"
+        }
+       },
+       "comms-resilience-check"
+      ]
+     },
+     "level": {
+      "note": "Both requirements follow from the improved outcome, not from a standard: a second independent internet path so the loss of one leaves service, and messaging with neighbours for when public networks fail together, as in a long power cut.",
+      "basis": "ac-proposed",
+      "demand": "The household and its neighbours.",
+      "safety": "As minimum; radio use within licence-free rules where applied.",
+      "locator": "",
+      "outcome": "Redundant and off-grid: two independent internet paths, messaging with neighbours without public networks, and sensor readings from across the property where needed.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "paths",
+        "basis": "the improved outcome: service through the loss of any one path needs a second path that does not share its failure (another medium or operator)",
+        "state": "assumed",
+        "metric": "independent internet paths",
+        "source": null,
+        "target": 2.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the improved outcome: service through the loss of any one path",
+        "state": "assumed",
+        "metric": "each path fails over to the other",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "km",
+        "basis": "",
+        "state": "unknown",
+        "metric": "off-grid messaging reach to neighbours",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-COMMS:QA1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Failover and reach test records.",
+      "unknowns": [
+       {
+        "question": "What reach off-grid messaging needs",
+        "research": "map:CM-COMMS:QA1",
+        "significance": "sets the improved criterion"
+       }
+      ],
+      "acceptance": "Failover test of each path; off-grid messaging reach test.",
+      "conditions": "All year, including the loss of one internet path or of the mobile network.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Failover test of each path; off-grid messaging reach test."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "comms-emergency-calling"
+   ]
+  },
+  "CM-WATER": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "water-acquisition",
+       "water-source-protection",
+       {
+        "if": {
+         "condition": "the source does not deliver water by gravity",
+         "then": "water-lifting"
+        }
+       },
+       "water-distribution",
+       "safe-water-storage",
+       "water-quality-testing",
+       {
+        "if": {
+         "condition": "the source test finds a hazard that source protection does not control",
+         "then": "water-treatment-selection"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Emergency context, not routine potable supply.",
+      "basis": "external",
+      "demand": "Every person in the households served, in an emergency only.",
+      "safety": "Emergency thresholds are not routine potable requirements. Disinfectants are used to the product's instructions; no doses are given here.",
+      "locator": "",
+      "outcome": "Enough water for drinking, cooking and personal hygiene during an emergency, safe at the point of delivery.",
+      "sources": [
+       "sphere-2018"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "l",
+        "basis": "Sphere 2018 emergency minimum",
+        "state": "evidenced",
+        "metric": "water per person per day",
+        "source": "sphere-2018",
+        "target": 15.0,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "m",
+        "basis": "Sphere 2018 emergency minimum",
+        "state": "evidenced",
+        "metric": "distance from any household to the water point",
+        "source": "sphere-2018",
+        "target": 500.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "min",
+        "basis": "Sphere 2018 emergency minimum",
+        "state": "evidenced",
+        "metric": "queuing time at the water point",
+        "source": "sphere-2018",
+        "target": 30.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "l/day",
+        "basis": "",
+        "state": "unknown",
+        "metric": "treatment capacity where treatment is needed",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-WATER:QA1",
+        "condition": "the source test finds a hazard that source protection does not control"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "CFU/100 ml",
+        "basis": "Sphere 2018",
+        "state": "evidenced",
+        "metric": "thermotolerant coliforms at the point of delivery (unchlorinated)",
+        "source": "sphere-2018",
+        "target": 10.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": "the supply is not chlorinated"
+       },
+       {
+        "note": "",
+        "unit": "mg/l",
+        "basis": "Sphere 2018: 0.2-0.5 mg/l",
+        "state": "evidenced",
+        "metric": "free residual chlorine at the point of delivery (chlorinated)",
+        "source": "sphere-2018",
+        "target": 0.2,
+        "compare": ">=",
+        "locator": "",
+        "research": "",
+        "condition": "the supply is chlorinated"
+       },
+       {
+        "note": "",
+        "unit": "mg/l",
+        "basis": "Sphere 2018: 0.2-0.5 mg/l",
+        "state": "evidenced",
+        "metric": "free residual chlorine at the point of delivery (chlorinated)",
+        "source": "sphere-2018",
+        "target": 0.5,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": "the supply is chlorinated"
+       },
+       {
+        "note": "",
+        "unit": "NTU",
+        "basis": "Sphere 2018",
+        "state": "evidenced",
+        "metric": "turbidity at the point of delivery",
+        "source": "sphere-2018",
+        "target": 5.0,
+        "compare": "<",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "Sphere 2018",
+        "state": "evidenced",
+        "metric": "storage is clean and covered",
+        "source": "sphere-2018",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "evidence": "Meter log, observations and dated test results with the method used.",
+      "unknowns": [
+       {
+        "question": "How many days of emergency reserve a household should hold",
+        "research": "map:CM-WATER:QA1",
+        "significance": "sets emergency storage"
+       }
+      ],
+      "acceptance": "Emergency threshold: measured volume, distance and point-of-delivery tests.",
+      "conditions": "A supply failure or emergency, in any season including freezing weather.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Volume metered over a week; distance and queuing observed; point-of-delivery tests for faecal indicators, free residual chlorine and turbidity."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "water-acquisition",
+       "water-source-protection",
+       {
+        "if": {
+         "condition": "the source does not deliver water by gravity",
+         "then": "water-lifting"
+        }
+       },
+       "water-distribution",
+       "safe-water-storage",
+       "water-quality-testing",
+       {
+        "if": {
+         "condition": "the source test finds a hazard that source protection does not control",
+         "then": "water-treatment-selection"
+        }
+       },
+       "water-operation-maintenance"
+      ]
+     },
+     "level": {
+      "note": "WHO GDWQ Table 7.10.",
+      "basis": "external",
+      "demand": "Drinking, cooking and personal hygiene for every person in the household.",
+      "safety": "National drinking-water requirements apply. A microbial indicator or turbidity result is not proof that chemical contaminants are absent. Treatment is matched to the hazards the source test finds.",
+      "locator": "",
+      "outcome": "Safe drinking water from a protected source, stored safely, available all year.",
+      "sources": [
+       "who-gdwq-4"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "l",
+        "basis": "",
+        "state": "unknown",
+        "metric": "water per person per day for routine use",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-WATER:QA1",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "l",
+        "basis": "",
+        "state": "unknown",
+        "metric": "safe storage per household",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-WATER:QA1",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "l/day",
+        "basis": "",
+        "state": "unknown",
+        "metric": "treatment capacity where treatment is needed",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-WATER:QA1",
+        "condition": "the source test finds a hazard that source protection does not control"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "per 100 ml",
+        "basis": "must not be detectable",
+        "state": "evidenced",
+        "metric": "E. coli or thermotolerant coliforms in any 100 ml sample at the point of use",
+        "source": "who-gdwq-4",
+        "target": 0.0,
+        "compare": "=",
+        "locator": "Table 7.10",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "the national limit for each contaminant found",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "chemical contaminants the source test finds",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-WATER:WA-R1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Laboratory results for source and point of use, sanitary inspection record, storage and maintenance log.",
+      "unknowns": [
+       {
+        "question": "Which hazards the source has, and so whether treatment is needed",
+        "research": "map:CM-WATER:WA-R1",
+        "significance": "decides the condition in the baseline rule"
+       },
+       {
+        "question": "Routine volume per person and storage per household",
+        "research": "map:CM-WATER:QA1",
+        "significance": "sets the baseline capacity"
+       }
+      ],
+      "acceptance": "Source testing and point-of-use testing; national drinking-water requirements apply. A microbial indicator or turbidity result is not proof that chemical contaminants are absent.",
+      "conditions": "All year, including freezing winters and dry periods; the household's own or a shared source.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Source testing and point-of-use testing through the seasons, by an accredited laboratory."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "water-acquisition",
+       "water-source-protection",
+       {
+        "if": {
+         "condition": "the source does not deliver water by gravity",
+         "then": "water-lifting"
+        }
+       },
+       "water-distribution",
+       "safe-water-storage",
+       "water-quality-testing",
+       {
+        "if": {
+         "condition": "the source test finds a hazard that source protection does not control",
+         "then": "water-treatment-selection"
+        }
+       },
+       "water-operation-maintenance",
+       "water-system-monitoring"
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "Every person in the household.",
+      "safety": "As baseline.",
+      "locator": "",
+      "outcome": "Safe water on or near the premises, continuously available, with less labour, energy and cost.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "min",
+        "basis": "",
+        "state": "unknown",
+        "metric": "labour per day to supply the household",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-WATER:QA2",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "kWh/m³",
+        "basis": "",
+        "state": "unknown",
+        "metric": "energy per cubic metre delivered",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-WATER:QA2",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "per 100 ml",
+        "basis": "must not be detectable",
+        "state": "evidenced",
+        "metric": "E. coli or thermotolerant coliforms in any 100 ml sample at the point of use",
+        "source": "who-gdwq-4",
+        "target": 0.0,
+        "compare": "=",
+        "locator": "Table 7.10",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "EUR/m³",
+        "basis": "",
+        "state": "unknown",
+        "metric": "cost per cubic metre delivered",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-WATER:QA2",
+        "condition": ""
+       }
+      ],
+      "evidence": "A year of monitoring records with test results.",
+      "unknowns": [
+       {
+        "question": "What availability and restore time count as continuous",
+        "research": "map:CM-WATER:QA2",
+        "significance": "sets the improved targets"
+       }
+      ],
+      "acceptance": "Measured availability, energy and cost over a year.",
+      "conditions": "All year, including freezing winters.",
+      "reliability": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "supply availability over a year",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-WATER:QA2",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "h",
+        "basis": "",
+        "state": "unknown",
+        "metric": "time to restore supply after a failure",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-WATER:QA2",
+        "condition": ""
+       }
+      ],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Measured availability, energy, labour and cost over a year from the monitoring record."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "water-disinfection",
+    "water-filtration",
+    "water-operation-maintenance",
+    "water-source-protection",
+    "water-treatment-selection"
+   ]
+  },
+  "CM-SANITATION": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "san-sanitation-safety-planning",
+       "san-toilet-containment",
+       "san-handwashing",
+       "san-stream-separation"
+      ]
+     },
+     "level": {
+      "note": "Emergency-context reference (FSM TWiG 2021): toilets at least 30 m from water sources unless lined; pit bottom at least 1.5 m above the water table. Local rules govern; no setbacks are derived from assumptions.",
+      "basis": "ac-proposed",
+      "demand": "Every user, including people with limited mobility.",
+      "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+      "locator": "",
+      "outcome": "An accessible hygienic toilet and handwashing; no uncontrolled exposure or discharge; a safe management route identified for collected waste.",
+      "sources": [
+       "who-gsh-2018",
+       "fsm-twig-quality-standards-2021"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "users",
+        "basis": "",
+        "state": "unknown",
+        "metric": "users per toilet",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-SANITATION:QA1",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "WHO 2018",
+        "state": "evidenced",
+        "metric": "handwashing with soap and water at the toilet",
+        "source": "who-gsh-2018",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "Emergency-context reference: 30 m unless lined (FSM TWiG 2021); local rules govern",
+        "unit": "m",
+        "basis": "",
+        "state": "unknown",
+        "metric": "distance from toilet containment to water sources",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-SANITATION:SA-R1",
+        "condition": ""
+       },
+       {
+        "metric": "a permitted endpoint identified for every collected stream",
+        "compare": "=",
+        "target": 1.0,
+        "unit": "pass",
+        "state": "assumed",
+        "basis": "the need's minimum threshold",
+        "source": null,
+        "locator": "",
+        "research": "",
+        "condition": "",
+        "note": ""
+       }
+      ],
+      "evidence": "Inspection record naming the provider and endpoint.",
+      "unknowns": [
+       {
+        "question": "The applicable approval route and setbacks",
+        "research": "map:CM-SANITATION:SA-R1",
+        "significance": "sets the criteria"
+       }
+      ],
+      "acceptance": "Inspect the sanitation chain, hygiene, accessibility and failure modes; identify the responsible service provider and permitted endpoint.",
+      "conditions": "All year, including frost.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Sanitation chain, hygiene, accessibility and failure modes inspected; the responsible service provider and permitted endpoint identified."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "san-sanitation-safety-planning",
+       "san-toilet-containment",
+       "san-handwashing",
+       "san-operation-maintenance",
+       {
+        "per": {
+         "set": "waste-streams",
+         "each": {
+          "all": [
+           "san-stream-separation",
+           {
+            "any": [
+             "san-lawful-disposal",
+             "san-nutrient-recovery"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "per": {
+         "set": "streams-needing-treatment",
+         "each": {
+          "any": [
+           "san-excreta-treatment",
+           "san-greywater-treatment"
+          ]
+         }
+        }
+       },
+       {
+        "if": {
+         "condition": "waste is emptied or piped off the premises",
+         "then": "san-emptying-conveyance"
+        }
+       },
+       {
+        "if": {
+         "condition": "urine is diverted",
+         "then": "san-urine-management"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "JMP SDG 6.2.1 'safely managed' is the reference definition.",
+      "basis": "ac-proposed",
+      "demand": "Each waste stream the household produces.",
+      "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+      "locator": "",
+      "outcome": "Every selected waste stream managed through approved containment, treatment or authorised removal; drinking water protected; maintenance demonstrated.",
+      "sources": [
+       "who-ssp-2022",
+       "jmp-sdg621-metadata-2021"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "l/day",
+        "basis": "",
+        "state": "unknown",
+        "metric": "volume by stream",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-SANITATION:SA-R2",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the reference definition",
+        "state": "evidenced",
+        "metric": "safely managed as defined by JMP SDG 6.2.1",
+        "source": "jmp-sdg621-metadata-2021",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "treatment performance for faeces and sludge",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-SANITATION:QA1",
+        "condition": "faeces or sludge are treated on site"
+       },
+       {
+        "metric": "treatment performance for greywater",
+        "compare": ">=",
+        "target": null,
+        "unit": "",
+        "state": "unknown",
+        "basis": "",
+        "source": null,
+        "locator": "",
+        "research": "map:CM-SANITATION:QA1",
+        "condition": "greywater is treated on the premises",
+        "note": ""
+       }
+      ],
+      "evidence": "Safety plan, approval, collection and disposal records.",
+      "unknowns": [
+       {
+        "question": "Treatment performance and testing required",
+        "research": "map:CM-SANITATION:QA1",
+        "significance": "completes the criteria"
+       },
+       {
+        "question": "Cold-climate options",
+        "research": "map:CM-SANITATION:SA-R3",
+        "significance": "decides routes"
+       }
+      ],
+      "acceptance": "Sanitation safety plan, site-specific approval and operational checks; records of collection, treatment and disposal.",
+      "conditions": "All year, including frost and high groundwater.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Sanitation safety plan, site-specific approval and operational checks; records of collection, treatment and disposal through a winter."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "san-sanitation-safety-planning",
+       "san-toilet-containment",
+       "san-handwashing",
+       "san-nutrient-recovery",
+       "san-operation-maintenance",
+       {
+        "per": {
+         "set": "waste-streams",
+         "each": {
+          "all": [
+           "san-stream-separation",
+           {
+            "any": [
+             "san-lawful-disposal",
+             "san-nutrient-recovery"
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "per": {
+         "set": "streams-needing-treatment",
+         "each": {
+          "any": [
+           "san-excreta-treatment",
+           "san-greywater-treatment"
+          ]
+         }
+        }
+       },
+       {
+        "if": {
+         "condition": "waste is emptied or piped off the premises",
+         "then": "san-emptying-conveyance"
+        }
+       },
+       {
+        "if": {
+         "condition": "urine is diverted",
+         "then": "san-urine-management"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The eligible streams.",
+      "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+      "locator": "",
+      "outcome": "Safe, lawful reuse of eligible nutrients and materials reduces external inputs or waste handling without increasing exposure, pollution or disease risk.",
+      "sources": [
+       "who-gsh-2018"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "kg/year",
+        "basis": "",
+        "state": "unknown",
+        "metric": "nutrients recovered and lawfully reused",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-SANITATION:SA-R4",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's improved threshold",
+        "state": "assumed",
+        "metric": "end use authorised",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "pathogen reduction before reuse",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-SANITATION:QA1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Test results, nutrient balance, review and authorisation.",
+      "unknowns": [
+       {
+        "question": "Which recovery is lawful where applied",
+        "research": "map:CM-SANITATION:SA-R4",
+        "significance": "decides reuse"
+       }
+      ],
+      "acceptance": "Validated treatment and end-use risk controls, testing, nutrient balance, independent review and authorisation.",
+      "conditions": "Validated treatment and authorised end use.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Validated treatment and end-use risk controls, testing, nutrient balance, independent review and authorisation."
+     }
+    }
+   },
+   "sets": {
+    "waste-streams": [
+     "faeces and urine",
+     "greywater",
+     "animal manure",
+     "clean organic waste"
+    ],
+    "streams-needing-treatment": [
+     "faeces and urine",
+     "greywater"
+    ]
+   },
+   "covers": {
+    "san-stream-separation": {
+     "waste-streams": [
+      "faeces and urine",
+      "greywater",
+      "animal manure",
+      "clean organic waste"
+     ]
+    },
+    "san-emptying-conveyance": {
+     "waste-streams": [
+      "faeces and urine",
+      "greywater"
+     ]
+    },
+    "san-excreta-treatment": {
+     "waste-streams": [
+      "faeces and urine"
+     ],
+     "streams-needing-treatment": [
+      "faeces and urine"
+     ]
+    },
+    "san-lawful-disposal": {
+     "waste-streams": [
+      "faeces and urine",
+      "greywater",
+      "animal manure",
+      "clean organic waste"
+     ]
+    },
+    "san-nutrient-recovery": {
+     "waste-streams": [
+      "animal manure",
+      "clean organic waste"
+     ]
+    },
+    "san-greywater-treatment": {
+     "streams-needing-treatment": [
+      "greywater"
+     ]
+    }
+   },
+   "safety_critical": [
+    "san-emptying-conveyance",
+    "san-excreta-treatment",
+    "san-greywater-treatment",
+    "san-lawful-disposal",
+    "san-nutrient-recovery",
+    "san-operation-maintenance",
+    "san-sanitation-safety-planning",
+    "san-stream-separation",
+    "san-urine-management"
+   ]
+  },
+  "CM-PRESERVE": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "store-storage-planning",
+       {
+        "if": {
+         "condition": "the household stores produce it harvests",
+         "then": "food-harvest-cleaning"
+        }
+       },
+       {
+        "per": {
+         "set": "food-basket",
+         "each": {
+          "any": [
+           "store-hermetic-dry-storage",
+           "store-root-cellar",
+           "off-grid-cold-storage",
+           "store-drying",
+           "store-fermentation-canning",
+           "store-thermal-preservation"
+          ]
+         }
+        }
+       },
+       "store-packaging-traceability",
+       {
+        "if": {
+         "condition": "food is held in chilled, frozen or cool humid storage",
+         "then": "store-cold-chain-monitoring"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Reference parameters: refrigerated food at or below 4 °C and frozen at -18 °C (US FDA); low-acid foods canned only by tested pressure-canning procedures (USDA 2015).",
+      "basis": "ac-proposed",
+      "demand": "The foods the household selects.",
+      "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+      "locator": "",
+      "outcome": "A safe, commodity-appropriate storage route for selected staple and perishable foods; unsafe batches identified and discarded.",
+      "sources": [
+       "fda-storing-food-safely",
+       "usda-home-canning-2015"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "kg-months",
+        "basis": "",
+        "state": "unknown",
+        "metric": "usable kg-months stored",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-PRESERVE:PR-R2",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "°C",
+        "basis": "US FDA",
+        "state": "evidenced",
+        "metric": "refrigerated food temperature",
+        "source": "fda-storing-food-safely",
+        "target": 4.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": "chilled storage is used"
+       },
+       {
+        "note": "",
+        "unit": "°C",
+        "basis": "US FDA",
+        "state": "evidenced",
+        "metric": "frozen food temperature",
+        "source": "fda-storing-food-safely",
+        "target": -18.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": "frozen storage is used"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "USDA 2015",
+        "state": "evidenced",
+        "metric": "low-acid foods canned only by tested pressure-canning procedures",
+        "source": "usda-home-canning-2015",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": "low-acid foods are canned"
+       }
+      ],
+      "evidence": "Batch and storage records.",
+      "unknowns": [
+       {
+        "question": "Which foods the household stores",
+        "research": "map:CM-PRESERVE:PR-R2",
+        "significance": "selects the foods"
+       }
+      ],
+      "acceptance": "Record product, conditions, batch, validated procedure where needed, inspection and discard rules.",
+      "conditions": "The storage period of each selected food.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Product, conditions, batch, validated procedure where needed, inspection and discard rules recorded."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "store-storage-planning",
+       {
+        "if": {
+         "condition": "the household stores produce it harvests",
+         "then": "food-harvest-cleaning"
+        }
+       },
+       {
+        "per": {
+         "set": "food-basket",
+         "each": {
+          "any": [
+           "store-hermetic-dry-storage",
+           "store-root-cellar",
+           "off-grid-cold-storage",
+           "store-drying",
+           "store-fermentation-canning",
+           "store-thermal-preservation"
+          ]
+         }
+        }
+       },
+       "store-packaging-traceability",
+       {
+        "if": {
+         "condition": "food is held in chilled, frozen or cool humid storage",
+         "then": "store-cold-chain-monitoring"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Commodity conditions from UMaine Extension #4135 (for example potatoes 3-4 °C at 90-95% RH; onions 0 °C at 65-70% RH) apply per commodity.",
+      "basis": "ac-proposed",
+      "demand": "Every food group of the household's basket, for its storage period.",
+      "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+      "locator": "",
+      "outcome": "A seasonal storage and processing plan meets the household's food basket with validated methods and monitored storage.",
+      "sources": [
+       "umaine-4135-storage"
+      ],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "kg-months",
+        "basis": "",
+        "state": "unknown",
+        "metric": "usable kg-months stored against the basket",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-PRESERVE:PR-R2",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "°C",
+        "basis": "US FDA",
+        "state": "evidenced",
+        "metric": "refrigerated food temperature",
+        "source": "fda-storing-food-safely",
+        "target": 4.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": "chilled storage is used"
+       },
+       {
+        "note": "",
+        "unit": "°C",
+        "basis": "US FDA",
+        "state": "evidenced",
+        "metric": "frozen food temperature",
+        "source": "fda-storing-food-safely",
+        "target": -18.0,
+        "compare": "<=",
+        "locator": "",
+        "research": "",
+        "condition": "frozen storage is used"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "UMaine Extension #4135 by commodity (for example potatoes 3-4 °C at 90-95% RH)",
+        "state": "evidenced",
+        "metric": "each commodity held at its storage conditions",
+        "source": "umaine-4135-storage",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "storage loss by food group",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-PRESERVE:QA1",
+        "condition": ""
+       }
+      ],
+      "evidence": "Inventory, storage logs and loss records for each food group.",
+      "unknowns": [
+       {
+        "question": "Losses each route achieves per food group",
+        "research": "map:CM-PRESERVE:QA1",
+        "significance": "sets the targets"
+       },
+       {
+        "question": "Tested procedures for the basket",
+        "research": "map:CM-PRESERVE:PR-R5",
+        "significance": "decides the canning and fermentation routes"
+       }
+      ],
+      "acceptance": "Measure harvest input, usable output, spoilage, inventory and storage performance through the intended period.",
+      "conditions": "Through the year, including the storage season's temperature swings.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Harvest input, usable output, spoilage, inventory and storage performance measured through the intended period."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "store-storage-planning",
+       {
+        "if": {
+         "condition": "the household stores produce it harvests",
+         "then": "food-harvest-cleaning"
+        }
+       },
+       {
+        "per": {
+         "set": "food-basket",
+         "each": {
+          "any": [
+           "store-hermetic-dry-storage",
+           "store-root-cellar",
+           "off-grid-cold-storage",
+           "store-drying",
+           "store-fermentation-canning",
+           "store-thermal-preservation"
+          ]
+         }
+        }
+       },
+       "store-packaging-traceability",
+       {
+        "if": {
+         "condition": "food is held in chilled, frozen or cool humid storage",
+         "then": "store-cold-chain-monitoring"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The household's basket, and any products for sale.",
+      "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+      "locator": "",
+      "outcome": "Lower seasonal losses, cost or energy per usable kg; repeatable, traceable batches suitable for their use or for lawful sale.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "kg-months",
+        "basis": "",
+        "state": "unknown",
+        "metric": "usable kg-months stored against the basket",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-PRESERVE:PR-R2",
+        "condition": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "loss per usable kg relative to baseline",
+        "source": null,
+        "target": null,
+        "compare": "<",
+        "locator": "",
+        "research": "map:CM-PRESERVE:QA1",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "kWh/kg",
+        "basis": "",
+        "state": "unknown",
+        "metric": "energy per usable kg",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-PRESERVE:PR-R4",
+        "condition": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's improved threshold",
+        "state": "assumed",
+        "metric": "every batch traceable",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": ""
+       }
+      ],
+      "evidence": "Matched comparison records; batch traceability records.",
+      "unknowns": [
+       {
+        "question": "Drying or freezing on lifecycle cost",
+        "research": "map:CM-PRESERVE:PR-R4",
+        "significance": "decides routes"
+       },
+       {
+        "question": "Requirements for selling food where applied",
+        "research": "map:CM-PRESERVE:PR-R6",
+        "significance": "decides sale"
+       }
+      ],
+      "acceptance": "Compare matched products and conditions; measure yields, energy, labour and quality; meet applicable food-business requirements.",
+      "conditions": "Through the year.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Matched products and conditions compared; yields, energy, labour and quality measured; food-business requirements met where products are sold."
+     }
+    }
+   },
+   "sets": {
+    "food-basket": [
+     "grains and pulses",
+     "roots and tubers",
+     "cabbages and hardy vegetables",
+     "apples and pears",
+     "berries and soft fruit",
+     "leafy and tender vegetables",
+     "meat and fish",
+     "milk and dairy",
+     "eggs"
+    ]
+   },
+   "covers": {
+    "store-hermetic-dry-storage": {
+     "food-basket": [
+      "grains and pulses"
+     ]
+    },
+    "store-root-cellar": {
+     "food-basket": [
+      "roots and tubers",
+      "cabbages and hardy vegetables",
+      "apples and pears"
+     ]
+    },
+    "off-grid-cold-storage": {
+     "food-basket": [
+      "berries and soft fruit",
+      "leafy and tender vegetables",
+      "meat and fish",
+      "milk and dairy",
+      "eggs"
+     ]
+    },
+    "store-drying": {
+     "food-basket": [
+      "grains and pulses",
+      "apples and pears",
+      "berries and soft fruit"
+     ]
+    },
+    "store-fermentation-canning": {
+     "food-basket": [
+      "cabbages and hardy vegetables"
+     ]
+    },
+    "store-thermal-preservation": {
+     "food-basket": [
+      "apples and pears",
+      "berries and soft fruit",
+      "leafy and tender vegetables",
+      "meat and fish"
+     ]
+    }
+   },
+   "safety_critical": [
+    "store-cold-chain-monitoring",
+    "store-drying",
+    "store-fermentation-canning",
+    "store-thermal-preservation"
+   ]
+  },
+  "CM-INFRA": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "infra-site-assessment",
+       "infra-layout-access-planning",
+       "infra-site-access-routes",
+       "infra-inspection-maintenance",
+       {
+        "if": {
+         "then": "infra-surface-water-drainage",
+         "condition": "the walkdown finds water entering essential areas"
+        }
+       },
+       {
+        "if": {
+         "then": "infra-zoning-fencing",
+         "condition": "the walkdown finds dangerous areas"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The declared users and activities, including people with limited mobility.",
+      "safety": "Structural, excavation, electrical and significant drainage works need competent site-specific design and approvals; no dimensions or load capacities from assumptions. Existing infrastructure is not assumed sound, accessible or sufficient until inspected.",
+      "locator": "",
+      "outcome": "Hazards and access rights known; essential areas safely accessible and protected against obvious water ingress; dangerous areas isolated.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "every essential area reachable by a safe route",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "hazards and access rights recorded in a condition register",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "no obvious water ingress into essential areas",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's minimum threshold",
+        "state": "assumed",
+        "metric": "dangerous areas isolated",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "evidence": "Condition register, access check record, referrals.",
+      "unknowns": [
+       {
+        "question": "Which existing assets are serviceable",
+        "research": "map:CM-INFRA:INF-R4",
+        "significance": "decides between existing provision and new construction"
+       }
+      ],
+      "acceptance": "Walkdown, condition register, access check, owner or qualified referral for unresolved hazards.",
+      "conditions": "All seasons, including snow, thaw and heavy rain.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Walkdown, condition register and access check; unresolved hazards referred to the owner or a qualified person."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "infra-site-assessment",
+       "infra-layout-access-planning",
+       "infra-site-access-routes",
+       {
+        "if": {
+         "condition": "the assessment finds surface water or erosion affecting the premises or routes",
+         "then": "infra-surface-water-drainage"
+        }
+       },
+       {
+        "if": {
+         "condition": "the declared activities need sheltered or secure space",
+         "then": "shel-structure-envelope"
+        }
+       },
+       {
+        "if": {
+         "condition": "the assessment finds dangerous areas, or activities or animals to keep apart",
+         "then": "infra-zoning-fencing"
+        }
+       },
+       "infra-inspection-maintenance",
+       {
+        "if": {
+         "condition": "new or altered foundations are needed",
+         "then": "shel-frost-safe-foundation"
+        }
+       },
+       {
+        "if": {
+         "condition": "power, water or sanitation services are extended to or connected at the premises",
+         "then": "infra-utility-interfaces"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "The declared users, traffic, loads and service duties of each premises and route.",
+      "safety": "Structural, excavation, electrical and significant drainage works need competent site-specific design and approvals; no dimensions or load capacities from assumptions. Existing infrastructure is not assumed sound, accessible or sufficient until inspected.",
+      "locator": "",
+      "outcome": "Premises and routes support the declared users, loads, weather and service duties; approved structures and utility interfaces in place where required.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "route availability through the seasons for the declared traffic",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-INFRA:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "closures of essential routes per year",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-INFRA:QA1"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's baseline threshold",
+        "state": "assumed",
+        "metric": "surface water led to a lawful discharge without ingress or erosion",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the need's baseline threshold",
+        "state": "assumed",
+        "metric": "new structures and utility interfaces approved where required",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "evidence": "Survey or as-built records, approvals, wet-weather inspection, access record.",
+      "unknowns": [
+       {
+        "question": "Route availability and closure limits",
+        "research": "map:CM-INFRA:QA1",
+        "significance": "sets the criteria"
+       },
+       {
+        "question": "Access route alternatives and their cost",
+        "research": "map:CM-INFRA:INF-R2",
+        "significance": "decides the route"
+       }
+      ],
+      "acceptance": "Compare surveyed or as-built condition with approved criteria; inspect drainage in relevant weather; demonstrate intended access and operation.",
+      "conditions": "All seasons, including frost heave, thaw and wet periods.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Surveyed or as-built condition compared with approved criteria; drainage inspected in relevant weather; intended access and operation demonstrated."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "infra-site-assessment",
+       "infra-layout-access-planning",
+       "infra-site-access-routes",
+       {
+        "if": {
+         "condition": "the assessment finds surface water or erosion affecting the premises or routes",
+         "then": "infra-surface-water-drainage"
+        }
+       },
+       {
+        "if": {
+         "condition": "the declared activities need sheltered or secure space",
+         "then": "shel-structure-envelope"
+        }
+       },
+       {
+        "if": {
+         "condition": "the assessment finds dangerous areas, or activities or animals to keep apart",
+         "then": "infra-zoning-fencing"
+        }
+       },
+       "infra-inspection-maintenance",
+       {
+        "if": {
+         "condition": "new or altered foundations are needed",
+         "then": "shel-frost-safe-foundation"
+        }
+       },
+       {
+        "if": {
+         "condition": "power, water or sanitation services are extended to or connected at the premises",
+         "then": "infra-utility-interfaces"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "",
+      "basis": "ac-proposed",
+      "demand": "Growing production: added users, loads and premises.",
+      "safety": "Structural, excavation, electrical and significant drainage works need competent site-specific design and approvals; no dimensions or load capacities from assumptions. Existing infrastructure is not assumed sound, accessible or sufficient until inspected.",
+      "locator": "",
+      "outcome": "Repairable, adaptable infrastructure supports growing production without disproportionate cost or repeated closures.",
+      "sources": [],
+      "capacity": [
+       {
+        "note": "",
+        "unit": "m²",
+        "basis": "",
+        "state": "unknown",
+        "metric": "usable area by activity after expansion",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-INFRA:INF-R4",
+        "condition": "the premises are expanded"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "maintenance cost per year relative to baseline",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-INFRA:INF-R4"
+       },
+       {
+        "note": "",
+        "unit": "",
+        "basis": "",
+        "state": "unknown",
+        "metric": "unplanned closures per year",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-INFRA:QA1"
+       }
+      ],
+      "evidence": "Seasonal inspection records, cost and downtime log, decisions.",
+      "unknowns": [
+       {
+        "question": "Lifecycle cost and downtime of each asset",
+        "research": "map:CM-INFRA:INF-R4",
+        "significance": "sets the improved targets"
+       }
+      ],
+      "acceptance": "Seasonal inspection, tracked cost and downtime, documented maintenance and expansion decision.",
+      "conditions": "Several seasons, including expansion.",
+      "reliability": [
+       {
+        "note": "",
+        "unit": "days",
+        "basis": "",
+        "state": "unknown",
+        "metric": "time to restore essential access after a failure",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-INFRA:QA1"
+       }
+      ],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Seasonal inspection, tracked cost and downtime, documented maintenance and expansion decisions."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "infra-utility-interfaces"
+   ]
+  },
+  "CM-THERMAL": {
+   "levels": {
+    "minimum": {
+     "rule": {
+      "all": [
+       "shel-building-energy-design",
+       "shel-moisture-exclusion",
+       "shel-ventilation-moisture",
+       "space-heating-cold-climate",
+       {
+        "if": {
+         "condition": "the assessment shows a summer overheating risk",
+         "then": "shel-overheating-control"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "The 18 °C reference is external (WHO 2018); the rest of the level is an AC proposal.",
+      "basis": "external",
+      "demand": "The occupants, including vulnerable people who need warmer conditions.",
+      "safety": "Structural, combustion, chimney, electrical and pressure work needs qualified review; a building is not sealed without resolving ventilation and combustion air.",
+      "locator": "",
+      "outcome": "Weatherproof, safe occupied space with adequate ventilation and protection against dangerous cold and heat.",
+      "sources": [
+       "who-housing-health-2018"
+      ],
+      "capacity": [
+       {
+        "note": "higher may be needed for vulnerable people",
+        "unit": "°C",
+        "basis": "WHO 2018 general-population reference for temperate and cold climates",
+        "state": "evidenced",
+        "metric": "indoor temperature in occupied rooms in the cold season",
+        "source": "who-housing-health-2018",
+        "target": 18.0,
+        "compare": ">=",
+        "locator": "",
+        "research": ""
+       }
+      ],
+      "criteria": [
+       {
+        "note": "CO2 is a proxy only",
+        "unit": "l/s per person",
+        "basis": "",
+        "state": "unknown",
+        "metric": "ventilation in occupied rooms",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the map's safety boundary",
+        "state": "assumed",
+        "metric": "no hazard from combustion appliances (CO alarm, flue checked)",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": "combustion appliances are used in the building"
+       },
+       {
+        "metric": "no water entering occupied rooms",
+        "compare": "=",
+        "target": 1.0,
+        "unit": "pass",
+        "state": "assumed",
+        "basis": "the need's minimum threshold (weatherproof)",
+        "source": null,
+        "locator": "",
+        "research": "",
+        "condition": "",
+        "note": ""
+       },
+       {
+        "metric": "indoor temperature in occupied rooms in the warm season",
+        "compare": "<=",
+        "target": null,
+        "unit": "°C",
+        "state": "unknown",
+        "basis": "",
+        "source": null,
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1",
+        "condition": "the assessment shows a summer overheating risk",
+        "note": ""
+       }
+      ],
+      "evidence": "Inspection record, temperature and CO2 logs.",
+      "unknowns": [
+       {
+        "question": "Ventilation rate and summer limit",
+        "research": "map:CM-THERMAL:QA1",
+        "significance": "complete the criteria"
+       }
+      ],
+      "acceptance": "Inspect envelope and hazards; log indoor conditions during representative weather; check applicable health and building requirements.",
+      "conditions": "Representative cold and hot weather.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Envelope and hazards inspected; indoor conditions logged in representative weather; applicable health and building requirements checked."
+     }
+    },
+    "baseline": {
+     "rule": {
+      "all": [
+       "shel-building-energy-design",
+       "shel-moisture-exclusion",
+       {
+        "if": {
+         "then": "shel-insulation-airtightness",
+         "condition": "the heat-loss assessment shows insulation or airtightness work is needed"
+        }
+       },
+       "shel-ventilation-moisture",
+       "space-heating-cold-climate",
+       {
+        "if": {
+         "then": "shel-overheating-control",
+         "condition": "the assessment shows a summer overheating risk"
+        }
+       },
+       "shel-indoor-climate-control"
+      ]
+     },
+     "level": {
+      "note": "WHO 2009: persistent dampness and microbial growth avoided or minimised.",
+      "basis": "ac-proposed",
+      "demand": "The occupants in each occupied room.",
+      "safety": "Structural, combustion, chimney, electrical and pressure work needs qualified review; a building is not sealed without resolving ventilation and combustion air.",
+      "locator": "",
+      "outcome": "The agreed occupied temperature and ventilation achieved through the seasons; moisture sources controlled; no persistent damp or mould.",
+      "sources": [
+       "who-dampness-mould-2009"
+      ],
+      "capacity": [
+       {
+        "note": "higher may be needed for vulnerable people",
+        "unit": "°C",
+        "basis": "WHO 2018 general-population reference for temperate and cold climates",
+        "state": "evidenced",
+        "metric": "indoor temperature in occupied rooms in the cold season",
+        "source": "who-housing-health-2018",
+        "target": 18.0,
+        "compare": ">=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "occupied hours within the agreed temperature range",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "CO2 is a proxy only",
+        "unit": "l/s per person",
+        "basis": "",
+        "state": "unknown",
+        "metric": "ventilation in occupied rooms",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "relative humidity in occupied rooms",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "WHO 2009: persistent dampness and microbial growth avoided or minimised",
+        "state": "evidenced",
+        "metric": "no persistent dampness or mould",
+        "source": "who-dampness-mould-2009",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the map's safety boundary",
+        "state": "assumed",
+        "metric": "no hazard from combustion appliances (CO alarm, flue checked)",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": "combustion appliances are used in the building"
+       },
+       {
+        "metric": "indoor temperature in occupied rooms in the warm season",
+        "compare": "<=",
+        "target": null,
+        "unit": "°C",
+        "state": "unknown",
+        "basis": "",
+        "source": null,
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1",
+        "condition": "the assessment shows a summer overheating risk",
+        "note": ""
+       }
+      ],
+      "evidence": "A year of logs and inspection records.",
+      "unknowns": [
+       {
+        "question": "Humidity range and agreed temperature range",
+        "research": "map:CM-THERMAL:QA1",
+        "significance": "complete the criteria"
+       }
+      ],
+      "acceptance": "Seasonal temperature and RH logs, moisture inspection, ventilation and heating performance tests appropriate to the building.",
+      "conditions": "Representative seasons, including the coldest and wettest periods.",
+      "reliability": [],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Seasonal temperature and RH logs; moisture inspection; ventilation and heating performance tests appropriate to the building."
+     }
+    },
+    "improved": {
+     "rule": {
+      "all": [
+       "shel-building-energy-design",
+       "shel-moisture-exclusion",
+       {
+        "if": {
+         "then": "shel-insulation-airtightness",
+         "condition": "the heat-loss assessment shows insulation or airtightness work is needed"
+        }
+       },
+       "shel-ventilation-moisture",
+       "space-heating-cold-climate",
+       {
+        "if": {
+         "then": "shel-overheating-control",
+         "condition": "the assessment shows a summer overheating risk"
+        }
+       },
+       "shel-indoor-climate-control",
+       {
+        "if": {
+         "then": "shel-heat-storage-distribution",
+         "condition": "heat is produced at other times or places than it is used"
+        }
+       }
+      ]
+     },
+     "level": {
+      "note": "Reference only: Passive House criteria (space heating at most 15 kWh/m2a, n50 at most 0.6/h) are one benchmark for new building, not a target here.",
+      "basis": "ac-proposed",
+      "demand": "The occupants.",
+      "safety": "Structural, combustion, chimney, electrical and pressure work needs qualified review; a building is not sealed without resolving ventilation and combustion air.",
+      "locator": "",
+      "outcome": "The same or better healthy indoor service with demonstrably lower weather-normalised energy use, cost and downtime.",
+      "sources": [
+       "phi-certification-criteria"
+      ],
+      "capacity": [
+       {
+        "note": "higher may be needed for vulnerable people",
+        "unit": "°C",
+        "basis": "WHO 2018 general-population reference for temperate and cold climates",
+        "state": "evidenced",
+        "metric": "indoor temperature in occupied rooms in the cold season",
+        "source": "who-housing-health-2018",
+        "target": 18.0,
+        "compare": ">=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "occupied hours within the agreed temperature range",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       }
+      ],
+      "criteria": [
+       {
+        "note": "Reference only: Passive House is 15 kWh/m²a for new building",
+        "unit": "kWh/m²a",
+        "basis": "",
+        "state": "unknown",
+        "metric": "weather-normalised heating energy per floor area",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-THERMAL:TH-R3"
+       },
+       {
+        "note": "CO2 is a proxy only",
+        "unit": "l/s per person",
+        "basis": "",
+        "state": "unknown",
+        "metric": "ventilation in occupied rooms",
+        "source": null,
+        "target": null,
+        "compare": ">=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "the map's safety boundary",
+        "state": "assumed",
+        "metric": "no hazard from combustion appliances (CO alarm, flue checked)",
+        "source": null,
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": "",
+        "condition": "combustion appliances are used in the building"
+       },
+       {
+        "note": "",
+        "unit": "%",
+        "basis": "",
+        "state": "unknown",
+        "metric": "relative humidity in occupied rooms",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       },
+       {
+        "note": "",
+        "unit": "pass",
+        "basis": "WHO 2009: persistent dampness and microbial growth avoided or minimised",
+        "state": "evidenced",
+        "metric": "no persistent dampness or mould",
+        "source": "who-dampness-mould-2009",
+        "target": 1.0,
+        "compare": "=",
+        "locator": "",
+        "research": ""
+       },
+       {
+        "metric": "indoor temperature in occupied rooms in the warm season",
+        "compare": "<=",
+        "target": null,
+        "unit": "°C",
+        "state": "unknown",
+        "basis": "",
+        "source": null,
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1",
+        "condition": "the assessment shows a summer overheating risk",
+        "note": ""
+       }
+      ],
+      "evidence": "Energy, weather and indoor logs for the comparison periods.",
+      "unknowns": [
+       {
+        "question": "Heat loss and the heat-source comparison",
+        "research": "map:CM-THERMAL:TH-R3",
+        "significance": "sets the energy target"
+       }
+      ],
+      "acceptance": "Pre and post energy comparison with occupancy, weather and service conditions documented; check for unintended moisture or air-quality effects.",
+      "conditions": "Weather-normalised over comparable seasons.",
+      "reliability": [
+       {
+        "note": "",
+        "unit": "h",
+        "basis": "",
+        "state": "unknown",
+        "metric": "recovery time to the agreed temperature after an outage",
+        "source": null,
+        "target": null,
+        "compare": "<=",
+        "locator": "",
+        "research": "map:CM-THERMAL:QA1"
+       }
+      ],
+      "jurisdiction": "Where it is applied. The proving ground's is Estonia (EU): see its site profile.",
+      "verification": "Energy before and after with occupancy, weather and service conditions documented; checked for unintended moisture or air-quality effects."
+     }
+    }
+   },
+   "sets": {},
+   "covers": {},
+   "safety_critical": [
+    "shel-heat-storage-distribution",
+    "space-heating-cold-climate"
+   ]
+  }
+ }
+}
