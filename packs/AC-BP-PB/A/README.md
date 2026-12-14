@@ -12,7 +12,7 @@ A bench for raising seedlings in seed trays and module trays in a greenhouse or 
 | Service | service class 3 (EN 1995-1-1): wetted daily, humid air |
 | Mass | about 58 kg (dry timber; more when the treated timber is new and wet): a two-person lift |
 | Materials | 9 lengths of pressure-treated 45 x 95, graded C18 or better, at 4200 mm; 132 stainless A2 screws 5 x 80; end-grain preservative; 4 slabs |
-| Cost | Total unknown: 190.14 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12. |
+| Cost | Total unknown: 190.14 EUR for the priced lines, plus 2 line(s) without a price (PRES-END, SLAB400). Estonia, retail, prices checked 2026-12-12. The priced timber is not graded as listed (materials/procurement.md). |
 | Stability | empty, it tips at about 218 N pushed across the top; 291 kg pressed on the front edge tips it |
 | Calculations | all strength, stiffness and stability checks pass (largest utilisation 0.94, RAIL-POINT); see engineering/calculations/results.md |
 

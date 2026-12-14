@@ -1,6 +1,6 @@
 # Review record
 
-**Status: no review yet.** This pack revision has not been reviewed by anyone other than the run that generated it. It must not be released as build-ready until the record below is complete.
+**Status: one independent review (job 1482, revise); the round 2 changes have not been reviewed.** It must not be released as build-ready until the record below is complete.
 
 ## Required before release
 
@@ -29,4 +29,24 @@
 
 ## Reviews
 
-None yet.
+### Review 1: AC pack-review job 1482 (2026-12-14)
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Applied Commons research worker (AI), independent of the generating run |
+| Scope | the review request's 25 text files and check report (tools/build.py and tools/check.py were not in the request) |
+| Revision | A, before review round 2 |
+| Date | 2026-12-14 |
+| Findings and exceptions | 1 blocker, 2 major, 3 minor, 5 notes |
+| Blockers | shear strength values (not accepted, see below) |
+| Recommendation | revise |
+
+Response (round 2, CHANGELOG):
+- Blocker, f_v,k: not accepted. The reviewer's 2.0 (C18) and 2.6 (C24) N/mm2 come from a 2006 handbook. EN 338:2016 Table 1, as reproduced in Swedish Wood, Design of timber structures vol. 2 (2022), Table 3.3, gives 3.4 and 4.0, used with k_cr = 0.67. The national-annex run in results.md covers a stricter national choice. The reviewer's other values (k_mod 0.55, long-term) do not apply: the distributed load is medium-term (weeks) and the point load short-term.
+- Major, C24 in the BOM notes: fixed.
+- Major, calc.py needs tools/build.py: tools/build.py and tools/check.py are in the pack; the review request leaves them out for length. `python3 engineering/calculations/calc.py` runs from the pack.
+- Minor, 20 mm per board in the stock plan: the 2 x 10 mm end trim, now a column.
+- Minor, 12.5 mm: the closest approach of two screw axes driven from different faces, now labelled; it is not a set-out spacing.
+- Minor, priced timber not graded: stated in procurement.md and the README.
+- Note, predrilled column: stated in results.md.
+

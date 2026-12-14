@@ -33,8 +33,10 @@ FILES = [
 ]
 FOCUS = [
     "the corner joints: the upper long rail's reaction carried by 4 screws into the side leg and 1 into the end leg (JOINT-VERT, the governing check), and whether calc.py models the drawn twin-leg corner",
-    "wet service: service class 3, the treated timber's strength class (offered ungraded; C18 values give a utilisation of about 1.0), stainless screws, rot traps at the slat-to-rail contact and the leg feet",
-    "the screw set-out in results.md: loaded-end and loaded-edge distances below EN 1995-1-1 Table 8.2 (7d to 12d) at the end-rail and slat screws",
+    "wet service: service class 3, the treated timber's strength class (C18 design basis, C24 sensitivity; the priced listing is ungraded), stainless screws, rot traps at the slat-to-rail contact and the leg feet",
+    "material values: EN 338:2016 Table 1 (not earlier editions) and the national-annex run in results.md (gamma_M and k_cr are nationally determined)",
+    "the screw set-out in results.md against the predrilled column of EN 1995-1-1 Table 8.2",
+    "engineering/review.md: whether the response to review 1 (job 1482) resolves each finding",
     "the braced end frames: the brace marked from the frame, its two screws per end, and the tie screws driven past the brace",
     "the duty: 100 kg/m2 of wet trays and a 100 kg point load, and the empty-bench push limits in the operating guide",
     "any dimension or step a builder would have to guess",

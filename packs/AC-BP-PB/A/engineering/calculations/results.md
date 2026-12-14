@@ -51,9 +51,11 @@ Pressed down on the front edge, the empty bench tips at 291 kg; on the end of th
 
 The checks above use C18 (EN 338). With C24 values the largest utilisation is 0.78 (check RACK-LENGTH). Ungraded timber has no strength class and is not covered by either.
 
+gamma_M and k_cr are nationally determined (EN 1995-1-1 2.4.1 and 6.1.7(2)) and the Estonian annex has not been read. With gamma_M = 1.35 and k_cr * f_v,k at most 2 N/mm2, the largest utilisation is 0.98 (check RAIL-POINT): every check passes.
+
 ## Screw set-out (EN 1995-1-1 Table 8.2, predrilled, d = 5 mm)
 
-The build stops if any distance is short.
+The build stops if any distance is short. The distances are for predrilled holes: instructions.md requires a 3 mm pilot hole through the outer piece. Without predrilling some of them would be short.
 
 | Distance | Value (mm) | Table 8.2 minimum (mm) | Basis |
 |---|---:|---:|---|
@@ -81,7 +83,7 @@ The build stops if any distance is short.
 | tie screws: spacing along the legs | 160 | 25 | a1 at 0 deg: locating only |
 | upper rail to end leg: from the end leg's faces | 22.5 | 15 | a4c at 0 deg: force along the leg's grain |
 
-Closest approach of two screw axes: 12.5 mm.
+Closest approach of two screw axes anywhere in the frame: 12.5 mm. This is where screws driven from different faces pass each other, not a spacing in Table 8.2; the build stops below 10 mm.
 
 ## Screw capacity
 
@@ -98,6 +100,8 @@ Closest approach of two screw axes: 12.5 mm.
 - Across the bench each end frame takes half the horizontal force: the end slat's screws carry it from the deck into the upper end rail, the rail carries it into one end leg, the brace (between the end rails, lapped on both end legs, one screw at each end) carries it to the other end leg at mid-height, and that leg carries it to the floor. The braces put no vertical force into any rail, so no leg top is a loaded end.
 - The end-leg-to-side-leg tie screws locate the two legs at a corner; no load is assigned to them.
 - Screw lateral capacity: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect), effective diameter 3.4 mm, f_u = 500 N/mm2, predrilled. Set-out: EN 1995-1-1 Table 8.2 for predrilled holes (screws of 6 mm or less follow the nail rules, 8.7.1) with d = 5 mm, every distance taken for the force direction at that joint; the build stops if one is short (table in results.md).
+- Material values: EN 338:2016 Table 1, as reproduced in Swedish Wood, Design of timber structures vol. 2 (2022), Table 3.3 (C18: f_v,k 3.4 N/mm2; C24: 4.0). k_mod, k_def and gamma_M = 1.3 (timber and connections) are the EN 1995-1-1 values (Tables 3.1, 3.2 and 2.3), and k_cr = 0.67 is the value in 6.1.7(2). Older tables give lower shear strengths (C18 2.0 N/mm2 in a 2006 handbook); they predate EN 338:2016.
+- gamma_M (EN 1995-1-1 2.4.1) and k_cr (6.1.7(2)) are nationally determined. The Estonian annex (EVS-EN 1995-1-1 NA:2007 and NA:2009, sold by EVS) has not been read, so a national-annex run repeats every strength check with gamma_M = 1.35 (the Danish value for structural timber) and k_cr * f_v,k limited to 2.0 N/mm2.
 - Timber: strength graded C18 (EN 338) is the design basis, because graded treated C24 was not found in Estonian retail; C24 is the sensitivity run.
 - Stability: the empty bench on a level floor tips about the outer faces of its legs; self-weight from the mean density of C24 (420 kg/m3), which understates the mass of treated timber delivered wet and is conservative for tipping.
 

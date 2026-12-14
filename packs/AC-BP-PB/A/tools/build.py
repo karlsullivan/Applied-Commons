@@ -497,7 +497,8 @@ def stock_plan(geo):
     for i, b in enumerate(boards, 1):
         rows.append({"stock": "T45x95T", "board": i, "stock_length_mm": s["timber_length"],
                      "cuts": " + ".join("%s %s" % (pid, fmt(ln)) for ln, pid in b["pieces"]),
-                     "used_mm": fmt(b["used"]), "offcut_mm": fmt(usable - b["used"])})
+                     "used_mm": fmt(b["used"]), "end_trim_mm": fmt(2 * s["end_trim"]),
+                     "offcut_mm": fmt(usable - b["used"])})
     return rows, boards
 
 
@@ -1196,12 +1197,15 @@ def results_md(geo, res):
               "", "## Timber grade", "",
               "The checks above use %s (EN 338). With %s values the largest utilisation is %.2f (check %s). Ungraded timber has no strength class and is not covered by either." % (
                   res["grade"], res["sensitivity"]["grade"], res["sensitivity"]["max_util"], res["sensitivity"]["governing"]),
+              "", "gamma_M and k_cr are nationally determined (EN 1995-1-1 2.4.1 and 6.1.7(2)) and the Estonian annex has not been read. With gamma_M = %s and k_cr * f_v,k at most %s N/mm2, the largest utilisation is %.2f (check %s): %s." % (
+                  res["na_sensitivity"]["gamma_m"], fmt(res["na_sensitivity"]["fv_eff"]), res["na_sensitivity"]["max_util"],
+                  res["na_sensitivity"]["governing"], "every check passes" if res["na_sensitivity"]["all_pass"] else "a check FAILS"),
               "", "## Screw set-out (EN 1995-1-1 Table 8.2, predrilled, d = %s mm)" % fmt(D_NOM), "",
-              "The build stops if any distance is short.", "",
+              "The build stops if any distance is short. The distances are for predrilled holes: instructions.md requires a 3 mm pilot hole through the outer piece. Without predrilling some of them would be short.", "",
               "| Distance | Value (mm) | Table 8.2 minimum (mm) | Basis |", "|---|---:|---:|---|"]
     for name, v, need, basis in geo["setout"]:
         lines.append("| %s | %s | %s | %s |" % (name, fmt(round(v, 1)), fmt(round(need, 1)), basis))
-    lines += ["", "Closest approach of two screw axes: %.1f mm." % geo["screw_clearance"], "",
+    lines += ["", "Closest approach of two screw axes anywhere in the frame: %.1f mm. This is where screws driven from different faces pass each other, not a spacing in Table 8.2; the build stops below 10 mm." % geo["screw_clearance"], "",
               "## Screw capacity", "",
               "- %s, single shear, %s mm head side, %s mm point side: F_v,Rk %.0f N (mode %s), F_v,Rd %.0f N (k_mod %.2f)" % (
                   SCREW, fmt(geo["screw_t1"]), fmt(geo["screw_t2"]), res["screw"]["FvRk"], res["screw"]["mode"],
@@ -1594,7 +1598,7 @@ def build(pack):
     files = {}
     files["materials/cut-list.csv"] = write_csv(None, cuts, CUT_FIELDS)
     files["materials/stock-plan.csv"] = write_csv(None, stock_rows, ["stock", "board", "stock_length_mm", "cuts",
-                                                                     "used_mm", "offcut_mm"])
+                                                                     "used_mm", "end_trim_mm", "offcut_mm"])
     files["materials/bom.csv"] = write_csv(None, bom_rows, BOM_FIELDS)
     files["design/drawings/PB-001-general-arrangement.svg"] = drawing_ga(geo, meta)
     files["design/drawings/PB-002-parts.svg"] = drawing_parts(geo, meta)
