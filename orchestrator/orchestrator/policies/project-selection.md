@@ -1,5 +1,7 @@
 Applied Commons policy
 
+The controlling development instruction (controlling-instruction.md, 2026-12-15, with its retained annex) governs development; where this policy conflicts with it, the instruction wins.
+
 Companions: taxonomy.md (the modified Maslow hierarchy) and capability-graph.md (the maintainer's capability graph specification). Earlier, longer versions of this policy are in the repository's history.
 
 1. Purpose
