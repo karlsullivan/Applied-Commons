@@ -6,7 +6,7 @@ FILE restores the printed pre-state."""
 import json, os, sys, psycopg
 
 IDS = [1071, 1495, 1501, 1506, 1541, 1558]
-c = psycopg.connect(os.environ["DATABASE_URL"])
+c = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)  # else transaction() is a savepoint never committed
 if "--rollback" in sys.argv:
     pre = json.load(open(sys.argv[sys.argv.index("--rollback") + 1]))
     with c.transaction():
