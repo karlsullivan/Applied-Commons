@@ -74,12 +74,15 @@ def main(argv=None) -> int:
     if a.api:
         export = get(a.api, "/graph/export?candidates=true")
         tasks = get(a.api, "/library/tasks?limit=5000")
+        closed = [t for st in ("done", "dismissed")
+                  for t in get(a.api, f"/library/tasks?status={st}&limit=5000")]
     else:
         export = json.load(open(a.export))
         tasks = json.load(open(a.tasks)) if a.tasks else []
+        closed = []
     if isinstance(tasks, dict):
         tasks = tasks.get("tasks", [])
-    res = mapqa.run(export, tasks)
+    res = mapqa.run(export, tasks, closed)
     if a.published:
         add(res, mapqa.check_published(res["inventory"], json.load(open(a.published))))
     if a.site:

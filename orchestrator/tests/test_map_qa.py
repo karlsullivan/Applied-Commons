@@ -400,6 +400,9 @@ def test_research_reference_must_name_a_task():
     bad = [f for f in mapqa.run(_export(), [{"key": "map:CM-T:other"}])["findings"]
            if f["check"] == "RESREF"]
     assert len(bad) == 3 and all(f["severity"] == "error" for f in bad)
+    closed = [{"key": "map:CM-WATER:W-R1", "status": "dismissed"}]
+    assert not [f for f in mapqa.run(_export(), [{"key": "map:CM-T:other"}], closed)["findings"]
+                if f["check"] == "RESREF"]
 
 
 def test_research_register_lists_map_tasks_and_what_they_resolve():

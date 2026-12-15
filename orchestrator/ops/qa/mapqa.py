@@ -751,12 +751,15 @@ def close_out(baseline: list[dict], current: list[dict], evidence: str) -> list[
             + [{**f, "status": "open", "verification": ""} for f in current if f["id"] not in seen])
 
 
-def run(export: dict, tasks: list[dict] | None = None) -> dict:
+def run(export: dict, tasks: list[dict] | None = None, closed: list[dict] | None = None) -> dict:
+    """tasks: the open research tasks; closed: the done and dismissed ones, which a
+    research reference may still name (a dismissed task's value is set where the map
+    is applied, maintainer decision 2026-12-15)."""
     g = Graph.from_export(export)
     findings = (check_structure(g) + check_text(g) + check_evidence(g) + check_tasks(tasks or [])
                 + check_scope(g))
     if tasks:
-        findings += check_research_refs(g, tasks)
+        findings += check_research_refs(g, tasks + (closed or []))
     by = collections.Counter((f.check, f.severity) for f in findings)
     return {
         "inventory": inventory(g, tasks),
