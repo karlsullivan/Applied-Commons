@@ -1730,6 +1730,13 @@ class Finding(_Clipped):
     def _verdict(cls, value):
         return _choice(value, VERDICTS, "unclear")
 
+    @field_validator("source_title", "locator", "note", mode="before")
+    @classmethod
+    def _empty(cls, value):
+        # A finding with no source comes back with nulls here; jobs 1661
+        # and 1666 were refused three times each for it (2026-12-15).
+        return "" if value is None else value
+
     @field_validator("source_url", mode="before")
     @classmethod
     def _url(cls, value):

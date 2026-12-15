@@ -2724,6 +2724,17 @@ def test_a_graph_review_needs_a_valid_recommendation(client):
     assert r.status_code == 422
 
 
+def test_a_review_finding_with_no_source_is_kept(client):
+    post_graph(client, WOUND_CARE)
+    discover(client)
+    _, r = run_job(client, "graph-review", review_out("revise", {
+        "attribute": "hazard", "claim": "Falls while servicing", "verdict": "unclear",
+        "source_url": None, "source_title": None, "locator": None, "note": None}))
+    assert r.status_code == 200, r.text
+    assert sql("SELECT state, locator FROM graph_assessments WHERE attribute = 'hazard'") == [
+        ("UNKNOWN", "")]
+
+
 def test_module_results_are_trimmed_not_rejected(client):
     import modular
     import pydantic
