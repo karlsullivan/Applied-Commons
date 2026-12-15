@@ -17,7 +17,7 @@ ADD = (" Also check record.library_links (and other_library_links, if present): 
        "unclear. The item's own description may settle it; say so in note. These findings "
        "do not change your recommendation on the record.")
 
-c = psycopg.connect(os.environ["DATABASE_URL"])
+c = psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)  # else transaction() is a savepoint never committed
 if "--rollback" in sys.argv:
     pre = json.load(open(sys.argv[sys.argv.index("--rollback") + 1]))
     with c.transaction():
