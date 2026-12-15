@@ -6,7 +6,7 @@ Companions: taxonomy.md (the modified Maslow hierarchy) and capability-graph.md 
 
 Applied Commons democratises and decentralises the means of production by making practical, affordable, reproducible technology accessible to individuals and communities, so that they can meet the needs in the modified Maslow hierarchy with fewer external dependencies and at lower cost. It is primarily for the public good. Apollo Automation may take on projects where there is opportunity, without biasing Applied Commons' priorities.
 
-Its functions run concurrently: research, engineering (including systems engineering: how technologies combine into productive systems), optimisation, physical validation and dissemination. The proving ground in Estonia is the first reference implementation, not the boundary of the work. Spare compute is an enabler; the public site is the distribution mechanism.
+Its functions run concurrently: research, engineering (including systems engineering: how technologies combine into productive systems), optimisation, physical validation and dissemination. Its output is generic: process architecture, technical research, technology comparisons, reusable engineering designs and validation methods. A particular site's resource and demand modelling, pathway selection, investment planning and operating economics are implementation work outside Applied Commons; implementations, the proving ground among them, are external and may contribute evidence. Spare compute is an enabler; the public site is the distribution mechanism.
 
 2. Principles
 
@@ -54,3 +54,5 @@ Nothing public locates the proving ground below country level.
 Decision record
 
 2026-12-12: The policy is cut to this page (maintainer decision on an outside review): the purpose and principles above; build/park decisions are the reviewer's, not a composite score's; research jobs receive and correct what Applied Commons already knows; independent review in proportion to consequence; need-progress reports, scheduled graph reviews, roadmap revisions, standards synthesis and review, and scheduled standards re-verification stop; the pack registry is removed (maturity stays in the pack manifest); the decision register is retired.
+
+2026-12-15: Site-specific implementation is out of scope (maintainer decision). Research tasks that need a site's data were dismissed; the maps no longer reference a site profile; the site profile left the repository and is kept privately.
