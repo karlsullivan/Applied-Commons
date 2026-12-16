@@ -3791,7 +3791,8 @@ class LibraryLinkIn(BaseModel):
     record, named by its code (a category by its name, a graph source by
     its key)."""
     record: str = Field(min_length=3, max_length=300)
-    target_type: str = Field(pattern="^(project|capability|category|graph-source|module|standard)$")
+    target_type: str = Field(
+        pattern="^(project|capability|category|graph-source|module|standard|implementation)$")
     target: str = Field(min_length=1, max_length=300)
     basis: str = Field(min_length=3, max_length=1000)
     status: str = Field(default="confirmed", pattern="^(candidate|confirmed)$")
@@ -3806,6 +3807,7 @@ _LINK_TARGETS = {
     "graph-source": "SELECT id FROM graph_sources WHERE key = %s",
     "module": "SELECT id FROM modules WHERE code = %s",
     "standard": "SELECT id FROM standards WHERE code = %s ORDER BY id DESC LIMIT 1",
+    "implementation": "SELECT id FROM implementations WHERE code = %s AND status <> 'rejected'",
 }
 
 

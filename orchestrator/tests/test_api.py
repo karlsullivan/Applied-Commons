@@ -3120,6 +3120,24 @@ def test_library_reviews_links_and_tasks(client):
         "licence:DES10"
 
 
+def test_library_records_carry_their_section_5_type_and_resolve_to_technologies(client):
+    client.post("/library/import", json=lib_package())
+    post_graph(client, turning_update())
+    [(tech,)] = sql("SELECT code FROM implementations ORDER BY id LIMIT 1")
+    r = client.post("/library/links", json={
+        "record": "ac-tool-library:items:M007", "target_type": "implementation", "target": tech,
+        "basis": "same machine", "status": "candidate", "decided_by": "Claude Code"})
+    assert r.status_code == 201, r.text
+    assert client.post("/library/links", json={
+        "record": "ac-tool-library:items:M007", "target_type": "implementation",
+        "target": "no-such-technology", "basis": "x" * 3, "decided_by": "karl"}).status_code == 404
+    export = client.get("/library/export").json()
+    [item] = [x for x in export["records"]["items"] if x["id"] == "M007"]
+    assert item["canonical_type"] == "technology"
+    assert {(l["target_type"], l["target_code"]) for l in item["links"]} >= {("implementation", tech)}
+    assert {x["canonical_type"] for x in export["records"]["resources"]} == {"material"}
+
+
 def test_library_export_before_any_import(client):
     assert client.get("/library/export").json() == {"imported": False}
 

@@ -65,6 +65,34 @@ EXPRESSIONS = {
 }
 #: What an expression may refer to.
 REFERABLE = ("items", "resources", "material_product_nodes")
+#: What each library object is in the canonical architecture (controlling
+#: instruction 2026-12-15, section 5). Capabilities, technologies and designs
+#: resolve to the canonical graph and catalogue through library_links (a
+#: capability, an implementation, a project); the library keeps no
+#: identifiers of its own for them. Materials, components, processes,
+#: productive systems and services, access arrangements and modules stay
+#: library records. 'package': planning and analysis records of the imported
+#: package, kept as its history.
+CANONICAL_TYPES = {
+    "capabilities": "capability", "designs": "design",
+    "community_systems": "productive system", "enterprises": "productive service",
+    "acquisition_routes": "access arrangement", "organisation_models": "access arrangement",
+    "process_routes": "process", "production_chains": "process",
+    "material_product_nodes": "material", "resources": "material",
+    "shared_modules": "module", "industries": "domain", "sources": "source",
+    "external_dependencies": "dependency",
+}
+#: Items by item_kind: equipment and systems are technologies, unassessed
+#: research candidates until linked to a graph technology.
+ITEM_TYPES = {"equipment": "technology", "system": "technology",
+              "component": "component", "accessory": "component"}
+
+
+def canonical_type(entity_type: str, payload: Any) -> str:
+    """The section 5 type of a library record."""
+    if entity_type == "items":
+        return ITEM_TYPES.get((payload or {}).get("item_kind"), "technology")
+    return CANONICAL_TYPES.get(entity_type, "package")
 #: Community scope classes (provisional, editorial in v0.4).
 SCOPES = {
     "LOCAL_CORE_CANDIDATE": "Core candidate",
@@ -696,8 +724,8 @@ def export(cur) -> Json:
     cur.execute(
         """
         SELECT l.id, l.record_id, l.target_type, l.target_id, l.basis, l.status,
-               COALESCE(p.code, c.code, s.key, m.code, st.code) AS target_code,
-               COALESCE(p.name, c.name, nc.name, s.title, m.name, st.name) AS target_name
+               COALESCE(p.code, c.code, s.key, m.code, st.code, i.code) AS target_code,
+               COALESCE(p.name, c.name, nc.name, s.title, m.name, st.name, i.name) AS target_name
         FROM library_links l
         LEFT JOIN projects p ON l.target_type = 'project' AND p.id = l.target_id
         LEFT JOIN capabilities c ON l.target_type = 'capability' AND c.id = l.target_id
@@ -705,6 +733,7 @@ def export(cur) -> Json:
         LEFT JOIN graph_sources s ON l.target_type = 'graph-source' AND s.id = l.target_id
         LEFT JOIN modules m ON l.target_type = 'module' AND m.id = l.target_id
         LEFT JOIN standards st ON l.target_type = 'standard' AND st.id = l.target_id
+        LEFT JOIN implementations i ON l.target_type = 'implementation' AND i.id = l.target_id
         WHERE l.status <> 'rejected' ORDER BY l.id
         """)
     links = defaultdict(list)
@@ -727,7 +756,9 @@ def export(cur) -> Json:
     by_type: dict[str, dict[str, Json]] = defaultdict(dict)
     for r in rows:
         item = {"key": r["external_key"], "id": r["record_id"], "name": r["name"],
-                "payload": r["payload"], "review_status": r["review_status"],
+                "payload": r["payload"],
+                "canonical_type": canonical_type(r["entity_type"], r["payload"]),
+                "review_status": r["review_status"],
                 "in_latest_import": r["in_latest_import"],
                 "reviews": reviews.get(r["id"], []), "links": links.get(r["id"], []),
                 "findings": findings.get(r["id"], [])}
