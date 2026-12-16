@@ -123,25 +123,29 @@ def current_category(name: str | None) -> str | None:
     return next((new for old, new in CATEGORY_RENAMES.items() if old.lower() == key.lower()),
                 key)
 
+#: What a catalogue project is (projects.form, migration 032): a physical
+#: design, software, a knowledge source (documentation, data, a manual), a
+#: generic method, an organisation, or a collection of other projects.
+FORMS = ("hardware", "software", "knowledge", "method", "organisation", "collection")
 #: Standalone software is the lowest priority (maintainer decision
-#: 2026-12-10, AC Development Instruction Rev 2.0). Until projects carry a
-#: `form` field (M2), the three all-software categories (retired by the
-#: taxonomy migration, matched on a project's primary category or its
-#: FORMER_PRIMARY listing) stand in for it:
-#: their jobs are claimed SOFTWARE_PENALTY behind other work of the same
-#: priority, and their candidates are admitted SOFTWARE_PENALTY behind
-#: other candidates. Recorded scores are
-#: unchanged, and a maintainer priority still comes first.
+#: 2026-12-10, AC Development Instruction Rev 2.0): jobs for a project of
+#: form 'software' are claimed SOFTWARE_PENALTY behind other work of the
+#: same priority, and such candidates are admitted SOFTWARE_PENALTY behind
+#: other candidates. Software-last means writing code, not capturing
+#: knowledge (2026-12-11), so form 'knowledge' is not put behind. A project
+#: with no form yet falls back to the three all-software categories
+#: (retired by the taxonomy migration, matched on its primary category or
+#: its FORMER_PRIMARY listing). Recorded scores are unchanged, and a
+#: maintainer priority still comes first.
 SOFTWARE_CATEGORIES = ("Computing and open data", "Mapping and geospatial",
                        "Finance and payments")
 SOFTWARE_PENALTY = 0.2
-#: Software-last means writing code, not capturing knowledge (maintainer
-#: decision 2026-12-11): these knowledge projects in the software
-#: categories are not put behind. A `knowledge` value of the M2 form field
-#: replaces this list.
-KNOWLEDGE_PROJECTS = ("c151-kiwix", "c153-openstreetmap-osm", "c153-organic-maps",
-                      "c153-osmand", "c153-opentopomap", "c153-openaerialmap-oam",
-                      "c151-humanitarian-data-exchange-hdx")
+
+
+def project_form(value) -> str | None:
+    """A form named by an agent, or None when it names none of FORMS."""
+    value = str(value or "").strip().lower()
+    return value if value in FORMS else None
 
 
 def admission_attention(software: bool) -> float:
@@ -219,6 +223,12 @@ class Candidate(BaseModel):
     name: str = Field(min_length=3, max_length=120)
     summary: str = Field(min_length=10, max_length=2000)
     source_uris: list[str] = Field(min_length=1, max_length=10)
+    form: str | None = None
+
+    @field_validator("form", mode="before")
+    @classmethod
+    def _form(cls, value):
+        return project_form(value)
 
     @field_validator("source_uris")
     @classmethod
@@ -711,7 +721,8 @@ def discovery_input(category: dict, known: list[str],
         "output_format": (
             '{"summary": "<one paragraph>", "candidates": [{"name": "<project '
             'name>", "summary": "<what it is, who it helps, maturity>", '
-            '"source_uris": ["<project or documentation URL>", ...]}]}'
+            '"source_uris": ["<project or documentation URL>", ...], '
+            '"form": "<hardware|software|knowledge>"}]}'
         ),
     }
 

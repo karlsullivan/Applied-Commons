@@ -421,6 +421,17 @@ def test_discovery_results_become_deduplicated_candidates(client):
     assert all(row[3] == job["input"]["category_id"] and row[4] == job["id"] for row in rows)
 
 
+def test_a_discovered_candidate_keeps_its_form_when_it_names_a_known_one(client):
+    seed_briefs()
+    discover(client, limit=1)
+    found = candidates("Water Tank Logger", "Plan Archive", "Odd Thing")
+    for c, form in zip(found["candidates"], ("Software", "knowledge", "gadget")):
+        c["form"] = form
+    run_job(client, "candidate-discovery", found)
+    assert sql("SELECT name, form FROM projects ORDER BY id") == [
+        ("Water Tank Logger", "software"), ("Plan Archive", "knowledge"), ("Odd Thing", None)]
+
+
 def test_assessment_admission_and_research_run_autonomously(client):
     seed_briefs()
     discover(client, limit=1)
@@ -1169,11 +1180,19 @@ def test_software_categories_are_claimed_and_admitted_last(client):
     sql("UPDATE jobs SET status = 'queued', worker = 'unassigned'")
     sql("UPDATE projects SET priority = FALSE")
     kiwix = project(client, code="c151-kiwix")
-    sql("UPDATE projects SET category_id = %s WHERE id = %s", computing, kiwix)
+    sql("UPDATE projects SET category_id = %s, form = 'knowledge' WHERE id = %s", computing, kiwix)
     kiwix_job = job(client, "literature-collection", kiwix)
     sql("UPDATE jobs SET priority = 0.55, created_at = NOW() - INTERVAL '2 days' "
         "WHERE id = %s", kiwix_job)
     assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == kiwix_job
+    # The form decides once it is set: software anywhere goes behind, a
+    # hardware design in a former software category does not.
+    sql("UPDATE jobs SET status = 'queued', worker = 'unassigned'")
+    sql("UPDATE projects SET form = 'hardware' WHERE id = %s", soft)
+    sql("UPDATE projects SET form = 'software' WHERE id = %s", hard)
+    order = [claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"]
+             for _ in range(4)]
+    assert set(order[:2]) == {soft_job, kiwix_job} and order[3] == hard_job
     # Admission: behind other candidates; a technical domain gets no bump.
     assert research.admission_attention(True) < 0
     assert research.admission_attention(False) == 0.0

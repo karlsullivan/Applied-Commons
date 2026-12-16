@@ -921,10 +921,11 @@ def _admit(cur) -> list:
         SELECT DISTINCT ON (p.id) p.id, p.name, p.source_uris, a.composite,
                a.scores, a.requirements, a.rationale, c.track, c.name AS category,
                (SELECT count(*) FROM evidence e WHERE e.project_id = p.id) AS evidence_rows,
-               EXISTS (SELECT 1 FROM need_categories sc WHERE sc.name = ANY(%s)
+               COALESCE(p.form = 'software', p.form IS NULL AND EXISTS (
+                   SELECT 1 FROM need_categories sc WHERE sc.name = ANY(%s)
                        AND (sc.id = p.category_id OR EXISTS (
                            SELECT 1 FROM project_categories spc WHERE spc.project_id = p.id
-                           AND spc.category_id = sc.id AND spc.reason = %s))) AS software
+                           AND spc.category_id = sc.id AND spc.reason = %s)))) AS software
         FROM projects p JOIN assessments a ON a.project_id = p.id
         LEFT JOIN need_categories c ON c.id = p.category_id
         WHERE p.status = 'candidate'""" + on_map + """
@@ -2441,7 +2442,7 @@ def catalogue():
         with conn.cursor() as cur:
             cur.execute(
                 f"""
-                SELECT p.id, p.code, p.name, p.status, {_STAGE_SQL} AS stage,
+                SELECT p.id, p.code, p.name, p.status, p.form, {_STAGE_SQL} AS stage,
                        p.maslow_level AS layer, c.name AS category, p.score,
                        p.summary, p.source_uris, p.steer, p.steer_note, p.priority,
                        COALESCE(c.track, 'need') AS track, p.serves, p.climates,
@@ -2517,7 +2518,7 @@ def project_record(project_id: int):
         with conn.cursor() as cur:
             cur.execute(
                 f"""
-                SELECT p.id, p.code, p.name, p.status, {_STAGE_SQL} AS stage,
+                SELECT p.id, p.code, p.name, p.status, p.form, {_STAGE_SQL} AS stage,
                        p.maslow_level AS layer, c.name AS category, p.category_id,
                        p.score, p.summary, p.source_uris, p.steer, p.steer_note, p.priority,
                        p.merged_into,
@@ -3968,9 +3969,11 @@ def claim_job(item: JobClaim):
                                    OR project_id IN (SELECT id FROM projects WHERE priority)
                                  THEN 1 ELSE 0 END
                         - CASE WHEN project_id IN (
+                                       SELECT p.id FROM projects p WHERE p.form = 'software'
+                                       UNION
                                        SELECT p.id FROM projects p
                                        JOIN need_categories c ON c.name = ANY(%s)
-                                       WHERE p.code <> ALL(%s) AND (c.id = p.category_id
+                                       WHERE p.form IS NULL AND (c.id = p.category_id
                                          OR EXISTS (SELECT 1 FROM project_categories pc
                                                     WHERE pc.project_id = p.id
                                                     AND pc.category_id = c.id
@@ -4003,7 +4006,6 @@ def claim_job(item: JobClaim):
                     AGING_PER_DAY,
                     AGING_MAX,
                     list(research.SOFTWARE_CATEGORIES),
-                    list(research.KNOWLEDGE_PROJECTS),
                     research.FORMER_PRIMARY,
                     list(research.SOFTWARE_CATEGORIES),
                     research.SOFTWARE_PENALTY,
@@ -4311,14 +4313,14 @@ def _store_candidates(cur, job, discovery) -> dict:
         cur.execute(
             """
             INSERT INTO projects (code, name, maslow_level, domain, status,
-                                  category_id, summary, source_uris, discovered_by_job)
-            VALUES (%s, %s, %s, %s, 'candidate', %s, %s, %s, %s)
+                                  category_id, summary, source_uris, discovered_by_job, form)
+            VALUES (%s, %s, %s, %s, 'candidate', %s, %s, %s, %s, %s)
             ON CONFLICT DO NOTHING
             RETURNING id;
             """,
             (f"c{category_id}-{research.slug(candidate.name)}", candidate.name,
              category["layer"], category["name"], category_id, candidate.summary,
-             Jsonb(candidate.source_uris), job["id"]),
+             Jsonb(candidate.source_uris), job["id"], candidate.form),
         )
         row = cur.fetchone()
         if row is not None:
