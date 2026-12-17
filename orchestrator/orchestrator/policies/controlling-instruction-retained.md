@@ -16,6 +16,10 @@ Applied the same day:
 - Research jobs are keyed to capabilities and technologies; need briefs are history.
 - Validation results, AC's own or anyone's, enter as sourced assessments on the design and its technology.
 
+## Maintainer decisions, 2026-12-17
+
+- Database architecture correction (database-architecture-correction.md, from a review of the schema and API at 587310e): added as phase 8, the last phase of the plan, after productive-system integration (phase 7).
+
 ## Maintainer decisions, 2026-12-15
 
 - Means-of-production library: re-import into canonical records (instruction §5). Keep the v0.4 package and its staged library tables as history for a limited time, flagged for deletion; delete once the canonical import is verified, with the maintainer's OK.
