@@ -3189,11 +3189,22 @@ def checks_pending(limit: int = 20):
 
 @app.post("/projects/{project_id}/check")
 def record_check(project_id: int, item: SourceCheck):
+    """Record a source check. A licence the maintainer set by hand (its
+    licence_source starts with "maintainer") is kept by later automatic
+    checks, which still record links and activity: the checker reads only
+    the first repository a project names, which can be an accessory's."""
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT 1 FROM projects WHERE id = %s", (project_id,))
             if cur.fetchone() is None:
                 raise HTTPException(status_code=404, detail="no such project")
+            cur.execute("SELECT licence, licence_class, licence_source FROM source_checks "
+                        "WHERE project_id = %s ORDER BY checked_at DESC, id DESC LIMIT 1", (project_id,))
+            last = cur.fetchone()
+            if (last and (last["licence_source"] or "").startswith("maintainer")
+                    and not (item.licence_source or "").startswith("maintainer")):
+                item = item.model_copy(update={k: last[k] for k in
+                                               ("licence", "licence_class", "licence_source")})
             cur.execute(
                 """
                 INSERT INTO source_checks (project_id, links, licence, licence_class,

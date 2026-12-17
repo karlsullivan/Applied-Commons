@@ -2044,6 +2044,23 @@ def test_categories_list_every_category_with_its_brief(client):
     assert not any(c["focus"] for c in cats if c["track"] != "need")
 
 
+def test_a_licence_the_maintainer_set_survives_automatic_checks(client):
+    screened(1)
+    [(pid,)] = sql("SELECT id FROM projects WHERE code = 'p-water-0'")
+    auto = {"links": [], "licence": "MIT", "licence_class": "open",
+            "licence_source": "GitHub (verified)", "repository": "https://github.com/acme/sensor"}
+    assert client.post(f"/projects/{pid}/check", json=auto).status_code == 200
+    hand = {"links": [], "licence": "public domain (RWSN specification)", "licence_class": "open",
+            "licence_source": "maintainer 2026-12-17: RWSN Afridev page"}
+    assert client.post(f"/projects/{pid}/check", json=hand).status_code == 200
+    assert client.post(f"/projects/{pid}/check", json={**auto, "archived": True}).status_code == 200
+    [(licence, source, repo, archived)] = sql(
+        "SELECT licence, licence_source, repository, archived FROM source_checks "
+        "WHERE project_id = %s ORDER BY id DESC LIMIT 1", pid)
+    assert (licence, source) == (hand["licence"], hand["licence_source"])
+    assert repo == auto["repository"] and archived is True
+
+
 def test_source_checks_are_due_recorded_and_shown(client):
     from psycopg.types.json import Jsonb
 
