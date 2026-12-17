@@ -21,10 +21,16 @@ pytestmark = pytest.mark.skipif(not DB_URL, reason="TEST_DATABASE_URL not set")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APOLLO = "apollo-hermes"
 NUC = "nuc-worker-01"
+#: The maintainer token the test server reads (main.require_maintainer).
+TOKEN = "test-maintainer-token-0123456789abcdef"
+AS_MAINTAINER = {"X-AC-Maintainer": TOKEN}
 
 
 @pytest.fixture(scope="session")
-def client():
+def client(tmp_path_factory):
+    token_file = tmp_path_factory.mktemp("secrets") / "maintainer-token"
+    token_file.write_text(TOKEN + "\n")
+    os.environ["AC_MAINTAINER_TOKEN_FILE"] = str(token_file)
     os.environ["DATABASE_URL"] = DB_URL
     os.environ.pop("JOB_TYPE_OWNERS", None)
     os.environ["PAUSED_JOB_TYPES"] = ""  # the Rev 2 pause has its own tests
@@ -37,7 +43,7 @@ def client():
     import main
     from fastapi.testclient import TestClient
 
-    return TestClient(main.app)
+    return TestClient(main.app, headers=AS_MAINTAINER)
 
 
 @pytest.fixture(autouse=True)
@@ -69,7 +75,17 @@ def project(client, status="active", code="WATER-1", level=1):
     return created["id"]
 
 
+def give_subject(project_id):
+    """A plain test project gets a technical subject, so research on it can
+    be stored (migration 035): a capability it is linked to."""
+    sql("INSERT INTO capabilities (code, name, proposed_by) VALUES "
+        "('test-subject', 'Test subject', 'test') ON CONFLICT (code) DO NOTHING")
+    sql("UPDATE projects SET capability_id = (SELECT id FROM capabilities "
+        "WHERE code = 'test-subject') WHERE id = %s AND capability_id IS NULL", project_id)
+
+
 def question(client, project_id, text, priority=None, status="open"):
+    give_subject(project_id)
     q = client.post("/questions", json={
         "project_id": project_id, "question": text, "priority": priority}).json()
     if status != "candidate":
@@ -368,7 +384,7 @@ def seed_gap():
     import main
     from fastapi.testclient import TestClient
 
-    c = TestClient(main.app)
+    c = TestClient(main.app, headers=AS_MAINTAINER)
     update = turning_update()
     update["needs"][0]["map"] = water_map()
     post_graph(c, update)
@@ -474,7 +490,9 @@ def test_a_discovered_candidate_keeps_its_form_when_it_names_a_known_one(client)
 def test_assessment_admission_and_research_run_autonomously(client):
     seed_gap()
     discover(client, limit=1)
-    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
+    found = candidates("Slow Sand Filter")
+    found["candidates"][0]["technology"] = "hand-pump-afridev"  # its questions need a subject
+    run_job(client, "candidate-discovery", found)
     assert len(discover(client)["assessment"]) == 1
     _, r = run_job(client, "candidate-assessment", strong_assessment())
     assert r.status_code == 200 and r.json()["questions"] == 1
@@ -578,7 +596,9 @@ def test_summary_counts_the_pipeline_and_the_queue(client):
 
     seed_gap()
     discover(client, limit=1)
-    run_job(client, "candidate-discovery", candidates("Filter A", "Filter B"))
+    found = candidates("Filter A", "Filter B")
+    found["candidates"][0]["technology"] = "hand-pump-afridev"  # its questions need a subject
+    run_job(client, "candidate-discovery", found)
     discover(client)
     run_job(client, "candidate-assessment", strong_assessment())
     discover(client)
@@ -942,6 +962,7 @@ def test_a_priority_is_admitted_once_assessed_and_its_jobs_come_first(client, mo
         "source_uris": ["https://example.org/pot-filter"], "note": "I want this first"})
     assert r.status_code == 200 and r.json()["added"] and r.json()["priority"]
     pid = r.json()["id"]
+    give_subject(pid)  # its questions need a technical subject
     discover(client)
     # Its assessment is claimed ahead of older, higher-priority work.
     sql("UPDATE jobs SET created_at = NOW() - INTERVAL '30 days'")
@@ -2422,13 +2443,13 @@ def turning_update(**extra):
                           "state": "SUPPORTED", "source": "gingery-shop-from-scrap",
                           "locator": "Book 2, The Metal Lathe"}],
         "implementations": [
-            {"code": "gingery-lathe", "capability": "precision-turning",
+            {"code": "gingery-lathe", "kind": "technology", "capability": "precision-turning",
              "name": "Gingery-style cast lathe", "pathway": "bootstrap",
              "bootstrap_level": "B2", "evidence_maturity": "E2-E3",
              "validation": {"built": {"answer": "Many builds documented", "state": "SUPPORTED",
                                       "source": "gingery-shop-from-scrap"},
                             "operating_duration": "unknown", "not-a-question": "x"}},
-            {"code": "hand-pump-afridev", "capability": "pumping", "name": "Afridev hand pump",
+            {"code": "hand-pump-afridev", "kind": "technology", "capability": "pumping", "name": "Afridev hand pump",
              "pathway": "purchase", "bootstrap_level": "B3", "evidence_maturity": "E4"},
         ],
     }
@@ -2582,7 +2603,7 @@ def test_approval_follows_the_graph_and_needs_independent_checks(client):
         "capabilities": [{"code": "wound-care", "name": "Wound care"},
                          {"code": "unlinked", "name": "Not linked to any need"}],
         "links": [{"capability": "wound-care", "category": "Physical and mental health"}],
-        "implementations": [{"code": "pressure-dressing", "capability": "wound-care",
+        "implementations": [{"code": "pressure-dressing", "kind": "technology", "capability": "wound-care",
                              "name": "Pressure dressing", "pathway": "practice"}]})
     r = approve(client, "capabilities", graph_id("capabilities", "unlinked"))
     assert r.status_code == 409 and "link" in r.json()["detail"]
@@ -2603,7 +2624,7 @@ def test_approval_follows_the_graph_and_needs_independent_checks(client):
     assert row == [("maintainer", "AC research worker")]
     # Safety-critical anywhere needs the same.
     post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
-                        "implementations": [{"code": "lathe-3ph", "capability": "precision-turning",
+                        "implementations": [{"code": "lathe-3ph", "kind": "technology", "capability": "precision-turning",
                                              "name": "Three-phase lathe", "pathway": "purchase",
                                              "safety_critical": True}]})
     approve(client, "capabilities", graph_id("capabilities", "precision-turning"))
@@ -2614,13 +2635,14 @@ def test_approval_follows_the_graph_and_needs_independent_checks(client):
 
 
 def test_a_design_names_the_technology_it_realises(client):
-    """Capability -> technology -> engineering project (semantic
-    consolidation 2026-12-14): one level only, and approval stays per record."""
+    """Capability -> technology -> engineering design (semantic consolidation
+    2026-12-14; kinds stated, migration 035). A design whose technology is
+    unusable is not stored: it is never kept as a technology."""
     post_graph(client, turning_update())
     result = post_graph(client, {
         "origin": "maintainer", "proposed_by": "maintainer",
         "implementations": [
-            {"code": "manual-turning", "capability": "precision-turning",
+            {"code": "manual-turning", "kind": "technology", "capability": "precision-turning",
              "name": "Manual turning on a lathe", "pathway": "practice"},
             {"code": "open-lathe", "capability": "precision-turning", "name": "Open lathe design",
              "pathway": "fabricate", "technology": "manual-turning"},
@@ -2629,29 +2651,38 @@ def test_a_design_names_the_technology_it_realises(client):
             {"code": "itself", "capability": "precision-turning", "name": "Itself",
              "technology": "itself"},
             {"code": "nowhere", "capability": "precision-turning", "name": "Nowhere",
-             "technology": "no-such-technology"}]})
-    assert len(result["skipped"]) == 3, result["skipped"]
+             "technology": "no-such-technology"},
+            {"code": "unstated", "capability": "precision-turning", "name": "Unstated"}]})
+    why = " | ".join(result["skipped"])
+    assert len(result["skipped"]) == 4, result["skipped"]
+    assert "implementation chained: a design needs the live technology it realises" in why
+    assert "implementation unstated: state its kind" in why
+
+    def kinds():
+        out = client.get("/graph/export?candidates=true").json()["implementations"]
+        return {i["code"]: (i["kind"], i["technology"]) for i in out}
 
     def technologies():
-        out = client.get("/graph/export?candidates=true").json()["implementations"]
-        return {i["code"]: i["technology"] for i in out}
+        return {code: tech for code, (_, tech) in kinds().items()}
 
-    assert technologies() == {"gingery-lathe": None, "hand-pump-afridev": None,
-                              "manual-turning": None, "open-lathe": "manual-turning",
-                              "chained": None, "itself": None, "nowhere": None}
-    # The cast lathe is another realisation of the same technology.
+    assert kinds() == {"gingery-lathe": ("technology", None),
+                       "hand-pump-afridev": ("technology", None),
+                       "manual-turning": ("technology", None),
+                       "open-lathe": ("design", "manual-turning")}
+    # A candidate technology can become a design of another technology.
     lathe = turning_update()["implementations"][0]
     post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
-                        "implementations": [{**lathe, "technology": "manual-turning"}]})
-    # A technology with realisations does not become one itself.
+                        "implementations": [{**lathe, "kind": "design",
+                                             "technology": "manual-turning"}]})
+    # A technology with realisations does not become a design.
     result = post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
                                  "implementations": [{
                                      "code": "manual-turning", "capability": "precision-turning",
                                      "name": "Manual turning on a lathe", "pathway": "practice",
                                      "technology": "hand-pump-afridev"}]})
     assert "stays a technology" in result["skipped"][0]
-    assert technologies()["manual-turning"] is None
-    assert technologies()["gingery-lathe"] == "manual-turning"
+    assert kinds()["manual-turning"] == ("technology", None)
+    assert kinds()["gingery-lathe"] == ("design", "manual-turning")
     turning = graph_id("capabilities", "precision-turning")
     detail = client.get(f"/graph/capabilities/{turning}").json()
     assert {i["code"]: i["technology"] for i in detail["implementations"]}["open-lathe"] \
@@ -2676,14 +2707,15 @@ def test_a_design_names_the_technology_it_realises(client):
     out = client.get("/graph/export?candidates=true").json()
     assert [(r["code"], r["decision_note"]) for r in out["retired"]] == [
         ("metal-casting", "Superseded: a technology of precision-turning.")]
-    # A rejected technology is not linked again.
-    client.post(f"/graph/implementations/{graph_id('implementations', 'chained')}/decision",
-                json={"decision": "rejected", "decided_by": "maintainer"})
+    # A rejected technology is not realised again, and the design is not
+    # kept as a technology instead.
+    client.post(f"/graph/implementations/{graph_id('implementations', 'hand-pump-afridev')}"
+                "/decision", json={"decision": "rejected", "decided_by": "maintainer"})
     result = post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
                                  "implementations": [{
                                      "code": "itself", "capability": "precision-turning",
-                                     "name": "Itself", "technology": "chained"}]})
-    assert len(result["skipped"]) == 1 and technologies()["itself"] is None
+                                     "name": "Itself", "technology": "hand-pump-afridev"}]})
+    assert len(result["skipped"]) == 1 and "itself" not in technologies()
 
 
 def test_a_need_shows_its_capabilities_and_gaps_by_bootstrap_level(client):
@@ -2766,7 +2798,7 @@ WOUND_CARE = {
     "origin": "maintainer", "proposed_by": "Claude Code (claude-opus-5-5)",
     "capabilities": [{"code": "wound-care", "name": "Wound care"}],
     "links": [{"capability": "wound-care", "category": "Physical and mental health"}],
-    "implementations": [{"code": "pressure-dressing", "capability": "wound-care",
+    "implementations": [{"code": "pressure-dressing", "kind": "technology", "capability": "wound-care",
                          "name": "Pressure dressing", "pathway": "practice"}]}
 
 
@@ -3514,9 +3546,9 @@ def sibling_projects(client, pid, code="WATER-2"):
         "origin": "maintainer", "proposed_by": "test",
         "capabilities": [{"code": "slow-sand-filtration", "name": "Slow sand filtration"}],
         "implementations": [
-            {"code": "ssf-a", "capability": "slow-sand-filtration", "name": "Filter A",
+            {"code": "ssf-a", "kind": "technology", "capability": "slow-sand-filtration", "name": "Filter A",
              "project_id": pid},
-            {"code": "ssf-b", "capability": "slow-sand-filtration", "name": "Filter B",
+            {"code": "ssf-b", "kind": "technology", "capability": "slow-sand-filtration", "name": "Filter B",
              "project_id": peer}]})
     return peer
 
@@ -3556,6 +3588,7 @@ def test_a_job_queued_before_the_libraries_gets_them_when_claimed(client):
 def test_a_worker_revises_only_findings_it_was_shown(client):
     pid = admitted_project(client)
     other = project(client, code="OTHER-1")
+    give_subject(other)
     [(own,)] = sql("INSERT INTO findings (project_id, finding, confidence) "
                    "VALUES (%s, 'Wrongly attributed claim', 0.6) RETURNING id", pid)
     [(foreign,)] = sql("INSERT INTO findings (project_id, finding, confidence) "
@@ -4044,10 +4077,10 @@ def test_misclassified_agent_records_are_refused(client):
         "links": [{"capability": "metal-casting", "category": "Energy"}],
         "dependencies": [{"capability": "precision-turning", "requires": "metal-casting"}],
         "implementations": [
-            {"code": "pumping", "capability": "pumping", "name": "Pump", "pathway": "purchase"},
-            {"code": "afridev-2", "capability": "pumping", "name": "Afridev Hand-Pump",
+            {"code": "pumping", "kind": "technology", "capability": "pumping", "name": "Pump", "pathway": "purchase"},
+            {"code": "afridev-2", "kind": "technology", "capability": "pumping", "name": "Afridev Hand-Pump",
              "pathway": "purchase"},
-            {"code": "india-mark-ii", "capability": "pumping", "name": "India Mark II",
+            {"code": "india-mark-ii", "kind": "technology", "capability": "pumping", "name": "India Mark II",
              "pathway": "purchase"}],
         "assessments": [{"subject_type": "capability", "subject": "metal-casting",
                          "attribute": "bootstrap_level", "value": "B2", "state": "INFERRED"}]})
@@ -4270,3 +4303,321 @@ def test_approval_does_not_propagate_through_the_hierarchy(client):
     assert sql("SELECT status FROM implementations WHERE code = 'hand-pump-afridev'") == [
         ("candidate",)]
     assert sql("SELECT status FROM needs") == [("approved",)]
+
+
+# ---------------------------------------------------------------------------
+# Database architecture correction (controlling instruction phase 8,
+# policies/database-architecture-correction.md; migration 035)
+# ---------------------------------------------------------------------------
+
+DOE_PUMPS = {"key": "doe-pumping-sourcebook-2006", "family": "us-doe", "source_type": "book_manual",
+             "title": "Improving Pumping System Performance: A Sourcebook for Industry, 2nd ed.",
+             "source_authority": "established-reference"}
+MAG_PATENT = {"key": "us-5248245", "family": "uspto", "source_type": "other",
+              "title": "US 5,248,245: Magnetically coupled centrifugal pump"}
+
+
+def tech(code, name, capability="pumping", **extra):
+    return {"code": code, "kind": "technology", "capability": capability, "name": name,
+            "pathway": "purchase", **extra}
+
+
+def pump_update():
+    """Conventional and magnetic-drive centrifugal pumps: a generic technology,
+    two specialisations, their parts, what enables, makes and maintains them."""
+    return {**MAINTAINER, "sources": [DOE_PUMPS, MAG_PATENT],
+            "implementations": [
+                tech("centrifugal-pump", "Centrifugal pump"),
+                tech("centrifugal-pump-sealed", "Centrifugal pump with a shaft seal",
+                     parent="centrifugal-pump"),
+                tech("centrifugal-pump-magnetic", "Magnetic-drive centrifugal pump",
+                     parent="centrifugal-pump"),
+                tech("mechanical-shaft-seal", "Mechanical shaft seal"),
+                tech("magnetic-coupling", "Permanent-magnet coupling"),
+                tech("electric-motor", "Electric motor"),
+                tech("sand-casting", "Sand casting"),
+                tech("seal-replacement", "Pump seal replacement")],
+            "relations": [
+                {"technology": "centrifugal-pump-sealed", "related": "mechanical-shaft-seal",
+                 "kind": "composed-of", "state": "SUPPORTED", "source": DOE_PUMPS["key"]},
+                {"technology": "centrifugal-pump-magnetic", "related": "magnetic-coupling",
+                 "kind": "composed-of", "state": "SUPPORTED", "source": MAG_PATENT["key"]},
+                {"technology": "centrifugal-pump", "related": "electric-motor",
+                 "kind": "enabled-by", "state": "SUPPORTED", "source": DOE_PUMPS["key"]},
+                {"technology": "centrifugal-pump-magnetic", "related": "centrifugal-pump-sealed",
+                 "kind": "alternative-to"},
+                {"technology": "centrifugal-pump", "related": "sand-casting",
+                 "kind": "manufactured-with"},
+                {"technology": "centrifugal-pump-sealed", "related": "seal-replacement",
+                 "kind": "maintained-with", "state": "SUPPORTED", "source": DOE_PUMPS["key"]}]}
+
+
+def pump_graph(client):
+    post_graph(client, turning_update())
+    return post_graph(client, pump_update())
+
+
+def test_record_kinds_are_stated_and_enforced_by_the_database(client):
+    pump_graph(client)
+    cap = graph_id("capabilities", "pumping")
+    pump = graph_id("implementations", "centrifugal-pump")
+    insert = ("INSERT INTO implementations (code, capability_id, name, pathway, proposed_by, kind, "
+              "technology_id) VALUES (%s, %s, 'x', 'other', 'test', %s, %s)")
+    with pytest.raises(psycopg.errors.CheckViolation):  # a design without its technology
+        sql(insert, "bare-design", cap, "design", None)
+    with pytest.raises(psycopg.errors.CheckViolation):  # a technology naming one
+        sql(insert, "tech-with-tech", cap, "technology", pump)
+    with pytest.raises(psycopg.errors.CheckViolation):  # kind is technology or design
+        sql(insert, "other-kind", cap, "product", None)
+    sql(insert, "a-design", cap, "design", pump)
+    design = graph_id("implementations", "a-design")
+    with pytest.raises(psycopg.errors.CheckViolation):  # a design's technology is a technology
+        sql(insert, "design-of-design", cap, "design", design)
+    with pytest.raises(psycopg.errors.CheckViolation):  # realised: it stays a technology
+        sql("UPDATE implementations SET kind = 'design', technology_id = %s WHERE id = %s",
+            graph_id("implementations", "electric-motor"), pump)
+    with pytest.raises(psycopg.errors.NotNullViolation):
+        sql("INSERT INTO implementations (code, capability_id, name, pathway, proposed_by) "
+            "VALUES ('no-kind', %s, 'x', 'other', 'test')", cap)
+
+
+def test_technologies_specialise_to_any_depth_without_cycles(client):
+    pump_graph(client)
+    r = post_graph(client, {**MAINTAINER, "implementations": [
+        tech("centrifugal-pump-magnetic-plastic", "Plastic magnetic-drive centrifugal pump",
+             parent="centrifugal-pump-magnetic"),
+        tech("centrifugal-pump", "Centrifugal pump", parent="centrifugal-pump-magnetic-plastic"),
+        tech("orphan", "Orphan", parent="no-such-technology"),
+        {"code": "pump-design", "capability": "pumping", "name": "A pump design",
+         "technology": "centrifugal-pump-sealed"},
+        {"code": "child-of-design", "kind": "technology", "capability": "pumping",
+         "name": "Child of a design", "parent": "pump-design"},
+        {"code": "design-with-parent", "capability": "pumping", "name": "Design with a parent",
+         "technology": "centrifugal-pump", "parent": "centrifugal-pump"}]})
+    why = " | ".join(r["skipped"])
+    assert "centrifugal-pump: parent 'centrifugal-pump-magnetic-plastic' would close a cycle" in why
+    assert "orphan: parent 'no-such-technology' is not a live technology" in why
+    assert "child-of-design: parent 'pump-design' is not a live technology" in why
+    assert "design-with-parent: a design specialises nothing" in why
+    assert len(r["skipped"]) == 4
+    out = {i["code"]: i for i in client.get("/graph/export?candidates=true").json()["implementations"]}
+    chain, code = [], "centrifugal-pump-magnetic-plastic"
+    while code:
+        chain.append(code)
+        code = out[code]["parent"]
+    assert chain == ["centrifugal-pump-magnetic-plastic", "centrifugal-pump-magnetic",
+                     "centrifugal-pump"]
+    assert out["pump-design"]["kind"] == "design" and out["pump-design"]["parent"] is None
+    # The database refuses a cycle or a design as parent whatever writes it.
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("UPDATE implementations SET parent_id = %s WHERE code = 'centrifugal-pump'",
+            graph_id("implementations", "centrifugal-pump-magnetic-plastic"))
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("UPDATE implementations SET parent_id = %s WHERE code = 'electric-motor'",
+            graph_id("implementations", "pump-design"))
+
+
+def test_technology_relations_are_typed_and_checked(client):
+    r = pump_graph(client)
+    assert r["skipped"] == [] and r["counts"]["technology_relations_created"] == 6
+    rel = {(x["technology"], x["kind"], x["related"]): x
+           for x in client.get("/graph/export?candidates=true").json()["relations"]}
+    assert set(rel) == {
+        ("centrifugal-pump-sealed", "composed-of", "mechanical-shaft-seal"),
+        ("centrifugal-pump-magnetic", "composed-of", "magnetic-coupling"),
+        ("centrifugal-pump", "enabled-by", "electric-motor"),
+        ("centrifugal-pump-magnetic", "alternative-to", "centrifugal-pump-sealed"),
+        ("centrifugal-pump", "manufactured-with", "sand-casting"),
+        ("centrifugal-pump-sealed", "maintained-with", "seal-replacement")}
+    assert rel[("centrifugal-pump", "enabled-by", "electric-motor")]["source"] == DOE_PUMPS["key"]
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "pump-design", "capability": "pumping", "name": "A pump design",
+         "technology": "centrifugal-pump-sealed"}]})
+    r = post_graph(client, {**MAINTAINER, "relations": [
+        {"technology": "mechanical-shaft-seal", "related": "centrifugal-pump-sealed",
+         "kind": "composed-of"},
+        {"technology": "centrifugal-pump", "related": "pump-design", "kind": "enabled-by"},
+        {"technology": "centrifugal-pump", "related": "centrifugal-pump", "kind": "enabled-by"},
+        {"technology": "centrifugal-pump", "related": "no-such", "kind": "enabled-by"}]})
+    why = " | ".join(r["skipped"])
+    assert "would close a cycle of composition" in why
+    assert "pump-design is not a live technology" in why
+    assert "cannot relate to itself" in why and "no-such is not a live technology" in why
+    bad = client.post("/graph/updates", json={**MAINTAINER, "relations": [
+        {"technology": "centrifugal-pump", "related": "electric-motor", "kind": "uses"}]})
+    assert bad.status_code == 422
+    # An agent's relation is held for the maintainer, never applied.
+    r = post_graph(client, {**AGENT, "relations": [
+        {"technology": "electric-motor", "related": "sand-casting", "kind": "manufactured-with"}]})
+    assert r["quarantined"] == ["relation electric-motor manufactured-with sand-casting"]
+    assert sql("SELECT count(*) FROM technology_relations")[0][0] == 6
+    # The database holds the same rules.
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("INSERT INTO technology_relations (technology_id, related_id, kind) VALUES (%s, %s, "
+            "'enabled-by')", graph_id("implementations", "electric-motor"),
+            graph_id("implementations", "pump-design"))
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("INSERT INTO technology_relations (technology_id, related_id, kind) VALUES (%s, %s, "
+            "'composed-of')", graph_id("implementations", "magnetic-coupling"),
+            graph_id("implementations", "centrifugal-pump-magnetic"))
+    # The maintainer rejects a relation as a link is rejected; it leaves the export.
+    cast = rel[("centrifugal-pump", "manufactured-with", "sand-casting")]["id"]
+    decide = {"decision": "rejected", "note": "not checked against a source"}
+    assert client.post(f"/graph/relations/{cast}/decision", json=decide,
+                       headers={"X-AC-Maintainer": ""}).status_code == 403
+    assert client.post(f"/graph/relations/{cast}/decision", json=decide).json()["status"] == "rejected"
+    left = {(x["technology"], x["kind"], x["related"])
+            for x in client.get("/graph/export?candidates=true").json()["relations"]}
+    assert ("centrifugal-pump", "manufactured-with", "sand-casting") not in left and len(left) == 5
+
+
+def test_one_primary_capability_and_one_record_per_technology(client):
+    pump_graph(client)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "lathe-pump", "capability": "precision-turning", "name": "Pump driven lathe",
+         "technology": "centrifugal-pump"}]})
+    out = {i["code"]: i for i in client.get("/graph/export?candidates=true").json()["implementations"]}
+    # A design applied to another capability keeps its technology's as primary.
+    assert out["lathe-pump"]["capability"] == "precision-turning"
+    assert out["lathe-pump"]["primary_capability"] == "pumping"
+    assert out["centrifugal-pump"]["primary_capability"] == "pumping"
+    r = post_graph(client, {**MAINTAINER, "implementations": [
+        tech("centrifugal-pump-2", "Centrifugal Pump", capability="precision-turning")]})
+    assert "is the technology centrifugal-pump again" in r["skipped"][0]
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        sql("INSERT INTO implementations (code, capability_id, name, pathway, proposed_by, kind) "
+            "VALUES ('dup', %s, 'CENTRIFUGAL PUMP', 'other', 'test', 'technology')",
+            graph_id("capabilities", "precision-turning"))
+
+
+def test_evidence_stays_with_its_record(client):
+    """Evidence about a technology is not inherited by its specialisations or
+    designs, and theirs does not raise it."""
+    pump_graph(client)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "pump-design", "capability": "pumping", "name": "A pump design",
+         "technology": "centrifugal-pump-magnetic"}],
+        "assessments": [{"subject_type": "implementation", "subject": "centrifugal-pump",
+                         "attribute": "evidence_maturity", "value": "E4", "state": "SUPPORTED",
+                         "source": DOE_PUMPS["key"], "locator": "p. 14"},
+                        {"subject_type": "implementation", "subject": "pump-design",
+                         "attribute": "evidence_maturity", "value": "E5", "state": "SUPPORTED",
+                         "source": MAG_PATENT["key"]}]})
+    caps = client.get(f"/graph/capabilities/{graph_id('capabilities', 'pumping')}"
+                      ).json()["implementations"]
+    got = {i["code"]: (i["evidence_maturity"]["level"], i["evidence_maturity"]["subject"])
+           for i in caps}
+    assert got["centrifugal-pump"] == (4, "technology")
+    assert got["centrifugal-pump-magnetic"] == (0, "technology")
+    assert got["pump-design"] == (5, "design")
+
+
+def test_research_has_a_technical_subject(client):
+    pid = admitted_project(client)
+    [(design,)] = sql("SELECT id FROM implementations WHERE project_id = %s", pid)
+    assert {r for r in sql("SELECT subject_implementation_id, subject_unresolved FROM questions "
+                           "WHERE project_id = %s", pid)} == {(design, False)}
+    run_job(client, "literature-collection", FINDINGS)
+    assert sql("SELECT DISTINCT subject_implementation_id FROM findings") == [(design,)]
+    # A project with no graph record has no subject: research on it is refused.
+    plain = project(client, code="PLAIN-1")
+    r = client.post("/questions", json={"project_id": plain, "question": "What flow?"})
+    assert r.status_code == 409 and "technical subject" in r.json()["detail"]
+    r = client.post("/questions", json={"project_id": plain, "question": "What flow?",
+                                        "subject_capability": "pumping"})
+    assert r.status_code == 200 and r.json()["subject_capability_id"] == graph_id(
+        "capabilities", "pumping")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("INSERT INTO findings (project_id, finding, confidence) VALUES (%s, 'x', 0.5)", plain)
+    # A finding under a question takes the question's subject.
+    sql("INSERT INTO findings (project_id, question_id, finding, confidence) VALUES "
+        "(%s, %s, 'Flow is 1 L/s.', 0.5)", plain, r.json()["id"])
+    assert sql("SELECT subject_capability_id FROM findings WHERE project_id = %s", plain) == [
+        (graph_id("capabilities", "pumping"),)]
+    # A job's findings on a project without a subject are not stored.
+    jid = job(client, "literature-collection", plain)
+    claimed = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    assert claimed["id"] == jid
+    done = client.post(f"/jobs/{jid}/complete", json={"worker": APOLLO, "output": FINDINGS})
+    assert done.status_code == 200 and done.json()["findings_without_subject"] == 1
+    # History stays: a row marked unresolved needs no subject.
+    sql("INSERT INTO questions (project_id, question, subject_unresolved) VALUES "
+        "(%s, 'Old question', true)", plain)
+    # What the project serves is derived from its graph record.
+    record = client.get(f"/projects/{pid}/record").json()
+    assert record["subject"]["kind"] == "design" and record["subject"]["capability"] == "pumping"
+    assert {(s["need"], s["basis"]) for s in record["serves"]} >= {("safe-drinking-water", "map")}
+
+
+def test_a_design_owns_its_pack_revisions(client):
+    pump_graph(client)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "ac-bp-xx", "capability": "pumping", "name": "AC pump stand",
+         "technology": "centrifugal-pump"},
+        {"code": "other-design", "capability": "pumping", "name": "Other design",
+         "technology": "centrifugal-pump"}]})
+    sha_a, sha_b = "a" * 64, "b" * 64
+    rev = {"design": "ac-bp-xx", "pack": "AC-BP-XX", "revision": "A",
+           "manifest_path": "packs/AC-BP-XX/A/manifest.json", "manifest_sha256": sha_a,
+           "status": "released"}
+    r = post_graph(client, {**MAINTAINER, "revisions": [rev]})
+    assert r["counts"]["design_revisions_created"] == 1
+    r = post_graph(client, {**MAINTAINER, "revisions": [
+        {**rev, "manifest_sha256": sha_b},  # released: its manifest is fixed
+        {**rev, "design": "other-design", "revision": "B",
+         "manifest_path": "packs/AC-BP-XX/B/manifest.json"},  # the pack is ac-bp-xx's
+        {**rev, "design": "centrifugal-pump", "pack": "AC-BP-YY"},  # a technology
+        {**rev, "revision": "B", "manifest_path": "packs/AC-BP-XX/B/manifest.json",
+         "manifest_sha256": sha_b, "status": "draft"}]})
+    why = " | ".join(r["skipped"])
+    assert "released, so its manifest is fixed" in why
+    assert "the pack belongs to another design" in why
+    assert "'centrifugal-pump' is not a live engineering design" in why
+    assert r["counts"]["design_revisions_created"] == 1
+    out = client.get("/graph/export?candidates=true").json()["design_revisions"]
+    assert [(x["design"], x["pack"], x["revision"], x["status"]) for x in out] == [
+        ("ac-bp-xx", "AC-BP-XX", "A", "released"), ("ac-bp-xx", "AC-BP-XX", "B", "draft")]
+    r = post_graph(client, {**AGENT, "revisions": [{**rev, "revision": "C",
+                                                    "manifest_path": "packs/AC-BP-XX/C/m.json"}]})
+    assert r["quarantined"] == ["pack AC-BP-XX revision C"]
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("INSERT INTO design_revisions (design_id, pack_id, revision, manifest_path, "
+            "manifest_sha256) VALUES (%s, 'AC-BP-ZZ', 'A', 'packs/x/manifest.json', %s)",
+            graph_id("implementations", "centrifugal-pump"), sha_a)
+
+
+def test_only_the_maintainer_token_changes_the_architecture(client, monkeypatch, tmp_path):
+    import main
+    from fastapi.testclient import TestClient
+
+    worker = TestClient(main.app)  # what an autonomous worker can send: no token
+    forged = TestClient(main.app, headers={"X-AC-Maintainer": "not-the-token-" + "x" * 30})
+    post_graph(client, turning_update())
+    pumping = graph_id("capabilities", "pumping")
+    pid = project(client)
+    for c in (worker, forged):
+        r = c.post("/graph/updates", json={**turning_update(), "proposed_by": "a worker"})
+        assert r.status_code == 403, r.text
+        assert c.post(f"/graph/capabilities/{pumping}/decision",
+                      json={"decision": "approved"}).status_code == 403
+        assert c.post(f"/projects/{pid}/steer", json={"steer": "build"}).status_code == 403
+        assert c.post(f"/projects/{pid}/status", json={"status": "active"}).status_code == 403
+    assert sql("SELECT status FROM capabilities WHERE id = %s", pumping) == [("candidate",)]
+    # A worker's own update goes through the lock: structure is held.
+    r = worker.post("/graph/updates", json={**AGENT, "capabilities": [
+        {"code": "deburring", "name": "Deburr cut metal"}]})
+    assert r.status_code == 200 and r.json()["quarantined"] == ["capability deburring"]
+    # Research and reads stay open to workers.
+    assert worker.get("/graph/export").status_code == 200
+    # With the token the maintainer decides.
+    assert approve(client, "capabilities", pumping).status_code == 200
+    # No token on the server: every maintainer action is closed.
+    monkeypatch.setenv("AC_MAINTAINER_TOKEN_FILE", str(tmp_path / "missing"))
+    assert approve(client, "capabilities", graph_id("capabilities", "metal-casting")
+                   ).status_code == 503
+    # A short token is no token.
+    short = tmp_path / "short"
+    short.write_text("abc")
+    monkeypatch.setenv("AC_MAINTAINER_TOKEN_FILE", str(short))
+    assert TestClient(main.app, headers={"X-AC-Maintainer": "abc"}).post(
+        f"/graph/capabilities/{pumping}/decision", json={"decision": "rejected"}).status_code == 503

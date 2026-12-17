@@ -17,13 +17,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import urllib.error
 import urllib.request
 
 
+def maintainer_headers() -> dict:
+    """Recovery is maintainer-only (migration 035): send the token if readable."""
+    path = os.environ.get("AC_MAINTAINER_TOKEN_FILE", "/etc/ac-maintainer/token")
+    try:
+        with open(path) as f:
+            return {"X-AC-Maintainer": f.read().strip()}
+    except OSError:
+        return {}
+
+
 def post(api: str, path: str, body: dict) -> tuple[int, dict]:
     req = urllib.request.Request(f"{api}{path}", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"},
+                                 headers={"Content-Type": "application/json",
+                                          **maintainer_headers()},
                                  method="POST")
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:

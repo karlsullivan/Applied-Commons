@@ -4,20 +4,24 @@
 the deliverables contract (standard ac-build-pack-docs), a copied calculation library that
 matches calc/, and test records that hold together.
 
-    python3 packs/check_packs.py [--own] [--json] [PACKS_DIR]
+    python3 packs/check_packs.py [--own] [--json] [--api=URL] [PACKS_DIR]
 
---own also runs each revision's own tools/check.py. Exit status 0 when every check passes,
-or fails only as recorded in OPEN; 1 otherwise. A recorded issue that no longer fails is an
-error too, so the record stays true.
+--own also runs each revision's own tools/check.py. --api=URL also checks that each revision is
+registered against its design (design_revisions) with this manifest's SHA-256, and that each
+registered revision is here. Exit status 0 when every check passes, or fails only as recorded
+in OPEN; 1 otherwise. A recorded issue that no longer fails is an error too, so the record
+stays true.
 """
 import csv
 import glob
+import hashlib
 import io
 import json
 import os
 import re
 import subprocess
 import sys
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -251,7 +255,30 @@ def check_own(unit, pack, r):
     r.add(unit, "own.check", proc.returncode == 0 and not failed, ", ".join(failed))
 
 
-def run(packs_dir, own=False):
+def manifest_sha256(pack):
+    with open(os.path.join(pack, "manifest.json"), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def check_registered(packs_dir, registered, r):
+    """registered: the graph export's design_revisions rows."""
+    here = dict(revisions(packs_dir))
+    rows = {"%s/%s" % (x["pack"], x["revision"]): x for x in registered}
+    for unit, pack in here.items():
+        x = rows.get(unit)
+        if x is None:
+            r.add(unit, "design.registered", False, "not registered against a design")
+            continue
+        sha, where = manifest_sha256(pack), "packs/%s/manifest.json" % unit
+        r.add(unit, "design.registered", x["manifest_sha256"] == sha and x["manifest_path"] == where,
+              "design %s registered %s %s; here %s %s" % (x["design"], x["manifest_path"],
+                                                         x["manifest_sha256"][:12], where, sha[:12]))
+    for unit in sorted(rows.keys() - here.keys()):
+        r.add(unit, "design.registered", False,
+              "registered against design %s, not in the repository" % rows[unit]["design"])
+
+
+def run(packs_dir, own=False, registered=None):
     r = Report()
     for unit, pack in revisions(packs_dir):
         try:
@@ -265,6 +292,8 @@ def run(packs_dir, own=False):
             r.add(unit, "files.readable", False, "%s: %s" % (type(e).__name__, e))
         if own:
             check_own(unit, pack, r)
+    if registered is not None:
+        check_registered(packs_dir, registered, r)
     seen = {(x["unit"], x["check"]) for x in r.results}
     for key, why in OPEN.items():
         if key in seen and all(x["pass"] for x in r.results if (x["unit"], x["check"]) == key):
@@ -280,7 +309,12 @@ def outcome(r):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     packs_dir = os.path.abspath(args[0]) if args else HERE
-    r = run(packs_dir, own="--own" in sys.argv)
+    api = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--api=")), None)
+    registered = None
+    if api:
+        with urllib.request.urlopen(api.rstrip("/") + "/graph/export?candidates=true", timeout=120) as f:
+            registered = json.load(f)["design_revisions"]
+    r = run(packs_dir, own="--own" in sys.argv, registered=registered)
     ok, bad = outcome(r)
     if "--json" in sys.argv:
         print(json.dumps({"pass": ok, "results": r.results}, indent=2))

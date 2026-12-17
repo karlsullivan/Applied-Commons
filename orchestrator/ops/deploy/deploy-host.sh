@@ -49,10 +49,22 @@ for sql in "$SRC/database/schema.sql" "$SRC"/database/migrations/*.sql; do
         -U "$POSTGRES_USER" -d "$POSTGRES_DB" < "$sql"
 done
 
+# The maintainer token (database architecture correction, section 6): readable
+# by the maintainer's accounts, not by autonomous workers. Without it the API
+# refuses every maintainer action.
+TOKEN_FILE="${AC_MAINTAINER_TOKEN_FILE:-/etc/ac-maintainer/token}"
+SECRETS=()
+if [ -r "$TOKEN_FILE" ]; then
+    SECRETS=(-v "$TOKEN_FILE:/run/secrets/ac-maintainer-token:ro")
+else
+    echo "no maintainer token at $TOKEN_FILE: maintainer actions will be refused" >&2
+fi
+
 docker build -q -t "applied-commons-api:$TAG" "$SRC/app" >/dev/null
 docker rm -f ac-api >/dev/null 2>&1 || true
 docker run -d --name ac-api --network "$NET" --restart unless-stopped \
     -e "DATABASE_URL=postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@ac-postgres/$POSTGRES_DB" \
+    "${SECRETS[@]}" \
     -p "127.0.0.1:$PORT:8000" \
     "applied-commons-api:$TAG" >/dev/null
 

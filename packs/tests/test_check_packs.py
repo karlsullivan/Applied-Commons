@@ -246,6 +246,36 @@ def test_an_unknown_result_fails():
     assert "validation.test_record" in failing(d)
 
 
+def registered_rows(d, design="d"):
+    return [{"design": design, "pack": u.split("/")[0], "revision": u.split("/")[1],
+             "manifest_path": "packs/%s/manifest.json" % u, "manifest_sha256": G.manifest_sha256(p)}
+            for u, p in G.revisions(d)]
+
+
+def registration_failures(d, rows):
+    r = G.run(d, registered=rows)
+    return {x["unit"] for x in r.results if x["check"] == "design.registered" and not x["pass"]}
+
+
+def test_registered_revisions_match_the_manifests():
+    d = copy()
+    assert registration_failures(d, registered_rows(d)) == set()
+
+
+def test_an_edited_manifest_no_longer_matches_its_registration():
+    d = copy()
+    rows = registered_rows(d)
+    edit_json(d, "manifest.json", lambda m: dict(m, title=m["title"] + " (edited)"))
+    assert registration_failures(d, rows) == {UNIT}
+
+
+def test_an_unregistered_or_missing_revision_fails():
+    d = copy()
+    rows = [x for x in registered_rows(d) if "%s/%s" % (x["pack"], x["revision"]) != UNIT]
+    rows.append(dict(rows[0], revision="Z", manifest_path="packs/%s/Z/manifest.json" % rows[0]["pack"]))
+    assert registration_failures(d, rows) == {UNIT, "%s/Z" % rows[0]["pack"]}
+
+
 if __name__ == "__main__":
     fails = 0
     for n, f in sorted(globals().items()):

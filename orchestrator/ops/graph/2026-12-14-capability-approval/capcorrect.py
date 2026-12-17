@@ -397,10 +397,20 @@ NEW_IFS = [{"if": {"then": "food-small-ruminants-bees", "condition": "goats or s
            {"if": {"then": "food-beekeeping", "condition": "bees are kept"}}]
 
 
+def maintainer_headers():
+    """The maintainer token header (migration 035), when this user can read it."""
+    path = os.environ.get("AC_MAINTAINER_TOKEN_FILE", "/etc/ac-maintainer/token")
+    try:
+        with open(path) as f:
+            return {"X-AC-Maintainer": f.read().strip()}
+    except OSError:
+        return {}
+
+
 def call(api, method, path, body=None):
     req = urllib.request.Request(api + path, method=method,
                                  data=None if body is None else json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
+                                 headers={"Content-Type": "application/json", **maintainer_headers()})
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read().decode())
 

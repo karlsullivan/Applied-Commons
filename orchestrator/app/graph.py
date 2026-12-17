@@ -20,7 +20,13 @@ The architecture is locked (controlling instruction 2026-12-15, section 3):
 an update from anyone but the maintainer may add implementations, sources
 and assessments, but its needs, maps, capabilities, links and dependencies
 are held in quarantine (kept in the update's payload, applied to nothing)
-until the maintainer posts them.
+until the maintainer posts them; so are relations between technologies and
+the pack revisions of designs. Only a request carrying the maintainer token
+may post as the maintainer (main.require_maintainer).
+An implementation is a technology or an engineering design, stated in its
+kind (migration 035), never read from an empty technology: a design names a
+live technology, or it is not stored. A technology may specialise another,
+to any depth, never in a cycle.
 A claim marked SUPPORTED needs an independent source, otherwise it is kept
 as INFERRED; Applied Commons' own publications never count as independent
 evidence. An implementation's evidence maturity is the level its sourced
@@ -62,6 +68,13 @@ RELEVANCE = ("required", "supporting")
 #: 'feedback' is a production or exchange loop (timber feeds the workshop
 #: that converts it): never a prerequisite, so it may close a cycle.
 DEPENDENCY_KINDS = ("requires", "benefits-from", "feedback")
+#: What an implementation is (migration 035): stated, never inferred.
+KINDS = ("technology", "design")
+#: Typed relations between technologies (technology_relations).
+RELATION_KINDS = ("composed-of", "enabled-by", "alternative-to", "manufactured-with",
+                  "maintained-with")
+#: The state of a design's pack revision (design_revisions).
+REVISION_STATES = ("draft", "released", "superseded", "withdrawn")
 #: How a capability can be had (capability routes). A route is a way of
 #: getting the service, not a design: designs stay implementations.
 ACCESS_MODES = ("manual", "purchase", "hire", "service", "shared", "restore", "fabricate",
@@ -141,8 +154,9 @@ RANGES = {"bootstrap_level": ("B", 7), "evidence_maturity": ("E", 5)}
 
 CODE = r"^[a-z0-9][a-z0-9-]{1,79}$"
 NODES = {"needs": "need", "capabilities": "capability", "implementations": "implementation"}
-EDGES = ("links", "dependencies")
-EDGE_TABLES = {"links": "capability_links", "dependencies": "capability_dependencies"}
+EDGES = ("links", "dependencies", "relations")
+EDGE_TABLES = {"links": "capability_links", "dependencies": "capability_dependencies",
+               "relations": "technology_relations"}
 
 
 # ---------------------------------------------------------------------------
@@ -800,9 +814,13 @@ class ImplementationIn(_Clipped):
     role: str = "candidate_implementation"
     project_id: int | None = None
     module: str | None = None
-    #: The technology this realises (migration 030): the code of an
-    #: implementation that names no technology itself.
+    #: 'technology' or 'design' (migration 035). A record that names a
+    #: technology is a design; any other new record states its kind.
+    kind: str | None = None
+    #: The technology a design realises: a live technology's code.
     technology: str | None = None
+    #: The technology a technology specialises (migration 035).
+    parent: str | None = None
     bootstrap_level: Any = None
     evidence_maturity: Any = None
     validation: dict[str, Answer] = Field(default_factory=dict)
@@ -818,10 +836,19 @@ class ImplementationIn(_Clipped):
     def _code(cls, value):
         return _code(value)
 
-    @field_validator("technology", mode="before")
+    @field_validator("technology", "parent", mode="before")
     @classmethod
     def _technology(cls, value):
         return _code(value) if value else None
+
+    @field_validator("kind", mode="before")
+    @classmethod
+    def _kind(cls, value):
+        if value in (None, ""):
+            return None
+        if value not in KINDS:
+            raise ValueError(f"kind must be one of {KINDS}")
+        return value
 
     @field_validator("pathway")
     @classmethod
@@ -862,6 +889,60 @@ class ImplementationIn(_Clipped):
         return _choice(value, LICENCE_CLASSES, "unknown")
 
 
+class RelationIn(_Clipped):
+    """``technology`` is composed of, enabled by, an alternative to,
+    manufactured with or maintained with ``related``: two technologies."""
+    technology: str
+    related: str
+    kind: str
+    note: str = Field(default="", max_length=1000)
+    state: str = "INFERRED"
+    source: str | None = None
+    locator: str = Field(default="", max_length=300)
+
+    @field_validator("technology", "related", mode="before")
+    @classmethod
+    def _code(cls, value):
+        return _code(value)
+
+    @field_validator("kind")
+    @classmethod
+    def _kind(cls, value):
+        if value not in RELATION_KINDS:
+            raise ValueError(f"kind must be one of {RELATION_KINDS}")
+        return value
+
+    @field_validator("state", mode="before")
+    @classmethod
+    def _state(cls, value):
+        return _state(value)
+
+
+class DesignRevisionIn(_Clipped):
+    """One revision of a design's engineering pack. The files stay in the AC
+    repository; the row says which design the revision belongs to and the
+    manifest it was registered with."""
+    design: str
+    pack: str = Field(pattern=r"^AC-BP-[A-Z0-9][A-Z0-9-]{0,39}$")
+    revision: str = Field(pattern=r"^[A-Z]{1,3}$")
+    manifest_path: str = Field(min_length=10, max_length=200)
+    manifest_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    status: str = "draft"
+    note: str = Field(default="", max_length=1000)
+
+    @field_validator("design", mode="before")
+    @classmethod
+    def _code(cls, value):
+        return _code(value)
+
+    @field_validator("status")
+    @classmethod
+    def _status(cls, value):
+        if value not in REVISION_STATES:
+            raise ValueError(f"status must be one of {REVISION_STATES}")
+        return value
+
+
 class AssessmentIn(_Clipped):
     subject_type: str = Field(pattern="^(need|capability|implementation)$")
     subject: str
@@ -896,13 +977,15 @@ class GraphUpdate(_Clipped):
     links: list[LinkIn] = Field(default_factory=list, max_length=500)
     dependencies: list[DependencyIn] = Field(default_factory=list, max_length=500)
     implementations: list[ImplementationIn] = Field(default_factory=list, max_length=300)
+    relations: list[RelationIn] = Field(default_factory=list, max_length=500)
+    revisions: list[DesignRevisionIn] = Field(default_factory=list, max_length=100)
     assessments: list[AssessmentIn] = Field(default_factory=list, max_length=1000)
 
 
 class GraphDecision(BaseModel):
     """The maintainer's decision on a need, capability or implementation
-    (approved, rejected, or back to candidate), or on a link or dependency
-    (rejected, or approved to restore it). Safety-critical and medical
+    (approved, rejected, or back to candidate), or on a link, dependency or
+    technology relation (rejected, or approved to restore it). Safety-critical and medical
     records name the independent check behind the approval."""
     decision: str = Field(pattern="^(approved|rejected|candidate)$")
     note: str = Field(default="", max_length=2000)
@@ -1078,6 +1161,69 @@ def _misfiled_implementation(cur, code: str, name: str, capability_id: int) -> s
     return None
 
 
+def _ancestor(cur, start: int, goal: int) -> bool:
+    """True when ``goal`` is ``start`` or a technology it specialises."""
+    cur.execute("WITH RECURSIVE up(id) AS (SELECT %s::bigint UNION SELECT i.parent_id "
+                "FROM implementations i JOIN up ON i.id = up.id WHERE i.parent_id IS NOT NULL) "
+                "SELECT 1 FROM up WHERE id = %s", (start, goal))
+    return cur.fetchone() is not None
+
+
+def _composition_path(cur, start: int, goal: int) -> bool:
+    """True when ``goal`` is ``start`` or something ``start`` is composed of."""
+    cur.execute("WITH RECURSIVE down(id) AS (SELECT %s::bigint UNION SELECT r.related_id "
+                "FROM technology_relations r JOIN down ON r.technology_id = down.id "
+                "WHERE r.kind = 'composed-of' AND r.status = 'active') "
+                "SELECT 1 FROM down WHERE id = %s", (start, goal))
+    return cur.fetchone() is not None
+
+
+def _kind_and_parents(up: _Update, i: ImplementationIn, existing: dict | None
+                      ) -> tuple[str | None, dict | None, dict | None, str | None]:
+    """(kind, technology, parent, why not). The kind is stated, or a record
+    naming a technology is a design, or a stored record keeps its kind; it
+    is never taken from a technology being absent. A decided record is kept
+    as it is, so nothing is checked for it."""
+    none = (None, None, None)
+    if existing is not None and existing["status"] != "candidate":
+        return existing["kind"], None, None, None
+    kind = i.kind or ("design" if i.technology else None) or (existing or {}).get("kind")
+    if kind is None:
+        return (*none, "state its kind: 'technology', or 'design' with the technology "
+                       "it realises")
+    if kind == "technology" and i.technology:
+        return (*none, "a technology realises no technology; a specialised technology "
+                       "names the one it specialises in 'parent'")
+    if kind == "design" and i.parent:
+        return (*none, "a design specialises nothing; it names its technology")
+    technology = parent = None
+    if kind == "design":
+        technology = up.lookup("implementations", "code", i.technology) if i.technology else None
+        if (technology is None or technology["kind"] != "technology"
+                or technology["status"] == "rejected" or i.technology == i.code):
+            return (*none, f"a design needs the live technology it realises; "
+                           f"{i.technology!r} is missing, rejected or not a technology")
+    if i.parent:
+        parent = up.lookup("implementations", "code", i.parent)
+        if parent is None or parent["kind"] != "technology" or parent["status"] == "rejected":
+            return (*none, f"parent {i.parent!r} is not a live technology")
+        if existing is not None and _ancestor(up.cur, parent["id"], existing["id"]):
+            return (*none, f"parent {i.parent!r} would close a cycle of specialisation")
+    if existing is not None and existing["kind"] == "technology" and kind == "design":
+        up.cur.execute("SELECT 1 FROM implementations WHERE technology_id = %s OR parent_id = %s",
+                       (existing["id"], existing["id"]))
+        if up.cur.fetchone():
+            return (*none, "other records realise or specialise it, so it stays a technology")
+    if kind == "technology":
+        up.cur.execute("SELECT code FROM implementations WHERE kind = 'technology' "
+                       "AND status <> 'rejected' AND lower(name) = lower(%s) AND code <> %s",
+                       (i.name, i.code))
+        same = up.cur.fetchone()
+        if same:
+            return (*none, f"is the technology {same['code']} again: one technology, one record")
+    return kind, technology, parent, None
+
+
 def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
     if item.job_id is not None:
         cur.execute("SELECT 1 FROM jobs WHERE id = %s", (item.job_id,))
@@ -1195,29 +1341,20 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         module = up.lookup("modules", "code", i.module) if i.module else None
         if i.module and module is None:
             up.skip(f"implementation {i.code}: no module {i.module!r}, kept without it")
-        technology = up.lookup("implementations", "code", i.technology) if i.technology else None
-        if i.technology and (technology is None or technology["status"] == "rejected"
-                             or technology["technology_id"] is not None
-                             or i.technology == i.code):
-            up.skip(f"implementation {i.code}: {i.technology!r} is not a usable technology "
-                    "(missing, rejected, itself a realisation, or the record itself), kept "
-                    "without it")
-            technology = None
-        if technology is not None:
-            up.cur.execute("SELECT count(*) AS n FROM implementations i JOIN implementations t "
-                           "ON t.id = i.technology_id WHERE t.code = %s", (i.code,))
-            if up.cur.fetchone()["n"]:
-                up.skip(f"implementation {i.code}: other records realise it, so it stays a "
-                        f"technology; {i.technology!r} not set")
-                technology = None
-        # An agent's new hardware or software design must name its technology,
-        # or it would stand as a technology of its own (section 2.5).
+        existing = up.lookup("implementations", "code", i.code)
+        # An agent's new hardware or software design must name its technology
+        # (section 2.5).
         project = up.lookup("projects", "id", project_id) if project_id is not None else None
-        if (up.agent and technology is None and project is not None
-                and project.get("form") in ("hardware", "software")
-                and up.lookup("implementations", "code", i.code) is None):
+        if (up.agent and existing is None and not i.technology and project is not None
+                and project.get("form") in ("hardware", "software")):
             up.skip(f"implementation {i.code}: is a design (project {project_id}); name the "
                     "technology it realises")
+            continue
+        kind, technology, parent, why = _kind_and_parents(up, i, existing)
+        if why:
+            # Never stored as something else: a design whose technology is
+            # unusable is not kept as a technology (migration 035).
+            up.skip(f"implementation {i.code}: {why}; not stored")
             continue
         validation = {}
         for key, answer in i.validation.items():
@@ -1230,8 +1367,9 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         _upsert_node(up, "implementations", i.code, {
             "capability_id": capability["id"], "name": i.name, "description": i.description,
             "pathway": i.pathway, "role": i.role, "project_id": project_id,
-            "module_id": module["id"] if module else None,
+            "module_id": module["id"] if module else None, "kind": kind,
             "technology_id": technology["id"] if technology else None,
+            "parent_id": parent["id"] if parent else None,
             "bootstrap_min": boot[0], "bootstrap_max": boot[1],
             "claimed_maturity_min": claimed[0], "claimed_maturity_max": claimed[1],
             "validation": Jsonb(validation), "comparison": Jsonb(i.comparison),
@@ -1239,6 +1377,60 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             "external_dependencies": Jsonb(i.external_dependencies),
             "failure_modes": Jsonb(i.failure_modes), "licence_class": i.licence_class,
             "safety_critical": i.safety_critical})
+
+    for r in item.relations:
+        what = f"relation {r.technology} {r.kind} {r.related}"
+        ends = [up.lookup("implementations", "code", c) for c in (r.technology, r.related)]
+        bad = [c for c, row in zip((r.technology, r.related), ends)
+               if row is None or row["kind"] != "technology" or row["status"] == "rejected"]
+        if bad:
+            up.skip(f"{what}: {', '.join(bad)} is not a live technology")
+            continue
+        if ends[0]["id"] == ends[1]["id"]:
+            up.skip(f"{what}: a technology cannot relate to itself")
+            continue
+        if r.kind == "composed-of" and _composition_path(cur, ends[1]["id"], ends[0]["id"]):
+            up.skip(f"{what}: would close a cycle of composition")
+            continue
+        if up.hold(what):
+            continue
+        state, source_id = up.evidence(r.state, r.source, what)
+        _edge(up, "technology_relations", "technology_id, related_id, kind",
+              ("technology_id", "related_id", "kind"), {
+            "technology_id": ends[0]["id"], "related_id": ends[1]["id"], "kind": r.kind,
+            "note": r.note, "state": state, "source_id": source_id, "locator": r.locator})
+
+    for v in item.revisions:
+        what = f"pack {v.pack} revision {v.revision}"
+        design = up.lookup("implementations", "code", v.design)
+        if design is None or design["kind"] != "design" or design["status"] == "rejected":
+            up.skip(f"{what}: {v.design!r} is not a live engineering design")
+            continue
+        cur.execute("SELECT 1 FROM design_revisions WHERE pack_id = %s AND design_id <> %s",
+                    (v.pack, design["id"]))
+        if cur.fetchone():
+            up.skip(f"{what}: the pack belongs to another design")
+            continue
+        cur.execute("SELECT status, manifest_sha256 FROM design_revisions "
+                    "WHERE pack_id = %s AND revision = %s", (v.pack, v.revision))
+        known = cur.fetchone()
+        if known and known["status"] == "released" and known["manifest_sha256"] != v.manifest_sha256:
+            up.skip(f"{what}: released, so its manifest is fixed; publish a new revision")
+            continue
+        if up.hold(what):
+            continue
+        cur.execute(
+            "INSERT INTO design_revisions (design_id, pack_id, revision, manifest_path, "
+            "manifest_sha256, status, note, update_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s) "
+            "ON CONFLICT (pack_id, revision) DO UPDATE SET design_id = EXCLUDED.design_id, "
+            "manifest_path = EXCLUDED.manifest_path, manifest_sha256 = EXCLUDED.manifest_sha256, "
+            "status = EXCLUDED.status, note = EXCLUDED.note, update_id = EXCLUDED.update_id, "
+            "updated_at = NOW(), revision_seq = nextval('graph_revision') "
+            "RETURNING (xmax = 0) AS inserted",
+            (design["id"], v.pack, v.revision, v.manifest_path, v.manifest_sha256, v.status,
+             v.note, up.id))
+        up.count("design_revisions_created" if cur.fetchone()["inserted"]
+                 else "design_revisions_updated")
 
     tables = {v: k for k, v in NODES.items()}
     for a in item.assessments:
@@ -1409,7 +1601,7 @@ def _maturity(row: dict, supported: int | None) -> dict[str, Any]:
     state = ("unverified" if supported is None
              else "claim exceeds support" if high is not None and high > supported
              else "supported")
-    return {"subject": "design" if row.get("technology_id") else "technology",
+    return {"subject": row.get("kind") or "unknown",
             "claimed": show_range(row["claimed_maturity_min"], high, "E"),
             "supported": None if supported is None else f"E{supported}",
             "state": state,
@@ -1454,14 +1646,21 @@ def _assessments(cur, subject_type: str, subject_id: int) -> list[dict]:
 
 
 def _technologies(cur, rows: list[dict]) -> list[dict]:
-    """Give each implementation row the code of the technology it realises."""
-    ids = sorted({r["technology_id"] for r in rows if r.get("technology_id")})
-    codes = {}
+    """Give each implementation row the code of the technology it realises
+    and of the technology it specialises, and its primary capability: a
+    technology's own, a design's technology's (migration 035). A design's
+    own capability is the one it is applied to."""
+    ids = sorted({r[k] for r in rows for k in ("technology_id", "parent_id") if r.get(k)})
+    found = {}
     if ids:
-        cur.execute("SELECT id, code FROM implementations WHERE id = ANY(%s)", (ids,))
-        codes = {r["id"]: r["code"] for r in cur.fetchall()}
+        cur.execute("SELECT i.id, i.code, c.code AS capability FROM implementations i "
+                    "JOIN capabilities c ON c.id = i.capability_id WHERE i.id = ANY(%s)", (ids,))
+        found = {r["id"]: r for r in cur.fetchall()}
     for r in rows:
-        r["technology"] = codes.get(r.get("technology_id"))
+        tech = found.get(r.get("technology_id"))
+        r["technology"] = tech["code"] if tech else None
+        r["technology_capability"] = tech["capability"] if tech else None
+        r["parent"] = found[r["parent_id"]]["code"] if r.get("parent_id") in found else None
     return rows
 
 
@@ -1473,7 +1672,9 @@ def _implementation(row: dict, supported: dict[int, int]) -> dict[str, Any]:
         "bootstrap_min": row["bootstrap_min"], "bootstrap_max": row["bootstrap_max"],
         "evidence_maturity": _maturity(row, supported.get(row["id"])),
         "project_id": row["project_id"], "module_id": row["module_id"],
+        "kind": row.get("kind"),
         "technology_id": row.get("technology_id"), "technology": row.get("technology"),
+        "parent_id": row.get("parent_id"), "parent": row.get("parent"),
         "licence_class": row["licence_class"], "safety_critical": row["safety_critical"],
         "validation": {k: row["validation"].get(k, {"answer": "", "state": "UNKNOWN"})
                        for k in VALIDATION},
@@ -1713,6 +1914,20 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
     cur.execute("SELECT code, name, decided_at, decision_note FROM capabilities "
                 "WHERE status = 'rejected' AND decision_note LIKE 'Superseded%%' ORDER BY code")
     retired = cur.fetchall()
+    impl_ids = [i["id"] for i in impls]
+    cur.execute("SELECT r.id, a.code AS technology, b.code AS related, r.kind, r.note, r.state, "
+                "s.key AS source, r.locator FROM technology_relations r "
+                "JOIN implementations a ON a.id = r.technology_id "
+                "JOIN implementations b ON b.id = r.related_id "
+                "LEFT JOIN graph_sources s ON s.id = r.source_id "
+                "WHERE r.status = 'active' AND r.technology_id = ANY(%s) AND r.related_id = ANY(%s) "
+                "ORDER BY a.code, r.kind, b.code", (impl_ids, impl_ids))
+    relations = cur.fetchall()
+    cur.execute("SELECT d.code AS design, r.pack_id AS pack, r.revision, r.manifest_path, "
+                "r.manifest_sha256, r.status, r.note FROM design_revisions r "
+                "JOIN implementations d ON d.id = r.design_id WHERE r.design_id = ANY(%s) "
+                "ORDER BY r.pack_id, r.revision", (impl_ids,))
+    design_revisions = cur.fetchall()
     return {
         "format": "applied-commons capability graph 1",
         "graph_revision": seq["last_value"] if seq["is_called"] else 0,
@@ -1744,8 +1959,16 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                                             "source", "locator", "any_group", "condition",
                                             "phase")}
                          for d in deps],
+        # A technology's capability is its primary one; a design is applied
+        # to its own capability and owned by its technology's.
         "implementations": [{**_implementation(i, supported),
-                             "capability": cap_code[i["capability_id"]]} for i in impls],
+                             "capability": cap_code[i["capability_id"]],
+                             "primary_capability": (i["technology_capability"]
+                                                    if i["kind"] == "design"
+                                                    else cap_code[i["capability_id"]])}
+                            for i in impls],
+        "relations": relations,
+        "design_revisions": design_revisions,
         "assessments": assessments,
         "sources": sources,
     }
@@ -1892,7 +2115,7 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
     subject = ""
     if kind == "implementation":
         keys |= {s for s in (v.get("source_id") for v in row["validation"].values()) if s}
-        if row.get("technology_id"):
+        if row.get("kind") == "design":
             cur.execute("SELECT name FROM implementations WHERE id = %s", (row["technology_id"],))
             technology = cur.fetchone()
             subject = (f"This record is one design of the technology "

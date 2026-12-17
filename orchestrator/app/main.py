@@ -1,3 +1,4 @@
+import hmac
 import json
 import os
 import re
@@ -15,11 +16,49 @@ import research
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field, model_validator
 
 
 DATABASE_URL = os.environ["DATABASE_URL"]
+
+# The maintainer's authority (database architecture correction, section 6):
+# a decision, a steer or a graph update posted as the maintainer carries this
+# token in MAINTAINER_HEADER. The file is mounted read-only from the host,
+# where the maintainer's accounts can read it and autonomous workers cannot.
+# Without a token file every maintainer action is refused.
+MAINTAINER_TOKEN_FILE_ENV = "AC_MAINTAINER_TOKEN_FILE"
+MAINTAINER_TOKEN_FILE = "/run/secrets/ac-maintainer-token"
+MAINTAINER_HEADER = "X-AC-Maintainer"
+
+
+def _maintainer_token() -> str | None:
+    path = os.environ.get(MAINTAINER_TOKEN_FILE_ENV, MAINTAINER_TOKEN_FILE)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            token = fh.read().strip()
+    except OSError:
+        return None
+    return token if len(token) >= 32 else None
+
+
+def is_maintainer(request: Request) -> bool:
+    token = _maintainer_token()
+    given = request.headers.get(MAINTAINER_HEADER, "")
+    return token is not None and hmac.compare_digest(given.encode(), token.encode())
+
+
+def require_maintainer(request: Request) -> None:
+    """Refuse a maintainer action that does not carry the maintainer token."""
+    if _maintainer_token() is None:
+        raise HTTPException(status_code=503,
+                            detail="maintainer actions are closed: no maintainer token on the server")
+    if not is_maintainer(request):
+        raise HTTPException(status_code=403,
+                            detail=f"a maintainer action: send the maintainer token in {MAINTAINER_HEADER}")
+
+
+MAINTAINER = [Depends(require_maintainer)]
 
 # Job types reserved for one claiming worker. Apollo executes AC research
 # classes through Hermes; reserving them means no other worker (such as
@@ -85,6 +124,16 @@ class QuestionCreate(BaseModel):
     question: str
     parent_question_id: int | None = None
     priority: float | None = None
+    #: The technical subject, by code, when it is not the project's own
+    #: graph record (migration 035): a capability, or a technology or design.
+    subject_capability: str | None = None
+    subject_implementation: str | None = None
+
+    @model_validator(mode="after")
+    def _one_subject(self):
+        if self.subject_capability and self.subject_implementation:
+            raise ValueError("name one subject: a capability or an implementation")
+        return self
 
 
 class JobCreate(BaseModel):
@@ -353,7 +402,7 @@ def create_project(item: ProjectCreate):
     return result
 
 
-@app.post("/projects/{project_id}/status")
+@app.post("/projects/{project_id}/status", dependencies=MAINTAINER)
 def set_project_status(project_id: int, item: ProjectStatus):
     with db() as conn:
         with conn.cursor() as cur:
@@ -371,7 +420,7 @@ def set_project_status(project_id: int, item: ProjectStatus):
     return result
 
 
-@app.post("/projects/{project_id}/steer")
+@app.post("/projects/{project_id}/steer", dependencies=MAINTAINER)
 def steer_project(project_id: int, item: ProjectSteer):
     """Maintainer override (policy section 4d): 'build' forces a build
     pack, 'park' parks the project; null clears the steer without undoing
@@ -393,7 +442,7 @@ def steer_project(project_id: int, item: ProjectSteer):
     return result
 
 
-@app.post("/projects/{project_id}/priority")
+@app.post("/projects/{project_id}/priority", dependencies=MAINTAINER)
 def prioritise_project(project_id: int, item: ProjectPriority):
     """Maintainer priority (policy section 4d): a priority project is
     admitted once assessed, outside the slot limit, and its jobs are claimed
@@ -478,7 +527,7 @@ def _also_list(cur, project_id, category_id, reason) -> None:
         (project_id, category_id, reason[:2000], project_id, category_id))
 
 
-@app.post("/projects/{project_id}/merge")
+@app.post("/projects/{project_id}/merge", dependencies=MAINTAINER)
 def merge_project(project_id: int, item: ProjectMerge):
     """Merge a duplicate project into the one that replaces it (policy
     section 4d). The duplicate keeps its records, with status 'merged';
@@ -589,6 +638,9 @@ def get_questions():
                     question,
                     status,
                     priority,
+                    subject_capability_id,
+                    subject_implementation_id,
+                    subject_unresolved,
                     created_at
                 FROM questions
                 ORDER BY id;
@@ -598,19 +650,51 @@ def get_questions():
             return cur.fetchall()
 
 
+def _has_subject(cur, project_id, question_id=None) -> bool:
+    """Whether new research on a project (or under a question) has a
+    technical subject to belong to (migration 035): the question's, the
+    project's graph record, or a capability the project is linked to."""
+    cur.execute(
+        "SELECT COALESCE((SELECT NOT q.subject_unresolved FROM questions q WHERE q.id = %(q)s), "
+        "false) OR project_subject(%(p)s) IS NOT NULL OR EXISTS (SELECT 1 FROM projects "
+        "WHERE id = %(p)s AND capability_id IS NOT NULL) AS ok",
+        {"q": question_id, "p": project_id})
+    return cur.fetchone()["ok"]
+
+
+_NO_SUBJECT = ("research needs a technical subject: link the project to the capability, "
+               "technology or design it is about, or name the subject")
+
+
 @app.post("/questions")
 def create_question(item: QuestionCreate):
     with db() as conn:
         with conn.cursor() as cur:
+            subject = {"capability": None, "implementation": None}
+            for kind, table, code in (
+                    ("capability", "capabilities", item.subject_capability),
+                    ("implementation", "implementations", item.subject_implementation)):
+                if code:
+                    cur.execute(f"SELECT id FROM {table} WHERE code = %s "
+                                "AND status <> 'rejected'", (code,))
+                    row = cur.fetchone()
+                    if row is None:
+                        raise HTTPException(status_code=404, detail=f"no live {kind} {code!r}")
+                    subject[kind] = row["id"]
+            if not any(subject.values()) and not _has_subject(cur, item.project_id,
+                                                              item.parent_question_id):
+                raise HTTPException(status_code=409, detail=_NO_SUBJECT)
             cur.execute(
                 """
                 INSERT INTO questions (
                     project_id,
                     parent_question_id,
                     question,
-                    priority
+                    priority,
+                    subject_capability_id,
+                    subject_implementation_id
                 )
-                VALUES (%s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s)
                 RETURNING
                     id,
                     project_id,
@@ -618,6 +702,8 @@ def create_question(item: QuestionCreate):
                     question,
                     status,
                     priority,
+                    subject_capability_id,
+                    subject_implementation_id,
                     created_at;
                 """,
                 (
@@ -625,6 +711,8 @@ def create_question(item: QuestionCreate):
                     item.parent_question_id,
                     item.question,
                     item.priority,
+                    subject["capability"],
+                    subject["implementation"],
                 ),
             )
 
@@ -875,7 +963,7 @@ def _capability_technologies(cur, capability_id) -> list[dict]:
                 "'{}') AS designs "
                 "FROM implementations t LEFT JOIN implementations d "
                 "ON d.technology_id = t.id AND d.status <> 'rejected' "
-                "WHERE t.capability_id = %s AND t.technology_id IS NULL "
+                "WHERE t.capability_id = %s AND t.kind = 'technology' "
                 "AND t.status <> 'rejected' GROUP BY t.id ORDER BY t.code", (capability_id,))
     return [{"code": r["code"], "name": r["name"],
              "description": research.clip_text(r["description"] or "", 300),
@@ -1068,7 +1156,7 @@ def _collect_literature(cur, budget: int) -> list:
         SELECT q.id, q.project_id, q.question, q.priority, p.code AS project_code,
                p.name AS project_name, p.maslow_level
         FROM questions q JOIN projects p ON p.id = q.project_id
-        WHERE p.status = 'active' AND q.status = 'open'
+        WHERE p.status = 'active' AND q.status = 'open' AND NOT q.subject_unresolved
         ORDER BY p.priority DESC, COALESCE(q.priority, 0.5) DESC, q.id
         """
     )
@@ -1582,7 +1670,7 @@ def categories():
     return rows
 
 
-@app.post("/categories/{category_id}/solved")
+@app.post("/categories/{category_id}/solved", dependencies=MAINTAINER)
 def mark_solved(category_id: int, item: Solved):
     """The maintainer marks a need substantially solved (or not). Marking
     needs at least one requirement met by a module tested in the real
@@ -2665,8 +2753,27 @@ def project_record(project_id: int):
                 "ORDER BY id")
             for q in questions:
                 q["findings"] = [f for f in findings if f["question_id"] == q["id"]]
+            # The technical record research on the project belongs to, and
+            # what it serves, derived from the graph (migration 035). The
+            # stored category is history.
+            cur.execute(
+                "SELECT i.code, i.kind, i.name, c.code AS capability, i.capability_id "
+                "FROM implementations i JOIN capabilities c ON c.id = i.capability_id "
+                "WHERE i.id = project_subject(%s)", (project_id,))
+            subject = cur.fetchone()
+            serves = []
+            if subject is not None:
+                cur.execute(
+                    "SELECT DISTINCT c.name AS category, c.track, n.code AS need, s.basis "
+                    "FROM capability_serves s JOIN need_categories c ON c.id = s.category_id "
+                    "LEFT JOIN needs n ON n.id = s.need_id WHERE s.capability_id = %s "
+                    "AND c.track <> 'retired' ORDER BY c.track, c.name, n.code",
+                    (subject.pop("capability_id"),))
+                serves = cur.fetchall()
             return {
                 "project": project,
+                "subject": subject,
+                "serves": serves,
                 "brief": (_latest_brief(cur, project["category_id"])
                           if project["category_id"] else None),
                 "assessment": assessments[0] if assessments else None,
@@ -2812,7 +2919,7 @@ def revise_standard(standard_id: int, item: StandardRevision):
     return result
 
 
-@app.post("/standards/{standard_id}/verification")
+@app.post("/standards/{standard_id}/verification", dependencies=MAINTAINER)
 def verify_standard(standard_id: int, item: MaintainerVerification):
     """Record a verification the maintainer supplies (for example, done by
     an assistant with more capacity than the research worker), against the
@@ -2868,7 +2975,7 @@ def _decide_on(table: str, item_id: int, item: Decision) -> dict:
     return result
 
 
-@app.post("/standards/{standard_id}/decision")
+@app.post("/standards/{standard_id}/decision", dependencies=MAINTAINER)
 def decide_standard(standard_id: int, item: Decision):
     """The maintainer approves or rejects a proposed standard; modules are
     specified only against approved ones. Approval needs a verification of
@@ -2928,7 +3035,7 @@ def get_roadmaps():
             return cur.fetchall()
 
 
-@app.post("/roadmaps/{roadmap_id}/decision")
+@app.post("/roadmaps/{roadmap_id}/decision", dependencies=MAINTAINER)
 def decide_roadmap(roadmap_id: int, item: Decision):
     return _decide_on("roadmaps", roadmap_id, item)
 
@@ -3487,7 +3594,7 @@ def get_audits():
             return cur.fetchall()
 
 
-@app.post("/gaps/{gap_id}/decision")
+@app.post("/gaps/{gap_id}/decision", dependencies=MAINTAINER)
 def decide_gap(gap_id: int, item: Decision):
     """The maintainer acts on a gap (approved), ignores it (rejected) or
     reopens it (proposed). Acting on a discover gap in an existing category
@@ -3528,12 +3635,16 @@ def decide_gap(gap_id: int, item: Decision):
 # ---------------------------------------------------------------------------
 
 @app.post("/graph/updates")
-def graph_update(item: graph.GraphUpdate):
+def graph_update(item: graph.GraphUpdate, request: Request):
     """A candidate graph update: sources, needs, capabilities, their links
-    and dependencies, implementations and assessments, referenced by code.
-    Candidates are created or replaced; decided records are kept and only
-    gain assessments. Items that cannot be placed are listed in
-    ``skipped`` rather than failing the whole update."""
+    and dependencies, implementations, relations between technologies,
+    design revisions and assessments, referenced by code. Candidates are
+    created or replaced; decided records are kept and only gain assessments.
+    Items that cannot be placed are listed in ``skipped`` rather than
+    failing the whole update. Posting as the maintainer needs the
+    maintainer token."""
+    if item.origin == "maintainer":
+        require_maintainer(request)
     with db() as conn:
         with conn.cursor() as cur:
             result = graph.apply_update(cur, item)
@@ -3894,7 +4005,7 @@ def library_tasks_open(item: LibraryTasksIn):
             return report
 
 
-@app.post("/library/records/{key:path}/review")
+@app.post("/library/records/{key:path}/review", dependencies=MAINTAINER)
 def library_review(key: str, item: LibraryReview):
     """A human review of a staged record: reviewed or verified protects it
     from later seeds; verified needs sourced evidence."""
@@ -3936,10 +4047,12 @@ _LINK_TARGETS = {
 
 
 @app.post("/library/links", status_code=201)
-def library_link_add(item: LibraryLinkIn):
+def library_link_add(item: LibraryLinkIn, request: Request):
     """Add a link from a library record to a canonical AC record. A link
     that exists is updated to this status and note; a decided link is kept
-    by later imports."""
+    by later imports. A confirmed link is the maintainer's decision."""
+    if item.status != "candidate":
+        require_maintainer(request)
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT id FROM library_records WHERE external_key = %s", (item.record,))
@@ -3968,7 +4081,7 @@ def library_link_add(item: LibraryLinkIn):
     return row
 
 
-@app.post("/library/links/{link_id}/decision")
+@app.post("/library/links/{link_id}/decision", dependencies=MAINTAINER)
 def library_link_decision(link_id: int, item: LibraryDecision):
     """Confirm or reject a proposed link to a canonical AC record."""
     if item.status not in ("confirmed", "rejected", "candidate"):
@@ -3984,7 +4097,7 @@ def library_link_decision(link_id: int, item: LibraryDecision):
             return row
 
 
-@app.post("/library/tasks/{task_id}")
+@app.post("/library/tasks/{task_id}", dependencies=MAINTAINER)
 def library_task_status(task_id: int, item: LibraryDecision):
     """Close, dismiss or reopen a research task; a closed task is not
     reopened by a later import."""
@@ -4009,11 +4122,12 @@ def library_task_status(task_id: int, item: LibraryDecision):
             return {"id": row["id"], "status": row["status"]}
 
 
-@app.post("/graph/{kind}/{item_id}/decision")
+@app.post("/graph/{kind}/{item_id}/decision", dependencies=MAINTAINER)
 def graph_decision(kind: str, item_id: int, item: graph.GraphDecision):
     """The maintainer approves, rejects or reopens a need, capability or
     implementation (kind needs, capabilities or implementations), or
-    rejects or restores a link or dependency (kind links or dependencies)."""
+    rejects or restores a link, dependency or technology relation (kind links,
+    dependencies or relations)."""
     with db() as conn:
         with conn.cursor() as cur:
             status, body = graph.decide(cur, kind, item_id, item)
@@ -4292,6 +4406,12 @@ def complete_job(job_id: int, item: JobComplete):
             extra: dict = {}
 
             if result is not None:
+                if findings and not _has_subject(cur, result["project_id"],
+                                                 result["question_id"]):
+                    # Research without a technical subject is not stored
+                    # (migration 035); the job output keeps it.
+                    extra["findings_without_subject"] = len(findings)
+                    findings = []
                 for f in findings:
                     cur.execute(
                         """
@@ -4510,12 +4630,16 @@ def _store_assessment(cur, job, assessment) -> dict:
     )
     cur.execute("UPDATE projects SET score = %s, climates = %s WHERE id = %s",
                 (composite, Jsonb(assessment.climates), project_id))
-    for text in assessment.questions:
+    questions = assessment.questions if _has_subject(cur, project_id) else []
+    for text in questions:
         cur.execute(
             "INSERT INTO questions (project_id, question, priority) VALUES (%s, %s, %s)",
             (project_id, text, composite),
         )
-    return {"composite": composite, "questions": len(assessment.questions)}
+    out = {"composite": composite, "questions": len(questions)}
+    if len(questions) < len(assessment.questions):
+        out["questions_without_subject"] = len(assessment.questions)
+    return out
 
 
 def _store_review(cur, job, review) -> dict:
@@ -4548,7 +4672,7 @@ def _store_review(cur, job, review) -> dict:
     if outcome == "park":
         cur.execute("UPDATE projects SET status = 'parked' WHERE id = %s", (project_id,))
     elif outcome == "continue":
-        for text in review.questions:
+        for text in (review.questions if _has_subject(cur, project_id) else []):
             cur.execute(
                 "INSERT INTO questions (project_id, question, status, priority) "
                 "VALUES (%s, %s, 'open', %s)",
@@ -4570,7 +4694,7 @@ class JobRecover(BaseModel):
     source: str = Field(default="", max_length=500)
 
 
-@app.post("/jobs/{job_id}/recover")
+@app.post("/jobs/{job_id}/recover", dependencies=MAINTAINER)
 def recover_job(job_id: int, item: JobRecover):
     """Complete a job that failed for good from a result its worker did
     return, for example one refused by a limit that has since been relaxed.
