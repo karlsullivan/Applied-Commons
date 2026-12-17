@@ -5,7 +5,7 @@ Contribute useful technical work: prior-art research, designs, software, instrum
 ## Make a contribution
 
 1. Read the relevant project README and [SAFETY.md](SAFETY.md). For a substantial change, briefly describe the problem and proposed output in an issue or pull request before investing heavily.
-2. Keep the change focused. Use [PROJECT.md](templates/PROJECT.md) for a new project and [EXPERIMENT.md](templates/EXPERIMENT.md) for a test; mark unknowns rather than inventing detail.
+2. Keep the change focused. Use [PROJECT.md](templates/PROJECT.md) for a new project, [EXPERIMENT.md](templates/EXPERIMENT.md) for a test and [IMPLEMENTATION-REPORT.md](templates/IMPLEMENTATION-REPORT.md) when you have built an AC design; mark unknowns rather than inventing detail.
 3. Include enough information to review or reproduce the work: sources, design versions, methods, data locations, results, and limitations. Separate measured results from assumptions and estimates.
 4. Open a pull request explaining what changed, why it is useful, and how it was checked. Flag hazards and any expertise needed for review.
 

@@ -1,0 +1,238 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The cross-pack gate passes the packs as they are and catches each kind of inconsistency.
+
+    python3 packs/tests/test_check_packs.py     (or: python3 -m pytest packs/tests)
+
+Each negative test edits a temporary copy of the packs.
+"""
+import atexit
+import csv
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PACKS = os.path.abspath(os.path.join(HERE, ".."))
+sys.path.insert(0, PACKS)
+import check_packs as G  # noqa: E402
+
+UNIT = "AC-BP-ST/B"
+
+
+def copy():
+    top = tempfile.mkdtemp(prefix="acpacks-")
+    atexit.register(shutil.rmtree, top, True)
+    d = os.path.join(top, "packs")
+    shutil.copytree(PACKS, d, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "tests", "check_packs.py"))
+    return d
+
+
+def path(d, rel, unit=UNIT):
+    return os.path.join(d, unit, rel)
+
+
+def edit(d, rel, fn, unit=UNIT):
+    p = path(d, rel, unit)
+    with open(p, encoding="utf-8") as f:
+        s = f.read()
+    t = fn(s)
+    assert t != s, "edit changed nothing in %s" % rel
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(t)
+
+
+def edit_json(d, rel, fn, unit=UNIT):
+    edit(d, rel, lambda s: json.dumps(fn(json.loads(s)), indent=1), unit)
+
+
+def failing(d, unit=UNIT):
+    r = G.run(d)
+    return {x["check"] for x in r.results if x["unit"] == unit and not x["pass"]}
+
+
+def test_the_packs_pass_apart_from_the_recorded_issues():
+    r = G.run(PACKS)
+    ok, bad = G.outcome(r)
+    assert ok, bad
+    assert {(x["unit"], x["check"]) for x in r.results if not x["pass"]} == set(G.OPEN)
+
+
+def test_results_from_another_revision_fail():
+    d = copy()
+    edit_json(d, "engineering/calculations/results.json", lambda j: dict(j, revision="A"))
+    assert "revision.results" in failing(d)
+
+
+def test_results_from_other_parameters_fail():
+    d = copy()
+    edit_json(d, "engineering/calculations/results.json", lambda j: dict(j, parameters_sha256_12="000000000000"))
+    assert "revision.results" in failing(d)
+
+
+def test_a_drawing_of_another_revision_fails():
+    d = copy()
+    edit(d, "design/drawings/ST-002-parts.svg", lambda s: s.replace("AC-BP-ST revision B", "AC-BP-ST revision A"))
+    assert "revision.statements" in failing(d)
+
+
+def test_instructions_naming_another_revision_fail():
+    d = copy()
+    edit(d, "construction/instructions.md", lambda s: s + "\nBuild it as AC-BP-ST revision C.\n")
+    assert "revision.statements" in failing(d)
+
+
+def test_the_changelog_may_name_earlier_revisions():
+    d = copy()
+    edit(d, "CHANGELOG.md", lambda s: s + "\nAC-BP-ST revision A was the first issue.\n")
+    assert "revision.statements" not in failing(d)
+
+
+def test_okh_version_of_another_revision_fails():
+    d = copy()
+    edit(d, "okh.yml", lambda s: s.replace('version: "B"', 'version: "A"'))
+    assert "revision.statements" in failing(d)
+
+
+def test_a_manifest_in_the_wrong_folder_fails():
+    d = copy()
+    shutil.copytree(os.path.join(d, UNIT), os.path.join(d, "AC-BP-ST", "C"))
+    assert "revision.folder" in failing(d, "AC-BP-ST/C")
+
+
+def test_a_citation_of_a_missing_revision_fails():
+    d = copy()
+    edit(d, "sources/sources.md", lambda s: s + "\n- Tray sizes from AC-BP-PB revision C.\n")
+    assert "citations.resolve" in failing(d)
+    d = copy()
+    edit(d, "sources/sources.md", lambda s: s + "\n- See `packs/AC-BP-DR/Z`.\n")
+    assert "citations.resolve" in failing(d)
+
+
+def test_a_citation_of_a_present_revision_passes():
+    d = copy()
+    edit(d, "sources/sources.md", lambda s: s + "\n- Bench heights from AC-BP-PB revision A and AC-BP-DR revision B.\n")
+    assert "citations.resolve" not in failing(d)
+
+
+def test_a_recorded_issue_that_is_fixed_must_be_removed():
+    d = copy()
+    for f in ("design-basis.md", "pack.html", "sources/sources.md", "tools/templates/design-basis.md.in"):
+        edit(d, f, lambda s: s.replace("AC-BP-WB revision B", "AC-BP-WB revision A").replace("packs/AC-BP-WB/B", "packs/AC-BP-WB/A"),
+             "AC-BP-SH/A")
+    r = G.run(d)
+    assert any(x["check"] == "open.still_fails" and x["unit"] == "AC-BP-SH/A" for x in r.results)
+    assert not G.outcome(r)[0]
+
+
+def test_an_undeclared_deliverable_fails():
+    d = copy()
+    edit_json(d, "manifest.json", lambda m: dict(m, deliverables={k: v for k, v in m["deliverables"].items() if k != "bom"}))
+    assert "contract.deliverables" in failing(d)
+
+
+def test_a_deliverable_that_is_not_in_the_pack_fails():
+    d = copy()
+    os.remove(path(d, "materials/procurement.md"))
+    assert "contract.deliverables" in failing(d)
+
+
+def test_not_applicable_needs_a_rationale():
+    d = copy()
+    edit_json(d, "manifest.json", lambda m: dict(m, deliverables=dict(m["deliverables"], schematics={"applicable": False})))
+    assert "contract.deliverables" in failing(d)
+
+
+def contract_02(m):
+    d = dict(m["deliverables"], assembly_views="construction/figures/step-1.svg", changelog="CHANGELOG.md",
+             competencies="construction/instructions.md", costs="materials/prices.csv", licence="LICENSE.md",
+             maintenance="operation/maintenance.md", quality_control="commissioning/acceptance-tests.md",
+             validation=["commissioning/test-record.csv", "evidence/README.md"],
+             printable_pdf={"missing": "printable PDF: produced at release; none for a draft"})
+    st = dict(m["status"], blockers=m["status"]["blockers"] + ["printable PDF: produced at release; none for a draft"])
+    return dict(m, schema="ac-pack-manifest/0.2", deliverables=d, status=st)
+
+
+REQ_TABLE = "\n## Requirements\n\n| Requirement | Value |\n|---|---|\n" + "".join(
+    "| %s | stated for the test |\n" % q for q in G.REQUIREMENTS) + "\n"
+
+
+def test_schema_0_2_needs_the_full_contract_and_the_requirements():
+    d = copy()
+    edit_json(d, "manifest.json", lambda m: dict(m, schema="ac-pack-manifest/0.2"))
+    assert {"contract.deliverables", "contract.requirements"} <= failing(d)
+    d = copy()
+    edit_json(d, "manifest.json", contract_02)
+    edit(d, "design-basis.md", lambda s: s + REQ_TABLE)
+    assert not {"contract.deliverables", "contract.requirements"} & failing(d)
+
+
+def test_schema_0_2_missing_deliverable_must_be_a_blocker():
+    d = copy()
+    edit_json(d, "manifest.json", lambda m: dict(contract_02(m), status=m["status"]))
+    edit(d, "design-basis.md", lambda s: s + REQ_TABLE)
+    assert "contract.deliverables" in failing(d)
+
+
+def test_schema_0_2_blank_requirement_fails():
+    d = copy()
+    edit_json(d, "manifest.json", contract_02)
+    edit(d, "design-basis.md", lambda s: s + REQ_TABLE.replace("| Duty cycle | stated for the test |", "| Duty cycle |  |"))
+    assert "contract.requirements" in failing(d)
+
+
+def set_record(d, fn):
+    p = path(d, "commissioning/test-record.csv")
+    rows = list(csv.DictReader(open(p, encoding="utf-8")))
+    fn(rows)
+    out = io.StringIO()
+    w = csv.DictWriter(out, G.TEST_RECORD_COLUMNS, lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    open(p, "w", encoding="utf-8", newline="").write(out.getvalue())
+
+
+def test_a_test_recorded_against_another_revision_fails():
+    d = copy()
+    set_record(d, lambda rows: rows[0].update(revision="A"))
+    assert "validation.test_record" in failing(d)
+
+
+def test_a_pass_without_evidence_or_measurement_fails():
+    d = copy()
+    set_record(d, lambda rows: rows[0].update(result="pass", date="2026-12-20", tester="X", measured="3 mm"))
+    assert "validation.test_record" in failing(d)
+    d = copy()
+    os.makedirs(path(d, "evidence/T1"))
+    open(path(d, "evidence/T1/photo.jpg"), "wb").write(b"\xff\xd8")
+    set_record(d, lambda rows: rows[0].update(result="pass", date="2026-12-20", tester="X"))
+    assert "validation.test_record" in failing(d)        # no measurement
+    set_record(d, lambda rows: rows[0].update(measured="3 mm"))
+    assert "validation.test_record" not in failing(d)
+
+
+def test_test_ids_must_match_the_acceptance_tests():
+    d = copy()
+    set_record(d, lambda rows: rows.pop())
+    assert "validation.test_record" in failing(d)
+
+
+def test_an_unknown_result_fails():
+    d = copy()
+    set_record(d, lambda rows: rows[0].update(result="ok"))
+    assert "validation.test_record" in failing(d)
+
+
+if __name__ == "__main__":
+    fails = 0
+    for n, f in sorted(globals().items()):
+        if n.startswith("test_") and callable(f):
+            try:
+                f()
+                print("ok   ", n)
+            except AssertionError as e:
+                fails += 1
+                print("FAIL ", n, e)
+    sys.exit(1 if fails else 0)

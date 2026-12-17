@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Checks across every pack revision: one revision throughout, citations that resolve,
+the deliverables contract (standard ac-build-pack-docs), and test records that hold together.
+
+    python3 packs/check_packs.py [--own] [--json] [PACKS_DIR]
+
+--own also runs each revision's own tools/check.py. Exit status 0 when every check passes,
+or fails only as recorded in OPEN; 1 otherwise. A recorded issue that no longer fails is an
+error too, so the record stays true.
+"""
+import csv
+import glob
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# Unresolved issues, recorded rather than hidden: (pack/revision, check) -> what fixes it.
+OPEN = {
+    ("AC-BP-SH/A", "citations.resolve"):
+        "cites AC-BP-WB revision B, which is unreleased (branch apollo/wb-rev-b); AC-BP-SH revision B corrects it (phase 6)",
+    ("AC-BP-WB/A", "contract.deliverables"):
+        "no nameplate and no okh.yml; AC-BP-WB revision B supersedes it (phase 6)",
+}
+
+# Files that are history: they may name other revisions of the same pack.
+HISTORY = {"CHANGELOG.md", "pack.html"}
+# Files that must state "<id> revision <R>".
+STATED = ("README.md", "design-basis.md", "construction/instructions.md", "commissioning/acceptance-tests.md",
+          "operation/operating-guide.md", "engineering/calculations/results.md", "pack.html")
+STATED_GLOBS = ("design/drawings/*.svg", "construction/figures/*.svg", "design/cad/*.scad")
+BINARY = (".stl", ".dxf", ".step", ".stp", ".png", ".jpg", ".jpeg", ".pdf", ".pyc")
+
+TEST_RECORD_COLUMNS = ["test", "date", "tester", "revision", "as_built_changes", "measured",
+                       "predicted_or_limit", "result", "notes"]
+RESULTS = {"", "pass", "fail", "not done"}
+
+# The deliverables contract, by manifest schema. Values: a path or list of paths in the pack,
+# {"applicable": false, "rationale": ...}, or (0.2) {"missing": reason} with the same reason in status.blockers.
+CONTRACT = {
+    "ac-pack-manifest/0.1": ("bom", "cad", "calculations", "commissioning", "cut_list", "design_basis", "drawings",
+                             "economics", "instructions", "nameplate", "offline", "okh", "operation", "procurement",
+                             "review", "risk_assessment", "schematics", "stock_plan", "tooling"),
+}
+CONTRACT["ac-pack-manifest/0.2"] = CONTRACT["ac-pack-manifest/0.1"] + (
+    "assembly_views", "changelog", "competencies", "costs", "licence", "maintenance", "printable_pdf",
+    "quality_control", "validation")
+# Instruction section 12: the design basis states each, or says why it does not apply (schema 0.2).
+REQUIREMENTS = ("Intended application", "Required performance", "Capacity and working envelope",
+                "Operating environment", "Duty cycle", "Accuracy and tolerances",
+                "Available materials and components", "Manufacturing constraints", "Maintenance requirements",
+                "Safety requirements", "Cost constraints", "Acceptance criteria")
+
+
+def read(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def text_files(pack):
+    for root, dirs, files in os.walk(pack):
+        dirs[:] = sorted(d for d in dirs if d not in ("__pycache__", ".pytest_cache"))
+        for f in sorted(files):
+            if not f.lower().endswith(BINARY):
+                yield os.path.relpath(os.path.join(root, f), pack).replace(os.sep, "/")
+
+
+def vendored(man):
+    return {f["path"] for f in man.get("files", []) if f.get("role") == "vendored"}
+
+
+class Report:
+    def __init__(self):
+        self.results = []
+
+    def add(self, unit, name, ok, detail=""):
+        self.results.append({"unit": unit, "check": name, "pass": bool(ok), "detail": detail,
+                             "open": OPEN.get((unit, name))})
+
+
+def revisions(packs_dir):
+    for mp in sorted(glob.glob(os.path.join(packs_dir, "AC-BP-*", "*", "manifest.json"))):
+        p = os.path.dirname(mp)
+        yield "%s/%s" % (os.path.basename(os.path.dirname(p)), os.path.basename(p)), p
+
+
+def check_revision(unit, pack, man, r):
+    pid, rev = man.get("id"), man.get("revision")
+    folder_id, folder_rev = unit.split("/")
+    r.add(unit, "revision.folder", pid == folder_id and rev == folder_rev and re.fullmatch(r"[A-Z]", rev or ""),
+          "manifest %s revision %s in folder %s" % (pid, rev, unit))
+    res = json.loads(read(os.path.join(pack, "engineering/calculations/results.json")))
+    errs = ["results.json %s %s, manifest %s" % (k, res.get(k), v)
+            for k, v in (("pack", pid), ("revision", rev), ("parameters_sha256_12", man.get("parameters_sha256_12")))
+            if res.get(k) != v]
+    r.add(unit, "revision.results", not errs, "; ".join(errs))
+    own = "%s revision %s" % (pid, rev)
+    skip = vendored(man)
+    stated = [f for f in STATED if os.path.exists(os.path.join(pack, f))]
+    for g in STATED_GLOBS:
+        stated += sorted(os.path.relpath(f, pack).replace(os.sep, "/") for f in glob.glob(os.path.join(pack, g)))
+    errs = ["%s does not state %r" % (f, own) for f in stated if f not in skip and own not in read(os.path.join(pack, f))]
+    other = re.compile(r"\b%s,? revision ([A-Z])\b" % re.escape(pid))
+    for f in text_files(pack):
+        if f in HISTORY or f in skip:
+            continue
+        for m in other.finditer(read(os.path.join(pack, f))):
+            if m.group(1) != rev:
+                errs.append("%s names %s revision %s" % (f, pid, m.group(1)))
+    okh = os.path.join(pack, "okh.yml")
+    if os.path.exists(okh):
+        v = re.search(r"^version:\s*\"?([^\"\n]*)\"?\s*$", read(okh), re.M)
+        if not v or not re.fullmatch(r"%s(-draft)?" % rev, v.group(1)):
+            errs.append("okh.yml version %s" % (v and v.group(1)))
+    r.add(unit, "revision.statements", not errs, "; ".join(errs[:6]))
+
+
+def check_citations(unit, pack, man, packs_dir, r):
+    """Every 'AC-BP-XX revision R' and 'packs/AC-BP-XX/R' must name a revision that exists here."""
+    pid = man.get("id")
+    cite = re.compile(r"\b(AC-BP-[A-Z]{2})((?:,? (?:and )?AC-BP-[A-Z]{2})*),? revision ([A-Z])\b")
+    path = re.compile(r"\bpacks/(AC-BP-[A-Z]{2})/([A-Z])\b")
+    errs = set()
+    for f in text_files(pack):
+        if f in vendored(man):
+            continue
+        t = read(os.path.join(pack, f))
+        found = []
+        for m in cite.finditer(t):
+            ids = [m.group(1)] + re.findall(r"AC-BP-[A-Z]{2}", m.group(2) or "")
+            found += [(i, m.group(3)) for i in ids]
+        found += path.findall(t)
+        for i, rv in found:
+            if i != pid and not os.path.isdir(os.path.join(packs_dir, i, rv)):
+                errs.add("%s cites %s revision %s, which is not in packs/" % (f, i, rv))
+    r.add(unit, "citations.resolve", not errs, "; ".join(sorted(errs)))
+
+
+def _paths(v):
+    return v if isinstance(v, list) else [v]
+
+
+def check_contract(unit, pack, man, r):
+    schema = man.get("schema")
+    keys = CONTRACT.get(schema)
+    if keys is None:
+        r.add(unit, "contract.deliverables", False, "unknown manifest schema %r" % schema)
+        return
+    d = man.get("deliverables", {})
+    blockers = man.get("status", {}).get("blockers", [])
+    errs = []
+    for k in keys:
+        v = d.get(k)
+        if v is None:
+            errs.append("%s not declared" % k)
+        elif isinstance(v, dict):
+            if v.get("applicable") is False:
+                if not v.get("rationale"):
+                    errs.append("%s not applicable without a rationale" % k)
+            elif "missing" in v and schema != "ac-pack-manifest/0.1":
+                if not v["missing"] or v["missing"] not in blockers:
+                    errs.append("%s missing, and its reason is not one of status.blockers" % k)
+            else:
+                errs.append("%s: %r" % (k, v))
+        elif isinstance(v, str) and "/" not in v and "." not in v:
+            errs.append("%s: %r is not a path" % (k, v))
+        else:
+            gone = [x for x in _paths(v) if not os.path.exists(os.path.join(pack, x))]
+            if gone:
+                errs.append("%s: %s not in the pack" % (k, ", ".join(gone)))
+    r.add(unit, "contract.deliverables", not errs, "; ".join(errs))
+    if schema != "ac-pack-manifest/0.1":
+        basis = read(os.path.join(pack, "design-basis.md"))
+        sec = re.search(r"^## Requirements\s*$(.*?)(?=^## |\Z)", basis, re.M | re.S)
+        rows = dict(re.findall(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|", sec.group(1), re.M)) if sec else {}
+        errs = ["no '## Requirements' section in design-basis.md"] if not sec else []
+        errs += ["requirement %r not stated" % q for q in REQUIREMENTS if not rows.get(q)]
+        r.add(unit, "contract.requirements", not errs, "; ".join(errs))
+
+
+def check_test_record(unit, pack, man, r):
+    rev = man.get("revision")
+    rows = list(csv.reader(io.StringIO(read(os.path.join(pack, "commissioning/test-record.csv")))))
+    errs = []
+    if not rows or rows[0] != TEST_RECORD_COLUMNS:
+        errs.append("test-record.csv columns %s" % (rows[0] if rows else None))
+        r.add(unit, "validation.test_record", False, "; ".join(errs))
+        return
+    recs = [dict(zip(rows[0], x)) for x in rows[1:] if any(x)]
+    tests = re.findall(r"^\|\s*\**(T\d+[a-z]?)\b", read(os.path.join(pack, "commissioning/acceptance-tests.md")), re.M)
+    ids = [x["test"] for x in recs]
+    if sorted(set(ids)) != sorted(set(tests)):
+        errs.append("tests in acceptance-tests.md %s, in test-record.csv %s" % (sorted(set(tests)), sorted(set(ids))))
+    has_evidence = any(os.path.isfile(f) and os.path.basename(f) != "README.md"
+                       for f in glob.glob(os.path.join(pack, "evidence", "**", "*"), recursive=True))
+    for x in recs:
+        if x["revision"] != rev:
+            errs.append("%s recorded against revision %s" % (x["test"], x["revision"]))
+        res = x["result"].strip().lower()
+        if res not in RESULTS:
+            errs.append("%s result %r (allowed: pass, fail, not done, blank)" % (x["test"], x["result"]))
+        if res in ("pass", "fail"):
+            missing = [c for c in ("date", "tester", "measured") if not x[c].strip()]
+            if missing:
+                errs.append("%s %s without %s" % (x["test"], res, ", ".join(missing)))
+            if not has_evidence:
+                errs.append("%s %s with no evidence files" % (x["test"], res))
+    r.add(unit, "validation.test_record", not errs, "; ".join(errs))
+
+
+def check_own(unit, pack, r):
+    proc = subprocess.run([sys.executable, os.path.join(pack, "tools", "check.py"), pack, "--json"],
+                          capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+    try:
+        out = json.loads(proc.stdout)
+        failed = [x["check"] for x in out["results"] if not x["pass"]]
+    except ValueError:
+        failed = ["(no JSON) " + (proc.stdout + proc.stderr)[-200:]]
+    r.add(unit, "own.check", proc.returncode == 0 and not failed, ", ".join(failed))
+
+
+def run(packs_dir, own=False):
+    r = Report()
+    for unit, pack in revisions(packs_dir):
+        try:
+            man = json.loads(read(os.path.join(pack, "manifest.json")))
+            check_revision(unit, pack, man, r)
+            check_citations(unit, pack, man, packs_dir, r)
+            check_contract(unit, pack, man, r)
+            check_test_record(unit, pack, man, r)
+        except (OSError, KeyError, ValueError, AttributeError) as e:
+            r.add(unit, "files.readable", False, "%s: %s" % (type(e).__name__, e))
+        if own:
+            check_own(unit, pack, r)
+    seen = {(x["unit"], x["check"]) for x in r.results}
+    for key, why in OPEN.items():
+        if key in seen and all(x["pass"] for x in r.results if (x["unit"], x["check"]) == key):
+            r.add(key[0], "open.still_fails", False, "%s now passes: remove it from OPEN (%s)" % (key[1], why))
+    return r
+
+
+def outcome(r):
+    bad = [x for x in r.results if not x["pass"] and not x["open"]]
+    return not bad, bad
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    packs_dir = os.path.abspath(args[0]) if args else HERE
+    r = run(packs_dir, own="--own" in sys.argv)
+    ok, bad = outcome(r)
+    if "--json" in sys.argv:
+        print(json.dumps({"pass": ok, "results": r.results}, indent=2))
+    else:
+        for x in r.results:
+            state = "ok" if x["pass"] else ("open" if x["open"] else "FAIL")
+            if state != "ok":
+                print("%-5s %-12s %-24s %s%s" % (state, x["unit"], x["check"], x["detail"],
+                                                 "  [recorded: %s]" % x["open"] if x["open"] else ""))
+        units = len({x["unit"] for x in r.results})
+        print("\n%s: %d pack revisions, %d checks, %d recorded open, %d failing" % (
+            "PASS" if ok else "FAIL", units, len(r.results), sum(1 for x in r.results if x["open"] and not x["pass"]),
+            len(bad)))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()
