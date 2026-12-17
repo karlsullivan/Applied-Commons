@@ -5,10 +5,10 @@
     python3 tools/review_request.py REQUESTED_BY [COMMIT] > request.json
 
 Send it to AC's POST /packs/reviews/requests. It carries the pack's text
-files, the check script and the copied calculation library (not the build
-script, which alone would pass the request's size limit, the drawings' SVG, the
-STL or DXF, or the offline page), the drawings' dimension metadata, and a fresh
-check report.
+files, the calculation library modules the new checks rely on (fasteners, wind),
+the drawings' dimension metadata and a fresh check report; not the build and
+check scripts, the CAD source, the SVG, STL or DXF, or the offline page, and
+not the manifest's file list, all of which would pass the request's size limit.
 """
 import html
 import json
@@ -30,10 +30,9 @@ FILES = [
     "commissioning/acceptance-tests.md", "commissioning/test-record.csv",
     "operation/operating-guide.md", "operation/maintenance.md",
     "economics/productive-economics.md", "sources/sources.md", "sources/selection.md",
-    "design/cad/chicken-house.scad", "okh.yml", "CHANGELOG.md",
+    "okh.yml", "CHANGELOG.md",
     "engineering/calculations/accalc/__init__.py", "engineering/calculations/accalc/fasteners.py",
-    "engineering/calculations/accalc/timber.py", "engineering/calculations/accalc/wind.py",
-    "tools/check.py",
+    "engineering/calculations/accalc/wind.py",
 ]
 
 
@@ -63,6 +62,10 @@ def main():
     for rel in FILES:
         with open(os.path.join(PACK, rel), encoding="utf-8") as f:
             files[rel] = f.read()
+    # The manifest's file list (paths and hashes) is no use to a reviewer and would pass the size limit;
+    # manifest_sha256 identifies the whole file.
+    trimmed = dict(man, files="%d entries (paths, sha256, roles) omitted from this request" % len(man["files"]))
+    files["manifest.json"] = json.dumps(trimmed, indent=1)
     dims = {}
     for name in sorted(os.listdir(os.path.join(PACK, "design", "drawings"))):
         text = open(os.path.join(PACK, "design", "drawings", name), encoding="utf-8").read()
