@@ -1,0 +1,20 @@
+# Productive systems
+
+Each `<code>/system.json` is one productive system (controlling instruction section 16): a composition of capabilities, technologies and designs, written as the process chain of retained section 10. It names live graph records by code and AC packs by id and revision; it holds no copies of either.
+
+A system has:
+
+- `materials`: what flows, main and co-products;
+- `balance`: a sourced volume or mass balance, where one exists;
+- `processes`: each transformation, its capabilities, technologies and packs, and the ten section 10 headings (equipment, material, labour, energy, capacity, yield, quality, economics, alternatives, safety);
+- `products`: what the chain makes, with figures taken from the packs;
+- `connections`: co-products and outputs used by other capabilities, each with the conditions it holds under;
+- `dependencies`: the section 15 dependencies and how each can be met (local, recovered, repaired, substituted, regional, purchased, reduced);
+- `open` and `sources`.
+
+Every quantity carries a value state from the graph's scale (evidenced, calculated, estimated, assumed, unknown, n/a) and the source or basis that state needs. No residue value, closed loop or saving is claimed until it is measured.
+
+Check:
+
+    python3 systems/check_systems.py --api http://127.0.0.1:8100
+    python3 systems/tests/test_check_systems.py
