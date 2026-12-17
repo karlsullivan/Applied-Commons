@@ -85,6 +85,10 @@ def test_an_unlisted_material_fails():
     has(lambda s: proc(s, "grading")["outputs"].append("planks"), "material 'planks' is not listed")
 
 
+def test_a_range_that_no_longer_matches_the_products_fails():
+    has(lambda s: proc(s, "manufacturing")["yield"].update(value="85 to 97"), "but the products give '80 to 97'")
+
+
 def test_a_missing_pack_revision_fails():
     has(lambda s: proc(s, "drying")["packs"][0].update(revision="Z"), "pack AC-BP-DR revision Z not found")
 

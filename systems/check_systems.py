@@ -151,6 +151,16 @@ def check(system: dict, root: Path = ROOT, graph: dict | None = None) -> list[st
             want = round(got["sawn_m3"] * 100 / finished, 3)
             if prod.get("log_m3") != want:
                 out.append(f"{where}: log_m3 {prod.get('log_m3')} but sawn_m3 x 100 / {finished} = {want}")
+    # A process value stated as the range of a product figure must match it.
+    fractions = [p.get("used_fraction") for p in system["products"] if p.get("used_fraction") is not None]
+    for p in system["processes"]:
+        for field in QUANTITIES:
+            for q in (p.get(field) if isinstance(p.get(field), list) else [p.get(field)]):
+                if isinstance(q, dict) and q.get("derived") == "products.used_fraction":
+                    want = (f"{round(100 * min(fractions))} to {round(100 * max(fractions))}"
+                            if fractions else None)
+                    if q.get("value") != want:
+                        out.append(f"process {p.get('key')} {field}: {q.get('value')!r} but the products give {want!r}")
 
     for c in system["connections"]:
         where = f"connection {c.get('from')} -> {c.get('use')}"

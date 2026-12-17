@@ -4,7 +4,7 @@
  "revision": "A",
  "date": "2026-12-17",
  "title": "Timber conversion: from standing tree to finished product",
- "status": "draft: composed from sources and pack calculations; nothing in it has been measured",
+ "status": "Draft: composed from sources and pack calculations; nothing in it has been measured",
  "map": "local-timber-conversion",
  "summary": "Logs are sawn, air dried, graded, stored and made into the workshop's products; residues go to fuel and poultry litter where they are clean. The chain supplies non-structural stock from local logs. Every Applied Commons pack needs graded and, where wet, pressure-treated timber, which this chain cannot yet supply, so those stay bought.",
  "boundary": "From standing timber with felling rights to finished products and their residues. Forestry management, felling and sawmilling are named here, not designed: they are hazardous work for trained operators. A particular site's woodland, volumes and economics are implementation work outside Applied Commons.",
@@ -174,7 +174,7 @@
    "labour": {"state": "estimated", "value": "5 to 8 hours (workbench) to 2 days (drying rack) per product", "basis": "Each pack's productive economics: drafting estimates, not measurements."},
    "energy": {"state": "unknown", "basis": "Power-tool electricity per product not estimated."},
    "capacity": {"state": "unknown"},
-   "yield": {"state": "calculated", "value": "per product (products table)", "unit": "share of bought sawn length the cut list uses", "basis": "Each pack's stock plan. Planing at the mill is already outside the bought volume (balance: 6 shavings, 2 sawdust and trim ends per 100 of log)."},
+   "yield": {"state": "calculated", "value": "80 to 97", "derived": "products.used_fraction", "unit": "% of the bought sawn length used by the cut list", "basis": "Each pack's stock plan (Products). Planing at the mill is already outside the bought volume (balance: 6 shavings, 2 sawdust and trim ends per 100 of log)."},
    "quality": "Parts cut to the pack's cut list and checked at its quality-control hold points.",
    "economics": {"state": "calculated", "value": 627, "unit": "EUR per m3 of bought planed C24 45 x 95", "basis": "2.68 EUR per metre including 24% VAT (Keila Ehituspood, 2026-12-10, the packs' price lists) / (0.045 x 0.095 m2). What own stock saves against this is unknown until the local route is costed."},
    "alternatives": ["Hand tools only: slower, no electricity", "CNC routing for plywood parts (ws-cnc-routing)"],
@@ -211,7 +211,7 @@
   {"pack": "AC-BP-PB", "revision": "B", "product": "Propagation bench", "grade": "C18, pressure-treated", "sawn_m3": 0.162, "treated_m3": 0.162, "used_fraction": 0.863, "log_m3": 0.405},
   {"pack": "AC-BP-CH", "revision": "B", "product": "Mobile chicken house", "grade": "C24; base and posts pressure-treated, designed as C18", "sawn_m3": 0.956, "treated_m3": 0.457, "used_fraction": 0.937, "log_m3": 2.39}
  ],
- "products_note": "Sawn timber only (plywood is bought). sawn_m3: every stock length the pack buys; used_fraction: the share its cut list uses; both calculated from the pack's stock plan. log_m3: estimated log volume behind the bought stock, sawn_m3 x 100 / 40 (balance table, conventional sawmills); a chainsaw-milled or small-log route needs more.",
+ "products_note": "Sawn timber only; plywood is bought. Sawn timber is every stock length the pack buys and the cut list uses a share of it, both calculated from the pack's stock plan. Log behind it = sawn timber x 100 / 40 (volume balance, conventional sawmills); a chainsaw-milled or small-log route needs more.",
  "connections": [
   {
    "from": ["shavings", "sawdust"],
