@@ -360,15 +360,25 @@ BRIEF = {
 }
 
 
-def seed_briefs():
-    """A need brief for every focus category, so discovery can start."""
-    from psycopg.types.json import Jsonb
+def seed_gap():
+    """A capability gap, so discovery can start (research is keyed to
+    capabilities, maintainer architecture 2026-12-17): the approved water map
+    requires pumping, which has no approved implementation yet. Returns the
+    pumping capability's id."""
+    import main
+    from fastapi.testclient import TestClient
 
-    sql("INSERT INTO need_briefs (category_id, brief) "
-        "SELECT id, %s FROM need_categories WHERE track = 'need' AND layer <= 2", Jsonb(BRIEF))
+    c = TestClient(main.app)
+    update = turning_update()
+    update["needs"][0]["map"] = water_map()
+    post_graph(c, update)
+    for code in ("precision-turning", "pumping"):
+        assert approve(c, "capabilities", graph_id("capabilities", code)).status_code == 200
+    assert approve(c, "needs", graph_id("needs", "safe-drinking-water")).status_code == 200
+    return graph_id("capabilities", "pumping")
 
 
-def test_briefs_come_first_and_gate_discovery(client):
+def test_discovery_waits_for_a_capability_gap_not_a_brief(client):
     first = discover(client)
     assert len(first["briefs"]) == FOCUS_CATEGORIES and first["discovery"] == []
     assert discover(client)["briefs"] == []  # one brief job per category per period
@@ -376,15 +386,22 @@ def test_briefs_come_first_and_gate_discovery(client):
                                             "evidence": [{"source_uri": "https://who.int/x"}]})
     assert r.status_code == 200, r.text
     assert job["input"]["category"] == "Air and breathing"
-    assert "instructions" in job["input"] and "output_format" in job["input"]
     [(stored,)] = sql("SELECT brief FROM need_briefs")
     assert stored["requirements"] == BRIEF["requirements"]
+    assert discover(client)["discovery"] == []  # a brief no longer starts discovery
 
-    [discovery] = discover(client)["discovery"]  # only the briefed category
-    assert discovery["unit_key"].startswith(f"candidate-discovery:category:{job['input']['category_id']}:")
+    cap = seed_gap()
+    [discovery] = discover(client)["discovery"]
+    assert discovery["unit_key"].startswith(f"candidate-discovery:capability:{cap}:")
     [(payload,)] = sql("SELECT input FROM jobs WHERE job_type = 'candidate-discovery'")
-    assert payload["need_brief"] == stored and "need brief" in payload["instructions"]
-    assert [b["name"] for b in client.get("/briefs").json()] == ["Air and breathing"]
+    assert "need_brief" not in payload and "Pumping water" in payload["instructions"]
+    assert payload["capability"]["code"] == "pumping"
+    assert payload["capability"]["maps"][0]["need"] == "safe-drinking-water"
+    assert payload["capability"]["maps"][0]["levels"]["minimum"]["outcome"] == (
+        "Volume metered over a week")
+    assert [t["code"] for t in payload["technologies"]] == ["hand-pump-afridev"]
+    assert payload["category_id"] == category_id()
+    assert '"technology"' in payload["output_format"]
 
 
 def test_invalid_brief_writes_nothing(client):
@@ -394,22 +411,44 @@ def test_invalid_brief_writes_nothing(client):
     assert sql("SELECT count(*) FROM need_briefs") == [(0,)]
 
 
-def test_discovery_scans_each_focus_category_once_per_period(client):
-    seed_briefs()
-    first = discover(client)["discovery"]
-    assert len(first) == FOCUS_CATEGORIES
+def test_discovery_scans_each_capability_gap_once_per_period(client):
+    cap = seed_gap()
+    # Required by the need but on no approved map: no scan.
+    post_graph(client, {"origin": "maintainer", "proposed_by": "test", "summary": "off map",
+                        "links": [{"capability": "metal-casting", "need": "safe-drinking-water"}]})
+    assert approve(client, "capabilities", graph_id("capabilities", "metal-casting")).status_code == 200
+    assert "metal-casting" in [g["capability"] for g in client.get(
+        f"/graph/needs/{graph_id('needs', 'safe-drinking-water')}").json()["gaps"]]
+    assert len(discover(client)["discovery"]) == 1  # pumping; precision turning is not required
     assert discover(client)["discovery"] == []
-    [(payload,)] = sql(
-        "SELECT input FROM jobs WHERE job_type = 'candidate-discovery' "
-        "ORDER BY id LIMIT 1")
-    assert payload["category"] == "Air and breathing" and payload["layer"] == 1
-    assert "instructions" in payload and payload["already_known"] == []
-    assert sql("SELECT count(*) FROM jobs j JOIN need_categories c "
-               "ON c.id = (j.input->>'category_id')::bigint WHERE c.layer > 2") == [(0,)]
+    [(payload,)] = sql("SELECT input FROM jobs WHERE job_type = 'candidate-discovery'")
+    assert payload["capability_id"] == cap and payload["already_known"] == ["Afridev hand pump"]
+    # A capability that is no longer approved is no gap to research.
+    sql("DELETE FROM jobs")
+    sql("UPDATE capabilities SET status = 'candidate' WHERE id = %s", cap)
+    assert discover(client)["discovery"] == []
+
+
+def test_a_capability_discovery_files_designs_under_the_named_technology(client):
+    seed_gap()
+    discover(client, limit=1)
+    found = candidates("Rope Pump Kit", "Mystery Pump")
+    found["candidates"][0]["technology"] = "hand-pump-afridev"
+    found["candidates"][1]["technology"] = "a-pump-nobody-listed"
+    job, r = run_job(client, "candidate-discovery", found)
+    assert r.status_code == 200, r.text
+    assert r.json()["candidates"] == 2 and r.json()["designs"] == 1
+    assert r.json()["unplaced"] == ["Mystery Pump"]  # listed for the maintainer, not linked
+    assert sql("SELECT d.name, t.code, d.status, p.name FROM implementations d "
+               "JOIN implementations t ON t.id = d.technology_id "
+               "JOIN projects p ON p.id = d.project_id") == [
+        ("Rope Pump Kit", "hand-pump-afridev", "candidate", "Rope Pump Kit")]
+    assert sql("SELECT origin FROM graph_updates WHERE job_id = %s", job["id"]) == [
+        ("applied-commons",)]
 
 
 def test_discovery_results_become_deduplicated_candidates(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     job, r = run_job(client, "candidate-discovery",
                      candidates("Slow Sand Filter", "slow sand filter", "Ceramic Pot Filter"))
@@ -422,7 +461,7 @@ def test_discovery_results_become_deduplicated_candidates(client):
 
 
 def test_a_discovered_candidate_keeps_its_form_when_it_names_a_known_one(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     found = candidates("Water Tank Logger", "Plan Archive", "Odd Thing")
     for c, form in zip(found["candidates"], ("Software", "knowledge", "gadget")):
@@ -433,7 +472,7 @@ def test_a_discovered_candidate_keeps_its_form_when_it_names_a_known_one(client)
 
 
 def test_assessment_admission_and_research_run_autonomously(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
     assert len(discover(client)["assessment"]) == 1
@@ -462,7 +501,7 @@ def test_assessment_admission_and_research_run_autonomously(client):
     {"requirement": "need"},
 ])
 def test_weak_cases_are_not_admitted(client, change):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
     discover(client)
@@ -476,7 +515,7 @@ def test_weak_cases_are_not_admitted(client, change):
 
 def test_admission_respects_the_active_project_limit(client, monkeypatch):
     monkeypatch.setenv("MAX_ACTIVE_PROJECTS", "1")
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Filter A", "Filter B"))
     discover(client)
@@ -496,7 +535,7 @@ def test_admission_respects_the_active_project_limit(client, monkeypatch):
                                              "rationale": "r"}}),
 ])
 def test_invalid_pipeline_results_write_nothing(client, job_type, output):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     if job_type == "candidate-assessment":
         run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
@@ -519,7 +558,7 @@ def test_composite_scoring():
 
 
 def test_portfolio_ranks_projects(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Filter A", "Filter B"))
     discover(client)
@@ -537,7 +576,7 @@ def test_summary_counts_the_pipeline_and_the_queue(client):
     assert empty["pipeline"]["candidates"] == 0
     assert empty["pipeline"]["need_categories"] == 32
 
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Filter A", "Filter B"))
     discover(client)
@@ -582,9 +621,11 @@ BUILD = {
 
 def admitted_project(client, questions=("What flow rate does the filter sustain?",)):
     """Run the pipeline up to an admitted project with open questions."""
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
-    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
+    found = candidates("Slow Sand Filter")
+    found["candidates"][0]["technology"] = "hand-pump-afridev"  # filed as a design of pumping
+    run_job(client, "candidate-discovery", found)
     discover(client)
     output = strong_assessment()
     output["assessment"]["questions"] = list(questions)
@@ -622,7 +663,9 @@ def test_research_answers_questions_then_a_review_is_queued(client):
     [review] = discover(client)["reviews"]
     assert review["unit_key"] == f"project-review:project:{pid}:1"
     [(payload,)] = sql("SELECT input FROM jobs WHERE job_type = 'project-review'")
-    assert payload["need_brief"] == BRIEF and payload["review_number"] == 1
+    assert payload["review_number"] == 1 and "need_brief" not in payload
+    assert payload["capability"]["technology"]["code"] == "hand-pump-afridev"
+    assert "criteria of the capability maps" in payload["instructions"]
     assert payload["findings"][0]["finding"] == "Sustains 50 L/h for a year"
     assert "https://example.org/flow-study" in payload["sources"]
     assert discover(client)["reviews"] == []  # idempotent
@@ -655,7 +698,7 @@ def test_build_decision_runs_a_build_pack_to_completion(client):
     assert record["reviews"][0]["outcome"] == "build"
     assert record["questions"][0]["status"] == "answered"
     assert record["questions"][0]["findings"][0]["confidence"] == 0.7
-    assert record["brief"] == BRIEF
+    assert record["brief"] is None  # need briefs are history; none was written here
 
 
 def test_a_build_recommendation_stands_whatever_the_score(client):
@@ -834,7 +877,7 @@ def test_a_refused_recovery_leaves_the_job_failed_as_it_was(client):
 
 
 def test_steer_build_and_park(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Filter A", "Filter B"))
     [(a,), (b,)] = sql("SELECT id FROM projects ORDER BY id")
@@ -860,7 +903,7 @@ def category_id(name="Water"):
 
 def test_a_priority_is_admitted_once_assessed_and_its_jobs_come_first(client, monkeypatch):
     monkeypatch.setenv("MAX_ACTIVE_PROJECTS", "0")  # no free slots
-    seed_briefs()
+    seed_gap()
     r = client.post("/projects/suggest", json={
         "name": "Ceramic Pot Filter", "category_id": category_id(),
         "summary": "A fired clay filter pot with colloidal silver.",
@@ -895,7 +938,7 @@ def test_a_priority_is_admitted_once_assessed_and_its_jobs_come_first(client, mo
 
 
 def test_suggesting_a_known_project_prioritises_it_instead_of_adding_it(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
     [(cid,)] = sql("SELECT category_id FROM projects")
@@ -911,7 +954,7 @@ def test_suggesting_a_known_project_prioritises_it_instead_of_adding_it(client):
 
 def test_a_focused_discovery_comes_first_and_picks_its_best_candidate_once(client, monkeypatch):
     monkeypatch.setenv("MAX_ACTIVE_PROJECTS", "0")
-    seed_briefs()
+    seed_gap()
     discover(client)  # the periodic scans are queued
     r = client.post(f"/categories/{category_id()}/discover",
                     json={"focus": "household rainwater harvesting"})
@@ -1077,9 +1120,12 @@ def test_the_taxonomy_has_18_needs_and_six_technical_domains(client):
 def test_technical_domains_generate_no_research(client):
     from psycopg.types.json import Jsonb
 
-    # Every category briefed, technical domains and retired ones included.
+    # Every category briefed, technical domains and retired ones included:
+    # a brief starts no discovery; a capability gap does, filed under a need.
     sql("INSERT INTO need_briefs (category_id, brief) SELECT id, %s FROM need_categories",
         Jsonb(BRIEF))
+    assert discover(client)["discovery"] == []
+    seed_gap()
     out = discover(client)
     assert out["discovery"]
     tracks = sql("SELECT DISTINCT c.track FROM jobs j JOIN need_categories c "
@@ -1123,7 +1169,7 @@ def test_a_domain_screening_must_say_what_it_serves(client, serves):
 
 
 def test_a_need_screening_ignores_serves(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
     discover(client)
@@ -1247,7 +1293,7 @@ def test_cold_climates_are_asked_for_and_recorded(client):
 
 
 def test_screening_records_climates(client):
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
     run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
     discover(client)
@@ -1762,24 +1808,21 @@ def test_the_maintainer_supplies_a_verification(client):
     assert client.post("/standards/999/verification", json=body).status_code == 404
 
 
-def test_one_waiting_discovery_scan_per_category(client):
+def test_one_waiting_discovery_scan_per_capability(client):
     from psycopg.types.json import Jsonb
 
-    cid = water_progress_setup()
-    sql("UPDATE jobs SET status = 'completed' WHERE job_type <> 'candidate-discovery'")
-    queued = [j for j in discover(client)["discovery"]]
-    [first] = [j for j in queued if j["unit_key"].startswith(f"candidate-discovery:category:{cid}:")]
+    cap = seed_gap()
+    [first] = discover(client)["discovery"]
     # A duplicate from an earlier period, then a new period while it waits.
     sql("INSERT INTO jobs (job_type, worker, status, priority, unit_key, input, created_at) "
         "VALUES ('candidate-discovery', 'unassigned', 'queued', 0.6, %s, %s, "
-        "NOW() + INTERVAL '1 second')", f"candidate-discovery:category:{cid}:0",
-        Jsonb({"category_id": cid}))
+        "NOW() + INTERVAL '1 second')", f"candidate-discovery:capability:{cap}:0",
+        Jsonb({"capability_id": cap}))
     sql("UPDATE jobs SET unit_key = %s WHERE id = %s",
-        f"candidate-discovery:category:{cid}:-1", first["id"])
-    assert all(not j["unit_key"].startswith(f"candidate-discovery:category:{cid}:")
-               for j in discover(client)["discovery"])
+        f"candidate-discovery:capability:{cap}:-1", first["id"])
+    assert discover(client)["discovery"] == []
     rows = sql("SELECT id FROM jobs WHERE job_type = 'candidate-discovery' AND status = 'queued' "
-               "AND input->>'category_id' = %s", str(cid))
+               "AND input->>'capability_id' = %s", str(cap))
     assert rows == [(first["id"],)]
 
 
@@ -1840,9 +1883,9 @@ def test_a_monthly_audit_lists_gaps_for_the_maintainer(client):
 
 
 def test_a_gap_discovery_is_not_folded_into_a_regular_scan(client):
-    cid = water_progress_setup()
-    sql("UPDATE jobs SET status = 'completed' WHERE job_type <> 'candidate-discovery'")
-    discover(client)  # the regular scan for Water is queued
+    seed_gap()
+    cid = category_id()
+    discover(client)  # the regular scan of the pumping gap, filed under Water, is queued
     sql("INSERT INTO catalogue_audits (month, summary) VALUES ('202610', 's')")
     sql("INSERT INTO audit_gaps (audit_id, title, kind, category_id, category_name, detail, "
         "severity, action, focus) SELECT id, 'Gap', 'thin-coverage', %s, 'Water', "
@@ -2916,11 +2959,14 @@ def test_a_merged_duplicate_hands_its_needs_sources_and_relations_to_the_survivo
 
 
 def test_discovery_lists_a_known_project_under_another_need_instead_of_adding_it(client):
-    seed_briefs()
-    discover(client, limit=2)
+    seed_gap()
+    discover(client, limit=1)  # the pumping gap's scan, filed under Water
     first, _ = run_job(client, "candidate-discovery", {"summary": "s", "candidates": [
         {"name": "Ushahidi", "summary": "Crisis mapping platform.",
          "source_uris": ["https://github.com/ushahidi/platform"]}]})
+    r = client.post(f"/categories/{category_id('Energy')}/discover",
+                    json={"focus": "outage reporting"})
+    assert r.status_code == 200, r.text
     second, r = run_job(client, "candidate-discovery", {"summary": "s", "candidates": [
         {"name": "Ushahidi (crisis reports)", "summary": "Crowd reports.",
          "source_uris": ["https://github.com/ushahidi/Platform.git"]},
@@ -3278,7 +3324,7 @@ def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
     import main
     monkeypatch.delenv("PAUSED_JOB_TYPES")
     assert set(discover(client)["paused"]) == {
-        "module-synthesis", "build-pack", "need-progress", "graph-review",
+        "module-synthesis", "system-design", "build-pack", "need-progress", "graph-review",
         "roadmap-revision", "standards-synthesis", "standards-review",
         # broad catalogue expansion, suspended during consolidation (2026-12-14)
         "need-brief", "candidate-discovery", "candidate-assessment", "catalogue-audit"}
@@ -3911,19 +3957,26 @@ def test_route_parameters_and_dependency_phases(client):
 
 def test_admission_needs_a_capability_on_an_approved_map(client, monkeypatch):
     monkeypatch.delenv("ADMIT_OFF_MAP")
-    seed_briefs()
+    seed_gap()
     discover(client, limit=1)
-    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
-    discover(client)
-    run_job(client, "candidate-assessment", strong_assessment())
-    assert discover(client)["admitted"] == []  # strong, but on no map
+    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))  # names no technology
+    assert discover(client)["assessment"] == []  # no design: it could never be admitted
     [(pid,)] = sql("SELECT id FROM projects")
-    update = turning_update()
-    update["implementations"][1]["project_id"] = pid  # it realises pumping
-    post_graph(client, update)
-    assert discover(client)["admitted"] == []  # pumping is on no approved map yet
-    sql("UPDATE needs SET status = 'approved', map = %s WHERE code = 'safe-drinking-water'",
-        json.dumps({"key": "CM-T", "nodes": [{"key": "T1", "capability": "pumping"}]}))
+    post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer (test)",
+                        "implementations": [{"code": "sand-pump-design", "capability": "pumping",
+                                             "technology": "hand-pump-afridev", "project_id": pid,
+                                             "name": "Slow Sand Filter pump design"}]})
+    [job] = discover(client)["assessment"]
+    [(payload,)] = sql("SELECT input FROM jobs WHERE id = %s", job["id"])
+    # Judged against its capability and the maps that use it, not a need brief.
+    assert payload["capability"]["code"] == "pumping" and "need_brief" not in payload
+    assert payload["capability"]["technology"]["code"] == "hand-pump-afridev"
+    assert payload["capability"]["maps"][0]["need"] == "safe-drinking-water"
+    assert "criteria of the capability maps" in payload["instructions"]
+    run_job(client, "candidate-assessment", strong_assessment())
+    sql("UPDATE needs SET status = 'candidate' WHERE code = 'safe-drinking-water'")
+    assert discover(client)["admitted"] == []  # pumping is on no approved map
+    sql("UPDATE needs SET status = 'approved' WHERE code = 'safe-drinking-water'")
     [admitted] = discover(client)["admitted"]
     assert admitted["project_id"] == pid
 

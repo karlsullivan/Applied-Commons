@@ -683,7 +683,10 @@ def _paused_job_types() -> frozenset:
         return frozenset(t.strip() for t in env.split(",") if t.strip())
     # Broad catalogue expansion is suspended during consolidation (directive
     # 2026-12-14, section 8): need briefs, discovery, assessment and audits.
-    return frozenset({modular.MODULES, research.BUILD_PACK, research.PROGRESS,
+    # The modular set folds into the graph (maintainer architecture
+    # 2026-12-17): its synthesis jobs, system design included, stay paused;
+    # capability progress is the graph's own gap view, so need-progress too.
+    return frozenset({modular.MODULES, modular.SYSTEMS, research.BUILD_PACK, research.PROGRESS,
                       graph.REVIEW, modular.ROADMAP, modular.STANDARDS, modular.REVIEW,
                       research.NEED_BRIEF, research.DISCOVERY, research.ASSESSMENT,
                       audit.AUDIT})
@@ -824,43 +827,111 @@ def _known_names(cur, category_id) -> list[str]:
     return list(dict.fromkeys(r["name"] for r in cur.fetchall()))
 
 
+def _capability_gaps(cur) -> list[dict]:
+    """Approved capabilities on an approved map that have no approved
+    implementation with field evidence (graph.need_detail's gaps), each once,
+    most basic need layer first, with the need it was found under."""
+    cur.execute("SELECT n.id, n.category_id, n.map, c.layer FROM needs n "
+                "JOIN need_categories c ON c.id = n.category_id "
+                "WHERE n.status = 'approved' AND n.map IS NOT NULL "
+                "ORDER BY c.layer NULLS LAST, n.id")
+    found = {}
+    for need in cur.fetchall():
+        on_map = {node.get("capability") for node in need["map"].get("nodes") or []
+                  if isinstance(node, dict)}
+        for gap in graph.need_detail(cur, need["id"])["gaps"]:
+            if gap["capability"] in on_map:
+                found.setdefault(gap["capability"], need)
+    if not found:
+        return []
+    cur.execute("SELECT * FROM capabilities WHERE code = ANY(%s) AND status = 'approved'",
+                (list(found),))
+    caps = {r["code"]: r for r in cur.fetchall()}
+    return [{"capability": caps[code], "category_id": need["category_id"],
+             "layer": need["layer"]} for code, need in found.items() if code in caps]
+
+
+def _capability_maps(cur, code) -> list[dict]:
+    """The criteria of the approved maps that use a capability."""
+    cur.execute("SELECT code, name, map FROM needs WHERE status = 'approved' "
+                "AND map->'nodes' @> jsonb_build_array(jsonb_build_object('capability', %s::text)) "
+                "ORDER BY code", (code,))
+    return [research.map_criteria(n) for n in cur.fetchall()]
+
+
+def _capability_technologies(cur, capability_id) -> list[dict]:
+    """A capability's live technologies, each with its designs' names."""
+    cur.execute("SELECT t.code, t.name, t.description, "
+                "COALESCE(array_agg(d.name ORDER BY d.name) FILTER (WHERE d.id IS NOT NULL), "
+                "'{}') AS designs "
+                "FROM implementations t LEFT JOIN implementations d "
+                "ON d.technology_id = t.id AND d.status <> 'rejected' "
+                "WHERE t.capability_id = %s AND t.technology_id IS NULL "
+                "AND t.status <> 'rejected' GROUP BY t.id ORDER BY t.code", (capability_id,))
+    return [{"code": r["code"], "name": r["name"],
+             "description": research.clip_text(r["description"] or "", 300),
+             "designs": r["designs"][:20]} for r in cur.fetchall()]
+
+
+def _capability_known(cur, capability_id) -> list[str]:
+    """Names capability discovery skips: the capability's implementations
+    and the catalogue projects they realise."""
+    cur.execute("SELECT i.name, p.name AS project FROM implementations i "
+                "LEFT JOIN projects p ON p.id = i.project_id "
+                "WHERE i.capability_id = %s AND i.status <> 'rejected' ORDER BY i.id",
+                (capability_id,))
+    names = []
+    for r in cur.fetchall():
+        names += [r["name"]] + ([r["project"]] if r["project"] else [])
+    return list(dict.fromkeys(names))
+
+
 def _discover_candidates(cur, budget: int) -> list:
-    """Stage 1: scan each briefed focus-layer need category once per
-    period."""
+    """Stage 1: scan each capability gap once per period (maintainer
+    architecture 2026-12-17: research is keyed to capabilities and
+    technologies; need briefs are history)."""
     period = int(time.time() // (research.DISCOVERY_PERIOD_DAYS * 86400))
     created = []
-    for category in _focus_categories(cur):
+    for gap in _capability_gaps(cur):
         if len(created) >= budget:
             break
-        key = f"{research.DISCOVERY}:category:{category['id']}:{period}"
+        cap = gap["capability"]
+        key = f"{research.DISCOVERY}:capability:{cap['id']}:{period}"
         if _unit_exists(cur, key):
             continue
-        # One waiting scan per category: a new period does not queue a
-        # second beside one that has not run yet (duplicates queued before
-        # this rule are folded into the oldest). Scans the maintainer asked
-        # for on an audit gap are separate and never folded.
+        # One waiting scan per capability: a new period does not queue a
+        # second beside one that has not run yet.
         cur.execute("SELECT id FROM jobs WHERE job_type = %s AND status = 'queued' "
-                    "AND input->>'category_id' = %s AND unit_key LIKE %s "
+                    "AND input->>'capability_id' = %s AND unit_key LIKE %s "
                     "ORDER BY created_at, id",
-                    (research.DISCOVERY, str(category["id"]),
-                     f"{research.DISCOVERY}:category:%"))
+                    (research.DISCOVERY, str(cap["id"]),
+                     f"{research.DISCOVERY}:capability:%"))
         waiting = [r["id"] for r in cur.fetchall()]
         if waiting:
             if len(waiting) > 1:
                 cur.execute("DELETE FROM jobs WHERE id = ANY(%s)", (waiting[1:],))
             continue
-        brief = _latest_brief(cur, category["id"])
-        if brief is None:
-            continue
-        known = _known_names(cur, category["id"])
-        payload = {"category_id": category["id"],
-                   **research.discovery_input(category, known, brief)}
-        priority = research.LAYER_SCORE[category["layer"]] * 0.6
+        payload = {"capability_id": cap["id"], "category_id": gap["category_id"],
+                   **research.capability_discovery_input(
+                       cap, _capability_maps(cur, cap["code"]),
+                       _capability_technologies(cur, cap["id"]),
+                       _capability_known(cur, cap["id"]))}
+        priority = research.LAYER_SCORE.get(gap["layer"], 0.4) * 0.6
         job = _enqueue(cur, unit_key=key, job_type=research.DISCOVERY,
                        priority=priority, payload=payload)
         if job:
             created.append(job)
     return created
+
+
+def _project_design(cur, project_id) -> dict | None:
+    """A project's live design, with its technology and capability."""
+    cur.execute("SELECT t.code AS technology, t.name AS technology_name, c.* "
+                "FROM implementations d JOIN implementations t ON t.id = d.technology_id "
+                "JOIN capabilities c ON c.id = d.capability_id AND c.status <> 'rejected' "
+                "WHERE d.project_id = %s AND d.status <> 'rejected' "
+                "ORDER BY d.status = 'approved' DESC, d.id LIMIT 1", (project_id,))
+    return cur.fetchone()
 
 
 def _assess_candidates(cur, budget: int) -> list:
@@ -883,7 +954,17 @@ def _assess_candidates(cur, budget: int) -> list:
         key = f"{research.ASSESSMENT}:project:{project['id']}"
         if _unit_exists(cur, key):
             continue
-        project["brief"] = _latest_brief(cur, project["category_id"])
+        # A design is judged against its capability and the maps that use
+        # it. Without one it cannot be admitted, so it is not assessed.
+        design = _project_design(cur, project["id"])
+        if design is not None:
+            project["capability"] = research.capability_context(
+                design, _capability_maps(cur, design["code"]),
+                {"code": design["technology"], "name": design["technology_name"]})
+        elif research.admission_needs_map():
+            continue
+        else:
+            project["brief"] = _latest_brief(cur, project["category_id"])
         if project["track"] == research.DOMAIN:
             options = options if options is not None else list(_need_layers(cur))
             project["serves_options"] = options
@@ -1128,11 +1209,18 @@ def _dossier(cur, project_id) -> dict:
         (project_id,),
     )
     reviews = cur.fetchall()
+    # A design is judged against its capability and the maps that use it;
+    # the need brief is history, kept only for a project with no design.
+    design = _project_design(cur, project_id)
+    capability = research.capability_context(
+        design, _capability_maps(cur, design["code"]),
+        {"code": design["technology"], "name": design["technology_name"]}) if design else None
     return {
         "id": p["id"], "code": p["code"], "name": p["name"],
         "summary": p["summary"] or "", "category": p["category"] or "",
         "layer": p["layer"],
-        "brief": _latest_brief(cur, p["category_id"]) if p["category_id"] else None,
+        "capability": capability,
+        "brief": None if capability or not p["category_id"] else _latest_brief(cur, p["category_id"]),
         "assessment": assessment or {},
         "findings": findings, "sources": sources,
         "earlier_gaps": [g for r in reviews for g in r["gaps"]][:20],
@@ -4302,6 +4390,7 @@ def _store_candidates(cur, job, discovery) -> dict:
     category = cur.fetchone()
     known = _known_identities(cur)
     added = also = 0
+    new = []
     for candidate in discovery.candidates:
         keys = identity_keys(candidate.name, candidate.source_uris)
         existing = next((known[k] for k in sorted(keys) if k in known), None)
@@ -4327,9 +4416,41 @@ def _store_candidates(cur, job, discovery) -> dict:
         row = cur.fetchone()
         if row is not None:
             added += 1
+            new.append((row["id"], candidate))
             for key in keys:
                 known.setdefault(key, row["id"])
-    return {"candidates": added, "also_listed": also}
+    result = {"candidates": added, "also_listed": also}
+    if job["input"].get("capability_id"):
+        result.update(_discovered_designs(cur, job, new))
+    return result
+
+
+def _discovered_designs(cur, job, new) -> dict:
+    """A capability discovery's new projects become candidate designs under
+    the technology each names, when it is one of the capability's own.
+    Others are left unlinked for the maintainer: a missing relationship is
+    better than a wrong one."""
+    cur.execute("SELECT code FROM capabilities WHERE id = %s", (job["input"]["capability_id"],))
+    cap = cur.fetchone()["code"]
+    techs = {t["code"] for t in _capability_technologies(cur, job["input"]["capability_id"])}
+    designs, unplaced = [], []
+    for project_id, c in new:
+        if c.technology not in techs:
+            unplaced.append(c.name)
+            continue
+        designs.append({"code": f"p{project_id}-{research.slug(c.name, 50)}", "capability": cap,
+                        "technology": c.technology, "name": c.name[:200],
+                        "description": research.clip_text(c.summary, 600),
+                        "project_id": project_id})
+    out = {"designs": 0, "unplaced": unplaced}
+    if designs:
+        r = graph.apply_update(cur, graph.GraphUpdate(
+            origin="applied-commons", proposed_by=f"candidate-discovery job {job['id']}",
+            job_id=job["id"], summary=f"designs found for capability {cap}",
+            implementations=designs))
+        out["designs"] = r["counts"].get("implementations_created", 0)
+        out["design_update"] = r["update_id"]
+    return out
 
 
 def _store_assessment(cur, job, assessment) -> dict:

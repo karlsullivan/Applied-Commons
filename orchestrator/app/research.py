@@ -224,6 +224,15 @@ class Candidate(BaseModel):
     summary: str = Field(min_length=10, max_length=2000)
     source_uris: list[str] = Field(min_length=1, max_length=10)
     form: str | None = None
+    #: A capability discovery's candidate: the code of the technology it
+    #: realises, from the job's list; empty when none fits.
+    technology: str | None = Field(default=None, max_length=120)
+
+    @field_validator("technology", mode="before")
+    @classmethod
+    def _technology(cls, value):
+        value = str(value or "").strip().lower()
+        return value or None
 
     @field_validator("form", mode="before")
     @classmethod
@@ -735,9 +744,87 @@ def discovery_input(category: dict, known: list[str],
     }
 
 
+# Research keyed to capabilities and technologies (maintainer architecture of
+# 2026-12-17): discovery runs per capability gap, assessment judges a design
+# against its capability and the criteria of the maps that use it. Need
+# briefs are history.
+
+def map_criteria(need: dict, per_level: int = 6) -> dict[str, Any]:
+    """What one approved map asks of its capabilities, level by level: the
+    outcome and the measurable criteria, clipped for a job input."""
+    levels = {}
+    for level, t in ((need.get("map") or {}).get("thresholds") or {}).items():
+        if not isinstance(t, dict):
+            continue
+        rows = []
+        for c in (t.get("criteria") or []) + (t.get("capacity") or []):
+            if isinstance(c, dict) and c.get("metric"):
+                target, unit = c.get("target"), c.get("unit") or ""
+                if target is None:
+                    row = f"{c['metric']} ({unit})" if unit else c["metric"]
+                else:
+                    row = " ".join(str(x) for x in (c["metric"], c.get("compare") or "",
+                                                    target, unit) if x != "")
+                rows.append(clip_text(row, 300))
+        levels[level] = {"outcome": clip_text(t.get("outcome") or t.get("acceptance") or "", 600),
+                         "criteria": rows[:per_level]}
+    return {"need": need["code"], "name": need["name"], "levels": levels}
+
+
+def capability_context(capability: dict, maps: list[dict],
+                       technology: dict | None = None) -> dict[str, Any]:
+    return {
+        "code": capability["code"],
+        "name": capability["name"],
+        "purpose": clip_text(capability.get("purpose") or "", 600),
+        "description": clip_text(capability.get("description") or "", 1500),
+        "failure_modes": [clip_text(f, 300) for f in (capability.get("failure_modes") or [])[:20]],
+        "maps": maps,
+        **({"technology": {"code": technology["code"], "name": technology["name"]}}
+           if technology else {}),
+    }
+
+
+def capability_discovery_input(capability: dict, maps: list[dict],
+                               technologies: list[dict], known: list[str]) -> dict[str, Any]:
+    return {
+        "capability": capability_context(capability, maps),
+        "technologies": technologies,
+        "already_known": known[:100],
+        "instructions": (
+            "Applied Commons is short of proven designs for this capability: "
+            f"{capability['name']}. Find up to 8 existing open designs (hardware, "
+            "software or documented methods, with public designs, code or build "
+            "instructions) that realise it. For each, give in technology the code "
+            "of the technology it realises, from technologies; leave it empty if "
+            "none fits. Prefer designs that can meet the maps' criteria and guard "
+            "against the capability's failure modes; mature, documented, low-cost, "
+            "locally buildable and maintainable work. Where such designs exist, "
+            f"include at least {COLD_DISCOVERY_MIN} that work year-round in cold "
+            "climates (long freezing winters, low winter sun: Canada, Scandinavia, "
+            "Scotland, the northern US, Alaska). Skip designs listed in "
+            f"already_known or under technologies. {_COMMON}"
+        ),
+        "output_format": (
+            '{"summary": "<one paragraph>", "candidates": [{"name": "<design '
+            'name>", "summary": "<what it is, who it helps, maturity>", '
+            '"source_uris": ["<design or documentation URL>", ...], '
+            '"form": "<hardware|software|knowledge|method>", "technology": '
+            '"<technology code, or empty>"}]}'
+        ),
+    }
+
+
 def assessment_input(project: dict) -> dict[str, Any]:
-    brief = project.get("brief")
+    capability = project.get("capability")
+    brief = None if capability else project.get("brief")
     against = (
+        "Judge it against the capability it realises and the criteria of the "
+        "capability maps that use it: which criteria it meets, partly meets or "
+        "misses, and which of the capability's failure modes it guards against. "
+        "Score need_severity_reach as how much the capability matters to the "
+        "needs on those maps and how many people they reach. "
+        if capability else
         "Judge it against the need brief: which of its requirements the "
         "project meets, partly meets or misses, within its constraints. "
         if brief else ""
@@ -770,6 +857,7 @@ def assessment_input(project: dict) -> dict[str, Any]:
         **({"track": DOMAIN, "serves_options": options} if domain else {}),
         "summary": project["summary"],
         "source_uris": project["source_uris"],
+        **({"capability": capability} if capability else {}),
         **({"need_brief": brief} if brief else {}),
         "instructions": (
             f"Assess this open-source project for Applied Commons. {serves}{against}"
@@ -841,6 +929,7 @@ def review_input(project: dict, review_number: int) -> dict[str, Any]:
         "summary": project["summary"],
         "review_number": review_number,
         "max_reviews": MAX_REVIEWS,
+        **({"capability": project["capability"]} if project.get("capability") else {}),
         **({"need_brief": project["brief"]} if project.get("brief") else {}),
         "assessment": project["assessment"],
         "findings": project["findings"],
@@ -854,8 +943,12 @@ def review_input(project: dict, review_number: int) -> dict[str, Any]:
             "it). Use the research findings above and check anything material "
             "against the sources. Re-score each dimension from 0 to 1 with "
             "the evidence now available (same meanings as the assessment). "
-            "In fit, say how the project meets the need brief's requirements "
-            "(met, partly, missed, unknown). Choose decision 'build' when the "
+            + ("In fit, say how the project meets the criteria of the capability "
+               "maps that use its capability, and which of the capability's failure "
+               "modes it guards against "
+               if project.get("capability") else
+               "In fit, say how the project meets the need brief's requirements ")
+            + "(met, partly, missed, unknown). Choose decision 'build' when the "
             "case is compelling: a real need, credible effectiveness, and "
             "enough public design material to document a full build; 'park' "
             "when the evidence undermines it or no build is possible from "
@@ -955,6 +1048,7 @@ def build_input(project: dict, section: str) -> dict[str, Any]:
         "category": project["category"],
         "section": section,
         "summary": project["summary"],
+        **({"capability": project["capability"]} if project.get("capability") else {}),
         **({"need_brief": project["brief"]} if project.get("brief") else {}),
         "fit": project.get("fit") or "",
         "sources": project["sources"],
