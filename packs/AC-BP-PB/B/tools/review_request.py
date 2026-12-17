@@ -5,8 +5,9 @@
     python3 tools/review_request.py REQUESTED_BY [COMMIT] > request.json
 
 Send it to AC's POST /packs/reviews/requests. It carries the pack's text
-files, the build and check scripts and the copied calculation library (not the
-drawings' SVG, the STL or DXF, or the offline page), the drawings' dimension
+files, the check script and the copied calculation library (not the build
+script, which alone would pass the request's size limit, the drawings' SVG, the
+STL or DXF, or the offline page), the drawings' dimension
 metadata, and a fresh check report.
 """
 import html
@@ -32,7 +33,7 @@ FILES = [
     "design/cad/bench.scad", "okh.yml", "CHANGELOG.md",
     "engineering/calculations/accalc/__init__.py", "engineering/calculations/accalc/fasteners.py",
     "engineering/calculations/accalc/timber.py", "engineering/calculations/accalc/statics.py",
-    "tools/check.py", "tools/build.py",
+    "tools/check.py",
 ]
 FOCUS = [
     "the corner joints: the upper long rail's reaction carried by 4 screws into the side leg and 1 into the end leg (JOINT-VERT, the governing check), and whether calc.py models the drawn twin-leg corner",

@@ -71,4 +71,4 @@ Response (revision B, CHANGELOG):
 | Risk assessment says about 55 kg; everywhere else 58.1 kg | minor | Row 9 says about 58 kg. |
 | Priced timber is ungraded; ehituskaup24.ee lists treated C24 | minor | procurement.md states that the buyer must source graded timber and that the cost total covers ungraded timber only; the ehituskaup24.ee listing is recorded as unconfirmed. No graded source was confirmed. |
 | Timber VAT not stated, screws incl. 24% | minor | The timber page and sales terms were re-read on 2026-12-17: neither states VAT. prices.csv and procurement.md say so and give the difference (about 31 EUR). |
-| tools/build.py and tools/check.py not in the review request | note | tools/review_request.py now sends both, with the copied calculation library. |
+| tools/build.py and tools/check.py not in the review request | note | tools/review_request.py now sends tools/check.py and the copied calculation library. tools/build.py (91,000 characters) would take the request past its 160,000-character limit; it is in the pack. |

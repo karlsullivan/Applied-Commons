@@ -9,7 +9,7 @@
 - Calculations use the Applied Commons calculation library (`accalc` version 1, copied into `engineering/calculations/accalc/`). Results are unchanged from A.
 - Manifest to pack contract 0.2: requirements table in the design basis, skills and quality-control hold points in the instructions, the deliverables listed, the library named.
 - Site-specific and certification text removed.
-- The review request sends tools/build.py, tools/check.py and the library.
+- The review request sends tools/check.py and the library.
 
 ## Revision A (draft, 2026-12-12)
 
