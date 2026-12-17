@@ -896,6 +896,38 @@ def test_steer_build_and_park(client):
     assert client.post(f"/projects/{a}/steer", json={"steer": "maybe"}).status_code == 422
 
 
+def test_a_release_reassesses_a_parked_project_and_restarts_its_reviews(client):
+    pid = admitted_project(client)
+    run_job(client, "literature-collection", FINDINGS)
+    discover(client)
+    run_job(client, "project-review", review_output("park"))
+    assert sql("SELECT status FROM projects") == [("parked",)]
+    r = client.post(f"/projects/{pid}/steer", json={"steer": "release", "note": "section 9"})
+    assert r.status_code == 200
+    step = discover(client)
+    assert [s["steer"] for s in step["steered"]] == ["release"]
+    assert step["admitted"] == []  # the old assessment no longer counts
+    [(rid, rationale)] = sql("SELECT id, rationale FROM decisions WHERE decision = 'release'")
+    assert "section 9" in rationale
+    key = f"candidate-assessment:project:{pid}:release:{rid}"
+    assert [j["unit_key"] for j in step["assessment"]] == [key]
+    [(payload,)] = sql("SELECT input FROM jobs WHERE unit_key = %s", key)
+    assert payload["capability"]["code"] == "pumping"
+    assert sql("SELECT status, steer, steer_note FROM projects") == [("candidate", None, None)]
+    output = strong_assessment()
+    output["assessment"]["questions"] = ["Does it meet the pumping criteria?"]
+    run_job(client, "candidate-assessment", output)
+    assert len(discover(client)["admitted"]) == 1
+    run_job(client, "literature-collection", FINDINGS)
+    [review] = discover(client)["reviews"]
+    assert review["unit_key"] == f"project-review:project:{pid}:1:release:{rid}"
+    assert sql("SELECT input->'review_number' FROM jobs WHERE id = %s", review["id"]) == [(1,)]
+    # One-shot: parked again, it stays parked.
+    run_job(client, "project-review", review_output("park"))
+    assert discover(client)["steered"] == []
+    assert sql("SELECT status FROM projects") == [("parked",)]
+
+
 def category_id(name="Water"):
     [(cid,)] = sql("SELECT id FROM need_categories WHERE name = %s", name)
     return cid
@@ -3327,7 +3359,7 @@ def test_paused_job_types_are_neither_enqueued_nor_claimed(client, monkeypatch):
         "module-synthesis", "system-design", "build-pack", "need-progress", "graph-review",
         "roadmap-revision", "standards-synthesis", "standards-review",
         # broad catalogue expansion, suspended during consolidation (2026-12-14)
-        "need-brief", "candidate-discovery", "candidate-assessment", "catalogue-audit"}
+        "need-brief", "candidate-discovery", "catalogue-audit"}
     with psycopg.connect(DB_URL) as conn, conn.cursor() as cur:
         assert main._enqueue(cur, unit_key="p:1", job_type="build-pack",
                              priority=0.5, payload={}) is None

@@ -172,7 +172,7 @@ class BacklogDiscover(BaseModel):
 
 
 class ProjectSteer(BaseModel):
-    steer: str | None = Field(default=None, pattern="^(build|park)$")
+    steer: str | None = Field(default=None, pattern="^(build|park|release)$")
     note: str = Field(default="", max_length=2000)
 
 
@@ -682,14 +682,15 @@ def _paused_job_types() -> frozenset:
     if env is not None:
         return frozenset(t.strip() for t in env.split(",") if t.strip())
     # Broad catalogue expansion is suspended during consolidation (directive
-    # 2026-12-14, section 8): need briefs, discovery, assessment and audits.
+    # 2026-12-14, section 8): need briefs, discovery and audits. Assessment
+    # runs: it is keyed to a design's capability, and released projects
+    # (instruction 2026-12-15, section 9) are reassessed.
     # The modular set folds into the graph (maintainer architecture
     # 2026-12-17): its synthesis jobs, system design included, stay paused;
     # capability progress is the graph's own gap view, so need-progress too.
     return frozenset({modular.MODULES, modular.SYSTEMS, research.BUILD_PACK, research.PROGRESS,
                       graph.REVIEW, modular.ROADMAP, modular.STANDARDS, modular.REVIEW,
-                      research.NEED_BRIEF, research.DISCOVERY, research.ASSESSMENT,
-                      audit.AUDIT})
+                      research.NEED_BRIEF, research.DISCOVERY, audit.AUDIT})
 
 
 #: A failed job of these types is queued once more for a second round of
@@ -753,6 +754,14 @@ def _enqueue(cur, *, unit_key, job_type, priority, payload,
 def _unit_exists(cur, unit_key) -> bool:
     cur.execute("SELECT 1 FROM jobs WHERE unit_key = %s", (unit_key,))
     return cur.fetchone() is not None
+
+
+#: A maintainer release (steer 'release') starts a parked project's research
+#: again: assessment, admission and reviews count only what came after it.
+_RELEASE = ("(SELECT max(rd.id) FROM decisions rd "
+            "WHERE rd.project_id = p.id AND rd.decision = 'release')")
+_SINCE_RELEASE = ("{t}.created_at > COALESCE((SELECT max(rd.created_at) FROM decisions rd "
+                  "WHERE rd.project_id = p.id AND rd.decision = 'release'), '-infinity')")
 
 
 def _focus_categories(cur) -> list:
@@ -935,14 +944,16 @@ def _project_design(cur, project_id) -> dict | None:
 
 
 def _assess_candidates(cur, budget: int) -> list:
-    """Stage 2: assess each discovered candidate once."""
+    """Stage 2: assess each discovered candidate once, and once again after
+    each maintainer release."""
     cur.execute(
         """
         SELECT p.id, p.name, p.summary, p.source_uris, p.maslow_level AS layer,
-               c.name AS category, p.category_id, c.track
+               c.name AS category, p.category_id, c.track, """ + _RELEASE + """ AS released
         FROM projects p JOIN need_categories c ON c.id = p.category_id
         WHERE p.status = 'candidate'
-          AND NOT EXISTS (SELECT 1 FROM assessments a WHERE a.project_id = p.id)
+          AND NOT EXISTS (SELECT 1 FROM assessments a WHERE a.project_id = p.id
+                          AND """ + _SINCE_RELEASE.format(t="a") + """)
         ORDER BY p.priority DESC, p.maslow_level NULLS LAST, p.id
         """
     )
@@ -951,7 +962,8 @@ def _assess_candidates(cur, budget: int) -> list:
     for project in cur.fetchall():
         if len(created) >= budget:
             break
-        key = f"{research.ASSESSMENT}:project:{project['id']}"
+        key = f"{research.ASSESSMENT}:project:{project['id']}" + (
+            f":release:{project['released']}" if project["released"] else "")
         if _unit_exists(cur, key):
             continue
         # A design is judged against its capability and the maps that use
@@ -1008,6 +1020,7 @@ def _admit(cur) -> list:
                            SELECT 1 FROM project_categories spc WHERE spc.project_id = p.id
                            AND spc.category_id = sc.id AND spc.reason = %s)))) AS software
         FROM projects p JOIN assessments a ON a.project_id = p.id
+             AND """ + _SINCE_RELEASE.format(t="a") + """
         LEFT JOIN need_categories c ON c.id = p.category_id
         WHERE p.status = 'candidate'""" + on_map + """
         ORDER BY p.id, a.created_at DESC
@@ -1103,7 +1116,15 @@ def _apply_steers(cur) -> list:
     for p in cur.fetchall():
         note = f"maintainer steer: {p['steer']}" + (
             f" ({p['steer_note']})" if p["steer_note"] else "")
-        if p["steer"] == "park" and p["status"] in ("candidate", "active", "paused"):
+        if p["steer"] == "release":
+            # One-shot: a released project that is parked again stays parked.
+            cur.execute("UPDATE projects SET steer = NULL, steer_note = NULL WHERE id = %s",
+                        (p["id"],))
+            if p["status"] != "parked":
+                continue
+            cur.execute("UPDATE projects SET status = 'candidate' WHERE id = %s", (p["id"],))
+            _decide(cur, p["id"], "release", note, research.STEER_AUTHOR)
+        elif p["steer"] == "park" and p["status"] in ("candidate", "active", "paused"):
             cur.execute("UPDATE projects SET status = 'parked' WHERE id = %s", (p["id"],))
             _decide(cur, p["id"], "park", note, research.STEER_AUTHOR)
         elif p["steer"] == "build" and not _has_decision(cur, p["id"], "build"):
@@ -1157,7 +1178,8 @@ def _apply_priorities(cur) -> list:
         """
         SELECT p.id, p.priority_note FROM projects p
         WHERE p.priority AND p.status = 'candidate'
-          AND EXISTS (SELECT 1 FROM assessments a WHERE a.project_id = p.id)
+          AND EXISTS (SELECT 1 FROM assessments a WHERE a.project_id = p.id
+                      AND """ + _SINCE_RELEASE.format(t="a") + """)
         ORDER BY p.prioritised_at, p.id
         """
     )
@@ -1234,12 +1256,14 @@ def _review_projects(cur, budget: int) -> list:
     research job failed for good) and that has no build decision yet."""
     cur.execute(
         """
-        SELECT p.id,
-               (SELECT count(*) FROM reviews r WHERE r.project_id = p.id) AS done
+        SELECT p.id, """ + _RELEASE + """ AS released,
+               (SELECT count(*) FROM reviews r WHERE r.project_id = p.id
+                AND """ + _SINCE_RELEASE.format(t="r") + """) AS done
         FROM projects p
         WHERE p.status = 'active'
           AND NOT EXISTS (SELECT 1 FROM decisions d
-                          WHERE d.project_id = p.id AND d.decision = 'build')
+                          WHERE d.project_id = p.id AND d.decision = 'build'
+                          AND """ + _SINCE_RELEASE.format(t="d") + """)
           AND NOT EXISTS (
               SELECT 1 FROM questions q
               WHERE q.project_id = p.id AND q.status = 'open'
@@ -1256,7 +1280,8 @@ def _review_projects(cur, budget: int) -> list:
         number = row["done"] + 1
         if number > research.MAX_REVIEWS:
             continue  # the last review always decides build or park
-        key = f"{research.REVIEW}:project:{row['id']}:{number}"
+        key = f"{research.REVIEW}:project:{row['id']}:{number}" + (
+            f":release:{row['released']}" if row["released"] else "")
         cur.execute("SELECT status FROM jobs WHERE unit_key = %s", (key,))
         existing = cur.fetchone()
         if existing:
