@@ -180,7 +180,18 @@ else
 fi
 if [ "$(id -u)" = 0 ]; then
   H() { sudo -u hermes "$@"; }
-  is "as hermes: maintainer update" "$(H curl -s -o /dev/null -w "%{http_code}" -X POST -H 'content-type: application/json' -d "$MAINT" "$API/graph/updates")" 403
+  # ac-api-guard (nftables, 2026-12-10) rejects hermes' connections to the API
+  # (000); the token refuses what gets through (403).
+  echo "ac-api-guard.service: $(systemctl is-active ac-api-guard.service)"
+  CIP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' ac-api)
+  for URL in "$API" "http://$CIP:8000"; do
+    C=$(H curl -s -m 10 -o /dev/null -w "%{http_code}" -X POST -H 'content-type: application/json' -d "$MAINT" "$URL/graph/updates")
+    case "$C" in
+      000) ok "as hermes: maintainer update to $URL refused by the network guard" ;;
+      403) ok "as hermes: maintainer update to $URL refused for want of the token" ;;
+      *) bad "as hermes: maintainer update to $URL: $C" ;;
+    esac
+  done
   H cat "$TOKEN" >/dev/null 2>&1 && bad "hermes can read the token" || ok "hermes cannot read the token"
   H cat "$ENVF" >/dev/null 2>&1 && bad "hermes can read the database password" || ok "hermes cannot read the database password"
   H ls /etc/applied-commons >/dev/null 2>&1 && bad "hermes can list /etc/applied-commons" || ok "hermes cannot list /etc/applied-commons"
