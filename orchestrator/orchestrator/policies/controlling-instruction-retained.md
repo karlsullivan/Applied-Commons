@@ -1,6 +1,20 @@
 # Applied Commons — retained from earlier programmes (agreed 2026-12-15)
 
-Companion to controlling-instruction.md (2026-12-15). Where the two conflict, the instruction wins.
+Companion to controlling-instruction.md (2026-12-15). Where the two conflict, the instruction wins, except the architecture below, which governs both.
+
+## Architecture (maintainer, 2026-12-17)
+
+- Needs determine the capabilities required to satisfy them. Capability maps describe the relationships, dependencies and interactions between those capabilities.
+- Technologies establish capabilities. Engineering develops reproducible designs that realise those technologies.
+- Research establishes the evidence for needs, capabilities and their criteria; discovers, evaluates, documents and improves technologies; and resolves the technical questions necessary to undertake engineering.
+- Physical validation establishes whether the resulting technology delivers the intended capability.
+- All other Applied Commons structures shall support this architecture rather than compete with it.
+
+Applied the same day:
+
+- The modular set (stage 2 of 2026-10-07: interface standards, modules, systems, roadmap) folds into the graph. Modules become designs or parts of designs under technologies; systems become designs that combine them; approved interface standards are conventions designs follow (instruction §17); capability gaps and the maps' validation plans replace the roadmap. module-synthesis, system-design and roadmap-revision are paused.
+- Research jobs are keyed to capabilities and technologies; need briefs are history.
+- Validation results, AC's own or anyone's, enter as sourced assessments on the design and its technology.
 
 ## Maintainer decisions, 2026-12-15
 
