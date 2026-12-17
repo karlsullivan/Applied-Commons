@@ -16,6 +16,11 @@ evidence maturity E0-E5 (how well it is shown to work).
 Everything arrives as a candidate graph update. A need, capability or
 implementation is authoritative only once approved, and an update never
 changes a decided one: new information about it arrives as assessments.
+The architecture is locked (controlling instruction 2026-12-15, section 3):
+an update from anyone but the maintainer may add implementations, sources
+and assessments, but its needs, maps, capabilities, links and dependencies
+are held in quarantine (kept in the update's payload, applied to nothing)
+until the maintainer posts them.
 A claim marked SUPPORTED needs an independent source, otherwise it is kept
 as INFERRED; Applied Commons' own publications never count as independent
 evidence. An implementation's evidence maturity is the level its sourced
@@ -43,6 +48,12 @@ AUTHORITY = ("standards-body", "peer-reviewed", "established-reference", "manufa
 DERIVATIVE = ("none", "excerpt", "summary", "derivative", "copy")
 #: Source families that are Applied Commons' own publications (section 32).
 OWN_FAMILIES = ("applied-commons", "ac-wiki", "applied-commons-wiki")
+#: Where Applied Commons publishes, so a cited page of its own is never read
+#: as independent evidence, whatever family it is filed under (section 19).
+OWN_URIS = re.compile(r"(?i)(karlsullivan\.github\.io|github\.com/karlsullivan)/applied-commons")
+#: A capability is a function; buying is supply (external_dependencies), and a
+#: product, brand or place is a technology or design (section 2.3).
+ACQUISITION = re.compile(r"(?i)^(obtain|buy|purchase|procure|acquire)\b")
 BASELINE = ("unknown", "unmet", "partial", "met")
 PATHWAYS = ("purchase", "salvage", "recondition", "fabricate", "bootstrap",
             "experimental", "practice", "other")
@@ -257,7 +268,8 @@ class SourceIn(_Clipped):
         return _choice(value, DERIVATIVE, "none")
 
     def row(self) -> dict[str, Any]:
-        own = self.family in OWN_FAMILIES or self.origin == "applied-commons"
+        own = (self.family in OWN_FAMILIES or self.origin == "applied-commons"
+               or bool(OWN_URIS.search(f"{self.key} {self.uri or ''}")))
         return {
             "key": self.key, "family": self.family, "source_type": self.source_type,
             "title": self.title, "uri": self.uri, "revision": self.revision,
@@ -912,6 +924,7 @@ class _Update:
         self.agent = agent
         self.counts: dict[str, int] = {}
         self.skipped: list[str] = []
+        self.quarantined: list[str] = []
         self._ids: dict[tuple[str, str], dict | None] = {}
 
     def count(self, key: str) -> None:
@@ -919,6 +932,14 @@ class _Update:
 
     def skip(self, why: str) -> None:
         self.skipped.append(why[:300])
+
+    def hold(self, what: str) -> bool:
+        """True when a structural change is held for the maintainer: it
+        passed the checks, but only the maintainer changes the architecture."""
+        if self.agent:
+            self.quarantined.append(what[:300])
+            self.count("quarantined")
+        return self.agent
 
     def lookup(self, table: str, column: str, value: Any) -> dict | None:
         key = (table, str(value))
@@ -1017,16 +1038,23 @@ def _plain(text: Any) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
 
 
-def _misfiled_capability(cur, code: str, name: str) -> str | None:
-    """Why an agent's capability is refused: it is a technology or design
-    Applied Commons already holds, or the same function as a live capability
+def _misfiled_capability(cur, code: str, name: str, agent: bool) -> str | None:
+    """Why a capability is refused: it names buying or a product rather than
+    a function, or it is the same function as a live capability; from an
+    agent, also a technology or design Applied Commons already holds
     (semantic consolidation 2026-12-14). None when it may be stored."""
+    if ACQUISITION.match(name):
+        return ("names getting something, not a function: name what is done; buying is "
+                "supply, recorded in external_dependencies")
+    if re.search(r"[A-Z]", name[1:]):
+        return "names a product, brand or place: name the function it provides"
     plain = _plain(name)
-    cur.execute("SELECT code, name FROM implementations")
-    for r in cur.fetchall():
-        if r["code"] == code or (plain and _plain(r["name"]) == plain):
-            return (f"is the technology or design {r['code']}; propose it as an "
-                    "implementation of the capability it provides")
+    if agent:
+        cur.execute("SELECT code, name FROM implementations")
+        for r in cur.fetchall():
+            if r["code"] == code or (plain and _plain(r["name"]) == plain):
+                return (f"is the technology or design {r['code']}; propose it as an "
+                        "implementation of the capability it provides")
     cur.execute("SELECT code, name FROM capabilities WHERE code <> %s AND status <> 'rejected'",
                 (code,))
     for r in cur.fetchall():
@@ -1076,12 +1104,16 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         if category is None:
             up.skip(f"need {n.code}: no category named {n.category!r}")
             continue
+        if up.hold(f"need {n.code}" + (" and its map" if n.map is not None else "")):
+            continue
         _upsert_node(up, "needs", n.code, {"category_id": category["id"], **n.fields()})
 
     for c in item.capabilities:
-        clash = _misfiled_capability(cur, c.code, c.name) if up.agent else None
+        clash = _misfiled_capability(cur, c.code, c.name, up.agent)
         if clash:
             up.skip(f"capability {c.code}: {clash}")
+            continue
+        if up.hold(f"capability {c.code}"):
             continue
         _upsert_node(up, "capabilities", c.code, c.fields())
 
@@ -1104,6 +1136,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             continue
         if need is None and category is None:
             up.skip(f"{what}: no category named {link.category!r}")
+            continue
+        if up.hold(what):
             continue
         state, source_id = up.evidence(link.state, link.source, what)
         _edge(up, "capability_links", "capability_id, category_id, (COALESCE(need_id, 0))",
@@ -1134,6 +1168,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
                         f"({' -> '.join([d.capability, *loop])}); make one edge "
                         "benefits-from or feedback")
                 continue
+        if up.hold(what):
+            continue
         state, source_id = up.evidence(d.state, d.source, what)
         _edge(up, "capability_dependencies", "capability_id, requires_id",
               ("capability_id", "requires_id"), {
@@ -1174,6 +1210,15 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
                 up.skip(f"implementation {i.code}: other records realise it, so it stays a "
                         f"technology; {i.technology!r} not set")
                 technology = None
+        # An agent's new hardware or software design must name its technology,
+        # or it would stand as a technology of its own (section 2.5).
+        project = up.lookup("projects", "id", project_id) if project_id is not None else None
+        if (up.agent and technology is None and project is not None
+                and project.get("form") in ("hardware", "software")
+                and up.lookup("implementations", "code", i.code) is None):
+            up.skip(f"implementation {i.code}: is a design (project {project_id}); name the "
+                    "technology it realises")
+            continue
         validation = {}
         for key, answer in i.validation.items():
             state, source_id = up.evidence(answer.state, answer.source,
@@ -1228,7 +1273,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         up.count("assessments_created")
 
     # Maps last: their nodes and rules refer to capabilities this update may
-    # have created. A decided need keeps its map, as it keeps its text.
+    # have created. A decided need keeps its map, as it keeps its text; an
+    # agent's map is checked, then held with its need.
     with_map = [n for n in item.needs if n.map is not None]
     if with_map:
         cur.execute("SELECT code FROM capabilities WHERE status <> 'rejected'")
@@ -1239,15 +1285,17 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         source_keys = {r["key"] for r in cur.fetchall()}
         for n in with_map:
             row = up.lookup("needs", "code", n.code)
-            if row is None:
+            if row is None and not up.agent:
                 continue
-            if row["status"] != "candidate":
+            if row is not None and row["status"] != "candidate":
                 up.count("maps_kept")
                 continue
             stored, problems = check_map(n.map, known, categories, source_keys)
             if stored is None:
                 for p in problems:
                     up.skip(f"map {n.code}: {p}")
+                continue
+            if up.agent:
                 continue
             cur.execute("UPDATE needs SET map = %s, updated_at = NOW(), "
                         "revision = nextval('graph_revision') WHERE id = %s",
@@ -1256,7 +1304,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
 
     cur.execute("UPDATE graph_updates SET counts = %s WHERE id = %s",
                 (Jsonb({**up.counts, "skipped": len(up.skipped)}), up.id))
-    return {"update_id": up.id, "counts": up.counts, "skipped": up.skipped}
+    return {"update_id": up.id, "counts": up.counts, "skipped": up.skipped,
+            "quarantined": up.quarantined}
 
 
 def _requires_path(cur, start: int, goal: int) -> list[str] | None:
@@ -1352,12 +1401,16 @@ def _maturity(row: dict, supported: int | None) -> dict[str, Any]:
     """Claimed and supported evidence maturity; the level is what
     independent sourced evidence supports, E0 without any. A claim is kept
     as provenance and marked unverified where no assessment supports it, or
-    as exceeding its support; only the level counts anywhere."""
+    as exceeding its support; only the level counts anywhere. Its subject is
+    the record itself (section 7): for a technology, how established the
+    technology is; for a design, the evidence for that design only, which
+    never lowers or raises its technology's."""
     high = row["claimed_maturity_max"]
     state = ("unverified" if supported is None
              else "claim exceeds support" if high is not None and high > supported
              else "supported")
-    return {"claimed": show_range(row["claimed_maturity_min"], high, "E"),
+    return {"subject": "design" if row.get("technology_id") else "technology",
+            "claimed": show_range(row["claimed_maturity_min"], high, "E"),
             "supported": None if supported is None else f"E{supported}",
             "state": state,
             "level": supported or 0,
@@ -1836,8 +1889,20 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
     assessments = _assessments(cur, kind, row["id"])
     keys = {a["source"] for a in assessments if a.get("source")}
     record = _review_record(cur, kind, row)
+    subject = ""
     if kind == "implementation":
         keys |= {s for s in (v.get("source_id") for v in row["validation"].values()) if s}
+        if row.get("technology_id"):
+            cur.execute("SELECT name FROM implementations WHERE id = %s", (row["technology_id"],))
+            technology = cur.fetchone()
+            subject = (f"This record is one design of the technology "
+                       f"{technology['name'] if technology else 'it names'}: supported_maturity is "
+                       "the evidence for this design only; missing evidence for it says nothing "
+                       "about the technology. ")
+        else:
+            subject = ("This record is a technology, not one product or design: "
+                       "supported_maturity is how established the technology is in general, "
+                       "from engineering references and field use. ")
     cur.execute("SELECT key, title, uri, revision FROM graph_sources WHERE key = ANY(%s) "
                 "OR id = ANY(%s) ORDER BY key",
                 ([k for k in keys if isinstance(k, str)], [k for k in keys if isinstance(k, int)]))
@@ -1867,7 +1932,7 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
             "value as E0-E5. For an implementation, supported_maturity is the evidence "
             "maturity the sources you checked establish (E0 concept, E1 prototype, E2 "
             "independently replicated, E3 field deployed, E4 established engineering, "
-            "E5 industrial commodity), or null. List hazards and failure modes the "
+            "E5 industrial commodity), or null. " + subject + "List hazards and failure modes the "
             "record misses. recommendation: approve (the material claims hold; list "
             "missing hazards for the record, they do not by themselves require "
             "revise), revise (a material claim is wrong or a serious hazard is "

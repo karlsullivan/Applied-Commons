@@ -646,11 +646,19 @@ LIBRARIES = (
     "document's own licence before reusing more than a short quote."
 )
 
+#: Every research job (controlling instruction 2026-12-15, sections 8 and 19).
 _COMMON = (
     "Use web search and page extraction. Work only from sources you actually "
     "retrieved; cite their URLs. Never invent projects, sources, measurements "
     "or results. Be concise: prefer a few well-sourced results over many "
-    "weak ones. " + LIBRARIES
+    "weak ones. Start from the existing knowledge in this input and do not "
+    "repeat what it already settles. Finding that existing knowledge is "
+    "enough, that an established technology already solves the problem, or "
+    "that nothing useful and new turned up is a complete result: say which "
+    "in the summary. Look at conventional, historical, commercial and "
+    "public-domain technology as well as open-source projects; a developer's "
+    "own claims are not independent evidence, and neither are Applied "
+    "Commons pages or other AI-written text. " + LIBRARIES
 )
 
 

@@ -3959,12 +3959,173 @@ def test_misclassified_agent_records_are_refused(client):
     assert "implementation afridev-2: is the implementation hand-pump-afridev again" in why
     assert "a rejected or retired record" in why
     assert len(r["skipped"]) == 8
-    assert r["counts"].get("capabilities_created") == 1  # deburring
+    assert r["counts"].get("capabilities_created") is None
+    assert r["quarantined"] == ["capability deburring"]  # well formed, held for the maintainer
     assert r["counts"].get("implementations_created") == 1  # india-mark-ii
     # The maintainer's own updates are not second-guessed.
     mine = post_graph(client, {"origin": "maintainer", "proposed_by": "maintainer",
                                "capabilities": [{"code": "afridev", "name": "Afridev hand pump"}]})
     assert mine["skipped"] == [] and mine["counts"].get("capabilities_created") == 1
+
+
+# Section 23 of the controlling instruction (2026-12-15): positive and
+# negative tests of the architecture lock.
+
+AGENT = {"origin": "applied-commons", "proposed_by": "ac-research worker (test)",
+         "summary": "lock test"}
+MAINTAINER = {"origin": "maintainer", "proposed_by": "maintainer (test)"}
+
+
+def locked_graph(client):
+    """The turning graph, approved as the maintainer would leave it."""
+    update = turning_update()
+    update["needs"][0]["map"] = water_map()
+    post_graph(client, update)
+    for code in ("precision-turning", "pumping"):
+        assert approve(client, "capabilities", graph_id("capabilities", code)).status_code == 200
+    assert approve(client, "needs", graph_id("needs", "safe-drinking-water")).status_code == 200
+
+
+def architecture():
+    return (sql("SELECT code, name, status, revision, map FROM needs ORDER BY code"),
+            sql("SELECT code, name, status, revision, description FROM capabilities "
+                "ORDER BY code"),
+            sql("SELECT capability_id, category_id, need_id, status, revision "
+                "FROM capability_links ORDER BY 1, 2, 3"),
+            sql("SELECT capability_id, requires_id, kind, status, revision "
+                "FROM capability_dependencies ORDER BY 1, 2"))
+
+
+def test_research_cannot_change_the_locked_architecture(client):
+    locked_graph(client)
+    before = architecture()
+    r = post_graph(client, {**AGENT,
+        "needs": [{"code": "safe-drinking-water", "category": "water", "name": "Water, renamed",
+                   "map": water_map(nodes=[{"key": "WT01", "capability": "pumping"}],
+                                    rules=[{"level": "minimum", "expr": {"all": ["WT01"]}}])},
+                  {"code": "workshop-access", "category": "water", "name": "A new need"}],
+        "capabilities": [{"code": "pumping", "name": "Lift water", "description": "redefined"},
+                         {"code": "deburring", "name": "Deburr cut metal"}],
+        "links": [{"capability": "pumping", "category": "Energy"}],
+        "dependencies": [{"capability": "pumping", "requires": "precision-turning"}]})
+    assert architecture() == before
+    assert r["quarantined"] == [
+        "need safe-drinking-water and its map", "need workshop-access",
+        "capability pumping", "capability deburring", "link pumping -> Energy",
+        "dependency pumping -> precision-turning"]
+    assert r["counts"]["quarantined"] == 6
+    # Held, not lost: the update keeps the proposal for the maintainer.
+    [(payload, counts)] = sql("SELECT payload, counts FROM graph_updates WHERE id = %s",
+                              r["update_id"])
+    assert payload["capabilities"][1]["code"] == "deburring" and counts["quarantined"] == 6
+    # The maintainer can make the same change.
+    mine = post_graph(client, {**MAINTAINER, "capabilities": [
+        {"code": "deburring", "name": "Deburr cut metal"}],
+        "links": [{"capability": "deburring", "category": "Energy"}]})
+    assert mine["quarantined"] == [] and mine["counts"]["capabilities_created"] == 1
+
+
+def test_capabilities_name_functions_not_purchases_or_brands(client):
+    post_graph(client, turning_update())
+    for update in ({**AGENT}, {**MAINTAINER}):
+        r = post_graph(client, {**update, "capabilities": [
+            {"code": "seed-supply", "name": "Obtain seed suited to the site"},
+            {"code": "buy-tools", "name": "Buy farm tools"},
+            {"code": "prusa-printing", "name": "Print parts on a Prusa printer"},
+            {"code": "lift-water", "name": "pumping  water"}]})
+        why = " | ".join(r["skipped"])
+        assert "seed-supply: names getting something, not a function" in why
+        assert "buy-tools: names getting something" in why
+        assert "prusa-printing: names a product, brand or place" in why
+        assert "lift-water: is the capability pumping again" in why  # a duplicate
+        assert len(r["skipped"]) == 4 and not r["quarantined"]
+    assert sql("SELECT count(*) FROM capabilities")[0][0] == 3
+
+
+def test_technologies_need_a_capability_and_agent_designs_a_technology(client):
+    post_graph(client, turning_update())
+    pid = project(client)
+    sql("UPDATE projects SET form = 'hardware' WHERE id = %s", pid)
+    r = post_graph(client, {**AGENT, "implementations": [
+        {"code": "orphan-tech", "capability": "no-such", "name": "Ram pump", "pathway": "other"},
+        {"code": "lathe-x", "capability": "precision-turning", "name": "Lathe X",
+         "pathway": "fabricate", "project_id": pid},
+        {"code": "lathe-y", "capability": "precision-turning", "name": "Lathe Y",
+         "pathway": "fabricate", "project_id": pid, "technology": "gingery-lathe"}]})
+    why = " | ".join(r["skipped"])
+    assert "implementation orphan-tech: no usable capability 'no-such'" in why
+    assert f"implementation lathe-x: is a design (project {pid}); name the technology" in why
+    assert r["counts"]["implementations_created"] == 1
+    assert sql("SELECT t.code FROM implementations i JOIN implementations t "
+               "ON t.id = i.technology_id WHERE i.code = 'lathe-y'") == [("gingery-lathe",)]
+
+
+def test_invalid_maps_and_hard_dependency_cycles_are_refused(client):
+    post_graph(client, turning_update())
+    broken = water_map(nodes=[{"key": "WT01", "capability": "nope"}],
+                       rules=[{"level": "minimum", "expr": {"all": ["WT01"]}}])
+    for update in ({**AGENT}, {**MAINTAINER}):
+        r = post_graph(client, {**update,
+            "needs": [{"code": "safe-drinking-water", "category": "water",
+                       "name": "Reliable access to safe drinking water", "map": broken}],
+            "dependencies": [{"capability": "metal-casting", "requires": "precision-turning"}]})
+        why = " | ".join(r["skipped"])
+        assert "map safe-drinking-water: node WT01: no capability 'nope'" in why
+        assert "would close a cycle of hard dependencies" in why
+    assert sql("SELECT map FROM needs") == [({},)]
+
+
+def test_unsupported_verification_claims_do_not_count(client):
+    post_graph(client, turning_update())
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "lathe-y", "capability": "precision-turning", "name": "Lathe Y",
+         "pathway": "fabricate", "technology": "gingery-lathe", "evidence_maturity": "E5"}]})
+    r = post_graph(client, {**AGENT,
+        "sources": [{"key": "https://karlsullivan.github.io/Applied-Commons/tech-turning.html",
+                     "family": "karlsullivan.github.io", "source_type": "web",
+                     "title": "Applied Commons: turning"}],
+        "assessments": [
+            {"subject_type": "implementation", "subject": "lathe-y",
+             "attribute": "evidence_maturity", "value": "E5", "state": "SUPPORTED",
+             "source": "https://karlsullivan.github.io/Applied-Commons/tech-turning.html"},
+            {"subject_type": "implementation", "subject": "gingery-lathe",
+             "attribute": "evidence_maturity", "value": "E4", "state": "SUPPORTED"}]})
+    assert r["counts"]["downgraded"] == 2  # AC's own page is not independent evidence
+    caps = client.get(f"/graph/capabilities/{graph_id('capabilities', 'precision-turning')}"
+                      ).json()["implementations"]
+    got = {i["code"]: i["evidence_maturity"] for i in caps}
+    assert got["lathe-y"]["level"] == 0 and got["lathe-y"]["state"] == "unverified"
+    assert got["lathe-y"]["subject"] == "design" and got["gingery-lathe"]["subject"] == "technology"
+    # Evidence for the technology is not lowered or raised by one design's.
+    post_graph(client, {**MAINTAINER, "assessments": [
+        {"subject_type": "implementation", "subject": "gingery-lathe",
+         "attribute": "evidence_maturity", "value": "E3", "state": "SUPPORTED",
+         "source": "gingery-shop-from-scrap", "locator": "Book 2"}]})
+    caps = client.get(f"/graph/capabilities/{graph_id('capabilities', 'precision-turning')}"
+                      ).json()["implementations"]
+    got = {i["code"]: i["evidence_maturity"]["level"] for i in caps}
+    assert got == {"gingery-lathe": 3, "lathe-y": 0}
+
+
+def test_an_approval_rests_on_the_review_of_the_current_revision(client):
+    post_graph(client, turning_update())
+    approve(client, "capabilities", graph_id("capabilities", "pumping"))
+    sql("UPDATE implementations SET safety_critical = TRUE WHERE code = 'hand-pump-afridev'")
+    pump = graph_id("implementations", "hand-pump-afridev")
+    [(revision,)] = sql("SELECT revision FROM implementations WHERE id = %s", pump)
+    review = ("INSERT INTO graph_reviews (subject_type, subject_id, revision, reviewer, "
+              "recommendation, summary) VALUES ('implementation', %s, %s, 'reviewer', 'approve', "
+              "'ok')")
+    sql(review, pump, revision)
+    # The record changes after its review: the old review no longer counts.
+    post_graph(client, turning_update(implementations=[
+        {"code": "hand-pump-afridev", "capability": "pumping", "name": "Afridev hand pump",
+         "pathway": "purchase", "evidence_maturity": "E3", "safety_critical": True}]))
+    r = approve(client, "implementations", pump)
+    assert r.status_code == 409 and "waiting for its independent review" in r.json()["detail"]
+    [(revision,)] = sql("SELECT revision FROM implementations WHERE id = %s", pump)
+    sql(review, pump, revision)
+    assert approve(client, "implementations", pump).status_code == 200
 
 
 def test_research_jobs_carry_the_entity_definitions_at_claim(client):
