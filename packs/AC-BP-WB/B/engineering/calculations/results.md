@@ -35,6 +35,7 @@ Braces: back 20.8 deg, ends 36.1 deg to the horizontal. Design horizontal force:
 
 EN 527-2:2016 requires that 750 N down on the edge does not tip the table. The empty bench tips at 1333 N with the load at the very edge.
 Pushed at the top, the empty bench tips at 104 N across its width and 240 N along its length. The limits of use are 69 N across and 160 N along (tipping force divided by 1.5).
+Self-weight 43.7 kg. The centre of mass of the modelled parts lies 218 mm inside the tipping edge across the width and 505 mm along the length; the edge load acts 70 mm outside the edge.
 
 ## Predictions to check in commissioning
 

@@ -29,11 +29,19 @@ FILES = [
     "commissioning/acceptance-tests.md", "commissioning/test-record.csv",
     "operation/operating-guide.md", "operation/maintenance.md",
     "economics/productive-economics.md", "sources/sources.md", "sources/selection.md",
-    "design/cad/workbench.scad",
+    "design/cad/workbench.scad", "okh.yml", "CHANGELOG.md",
+    "engineering/calculations/accalc/fasteners.py", "engineering/calculations/accalc/timber.py",
+    "engineering/calculations/accalc/statics.py",
 ]
 FOCUS = [
+    "racking: rail joints taken as pins and braces as axial members (P06 at the back, P07 at each end, open front); "
+    "the force into each frame, brace compression and buckling, leg bending at the brace node, the rail-joint force, "
+    "and the top-to-rail screws that carry the top's horizontal force into the frames",
+    "HBS 5 x 90 lateral capacity from the ETA-11/0030 yield moment by EN 1995-1-1 8.2.2 (no rope effect), "
+    "and the set-out against Table 8.2 at each joint, using the force angle; the tight lines in results.md (rail end, leg edge, end-brace spacing)",
     "the stability check against EN 527-2:2016 (750 N down on the edge) and the push limits stated in the operating guide",
-    "the rail-to-leg screw patterns (edge and end distances, clashes inside the leg) and the racking check",
+    "buildability: the shelf on the back frame before the front frame is brought up, braces fitted in the rail plane "
+    "with the 18 mm spacer and marks, access for every screw",
     "whether the plywood values from a formwork datasheet are a fair basis for generic birch plywood",
     "any dimension or step a builder would have to guess",
 ]

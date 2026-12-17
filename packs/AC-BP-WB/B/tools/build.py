@@ -1254,6 +1254,8 @@ def results_md(geo, res):
               "Pushed at the top, the empty bench tips at %.0f N across its width and %.0f N along its length. The limits of use are %.0f N across and %.0f N along (tipping force divided by %s)." % (
                   st["width"]["tipping_force_N"], st["length"]["tipping_force_N"],
                   st["width"]["operating_limit_N"], st["length"]["operating_limit_N"], geo["duty"]["tipping_safety_factor"]),
+              "Self-weight %.1f kg. The centre of mass of the modelled parts lies %.0f mm inside the tipping edge across the width and %.0f mm along the length; the edge load acts %.0f mm outside the edge." % (
+                  geo["mass_kg"], geo["tip_arm_width"], geo["tip_arm_length"], geo["edge_arm"]),
               "", "## Predictions to check in commissioning", "",
               "- Top, centre of the distributed load: %.2f mm" % res["predictions"]["top_udl_deflection_mm"],
               "- Top, point load at mid-depth: %.2f mm" % res["predictions"]["top_point_deflection_mm"],
