@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Checks across every pack revision: one revision throughout, citations that resolve,
-the deliverables contract (standard ac-build-pack-docs), and test records that hold together.
+the deliverables contract (standard ac-build-pack-docs), a copied calculation library that
+matches calc/, and test records that hold together.
 
     python3 packs/check_packs.py [--own] [--json] [PACKS_DIR]
 
@@ -22,8 +23,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Unresolved issues, recorded rather than hidden: (pack/revision, check) -> what fixes it.
 OPEN = {
-    ("AC-BP-SH/A", "citations.resolve"):
-        "cites AC-BP-WB revision B, which is unreleased (branch apollo/wb-rev-b); AC-BP-SH revision B corrects it (phase 6)",
     ("AC-BP-WB/A", "contract.deliverables"):
         "no nameplate and no okh.yml; AC-BP-WB revision B supersedes it (phase 6)",
 }
@@ -183,6 +182,34 @@ def check_contract(unit, pack, man, r):
         r.add(unit, "contract.requirements", not errs, "; ".join(errs))
 
 
+def _lib_version(folder):
+    v = re.search(r"^VERSION = \"([^\"]+)\"", read(os.path.join(folder, "__init__.py")), re.M)
+    return v and v.group(1)
+
+
+def check_library(unit, pack, man, packs_dir, r):
+    """A copied calculation library states the version the manifest names and, while that is the
+    library's current version, matches calc/<name>/ file for file."""
+    lib = man.get("calculations", {}).get("library")
+    if not lib:
+        return
+    copy = os.path.join(pack, lib["path"])
+    src = os.path.join(os.path.dirname(packs_dir), "calc", lib["name"])
+    errs = []
+    if _lib_version(copy) != lib["version"]:
+        errs.append("copy is version %s, manifest names %s" % (_lib_version(copy), lib["version"]))
+    if not os.path.isdir(src):
+        errs.append("library %s not found beside packs/" % lib["name"])
+    elif _lib_version(src) == lib["version"]:
+        names = sorted(f for f in os.listdir(src) if f.endswith(".py"))
+        have = sorted(f for f in os.listdir(copy) if f.endswith(".py"))
+        if names != have:
+            errs.append("files %s, library has %s" % (have, names))
+        errs += ["%s differs from calc/%s/%s" % (f, lib["name"], f) for f in names
+                 if f in have and read(os.path.join(copy, f)) != read(os.path.join(src, f))]
+    r.add(unit, "calculations.library", not errs, "; ".join(errs))
+
+
 def check_test_record(unit, pack, man, r):
     rev = man.get("revision")
     rows = list(csv.reader(io.StringIO(read(os.path.join(pack, "commissioning/test-record.csv")))))
@@ -232,6 +259,7 @@ def run(packs_dir, own=False):
             check_revision(unit, pack, man, r)
             check_citations(unit, pack, man, packs_dir, r)
             check_contract(unit, pack, man, r)
+            check_library(unit, pack, man, packs_dir, r)
             check_test_record(unit, pack, man, r)
         except (OSError, KeyError, ValueError, AttributeError) as e:
             r.add(unit, "files.readable", False, "%s: %s" % (type(e).__name__, e))

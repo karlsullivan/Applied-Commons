@@ -27,6 +27,8 @@ def copy():
     atexit.register(shutil.rmtree, top, True)
     d = os.path.join(top, "packs")
     shutil.copytree(PACKS, d, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "tests", "check_packs.py"))
+    shutil.copytree(os.path.join(PACKS, "..", "calc"), os.path.join(top, "calc"),
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "tests"))
     return d
 
 
@@ -119,12 +121,31 @@ def test_a_citation_of_a_present_revision_passes():
 
 def test_a_recorded_issue_that_is_fixed_must_be_removed():
     d = copy()
-    for f in ("design-basis.md", "pack.html", "sources/sources.md", "tools/templates/design-basis.md.in"):
-        edit(d, f, lambda s: s.replace("AC-BP-WB revision B", "AC-BP-WB revision A").replace("packs/AC-BP-WB/B", "packs/AC-BP-WB/A"),
-             "AC-BP-SH/A")
+    edit_json(d, "manifest.json", lambda m: dict(m, deliverables=dict(m["deliverables"], nameplate="README.md", okh="README.md")),
+              "AC-BP-WB/A")
     r = G.run(d)
-    assert any(x["check"] == "open.still_fails" and x["unit"] == "AC-BP-SH/A" for x in r.results)
+    assert any(x["check"] == "open.still_fails" and x["unit"] == "AC-BP-WB/A" for x in r.results)
     assert not G.outcome(r)[0]
+
+
+LIB_UNIT = "AC-BP-WB/B"
+
+
+def test_a_copied_library_must_match_the_library():
+    d = copy()
+    assert "calculations.library" not in failing(d, LIB_UNIT)
+    edit(d, "engineering/calculations/accalc/timber.py", lambda s: s.replace("0.9", "0.95", 1), LIB_UNIT)
+    assert "calculations.library" in failing(d, LIB_UNIT)
+    d = copy()
+    os.remove(path(d, "engineering/calculations/accalc/wind.py", LIB_UNIT))
+    assert "calculations.library" in failing(d, LIB_UNIT)
+
+
+def test_a_copied_library_must_be_the_version_the_manifest_names():
+    d = copy()
+    edit_json(d, "manifest.json", lambda m: dict(m, calculations=dict(
+        m["calculations"], library=dict(m["calculations"]["library"], version="0"))), LIB_UNIT)
+    assert "calculations.library" in failing(d, LIB_UNIT)
 
 
 def test_an_undeclared_deliverable_fails():

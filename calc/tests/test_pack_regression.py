@@ -4,7 +4,8 @@
     python3 calc/tests/test_pack_regression.py     (or: python3 -m pytest calc/tests)
 
 Each pack revision keeps its own calc.py: a released revision is never edited. These tests load
-each one and compare its helpers with the library over a grid of inputs. Where the library differs
+each one and compare its helpers with the library over a grid of inputs. A revision that imports the
+library must define no calculation helper of its own. Where the library differs
 on purpose, the test states the direction of the difference.
 """
 import glob
@@ -36,6 +37,8 @@ def packs():
 
 
 PACKS = packs()
+# Revisions that import the library (CALC_LIBRARY) have no methods of their own to compare.
+LEGACY = [(n, m) for n, m in PACKS if not hasattr(m, "CALC_LIBRARY")]
 
 
 def close(a, b, rel=1e-12):
@@ -60,6 +63,10 @@ def lateral(d, t1, t2, rho, k_mod, my=None):
 
 def test_there_are_eight_pack_revisions():
     assert len(PACKS) >= 8
+
+
+def test_library_based_revisions_are_told_apart():
+    assert 0 < len(PACKS) - len(LEGACY) < len(PACKS)
 
 
 def test_every_pack_helper_has_a_library_equivalent():
@@ -98,7 +105,7 @@ def test_kmod_kdef_and_partial_factors_match():
 
 
 def test_kh_matches_below_150_mm_and_is_less_conservative_above():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         for h in (20.0, 45.0, 70.0, 95.0, 120.0, 145.0, 149.9):
             assert close(mod._kh(h), T.kh(h)), (name, h)
         for h in (150.0, 195.0, 245.0):
@@ -106,7 +113,7 @@ def test_kh_matches_below_150_mm_and_is_less_conservative_above():
 
 
 def test_johansen_matches():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         for t1, t2, d, fh, my in itertools.product(GRID_T, GRID_T2, GRID_D, GRID_FH, GRID_MY):
             a, ma = mod.johansen_single_shear(t1, t2, d, fh, my)
             b, mb = F.johansen_timber(t1, t2, d, fh, my)
@@ -120,7 +127,7 @@ def test_check_record_matches():
 
 
 def test_kc_and_bending_strength_match():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         for length, i in itertools.product((300.0, 900.0, 2000.0), (12.99, 27.4)):
             if hasattr(mod, "kc"):
                 try:
@@ -146,7 +153,7 @@ def test_kc_and_bending_strength_match():
 
 
 def test_screw_lateral_capacity_matches():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         for t1, t2 in itertools.product(GRID_T, GRID_T2):
             if name.startswith("AC-BP-CH"):
                 for item, (k, rho) in itertools.product(mod.SCREW_D_EF, (("short", None), ("medium", 320.0))):
@@ -191,7 +198,7 @@ def en_withdrawal(d, lef, rho, k_mod):
 
 
 def test_screw_withdrawal_matches():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         for lef in (12.0, 24.0, 40.0, 55.0):
             if name.startswith("AC-BP-CH"):
                 for item in mod.SCREW_D:
@@ -228,7 +235,7 @@ def test_screw_withdrawal_matches():
 
 
 def test_steel_plate_and_bolts_match():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         if hasattr(mod, "screw_steel_thin"):
             for item, t in itertools.product(mod.SCREW_D_EF, (20.0, 45.0)):
                 d = mod.SCREW_D_EF[item]
@@ -257,7 +264,7 @@ def test_steel_plate_and_bolts_match():
 
 def test_group_force_matches():
     groups = [[(0, 0), (0, 100), (100, 0), (100, 100)], [(10, 20), (60, 20), (35, 80)], [(0, 0), (0, 40)]]
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         if not hasattr(mod, "group_force"):
             continue
         for pts, m, v in itertools.product(groups, (0.0, 5e4, 2e5), (0.0, 800.0)):
@@ -269,7 +276,7 @@ def test_group_force_matches():
 
 
 def test_wind_matches_within_the_pack_range():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         if hasattr(mod, "peak_pressure"):
             assert mod.TERRAIN == W.TERRAIN and mod.RHO_AIR == W.RHO_AIR, name
             for vb, cat, z in itertools.product((20.0, 21.0, 25.0), W.TERRAIN, (0.5, 2.0, 4.0, 10.0)):
@@ -293,7 +300,7 @@ def test_wind_matches_within_the_pack_range():
 
 
 def test_load_sharing_matches():
-    for name, mod in PACKS:
+    for name, mod in LEGACY:
         if hasattr(mod, "purlin_reactions"):
             for args in ((0, 3000, 500, 2500), (-200, 2800, 0, 2400), (100, 900, 0, 2000)):
                 a, b = mod.purlin_reactions(*args), S.two_support_shares(*args)

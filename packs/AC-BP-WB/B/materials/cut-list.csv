@@ -1,0 +1,8 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,notes
+P01,Top,PLY18,1,1200,600,18,1200,
+P02,Shelf,PLY18,1,1100,550,18,1100,corner notches 140 x 135 mm at all four corners
+P03,Leg lamina,T45x95,8,882,95,45,882,two laminae glued and screwed make one leg
+P04,Long rail,T45x95,4,1010,95,45,1010,"two upper, two lower"
+P05,Short rail,T45x95,4,550,95,45,550,"two upper, two lower"
+P06,Back brace,T45x95,1,1177,95,45,1214,"ends parallel, cut at 69.2 deg to the long edges; length along each long edge"
+P07,End brace,T45x95,2,681,95,45,752,"ends parallel, cut at 53.9 deg to the long edges; length along each long edge"
