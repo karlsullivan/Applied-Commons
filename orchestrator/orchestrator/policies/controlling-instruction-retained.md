@@ -12,7 +12,7 @@ Companion to controlling-instruction.md (2026-12-15). Where the two conflict, th
 
 Applied the same day:
 
-- The modular set (stage 2 of 2026-10-07: interface standards, modules, systems, roadmap) folds into the graph. Modules become designs or parts of designs under technologies; systems become designs that combine them; approved interface standards are conventions designs follow (instruction §17); capability gaps and the maps' validation plans replace the roadmap. module-synthesis, system-design and roadmap-revision are paused.
+- The modular set (stage 2 of 2026-10-07: interface standards, modules, systems, roadmap) folds into the graph. A module is published as a part of the designs its source projects carry, filed under the capability most of them provide; a module no design realises, or one drafted around a design it is not part of, is retired from publication and kept in AC. Systems stay unpublished until phase 7 takes up designs that combine others (instruction §16). Approved interface standards are conventions designs follow (instruction §17) and list the designs that follow them; capability gaps and the maps' validation plans replace the roadmap, which was rejected. module-synthesis, system-design and roadmap-revision are paused.
 - Research jobs are keyed to capabilities and technologies; need briefs are history.
 - Validation results, AC's own or anyone's, enter as sourced assessments on the design and its technology.
 
