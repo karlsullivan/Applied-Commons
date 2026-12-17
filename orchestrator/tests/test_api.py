@@ -3564,9 +3564,12 @@ def test_a_claimed_research_job_gets_what_ac_already_knows(client):
     discover(client)
     job = claim(client, APOLLO, ["literature-collection"]).json()["job"]
     known = job["input"]["known"]
+    assert known["subject"]["kind"] == "design"
     assert [f["finding"] for f in known["findings"]] == ["Own: 50 L/h for a year"]
-    assert known["related_findings"][0]["project"] == "WATER-2"
-    assert known["capabilities"] == ["slow-sand-filtration"]
+    # Sharing a capability passes no knowledge (closeout 2026-12-17): only the
+    # graph's relationships do.
+    assert "related_findings" not in known
+    assert not any("Peer" in f["finding"] for r in known["inherited"] for f in r["findings"])
     assert job["input"]["instructions"].count("'known' is what Applied Commons") == 1
     assert '"revisions"' in job["input"]["output_format"]
 
@@ -3622,7 +3625,8 @@ def test_a_review_consolidates_and_triages_its_questions(client):
     job = claim(client, APOLLO, ["project-review"]).json()["job"]
     assert [q["id"] for q in job["input"]["known"]["questions"]] == [dup]
     out = review_output("build")
-    out["review_knowledge"] = {"conclusions": ["Sustains 50 L/h (flow study)"],
+    out["review_knowledge"] = {"conclusions": ["Sustains 50 L/h (flow study)",
+                                               "Works with locally washed sand (flow study)"],
                                "recommended_design": "Two beds in parallel",
                                "open": ["Winter performance"]}
     out["question_status"] = [{"id": dup, "status": "duplicate"}, {"id": 99999, "status": "open"}]
@@ -3632,12 +3636,26 @@ def test_a_review_consolidates_and_triages_its_questions(client):
     assert sql("SELECT status FROM questions WHERE id = %s", dup) == [("duplicate",)]
     [(stored,)] = sql("SELECT output->'review'->'knowledge' FROM jobs WHERE id = %s", job["id"])
     assert stored["recommended_design"] == "Two beds in parallel"
-    # A sibling project's next job sees this review's conclusions.
+    # A project on the same capability learns nothing from it; a design of the
+    # reviewed technology inherits its conclusions, less unsourced figures.
     peer = sibling_projects(client, pid)
-    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=__import__("psycopg.rows").rows.dict_row) as cur:
-        import main
+    import main
+    from psycopg.rows import dict_row
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        assert main._knowledge(cur, peer)["inherited"] == []
+    sql("UPDATE projects SET implementation_id = %s WHERE id = %s",
+        graph_id("implementations", "hand-pump-afridev"), pid)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "afridev-variant", "capability": "pumping", "name": "Afridev variant",
+         "technology": "hand-pump-afridev", "project_id": peer}]})
+    sql("UPDATE projects SET implementation_id = %s WHERE id = %s",
+        graph_id("implementations", "afridev-variant"), peer)
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
         known = main._knowledge(cur, peer)
-    assert known["related_conclusions"][0]["knowledge"]["open"] == ["Winter performance"]
+    [got] = known["inherited"]
+    assert got["from"] == "hand-pump-afridev" and got["path"].endswith("-realises-> hand-pump-afridev")
+    assert got["conclusions"] == ["Works with locally washed sand (flow study)"]
+    assert known["withheld"]["figure without a cited source"] >= 1
 
 
 def test_the_record_carries_consolidated_knowledge_and_hides_superseded_findings(client):
@@ -4621,3 +4639,296 @@ def test_only_the_maintainer_token_changes_the_architecture(client, monkeypatch,
     monkeypatch.setenv("AC_MAINTAINER_TOKEN_FILE", str(short))
     assert TestClient(main.app, headers={"X-AC-Maintainer": "abc"}).post(
         f"/graph/capabilities/{pumping}/decision", json={"decision": "rejected"}).status_code == 503
+
+
+# ---------------------------------------------------------------------------
+# Final redevelopment closeout (policies/final-redevelopment-closeout.md;
+# migration 036, knowledge.py)
+# ---------------------------------------------------------------------------
+
+def finding_on(code, text, job_id=None, confidence=0.7):
+    [(fid,)] = sql("INSERT INTO findings (finding, confidence, subject_implementation_id, job_id) "
+                   "VALUES (%s, %s, %s, %s) RETURNING id",
+                   text, confidence, graph_id("implementations", code), job_id)
+    return fid
+
+
+def assessment(code, attribute, value, state="INFERRED", source=None, locator=""):
+    return {"subject_type": "implementation", "subject": code, "attribute": attribute,
+            "value": value, "state": state, **({"source": source} if source else {}),
+            "locator": locator, "basis": "test"}
+
+
+def pump_knowledge(client):
+    """The pump graph with knowledge on its records, and a design of the
+    magnetic-drive pump."""
+    pump_graph(client)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "mag-pump-design", "capability": "pumping", "name": "Magnetic pump skid",
+         "technology": "centrifugal-pump-magnetic"}],
+        "assessments": [
+            assessment("centrifugal-pump", "hazard.rotating_shaft",
+                       "Exposed rotating couplings entangle clothing", "SUPPORTED",
+                       DOE_PUMPS["key"], "p. 22"),
+            assessment("centrifugal-pump", "evidence_maturity", "E4", "SUPPORTED",
+                       DOE_PUMPS["key"], "p. 14"),
+            assessment("centrifugal-pump", "performance.efficiency", "Best efficiency near 70 %"),
+            assessment("centrifugal-pump", "performance.affinity",
+                       "Head falls with the square of speed: 3 m at half speed from 12 m",
+                       "SUPPORTED", DOE_PUMPS["key"], "p. 31"),
+            assessment("centrifugal-pump", "validation.built", "Built many times", "SUPPORTED",
+                       DOE_PUMPS["key"])]})
+    [(jid,)] = sql("INSERT INTO jobs (job_type, status, completed_at) VALUES "
+                   "('literature-collection', 'completed', NOW()) RETURNING id")
+    sql("INSERT INTO evidence (source_uri, title, metadata) VALUES (%s, %s, %s)",
+        "https://example.org/pump-handbook", "Pump handbook",
+        json.dumps({"job_id": jid, "worker": APOLLO}))
+    return {
+        "pump": finding_on("centrifugal-pump", "Cavitation erodes the impeller when the "
+                           "suction head is too low", jid),
+        "pump_figure": finding_on("centrifugal-pump", "Typical efficiency is 65 % at best flow"),
+        "motor": finding_on("electric-motor", "Motors need overload protection sized to the "
+                            "pump's duty point"),
+        "coupling": finding_on("magnetic-coupling", "Strong magnets pinch fingers during "
+                               "assembly"),
+        "seal": finding_on("mechanical-shaft-seal", "Seal faces wear quickly if run dry"),
+        "sealed": finding_on("centrifugal-pump-sealed", "Sealed pumps weep at the seal"),
+        "casting": finding_on("sand-casting", "Green sand moulds need venting"),
+        "seal_practice": finding_on("seal-replacement", "Replace both seal faces together"),
+        "own": finding_on("mag-pump-design", "The skid needs a priming port"),
+    }
+
+
+def test_knowledge_is_inherited_along_the_graph_with_its_provenance(client):
+    seed_gap()
+    ids = pump_knowledge(client)
+    k = client.get("/graph/implementations/mag-pump-design/knowledge").json()
+    assert k["subject"]["kind"] == "design"
+    assert k["subject"]["technology"] == "centrifugal-pump-magnetic"
+    assert [f["id"] for f in k["own"]["findings"]] == [ids["own"]]
+    got = {r["from"]["code"]: r for r in k["inherited"]}
+    # Parents, components and what it depends on, each by its path.
+    assert got["centrifugal-pump-magnetic"]["path_text"] == (
+        "mag-pump-design -realises-> centrifugal-pump-magnetic")
+    assert got["centrifugal-pump"]["path_text"] == (
+        "mag-pump-design -realises-> centrifugal-pump-magnetic -specialises-> centrifugal-pump")
+    assert got["magnetic-coupling"]["path"][-1]["via"] == "composed-of"
+    assert got["magnetic-coupling"]["path"][-1]["source"] == MAG_PATENT["key"]
+    motor = got["electric-motor"]
+    assert motor["path_text"].endswith("-specialises-> centrifugal-pump -enabled-by-> electric-motor")
+    assert "depends on to work" in motor["applies"]
+    assert [f["id"] for f in motor["findings"]] == [ids["motor"]]
+    assert "general to every Centrifugal pump" in got["centrifugal-pump"]["applies"]
+    # An unsourced relation is followed and says so.
+    assert "is not sourced" in got["sand-casting"]["applies"]
+    # An alternative, its components and its maintenance never apply.
+    assert {"centrifugal-pump-sealed", "mechanical-shaft-seal", "seal-replacement"}.isdisjoint(got)
+    # Provenance: the sources the stating job read.
+    [pump_finding] = got["centrifugal-pump"]["findings"]
+    assert pump_finding["id"] == ids["pump"]
+    assert pump_finding["sources_read"] == [{"uri": "https://example.org/pump-handbook",
+                                            "title": "Pump handbook"}]
+    # Never inherited: grades, validation, unsourced figures.
+    attrs = {a["attribute"]: a for a in got["centrifugal-pump"]["assessments"]}
+    assert set(attrs) == {"hazard.rotating_shaft", "performance.affinity"}
+    assert attrs["hazard.rotating_shaft"]["source"]["key"] == DOE_PUMPS["key"]
+    assert attrs["hazard.rotating_shaft"]["locator"] == "p. 22"
+    assert k["withheld"]["figure without a cited source"] == 2
+    assert k["withheld"]["standing (approval, certification, validation, grade, licence)"] == 2
+    # Approval does not pass either: the design stays a candidate.
+    assert approve(client, "implementations",
+                   graph_id("implementations", "centrifugal-pump")).status_code == 200
+    again = client.get("/graph/implementations/mag-pump-design/knowledge").json()
+    assert again["subject"]["status"] == "candidate"
+    assert all("status" not in a and "decided_by" not in a
+               for r in again["inherited"] for a in r["assessments"])
+    # The technology itself sees its components and enablers, not its designs.
+    tech = client.get("/graph/implementations/centrifugal-pump-magnetic/knowledge").json()
+    assert "mag-pump-design" not in {r["from"]["code"] for r in tech["inherited"]}
+    assert client.get("/graph/implementations/no-such/knowledge").status_code == 404
+
+
+def test_two_hop_inheritance_through_a_component(client):
+    """A system that contains a pump learns what holds for the pump and for
+    the motor the pump depends on, not what holds for the pump's own parts'
+    alternatives."""
+    pump_knowledge(client)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        tech("recirculating-system", "Recirculating water system")],
+        "relations": [{"technology": "recirculating-system", "related": "centrifugal-pump-sealed",
+                       "kind": "composed-of", "state": "SUPPORTED", "source": DOE_PUMPS["key"]}]})
+    k = client.get("/graph/implementations/recirculating-system/knowledge").json()
+    paths = {r["from"]["code"]: r["path_text"] for r in k["inherited"]}
+    assert paths["centrifugal-pump-sealed"] == (
+        "recirculating-system -composed-of-> centrifugal-pump-sealed")
+    assert paths["mechanical-shaft-seal"].endswith("-composed-of-> mechanical-shaft-seal")
+    assert paths["electric-motor"] == (
+        "recirculating-system -composed-of-> centrifugal-pump-sealed -specialises-> "
+        "centrifugal-pump -enabled-by-> electric-motor")
+    assert "seal-replacement" in paths  # the sealed pump is kept working by it
+    assert "centrifugal-pump-magnetic" not in paths and "magnetic-coupling" not in paths
+    # A one-hop record's own relations are not followed.
+    post_graph(client, {**MAINTAINER, "implementations": [tech("copper-winding", "Copper winding")],
+                        "relations": [{"technology": "electric-motor", "related": "copper-winding",
+                                       "kind": "composed-of"}]})
+    finding_on("copper-winding", "Windings fail when insulation overheats")
+    k = client.get("/graph/implementations/recirculating-system/knowledge").json()
+    assert "copper-winding" not in {r["from"]["code"] for r in k["inherited"]}
+    motor = client.get("/graph/implementations/electric-motor/knowledge").json()
+    assert "copper-winding" in {r["from"]["code"] for r in motor["inherited"]}
+
+
+def test_research_jobs_know_what_their_subject_inherits(client):
+    pump_knowledge(client)
+    seed_gap()
+    r = client.post("/questions", json={"question": "How should the skid be primed?",
+                                        "subject_implementation": "mag-pump-design"})
+    assert r.status_code == 200, r.text
+    assert r.json()["project_id"] is None
+    assert client.post(f"/questions/{r.json()['id']}/status",
+                       json={"status": "open"}).status_code == 200
+    discover(client)
+    job = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    assert job["project_id"] is None and job["question_id"] == r.json()["id"]
+    assert job["input"]["subject"]["code"] == "mag-pump-design"
+    known = job["input"]["known"]
+    assert known["subject"]["code"] == "mag-pump-design"
+    inherited = {i["from"]: i for i in known["inherited"]}
+    assert inherited["electric-motor"]["path"].endswith("-enabled-by-> electric-motor")
+    assert "applies" in inherited["electric-motor"]
+    assert known["withheld"]["figure without a cited source"] == 2
+    assert "known.inherited" in job["input"]["instructions"]
+    # A worker may revise an inherited finding it was shown.
+    pump_finding = inherited["centrifugal-pump"]["findings"][0]["id"]
+    out = {**FINDINGS, "revisions": [{"finding_id": pump_finding, "status": "disputed",
+                                      "reason": "Another source", "source_url": "https://x.org"}]}
+    done = client.post(f"/jobs/{job['id']}/complete", json={"worker": APOLLO, "output": out})
+    assert done.status_code == 200, done.text
+    assert done.json()["findings"] == 1 and done.json()["findings_revised"] == 1
+    [(project, subject, job_id)] = sql(
+        "SELECT project_id, subject_implementation_id, job_id FROM findings "
+        "WHERE finding = %s", FINDINGS["findings"][0]["finding"])
+    assert (project, subject, job_id) == (None, graph_id("implementations", "mag-pump-design"),
+                                          job["id"])
+    k = client.get("/graph/implementations/mag-pump-design/knowledge").json()
+    [new] = [f for f in k["own"]["findings"] if f["job_id"] == job["id"]]
+    assert new["sources_read"][0]["uri"] == FINDINGS["evidence"][0]["source_uri"]
+
+
+def test_capability_and_technology_research_needs_no_project(client):
+    seed_gap()
+    post_graph(client, pump_update())
+    assert client.post("/questions", json={"question": "Which pump?"}).status_code == 422
+    r = client.post("/questions", json={"question": "Which pumps suit a small farm?",
+                                        "subject_capability": "pumping"})
+    assert r.status_code == 200 and r.json()["project_id"] is None
+    on_map = r.json()["id"]
+    # A subject whose capability is on no approved map is not researched yet.
+    post_graph(client, {**MAINTAINER, "implementations": [
+        tech("lathe-generic", "Lathe", capability="metal-casting")]})
+    off = client.post("/questions", json={"question": "Which lathe?",
+                                          "subject_implementation": "lathe-generic"}).json()["id"]
+    for qid in (on_map, off):
+        client.post(f"/questions/{qid}/status", json={"status": "open"})
+    finding_on("centrifugal-pump", "Cavitation erodes the impeller")
+    created = discover(client)["created"]
+    assert [c.get("question_id") for c in created] == [on_map]
+    job = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    k = job["input"]["known"]
+    assert k["subject"] == {"type": "capability", "code": "pumping", "name": "Pumping water",
+                            "status": "approved"}
+    # A capability knows what its technologies hold, one hop down.
+    [pump] = [i for i in k["inherited"] if i["from"] == "centrifugal-pump"]
+    assert pump["path"] == "pumping -realised-by-> centrifugal-pump"
+
+
+def test_research_inputs_take_what_is_served_from_the_graph(client):
+    admitted_project(client)
+    discover(client)
+    [(inp,)] = sql("SELECT input FROM jobs WHERE job_type = 'candidate-assessment'")
+    assert "category" not in inp
+    assert {(s["need"], s["basis"]) for s in inp["serves"]} >= {("safe-drinking-water", "map")}
+    assert inp["layer"] == min(s["layer"] for s in inp["serves"])
+    [(lit,)] = sql("SELECT input FROM jobs WHERE job_type = 'literature-collection' LIMIT 1")
+    assert lit["subject"]["type"] == "design" and "maslow_level" not in lit
+
+
+def test_a_reference_is_about_a_technology_and_is_not_a_design(client):
+    pump_graph(client)
+    r = post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "pump-sourcebook", "kind": "reference", "capability": "pumping",
+         "name": "Pumping sourcebook", "technology": "centrifugal-pump"},
+        {"code": "loose-reference", "kind": "reference", "capability": "pumping",
+         "name": "Loose reference"},
+        {"code": "child-reference", "kind": "reference", "capability": "pumping",
+         "name": "Child reference", "technology": "centrifugal-pump", "parent": "centrifugal-pump"}],
+        "revisions": [{"design": "pump-sourcebook", "pack": "AC-BP-SB", "revision": "A",
+                       "manifest_path": "packs/x/manifest.json", "manifest_sha256": "c" * 64}]})
+    why = " | ".join(r["skipped"])
+    assert "loose-reference: a reference needs the live technology" in why
+    assert "child-reference: a reference specialises nothing" in why
+    assert "pack AC-BP-SB revision A: 'pump-sourcebook' is not a live engineering design" in why
+    out = {i["code"]: i for i in client.get("/graph/export?candidates=true").json()["implementations"]}
+    assert out["pump-sourcebook"]["kind"] == "reference"
+    assert out["pump-sourcebook"]["technology"] == "centrifugal-pump"
+    assert out["pump-sourcebook"]["primary_capability"] == "pumping"
+    # It inherits its technology's knowledge as a design does.
+    finding_on("centrifugal-pump", "Cavitation erodes the impeller")
+    k = client.get("/graph/implementations/pump-sourcebook/knowledge").json()
+    assert k["inherited"][0]["path_text"] == "pump-sourcebook -realises-> centrifugal-pump"
+    # What a reference states is known about its technology, and passes on.
+    finding_on("pump-sourcebook", "Throttling a pump wastes energy")
+    tk = client.get("/graph/implementations/centrifugal-pump-magnetic/knowledge").json()
+    [ref] = [r for r in tk["inherited"] if r["from"]["code"] == "pump-sourcebook"]
+    assert ref["path_text"] == ("centrifugal-pump-magnetic -specialises-> centrifugal-pump "
+                                "-described-by-> pump-sourcebook")
+    assert ref["applies"] == "stated in Pumping sourcebook, a reference on Centrifugal pump"
+    assert [f["finding"] for f in ref["findings"]] == ["Throttling a pump wastes energy"]
+    # The database holds the same rules.
+    cap = graph_id("capabilities", "pumping")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("INSERT INTO implementations (code, capability_id, name, pathway, proposed_by, kind) "
+            "VALUES ('bare-ref', %s, 'x', 'other', 'test', 'reference')", cap)
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("UPDATE implementations SET kind = 'reference' WHERE code = 'centrifugal-pump'")
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "packed-design", "capability": "pumping", "name": "Packed design",
+         "technology": "centrifugal-pump"}],
+        "revisions": [{"design": "packed-design", "pack": "AC-BP-PD", "revision": "A",
+                       "manifest_path": "packs/x/manifest.json", "manifest_sha256": "d" * 64}]})
+    with pytest.raises(psycopg.errors.CheckViolation):
+        sql("UPDATE implementations SET kind = 'reference' WHERE code = 'packed-design'")
+
+
+def test_reviews_get_the_related_knowledge_as_context(client):
+    import main
+    from psycopg.rows import dict_row
+
+    pump_knowledge(client)
+    sid = graph_id("implementations", "mag-pump-design")
+    [(jid,)] = sql("INSERT INTO jobs (job_type, status, input) VALUES ('graph-review', 'queued', "
+                   "%s) RETURNING id", json.dumps({"subject_type": "implementation",
+                                                   "subject_id": sid, "instructions": "Review."}))
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        [row] = cur.execute("SELECT * FROM jobs WHERE id = %s", (jid,)).fetchall()
+        job = main._refresh_on_claim(cur, row)
+        again = main._refresh_on_claim(cur, job)
+        conn.commit()
+    rk = again["input"]["related_knowledge"]
+    assert "findings" not in rk  # its own claims are what it reviews
+    assert {i["from"] for i in rk["inherited"]} >= {"centrifugal-pump", "electric-motor"}
+    assert again["input"]["instructions"].count("context, not evidence") == 1
+
+
+def test_what_counts_as_a_figure_or_a_standing():
+    from knowledge import quantitative, standing
+    for text in ("Efficiency 65 %", "Costs $40", "GM<126 CFU/100 mL", "pH 6.8-7.0",
+                 "Stock 20 kg/m3", "Lasts 10 years", "Nitrate 12 mg/L", {"min": "3 m"}):
+        assert quantitative(text), text
+    for text in ("Cavitation erodes the impeller", "TP 589 section 5.3.3", "Published in 2014",
+                 "Two beds in parallel"):
+        assert not quantitative(text), text
+    assert all(standing(a) for a in ("evidence_maturity", "safety.certification",
+                                     "validation.built", "bootstrap", "licence"))
+    assert not any(standing(a) for a in ("hazard.rotating_shaft", "performance.affinity",
+                                         "failure_modes", "description.mechanism"))

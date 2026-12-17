@@ -8,6 +8,7 @@ from typing import Any
 
 import audit
 import graph
+import knowledge
 import library
 import modular
 import packs
@@ -120,7 +121,9 @@ def db():
 # ---------------------------------------------------------------------------
 
 class QuestionCreate(BaseModel):
-    project_id: int
+    #: The project, when the question belongs to one. Research on a
+    #: capability or technology needs none: it names its subject.
+    project_id: int | None = None
     question: str
     parent_question_id: int | None = None
     priority: float | None = None
@@ -133,6 +136,9 @@ class QuestionCreate(BaseModel):
     def _one_subject(self):
         if self.subject_capability and self.subject_implementation:
             raise ValueError("name one subject: a capability or an implementation")
+        if self.project_id is None and not (self.subject_capability or self.subject_implementation
+                                            or self.parent_question_id):
+            raise ValueError("a question without a project names its subject")
         return self
 
 
@@ -1021,6 +1027,33 @@ def _discover_candidates(cur, budget: int) -> list:
     return created
 
 
+def _served(cur, project_id) -> dict:
+    """What a project serves, from its graph record (capability_serves): the
+    needs and need categories, and the most basic layer among them. Only a
+    project with no graph record falls back to the category it was filed
+    under and its stored layer (history)."""
+    cur.execute(
+        "WITH subj AS (SELECT i.capability_id FROM implementations i "
+        "WHERE i.id = project_subject(%(p)s) UNION SELECT capability_id FROM projects "
+        "WHERE id = %(p)s AND capability_id IS NOT NULL) "
+        "SELECT DISTINCT nc.name AS category, nc.layer, n.code AS need, s.basis "
+        "FROM subj JOIN capability_serves s ON s.capability_id = subj.capability_id "
+        "LEFT JOIN needs n ON n.id = s.need_id "
+        "JOIN need_categories nc ON nc.id = COALESCE(s.category_id, n.category_id) "
+        "ORDER BY nc.layer NULLS LAST, nc.name, n.code", {"p": project_id})
+    rows = cur.fetchall()
+    if rows:
+        layers = [r["layer"] for r in rows if r["layer"] is not None]
+        return {"serves": rows, "layer": min(layers) if layers else None, "graph": True}
+    cur.execute("SELECT p.maslow_level AS layer, c.name AS category FROM projects p "
+                "LEFT JOIN need_categories c ON c.id = p.category_id WHERE p.id = %s",
+                (project_id,))
+    p = cur.fetchone() or {}
+    return {"serves": ([{"category": p["category"], "layer": p["layer"], "need": None,
+                         "basis": "filed category (history)"}] if p.get("category") else []),
+            "layer": p.get("layer"), "graph": False}
+
+
 def _project_design(cur, project_id) -> dict | None:
     """A project's live design, with its technology and capability."""
     cur.execute("SELECT t.code AS technology, t.name AS technology_name, c.* "
@@ -1038,7 +1071,7 @@ def _assess_candidates(cur, budget: int) -> list:
         """
         SELECT p.id, p.name, p.summary, p.source_uris, p.maslow_level AS layer,
                c.name AS category, p.category_id, c.track, """ + _RELEASE + """ AS released
-        FROM projects p JOIN need_categories c ON c.id = p.category_id
+        FROM projects p LEFT JOIN need_categories c ON c.id = p.category_id
         WHERE p.status = 'candidate'
           AND NOT EXISTS (SELECT 1 FROM assessments a WHERE a.project_id = p.id
                           AND """ + _SINCE_RELEASE.format(t="a") + """)
@@ -1063,14 +1096,20 @@ def _assess_candidates(cur, budget: int) -> list:
                 {"code": design["technology"], "name": design["technology_name"]})
         elif research.admission_needs_map():
             continue
-        else:
+        elif project["category_id"]:
             project["brief"] = _latest_brief(cur, project["category_id"])
-        if project["track"] == research.DOMAIN:
+        # What it serves comes from its graph record (closeout 2026-12-17);
+        # only a project without one is asked which needs a domain serves.
+        served = _served(cur, project["id"])
+        project["serves"] = served["serves"]
+        if served["layer"] is not None:
+            project["layer"] = served["layer"]
+        if project["track"] == research.DOMAIN and not served["graph"]:
             options = options if options is not None else list(_need_layers(cur))
             project["serves_options"] = options
             priority = research.DOMAIN_ASSESSMENT_PRIORITY
         else:
-            priority = research.LAYER_SCORE[project["layer"]] * 0.7
+            priority = research.LAYER_SCORE.get(project["layer"], 0.4) * 0.7
         job = _enqueue(cur, unit_key=key, job_type=research.ASSESSMENT,
                        priority=priority,
                        payload=research.assessment_input(project),
@@ -1149,15 +1188,42 @@ def _admit(cur) -> list:
     return admitted
 
 
+def _subject_brief(cur, capability_id, implementation_id) -> dict | None:
+    """The technical subject a piece of research is about, by name."""
+    if implementation_id:
+        row = knowledge.implementation_row(cur, nid=implementation_id)
+        if row:
+            return {"type": row["kind"], "code": row["code"], "name": row["name"],
+                    "capability": row["capability"],
+                    "description": research.clip_text(row["description"] or "", 600)}
+    if capability_id:
+        cur.execute("SELECT code, name, purpose FROM capabilities WHERE id = %s",
+                    (capability_id,))
+        row = cur.fetchone()
+        if row:
+            return {"type": "capability", "code": row["code"], "name": row["name"],
+                    "description": research.clip_text(row["purpose"] or "", 600)}
+    return None
+
+
 def _collect_literature(cur, budget: int) -> list:
-    """Stage 4: research each open question of each active project."""
+    """Stage 4: research each open question about a technical subject: those
+    of active projects, and those with no project whose subject's capability
+    is on an approved map (closeout 2026-12-17: capability and technology
+    research needs no engineering project)."""
     cur.execute(
         """
         SELECT q.id, q.project_id, q.question, q.priority, p.code AS project_code,
-               p.name AS project_name, p.maslow_level
-        FROM questions q JOIN projects p ON p.id = q.project_id
-        WHERE p.status = 'active' AND q.status = 'open' AND NOT q.subject_unresolved
-        ORDER BY p.priority DESC, COALESCE(q.priority, 0.5) DESC, q.id
+               p.name AS project_name, q.subject_capability_id, q.subject_implementation_id
+        FROM questions q LEFT JOIN projects p ON p.id = q.project_id
+        WHERE q.status = 'open' AND NOT q.subject_unresolved
+          AND (p.status = 'active'
+               OR (q.project_id IS NULL AND EXISTS (
+                   SELECT 1 FROM capability_serves s WHERE s.basis = 'map'
+                   AND s.capability_id = COALESCE(q.subject_capability_id,
+                       (SELECT i.capability_id FROM implementations i
+                        WHERE i.id = q.subject_implementation_id AND i.status <> 'rejected')))))
+        ORDER BY COALESCE(p.priority, false) DESC, COALESCE(q.priority, 0.5) DESC, q.id
         """
     )
     created = []
@@ -1167,6 +1233,8 @@ def _collect_literature(cur, budget: int) -> list:
         key = f"{research.LITERATURE}:question:{question['id']}"
         if _unit_exists(cur, key):
             continue
+        question["subject"] = _subject_brief(cur, question["subject_capability_id"],
+                                             question["subject_implementation_id"])
         job = _enqueue(cur, unit_key=key, job_type=research.LITERATURE,
                        priority=question["priority"] if question["priority"] is not None else 0.5,
                        payload=research.literature_input(question),
@@ -1174,6 +1242,7 @@ def _collect_literature(cur, budget: int) -> list:
         if job:
             created.append({**job, "question_id": question["id"]})
     return created
+
 
 
 def _decide(cur, project_id, decision, rationale, author) -> None:
@@ -1325,10 +1394,12 @@ def _dossier(cur, project_id) -> dict:
     capability = research.capability_context(
         design, _capability_maps(cur, design["code"]),
         {"code": design["technology"], "name": design["technology_name"]}) if design else None
+    served = _served(cur, project_id)
     return {
         "id": p["id"], "code": p["code"], "name": p["name"],
         "summary": p["summary"] or "", "category": p["category"] or "",
-        "layer": p["layer"],
+        "serves": served["serves"],
+        "layer": served["layer"] if served["layer"] is not None else p["layer"],
         "capability": capability,
         "brief": None if capability or not p["category_id"] else _latest_brief(cur, p["category_id"]),
         "assessment": assessment or {},
@@ -2219,58 +2290,63 @@ def _standards_context(cur) -> dict[str, Any]:
 #: duplicates of them.
 REFRESH_ON_CLAIM = (modular.MODULES, modular.SYSTEMS, modular.ROADMAP)
 
-KNOWN_OWN, KNOWN_RELATED, KNOWN_REVIEWS = 80, 40, 6
+KNOWN_OWN, KNOWN_INHERITED = 80, 40
 
 
-def _knowledge(cur, project_id, questions: bool = False) -> dict:
-    """What Applied Commons already knows that bears on a project: its own
-    findings (ids, so a worker can revise one), the findings and latest
-    review conclusions of projects that implement the same capability, and
-    the questions already answered (with the open ones, for a review to
-    triage). Superseded findings are left out; disputed ones say so."""
-    cur.execute(
-        "SELECT id, finding, confidence, status FROM findings WHERE project_id = %s "
-        "AND status <> 'superseded' ORDER BY confidence DESC NULLS LAST, id LIMIT %s",
-        (project_id, KNOWN_OWN))
-    own = [{"id": f["id"], "finding": f["finding"][:600], "confidence": f["confidence"],
-            **({"status": f["status"]} if f["status"] == "disputed" else {})}
-           for f in cur.fetchall()]
-    cur.execute(
-        "SELECT DISTINCT c.code, i2.project_id FROM implementations i1 "
-        "JOIN implementations i2 ON i2.capability_id = i1.capability_id "
-        "JOIN capabilities c ON c.id = i1.capability_id "
-        "WHERE i1.project_id = %s AND i2.project_id IS NOT NULL "
-        "AND i2.project_id <> %s AND i1.status <> 'rejected' AND i2.status <> 'rejected'",
-        (project_id, project_id))
-    rows = cur.fetchall()
-    capabilities = sorted({r["code"] for r in rows})
-    peers = sorted({r["project_id"] for r in rows})
-    related, reviews = [], []
-    if peers:
+def _research_subject(cur, project_id, question_id=None) -> tuple[int | None, int | None]:
+    """(capability id, implementation id) research is about: the question's
+    subject, else the project's graph record, else its linked capability."""
+    if question_id:
+        cur.execute("SELECT subject_capability_id AS c, subject_implementation_id AS i "
+                    "FROM questions WHERE id = %s", (question_id,))
+        q = cur.fetchone()
+        if q and (q["c"] or q["i"]):
+            return q["c"], q["i"]
+    if project_id:
+        cur.execute("SELECT project_subject(%s) AS i, capability_id AS c FROM projects "
+                    "WHERE id = %s", (project_id, project_id))
+        p = cur.fetchone()
+        if p and p["i"]:
+            return None, p["i"]
+        if p and p["c"]:
+            return p["c"], None
+    return None, None
+
+
+def _knowledge(cur, project_id, questions: bool = False, question_id=None) -> dict:
+    """What Applied Commons already knows that bears on a piece of research,
+    keyed to its technical subject (closeout 2026-12-17; knowledge.py): the
+    subject's own findings (ids, so a worker can revise one) and assessments,
+    and the knowledge it inherits from the technologies it realises,
+    specialises, contains or depends on, each with its path, applicability
+    and sources. A project is only the container: its questions answered (and,
+    for a review to triage, its open ones). Research with no subject knows
+    only its project's own findings. Superseded findings are left out;
+    disputed ones say so."""
+    cap, impl = _research_subject(cur, project_id, question_id)
+    k = knowledge.of_subject(cur, capability_id=cap, implementation_id=impl)
+    if k is not None:
+        known = knowledge.for_job(k, KNOWN_OWN, KNOWN_INHERITED)
+    else:
         cur.execute(
-            "SELECT f.id, p.code AS project, f.finding, f.confidence, f.status "
-            "FROM findings f JOIN projects p ON p.id = f.project_id "
-            "WHERE f.project_id = ANY(%s) AND f.status <> 'superseded' "
-            "ORDER BY f.confidence DESC NULLS LAST, f.id LIMIT %s", (peers, KNOWN_RELATED))
-        related = [{"id": f["id"], "project": f["project"], "finding": f["finding"][:400],
-                    "confidence": f["confidence"],
-                    **({"status": f["status"]} if f["status"] == "disputed" else {})}
-                   for f in cur.fetchall()]
-        cur.execute(
-            "SELECT DISTINCT ON (j.project_id) p.code AS project, "
-            "j.output->'review'->'knowledge' AS knowledge FROM jobs j "
-            "JOIN projects p ON p.id = j.project_id WHERE j.project_id = ANY(%s) "
-            "AND j.job_type = %s AND j.status = 'completed' "
-            "AND jsonb_typeof(j.output->'review'->'knowledge') = 'object' "
-            "ORDER BY j.project_id, j.completed_at DESC", (peers, research.REVIEW))
-        reviews = [r for r in cur.fetchall() if r["knowledge"]][:KNOWN_REVIEWS]
-    cur.execute("SELECT id, question, status FROM questions WHERE project_id = %s "
-                "ORDER BY id", (project_id,))
+            "SELECT id, finding, confidence, status FROM findings WHERE project_id = %s "
+            "AND status <> 'superseded' ORDER BY confidence DESC NULLS LAST, id LIMIT %s",
+            (project_id, KNOWN_OWN))
+        known = {"subject": None,
+                 "findings": [{"id": f["id"], "finding": f["finding"][:600],
+                               "confidence": f["confidence"],
+                               **({"status": f["status"]} if f["status"] == "disputed" else {})}
+                              for f in cur.fetchall()]}
+    if project_id:
+        cur.execute("SELECT id, question, status FROM questions WHERE project_id = %s "
+                    "ORDER BY id", (project_id,))
+    else:
+        cur.execute("SELECT id, question, status FROM questions WHERE "
+                    "subject_capability_id IS NOT DISTINCT FROM %s AND "
+                    "subject_implementation_id IS NOT DISTINCT FROM %s ORDER BY id", (cap, impl))
     qs = cur.fetchall()
-    known = {"findings": own, "capabilities": capabilities, "related_findings": related,
-             "related_conclusions": reviews,
-             "answered_questions": [q["question"][:300] for q in qs
-                                    if q["status"] == "answered"][:40]}
+    known["answered_questions"] = [q["question"][:300] for q in qs
+                                   if q["status"] == "answered"][:40]
     if questions:
         known["questions"] = [{"id": q["id"], "question": q["question"][:300],
                                "status": q["status"]}
@@ -2279,9 +2355,7 @@ def _knowledge(cur, project_id, questions: bool = False) -> dict:
 
 
 def _known_ids(payload: dict) -> set[int]:
-    known = (payload or {}).get("known") or {}
-    return {f["id"] for key in ("findings", "related_findings")
-            for f in known.get(key) or [] if isinstance(f, dict) and "id" in f}
+    return knowledge.finding_ids((payload or {}).get("known") or {})
 
 
 def _apply_revisions(cur, job: dict, revisions) -> int:
@@ -2360,16 +2434,38 @@ def _with_entities(cur, job: dict) -> dict:
     return cur.fetchone()
 
 
+def _review_subject_knowledge(cur, job: dict) -> dict | None:
+    """The knowledge related to what an independent review checks: a graph
+    record, or the design an engineering pack revision is registered to."""
+    payload = job.get("input") or {}
+    if job["job_type"] == graph.REVIEW and payload.get("subject_type") == "implementation":
+        return knowledge.of_subject(cur, implementation_id=payload.get("subject_id"))
+    if job["job_type"] == packs.REVIEW and payload.get("pack_id"):
+        cur.execute("SELECT design_id FROM design_revisions WHERE pack_id = %s LIMIT 1",
+                    (payload["pack_id"],))
+        row = cur.fetchone()
+        return knowledge.of_subject(cur, implementation_id=row["design_id"]) if row else None
+    return None
+
+
 def _refresh_on_claim(cur, job: dict) -> dict:
     """The job with its standards (and, for modules, the existing modules
     and the waiting, rejected and superseded standards) as they are now."""
     job = _with_entities(cur, _with_libraries(cur, job))
-    if job["job_type"] in research.KNOWING and job.get("project_id"):
+    if job["job_type"] in research.KNOWING and (job.get("project_id") or job.get("question_id")):
         payload = research.with_knowledge(
             job["job_type"], job["input"] or {},
-            _knowledge(cur, job["project_id"], questions=job["job_type"] == research.REVIEW))
+            _knowledge(cur, job["project_id"], questions=job["job_type"] == research.REVIEW,
+                       question_id=job.get("question_id")))
         cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",
                     (Jsonb(payload), job["id"]))
+        return cur.fetchone()
+    if job["job_type"] in (graph.REVIEW, packs.REVIEW):
+        k = _review_subject_knowledge(cur, job)
+        if k is None:
+            return job
+        cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",
+                    (Jsonb(knowledge.with_context(job["input"] or {}, k)), job["id"]))
         return cur.fetchone()
     if job["job_type"] not in REFRESH_ON_CLAIM:
         return job
@@ -3788,6 +3884,48 @@ def graph_export(candidates: bool = False):
             return graph.export(cur, candidates)
 
 
+@app.get("/graph/implementations/{code}/knowledge")
+def graph_implementation_knowledge(code: str):
+    """What applies to a technology, design or reference: its own knowledge
+    and what it inherits from the technologies it realises, specialises,
+    contains or depends on, each item with its path, applicability and
+    sources (knowledge.py)."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            row = knowledge.implementation_row(cur, code=code)
+            if row is None:
+                raise HTTPException(status_code=404, detail="not found")
+            return knowledge.of_implementation(cur, row)
+
+
+@app.get("/graph/capabilities/{code}/knowledge")
+def graph_capability_knowledge(code: str):
+    """A capability's own knowledge and that of the technologies that
+    provide it."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            row = knowledge.capability_row(cur, code=code)
+            if row is None:
+                raise HTTPException(status_code=404, detail="not found")
+            return knowledge.of_capability(cur, row)
+
+
+@app.get("/graph/knowledge")
+def graph_knowledge(kind: str = "technology", own: int = 8, each: int = 4):
+    """The knowledge of every live record of one kind, by code, trimmed for
+    pages: the first items of each list, with the totals."""
+    if kind not in graph.KINDS:
+        raise HTTPException(status_code=422, detail=f"kind is one of {list(graph.KINDS)}")
+    own, each = max(0, min(own, 50)), max(0, min(each, 20))
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute(knowledge._NODE + "WHERE i.kind = %s AND i.status <> 'rejected' "
+                        "ORDER BY i.code", (kind,))
+            rows = cur.fetchall()
+            return {r["code"]: knowledge.trim(knowledge.of_implementation(cur, r, 400), own, each)
+                    for r in rows}
+
+
 # ---------------------------------------------------------------------------
 # Production library (section 4l; library.py): staged beside the canonical
 # records, never into them
@@ -4416,15 +4554,16 @@ def complete_job(job_id: int, item: JobComplete):
                     cur.execute(
                         """
                         INSERT INTO findings (
-                            project_id, question_id, finding, confidence
+                            project_id, question_id, finding, confidence, job_id
                         )
-                        VALUES (%s, %s, %s, %s);
+                        VALUES (%s, %s, %s, %s, %s);
                         """,
                         (
                             result["project_id"],
                             result["question_id"],
                             f.finding,
                             f.confidence,
+                            job_id,
                         ),
                     )
                 for e in evidence:
@@ -4611,13 +4750,15 @@ def _discovered_designs(cur, job, new) -> dict:
 
 def _store_assessment(cur, job, assessment) -> dict:
     project_id = job["project_id"]
-    if assessment.serves:  # a domain project: it takes the layer of what it serves
+    served = _served(cur, project_id)
+    if served["graph"] and served["layer"] is not None:  # from its graph record
+        layer = served["layer"]
+    elif assessment.serves:  # a domain project: it takes the layer of what it serves
         layer = research.served_layer(assessment.serves, _need_layers(cur))
         cur.execute("UPDATE projects SET maslow_level = %s, serves = %s WHERE id = %s",
                     (layer, Jsonb(assessment.serves), project_id))
     else:
-        cur.execute("SELECT maslow_level FROM projects WHERE id = %s", (project_id,))
-        layer = cur.fetchone()["maslow_level"]
+        layer = served["layer"]
     composite = research.composite_score(layer, assessment.scores)
     cur.execute(
         """
@@ -4649,8 +4790,8 @@ def _store_review(cur, job, review) -> dict:
     number = int(job["input"]["review_number"])
     cur.execute("SELECT maslow_level, status FROM projects WHERE id = %s", (project_id,))
     project = cur.fetchone()
-    outcome, composite, reason = research.review_outcome(
-        project["maslow_level"], review, number)
+    layer = _served(cur, project_id)["layer"] or project["maslow_level"]
+    outcome, composite, reason = research.review_outcome(layer, review, number)
     cur.execute(
         """
         INSERT INTO reviews (project_id, job_id, review_number, recommended,

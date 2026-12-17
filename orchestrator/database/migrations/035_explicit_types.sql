@@ -30,12 +30,15 @@ ALTER TABLE implementations ADD COLUMN IF NOT EXISTS kind TEXT;
 UPDATE implementations SET kind = CASE WHEN technology_id IS NULL THEN 'technology' ELSE 'design' END
 WHERE kind IS NULL;
 ALTER TABLE implementations ALTER COLUMN kind SET NOT NULL;
+-- Migration 036 adds the kind 'reference' (named, like a design, by its
+-- technology). It is listed here too because every deploy re-runs this file
+-- after 036 has run.
 ALTER TABLE implementations DROP CONSTRAINT IF EXISTS implementations_kind_check;
 ALTER TABLE implementations ADD CONSTRAINT implementations_kind_check
-    CHECK (kind IN ('technology', 'design'));
+    CHECK (kind IN ('technology', 'design', 'reference'));
 ALTER TABLE implementations DROP CONSTRAINT IF EXISTS implementations_design_technology;
 ALTER TABLE implementations ADD CONSTRAINT implementations_design_technology
-    CHECK ((kind = 'design') = (technology_id IS NOT NULL));
+    CHECK ((kind = 'technology') = (technology_id IS NULL));
 
 -- 2. Specialisation ----------------------------------------------------------
 ALTER TABLE implementations ADD COLUMN IF NOT EXISTS parent_id BIGINT REFERENCES implementations(id);

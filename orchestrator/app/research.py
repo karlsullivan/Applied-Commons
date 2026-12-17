@@ -830,7 +830,8 @@ def assessment_input(project: dict) -> dict[str, Any]:
         if brief else ""
     )
     options = project.get("serves_options") or []
-    domain = project.get("track") == DOMAIN
+    # Only a project without a graph record is asked what a domain serves.
+    domain = bool(options)
     serves = (
         "This project is filed under a technical domain: in serves, list the "
         "need categories (from serves_options, exact names) that it directly "
@@ -852,7 +853,7 @@ def assessment_input(project: dict) -> dict[str, Any]:
     )
     return {
         "project": project["name"],
-        "category": project["category"],
+        "serves": project.get("serves") or [],
         "layer": project["layer"],
         **({"track": DOMAIN, "serves_options": options} if domain else {}),
         "summary": project["summary"],
@@ -891,15 +892,19 @@ def served_layer(serves: list[str], layers: dict[str, int]) -> int | None:
 
 
 def literature_input(question: dict) -> dict[str, Any]:
+    """A question about a technical subject (closeout 2026-12-17), asked
+    within a project or on its own."""
+    subject = question.get("subject")
     return {
         "question": question["question"],
-        "project": question["project_name"],
-        "project_code": question["project_code"],
-        "maslow_level": question["maslow_level"],
+        **({"subject": subject} if subject else {}),
+        **({"project": question["project_name"], "project_code": question["project_code"]}
+           if question.get("project_code") else {}),
         "instructions": (
             "Collect and summarise the best available public evidence on this "
-            "engineering question for the named project: designs, test results, "
-            "field reports, costs. Record findings with honest confidence. "
+            "engineering question about its subject (the capability, technology, design "
+            "or reference named in subject): designs, test results, field reports, costs. "
+            "Record findings with honest confidence. "
             + _COMMON
         ),
         "output_format": (
@@ -924,7 +929,7 @@ def review_input(project: dict, review_number: int) -> dict[str, Any]:
     return {
         "project": project["name"],
         "project_code": project["code"],
-        "category": project["category"],
+        "serves": project.get("serves") or [],
         "layer": project["layer"],
         "summary": project["summary"],
         "review_number": review_number,
@@ -1096,11 +1101,28 @@ def admission_needs_map() -> bool:
 
 KNOWING = (LITERATURE, ASSESSMENT, REVIEW)
 
-_KNOWN = (
+#: The text before the closeout (2026-12-17), replaced in jobs queued with it.
+_KNOWN_BEFORE = (
     " 'known' is what Applied Commons already holds: this project's findings "
     "(with ids), findings from other projects that implement the same "
     "capability, the consolidated conclusions of their reviews, and the "
     "questions already answered. Build on it. Do not repeat a known finding: "
+    "add only what is new. Concluding that nothing new was found, or that the "
+    "known findings already settle the matter, is a valid result: then return "
+    "no findings and say so in the summary. If a source you retrieved shows a "
+    "known finding is wrong, outdated or wrongly attributed, list it in "
+    "revisions (finding_id, status superseded or disputed, reason, source_url)."
+)
+_KNOWN_MARK = "'known' is what Applied Commons already holds"
+_KNOWN = (
+    " 'known' is what Applied Commons already holds about this research's subject "
+    "(known.subject): its findings (with ids) and assessments; in known.inherited, "
+    "what holds for the records it realises, specialises, contains or depends on, each "
+    "with its path, when it applies (applies) and the sources its research read; and "
+    "the questions already answered. Inherited knowledge holds only as its applies "
+    "says. Approval, safety certification, physical validation, evidence grades and "
+    "unsourced figures are never inherited (known.withheld counts them): establish "
+    "those for this subject from sources. Build on it. Do not repeat a known finding: "
     "add only what is new. Concluding that nothing new was found, or that the "
     "known findings already settle the matter, is a valid result: then return "
     "no findings and say so in the summary. If a source you retrieved shows a "
@@ -1142,7 +1164,9 @@ def with_knowledge(job_type: str, payload: dict, known: dict) -> dict:
     payload = dict(payload)
     payload["known"] = known
     text = payload.get("instructions") or ""
-    if "'known' is what Applied Commons already holds" not in text:
+    if _KNOWN_BEFORE in text:
+        payload["instructions"] = text.replace(_KNOWN_BEFORE, _KNOWN)
+    elif _KNOWN_MARK not in text:
         payload["instructions"] = text + KNOWN_INSTRUCTIONS[job_type]
         fmt = payload.get("output_format") or ""
         if fmt.endswith("}"):

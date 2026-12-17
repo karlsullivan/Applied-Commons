@@ -20,9 +20,9 @@ q() { docker exec -i "$PG" psql -q -At -U "$U" -d "$DB" -c "$1"; }
 
 echo "== Record kinds (section 1)"
 q "SELECT kind || ' ' || status || ' ' || count(*) FROM implementations GROUP BY kind, status ORDER BY 1"
-is "designs without a technology, or technologies with one" \
-   "$(q "SELECT count(*) FROM implementations WHERE (kind = 'design') <> (technology_id IS NOT NULL)")" 0
-is "designs realising something other than a technology" \
+is "designs or references without a technology, or technologies with one" \
+   "$(q "SELECT count(*) FROM implementations WHERE (kind = 'technology') <> (technology_id IS NULL)")" 0
+is "designs or references naming something other than a technology" \
    "$(q "SELECT count(*) FROM implementations d JOIN implementations t ON t.id = d.technology_id WHERE t.kind <> 'technology'")" 0
 
 echo "== Specialisation and relations (section 2)"

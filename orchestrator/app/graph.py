@@ -68,8 +68,12 @@ RELEVANCE = ("required", "supporting")
 #: 'feedback' is a production or exchange loop (timber feeds the workshop
 #: that converts it): never a prerequisite, so it may close a cycle.
 DEPENDENCY_KINDS = ("requires", "benefits-from", "feedback")
-#: What an implementation is (migration 035): stated, never inferred.
-KINDS = ("technology", "design")
+#: What an implementation is (migrations 035, 036): stated, never inferred. A
+#: reference is a publication or design tool about a technology: it names
+#: its technology as a design does, and is never built.
+KINDS = ("technology", "design", "reference")
+#: The kinds that name the technology they realise or are about.
+REALISING = ("design", "reference")
 #: Typed relations between technologies (technology_relations).
 RELATION_KINDS = ("composed-of", "enabled-by", "alternative-to", "manufactured-with",
                   "maintained-with")
@@ -814,10 +818,12 @@ class ImplementationIn(_Clipped):
     role: str = "candidate_implementation"
     project_id: int | None = None
     module: str | None = None
-    #: 'technology' or 'design' (migration 035). A record that names a
-    #: technology is a design; any other new record states its kind.
+    #: 'technology', 'design' or 'reference' (migrations 035, 036). A record
+    #: that names a technology is a design unless it says it is a reference;
+    #: any other new record states its kind.
     kind: str | None = None
-    #: The technology a design realises: a live technology's code.
+    #: The technology a design realises or a reference is about: a live
+    #: technology's code.
     technology: str | None = None
     #: The technology a technology specialises (migration 035).
     parent: str | None = None
@@ -1189,19 +1195,19 @@ def _kind_and_parents(up: _Update, i: ImplementationIn, existing: dict | None
         return existing["kind"], None, None, None
     kind = i.kind or ("design" if i.technology else None) or (existing or {}).get("kind")
     if kind is None:
-        return (*none, "state its kind: 'technology', or 'design' with the technology "
-                       "it realises")
+        return (*none, "state its kind: 'technology', or 'design' or 'reference' with "
+                       "the technology it realises or is about")
     if kind == "technology" and i.technology:
         return (*none, "a technology realises no technology; a specialised technology "
                        "names the one it specialises in 'parent'")
-    if kind == "design" and i.parent:
-        return (*none, "a design specialises nothing; it names its technology")
+    if kind in REALISING and i.parent:
+        return (*none, f"a {kind} specialises nothing; it names its technology")
     technology = parent = None
-    if kind == "design":
+    if kind in REALISING:
         technology = up.lookup("implementations", "code", i.technology) if i.technology else None
         if (technology is None or technology["kind"] != "technology"
                 or technology["status"] == "rejected" or i.technology == i.code):
-            return (*none, f"a design needs the live technology it realises; "
+            return (*none, f"a {kind} needs the live technology it realises or is about; "
                            f"{i.technology!r} is missing, rejected or not a technology")
     if i.parent:
         parent = up.lookup("implementations", "code", i.parent)
@@ -1209,7 +1215,7 @@ def _kind_and_parents(up: _Update, i: ImplementationIn, existing: dict | None
             return (*none, f"parent {i.parent!r} is not a live technology")
         if existing is not None and _ancestor(up.cur, parent["id"], existing["id"]):
             return (*none, f"parent {i.parent!r} would close a cycle of specialisation")
-    if existing is not None and existing["kind"] == "technology" and kind == "design":
+    if existing is not None and existing["kind"] == "technology" and kind in REALISING:
         up.cur.execute("SELECT 1 FROM implementations WHERE technology_id = %s OR parent_id = %s",
                        (existing["id"], existing["id"]))
         if up.cur.fetchone():
@@ -1964,7 +1970,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
         "implementations": [{**_implementation(i, supported),
                              "capability": cap_code[i["capability_id"]],
                              "primary_capability": (i["technology_capability"]
-                                                    if i["kind"] == "design"
+                                                    if i["kind"] in REALISING
                                                     else cap_code[i["capability_id"]])}
                             for i in impls],
         "relations": relations,
@@ -2115,13 +2121,17 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
     subject = ""
     if kind == "implementation":
         keys |= {s for s in (v.get("source_id") for v in row["validation"].values()) if s}
-        if row.get("kind") == "design":
+        if row.get("kind") in REALISING:
             cur.execute("SELECT name FROM implementations WHERE id = %s", (row["technology_id"],))
             technology = cur.fetchone()
-            subject = (f"This record is one design of the technology "
-                       f"{technology['name'] if technology else 'it names'}: supported_maturity is "
-                       "the evidence for this design only; missing evidence for it says nothing "
-                       "about the technology. ")
+            name = technology["name"] if technology else "it names"
+            subject = (f"This record is one design of the technology {name}: supported_maturity "
+                       "is the evidence for this design only; missing evidence for it says "
+                       "nothing about the technology. " if row["kind"] == "design" else
+                       f"This record is a reference about the technology {name}: a publication "
+                       "or design tool, not a design. Check that it says what the record "
+                       "claims and that its method is sound; supported_maturity is how "
+                       "established the reference is in use. ")
         else:
             subject = ("This record is a technology, not one product or design: "
                        "supported_maturity is how established the technology is in general, "
