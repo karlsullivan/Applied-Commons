@@ -1,0 +1,640 @@
+{
+  "calculations": {
+    "governing_utilisation": 0.843,
+    "library": {
+      "name": "accalc",
+      "path": "engineering/calculations/accalc",
+      "version": "1"
+    },
+    "setout_pass": true,
+    "stability_basis": "EQU with 4 ground anchors; anchor tension 5.3 kN (design), proof load 6.7 kN",
+    "stability_pass": true,
+    "strength_and_stiffness_pass": true,
+    "welfare_rules_pass": true
+  },
+  "cost": {
+    "complete": false,
+    "currency": "EUR",
+    "known_total_eur": 1418.52,
+    "price_date": "2026-12-12",
+    "region": "Estonia, retail",
+    "unknown_items": [
+      "SHEET",
+      "MESH13",
+      "STRAP40",
+      "FLAT60x8",
+      "H5x45",
+      "S6x160",
+      "CS5x40",
+      "RS48x35",
+      "B10x200",
+      "B12x130",
+      "SHACKLE",
+      "ANCHOR",
+      "RATCHET",
+      "HINGE",
+      "HASP",
+      "NESTPAD",
+      "FILLER",
+      "STAPLE",
+      "PEG",
+      "CORD",
+      "PAINT"
+    ]
+  },
+  "deliverables": {
+    "assembly_views": [
+      "construction/figures/step-1.svg",
+      "construction/figures/step-2.svg",
+      "construction/figures/step-3.svg",
+      "construction/figures/step-4.svg",
+      "construction/figures/step-5.svg",
+      "construction/figures/step-6.svg",
+      "construction/figures/step-7.svg",
+      "construction/figures/step-8.svg"
+    ],
+    "bom": "materials/bom.csv",
+    "cad": [
+      "design/cad/chicken-house.scad",
+      "design/cad/chicken-house.stl",
+      "design/cad/plywood-parts.dxf",
+      "design/cad/chicken-house.step"
+    ],
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md",
+      "engineering/calculations/accalc"
+    ],
+    "changelog": "CHANGELOG.md",
+    "commissioning": [
+      "commissioning/acceptance-tests.md",
+      "commissioning/test-record.csv"
+    ],
+    "competencies": "construction/instructions.md",
+    "costs": [
+      "materials/bom.csv",
+      "materials/prices.csv"
+    ],
+    "cut_list": "materials/cut-list.csv",
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/CH-001-general-arrangement.svg",
+      "design/drawings/CH-002-parts.svg",
+      "design/drawings/CH-003-frames-walls-roof.svg",
+      "design/drawings/CH-004-nests-perches-doors.svg",
+      "design/drawings/CH-005-joints-anchoring.svg",
+      "design/drawings/CH-006-cutting-plans.svg"
+    ],
+    "economics": "economics/productive-economics.md",
+    "instructions": "construction/instructions.md",
+    "licence": "LICENSE.md",
+    "maintenance": "operation/maintenance.md",
+    "nameplate": "design/drawings/nameplate.svg",
+    "offline": "pack.html",
+    "okh": "okh.yml",
+    "operation": "operation/operating-guide.md",
+    "printable_pdf": {
+      "missing": "no printable PDF yet: it is printed from pack.html at release"
+    },
+    "procurement": "materials/procurement.md",
+    "quality_control": "construction/instructions.md",
+    "review": "engineering/review.md",
+    "risk_assessment": "engineering/risk-assessment.md",
+    "schematics": {
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
+    },
+    "stock_plan": "materials/stock-plan.csv",
+    "tooling": "materials/tools.csv",
+    "validation": [
+      "commissioning/test-record.csv",
+      "evidence/README.md"
+    ]
+  },
+  "dependencies": [
+    "structural screws HBS 5 x 45 with an ETA (Rotho Blaas, ETA-11/0030, or equal) for the nest units"
+  ],
+  "files": [
+    {
+      "bytes": 1053,
+      "licence": "CC-BY-SA-4.0",
+      "path": "ATTRIBUTION.md",
+      "role": "source",
+      "sha256": "9aff89f5ea6000066adc2bcee4a909c52caddfb503d09caf11d899e4cb6ba5c6"
+    },
+    {
+      "bytes": 2690,
+      "licence": "CC-BY-SA-4.0",
+      "path": "CHANGELOG.md",
+      "role": "source",
+      "sha256": "bc513ab4084da1586187bd67d40e71b49d513b8a3af5c20dd551ce8c3b74bc7d"
+    },
+    {
+      "bytes": 870,
+      "licence": "CC-BY-SA-4.0",
+      "path": "LICENSE.md",
+      "role": "source",
+      "sha256": "0636f7266138dccccddd30d7d49aaad640613d773ac63c971ce1661f2761f763"
+    },
+    {
+      "bytes": 4170,
+      "licence": "CC-BY-SA-4.0",
+      "path": "README.md",
+      "role": "derived",
+      "sha256": "a0cda7a858856fd11dbad9631ee460736383a42cd86bd1dec80d1d797d6ecb8f"
+    },
+    {
+      "bytes": 1452,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/acceptance-tests.md",
+      "role": "derived",
+      "sha256": "10875f83945f80b51a96dfab524713f7b9cb8f784a416297d049c7b640427333"
+    },
+    {
+      "bytes": 502,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/test-record.csv",
+      "role": "derived",
+      "sha256": "ad033aca6bc73730ae6acc99727b14c77bcd7bc5c6837653587b98429401ba4a"
+    },
+    {
+      "bytes": 4032,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-1.svg",
+      "role": "derived",
+      "sha256": "b89b7d4b31951bffc6574c4e434349b1a60c73d27fad170d73ba1f1dc5ecdbdc"
+    },
+    {
+      "bytes": 5696,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-2.svg",
+      "role": "derived",
+      "sha256": "5507ff484bd776c35ae9c921f7e407d09f1031ffeca72069e7dfbb67b79e3569"
+    },
+    {
+      "bytes": 13211,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-3.svg",
+      "role": "derived",
+      "sha256": "67e8a2ca0b2d337ecb673e4aa7c8ac6bfc912bef5c3380254faa8a6eeafc4c0d"
+    },
+    {
+      "bytes": 15668,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-4.svg",
+      "role": "derived",
+      "sha256": "3fab569029e765eda853598445134acf29d32e6581fb8738eaca6394b7f0251f"
+    },
+    {
+      "bytes": 23605,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-5.svg",
+      "role": "derived",
+      "sha256": "d9d81cb354745a91b7c43e9c63358b11e17c91b00b18647ac3068eeb1be5b912"
+    },
+    {
+      "bytes": 27636,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-6.svg",
+      "role": "derived",
+      "sha256": "2760fe9c7c2c664f6f585673c6bee65e82ff4bb61b4c9004690edb18ddffa100"
+    },
+    {
+      "bytes": 46944,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-7.svg",
+      "role": "derived",
+      "sha256": "51d8c55d4debd3589547a7885761b83790619aa06239c4b54cf4de14c4c0161a"
+    },
+    {
+      "bytes": 48480,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-8.svg",
+      "role": "derived",
+      "sha256": "0cd38b97f993bd14d6e76c2026a4ce0c6700201b82bd49ac434e34bee3f5181d"
+    },
+    {
+      "bytes": 11042,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/instructions.md",
+      "role": "derived",
+      "sha256": "f0db975433f4adc6e8a109a3ac65af1a52b0dcceeb2f9859f094502fa3692da0"
+    },
+    {
+      "bytes": 9046,
+      "licence": "CC-BY-SA-4.0",
+      "path": "design-basis.md",
+      "role": "derived",
+      "sha256": "26d07e95cbca992f33443e8b80f9881628d9f8a4d0cc3f5bef8f7646dba2f6de"
+    },
+    {
+      "bytes": 17726,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/chicken-house.scad",
+      "role": "derived",
+      "sha256": "011d644e4d29e77af6c7a792e27813ec37d4a30061cc02a92ccb95a4f8797d99"
+    },
+    {
+      "bytes": 944262,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/chicken-house.step",
+      "role": "derived",
+      "sha256": "f4b87a7c3d697d2b6bcdb860416cff54f1de3af29c7d3cbc97c4e6a13c085474"
+    },
+    {
+      "bytes": 279973,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/chicken-house.stl",
+      "role": "derived",
+      "sha256": "86f3945d7c36959f204e617a24d10a557d2ddef17d0ca235488453838632b6b2"
+    },
+    {
+      "bytes": 11386,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/plywood-parts.dxf",
+      "role": "derived",
+      "sha256": "d13ebe697f573644a8909f150d3061300f8d6ec553085b83fe15af41dbd243d2"
+    },
+    {
+      "bytes": 92986,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/CH-001-general-arrangement.svg",
+      "role": "derived",
+      "sha256": "ddf7cf964537c90e15a6b034f10d9204a31bb0081c1b4cd5f90e1aacfc3efcb5"
+    },
+    {
+      "bytes": 45448,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/CH-002-parts.svg",
+      "role": "derived",
+      "sha256": "2121f9cee37149f12cf263813e7590c88ffbd2ce462302d0ddbd3dd9d2522f80"
+    },
+    {
+      "bytes": 20659,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/CH-003-frames-walls-roof.svg",
+      "role": "derived",
+      "sha256": "ca20eda4af98657034adcd7b0a3340b8a0013e52a8aa3f1bbe4ac784ce05988e"
+    },
+    {
+      "bytes": 11059,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/CH-004-nests-perches-doors.svg",
+      "role": "derived",
+      "sha256": "8e699e66a730f06d3151c0e42f3507964e6aebbabffcd181f5fbe8dde4fe361c"
+    },
+    {
+      "bytes": 12547,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/CH-005-joints-anchoring.svg",
+      "role": "derived",
+      "sha256": "836498a5082368d43c6c3c772275c15c9add03d6e1e7808780cd18272c1338ff"
+    },
+    {
+      "bytes": 28521,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/CH-006-cutting-plans.svg",
+      "role": "derived",
+      "sha256": "c330b2920bdefccda5ce64eb33a4dcd343e358459b3ace9caefa31d329b8e109"
+    },
+    {
+      "bytes": 11400,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/nameplate.svg",
+      "role": "derived",
+      "sha256": "d0be12565cc14a38403a1bbf356388c045fe6a64190bd94fbc73b3524666d7d8"
+    },
+    {
+      "bytes": 2758,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/parameters.json",
+      "role": "source",
+      "sha256": "c7371ecb0020d06a5259c311df0076d96029881fe15aa9823cb17c71fa39ee5a"
+    },
+    {
+      "bytes": 841,
+      "licence": "CC-BY-SA-4.0",
+      "path": "economics/productive-economics.md",
+      "role": "source",
+      "sha256": "2e1a9658bf025109e75157f3f0c5df93e714a76eeb41c7a00a688f92f7ce39e2"
+    },
+    {
+      "bytes": 312,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/__init__.py",
+      "role": "vendored",
+      "sha256": "eb04e113bb1db227bccccb9f0d786b72e5c87300533074b75f7806a39ccb9cb9"
+    },
+    {
+      "bytes": 10108,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/fasteners.py",
+      "role": "vendored",
+      "sha256": "eac191d03abb0d272217e64ab389f693c041456776fdcd483ec7a68fd1fa4a3d"
+    },
+    {
+      "bytes": 1398,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/method.py",
+      "role": "vendored",
+      "sha256": "5594e1c9a56030de81ba6c2f3d8c8350b8a20215112eb3c38f56fbb9cbe2ce04"
+    },
+    {
+      "bytes": 904,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/report.py",
+      "role": "vendored",
+      "sha256": "9a8b135c588bc5db083fbc2d9c52c4a0f567778feba800265856f161eb459f06"
+    },
+    {
+      "bytes": 1307,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/statics.py",
+      "role": "vendored",
+      "sha256": "88410812b53bb671b5e85210c1cfd04c454cbce149d7dc4a15662df8c410ac4c"
+    },
+    {
+      "bytes": 6286,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/timber.py",
+      "role": "vendored",
+      "sha256": "fb11a8ba0c7917d5f0cca89f4d59191c9ebcc3f67a8c0dad115f61e3556c39c8"
+    },
+    {
+      "bytes": 4007,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/wind.py",
+      "role": "vendored",
+      "sha256": "7f3b079bb4277df711a143d2026363ad2a45d9e8196669436b50b09d67b0032f"
+    },
+    {
+      "bytes": 33922,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/calc.py",
+      "role": "source",
+      "sha256": "4f4566cb965a59abe8996a55964615c0498435e63f2cbc83e3b839605ec2d136"
+    },
+    {
+      "bytes": 30987,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.json",
+      "role": "derived",
+      "sha256": "ef58422a60b8c100f4aaa3d4336b42af85c6caef542587802e5ff9418ac46577"
+    },
+    {
+      "bytes": 18742,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.md",
+      "role": "derived",
+      "sha256": "47da64944d34201349c8591be2794ffb7824c90025bd8f180db96feeb9eb79c9"
+    },
+    {
+      "bytes": 4215,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/review.md",
+      "role": "source",
+      "sha256": "c271b22e16b57802b71777373e664a5523a69dca4ea6a735f848f3f23bed355c"
+    },
+    {
+      "bytes": 1948,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/risk-assessment.md",
+      "role": "source",
+      "sha256": "ba6fa6deb298cef6bae8edc9bf730627a4d19e4436e442ceae138bd3ba20b1ab"
+    },
+    {
+      "bytes": 420,
+      "licence": "CC-BY-SA-4.0",
+      "path": "evidence/README.md",
+      "role": "source",
+      "sha256": "286b4186ca8c181fd3a75469d9b7a0e2dbd7818406319088d331f0bc20abe7c3"
+    },
+    {
+      "bytes": 6533,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/bom.csv",
+      "role": "derived",
+      "sha256": "eb978e545306b4b1d1ea2052cc0c875d7e9fec3cb163e6437d07296120089a7d"
+    },
+    {
+      "bytes": 3787,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/cut-list.csv",
+      "role": "derived",
+      "sha256": "5a19d0e5640604895ebc37254ba0eae732bc8e85eeb084861cd1f6a079ebba4a"
+    },
+    {
+      "bytes": 4928,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/prices.csv",
+      "role": "source",
+      "sha256": "10b4c61845fd9fdefed960a5aba9d4dd5cc4d87aab3987737d3b4382258371e9"
+    },
+    {
+      "bytes": 2169,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/procurement.md",
+      "role": "source",
+      "sha256": "ae798707de04dc3da39414bedb1b5c4dabf1487b6bb03343a052dc1638aa051b"
+    },
+    {
+      "bytes": 2632,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/stock-plan.csv",
+      "role": "derived",
+      "sha256": "2bbcf1ff7d54536626c40b2282e21802f926240c5c307b792e7549f85c2a35ec"
+    },
+    {
+      "bytes": 1224,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/tools.csv",
+      "role": "source",
+      "sha256": "e494c4125d16aad0b94db920d33dd54695bbe2b912ff1de5066b44aa0ea4a215"
+    },
+    {
+      "bytes": 1534,
+      "licence": "CC-BY-SA-4.0",
+      "path": "okh.yml",
+      "role": "derived",
+      "sha256": "9e7021bda3b2eb313a274129bbd6d12c21d935a2fe1b5ba6520b5537c5929f4c"
+    },
+    {
+      "bytes": 790,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/maintenance.md",
+      "role": "source",
+      "sha256": "cdbf311ae2b19f32d05ff0372ab220cc2d4fdd070f858a91fc0db91fb826d017"
+    },
+    {
+      "bytes": 2097,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/operating-guide.md",
+      "role": "derived",
+      "sha256": "cd07e8013276e8450badd602324bf4b89c719670137ae7e335654fd701084e17"
+    },
+    {
+      "bytes": 514753,
+      "licence": "CC-BY-SA-4.0",
+      "path": "pack.html",
+      "role": "derived",
+      "sha256": "4bad61405c55dd345b4db2f1d7279b955c977fa14b67e4ae77831efb428494ec"
+    },
+    {
+      "bytes": 752,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/selection.md",
+      "role": "source",
+      "sha256": "e0b607f0d7b93392f34aae62500136b68b76a29a7928b67dd422b74d59930f7d"
+    },
+    {
+      "bytes": 2749,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/sources.md",
+      "role": "source",
+      "sha256": "109c9538ada22c26fc819536f61ff112a6be0f2dabb5b25445cee84ffad29748"
+    },
+    {
+      "bytes": 120989,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/build.py",
+      "role": "source",
+      "sha256": "8d592b82dbbe40b66fa6ec247ff51c1cb3075e18ba1a210bd473707cbcd00ef4"
+    },
+    {
+      "bytes": 20885,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/check.py",
+      "role": "source",
+      "sha256": "6917ade9929dc23a348aa28260041f73cf771774fe60bf67ec056967b8ec5c76"
+    },
+    {
+      "bytes": 13232,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/packdocs.py",
+      "role": "source",
+      "sha256": "ae14b94deaac16d7c7a0ed97fa11307c127e0cb04525e5cd70f17979a6abff67"
+    },
+    {
+      "bytes": 5017,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/review_request.py",
+      "role": "source",
+      "sha256": "2e44241495f6f9da83e608a0ddebca5907f7a841525bda813bb90702c84cb56f"
+    },
+    {
+      "bytes": 4095,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/README.md.in",
+      "role": "source",
+      "sha256": "9db5e92cd97bb577c2462cbca838c1840aaac38f4bcfd64b4eb38bbaf68d45d9"
+    },
+    {
+      "bytes": 1551,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/acceptance-tests.md.in",
+      "role": "source",
+      "sha256": "58c6a99e811aad8dae36056b89eed36aad989e89e06974eaf7e8e036b2cfa04b"
+    },
+    {
+      "bytes": 9196,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/design-basis.md.in",
+      "role": "source",
+      "sha256": "2bda9e15357f66dfb39afced7ca0ba110f9670cb902e2867e85500935203cf2e"
+    },
+    {
+      "bytes": 6684,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/instructions.md.in",
+      "role": "source",
+      "sha256": "c6050b00e9445de2eff6314257a2b88e6688ccea008ebae2d064cc02b51db3f4"
+    },
+    {
+      "bytes": 2245,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/operating-guide.md.in",
+      "role": "source",
+      "sha256": "9ea61c2655b3f1853d6923f942682ad85374c99d599fd658fe522bdc243acef2"
+    },
+    {
+      "bytes": 8450,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/test_pack.py",
+      "role": "source",
+      "sha256": "81b7b29db988436eafc8686e9f10ebabced8aa449c38f53ed8f254461ae4e93b"
+    }
+  ],
+  "graph": {
+    "capabilities": [
+      "CAP14"
+    ],
+    "implementation": "proposed: a mobile house for a laying flock on pasture",
+    "need": "food-eggs"
+  },
+  "id": "AC-BP-CH",
+  "library_items": [
+    "X201",
+    "X203"
+  ],
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "mass_kg": 570.5,
+  "parameters_sha256_12": "c7371ecb0020",
+  "revision": "B",
+  "safety_constraints": [
+    "anchor all four corners whenever parked; proof-load each anchor when set",
+    "tow at walking pace with nobody inside or on it",
+    "grazing-season house: winter use is a maintainer decision (design-basis.md)",
+    "AI-generated calculations; no AI certification of safety"
+  ],
+  "schema": "ac-pack-manifest/0.2",
+  "selected_source": {
+    "basis": "open-design screen G-01 (research/G-01-adopt-screen.md)",
+    "route": "invent",
+    "see": "sources/selection.md",
+    "upstream_revision": null
+  },
+  "standards": [
+    "ac-build-pack-docs"
+  ],
+  "status": {
+    "blockers": [
+      "no independent review recorded (engineering/review.md); the house is anchored against wind and houses animals, so an AI review alone does not release it",
+      "no physical test evidence (evidence/README.md)",
+      "snow and wind values to be confirmed against the Estonian national annexes (design-basis.md)",
+      "end-wall racking model (perforated shear wall, AWC SDPWS) to be accepted or replaced by a reviewer",
+      "no printable PDF yet: it is printed from pack.html at release",
+      "prices unknown for: SHEET, MESH13, STRAP40, FLAT60x8, H5x45, S6x160, CS5x40, RS48x35, B10x200, B12x130, SHACKLE, ANCHOR, RATCHET, HINGE, HASP, NESTPAD, FILLER, STAPLE, PEG, CORD, PAINT"
+    ],
+    "build_ready": false,
+    "package_maturity": {
+      "claimed_by_author": 3,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    },
+    "release": "draft"
+  },
+  "title": "Mobile chicken house: floorless, on skids, roll-away nests",
+  "variant": {
+    "batten_spacing_max": 500,
+    "door_width": 800,
+    "flock_hens": 50,
+    "frame_spacing_max": 900,
+    "height": 2292,
+    "high_eave": 2000,
+    "house_length": 4300,
+    "length": 4900,
+    "low_eave": 1500,
+    "nest_floor": 350,
+    "nest_floor_slope_deg": 8,
+    "panel_joint": 1350,
+    "perch_height": 700,
+    "quantity": 1,
+    "rafter_overhang": 300,
+    "skid_nose": 250,
+    "width": 3218
+  }
+}
