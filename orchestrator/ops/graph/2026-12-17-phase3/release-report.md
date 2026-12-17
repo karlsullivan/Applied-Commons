@@ -7,7 +7,7 @@ Controlling instruction 2026-12-15, phase 3 (sections 23 and 24). Written by Cla
 Approve the lock by deploying:
 
 - AC `apollo/lock` (lock code 6b28f04, on main 67cc5a8): no migration; 362 tests pass.
-- Apollo `apollo/phase3-site` (d71a988, on deployed 1b0cdee): 1307 tests pass.
+- Apollo `apollo/phase3-site` (3a5bef8, on deployed 1b0cdee): 1307 tests pass.
 
 The lock takes effect when ac-api is rebuilt at 6b28f04.
 
