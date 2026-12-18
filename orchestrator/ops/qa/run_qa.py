@@ -8,8 +8,8 @@ DIR gets inventory.json (D1), findings.json (D3, the non-conformance list),
 consolidation.json (D6), research.json (D7, the map research tasks), the
 inputs as read (export.json, tasks.json) and summary.txt. dispositions.json, if given, adds root cause, status and
 residual risk to findings by id; a disposition never removes a finding.
---site URL checks the published site against the records (homepage count,
-map index, each map's JSON). --baseline DIR (an earlier DIR) adds ncr.json:
+--site URL checks the published site against the records (the map index
+on the needs page, each map's JSON and page). --baseline DIR (an earlier DIR) adds ncr.json:
 every finding of that run and this one, closed where this run no longer
 reports it. Exit status 1 when any error-class finding is open.
 """
@@ -87,7 +87,7 @@ def main(argv=None) -> int:
         add(res, mapqa.check_published(res["inventory"], json.load(open(a.published))))
     if a.site:
         g = mapqa.Graph.from_export(export)
-        paths = ["index.html", "capability-maps.html"] + [f"capabilities-{m['code']}.{x}" for m in g.maps for x in ("json", "html")]
+        paths = ["needs.html"] + [f"capabilities-{m['code']}.{x}" for m in g.maps for x in ("json", "html")]
         add(res, mapqa.check_site(g, {x: page(a.site, x) for x in paths}))
     disp = json.load(open(a.dispositions)) if a.dispositions else {}
     for f in res["findings"]:

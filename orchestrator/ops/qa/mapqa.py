@@ -659,20 +659,20 @@ def _published_map(need: dict) -> dict:
 
 
 def check_site(g: Graph, pages: dict[str, str | None]) -> list[Finding]:
-    """The published site against the canonical records (section 15): the
-    homepage count, the map index, and each map's JSON. pages maps a path
-    (index.html, capability-maps.html, capabilities-<code>.json) to its
-    text, or None where the site does not serve it."""
+    """The published site against the canonical records (section 15): the map
+    index and each map's JSON and page. Since the presentation simplification
+    of 2026-12-18 the map index is the needs page, which lists each need's
+    maps at their full views. pages maps a path (needs.html,
+    capabilities-<code>.json, ...) to its text, or None where the site does
+    not serve it."""
     out = []
-    home = re.search(r"(\d+) needs mapped", pages.get("index.html") or "")
-    out += check_published(inventory(g), {"maps": int(home.group(1)) if home else -1})
-    listed = set(re.findall(r'href="capabilities-([a-z0-9-]+)\.html"', pages.get("capability-maps.html") or ""))
+    listed = set(re.findall(r'href="capabilities-([a-z0-9-]+)\.html"', pages.get("needs.html") or ""))
     codes = {m["code"] for m in g.maps}
     if listed != codes:
-        out.append(Finding("PUBINDEX", "error", "published capability-maps.html",
-                           "the map index lists every map and nothing else",
+        out.append(Finding("PUBINDEX", "error", "published needs.html",
+                           "the needs page lists every map and nothing else",
                            f"missing {sorted(codes - listed)}, extra {sorted(listed - codes)}",
-                           "rebuild the site from the export", "capability-maps.html"))
+                           "rebuild the site from the export", "needs.html"))
     for m in g.maps:
         path = f"capabilities-{m['code']}.json"
         text = pages.get(path)

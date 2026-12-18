@@ -428,9 +428,8 @@ def test_research_register_lists_map_tasks_and_what_they_resolve():
 
 def _site(export):
     """The pages a faithful build publishes for the fixture."""
-    pages = {"index.html": f"<p>{len(export['needs'])} needs mapped</p>",
-             "capability-maps.html": "".join(f'<a href="capabilities-{n["code"]}.html">x</a>'
-                                             for n in export["needs"])}
+    pages = {"needs.html": "".join(f'<a href="capabilities-{n["code"]}.html">x</a>'
+                                   for n in export["needs"])}
     for n in export["needs"]:
         m = n["map"]
         pages[f"capabilities-{n['code']}.json"] = json.dumps({
@@ -481,12 +480,11 @@ def test_published_site_must_match_the_records():
         ("PUBMAP", "differs in nodes, rules")]
 
 
-def test_published_site_missing_map_index_or_count():
+def test_published_site_missing_map_index_or_json():
     export = _export()
     g = mapqa.Graph.from_export(export)
-    pages = _site(export) | {"capabilities-t-need.json": None, "capability-maps.html": "",
-                             "index.html": "<p>2 needs mapped</p>"}
-    assert sorted(f.check for f in mapqa.check_site(g, pages)) == ["COUNT", "PUBINDEX", "PUBMISSING"]
+    pages = _site(export) | {"capabilities-t-need.json": None, "needs.html": ""}
+    assert sorted(f.check for f in mapqa.check_site(g, pages)) == ["PUBINDEX", "PUBMISSING"]
     pages["capabilities-t-need.json"] = "{"
     assert any(f.check == "PUBMAP" and "unreadable" in f.observed for f in mapqa.check_site(g, pages))
 
