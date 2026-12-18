@@ -131,14 +131,28 @@ def test_a_recorded_issue_that_is_fixed_must_be_removed():
 LIB_UNIT = "AC-BP-WB/B"
 
 
-def test_a_copied_library_must_match_the_library():
+def current_library_copy():
+    """A copy in which the pack's library is the library's current version (the comparison
+    only runs then): the library beside packs/ replaced by the pack's own copy."""
     d = copy()
+    lib = os.path.join(os.path.dirname(d), "calc", "accalc")
+    shutil.rmtree(lib)
+    shutil.copytree(path(d, "engineering/calculations/accalc", LIB_UNIT), lib)
+    return d
+
+
+def test_a_copied_library_must_match_the_library():
+    d = current_library_copy()
     assert "calculations.library" not in failing(d, LIB_UNIT)
     edit(d, "engineering/calculations/accalc/timber.py", lambda s: s.replace("0.9", "0.95", 1), LIB_UNIT)
     assert "calculations.library" in failing(d, LIB_UNIT)
-    d = copy()
+    d = current_library_copy()
     os.remove(path(d, "engineering/calculations/accalc/wind.py", LIB_UNIT))
     assert "calculations.library" in failing(d, LIB_UNIT)
+
+
+def test_a_copy_of_an_earlier_library_version_is_kept():
+    assert "calculations.library" not in failing(copy(), LIB_UNIT)
 
 
 def test_a_copied_library_must_be_the_version_the_manifest_names():

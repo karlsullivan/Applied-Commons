@@ -22,4 +22,5 @@ A method's status says what has been done to it. "Regression-tested" means it re
 
 | Version | Date | Change |
 |---|---|---|
+| 2 | 2026-12-18 | Titles, equations and executable worked examples for every method (`explained.py`); ten aquaculture and aquaponics methods (`aquaculture.py`). The version 1 methods compute as before. Packs built on version 1 keep their copies. |
 | 1 | 2026-12-17 | First issue: the methods used by AC-BP-CH A, DR A and B, PB A, SH A, ST A and B, WB A. Differences from the pack code: `kh` is 1 at depths of 150 mm or more; `wall_cpe` follows EN 1991-1-4 Table 7.1 up to h/d = 5; `screw_withdrawal` refuses screws under 6 mm and threads under 6 d unless extrapolation is allowed. |

@@ -4,4 +4,4 @@ from . import aquaculture, fasteners, report, statics, timber, wind  # noqa: F40
 from .method import FIELDS, METHODS, OutOfScope  # noqa: F401
 from . import explained  # noqa: F401,E402  (titles, equations and worked examples)
 
-VERSION = "1"
+VERSION = "2"
