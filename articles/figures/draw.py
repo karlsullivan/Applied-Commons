@@ -251,7 +251,7 @@ def section(magnetic: bool = False) -> str:
     g.label(243, y + 16, 20, 348, "Bearings in the pumped liquid", "start")
     g.label(320, y - 86, 420, 26, "Inner magnet rotor")
     g.label(401, y - 40, 470, 60, "Containment shell (static)")
-    g.label(300, y + 86, 300, 300, "Cooling and lubricating flow", "end")
+    g.label(276, y + 50, 276, 348, "Cooling and lubricating flow", "start")
     g.label(380, y + 120, 420, 322, "Outer magnet rotor, on the motor shaft")
     g.label(600, y - 72, 600, 90, "Motor")
     return g.svg()
