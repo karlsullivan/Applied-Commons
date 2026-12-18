@@ -2436,10 +2436,13 @@ def _with_entities(cur, job: dict) -> dict:
 
 def _review_subject_knowledge(cur, job: dict) -> dict | None:
     """The knowledge related to what an independent review checks: a graph
-    record, or the design an engineering pack revision is registered to."""
+    record (a capability's is that of the technologies providing it), or the
+    design an engineering pack revision is registered to."""
     payload = job.get("input") or {}
     if job["job_type"] == graph.REVIEW and payload.get("subject_type") == "implementation":
         return knowledge.of_subject(cur, implementation_id=payload.get("subject_id"))
+    if job["job_type"] == graph.REVIEW and payload.get("subject_type") == "capability":
+        return knowledge.of_subject(cur, capability_id=payload.get("subject_id"))
     if job["job_type"] == packs.REVIEW and payload.get("pack_id"):
         cur.execute("SELECT design_id FROM design_revisions WHERE pack_id = %s LIMIT 1",
                     (payload["pack_id"],))
@@ -2453,8 +2456,10 @@ def _refresh_on_claim(cur, job: dict) -> dict:
     and the waiting, rejected and superseded standards) as they are now."""
     job = _with_entities(cur, _with_libraries(cur, job))
     if job["job_type"] in research.KNOWING and (job.get("project_id") or job.get("question_id")):
+        # Research is keyed to its technical subject; the need layer queued
+        # with older jobs is dropped (presentation refinement 2026-12-18, s. 5).
         payload = research.with_knowledge(
-            job["job_type"], job["input"] or {},
+            job["job_type"], {k: v for k, v in (job["input"] or {}).items() if k != "maslow_level"},
             _knowledge(cur, job["project_id"], questions=job["job_type"] == research.REVIEW,
                        question_id=job.get("question_id")))
         cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",

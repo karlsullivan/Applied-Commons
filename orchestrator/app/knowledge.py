@@ -21,6 +21,13 @@ path to it (with each relation's evidence state and source), when it applies,
 and its own source: an assessment's cited source, or the sources read by the
 research job that stated a finding (findings do not cite per claim).
 
+A component or a dependency passes on only what describes the part
+wherever it is used: how it works, what it needs, its hazards, failure modes
+and maintenance (presentation refinement 2026-12-18, section 2: a
+relationship alone does not justify reproducing every associated finding).
+Its research findings, review conclusions, performance, costs and
+comparisons concern its own uses and stay with it, counted as withheld.
+
 Never inherited, because they are a record's standing and not knowledge:
 approval and other decisions, safety certification, physical validation and
 field tests, evidence-maturity and bootstrap grades, and licences. Nor is a
@@ -74,6 +81,12 @@ QUANTITY = re.compile(
     r"|liters?\b|gal|kg\b|g\b|g/|mg\b|mg/|µg|ug/|ppm\b|ppb\b|CFU|cfu|MPN|ha\b|hectares?\b"
     r"|tonnes?\b|t/|lbs?\b|kN|N\b|Nm\b|h\b|hours?\b|days?\b|weeks?\b|months?\b|years?\b|min\b"
     r"|USD|EUR)")
+
+
+#: Assessment attributes that describe a part wherever it is used.
+PART_TOPICS = re.compile(r"^(description|mechanism|hazard|failure_mode|maintenance|requires"
+                         r"|external_dependencies|safety|skills)", re.I)
+PART_WITHHELD = "about the part's own uses (on its own record)"
 
 
 def quantitative(value: Any) -> bool:
@@ -294,6 +307,24 @@ def _inheritable(items: dict, withheld: _Withheld) -> dict:
             "failure_modes": failure_modes, "conclusions": conclusions}
 
 
+def _as_part(items: dict, withheld: _Withheld) -> dict:
+    """What a component or dependency passes on: what describes the part."""
+    for _ in items["findings"] + items["conclusions"]:
+        withheld.add(PART_WITHHELD)
+    assessments = []
+    for a in items["assessments"]:
+        if PART_TOPICS.search(a["attribute"] or ""):
+            assessments.append(a)
+        else:
+            withheld.add(PART_WITHHELD)
+    return {"findings": [], "assessments": assessments,
+            "failure_modes": items["failure_modes"], "conclusions": []}
+
+
+def _part_path(path: list[dict]) -> bool:
+    return any(h["via"] in ONWARD + ONE_HOP for h in path)
+
+
 def _own(items: dict) -> dict:
     return {"findings": items["findings"],
             "assessments": [a for a in items["assessments"]
@@ -332,6 +363,8 @@ def of_implementation(cur, row: dict, size: int = 600) -> dict[str, Any]:
     for r in reached:
         node = r["node"]
         got = _inheritable(items[node["id"]], withheld)
+        if _part_path(r["path"]):
+            got = _as_part(got, withheld)
         inherited.append({
             "from": {"code": node["code"], "name": node["name"], "kind": node["kind"],
                      "status": node["status"], "capability": node["capability"]},

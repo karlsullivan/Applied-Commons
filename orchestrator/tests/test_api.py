@@ -4677,7 +4677,11 @@ def pump_knowledge(client):
                        "Head falls with the square of speed: 3 m at half speed from 12 m",
                        "SUPPORTED", DOE_PUMPS["key"], "p. 31"),
             assessment("centrifugal-pump", "validation.built", "Built many times", "SUPPORTED",
-                       DOE_PUMPS["key"])]})
+                       DOE_PUMPS["key"]),
+            assessment("electric-motor", "hazard.electric_shock", "Live terminals under the cover",
+                       "SUPPORTED", DOE_PUMPS["key"], "p. 40"),
+            assessment("electric-motor", "performance.efficiency_class", "Premium efficiency class",
+                       "SUPPORTED", DOE_PUMPS["key"], "p. 41")]})
     [(jid,)] = sql("INSERT INTO jobs (job_type, status, completed_at) VALUES "
                    "('literature-collection', 'completed', NOW()) RETURNING id")
     sql("INSERT INTO evidence (source_uri, title, metadata) VALUES (%s, %s, %s)",
@@ -4717,7 +4721,12 @@ def test_knowledge_is_inherited_along_the_graph_with_its_provenance(client):
     motor = got["electric-motor"]
     assert motor["path_text"].endswith("-specialises-> centrifugal-pump -enabled-by-> electric-motor")
     assert "depends on to work" in motor["applies"]
-    assert [f["id"] for f in motor["findings"]] == [ids["motor"]]
+    # A part passes on what describes it wherever it is used (presentation
+    # refinement 2026-12-18, section 2): its hazard, not its findings or its
+    # performance, which concern its own uses.
+    assert motor["findings"] == [] and ids["motor"]
+    assert [a["attribute"] for a in motor["assessments"]] == ["hazard.electric_shock"]
+    assert got["magnetic-coupling"]["findings"] == []
     assert "general to every Centrifugal pump" in got["centrifugal-pump"]["applies"]
     # An unsourced relation is followed and says so.
     assert "is not sourced" in got["sand-casting"]["applies"]
@@ -4735,6 +4744,8 @@ def test_knowledge_is_inherited_along_the_graph_with_its_provenance(client):
     assert attrs["hazard.rotating_shaft"]["locator"] == "p. 22"
     assert k["withheld"]["figure without a cited source"] == 2
     assert k["withheld"]["standing (approval, certification, validation, grade, licence)"] == 2
+    # the motor's finding and performance, the coupling's and the casting's findings
+    assert k["withheld"]["about the part's own uses (on its own record)"] == 4
     # Approval does not pass either: the design stays a candidate.
     assert approve(client, "implementations",
                    graph_id("implementations", "centrifugal-pump")).status_code == 200
@@ -4918,6 +4929,45 @@ def test_reviews_get_the_related_knowledge_as_context(client):
     assert "findings" not in rk  # its own claims are what it reviews
     assert {i["from"] for i in rk["inherited"]} >= {"centrifugal-pump", "electric-motor"}
     assert again["input"]["instructions"].count("context, not evidence") == 1
+    # A capability's review knows what the technologies providing it hold.
+    cid = graph_id("capabilities", "pumping")
+    [(cj,)] = sql("INSERT INTO jobs (job_type, status, input) VALUES ('graph-review', 'queued', "
+                  "%s) RETURNING id", json.dumps({"subject_type": "capability", "subject_id": cid,
+                                                  "instructions": "Review."}))
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        [row] = cur.execute("SELECT * FROM jobs WHERE id = %s", (cj,)).fetchall()
+        cap_job = main._refresh_on_claim(cur, row)
+        conn.commit()
+    ck = cap_job["input"]["related_knowledge"]
+    assert ck["subject"]["code"] == "pumping"
+    assert "centrifugal-pump" in {i["from"] for i in ck["inherited"]}
+    assert all(i["path"].startswith("pumping -realised-by-> ") for i in ck["inherited"])
+
+
+def test_research_jobs_queued_with_a_need_layer_lose_it_when_claimed(client):
+    import main
+    from psycopg.rows import dict_row
+
+    pump_knowledge(client)
+    sid = graph_id("implementations", "mag-pump-design")
+    r = client.post("/questions", json={"question": "How is the skid primed?",
+                                        "subject_implementation": "mag-pump-design"})
+    [(jid,)] = sql("INSERT INTO jobs (job_type, status, question_id, input) VALUES "
+                   "('literature-collection', 'queued', %s, %s) RETURNING id", r.json()["id"],
+                   json.dumps({"question": "How is the skid primed?", "maslow_level": 1,
+                               "instructions": "Collect."}))
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        [row] = cur.execute("SELECT * FROM jobs WHERE id = %s", (jid,)).fetchall()
+        job = main._refresh_on_claim(cur, row)
+        conn.commit()
+    assert "maslow_level" not in job["input"]
+    known = job["input"]["known"]
+    assert known["subject"]["code"] == "mag-pump-design" and sid
+    # Parent knowledge in full; a part's hazard but not its findings.
+    inherited = {i["from"]: i for i in known["inherited"]}
+    assert inherited["centrifugal-pump"]["findings"]
+    assert inherited["electric-motor"]["findings"] == []
+    assert [a["attribute"] for a in inherited["electric-motor"]["assessments"]] == ["hazard.electric_shock"]
 
 
 def test_what_counts_as_a_figure_or_a_standing():
