@@ -1,6 +1,6 @@
 # Review record
 
-**Status: this revision has not been reviewed.** Revision A had two independent reviews (jobs 1482 and 1729, both revise); what this revision does for each finding is below. It must not be released as build-ready until the record below is complete.
+**Status: this revision was independently reviewed: pack review 12 (job 1942) recommends approve.** Release as build-ready is the maintainer's decision; the physical acceptance tests are not yet recorded.
 
 ## Required before release
 
@@ -72,3 +72,27 @@ Response (revision B, CHANGELOG):
 | Priced timber is ungraded; ehituskaup24.ee lists treated C24 | minor | procurement.md states that the buyer must source graded timber and that the cost total covers ungraded timber only; the ehituskaup24.ee listing is recorded as unconfirmed. No graded source was confirmed. |
 | Timber VAT not stated, screws incl. 24% | minor | The timber page and sales terms were re-read on 2026-12-17: neither states VAT. prices.csv and procurement.md say so and give the difference (about 31 EUR). |
 | tools/build.py and tools/check.py not in the review request | note | tools/review_request.py now sends tools/check.py and the copied calculation library. tools/build.py (91,000 characters) would take the request past its 160,000-character limit; it is in the pack. |
+
+### Review 3: AC pack-review job 1942 (2026-12-17)
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | ac-research worker (pack-review job 1942), AI; not the generating run |
+| Scope | 13 checks run. Not checked: The 28 manifest files absent from the review input (tools/build.py, accalc/method.py, accalc/report.py, accalc/wind.py, the SVG drawings, pack.html, the STL and other binary/derived files). I verified their effects indirectly through the bundled accalc library, the geometry reconstruction, and the 25/25 deterministic check report, but could not read them directly.; The Estonian national annex to EN 1995-1-1 (gamma_M and k_cr), which the pack states it has not read; covered by the stricter national-annex sensitivity run rather than verified against the annex itself.; Physical buildability, actual tray dimensions, actual timber grade stamp and the treated-timber supplier listing: these are field/commercial facts outside the review input, which sources.md and procurement.md flag as buyer-verified. |
+| Revision and manifest sha256 | B, this revision; 0393594b6af7d7cea7f5299ed02b3436b187f8f5682b0b3b67f6e048fab4114c |
+| Date | 2026-12-17 |
+| Findings and exceptions | 5 findings, below |
+| Blockers | none |
+| Recommendation (approve, revise, reject) | approve |
+
+Summary: The engineering is sound and independently verified. All 30 calculations reproduce with reconstructed geometry; the screw set-out, material values and Eurocode clauses match the cited standards; the twin-leg corner joint (JOINT-VERT, 4 screws into the side leg + 1 into the end leg, 397.6 N/screw on a 488.7 N capacity) is modelled as drawn; the braced side and end frames are buildable with the brace marked from the assembled frame; the duty (100 kg/m2 wet trays, 100 kg point) and the empty-bench push limits (145 N across, 363 N along, = tipping force / 1.5) are consistent; the BOM/cut-list/stock-plan/instructions agree; the cost and status claims are honest; and no dimension requires guessing. All prior review findings are resolved. The only limitations are review-input scope (28 derived/binary files excluded by design) and the unstated Estonian national annex, which the pack already covers with a stricter sensitivity run. No blocker or major issue.
+
+| Area | Severity | Finding |
+|---|---|---|
+| completeness | note | The review input (ac-input-1942.json) contains 31 of the 57 manifest files. Absent are tools/build.py (91k chars, exceeds the 160k review-input limit per review.md line 74), the accalc library modules method.py/report.py/wind.py, the SVG drawings, pack.html and the STL. calc.py therefore cannot run standalone from the review input without stubs. |
+| sources | note | Tray outer sizes (375x230, 230x170, 530x310, 600x400 mm) are taken from retail listings, which sources.md classifies as 'search extracts' (guidance/retail pages that refused automated fetching), not verified datasheets. The tray-fit counts (14/30/6/4) and the 26.8 mm slat gap depend on these. |
+| safety | note | The likelihood/severity ratings are explicitly a drafting judgement that the pack asks the independent reviewer to check, not a measured or standardised rating. |
+| calculations | note | gamma_M and k_cr are nationally determined (EN 1995-1-1 2.4.1 and 6.1.7(2)); the Estonian national annex has not been read, so the main run uses the recommended values (gamma_M 1.3, k_cr 0.67). |
+| economics | note | The priced timber line is ungraded spruce that does not meet the pack's C18-or-better specification, and two lines (end-grain preservative, paving slabs) have unknown prices. The 190.14 EUR total covers the priced lines only. |
+
+Recorded 2026-12-18 from AC pack review 12; the full findings, with suggestions and sources, are in the AC database (pack_reviews). The maintainer accepts or rejects the review and grants package maturity.
