@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Every method carries its record, has a worked example, and METHODS.md is current."""
 import inspect
+import math
 import os
 import subprocess
 import sys
@@ -26,6 +27,17 @@ def test_every_method_has_a_worked_example():
     src = open(os.path.join(HERE, "test_worked_examples.py"), encoding="utf-8").read()
     missing = [n for n in accalc.METHODS if ".%s(" % n.split(".")[1] not in src]
     assert not missing, "no worked example for %s" % missing
+
+
+def test_every_method_has_a_title_equations_and_a_worked_example_that_runs():
+    for name, fn in accalc.METHODS.items():
+        m = fn.method
+        assert m.get("title") and m.get("equations"), name
+        x = m["example"]
+        out = fn(**x["call"])
+        if x.get("key") is not None:
+            out = out[x["key"]]
+        assert math.isclose(out, x["result"], rel_tol=2e-4), "%s returns %r, example says %r" % (name, out, x["result"])
 
 
 def test_methods_md_is_current():
