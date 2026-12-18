@@ -143,11 +143,17 @@ def apply_ops(need, ops, problems):
             if not _has(m, old):
                 problems.append(f"{key}: swap {old}: no node")
             if _has(m, new):
+                # The kept node also covers what the dropped one covered.
+                gone = [n for n in m["nodes"] if n["capability"] == old]
                 m["nodes"] = [n for n in m["nodes"] if n["capability"] != old]
-                if note:
-                    for n in m["nodes"]:
-                        if n["capability"] == new:
+                for n in m["nodes"]:
+                    if n["capability"] == new:
+                        if note:
                             n["note"] = note
+                        covers = n.setdefault("covers", {})
+                        for g in gone:
+                            for s, members in (g.get("covers") or {}).items():
+                                covers[s] = covers.get(s, []) + [x for x in members if x not in covers.get(s, [])]
             else:
                 for n in m["nodes"]:
                     if n["capability"] == old:

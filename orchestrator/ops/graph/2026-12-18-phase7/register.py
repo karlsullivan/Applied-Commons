@@ -154,6 +154,21 @@ def plan(g, counts):
         a, b = d["capability"], d["requires"]
         if a not in retiring and b not in retiring:
             after_set.add((a, b, d["kind"]))
+    def pair(x, y):
+        return any((x, y, k) in after_set for k in ("requires", "benefits-from", "feedback"))
+
+    def reaches(start, goal):
+        """A path of hard dependencies from start to goal (the API refuses a cycle)."""
+        seen, todo = set(), [start]
+        while todo:
+            x = todo.pop()
+            if x == goal:
+                return True
+            if x not in seen:
+                seen.add(x)
+                todo += [b for a, b, k in after_set if a == x and k == "requires"]
+        return False
+
     for d in g["dependencies"]:
         a, b = d["capability"], d["requires"]
         if a not in retiring and b not in retiring:
@@ -166,8 +181,10 @@ def plan(g, counts):
             why = f"{gone} became {D[gone]['where']}"
         elif na == nb:
             why = "would point at itself"
-        elif (na, nb, d["kind"]) in after_set:
+        elif pair(na, nb):
             why = "duplicates an existing edge"
+        elif d["kind"] == "requires" and reaches(nb, na):
+            why = f"would close a cycle of hard dependencies ({nb} already requires {na})"
         deps_reject.append({"id": d.get("id"), "edge": (a, b, d["kind"]), "why": why or f"moved to "
                             f"{na} -> {nb}"})
         if why is None:
@@ -180,8 +197,10 @@ def plan(g, counts):
     for a, b, kind, cond in dc.NEW_DEPS:
         if a not in active or b not in active:
             problems.append(f"new dependency {a} -> {b}: inactive end")
-        if (a, b, kind) in after_set:
+        if pair(a, b):
             problems.append(f"new dependency {a} -> {b} exists")
+        if kind == "requires" and reaches(b, a):
+            problems.append(f"new dependency {a} -> {b} closes a cycle")
         after_set.add((a, b, kind))
         deps_new.append({"capability": a, "requires": b, "kind": kind, "condition": cond,
                          "note": f"closeout phase 7 ({dc.DAY})", "state": "INFERRED", "source": None,
@@ -205,14 +224,20 @@ def plan(g, counts):
     # Links: need categories from maps (policy section 4), domains as decided.
     need_cat = {n["map"]["key"]: next(c["name"] for c in g["categories"] if c["id"] == int(n["category_id"]))
                 for n in needs.values()}
-    want = {}
+    want, want_need = {}, {}
     for key, m in maps_after.items():
         for n in m["nodes"]:
             k = (n["capability"], need_cat[key])
             rel = "supporting" if n.get("optional") else "required"
+            want_need.setdefault(k, needs[key]["code"])
             if want.get(k) != "required":
                 want[k] = rel
+                want_need[k] = needs[key]["code"]
     cur = {(l["capability"], l["category"]): l for l in g["links"] if l["capability"] not in retiring}
+    cur_all = collections.defaultdict(list)
+    for l in g["links"]:
+        if l["capability"] not in retiring:
+            cur_all[(l["capability"], l["category"])].append(l)
     # Curated need links of active capabilities stay; a map can raise them to required.
     for k, l in cur.items():
         if k[1] not in domains and k[0] in active:
@@ -234,6 +259,14 @@ def plan(g, counts):
     link_drop = sorted(k for k in cur if k not in want)
     link_change = sorted(k for k in want if k in cur and cur[k]["relevance"] != want[k])
     link_drop_sourced = sorted(k for k in link_drop if cur[k].get("source"))
+    # What apply.py posts: links are stored per need where a map places the
+    # capability, per category for domains.
+    link_ops = {
+        "add": [[c, cat, want_need.get((c, cat)), want[(c, cat)]] for c, cat in link_add],
+        "raise": [[c, cat, l["need"], want[(c, cat)]] for c, cat in link_change
+                  for l in cur_all[(c, cat)] if l["relevance"] != want[(c, cat)]],
+        "reject": [[c, cat, l["need"]] for c, cat in link_drop for l in cur_all[(c, cat)]],
+    }
     for code in active:
         if not any(k[0] == code for k in want):
             problems.append(f"{code}: no need or domain link")
@@ -245,7 +278,7 @@ def plan(g, counts):
         "maps_after": maps_after, "need_fields": need_fields, "placed": placed, "before": before,
         "deps_out": deps_out, "deps_reject": deps_reject, "deps_new": deps_new,
         "link_add": link_add, "link_drop": link_drop, "link_change": link_change, "want": want,
-        "link_drop_sourced": link_drop_sourced,
+        "link_drop_sourced": link_drop_sourced, "link_ops": link_ops,
         "sc_inherit": sc_inherit, "needs": needs,
     }
 

@@ -1154,7 +1154,7 @@ MAPS = {
          "goes to S10."),
         ("strip", "mat-essential-chemicals"),
         ("node", "mat-organic-processing", True, "Manure and clean organic waste composted or "
-         "digested on site."),
+         "digested where it arises."),
         # Disposal or any recovery route manages a stream at the baseline; the improved level needs
         # one recovery route (disposal is not recovery).
         ("replace_bare", "improved", "san-nutrient-recovery",
@@ -1169,7 +1169,7 @@ MAPS = {
         ("label", "minimum", "hygienic toilet, handwashing, waste contained or removed"),
         ("external", "soap and disinfectant, bought where not made"),
         ("threshold", "minimum", "Accessible hygienic toilet and handwashing used by everyone; no "
-         "uncontrolled exposure or discharge; collected waste contained and treated on site or removed "
+         "uncontrolled exposure or discharge; collected waste contained and treated where it arises or removed "
          "by an authorised service."),
     ],
     "CM-SHARED": [
