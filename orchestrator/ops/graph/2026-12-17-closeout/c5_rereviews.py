@@ -28,6 +28,8 @@ call = c2.call
 
 JOBS = range(1948, 1983)
 PROPOSER = "Claude Code (claude-opus-5-5), second technology reviews 2026-12-18"
+SUMMARY = ("second technology reviews (jobs 1948-1982): sourced maturity, missing hazards "
+           "and the corrections the reviews asked for")
 SET = {
     "air-reusable-half-mask": {"description": (
         "Elastomeric half mask with replaceable particle or gas filters. It protects only with a "
@@ -115,8 +117,7 @@ def main(argv):
     json.dump(summary, open(os.path.join(out, "plan.json"), "w"), indent=1)
     r = call(api, "POST", "/graph/updates", {
         "origin": "maintainer", "proposed_by": PROPOSER,
-        "summary": "second technology reviews (jobs 1948-1982): sourced maturity, missing hazards "
-                   "and the corrections the reviews asked for", "implementations": rows})
+        "summary": SUMMARY, "implementations": rows})
     print("update", r["update_id"], r["counts"], "| skipped", r["skipped"],
           "| quarantined", r.get("quarantined"))
     done = {"update": r["update_id"], "reopened": [], "approved": [], "refused": []}
