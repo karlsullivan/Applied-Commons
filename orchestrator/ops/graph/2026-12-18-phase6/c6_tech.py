@@ -20,6 +20,7 @@ Capability placements (aquaponics, hydroponics, the chicken house, aeration
 and water treatment) are left to the phase 7 disposition register.
 
     c6_tech.py API OUT/ [--apply]
+    c6_tech.py --routes OUT/ API [--apply]   (approved capabilities the update kept)
     c6_tech.py --rollback OUT/ API
 
 Rollback restores the capabilities, the LinuxCNC record and the nine records,
@@ -291,6 +292,8 @@ def plan(g):
 def main(argv):
     if argv[1] == "--rollback":
         return rollback(argv[2], argv[3].rstrip("/"))
+    if argv[1] == "--routes":
+        return routes(argv[2], argv[3].rstrip("/"))
     api, out = argv[1].rstrip("/"), argv[2]
     os.makedirs(out, exist_ok=True)
     g = call(api, "GET", "/graph/export?candidates=true")
@@ -340,6 +343,47 @@ def main(argv):
     return 0 if not r["skipped"] else 3
 
 
+def update_caps(api, rows, summary, why, by):
+    """An update leaves approved capabilities as they are: those among rows are
+    reopened, updated and approved again with their previous decision."""
+    caps = {c["code"]: c for c in call(api, "GET", "/graph/export?candidates=true")["capabilities"]}
+    approved = [r["code"] for r in rows if caps[r["code"]]["status"] == "approved"]
+    for code in approved:
+        call(api, "POST", f"/graph/capabilities/{caps[code]['id']}/decision",
+             {"decision": "candidate", "decided_by": by, "note": f"Reopened 2026-12-18 for {why}."})
+    r = call(api, "POST", "/graph/updates", {"origin": "maintainer", "proposed_by": PROPOSER,
+                                             "summary": summary, "capabilities": rows})
+    print("update", r["update_id"], r["counts"], "| skipped", r["skipped"])
+    for code in approved:
+        c = caps[code]
+        call(api, "POST", f"/graph/capabilities/{c['id']}/decision", {
+            "decision": "approved", "decided_by": by,
+            "note": (f"Approved again 2026-12-18, content unchanged but for {why}."
+                     + cc.previous(c))[:2000], "independent_check": c.get("independent_check")})
+    return r, approved
+
+
+def routes(out, api):
+    """The approved capabilities update 482 kept unchanged get their routes."""
+    pre = json.load(open(os.path.join(out, "pre.json")))
+    changed, _, _ = plan(pre)
+    caps = {c["code"]: c for c in call(api, "GET", "/graph/export?candidates=true")["capabilities"]}
+    def key(rs):
+        return [tuple(r.get(k) or None for k in ("name", "note", "access", "implementation", "pack"))
+                for r in rs]
+    rows = [rec for code, rec in changed.items() if key(caps[code]["routes"]) != key(rec["routes"])]
+    print("capabilities still without their routes:", [r["code"] for r in rows])
+    if "--apply" not in sys.argv or not rows:
+        return 0
+    r, approved = update_caps(api, rows, "phase 6: acquisition records as purchase routes; stale "
+                              "route links and pack notes corrected",
+                              "its routes (closeout phase 6: acquisition records recorded as "
+                              "purchase routes, stale route links and pack notes corrected)", BY)
+    json.dump({"update": r["update_id"], "reapproved": approved},
+              open(os.path.join(out, "routes.json"), "w"), indent=1)
+    return 0 if not r["skipped"] else 3
+
+
 def rollback(out, api):
     pre = json.load(open(os.path.join(out, "pre.json")))
     caps = {c["code"]: c for c in pre["capabilities"]}
@@ -351,10 +395,11 @@ def rollback(out, api):
     by = BY + " (rollback)"
     lin = impl_record(impls["mach-linuxcnc-retrofit"], source_keys)
     lin["kind"] = "design"
+    update_caps(api, [cap_record(caps[c]) for c in changed], "rollback: phase 6 routes",
+                "the rollback of c6_tech.py", by)
     r = call(api, "POST", "/graph/updates", {
         "origin": "maintainer", "proposed_by": PROPOSER + " (rollback)",
-        "summary": "rollback: phase 6 technology corrections",
-        "capabilities": [cap_record(caps[c]) for c in changed], "implementations": [lin]})
+        "summary": "rollback: phase 6 technology corrections", "implementations": [lin]})
     print("rollback update", r["update_id"], r["counts"], "| skipped", r["skipped"])
     for code in PURCHASE:
         call(api, "POST", f"/graph/implementations/{now[code]['id']}/decision",
