@@ -1,7 +1,7 @@
 {
   "format": "ac-productive-system/1",
   "code": "aquaponics",
-  "revision": "A",
+  "revision": "B",
   "date": "2026-12-18",
   "title": "Aquaponics: fish and vegetables from one recirculating water loop",
   "status": "Draft: composed from sources and AC research findings; nothing in it has been measured, and Applied Commons has no aquaponics pack yet",
@@ -21,6 +21,7 @@
     {"key": "sludge", "name": "Settled solids (sludge)", "kind": "coproduct"}
   ],
   "balance": {
+    "kind": "Feed balance",
     "title": "Feed balance of the reference unit, per 100 g of feed",
     "state": "calculated",
     "basis": "Fish gain from feed at TP589's tilapia food conversion ratio of 1.4 to 1.8 at 23 to 26 C (AC finding 939; 1.6 used), so 100 / 1.6 = 62 g of fish. Ammonia-nitrogen at about 3% of feed (SRAC 451). The rest of the feed's mass leaves as respired carbon dioxide and water, solids and dissolved organic matter: not divided in the sources read.",
@@ -36,17 +37,17 @@
   "processes": [
     {
       "key": "rear",
-      "name": "Fish rearing",
+      "name": "Fish rearing and aeration",
       "capabilities": ["food-aquaculture"],
       "technologies": ["food-aquaponics", "food-fish-ras"],
       "packs": [],
       "inputs": ["fingerlings", "fish-feed", "return-water"],
       "outputs": ["fish-water"],
       "coproducts": [],
-      "equipment": ["Fish tank, 1,000 L in the reference unit (an IBC tank)", "Air pump with at least two air stones", "Net, water test kit, thermometer"],
+      "equipment": ["Fish tank, 1,000 L in the reference unit (an IBC tank)", "Air pump with at least two air stones, on a backup supply", "Net, water test kit, thermometer"],
       "material": "Feed of about 30 to 32% protein for tilapia or common carp; TP589 gives homemade recipes and names duckweed and insect larvae as supplements, not substitutes (AC findings 938, 941, 1057).",
       "labour": {"state": "unknown", "basis": "Daily feeding and water checks; time not sourced."},
-      "energy": {"state": "evidenced", "value": "5 W air pump, continuous", "basis": "TP589 reference unit, AC finding 1039.", "source": "fao-tp589"},
+      "energy": {"state": "evidenced", "value": "5 W air pump, continuous: about 3.6 kWh a month", "basis": "TP589 reference unit, AC finding 1039; 5 W x 24 h x 30 days.", "source": "fao-tp589"},
       "capacity": {"state": "evidenced", "value": "about 30 kg of fish a year from a 1,000 L tank", "basis": "TP589 Table A7.4, p. 207, AC finding 1053.", "source": "fao-tp589"},
       "yield": {"state": "evidenced", "value": "food conversion ratio 1.4 to 1.8 (tilapia, 23 to 26 C); 50 g to 500 g in 6 to 8 months", "basis": "TP589 section 7.2.3, AC finding 939.", "source": "fao-tp589"},
       "quality": "Dissolved oxygen, ammonia, nitrite, pH and temperature checked daily; un-ionised ammonia below 0.05 mg/l (SRAC 451, p. 4).",
@@ -58,8 +59,8 @@
     {
       "key": "treat",
       "name": "Solids removal and nitrification",
-      "capabilities": ["food-soilless-cultivation"],
-      "technologies": ["food-aquaponics-media-bed"],
+      "capabilities": ["food-aquaculture"],
+      "technologies": ["food-fish-ras", "food-aquaponics-media-bed"],
       "packs": [],
       "inputs": ["fish-water"],
       "outputs": ["nutrient-water"],
@@ -99,17 +100,17 @@
     },
     {
       "key": "circulate",
-      "name": "Circulation and aeration",
+      "name": "Circulation",
       "capabilities": ["water-lifting"],
       "technologies": ["centrifugal-pump", "mech-electric-motors"],
       "packs": [],
       "inputs": ["return-water", "water"],
       "outputs": ["return-water"],
       "coproducts": [],
-      "equipment": ["Submersible pump, 2,000 L/h at 1.5 m head in the reference unit", "Air pump", "Power supply, with backup for the air pump"],
+      "equipment": ["Submersible pump, 2,000 L/h at 1.5 m head in the reference unit", "Power supply"],
       "material": "Make-up water replaces evaporation and plant uptake.",
       "labour": {"state": "unknown", "basis": "Pump cleaning interval not sourced."},
-      "energy": {"state": "evidenced", "value": "about 35 W continuous, 25 kWh a month (25 to 50 W water pump and 5 W air pump)", "basis": "TP589 reference unit and Table A7.2, AC findings 1039 and 1052.", "source": "fao-tp589"},
+      "energy": {"state": "evidenced", "value": "25 to 50 W water pump, continuous: 18 to 36 kWh a month; TP589 costs it at 30 W", "basis": "TP589 reference unit and Table A7.2, AC findings 1039 and 1052: a 2,000 L/h pump at 1.5 m head draws 25 to 50 W (about 40 L/h per W); TP589 prices a 30 W water pump and the 5 W air pump, 35 W and 25 kWh a month.", "source": "fao-tp589"},
       "capacity": {"state": "evidenced", "value": "2,000 L/h at 1.5 m head", "basis": "TP589 reference unit, AC finding 1039.", "source": "fao-tp589"},
       "yield": {"state": "n/a", "basis": "Moves water; makes nothing."},
       "quality": "A failed pump is found by the daily check; aeration is the load that must not stop (AC finding 908).",
@@ -163,7 +164,7 @@
   "dependencies": [
     {"item": "Fish feed", "kind": "consumable", "routes": ["purchased", "local", "reduced"], "note": "Bought pellets; duckweed, Azolla and insect larvae supplement them (TP589 9.1.2, AC finding 1057)."},
     {"item": "Fingerlings", "kind": "supply chain", "routes": ["purchased", "regional"], "note": "From a hatchery; breeding is outside this system."},
-    {"item": "Electricity, continuous", "kind": "energy", "routes": ["purchased", "local"], "note": "About 35 W; the air pump must run through power cuts."},
+    {"item": "Electricity, continuous", "kind": "energy", "routes": ["purchased", "local"], "note": "30 to 55 W for the whole unit (TP589 costs it at 35 W, 25 kWh a month); the air pump must run through power cuts."},
     {"item": "Water pump", "kind": "replacement part", "routes": ["purchased", "repaired"], "note": "Submersible centrifugal pump."},
     {"item": "Air pump and air stones", "kind": "equipment", "routes": ["purchased"]},
     {"item": "Fish tank and beds", "kind": "manufactured component", "routes": ["recovered", "purchased"], "note": "IBC tanks in the reference unit; pond liner in a dug pit as the lowest-cost route (AC finding 1042)."},
@@ -181,7 +182,8 @@
     "No figures for cold-water species or for heating a unit through a northern winter.",
     "Time from power cut to fish loss: practitioner figures only (AC findings 913 and 914).",
     "Food safety: no measured pathogen reduction under TP589's hygiene practice (AC findings 946 and 955).",
-    "No Applied Commons aquaponics pack: designs, BOM and acceptance tests come when one is written."
+    "No Applied Commons aquaponics pack: designs, BOM and acceptance tests come when one is written.",
+    "The graph has no technology records yet for aeration, solids separation or biological filtration: they are filed under aquaculture and recirculating aquaculture until it has."
   ],
   "sources": [
     {"key": "fao-tp589", "title": "Small-scale aquaponic food production: integrated fish and plant farming. FAO Fisheries and Aquaculture Technical Paper 589 (Somerville, Cohen, Pantanella, Stankus and Lovatelli)", "publisher": "FAO, Rome", "year": "2014", "url": "https://openknowledge.fao.org/items/e4d11efd-d97a-4959-8ae2-8b7d3fd32c5e", "read": "Not re-read here: figures from AC research findings that cite its pages and tables", "licence": "Non-commercial: cited, nothing copied", "used_for": "Reference unit, feed and conversion, energy, yields and costs"},
