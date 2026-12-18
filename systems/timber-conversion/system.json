@@ -76,7 +76,7 @@
    "key": "sawing",
    "name": "Primary conversion",
    "optional": "Rough-sawn stock is bought, or logs are sawn by a regional sawmill.",
-   "capabilities": ["timber-identification-sorting", "timber-sawmilling"],
+   "capabilities": ["timber-grading", "timber-sawmilling"],
    "inputs": ["logs"],
    "outputs": ["green-boards"],
    "coproducts": ["bark", "slabs-edgings", "sawdust"],
@@ -143,7 +143,7 @@
   {
    "key": "storage",
    "name": "Stock storage",
-   "capabilities": ["timber-stock-storage", "ws-workshop-handling-storage"],
+   "capabilities": ["mat-collection-storage", "mob-onsite-handling"],
    "inputs": ["stock", "bought-stock"],
    "outputs": ["stored-stock"],
    "coproducts": [],
