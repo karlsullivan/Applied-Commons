@@ -1,7 +1,8 @@
 # Change log
 
-## Revision B (draft, 2026-12-17)
+## Revision B (released 2026-12-18; draft 2026-12-17)
 
+- Released 2026-12-18 by the maintainer after independent pack review 14 (job 1940), which recommended approve. Not yet physically tested: the acceptance tests are run on the first build and recorded. A printable PDF (pack.pdf) is added.
 - Racking: the lapped rail joints of revision A worked as moment joints, and their screws could not meet the EN 1995-1-1 Table 8.2 spacings in a 95 mm leg. The joints are now treated as pins, and braces take the racking: P06 across the back and P07 across each end, in the plane of the rails. The front stays open. New checks: brace force and buckling, leg bending, the force at a rail joint, and the screws that hold the top to the rails.
 - Structural screws: rail joints and brace ends use HBS 5 x 90 with an ETA (ETA-11/0030), 2 per joint, 3 mm pilot, instead of generic 6.0 x 100 wood screws. Capacity is calculated to EN 1995-1-1 8.2.2 from the ETA yield moment. Every spacing, edge and end distance meets Table 8.2, and the build refuses a set-out that does not.
 - Assembly order: the shelf (1100 x 550) is larger than the opening between the upper rails (1010 x 460, less the legs), so the order in revision A could not be followed. The shelf now goes onto the back frame before the front frame is brought up (instructions step 5).

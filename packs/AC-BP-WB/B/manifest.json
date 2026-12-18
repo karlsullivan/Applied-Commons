@@ -68,9 +68,7 @@
     "offline": "pack.html",
     "okh": "okh.yml",
     "operation": "operation/operating-guide.md",
-    "printable_pdf": {
-      "missing": "no printable PDF yet: it is printed from pack.html at release"
-    },
+    "printable_pdf": "pack.pdf",
     "procurement": "materials/procurement.md",
     "quality_control": "construction/instructions.md",
     "review": "engineering/review.md",
@@ -99,11 +97,11 @@
       "sha256": "dabcb325fa15fc62d8644f04a29a737fbbf6efd31f8964eb887fa8338f784069"
     },
     {
-      "bytes": 3211,
+      "bytes": 3469,
       "licence": "CC-BY-SA-4.0",
       "path": "CHANGELOG.md",
       "role": "source",
-      "sha256": "e7649c43da04a1fa1805be53f4b32018434f3844ff06484a9f6dfc1400161fd8"
+      "sha256": "6c4be588cd77d546ceb8885c99a97d0a68e8c81e884459a2e8d9612aeb7de2f4"
     },
     {
       "bytes": 652,
@@ -113,11 +111,11 @@
       "sha256": "ca4e6074240f0a792194e8a56f6c233acc69da0354c3ebd6e3830322f997b263"
     },
     {
-      "bytes": 3169,
+      "bytes": 3306,
       "licence": "CC-BY-SA-4.0",
       "path": "README.md",
       "role": "derived",
-      "sha256": "9a0273d77f452eafd525f7a1857145d2be3085a041abe12e7eae6880a1e6f98a"
+      "sha256": "7c301bcdfedb9eb17913b90aa05777dbc242f65531bfaa5ea8540c02bc4fc5b0"
     },
     {
       "bytes": 3037,
@@ -134,60 +132,60 @@
       "sha256": "cd75688f28fc91a262bbe9d15a7160a5595b67cdcbbf7a5dec8367c8936fc6a6"
     },
     {
-      "bytes": 3780,
+      "bytes": 3794,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-1.svg",
       "role": "derived",
-      "sha256": "b4119ec831d9d6233eded8fa910873d3fc9d4894b6ea4a706c62c4650c51ec43"
+      "sha256": "acb80cf5320b2989250c7b9b42b103c7ede0855dfdef294236d32752868a516b"
     },
     {
-      "bytes": 3220,
+      "bytes": 3234,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-2.svg",
       "role": "derived",
-      "sha256": "3f84b5c1ee5caf9f8ab5ea0da5f2e35e196533d5880d3b9b3757f92450b9d085"
+      "sha256": "f759ea394f111bb29c9475596d791f53696cd34bd76a3c3cf0423b40b909b0a1"
     },
     {
-      "bytes": 3140,
+      "bytes": 3154,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-3.svg",
       "role": "derived",
-      "sha256": "953b2fc796e481ee3839f80bcaa1c4a5670bdb6d5c00a712c5b5c07a32be5ba2"
+      "sha256": "b400aed0684e0902f4068aecdd21d340b76bb2299d61cb3483f21841b05d295c"
     },
     {
-      "bytes": 6035,
+      "bytes": 6049,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-4.svg",
       "role": "derived",
-      "sha256": "17f5d59833724aac2ec9e66e56ed47fd14552d99dd7f56d95f55221e990bf2c9"
+      "sha256": "2eeab2f8bb3a5931e72f17964cfcba87e4855f1b6bb2a0a7b26a89f025b345f8"
     },
     {
-      "bytes": 7219,
+      "bytes": 7233,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-5.svg",
       "role": "derived",
-      "sha256": "5cf78bddd5547f0f7abfd821a353aebe8c5de930f42b401faedda2dfbb0b4b5a"
+      "sha256": "69039e1640b1ab6dc38668cedfb938c9f459c7259cf47ea14b9be44f43c95b37"
     },
     {
-      "bytes": 8141,
+      "bytes": 8155,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-6.svg",
       "role": "derived",
-      "sha256": "71f298759324c8b5de389637f5f7ba1d703f96346d019c1b0c314db7f71c34ed"
+      "sha256": "8c6d12eba13d45fe56ae38ed58a88dc30fcd907e581e1b5cc6297d58993b3cce"
     },
     {
-      "bytes": 8404,
+      "bytes": 8418,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/figures/step-7.svg",
       "role": "derived",
-      "sha256": "d29eed14900f9016b4d25c0e1be75020aae5a1e5b15c85824c5eb328e5aceddc"
+      "sha256": "cc55a52589db348e63867ffe47e614dbf136d6d30d33af6d62c8536c3cec5809"
     },
     {
-      "bytes": 8008,
+      "bytes": 8010,
       "licence": "CC-BY-SA-4.0",
       "path": "construction/instructions.md",
       "role": "derived",
-      "sha256": "0ae2797fdbed76d80542561557a16999c1bb157f1b632963a54615085f075dbf"
+      "sha256": "22fe0736231a0f4caa935a705f2d11fbb42c7b5a51582e897a4091118189c62d"
     },
     {
       "bytes": 6656,
@@ -218,39 +216,39 @@
       "sha256": "b3c8a102a37b46b4f0815de8ae990d2112c7259ce4e0796419072647a60581cc"
     },
     {
-      "bytes": 22160,
+      "bytes": 22164,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/WB-001-general-arrangement.svg",
       "role": "derived",
-      "sha256": "0da95e2a125fa377ce1d6888c79740143cd08d1adbf2b0e7c008ff4c808f7d81"
+      "sha256": "382a6dc9f8e685a939ef9598f8bfe522ec5732f99eb33f95b20a4f5c98970ff3"
     },
     {
-      "bytes": 16087,
+      "bytes": 16091,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/WB-002-parts.svg",
       "role": "derived",
-      "sha256": "b8feb0e7b18c6ebe03d7fa2190d8b20d10284bad4445c23e8421b664d14b9d5d"
+      "sha256": "9164af96d9dc90ebb9bf9cf17da2747ba2e1cea99501e6482273804cb3a5995d"
     },
     {
-      "bytes": 12092,
+      "bytes": 12096,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/WB-003-joints.svg",
       "role": "derived",
-      "sha256": "dc1533699704b3ddd349e0f62fc1675d70fe0411b1a857bc923dc36c43ccd215"
+      "sha256": "43242a13b26ed97614a32b31ca07795b0ab6c644f1a2b73746579e43db772cd0"
     },
     {
-      "bytes": 7019,
+      "bytes": 7023,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/WB-004-cutting-plans.svg",
       "role": "derived",
-      "sha256": "eb03e3c72ba2519b551e59fac12daeff8be6db06374067c379bc03773b309510"
+      "sha256": "1b0774ba68357615c7d651987f9b931619719efc225c52dd3d8ffc908aaa08e0"
     },
     {
-      "bytes": 2292,
+      "bytes": 2282,
       "licence": "CERN-OHL-S-2.0",
       "path": "design/drawings/nameplate.svg",
       "role": "derived",
-      "sha256": "e571ea6777b068aeb0a496ca4a0b3262ea4b13b9196eef7fbc32368ec37b0d56"
+      "sha256": "b9a4c0756352951484ceb6cc26e6771248e0f3d950c295631a023c747adf0980"
     },
     {
       "bytes": 1316,
@@ -421,11 +419,18 @@
       "sha256": "0e9b8d844f7b5e9df81e50675d8a9de3de8bb349f5ac6fa73a51e1ba4ec96852"
     },
     {
-      "bytes": 172302,
+      "bytes": 172875,
       "licence": "CC-BY-SA-4.0",
       "path": "pack.html",
       "role": "derived",
-      "sha256": "2aa1f3ceac747adaccbe0fffcf6bf6fc3570a3b4801a9e5672a1e66e35764218"
+      "sha256": "3460395b03c9803743cadb059b004e684cd1a8d85a66f0ad9e1ae9756ea98ede"
+    },
+    {
+      "bytes": 707708,
+      "licence": "CC-BY-SA-4.0",
+      "path": "pack.pdf",
+      "role": "release",
+      "sha256": "a2c2e98a85f25d519705c226bb7fa3e246b734c2999a133305fdcff078244318"
     },
     {
       "bytes": 1233,
@@ -442,18 +447,18 @@
       "sha256": "f5686ab4d587cb548e25ada57fe338cf028041138ac6d05fdf48a68ffe938abd"
     },
     {
-      "bytes": 91344,
+      "bytes": 94541,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "b939739976cebd58b053ed332a01ddf927779807498761901d5611668ae4e443"
+      "sha256": "c367f7e1b503ba9e818f447cabed3af1187aa53df77c648249dfc09a095b4669"
     },
     {
-      "bytes": 16278,
+      "bytes": 16461,
       "licence": "GPL-3.0-or-later",
       "path": "tools/check.py",
       "role": "source",
-      "sha256": "c13f22518e195b7e451286d93d532a49f30c6a570702f9788c947b0d21bd3c5d"
+      "sha256": "44ec546da268e59bbbdefae083ae9889e6f985db1fb17531f62307a190e38777"
     },
     {
       "bytes": 4342,
@@ -463,11 +468,11 @@
       "sha256": "13454a6ecbf9068e7ba3b86b15d7189ee3b14bc955505ca009ec96e7d6c1c4af"
     },
     {
-      "bytes": 3216,
+      "bytes": 2943,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/README.md.in",
       "role": "source",
-      "sha256": "aa0eb8742de82d88169e251a86e698d09500687bf9f045de298d3f10e4621231"
+      "sha256": "66b6c6e732a2bf038cd3b35f49f30d53fce0f5857a2a806a88c62dd93cb54481"
     },
     {
       "bytes": 3167,
@@ -484,11 +489,11 @@
       "sha256": "69b91f844afcfd8e8c20bdf791324a4a03efc54366b994f90ff7b71077957f14"
     },
     {
-      "bytes": 7780,
+      "bytes": 7691,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/instructions.md.in",
       "role": "source",
-      "sha256": "abc24f7f884c632e40ccc9828e39defe1a1e54d74e55e8c58993cbd3b6b8993a"
+      "sha256": "6ae11669d1839f79f44a6d96e8ab0d94c7eaf2a98dfd44742a340a54da3aff56"
     },
     {
       "bytes": 1170,
@@ -539,19 +544,23 @@
     "ac-transport-dimensions"
   ],
   "status": {
-    "blockers": [
-      "no independent review recorded (engineering/review.md)",
-      "no physical test evidence (evidence/README.md)",
-      "no printable PDF yet: it is printed from pack.html at release",
+    "blockers": [],
+    "build_ready": true,
+    "limitations": [
+      "no physical test evidence yet: run the acceptance tests on the first build and record them (commissioning/test-record.csv, evidence/)",
       "prices unknown for: S5x90, GLUE-D3"
     ],
-    "build_ready": false,
     "package_maturity": {
       "claimed_by_author": 3,
       "granted": null,
       "note": "the author may not grant maturity; the release gate and an independent review do"
     },
-    "release": "draft"
+    "release": "released",
+    "released": {
+      "by": "maintainer",
+      "date": "2026-12-18",
+      "review": "pack review 14 (job 1940), approve"
+    }
   },
   "title": "Timber workbench, screwed construction-timber frame",
   "transport": {

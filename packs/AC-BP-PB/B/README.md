@@ -1,6 +1,6 @@
 # AC-BP-PB revision B: Seed propagation bench, slatted, for a greenhouse or polytunnel
 
-**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+**Status: RELEASED 2026-12-18 after independent review; not yet physically tested.** The design is engineered, its files agree with each other, and an independent review recommended release; the maintainer released it. No physical test results are recorded yet: run the acceptance tests on the first build and record them in `commissioning/test-record.csv`. Limitations are listed in `manifest.json` under `status.limitations`.
 
 A bench for raising seedlings in seed trays and module trays in a greenhouse or polytunnel. The top is 15 slats with 26.8 mm gaps, so water drains through and air moves under the trays. It stands 850 mm high, a working height for pricking out and watering, and is built for daily wetting: pressure-treated timber, stainless screws, feet on slabs. The tray sizes set the top (table below). It serves the seedling-nursery enterprise (AC library ENT09).
 

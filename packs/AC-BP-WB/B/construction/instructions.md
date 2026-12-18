@@ -1,6 +1,6 @@
 # Construction instructions: AC-BP-WB revision B
 
-**DRAFT, NOT BUILD-READY.** These steps have not been checked by an independent reviewer or by a physical build.
+**RELEASED 2026-12-18.** An independent reviewer has checked these steps; no physical build has been recorded yet.
 
 Time: an estimate, not a measured figure, is 6 to 9 hours for one competent person, plus glue curing. Two people are needed for steps 5, 6 and 8 (the frame weighs about 44 kg with the top).
 

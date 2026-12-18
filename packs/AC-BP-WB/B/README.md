@@ -1,6 +1,6 @@
 # AC-BP-WB revision B: Timber workbench, screwed construction-timber frame
 
-**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+**Status: RELEASED 2026-12-18 after independent review; not yet physically tested.** The design is engineered, its files agree with each other, and an independent review recommended release; the maintainer released it. No physical test results are recorded yet: run the acceptance tests on the first build and record them in `commissioning/test-record.csv`. Limitations are listed in `manifest.json` under `status.limitations`.
 
 A general-purpose workshop bench, 1200 x 600 mm and 900 mm high. It is built from one timber section (planed C24 spruce 45 x 95 mm) and one sheet of 18 mm birch plywood, with screws and wood glue. Braces at the back and both ends hold it square; the front is open. Building it needs a saw, a drill/driver and clamps. It was the first Applied Commons pack made to the Rev 2 package structure.
 

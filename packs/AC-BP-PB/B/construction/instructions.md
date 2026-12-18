@@ -1,6 +1,6 @@
 # Construction instructions: AC-BP-PB revision B
 
-**DRAFT, NOT BUILD-READY.** These steps have not been checked by an independent reviewer or by a physical build.
+**RELEASED 2026-12-18.** An independent reviewer has checked these steps; no physical build has been recorded yet.
 
 Time: an estimate, not a measured figure, is 3 hours to cut and drill and 3 hours to assemble, for one competent person with a helper for steps 7 and 9.
 

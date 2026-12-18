@@ -71,6 +71,36 @@ PLY_MASS_M2 = 12.2            # kg/m2, 18 mm birch, Metsä Wood data
 PACK_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
 STANDARDS = ["ac-build-pack-docs", "ac-transport-dimensions"]
 PDF_BLOCKER = "no printable PDF yet: it is printed from pack.html at release"
+#: The maintainer's release decision; None while the revision is a draft.
+RELEASE = {"date": "2026-12-18", "by": "maintainer", "review": "pack review 14 (job 1940), approve"}
+PDF = "pack.pdf"
+STATUS_TEXT = {
+    "drawing": ("DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.",
+                "RELEASED %s after independent review. Physical tests not yet recorded."),
+    "nameplate": ("DRAFT design: not build-ready.", "Released %s."),
+    "step": ("DRAFT", "released %s"),
+    "banner": ("DRAFT, NOT BUILD-READY: independent review and physical tests are outstanding. ",
+               "RELEASED %s after independent review; not yet physically tested: run the acceptance "
+               "tests on the first build and record them. "),
+    "readme": ("**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each "
+               "other. It has no independent review, no physical test results and no AC maturity granted "
+               "yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under "
+               "`status.blockers`.",
+               "**Status: RELEASED %s after independent review; not yet physically tested.** The design is "
+               "engineered, its files agree with each other, and an independent review recommended release; "
+               "the maintainer released it. No physical test results are recorded yet: run the acceptance "
+               "tests on the first build and record them in `commissioning/test-record.csv`. Limitations are "
+               "listed in `manifest.json` under `status.limitations`."),
+    "instructions": ("**DRAFT, NOT BUILD-READY.** These steps have not been checked by an independent "
+                     "reviewer or by a physical build.",
+                     "**RELEASED %s.** An independent reviewer has checked these steps; no physical build "
+                     "has been recorded yet."),
+}
+
+
+def status_text(kind):
+    draft, released = STATUS_TEXT[kind]
+    return released % RELEASE["date"] if RELEASE else draft
 
 
 # --------------------------------------------------------------- parameters
@@ -662,7 +692,7 @@ def sheet_frame(svg, geo, number, name, scale_txt, sheet_of):
     svg.text(x0 + 3, y0 + 17, "%s revision %s: %s" % (raw["id"], raw["revision"], raw["title"]), 2.8, "start")
     svg.text(x0 + 3, y0 + 27, "Units mm. Scale %s on A3. Do not scale from a screen. Sheet %s." % (scale_txt, sheet_of), 2.6, "start")
     svg.text(x0 + 3, y0 + 37, "Parameters %s. Licence CERN-OHL-S-2.0. Applied Commons." % geo["param_hash"], 2.6, "start")
-    svg.text(20, 20, "DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.", 4, "start", "warn")
+    svg.text(20, 20, status_text("drawing"), 4, "start", "warn")
 
 
 def project(pr, view, geo):
@@ -1077,7 +1107,7 @@ def nameplate(geo, meta):
     svg.text(6, 46, "Maker: ______________________", 2.8, "start")
     svg.text(6, 52, "Build date: __________________", 2.8, "start")
     svg.text(6, 59, PACK_URL % raw["id"].lower(), 2.3, "start")
-    svg.text(6, 64, "DRAFT design: not build-ready.", 2.3, "start", "warn")
+    svg.text(6, 64, status_text("nameplate"), 2.3, "start", "warn")
     return svg.render(dict(meta, figure="nameplate"))
 
 
@@ -1100,7 +1130,7 @@ def step_figure(geo, meta, i):
     title, only, new = STEPS[i]
     svg = Svg(160, 120, "Step %d: %s" % (i + 1, title))
     svg.text(5, 8, "Step %d: %s" % (i + 1, title), 4, "start", "t b")
-    svg.text(5, 115, "New parts shaded orange. %s revision %s, DRAFT." % (geo["raw"]["id"], geo["raw"]["revision"]), 3, "start")
+    svg.text(5, 115, "New parts shaded orange. %s revision %s, %s." % (geo["raw"]["id"], geo["raw"]["revision"], status_text("step")), 3, "start")
     sc, ox, oy = iso_fit(geo, 10, 14, 140, 92)
     draw_iso(svg, geo, ox, oy, sc, only=only, new=new)
     return svg.render(dict(meta, figure="step-%d" % (i + 1)))
@@ -1404,8 +1434,7 @@ def pack_html(geo, files, summary):
     return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             "<title>%s revision %s: %s</title><style>%s</style></head><body>\n"
-            "<div class=\"banner\" role=\"alert\">DRAFT, NOT BUILD-READY: independent review and physical tests are outstanding. "
-            "See the review and release status below.</div>\n<nav>%s</nav>\n"
+            "<div class=\"banner\" role=\"alert\">" + status_text("banner").replace("%", "%%") + "See the review and release status below.</div>\n<nav>%s</nav>\n"
             "<section id=\"summary\">%s</section>\n%s\n"
             "<p>Offline copy: this file needs no network. Editable sources are in the pack folder; file hashes are in manifest.json.</p>"
             "</body></html>\n") % (raw["id"], raw["revision"], html.escape(raw["title"]), css, nav,
@@ -1516,6 +1545,7 @@ def build(pack):
     files["engineering/calculations/results.json"] = json.dumps(rj, indent=2, sort_keys=True) + "\n"
     files["engineering/calculations/results.md"] = results_md(geo, res)
     ctx = context(geo, res, cuts, bom_rows, bsum, boards, layout)
+    ctx.update(status_readme=status_text("readme"), status_instructions=status_text("instructions"))
     files["construction/instructions.md"] = render_template(pack, "instructions.md.in", ctx)
     files["commissioning/acceptance-tests.md"] = render_template(pack, "acceptance-tests.md.in", ctx)
     files["operation/operating-guide.md"] = render_template(pack, "operating-guide.md.in", ctx)
@@ -1533,7 +1563,7 @@ def build(pack):
         os.makedirs(os.path.dirname(path) or pack, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(data)
-    manifest = make_manifest(pack, geo, res, bsum)
+    manifest = release_status(make_manifest(pack, geo, res, bsum))
     with open(os.path.join(pack, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return geo, res, bsum
@@ -1615,14 +1645,36 @@ def test_record(ctx):
                                   "predicted_or_limit", "result", "notes"])
 
 
+def release_status(man):
+    """A released revision has no blockers once its PDF is in the pack: what
+    stays open (physical tests, unpriced lines, supplier checks) is listed as
+    limitations."""
+    if not RELEASE:
+        return man
+    st = man["status"]
+    pdf_missing = isinstance(man["deliverables"].get("printable_pdf"), dict)
+    st["limitations"] = [
+        ("no physical test evidence yet: run the acceptance tests on the first build and record "
+         "them (commissioning/test-record.csv, evidence/)") if b.startswith("no physical test evidence") else b
+        for b in st["blockers"]
+        if b not in ("no independent review recorded (engineering/review.md)", PDF_BLOCKER)]
+    st["blockers"] = [PDF_BLOCKER] if pdf_missing else []
+    st["release"] = "draft" if pdf_missing else "released"
+    st["build_ready"] = not pdf_missing
+    st["released"] = dict(RELEASE)
+    return man
+
+
 def make_manifest(pack, geo, res, bsum):
     raw, p = geo["raw"], geo["p"]
     vend = vendored(pack)
     files = []
-    for rel in sorted(AUTHORED + DERIVED + vend):
+    pdf = [PDF] if RELEASE and os.path.isfile(os.path.join(pack, PDF)) else []
+    for rel in sorted(AUTHORED + DERIVED + vend + pdf):
         with open(os.path.join(pack, rel), "rb") as f:
             data = f.read()
-        role = "vendored" if rel in vend else ("derived" if rel in DERIVED else "source")
+        role = ("vendored" if rel in vend else "derived" if rel in DERIVED
+                else "release" if rel in pdf else "source")
         files.append({"path": rel, "sha256": sha256(data), "bytes": len(data), "role": role, "licence": licence_for(rel)})
     blockers = [
         "no independent review recorded (engineering/review.md)",
@@ -1640,8 +1692,8 @@ def make_manifest(pack, geo, res, bsum):
                             "upstream_revision": None, "see": "sources/selection.md"},
         "standards": STANDARDS,
         "status": {
-            "release": "draft",
-            "build_ready": False,
+            "release": "released" if RELEASE else "draft",
+            "build_ready": bool(RELEASE),
             "package_maturity": {"claimed_by_author": 3, "granted": None,
                                  "note": "the author may not grant maturity; the release gate and an independent review do"},
             "blockers": blockers,
@@ -1667,7 +1719,7 @@ def make_manifest(pack, geo, res, bsum):
             "economics": "economics/productive-economics.md",
             "changelog": "CHANGELOG.md", "licence": "LICENSE.md",
             "nameplate": "design/drawings/nameplate.svg", "okh": "okh.yml", "offline": "pack.html",
-            "printable_pdf": {"missing": PDF_BLOCKER},
+            "printable_pdf": PDF if pdf else {"missing": PDF_BLOCKER},
         },
         "calculations": {"library": {"name": "accalc", "version": res["library"], "path": LIBRARY_DIR},
                          "strength_and_stiffness_pass": res["strength_pass"],

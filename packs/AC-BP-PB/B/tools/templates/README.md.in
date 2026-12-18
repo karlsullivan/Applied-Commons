@@ -1,6 +1,6 @@
 # {{id}} revision {{revision}}: {{title}}
 
-**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+{{status_readme}}
 
 A bench for raising seedlings in seed trays and module trays in a greenhouse or polytunnel. The top is {{n_slats}} slats with {{gap}} mm gaps, so water drains through and air moves under the trays. It stands {{height}} mm high, a working height for pricking out and watering, and is built for daily wetting: pressure-treated timber, stainless screws, feet on slabs. The tray sizes set the top (table below). It serves the seedling-nursery enterprise (AC library ENT09).
 

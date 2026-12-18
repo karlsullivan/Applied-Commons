@@ -1,7 +1,8 @@
 # Change log
 
-## Revision B (draft, 2026-12-17)
+## Revision B (released 2026-12-18; draft 2026-12-17)
 
+- Released 2026-12-18 by the maintainer after independent pack review 12 (job 1942), which recommended approve. Not yet physically tested: the acceptance tests are run on the first build and recorded. A printable PDF (pack.pdf) is added.
 - Answers review job 1729 (2026-12-15, revise, documentation only); see engineering/review.md.
   - Tray layouts name the side that runs along the bench; three of A's four were impossible as written. The counts are unchanged.
   - Risk assessment: self-weight about 58 kg, as in the calculations.

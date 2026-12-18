@@ -371,11 +371,12 @@ def has_evidence(pack):
     return any(f.startswith("evidence/") and f != "evidence/README.md" for f in all_files(pack))
 
 
-def check_offline(pack, r):
+def check_offline(pack, r, man=None):
     page = read(pack, "pack.html")
+    released = ((man or {}).get("status") or {}).get("release") == "released"
     bad = re.findall(r'(?:src|srcset)\s*=\s*"(?:https?:)?//[^"]*"|<link[^>]+href="(?:https?:)?//[^"]*"|@import|url\(\s*["\']?(?:https?:)?//', page)
     r.add("offline.no_external_loads", not bad, "external loads: %s" % bad[:3] if bad else "")
-    missing = [s for s in ("Bill of materials", "Cut list", "Assembly", "Commissioning", "PB-001", "nameplate", "NOT BUILD-READY") if s not in page]
+    missing = [s for s in ("Bill of materials", "Cut list", "Assembly", "Commissioning", "PB-001", "nameplate", "RELEASED" if released else "NOT BUILD-READY") if s not in page]
     r.add("offline.complete", not missing, "pack.html lacks: %s" % ", ".join(missing) if missing else "")
 
 
@@ -383,7 +384,7 @@ def check_private(pack, r):
     terms = [t.strip().lower() for t in os.environ.get("AC_PRIVATE_TERMS", "").split(",") if t.strip()]
     hits = []
     for rel in all_files(pack):
-        if rel.endswith((".stl", ".dxf")):
+        if rel.endswith((".stl", ".dxf", ".pdf")):  # the PDF is printed from pack.html, checked as text
             continue
         txt = read(pack, rel).lower()
         hits += ["%s in %s" % (t, rel) for t in terms if re.search(r"(?<!\w)%s(?!\w)" % re.escape(t), txt)]
@@ -405,7 +406,7 @@ def run(pack):
     try:
         check_status(pack, r, man)
         check_ac_standards(pack, r, man)
-        check_offline(pack, r)
+        check_offline(pack, r, man)
         check_private(pack, r)
     except (OSError, KeyError, ValueError) as e:
         r.add("files.readable_status", False, "%s: %s" % (type(e).__name__, e))
