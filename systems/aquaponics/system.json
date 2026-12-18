@@ -42,7 +42,7 @@
       "technologies": ["food-aquaponics", "food-fish-ras"],
       "packs": [],
       "inputs": ["fingerlings", "fish-feed", "return-water"],
-      "outputs": ["fish-water"],
+      "outputs": ["fish-water", "fish"],
       "coproducts": [],
       "equipment": ["Fish tank, 1,000 L in the reference unit (an IBC tank)", "Air pump with at least two air stones: 5 to 8 L/min of air per m3 of water (TP589, AC finding 1047). SRAC 453's commercial rule, 187 L/min per kg of daily feed, gives 28 L/min for 150 g a day (aquaculture.blown_air): it assumes blown air carries all the oxygen demand", "Battery backup for the air pump: 800 Wh (67 Ah at 12 V) keeps a 5 W pump running 72 hours on lead-acid used to half its capacity (aquaculture.backup_battery)", "Net, water test kit, thermometer"],
       "material": "Feed of about 30 to 32% protein for tilapia or common carp; TP589 gives homemade recipes and names duckweed and insect larvae as supplements, not substitutes (AC findings 938, 941, 1057).",
