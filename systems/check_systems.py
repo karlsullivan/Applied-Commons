@@ -175,6 +175,13 @@ def check(system: dict, root: Path = ROOT, graph: dict | None = None) -> list[st
             if not (root / "packs" / d["pack"] / d["revision"] / "manifest.json").is_file():
                 out.append(f"{where}: pack {d['pack']} revision {d['revision']} not found")
 
+    for m in system.get("monitoring") or []:
+        if not m.get("measure") or not m.get("keep"):
+            out.append(f"monitoring {m.get('measure')!r}: needs a measure and the range to keep")
+        for k in _list(m.get("source")):
+            if k not in sources:
+                out.append(f"monitoring {m.get('measure')!r}: source {k!r} is not in sources")
+
     for d in system["dependencies"]:
         if d.get("kind") not in DEP_KINDS:
             out.append(f"dependency {d.get('item')!r}: kind {d.get('kind')!r} is not one of the section 15 kinds")

@@ -10,7 +10,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..")))
-from accalc import OutOfScope, fasteners as F, report as R, statics as S, timber as T, wind as W  # noqa: E402
+from accalc import OutOfScope, aquaculture as A, fasteners as F, report as R, statics as S, timber as T, wind as W  # noqa: E402
 
 
 def near(a, b, rel=1e-6):
@@ -201,6 +201,64 @@ def test_check():
     assert c["utilisation"] == 0.5 and c["pass"] is True
     assert R.check("B2", "x", 1.0, 0.0, "N")["pass"] is False
 
+
+
+# ---- aquaculture and aquaponics (SRAC 452, 453, 454; reference feed 150 g a day)
+
+def test_circulation_flow():
+    lo, hi = A.circulation_flow(0.15)
+    near(lo, 6.3)
+    near(hi, 12.6)
+    near(A.circulation_flow(0.45359)[0], 5 * 3.7854, 1e-2)   # published: 5 gal/min per lb of daily feed
+
+
+def test_blown_air():
+    near(A.blown_air(0.15), 28.05)
+    near(A.blown_air(1.0, airlift=True), 249.0)
+
+
+def test_biofilter_media():
+    near(A.biofilter_media(0.15, "moving bed", 1.5)[0], 0.0140625)
+    near(A.biofilter_media(0.15, "moving bed", 1.5)[1], 0.028125)
+    near(A.biofilter_media(32.0, "fluidised sand")[0], 1.0)
+
+
+def test_plant_area():
+    assert A.plant_area(0.15, "gravel or nft") == (6.0, 10.0)
+    assert A.plant_area(0.15, "raft") == (1.5, 2.5)
+
+
+def test_settling_volume():
+    assert A.settling_volume(12.6) == (189.0, 378.0)
+
+
+def test_do_saturation():
+    assert A.do_saturation(26) == 7.99 and A.do_saturation(10) == 10.92   # published, SRAC 452 Table 1
+    near(A.do_saturation(25), 8.12)
+    raises(A.do_saturation, 40)
+
+
+def test_oxygen_reserve():
+    near(A.oxygen_reserve(1000, 20, 0.582, 7.99), 25.7216, 1e-5)
+    # SRAC 452 p. 2's scenario, from which the uptake is derived: 16 minutes at 1/4 lb/gal and 84 F.
+    near(A.oxygen_reserve(1000, 0.25 * 453.59 / 3.7854, A.UPTAKE_SRAC452["0.23 kg fish, 29 C"],
+                          A.do_saturation((84 - 32) / 1.8)), 16.0, 2e-3)
+
+
+def test_backup_battery():
+    b = A.backup_battery(5, 72, 0.5, 0.9)
+    near(b["Wh"], 800.0)
+    near(b["Ah"], 800.0 / 12)
+
+
+def test_heat_loss():
+    near(A.heat_loss(5, 24, 4, 10), 100 + 10 * 2.45e6 / 86400)
+    assert A.heat_loss(5, 24, 4) == 100
+
+
+def test_bicarbonate_dose():
+    near(A.bicarbonate_dose(0.15)[0], 0.0255)
+    near(A.bicarbonate_dose(10)[1], 2.0)   # published: 10 lb of feed a day, about 2 lb of bicarbonate
 
 if __name__ == "__main__":
     fails = 0

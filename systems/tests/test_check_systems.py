@@ -81,6 +81,12 @@ def test_an_unlisted_source_fails():
     has(lambda s: proc(s, "harvest")["sources"].append("nowhere"), "source 'nowhere' is not in sources")
 
 
+
+def test_a_monitoring_row_needs_its_range_and_a_listed_source():
+    has(lambda s: s.setdefault("monitoring", []).append({"measure": "pH", "keep": "7", "source": "nowhere"}),
+        "monitoring 'pH': source 'nowhere' is not in sources")
+    has(lambda s: s.setdefault("monitoring", []).append({"measure": "pH"}), "needs a measure and the range to keep")
+
 def test_an_unlisted_material_fails():
     has(lambda s: proc(s, "grading")["outputs"].append("planks"), "material 'planks' is not listed")
 

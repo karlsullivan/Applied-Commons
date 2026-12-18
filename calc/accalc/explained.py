@@ -212,6 +212,67 @@ EXPLAINED = {
         call=dict(cid="B1", title="bending", action=9.0, resistance=18.0, unit="N/mm2"),
         key="utilisation", result=0.5,
         working="Bending stress 9.0 N/mm2 against a design strength of 18.0 N/mm2: utilisation 0.50, passes."),
+    # ---- aquaculture and aquaponics (reference unit: FAO TP589's 1,000 L media-bed unit, about 150 g of feed a day)
+    "aquaculture.circulation_flow": dict(
+        title="Recirculation flow from the daily feed",
+        equations=["Q = 42 F to 84 F", "Q in L/min, F in kg of feed a day"],
+        call=dict(feed=0.15), key=1, result=12.6,
+        working="150 g of feed a day: 42 x 0.15 = 6.3 to 84 x 0.15 = 12.6 L/min, 380 to 760 L/h."),
+    "aquaculture.blown_air": dict(
+        title="Air supply for blown-air aeration",
+        equations=["Q_air = 187 F (blown air)", "Q_air = 249 F (airlift systems)", "Q_air in L/min, F in kg of feed a day"],
+        call=dict(feed=0.15), result=28.05,
+        working="150 g of feed a day: 187 x 0.15 = 28 L/min of air. FAO TP589 asks 5 to 8 L/min per m3 of water "
+                "for its 1,000 L unit (AC finding 1047): the commercial rule is three to five times that."),
+    "aquaculture.biofilter_media": dict(
+        title="Biofilter media volume from the daily feed",
+        equations=["V = s F / L", "L = 8 to 16 kg/m3/day (moving bed); 16 to 32 (fluidised sand, floating bead)"],
+        call=dict(feed=0.15, kind="moving bed", safety=1.5), key=1, result=0.028125,
+        working="150 g a day in a moving bed reactor with a safety factor of 1.5: 1.5 x 0.15 / 16 = 0.014 m3 "
+                "to 1.5 x 0.15 / 8 = 0.028 m3, so 14 to 28 L of media."),
+    "aquaculture.plant_area": dict(
+        title="Plant growing area from the daily feed (feeding-rate ratio)",
+        equations=["A = 1000 F / R", "R = 60 to 100 g/m2/day (raft); 15 to 25 (gravel or NFT)"],
+        call=dict(feed=0.15, kind="gravel or nft"), key=0, result=6.0,
+        working="150 g a day on gravel or NFT: 150 / 25 = 6 m2 to 150 / 15 = 10 m2; as raft, 1.5 to 2.5 m2. "
+                "FAO TP589's unit puts the same feed on 3 m2 of media bed (50 g/m2/day, AC finding 939)."),
+    "aquaculture.settling_volume": dict(
+        title="Settling-basin volume from the flow",
+        equations=["V = Q t_r", "t_r = 15 to 30 min"],
+        call=dict(flow=12.6), key=1, result=378.0,
+        working="12.6 L/min held 15 to 30 minutes: 189 to 378 L, at least 1.2 m deep."),
+    "aquaculture.do_saturation": dict(
+        title="Dissolved-oxygen saturation in fresh water",
+        equations=["C_s = C_1 + (C_2 - C_1) (T - T_1) / (T_2 - T_1)",
+                   "T_1, C_1 and T_2, C_2 the rows of SRAC 452 Table 1 either side of T"],
+        call=dict(t=25), result=8.12,
+        working="25 C lies between 24 C (8.25 mg/L) and 26 C (7.99 mg/L): 8.12 mg/L."),
+    "aquaculture.oxygen_reserve": dict(
+        title="Time to oxygen stress after aeration stops",
+        equations=["t = 60 V (C_0 - C_min) / (1000 B r)",
+                   "t in minutes, V in L, C in mg/L, B in kg of fish, r in g O2 per kg per hour"],
+        call=dict(volume=1000, biomass=20, uptake=0.582, do_start=7.99, do_limit=3.0), result=25.7216,
+        working="1,000 L at 26 C, saturated (7.99 mg/L), 20 kg of fish at SRAC 452's implied 0.582 g/kg/h: "
+                "60 x 1000 x (7.99 - 3) / (1000 x 20 x 0.582) = 26 minutes to 3 mg/L. With 5 kg of fish, 103 minutes."),
+    "aquaculture.backup_battery": dict(
+        title="Battery for backup aeration",
+        equations=["E = P t / (DoD eta)", "C = E / U"],
+        call=dict(load=5, hours=72, dod=0.5, efficiency=0.9), key="Wh", result=800.0,
+        working="A 5 W air pump for 72 hours from a lead-acid battery used to half its capacity, 90 percent "
+                "battery-to-pump efficiency: 5 x 72 / (0.5 x 0.9) = 800 Wh, 67 Ah at 12 V."),
+    "aquaculture.heat_loss": dict(
+        title="Heat loss from a fish tank",
+        equations=["Q = UA (T_w - T_a) + m_e h_fg / 86400", "h_fg = 2.45 MJ/kg"],
+        call=dict(ua=5, t_water=24, t_air=4, evaporation=10), result=383.565,
+        working="A 1,000 L tank with 7.5 m2 of surface under 50 mm of insulation (lambda 0.035 W/mK, U about "
+                "0.63 W/m2K): UA about 5 W/K. Water at 24 C in air at 4 C: 5 x 20 = 100 W through the walls; "
+                "10 kg a day evaporated (1 percent of the volume) takes 10 x 2.45 MJ / 86 400 s = 284 W. "
+                "384 W in all, 9.2 kWh a day."),
+    "aquaculture.bicarbonate_dose": dict(
+        title="Sodium bicarbonate dose from the daily feed",
+        equations=["m = 0.17 F to 0.20 F"],
+        call=dict(feed=0.15), key=1, result=0.03,
+        working="150 g of feed a day: 0.17 x 150 = 26 g to 0.20 x 150 = 30 g of sodium bicarbonate a day."),
 }
 
 for _name, _x in EXPLAINED.items():
