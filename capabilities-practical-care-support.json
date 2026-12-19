@@ -1,0 +1,537 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-CARE",
+ "need": "practical-care-support",
+ "name": "Obtain help with daily living",
+ "status": "approved",
+ "family": "organisation",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Each person's urgent and safety needs met or referred the same day; abuse or neglect recognised and reported; the help each person has agreed to is in place or referred.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The needs each person defines, with consent.",
+   "safety": "Non-clinical help only: no personal care, diagnosis, treatment, childcare premises, hoists or medical devices from generic AI outputs. Identifiable health, child or care records never enter public records or the research pipeline.",
+   "locator": "",
+   "outcome": "Each person's urgent and safety needs met or referred the same day; abuse or neglect recognised and reported; the help each person has agreed to is in place or referred.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "each person's urgent or specialist needs have a verified referral route",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "consent and boundaries agreed",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "CARE07",
+     "state": "assumed",
+     "metric": "a safeguarding contact and reporting channel in place",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Consent and referral records, kept private.",
+   "unknowns": [
+    {
+     "question": "Which local services and contacts exist",
+     "research": "map:CM-CARE:CARE-R1",
+     "significance": "sets the referral routes"
+    },
+    {
+     "question": "Safeguarding and professional scope",
+     "research": "map:CM-CARE:CARE-R2",
+     "significance": "bounds the support"
+    }
+   ],
+   "acceptance": "Review with consenting users; verify local service contacts and accessible routes without disclosing sensitive details.",
+   "conditions": "Under the person's control, with privacy kept.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Review with consenting users; local service contacts and accessible routes verified without disclosing sensitive details."
+  },
+  "baseline": {
+   "condition": "Agreed everyday help arrives reliably from competent people, with cover when the usual helper cannot come; needs that cannot be met are referred.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Each person's agreed routine support needs.",
+   "safety": "Non-clinical help only: no personal care, diagnosis, treatment, childcare premises, hoists or medical devices from generic AI outputs. Identifiable health, child or care records never enter public records or the research pipeline.",
+   "locator": "",
+   "outcome": "Agreed everyday help arrives reliably from competent people, with cover when the usual helper cannot come; needs that cannot be met are referred.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "agreed tasks fulfilled",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CARE:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "per month",
+     "basis": "",
+     "state": "unknown",
+     "metric": "missed support visits",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-CARE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "every unmet need referred",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Anonymised service, missed-visit and feedback records.",
+   "unknowns": [
+    {
+     "question": "Scheduling reliability that counts as adequate",
+     "research": "map:CM-CARE:QA1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Observe agreed service delivery, review anonymised missed visits and user feedback, verify qualified service interfaces.",
+   "conditions": "Routine schedules, with backup for absence.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "backup arranged for each routine support task",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Agreed service delivery observed; anonymised missed visits and user feedback reviewed; qualified service interfaces verified."
+  },
+  "improved": {
+   "condition": "People do more for themselves where they want to; carers have a manageable workload and breaks; help continues if a carer stops.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The people supported and their carers over time.",
+   "safety": "Non-clinical help only: no personal care, diagnosis, treatment, childcare premises, hoists or medical devices from generic AI outputs. Identifiable health, child or care records never enter public records or the research pipeline.",
+   "locator": "",
+   "outcome": "People do more for themselves where they want to; carers have a manageable workload and breaks; help continues if a carer stops.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "user-defined participation outcomes met",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CARE:CARE-R4",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "h/week",
+     "basis": "",
+     "state": "unknown",
+     "metric": "carer workload",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-CARE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "breaks available to every unpaid carer",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "an unpaid carer gives regular help"
+    }
+   ],
+   "evidence": "User-led review, workload records, independent review.",
+   "unknowns": [
+    {
+     "question": "Workload and respite that count as manageable",
+     "research": "map:CM-CARE:QA1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "User-led review against agreed outcomes, access and workload records, independent safeguarding or service review as appropriate. Help reviewed with each person when their needs change; the person says whether it works for them (formerly care-quality-review).",
+   "conditions": "Sustained over several review periods.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "support continued through staff or volunteer absence",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CARE:CARE-R4",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "User-led review against agreed outcomes; access and workload records; independent safeguarding or service review as appropriate."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "care-needs-preferences",
+     "care-safeguarding"
+    ]
+   },
+   "note": "Plus verified referral routes and appropriate access.",
+   "label": "urgent needs met, safeguards, agreed help in place",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "care-needs-preferences",
+     "care-safeguarding",
+     {
+      "per": {
+       "set": "care-needs",
+       "each": {
+        "any": [
+         "care-accessible-facilities",
+         "care-household-help",
+         "care-childcare-access",
+         "care-assistive-access",
+         "mob-passenger-access"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "then": "care-carer-support",
+       "condition": "someone in the household gives unpaid care"
+      }
+     }
+    ]
+   },
+   "note": "Each need the person defines has support or a referral.",
+   "label": "agreed routine support for each applicable need",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "care-needs-preferences",
+     "care-safeguarding",
+     {
+      "per": {
+       "set": "care-needs",
+       "each": {
+        "any": [
+         "care-accessible-facilities",
+         "care-household-help",
+         "care-childcare-access",
+         "care-assistive-access",
+         "mob-passenger-access"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "then": "care-carer-support",
+       "condition": "someone in the household gives unpaid care"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "user-defined outcomes",
+   "level": "improved"
+  }
+ ],
+ "sets": {
+  "care-needs": {
+   "note": "",
+   "basis": "Support needs within the map's boundary; each person's own needs, set with consent, select those that apply.",
+   "members": [
+    "household tasks",
+    "childcare",
+    "elder and disability support",
+    "accessible facilities",
+    "access to services and transport"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "key": "CARE01",
+   "capability": "care-needs-preferences",
+   "name": "Agree and arrange the help a person needs",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CARE02",
+   "capability": "care-accessible-facilities",
+   "name": "Adapt the home to the person",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "care-needs": [
+     "accessible facilities"
+    ]
+   }
+  },
+  {
+   "key": "CARE03",
+   "capability": "care-household-help",
+   "name": "Help with household tasks",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "care-needs": [
+     "household tasks"
+    ]
+   }
+  },
+  {
+   "key": "CARE04",
+   "capability": "care-childcare-access",
+   "name": "Arrange childcare",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "care-needs": [
+     "childcare"
+    ]
+   }
+  },
+  {
+   "key": "CARE05",
+   "capability": "care-assistive-access",
+   "name": "Arrange elder and disability support and aids",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "care-needs": [
+     "elder and disability support"
+    ]
+   }
+  },
+  {
+   "key": "CARE06",
+   "capability": "mob-passenger-access",
+   "name": "Make journeys beyond walking and cycling distance",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Accessible, volunteer or patient transport to appointments and services.",
+   "covers": {
+    "care-needs": [
+     "access to services and transport"
+    ]
+   }
+  },
+  {
+   "key": "CARE07",
+   "capability": "care-safeguarding",
+   "name": "Protect people from abuse and neglect",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CARE08",
+   "capability": "care-carer-support",
+   "name": "Give carers breaks and cover",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "CARE02",
+   "to": "CARE01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE02 -> CARE01"
+  },
+  {
+   "from": "CARE05",
+   "to": "CARE01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE05 -> CARE01"
+  },
+  {
+   "from": "CARE08",
+   "to": "CARE05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE08 -> CARE05"
+  },
+  {
+   "from": "CARE08",
+   "to": "CARE04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE08 -> CARE04"
+  },
+  {
+   "from": "CARE08",
+   "to": "CARE03",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE08 -> CARE03"
+  },
+  {
+   "from": "CARE04",
+   "to": "CARE01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE04 -> CARE01"
+  },
+  {
+   "from": "CARE03",
+   "to": "CARE01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CARE CARE03 -> CARE01"
+  },
+  {
+   "from": "CARE03",
+   "to": "CARE07",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "organised support",
+   "phase": "",
+   "note": "CM-CARE CARE03 -> CARE07"
+  },
+  {
+   "from": "CARE07",
+   "to": "gov-risk-accountability",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "organised service",
+   "phase": "",
+   "note": "CM-CARE CARE07 -> GOV06"
+  }
+ ],
+ "external": [
+  {
+   "capability": "gov-risk-accountability",
+   "name": "Meet legal duties and insure the main risks",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-GOVERNANCE",
+     "node": "GOV06",
+     "need": "shared-organisation-governance",
+     "href": "capabilities-shared-organisation-governance.html"
+    }
+   ]
+  }
+ ],
+ "used_by": []
+}

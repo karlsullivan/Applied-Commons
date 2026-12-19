@@ -1,0 +1,587 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-HEALTH",
+ "need": "essential-health-care-access",
+ "name": "Access essential healthcare",
+ "status": "candidate",
+ "family": "service",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Everyone registered with a primary care provider; the emergency number reachable; essential medicines obtained and stored safely; crisis contacts for mental health known.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every household member.",
+   "safety": "Access and household practice only. Diagnosis, treatment, prescribing, compounding, clinical procedures and medical devices are for licensed professionals and products: a clinical intervention or device named here needs appropriate evidence, competent review and the applicable regulatory compliance, and sharing a technology with another map does not share its acceptance requirements. Personal health data never enters public records or the research pipeline.",
+   "locator": "",
+   "outcome": "Everyone registered with primary care; emergency care reachable; essential medicines obtained and stored safely; mental health crisis contacts known.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "household members registered with a primary care provider",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "min",
+     "basis": "",
+     "state": "unknown",
+     "metric": "travel time to urgent or emergency care",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-HEALTH:HC-R1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "each person's conditions, medicines and allergies written down at home",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "a household member has a long-term condition, regular medicines or allergies"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "crisis contacts for mental health kept where everyone can find them",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "The household's own private records.",
+   "unknowns": [
+    {
+     "question": "Access times to primary, urgent and emergency care that count as adequate",
+     "research": "map:CM-HEALTH:HC-R1",
+     "significance": "sets the access criteria"
+    }
+   ],
+   "acceptance": "Confirm registration and routes with each person, privately.",
+   "conditions": "All seasons, day and night.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Registration confirmed; emergency route known; medicine storage checked."
+  },
+  "baseline": {
+   "condition": "Vaccinations and screening up to date; maternal, newborn and infant care reachable whenever a pregnancy or infant is in the household; medicines kept through disruption; care reachable by people who cannot travel by their own means.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every household member, including pregnant women and infants.",
+   "safety": "Access and household practice only. Diagnosis, treatment, prescribing, compounding, clinical procedures and medical devices are for licensed professionals and products: a clinical intervention or device named here needs appropriate evidence, competent review and the applicable regulatory compliance, and sharing a technology with another map does not share its acceptance requirements. Personal health data never enters public records or the research pipeline.",
+   "locator": "",
+   "outcome": "Prevention up to date; maternal, newborn and infant care reachable; medicines kept through disruption; care reachable by everyone.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "",
+     "state": "unknown",
+     "metric": "supply of each chronic medicine held at home",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-HEALTH:HC-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "vaccinations follow the national schedule for each person",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "contacts",
+     "basis": "",
+     "state": "unknown",
+     "metric": "antenatal care contacts in a pregnancy",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-HEALTH:HC-R3",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "min",
+     "basis": "",
+     "state": "unknown",
+     "metric": "travel time to the planned birth facility",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-HEALTH:HC-R3",
+     "condition": ""
+    }
+   ],
+   "evidence": "Private records kept by each person.",
+   "unknowns": [
+    {
+     "question": "Supply buffers and home storage of medicines",
+     "research": "map:CM-HEALTH:HC-R2",
+     "significance": "sets the medicine criteria"
+    },
+    {
+     "question": "Maternal, newborn and infant care contacts and travel limits",
+     "research": "map:CM-HEALTH:HC-R3",
+     "significance": "sets the maternal criteria"
+    }
+   ],
+   "acceptance": "Review records and plans with each person, privately.",
+   "conditions": "All seasons, including winter closures.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Vaccination records; medicine stock check; birth and transport plan when relevant."
+  },
+  "improved": {
+   "condition": "Care reachable without travel the person cannot manage, by remote consultation where suitable; continuity with a known clinician; health reviewed as often as each person's health requires.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every household member.",
+   "safety": "Access and household practice only. Diagnosis, treatment, prescribing, compounding, clinical procedures and medical devices are for licensed professionals and products: a clinical intervention or device named here needs appropriate evidence, competent review and the applicable regulatory compliance, and sharing a technology with another map does not share its acceptance requirements. Personal health data never enters public records or the research pipeline.",
+   "locator": "",
+   "outcome": "Care reachable without travel the person cannot manage; continuity with a known clinician; health reviewed as each person's health requires.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "household members with a named primary care clinician",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's acceptance at this level, as an outcome (maintainer review 2026-12-14)",
+     "state": "assumed",
+     "metric": "routine care reachable without travel the person cannot manage",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "each person's health reviewed at the interval their conditions call for",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Private records kept by each person.",
+   "unknowns": [
+    {
+     "question": "Access times to primary care",
+     "research": "map:CM-HEALTH:HC-R1",
+     "significance": "bounds what counts as continuity"
+    }
+   ],
+   "acceptance": "Review with each person, privately.",
+   "conditions": "All seasons.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Appointment and review records."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "health-primary-care-access",
+     "comms-emergency-calling",
+     "health-medicines-access",
+     "health-mental-health-support"
+    ]
+   },
+   "note": "",
+   "label": "registered, emergency calling, medicines, crisis contacts",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "health-primary-care-access",
+     "comms-emergency-calling",
+     "health-medicines-access",
+     "health-mental-health-support",
+     "health-prevention-screening",
+     {
+      "if": {
+       "then": "health-maternal-infant-care",
+       "condition": "a pregnancy or an infant is in the household"
+      }
+     },
+     {
+      "if": {
+       "then": "ctrl-condition-monitoring",
+       "condition": "medicines or vaccines that need refrigeration are kept at home"
+      }
+     },
+     {
+      "if": {
+       "then": "mob-passenger-access",
+       "condition": "someone cannot reach care by their own means"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "prevention, maternal and infant care, care reachable for all",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "health-primary-care-access",
+     "comms-emergency-calling",
+     "health-medicines-access",
+     "health-mental-health-support",
+     "health-prevention-screening",
+     {
+      "if": {
+       "then": "health-maternal-infant-care",
+       "condition": "a pregnancy or an infant is in the household"
+      }
+     },
+     {
+      "if": {
+       "then": "ctrl-condition-monitoring",
+       "condition": "medicines or vaccines that need refrigeration are kept at home"
+      }
+     },
+     {
+      "if": {
+       "then": "mob-passenger-access",
+       "condition": "someone cannot reach care by their own means"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "teleconsultation and continuity",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "HC01",
+   "capability": "health-primary-care-access",
+   "name": "Register with and reach primary health care",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "HC02",
+   "capability": "comms-emergency-calling",
+   "name": "Reach emergency services",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Shared with CM-COMMS and CM-HOMESAFETY.",
+   "covers": {}
+  },
+  {
+   "key": "HC03",
+   "capability": "health-medicines-access",
+   "name": "Keep essential medicines safe and in date",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "HC04",
+   "capability": "health-mental-health-support",
+   "name": "Reach mental health support",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "HC05",
+   "capability": "health-prevention-screening",
+   "name": "Keep vaccinations and screening up to date",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Required from the baseline level.",
+   "covers": {}
+  },
+  {
+   "key": "HC06",
+   "capability": "health-maternal-infant-care",
+   "name": "Reach maternal, newborn and infant care",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "HC07",
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Medicines or vaccines that need refrigeration at home: a calibrated thermometer or logger with an alarm; shared with CM-PRESERVE.",
+   "covers": {}
+  },
+  {
+   "key": "HC08",
+   "capability": "mob-passenger-access",
+   "name": "Make journeys beyond walking and cycling distance",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Shared with CM-CARE.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "HC07",
+   "to": "comms-sensor-network",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "(moved 2026-12-18 from store-cold-chain-monitoring -> comms-sensor-network, closeout phase 7)"
+  },
+  {
+   "from": "HC07",
+   "to": "shel-moisture-exclusion",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H02 (moved 2026-12-18 from shel-indoor-climate-control -> shel-moisture-exclusion, closeout phase 7)"
+  },
+  {
+   "from": "HC07",
+   "to": "shel-ventilation-moisture",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H04 (moved 2026-12-18 from shel-indoor-climate-control -> shel-ventilation-moisture, closeout phase 7)"
+  },
+  {
+   "from": "HC07",
+   "to": "space-heating-cold-climate",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H05 (moved 2026-12-18 from shel-indoor-climate-control -> space-heating-cold-climate, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "comms-sensor-network",
+   "name": "Collect sensor readings across the property",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-COMMS",
+     "node": "CO06",
+     "need": "rural-communication-and-information",
+     "href": "capabilities-rural-communication-and-information.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-moisture-exclusion",
+   "name": "Exclude bulk water and ground moisture",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H02",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-ventilation-moisture",
+   "name": "Ventilation and moisture control",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-AIR",
+     "node": "AIR03",
+     "need": "safe-breathable-air",
+     "href": "capabilities-safe-breathable-air.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H04",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "space-heating-cold-climate",
+   "name": "Heat living spaces through cold winters",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON10",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H05",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "ctrl-process-automation",
+   "name": "Control processes automatically",
+   "node": "HC07",
+   "published": true,
+   "maps": [],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "food-aquaculture",
+   "name": "Farm fish (aquaculture)",
+   "node": "HC07",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tank culture",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "food-soilless-cultivation",
+   "name": "Grow crops without soil",
+   "node": "HC07",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "mnt-tasks-triggers",
+   "name": "Carry out planned maintenance",
+   "node": "HC07",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-WATER",
+    "CM-SANITATION"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7)"
+  },
+  {
+   "capability": "store-root-cellar",
+   "name": "Store fresh produce at the conditions each crop needs",
+   "node": "HC07",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Monitor humidity with a hygrometer and temperature with a recording thermometer. (moved 2026-12-18 from store-root-cellar -> store-cold-chain-monitoring, closeout phase 7)"
+  }
+ ]
+}

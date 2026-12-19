@@ -1,0 +1,645 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-MAINTENANCE",
+ "need": "asset-maintenance",
+ "name": "Maintain productive assets and services",
+ "status": "approved",
+ "family": "service",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Critical assets in safe working order: each has a named keeper and is checked before use, and an asset with a defect that makes it unsafe is taken out of use until it is repaired and tested.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The critical assets of the households' services.",
+   "safety": "No release with an unresolved critical defect; statutory work is mandatory regardless of cost; safe isolation before work; competent people for safety-critical repairs.",
+   "locator": "",
+   "outcome": "Critical assets in safe working order: each has a named keeper and is checked before use, and an asset with a defect that makes it unsafe is taken out of use until it is repaired and tested.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "every critical asset registered with an owner and safe-use condition",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "defective assets quarantined and escalated",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "essential instructions accessible for every critical asset",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Register sample, quarantine and referral records.",
+   "unknowns": [
+    {
+     "question": "Which assets are critical",
+     "research": "map:CM-MAINTENANCE:MNT-R1",
+     "significance": "sets coverage"
+    }
+   ],
+   "acceptance": "Walkdown and register sample; demonstrate quarantine and fault referral.",
+   "conditions": "In use, with defects found by operators or inspection.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Walkdown and register sample; quarantine and fault referral demonstrated."
+  },
+  "baseline": {
+   "condition": "Planned maintenance done on time and recorded for the critical assets, with spares on hand and faults repaired and tested before reuse.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Selected critical assets and their maintenance tasks.",
+   "safety": "No release with an unresolved critical defect; statutory work is mandatory regardless of cost; safe isolation before work; competent people for safety-critical repairs.",
+   "locator": "",
+   "outcome": "Planned maintenance done on time and recorded for the critical assets, with spares on hand and faults repaired and tested before reuse.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "critical assets with defined tasks, intervals and spares",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MAINTENANCE:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "tasks",
+     "basis": "",
+     "state": "unknown",
+     "metric": "overdue critical maintenance tasks",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MAINTENANCE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "MNT07",
+     "state": "assumed",
+     "metric": "restoration verified by a functional test or qualified release before reuse",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Work orders, task samples, restoration tests.",
+   "unknowns": [
+    {
+     "question": "Manufacturer intervals for each asset class",
+     "research": "map:CM-MAINTENANCE:MNT-R2",
+     "significance": "sets the tasks"
+    }
+   ],
+   "acceptance": "Sample completed work, compare with manufacturer or competent requirements, test safe restoration and record overdue work.",
+   "conditions": "A season of operation.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time to restore a critical asset",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MAINTENANCE:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Completed work sampled against manufacturer or competent requirements; safe restoration tested; overdue work recorded."
+  },
+  "improved": {
+   "condition": "Failure and cost history drives justified maintenance and renewal decisions; critical service availability improves without excessive maintenance.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The critical assets over their service lives.",
+   "safety": "No release with an unresolved critical defect; statutory work is mandatory regardless of cost; safe isolation before work; competent people for safety-critical repairs.",
+   "locator": "",
+   "outcome": "Failure and cost history drives maintenance and renewal decisions; critical service availability improves without excessive maintenance.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "verified availability of critical services",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MAINTENANCE:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "maintenance cost relative to baseline at equal or better availability",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MAINTENANCE:MNT-R4",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "a renewal plan for every critical asset",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Failure, downtime and cost trends; review record.",
+   "unknowns": [
+    {
+     "question": "Failure and downtime history",
+     "research": "map:CM-MAINTENANCE:MNT-R4",
+     "significance": "drives renewal decisions"
+    }
+   ],
+   "acceptance": "Trend failures, downtime and cost against baseline and service targets; independent review of critical maintenance changes. Repeat failures and rising costs reviewed at least yearly, and maintenance changed or the asset replaced on that evidence (formerly mnt-reliability-renewal).",
+   "conditions": "Several seasons of failure and cost history.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repeat faults per asset per year",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MAINTENANCE:MNT-R4",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Failures, downtime and cost trended against baseline and service targets; independent review of critical maintenance changes."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "mnt-asset-register",
+     "mnt-fault-response",
+     "mnt-defect-inspection"
+    ]
+   },
+   "note": "Plus applicable instructions.",
+   "label": "critical assets safe, unsafe ones out of use",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "mnt-asset-register",
+     "mnt-tasks-triggers",
+     "mnt-defect-inspection",
+     "con-essential-inventories",
+     "mnt-fault-response"
+    ]
+   },
+   "note": "",
+   "label": "planned maintenance with records",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "mnt-asset-register",
+     "mnt-tasks-triggers",
+     "mnt-defect-inspection",
+     "con-essential-inventories",
+     "mnt-fault-response"
+    ]
+   },
+   "note": "",
+   "label": "evidence-led renewal",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "MNT01",
+   "capability": "mnt-asset-register",
+   "name": "Keep an asset register",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "MNT03",
+   "capability": "mnt-tasks-triggers",
+   "name": "Carry out planned maintenance",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "MNT04",
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "MNT05",
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Critical spares and consumables stocked with reorder levels; specialist services are external dependencies.",
+   "covers": {}
+  },
+  {
+   "key": "MNT06",
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "MNT05",
+   "to": "MNT03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT05 -> MNT03 (moved 2026-12-18 from mnt-spares-services -> mnt-tasks-triggers, closeout phase 7)"
+  },
+  {
+   "from": "MNT05",
+   "to": "store-packaging-traceability",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON05 -> store-packaging-traceability"
+  },
+  {
+   "from": "MNT06",
+   "to": "MNT05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> MNT05 (moved 2026-12-18 from mnt-fault-response -> mnt-spares-services, closeout phase 7)"
+  },
+  {
+   "from": "MNT06",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "mechanical repairs",
+   "phase": "",
+   "note": "bearing, belt, chain and gearbox replacement"
+  },
+  {
+   "from": "MNT06",
+   "to": "MNT04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "from": "MNT06",
+   "to": "skl-competence-assessment",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tasks that need verified competence",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> SKL06"
+  },
+  {
+   "from": "MNT06",
+   "to": "ws-digital-fabrication",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "from": "MNT06",
+   "to": "ws-electronics-repair",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "failed controllers, chargers and drives (change 4)"
+  },
+  {
+   "from": "MNT06",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W02"
+  },
+  {
+   "from": "MNT06",
+   "to": "ws-work-holding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W03 (moved 2026-12-18 from mnt-fault-response -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "MNT03",
+   "to": "ctrl-condition-monitoring",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7)"
+  },
+  {
+   "from": "MNT03",
+   "to": "MNT01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT03 -> MNT01"
+  },
+  {
+   "from": "MNT03",
+   "to": "water-quality-testing",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA06 (moved 2026-12-18 from water-operation-maintenance -> water-quality-testing, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "store-packaging-traceability",
+   "name": "Package, label and trace goods",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-EXCHANGE",
+     "node": "EXC04",
+     "need": "local-exchange",
+     "href": "capabilities-local-exchange.html"
+    },
+    {
+     "key": "CM-PRESERVE",
+     "node": "P09",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "skl-competence-assessment",
+   "name": "Show the task can be done safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SKILLS",
+     "node": "SKL06",
+     "need": "practical-skills-transfer",
+     "href": "capabilities-practical-skills-transfer.html"
+    },
+    {
+     "key": "CM-SHARED",
+     "node": "SHR05",
+     "need": "shared-productive-assets",
+     "href": "capabilities-shared-productive-assets.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-digital-fabrication",
+   "name": "Make small plastic parts, jigs and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W13",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-electronics-repair",
+   "name": "Make and repair electronic assemblies",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W14",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measurement and quality checking",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W03",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-HEALTH",
+     "node": "HC07",
+     "need": "essential-health-care-access",
+     "href": "capabilities-essential-health-care-access.html"
+    },
+    {
+     "key": "CM-WATER",
+     "node": "WA13",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    },
+    {
+     "key": "CM-PRESERVE",
+     "node": "P10",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H08",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "water-quality-testing",
+   "name": "Water-quality testing",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA06",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mat-item-recovery",
+   "name": "Recover serviceable items and components",
+   "node": "MNT06",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance"
+  },
+  {
+   "capability": "shr-asset-inventory",
+   "name": "Lend and return shared items",
+   "node": "MNT01",
+   "published": true,
+   "maps": [
+    "CM-SHARED"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SHARED SHR03 -> MNT01"
+  }
+ ]
+}

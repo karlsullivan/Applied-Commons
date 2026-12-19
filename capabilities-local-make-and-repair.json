@@ -1,0 +1,1290 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-WORKSHOP",
+ "need": "local-make-and-repair",
+ "name": "Make and repair tools, machines and spare parts locally",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Access to safe basic hand-tool work, workholding, measurement, sharpening and routine repairs; dangerous or out-of-scope work referred externally.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The households' routine repair jobs, from the job basket.",
+   "safety": "Safety-critical repairs (load-bearing, lifting, pressure, electrical) go to competent specialists; machine guarding, dust, fire and ventilation controls before use.",
+   "locator": "",
+   "outcome": "Safe hand-tool work, workholding, measurement, sharpening and routine repairs; dangerous or out-of-scope work referred out.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "share of basket repair jobs done locally",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "AC-proposed",
+     "state": "assumed",
+     "metric": "repaired items returned to safe use",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repair success rate",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Job records with measurements; inspection checklist.",
+   "unknowns": [
+    {
+     "question": "Which jobs the households actually need",
+     "research": "map:CM-WORKSHOP:WS-R1",
+     "significance": "sets the basket"
+    }
+   ],
+   "acceptance": "Demonstrate a measured, documented simple repair and basic timber assembly; inspect the workstation and safe-use arrangements.",
+   "conditions": "Hand tools at least; power only for powered routes.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "A measured, documented simple repair and a basic timber assembly; inspection of the workstation and safe-use arrangements."
+  },
+  "baseline": {
+   "condition": "Common timber fabrication, non-safety-critical metal repairs and repeatable assemblies done locally; specialist operations obtained when needed.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The recorded job basket, including jobs routed to regional specialists.",
+   "safety": "Safety-critical repairs (load-bearing, lifting, pressure, electrical) go to competent specialists; machine guarding, dust, fire and ventilation controls before use.",
+   "locator": "",
+   "outcome": "Common timber fabrication, non-safety-critical metal repairs and repeatable assemblies done locally; specialist operations obtained when needed.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "share of the basket fulfilled (locally or by a specialist)",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "",
+     "state": "unknown",
+     "metric": "median lead time per job",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "parts within the drawing's tolerance",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:WS-R6",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "jobs needing rework",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Basket job records.",
+   "unknowns": [
+    {
+     "question": "Lead time and rework that count as adequate",
+     "research": "map:CM-WORKSHOP:QA1",
+     "significance": "sets the targets"
+    }
+   ],
+   "acceptance": "Complete a representative basket of locally selected jobs using drawings and acceptance criteria; record time, cost, fit and rework.",
+   "conditions": "A shared workshop with power for the powered routes; regional services for machining and qualified welding.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "A representative basket of jobs completed from drawings with acceptance criteria; time, cost, fit and rework recorded."
+  },
+  "improved": {
+   "condition": "Interchangeable parts or assemblies produced repeatably within specified tolerances, sustaining a repair-to-production service.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Repeat parts and assemblies from the basket.",
+   "safety": "Safety-critical repairs (load-bearing, lifting, pressure, electrical) go to competent specialists; machine guarding, dust, fire and ventilation controls before use.",
+   "locator": "",
+   "outcome": "Interchangeable parts or assemblies produced repeatably within specified tolerances, sustaining a repair-to-production service.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "units",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repeat units per month",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repeat units within tolerance",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:WS-R6",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "defect rate",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-WORKSHOP:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Repeat build records and independent check reports.",
+   "unknowns": [
+    {
+     "question": "Tolerances each repeat part must hold",
+     "research": "map:CM-WORKSHOP:WS-R6",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Repeat builds with independent fit and function checks; measure lead time, defect rate, net value and external dependency.",
+   "conditions": "Controlled drawings and revisions; independent checks.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Repeat builds with independent fit and function checks; lead time, defect rate, net value and external dependency measured."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "ws-safe-workspace",
+     "ws-metrology",
+     "ws-work-holding",
+     "ws-tool-sharpening",
+     "mnt-fault-response"
+    ]
+   },
+   "note": "W04 may be met by a sharpening service; W10 in limited scope.",
+   "label": "safe hand-tool work and routine repair",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "ws-safe-workspace",
+     "ws-metrology",
+     "ws-work-holding",
+     "ws-tool-sharpening",
+     "ws-woodworking",
+     "ws-hand-tools-fastening",
+     "ws-metal-cutting-forming",
+     "ws-metal-fabrication-welding",
+     "mnt-fault-response"
+    ]
+   },
+   "note": "W08 by access; a regional service satisfies it.",
+   "label": "common timber and metal work",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "ws-safe-workspace",
+     "ws-metrology",
+     "ws-work-holding",
+     "ws-tool-sharpening",
+     "ws-woodworking",
+     "ws-hand-tools-fastening",
+     "ws-metal-cutting-forming",
+     "ws-metal-fabrication-welding",
+     {
+      "if": {
+       "then": "ws-machining",
+       "condition": "the parts need turned, milled or ground features"
+      }
+     },
+     "mnt-fault-response",
+     "ws-design-cad",
+     "ws-materials-quality",
+     {
+      "if": {
+       "then": "mech-machine-power",
+       "condition": "machines are driven by a motor or engine"
+      }
+     },
+     {
+      "if": {
+       "then": "mech-power-transmission",
+       "condition": "machines are driven by a motor or engine"
+      }
+     },
+     {
+      "if": {
+       "then": "ws-digital-fabrication",
+       "condition": "plastic parts, jigs or spares are made locally"
+      }
+     },
+     {
+      "if": {
+       "then": "ws-electronics-repair",
+       "condition": "electronic controls or assemblies are repaired or made locally"
+      }
+     },
+     {
+      "if": {
+       "then": "ws-casting",
+       "condition": "metal parts are cast locally"
+      }
+     },
+     {
+      "if": {
+       "then": "ws-forging",
+       "condition": "tools or parts are forged or heat-treated locally"
+      }
+     }
+    ]
+   },
+   "note": "W09 can remain regional.",
+   "label": "repeatable production",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "W01",
+   "capability": "ws-safe-workspace",
+   "name": "Safe working environment",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "W02",
+   "capability": "ws-metrology",
+   "name": "Measurement and quality checking",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Demonstrate tolerance and repeatability against an appropriate reference.",
+   "covers": {}
+  },
+  {
+   "key": "W03",
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Verify stability and intended loads.",
+   "covers": {}
+  },
+  {
+   "key": "W04",
+   "capability": "ws-tool-sharpening",
+   "name": "Maintain cutting tools",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "W05",
+   "capability": "ws-woodworking",
+   "name": "Cut and shape timber parts",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Dust control; power only for powered routes.",
+   "covers": {}
+  },
+  {
+   "key": "W06",
+   "capability": "ws-hand-tools-fastening",
+   "name": "Assemble, fasten and finish parts",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Joint duty and repeatability to be shown per product.",
+   "covers": {}
+  },
+  {
+   "key": "W07",
+   "capability": "ws-metal-cutting-forming",
+   "name": "Cut, drill and form metal",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "W08",
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Access is enough at baseline; a regional service satisfies it.",
+   "covers": {}
+  },
+  {
+   "key": "W09",
+   "capability": "ws-machining",
+   "name": "Make precise turned, milled and ground parts",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Can remain regional; drawings, workholding and material identification required.",
+   "covers": {}
+  },
+  {
+   "key": "W10",
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Repairs to the workshop's own machines and tools; limited scope at minimum level: manufacturer requirements, isolation, competency.",
+   "covers": {}
+  },
+  {
+   "key": "W11",
+   "capability": "ws-design-cad",
+   "name": "Design for repeatable production",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Verify by independent reproduction.",
+   "covers": {}
+  },
+  {
+   "key": "W12",
+   "capability": "ws-materials-quality",
+   "name": "Inspect and accept materials and parts",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "W13",
+   "capability": "ws-digital-fabrication",
+   "name": "Make small plastic parts, jigs and spares",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Small plastic parts, jigs and spares made to a drawing, or bought (change 4).",
+   "covers": {}
+  },
+  {
+   "key": "W14",
+   "capability": "ws-electronics-repair",
+   "name": "Make and repair electronic assemblies",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Diagnosis and repair of controllers, chargers, pumps and appliances (change 4).",
+   "covers": {}
+  },
+  {
+   "key": "W15",
+   "capability": "ws-casting",
+   "name": "Cast metal parts",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Metal parts and tools by casting and hot working; safety-critical (change 4).",
+   "covers": {}
+  },
+  {
+   "key": "W16",
+   "capability": "mech-machine-power",
+   "name": "Drive machines with rotary, hydraulic or pneumatic power",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "W17",
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "W18",
+   "capability": "ws-forging",
+   "name": "Forge and heat-treat metal",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-18 (closeout phase 7).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "W16",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mains-powered motor",
+   "phase": "",
+   "note": "supply, protection and isolation"
+  },
+  {
+   "from": "W16",
+   "to": "W17",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "couplings, shafts and drives between the power source and the machine"
+  },
+  {
+   "from": "W16",
+   "to": "W14",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "variable-speed drive, soft starter or electric drive controller",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "W17",
+   "to": "W09",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "shafts, keys and gears made locally"
+  },
+  {
+   "from": "W17",
+   "to": "W02",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "fits, alignment and wear measurement"
+  },
+  {
+   "from": "W10",
+   "to": "con-essential-inventories",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> MNT05 (moved 2026-12-18 from mnt-fault-response -> mnt-spares-services, closeout phase 7)"
+  },
+  {
+   "from": "W10",
+   "to": "W17",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "mechanical repairs",
+   "phase": "",
+   "note": "bearing, belt, chain and gearbox replacement"
+  },
+  {
+   "from": "W10",
+   "to": "mnt-defect-inspection",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "from": "W10",
+   "to": "skl-competence-assessment",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tasks that need verified competence",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> SKL06"
+  },
+  {
+   "from": "W10",
+   "to": "W13",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "from": "W10",
+   "to": "W14",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "failed controllers, chargers and drives (change 4)"
+  },
+  {
+   "from": "W10",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W02"
+  },
+  {
+   "from": "W10",
+   "to": "W03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W03 (moved 2026-12-18 from mnt-fault-response -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "W15",
+   "to": "W05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Castings from wooden patterns. (moved 2026-12-18 from ws-casting-forging -> ws-woodworking, closeout phase 7)"
+  },
+  {
+   "from": "W11",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W11 -> W02"
+  },
+  {
+   "from": "W13",
+   "to": "W11",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "W13",
+   "to": "ws-polymer-recycling",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "printing feedstock is made from recovered plastic",
+   "phase": "",
+   "note": "Printing feedstock from recovered plastic (pellet extruder, plastic lab)."
+  },
+  {
+   "from": "W06",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W06 -> W02"
+  },
+  {
+   "from": "W06",
+   "to": "W05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or purchased prepared parts"
+  },
+  {
+   "from": "W06",
+   "to": "W03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W06 -> W03 (moved 2026-12-18 from ws-hand-tools-fastening -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "W09",
+   "to": "W16",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered machine tools",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "W09",
+   "to": "W17",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "spindle and feed drives"
+  },
+  {
+   "from": "W09",
+   "to": "W15",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Gingery route: the foundry makes the castings for the lathe. (moved 2026-12-18 from ws-machining -> ws-casting-forging, closeout phase 7)"
+  },
+  {
+   "from": "W09",
+   "to": "W11",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "drawings"
+  },
+  {
+   "from": "W09",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Assessing and reconditioning machines needs measuring devices and surface plates."
+  },
+  {
+   "from": "W12",
+   "to": "timber-grading",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT06 -> timber-grading (moved 2026-12-18 from mat-fitness-verification -> timber-grading, closeout phase 7)"
+  },
+  {
+   "from": "W12",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W12 -> W02"
+  },
+  {
+   "from": "W07",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W07 -> W02"
+  },
+  {
+   "from": "W07",
+   "to": "W03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W07 -> W03 (moved 2026-12-18 from ws-metal-cutting-forming -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "W08",
+   "to": "elec-supply-access",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Electric welders need a strong supply or generator."
+  },
+  {
+   "from": "W08",
+   "to": "skl-competence-assessment",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "welding or brazing done in the shop",
+   "phase": "",
+   "note": "CM-WORKSHOP W08 -> skl-competence-assessment"
+  },
+  {
+   "from": "W08",
+   "to": "W07",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or purchased parts"
+  },
+  {
+   "from": "W08",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W08 -> W02"
+  },
+  {
+   "from": "W08",
+   "to": "W04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-FOOD FD13 -> ws-tool-sharpening (moved 2026-12-18 from food-farm-tools-self-build -> ws-tool-sharpening, closeout phase 7)"
+  },
+  {
+   "from": "W08",
+   "to": "W03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W08 -> W03 (moved 2026-12-18 from ws-metal-fabrication-welding -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "W01",
+   "to": "shel-structure-envelope",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "workshop in a building; existing suitable premises may satisfy",
+   "phase": "",
+   "note": "CM-INFRA ws-safe-workspace -> INF06"
+  },
+  {
+   "from": "W04",
+   "to": "W01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W04 -> W01"
+  },
+  {
+   "from": "W04",
+   "to": "W03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W04 -> W03 (moved 2026-12-18 from ws-tool-sharpening -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "W05",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered tools",
+   "phase": "",
+   "note": "power is conditional"
+  },
+  {
+   "from": "W05",
+   "to": "timber-grading",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "products made from own or local timber stock",
+   "phase": "",
+   "note": "CM-TIMBER T07 -> T06"
+  },
+  {
+   "from": "W05",
+   "to": "W02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W05 -> W02"
+  },
+  {
+   "from": "W05",
+   "to": "W04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or bought replacement blades"
+  },
+  {
+   "from": "W05",
+   "to": "W03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W05 -> W03 (moved 2026-12-18 from ws-woodworking -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "W03",
+   "to": "W01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W03 -> W01 (moved 2026-12-18 from ws-workshop-handling-storage -> ws-safe-workspace, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT05",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON05",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT04",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-INFRA",
+     "node": "INF09",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "skl-competence-assessment",
+   "name": "Show the task can be done safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SKILLS",
+     "node": "SKL06",
+     "need": "practical-skills-transfer",
+     "href": "capabilities-practical-skills-transfer.html"
+    },
+    {
+     "key": "CM-SHARED",
+     "node": "SHR05",
+     "need": "shared-productive-assets",
+     "href": "capabilities-shared-productive-assets.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-polymer-recycling",
+   "name": "Plastic recycling into stock and products",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MATERIALS",
+     "node": "MAT11",
+     "need": "useful-materials-recovered",
+     "href": "capabilities-useful-materials-recovered.html"
+    }
+   ]
+  },
+  {
+   "capability": "timber-grading",
+   "name": "Identify, grade and allocate timber",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-TIMBER",
+     "node": "T06",
+     "need": "local-timber-conversion",
+     "href": "capabilities-local-timber-conversion.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-supply-access",
+   "name": "Access electrical supply",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E02",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-structure-envelope",
+   "name": "Weatherproof structure and wall systems",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF06",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "ctrl-process-automation",
+   "name": "Control processes automatically",
+   "node": "W17",
+   "published": true,
+   "maps": [],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "ctrl-process-automation",
+   "name": "Control processes automatically",
+   "node": "W14",
+   "published": true,
+   "maps": [],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "farm-traction-earthmoving",
+   "name": "Excavate, grade and move earth",
+   "node": "W16",
+   "published": true,
+   "maps": [
+    "CM-INFRA"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "LifeTrac 6 used three Power Cubes bolted together (75 hp); a Power Cube can move to other machines."
+  },
+  {
+   "capability": "farm-traction-earthmoving",
+   "name": "Excavate, grade and move earth",
+   "node": "W08",
+   "published": true,
+   "maps": [
+    "CM-INFRA"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "NorTrackTor frame fully welded for durability."
+  },
+  {
+   "capability": "food-grain-milling",
+   "name": "Mill grain into flour and meal",
+   "node": "W16",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Powered mills and presses; hand and animal power also work (FAO: ghani oil mills, hand querns). (moved 2026-12-18 from food-processing-milling-pressing -> mech-machine-power, closeout phase 7)"
+  },
+  {
+   "capability": "food-grain-milling",
+   "name": "Mill grain into flour and meal",
+   "node": "W17",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Powered mills and presses; hand and animal power also work (FAO: ghani oil mills, hand querns). (moved 2026-12-18 from food-processing-milling-pressing -> mech-power-transmission, closeout phase 7)"
+  },
+  {
+   "capability": "food-pest-weed-management",
+   "name": "Protect crops from pests, diseases and weeds",
+   "node": "W08",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "hoes and mechanical weeders (change 6) (moved 2026-12-18 from food-pest-weed-management -> food-farm-tools-self-build, closeout phase 7)"
+  },
+  {
+   "capability": "food-soil-preparation",
+   "name": "Cultivate soil and prepare beds",
+   "node": "W08",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "implements for bed and field preparation (change 6) (moved 2026-12-18 from food-soil-preparation -> food-farm-tools-self-build, closeout phase 7)"
+  },
+  {
+   "capability": "mat-item-recovery",
+   "name": "Recover serviceable items and components",
+   "node": "W10",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance"
+  },
+  {
+   "capability": "mat-stock-preparation",
+   "name": "Prepare suitable material stock",
+   "node": "W07",
+   "published": true,
+   "maps": [
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT05 -> ws-metal-cutting-forming"
+  },
+  {
+   "capability": "mat-stock-preparation",
+   "name": "Prepare suitable material stock",
+   "node": "W05",
+   "published": true,
+   "maps": [
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT05 -> ws-woodworking"
+  },
+  {
+   "capability": "skl-supervised-instruction",
+   "name": "Learn by supervised practice",
+   "node": "W01",
+   "published": true,
+   "maps": [
+    "CM-SKILLS"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "workshop tasks",
+   "phase": "",
+   "note": "CM-SKILLS SKL04 -> ws-safe-workspace (moved 2026-12-18 from skl-practice-environment -> ws-safe-workspace, closeout phase 7)"
+  },
+  {
+   "capability": "timber-residue-use",
+   "name": "Recover timber residues",
+   "node": "W05",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-TIMBER T09 -> T07"
+  },
+  {
+   "capability": "timber-sawmilling",
+   "name": "Convert logs to rough stock",
+   "node": "W16",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "where the mill is driven electrically",
+   "phase": "",
+   "note": "high starting load; dust-protected enclosure"
+  },
+  {
+   "capability": "timber-sawmilling",
+   "name": "Convert logs to rough stock",
+   "node": "W17",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "blade or band drive, guarded"
+  },
+  {
+   "capability": "timber-sawmilling",
+   "name": "Convert logs to rough stock",
+   "node": "W04",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "saw teeth"
+  },
+  {
+   "capability": "water-lifting",
+   "name": "Water lifting (pumping)",
+   "node": "W16",
+   "published": true,
+   "maps": [
+    "CM-WATER"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "where the pump is electric",
+   "phase": "",
+   "note": "continuous duty; enclosure for a wet location"
+  },
+  {
+   "capability": "ws-polymer-recycling",
+   "name": "Plastic recycling into stock and products",
+   "node": "W08",
+   "published": true,
+   "maps": [
+    "CM-MATERIALS"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the machines are built locally",
+   "phase": "",
+   "note": "Precious Plastic machines are welded steel."
+  }
+ ]
+}

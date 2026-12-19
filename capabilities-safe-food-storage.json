@@ -1,0 +1,1130 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-PRESERVE",
+ "need": "safe-food-storage",
+ "name": "Preserve nutritious food throughout the year",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Selected staple and perishable foods stored by a safe method suited to each commodity and eaten before they spoil; unsafe batches identified and discarded.",
+   "note": "Reference parameters: refrigerated food at or below 4 °C and frozen at -18 °C (US FDA); low-acid foods canned only by tested pressure-canning procedures (USDA 2015).",
+   "basis": "ac-proposed",
+   "demand": "The foods the household selects.",
+   "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+   "locator": "",
+   "outcome": "Selected staple and perishable foods stored by a safe method suited to each commodity and eaten before they spoil; unsafe batches identified and discarded.",
+   "sources": [
+    "fda-storing-food-safely",
+    "usda-home-canning-2015"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg-months",
+     "basis": "",
+     "state": "unknown",
+     "metric": "usable kg-months stored",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-PRESERVE:PR-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "US FDA",
+     "state": "evidenced",
+     "metric": "refrigerated food temperature",
+     "source": "fda-storing-food-safely",
+     "target": 4.0,
+     "compare": "<=",
+     "locator": "",
+     "research": "",
+     "condition": "chilled storage is used"
+    },
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "US FDA",
+     "state": "evidenced",
+     "metric": "frozen food temperature",
+     "source": "fda-storing-food-safely",
+     "target": -18.0,
+     "compare": "<=",
+     "locator": "",
+     "research": "",
+     "condition": "frozen storage is used"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "USDA 2015",
+     "state": "evidenced",
+     "metric": "low-acid foods canned only by tested pressure-canning procedures",
+     "source": "usda-home-canning-2015",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "low-acid foods are canned"
+    }
+   ],
+   "evidence": "Batch and storage records.",
+   "unknowns": [
+    {
+     "question": "Which foods the household stores",
+     "research": "map:CM-PRESERVE:PR-R2",
+     "significance": "selects the foods"
+    }
+   ],
+   "acceptance": "Record product, conditions, batch, validated procedure where needed, inspection and discard rules.",
+   "conditions": "The storage period of each selected food.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Product, conditions, batch, validated procedure where needed, inspection and discard rules recorded."
+  },
+  "baseline": {
+   "condition": "Stored and preserved food covers the household's needs between harvests, by validated methods, each food kept at the conditions it needs.",
+   "note": "Commodity conditions from UMaine Extension #4135 (for example potatoes 3-4 °C at 90-95% RH; onions 0 °C at 65-70% RH) apply per commodity.",
+   "basis": "ac-proposed",
+   "demand": "Every food group of the household's basket, for its storage period.",
+   "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+   "locator": "",
+   "outcome": "Stored and preserved food covers the household's needs between harvests, by validated methods, each food kept at the conditions it needs.",
+   "sources": [
+    "umaine-4135-storage"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg-months",
+     "basis": "",
+     "state": "unknown",
+     "metric": "usable kg-months stored against the basket",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-PRESERVE:PR-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "US FDA",
+     "state": "evidenced",
+     "metric": "refrigerated food temperature",
+     "source": "fda-storing-food-safely",
+     "target": 4.0,
+     "compare": "<=",
+     "locator": "",
+     "research": "",
+     "condition": "chilled storage is used"
+    },
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "US FDA",
+     "state": "evidenced",
+     "metric": "frozen food temperature",
+     "source": "fda-storing-food-safely",
+     "target": -18.0,
+     "compare": "<=",
+     "locator": "",
+     "research": "",
+     "condition": "frozen storage is used"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "UMaine Extension #4135 by commodity (for example potatoes 3-4 °C at 90-95% RH)",
+     "state": "evidenced",
+     "metric": "each commodity held at its storage conditions",
+     "source": "umaine-4135-storage",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "storage loss by food group",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-PRESERVE:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Inventory, storage logs and loss records for each food group.",
+   "unknowns": [
+    {
+     "question": "Losses each route achieves per food group",
+     "research": "map:CM-PRESERVE:QA1",
+     "significance": "sets the targets"
+    },
+    {
+     "question": "Tested procedures for the basket",
+     "research": "map:CM-PRESERVE:PR-R5",
+     "significance": "decides the canning and fermentation routes"
+    }
+   ],
+   "acceptance": "Measure harvest input, usable output, spoilage, inventory and storage performance through the intended period.",
+   "conditions": "Through the year, including the storage season's temperature swings.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Harvest input, usable output, spoilage, inventory and storage performance measured through the intended period."
+  },
+  "improved": {
+   "condition": "Reduced seasonal losses, cost or energy per usable kg; repeatable, traceable batches suitable for intended use or lawful sale.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The household's basket, and any products for sale.",
+   "safety": "No canning schedules are invented; low-acid foods only by tested pressure-canning procedures; unsafe batches identified and discarded. Sale requires food-business compliance where applied.",
+   "locator": "",
+   "outcome": "Lower seasonal losses, cost or energy per usable kg; repeatable, traceable batches suitable for their use or for lawful sale.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg-months",
+     "basis": "",
+     "state": "unknown",
+     "metric": "usable kg-months stored against the basket",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-PRESERVE:PR-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "loss per usable kg relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<",
+     "locator": "",
+     "research": "map:CM-PRESERVE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "kWh/kg",
+     "basis": "",
+     "state": "unknown",
+     "metric": "energy per usable kg",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-PRESERVE:PR-R4",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "every batch traceable",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "preserved food is sold or given beyond the household"
+    }
+   ],
+   "evidence": "Matched comparison records; batch traceability records.",
+   "unknowns": [
+    {
+     "question": "Drying or freezing on lifecycle cost",
+     "research": "map:CM-PRESERVE:PR-R4",
+     "significance": "decides routes"
+    },
+    {
+     "question": "Requirements for selling food where applied",
+     "research": "map:CM-PRESERVE:PR-R6",
+     "significance": "decides sale"
+    }
+   ],
+   "acceptance": "Compare matched products and conditions; measure yields, energy, labour and quality; meet applicable food-business requirements.",
+   "conditions": "Through the year.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Matched products and conditions compared; yields, energy, labour and quality measured; food-business requirements met where products are sold."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     {
+      "if": {
+       "then": "food-post-harvest-handling",
+       "condition": "the household stores produce it harvests"
+      }
+     },
+     {
+      "per": {
+       "set": "food-basket",
+       "each": {
+        "any": [
+         "store-hermetic-dry-storage",
+         "store-root-cellar",
+         "off-grid-cold-storage",
+         "store-drying",
+         "store-fermentation-canning",
+         "store-thermal-preservation"
+        ]
+       }
+      }
+     },
+     "store-packaging-traceability",
+     {
+      "if": {
+       "then": "ctrl-condition-monitoring",
+       "condition": "food is held in chilled, frozen or cool humid storage"
+      }
+     }
+    ]
+   },
+   "note": "For each selected commodity.",
+   "label": "a safe route for each selected food",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     {
+      "if": {
+       "then": "food-post-harvest-handling",
+       "condition": "the household stores produce it harvests"
+      }
+     },
+     {
+      "per": {
+       "set": "food-basket",
+       "each": {
+        "any": [
+         "store-hermetic-dry-storage",
+         "store-root-cellar",
+         "off-grid-cold-storage",
+         "store-drying",
+         "store-fermentation-canning",
+         "store-thermal-preservation"
+        ]
+       }
+      }
+     },
+     "store-packaging-traceability",
+     {
+      "if": {
+       "then": "ctrl-condition-monitoring",
+       "condition": "food is held in chilled, frozen or cool humid storage"
+      }
+     }
+    ]
+   },
+   "note": "Each food group the household stores needs a route that covers it.",
+   "label": "the whole food basket through the year",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     {
+      "if": {
+       "then": "food-post-harvest-handling",
+       "condition": "the household stores produce it harvests"
+      }
+     },
+     {
+      "per": {
+       "set": "food-basket",
+       "each": {
+        "any": [
+         "store-hermetic-dry-storage",
+         "store-root-cellar",
+         "off-grid-cold-storage",
+         "store-drying",
+         "store-fermentation-canning",
+         "store-thermal-preservation"
+        ]
+       }
+      }
+     },
+     "store-packaging-traceability",
+     {
+      "if": {
+       "then": "ctrl-condition-monitoring",
+       "condition": "food is held in chilled, frozen or cool humid storage"
+      }
+     },
+     {
+      "if": {
+       "then": "food-butchery",
+       "condition": "the household's own animals are slaughtered"
+      }
+     },
+     {
+      "if": {
+       "then": "food-dairy-processing",
+       "condition": "milk animals are kept"
+      }
+     },
+     {
+      "if": {
+       "then": "food-grain-milling",
+       "condition": "grain is milled locally"
+      }
+     },
+     {
+      "if": {
+       "then": "food-oil-pressing",
+       "condition": "oil seed is pressed locally"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "lower losses, traceable batches",
+   "level": "improved"
+  }
+ ],
+ "sets": {
+  "food-basket": {
+   "note": "",
+   "basis": "Food groups of a household basket; the household's own basket (PR-R2) selects the members that apply.",
+   "members": [
+    "grains and pulses",
+    "roots and tubers",
+    "cabbages and hardy vegetables",
+    "apples and pears",
+    "berries and soft fruit",
+    "leafy and tender vegetables",
+    "meat and fish",
+    "milk and dairy",
+    "eggs"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "key": "P02",
+   "capability": "food-post-harvest-handling",
+   "name": "Clean, sort and condition harvested crops",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Where the household stores produce it harvests; the steps follow the commodity (dry handling for grain and pulses, washing and grading for roots). Avoid spreading contamination; safe water when washing.",
+   "covers": {}
+  },
+  {
+   "key": "P03",
+   "capability": "store-hermetic-dry-storage",
+   "name": "Store dry grain and pulses safely",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Commodity moisture and pest criteria.",
+   "covers": {
+    "food-basket": [
+     "grains and pulses"
+    ]
+   }
+  },
+  {
+   "key": "P04",
+   "capability": "store-root-cellar",
+   "name": "Store fresh produce at the conditions each crop needs",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Not all crops are compatible; frost control.",
+   "covers": {
+    "food-basket": [
+     "roots and tubers",
+     "cabbages and hardy vegetables",
+     "apples and pears"
+    ]
+   }
+  },
+  {
+   "key": "P05",
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "food-basket": [
+     "berries and soft fruit",
+     "leafy and tender vegetables",
+     "meat and fish",
+     "milk and dairy",
+     "eggs"
+    ]
+   }
+  },
+  {
+   "key": "P06",
+   "capability": "store-drying",
+   "name": "Dry food to the safe endpoint for its commodity",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Validated process and final moisture or water activity.",
+   "covers": {
+    "food-basket": [
+     "grains and pulses",
+     "apples and pears",
+     "berries and soft fruit"
+    ]
+   }
+  },
+  {
+   "key": "P07",
+   "capability": "store-fermentation-canning",
+   "name": "Ferment or acidify food",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "food-basket": [
+     "cabbages and hardy vegetables"
+    ]
+   }
+  },
+  {
+   "key": "P08",
+   "capability": "store-thermal-preservation",
+   "name": "Thermally preserve food safely",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "food-basket": [
+     "apples and pears",
+     "berries and soft fruit",
+     "leafy and tender vegetables",
+     "meat and fish"
+    ]
+   }
+  },
+  {
+   "key": "P09",
+   "capability": "store-packaging-traceability",
+   "name": "Package, label and trace goods",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "P10",
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Where food is held in chilled, frozen or cool humid storage. Calibrated instruments where required; reject and quarantine process.",
+   "covers": {}
+  },
+  {
+   "key": "P11",
+   "capability": "food-butchery",
+   "name": "Slaughter and butcher livestock",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "P12",
+   "capability": "food-dairy-processing",
+   "name": "Make milk safe and process dairy foods",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "P13",
+   "capability": "food-grain-milling",
+   "name": "Mill grain into flour and meal",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "P14",
+   "capability": "food-oil-pressing",
+   "name": "Press and clarify oil from seed",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-18 (closeout phase 7).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "P10",
+   "to": "comms-sensor-network",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "(moved 2026-12-18 from store-cold-chain-monitoring -> comms-sensor-network, closeout phase 7)"
+  },
+  {
+   "from": "P10",
+   "to": "shel-moisture-exclusion",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H02 (moved 2026-12-18 from shel-indoor-climate-control -> shel-moisture-exclusion, closeout phase 7)"
+  },
+  {
+   "from": "P10",
+   "to": "shel-ventilation-moisture",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H04 (moved 2026-12-18 from shel-indoor-climate-control -> shel-ventilation-moisture, closeout phase 7)"
+  },
+  {
+   "from": "P10",
+   "to": "space-heating-cold-climate",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H05 (moved 2026-12-18 from shel-indoor-climate-control -> space-heating-cold-climate, closeout phase 7)"
+  },
+  {
+   "from": "P13",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "P13",
+   "to": "mech-machine-power",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Powered mills and presses; hand and animal power also work (FAO: ghani oil mills, hand querns). (moved 2026-12-18 from food-processing-milling-pressing -> mech-machine-power, closeout phase 7)"
+  },
+  {
+   "from": "P13",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Powered mills and presses; hand and animal power also work (FAO: ghani oil mills, hand querns). (moved 2026-12-18 from food-processing-milling-pressing -> mech-power-transmission, closeout phase 7)"
+  },
+  {
+   "from": "P14",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "P14",
+   "to": "proc-solid-liquid-separation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "P02",
+   "to": "san-handwashing",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-PRESERVE P02 -> san-handwashing (moved 2026-12-18 from food-harvest-cleaning -> san-handwashing, closeout phase 7)"
+  },
+  {
+   "from": "P02",
+   "to": "water-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "washing with water: a potable supply",
+   "phase": "",
+   "note": "CM-PRESERVE P02 -> water-distribution (moved 2026-12-18 from food-harvest-cleaning -> water-distribution, closeout phase 7)"
+  },
+  {
+   "from": "P05",
+   "to": "elec-battery-storage",
+   "external": true,
+   "kind": "requires",
+   "any_group": "power",
+   "condition": "powered refrigeration route",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> elec-battery-storage"
+  },
+  {
+   "from": "P05",
+   "to": "elec-local-generation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Homa Bay cold room is solar powered."
+  },
+  {
+   "from": "P05",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "power",
+   "condition": "powered refrigeration route",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> elec-site-distribution"
+  },
+  {
+   "from": "P05",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the household stores produce it harvests",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> P02 (moved 2026-12-18 from off-grid-cold-storage -> food-harvest-cleaning, closeout phase 7)"
+  },
+  {
+   "from": "P06",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the household stores produce it harvests",
+   "phase": "",
+   "note": "CM-PRESERVE P06 -> P02 (moved 2026-12-18 from store-drying -> food-harvest-cleaning, closeout phase 7)"
+  },
+  {
+   "from": "P07",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the household stores produce it harvests",
+   "phase": "",
+   "note": "CM-PRESERVE P07 -> P02 (moved 2026-12-18 from store-fermentation-canning -> food-harvest-cleaning, closeout phase 7)"
+  },
+  {
+   "from": "P03",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the household stores produce it harvests",
+   "phase": "",
+   "note": "CM-PRESERVE P03 -> P02 (moved 2026-12-18 from store-hermetic-dry-storage -> food-harvest-cleaning, closeout phase 7)"
+  },
+  {
+   "from": "P09",
+   "to": "P05",
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "P09",
+   "to": "P06",
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "P09",
+   "to": "P07",
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "P09",
+   "to": "P03",
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "P09",
+   "to": "P04",
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "P09",
+   "to": "P08",
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "P04",
+   "to": "P10",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Monitor humidity with a hygrometer and temperature with a recording thermometer. (moved 2026-12-18 from store-root-cellar -> store-cold-chain-monitoring, closeout phase 7)"
+  },
+  {
+   "from": "P04",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the household stores produce it harvests",
+   "phase": "",
+   "note": "CM-PRESERVE P04 -> P02 (moved 2026-12-18 from store-root-cellar -> food-harvest-cleaning, closeout phase 7)"
+  },
+  {
+   "from": "P04",
+   "to": "shel-frost-safe-foundation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Earth-sheltered construction below frost depth."
+  },
+  {
+   "from": "P08",
+   "to": "P02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the household stores produce it harvests",
+   "phase": "",
+   "note": "CM-PRESERVE P08 -> P02 (moved 2026-12-18 from store-thermal-preservation -> food-harvest-cleaning, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "comms-sensor-network",
+   "name": "Collect sensor readings across the property",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-COMMS",
+     "node": "CO06",
+     "need": "rural-communication-and-information",
+     "href": "capabilities-rural-communication-and-information.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-moisture-exclusion",
+   "name": "Exclude bulk water and ground moisture",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H02",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-ventilation-moisture",
+   "name": "Ventilation and moisture control",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-AIR",
+     "node": "AIR03",
+     "need": "safe-breathable-air",
+     "href": "capabilities-safe-breathable-air.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H04",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "space-heating-cold-climate",
+   "name": "Heat living spaces through cold winters",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON10",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H05",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-machine-power",
+   "name": "Drive machines with rotary, hydraulic or pneumatic power",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W16",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "proc-solid-liquid-separation",
+   "name": "Separate solids from liquids",
+   "published": true,
+   "maps": []
+  },
+  {
+   "capability": "san-handwashing",
+   "name": "Handwashing with soap",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SANITATION",
+     "node": "S03",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "water-distribution",
+   "name": "Water distribution",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA04",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-battery-storage",
+   "name": "Supply critical loads through an outage",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON11",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E04",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    },
+    {
+     "key": "CM-COMMS",
+     "node": "CO07",
+     "need": "rural-communication-and-information",
+     "href": "capabilities-rural-communication-and-information.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-local-generation",
+   "name": "Generate electricity where justified",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E03",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-frost-safe-foundation",
+   "name": "Support structures safely under local ground conditions",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF05",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "node": "P09",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON05 -> store-packaging-traceability"
+  },
+  {
+   "capability": "ctrl-process-automation",
+   "name": "Control processes automatically",
+   "node": "P10",
+   "published": true,
+   "maps": [],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "food-aquaculture",
+   "name": "Farm fish (aquaculture)",
+   "node": "P10",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tank culture",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "food-soilless-cultivation",
+   "name": "Grow crops without soil",
+   "node": "P10",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "mnt-tasks-triggers",
+   "name": "Carry out planned maintenance",
+   "node": "P10",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-WATER",
+    "CM-SANITATION"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7)"
+  }
+ ]
+}

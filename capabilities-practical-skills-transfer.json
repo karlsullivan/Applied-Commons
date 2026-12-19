@@ -1,0 +1,398 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-SKILLS",
+ "need": "practical-skills-transfer",
+ "name": "Learn and pass on practical skills",
+ "status": "approved",
+ "family": "service",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Each critical task can be done safely by at least one named person following a written procedure, or is referred to a named competent person; trainees know when to stop.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The critical tasks in the competency matrix.",
+   "safety": "Regulated work requires the external credential; AI-written training material is not an authoritative procedure without competent review; AC's library is not proof of competence.",
+   "locator": "",
+   "outcome": "Each critical task can be done safely by at least one named person following a written procedure, or is referred to a named competent person; trainees know when to stop.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "every critical task has an accessible procedure with prerequisites, hazards and a source of help",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "trainees demonstrate when to stop and refer",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Walk-through and referral records.",
+   "unknowns": [
+    {
+     "question": "Which tasks are critical and which need a credential",
+     "research": "map:CM-SKILLS:SKL-R2",
+     "significance": "sets the matrix"
+    }
+   ],
+   "acceptance": "Procedure walk-through, comprehension and safe referral demonstration.",
+   "conditions": "Before anyone does a critical task unsupervised.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Procedure walk-through, comprehension and safe referral demonstrated."
+  },
+  "baseline": {
+   "condition": "People can do the tasks they need on their own, shown on the job and assessed in proportion to the hazard; regulated work only by people holding the required qualification.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The selected users and their defined tasks.",
+   "safety": "Regulated work requires the external credential; AI-written training material is not an authoritative procedure without competent review; AC's library is not proof of competence.",
+   "locator": "",
+   "outcome": "People can do the tasks they need on their own, shown on the job and assessed in proportion to the hazard; regulated work only by people holding the required qualification.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "priority tasks with at least one competent person",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SKILLS:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline acceptance",
+     "state": "assumed",
+     "metric": "competence shown on the task, assessed in proportion to its hazard",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's safety boundary",
+     "state": "assumed",
+     "metric": "regulated tasks done only by holders of the required credential",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Rubric assessments and register entries.",
+   "unknowns": [
+    {
+     "question": "Performance criteria per task",
+     "research": "map:CM-SKILLS:QA1",
+     "significance": "sets the rubric"
+    },
+    {
+     "question": "A reviewed practical rubric",
+     "research": "map:CM-SKILLS:SKL-R3",
+     "significance": "tests the method"
+    }
+   ],
+   "acceptance": "Observed practical task against a rubric, defect and safety checks and assessor sign-off.",
+   "conditions": "Assessment with defect and safety checks.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Practical task observed against a rubric with defect and safety checks and assessor sign-off."
+  },
+  "improved": {
+   "condition": "Skills pass reliably to new learners, so no essential task depends on one person; instructions for hazardous tasks stay current.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Learners and maintainers across successive cohorts.",
+   "safety": "Regulated work requires the external credential; AI-written training material is not an authoritative procedure without competent review; AC's library is not proof of competence.",
+   "locator": "",
+   "outcome": "Skills pass reliably to new learners, so no essential task depends on one person; instructions for hazardous tasks stay current.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "priority tasks with a trained successor",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SKILLS:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "reassessments passed",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SKILLS:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "instructions for hazardous tasks kept current",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "the task is hazardous"
+    }
+   ],
+   "evidence": "Reassessment and succession review records.",
+   "unknowns": [
+    {
+     "question": "Whether teach-back reproduces competence",
+     "research": "map:CM-SKILLS:SKL-R4",
+     "significance": "confirms repeatability"
+    }
+   ],
+   "acceptance": "Independent reproduction, periodic reassessment, training outcomes and succession review. No essential task depends on one person.",
+   "conditions": "Repeated cohorts and periodic reassessment.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time to competence for a new learner",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SKILLS:SKL-R4",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Independent reproduction, periodic reassessment, training outcomes and succession review."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "skl-learning-materials",
+     "skl-competence-assessment"
+    ]
+   },
+   "note": "",
+   "label": "procedures and safe referral",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "skl-learning-materials",
+     "skl-supervised-instruction",
+     "skl-competence-assessment"
+    ]
+   },
+   "note": "Or the external credential route for regulated work.",
+   "label": "demonstrated competence",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "skl-learning-materials",
+     "skl-supervised-instruction",
+     "skl-competence-assessment"
+    ]
+   },
+   "note": "",
+   "label": "repeatable transfer and succession",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "SKL02",
+   "capability": "skl-learning-materials",
+   "name": "Find, write and keep practical instructions",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SKL05",
+   "capability": "skl-supervised-instruction",
+   "name": "Learn by supervised practice",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SKL06",
+   "capability": "skl-competence-assessment",
+   "name": "Show the task can be done safely",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "SKL06",
+   "to": "SKL05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or validated prior learning"
+  },
+  {
+   "from": "SKL02",
+   "to": "comms-offline-knowledge",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SKILLS SKL02 -> comms-offline-knowledge"
+  },
+  {
+   "from": "SKL05",
+   "to": "ws-safe-workspace",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "workshop tasks",
+   "phase": "",
+   "note": "CM-SKILLS SKL04 -> ws-safe-workspace (moved 2026-12-18 from skl-practice-environment -> ws-safe-workspace, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "comms-offline-knowledge",
+   "name": "Offline maps and knowledge",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-COMMS",
+     "node": "CO04",
+     "need": "rural-communication-and-information",
+     "href": "capabilities-rural-communication-and-information.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-safe-workspace",
+   "name": "Safe working environment",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W01",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "node": "SKL06",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY",
+    "CM-MOBILITY",
+    "CM-ELECTRIC",
+    "CM-WORKSHOP",
+    "CM-SHARED"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tasks that need verified competence",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> SKL06"
+  },
+  {
+   "capability": "shr-asset-inventory",
+   "name": "Lend and return shared items",
+   "node": "SKL06",
+   "published": true,
+   "maps": [
+    "CM-SHARED"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "controlling instruction 2026-12-15, section 4: shared-asset merge (moved 2026-12-18 from shr-asset-inventory -> shr-competence-check, closeout phase 7)"
+  },
+  {
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "node": "SKL06",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "welding or brazing done in the shop",
+   "phase": "",
+   "note": "CM-WORKSHOP W08 -> skl-competence-assessment"
+  }
+ ]
+}

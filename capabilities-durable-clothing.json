@@ -1,0 +1,398 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-CLOTHING",
+ "need": "durable-clothing",
+ "name": "Obtain, maintain and repair durable clothing",
+ "status": "approved",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Essential seasonal clothing and suitable footwear accessible, with safe washing and drying and basic repair access.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Each household member's essential seasonal clothing and footwear.",
+   "safety": "No DIY substitutes for certified PPE; no repairs that compromise certified footwear; protective clothing selected from a hazard assessment.",
+   "locator": "",
+   "outcome": "Essential seasonal clothing and suitable footwear accessible, with safe washing and drying and basic repair access.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "every member has essential clothing and footwear for each season",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "loads/week",
+     "basis": "",
+     "state": "unknown",
+     "metric": "washing and drying available",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CLOTHING:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "clothing and footwear kept wearable by repair at home or by a service",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Needs and condition inventory; repair record.",
+   "unknowns": [
+    {
+     "question": "Seasonal clothing needs of the household",
+     "research": "map:CM-CLOTHING:CLO-R1",
+     "significance": "sets demand"
+    }
+   ],
+   "acceptance": "Household-defined needs and condition inventory; demonstrate a representative repair.",
+   "conditions": "Every season, including freezing winters and wet periods.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Household-defined needs and condition inventory; a representative repair."
+  },
+  "baseline": {
+   "condition": "Recurring common garment failures repaired or replaced affordably; simple garments and household textiles made or altered when worthwhile.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The recurring garment and footwear failures in the repair basket.",
+   "safety": "No DIY substitutes for certified PPE; no repairs that compromise certified footwear; protective clothing selected from a hazard assessment.",
+   "locator": "",
+   "outcome": "Recurring common garment failures repaired or replaced affordably; simple garments and household textiles made or altered when worthwhile.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repair basket repaired or replaced",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CLOTHING:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repairs still serviceable after use",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CLOTHING:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "cost per successful repair relative to replacement",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-CLOTHING:CLO-R3",
+     "condition": ""
+    }
+   ],
+   "evidence": "Repair basket records: time, cost, fit and serviceability.",
+   "unknowns": [
+    {
+     "question": "Repair durability and cost that count as worthwhile",
+     "research": "map:CM-CLOTHING:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Repair, replacement and sewing costs",
+     "research": "map:CM-CLOTHING:CLO-R3",
+     "significance": "decides making versus buying"
+    }
+   ],
+   "acceptance": "Representative repair and alteration basket, fit and use checks, actual costs and time.",
+   "conditions": "Through the year.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Representative repair and alteration basket with fit and use checks, actual cost and time."
+  },
+  "improved": {
+   "condition": "Clothing and household textiles last longer at predictable cost, with less replacement: durable purchase, repair and shared services, and making where it is worthwhile.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The household's recurring clothing and textile needs.",
+   "safety": "No DIY substitutes for certified PPE; no repairs that compromise certified footwear; protective clothing selected from a hazard assessment.",
+   "locator": "",
+   "outcome": "Clothing and household textiles last longer at predictable cost, with less replacement.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "items",
+     "basis": "",
+     "state": "unknown",
+     "metric": "repeat products per year",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CLOTHING:QA1",
+     "condition": "the repair basket shows making simple garments or textiles is worthwhile"
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "garment service life relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CLOTHING:CLO-R3",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "replacement purchases relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<",
+     "locator": "",
+     "research": "map:CM-CLOTHING:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Repeat build, wear and cost comparison records.",
+   "unknowns": [
+    {
+     "question": "Durability that counts as acceptable",
+     "research": "map:CM-CLOTHING:QA1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Wear and use records over seasons; cost of durable purchase, repair and making compared.",
+   "conditions": "Several seasons of use.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Wear and use records over seasons; cost of durable purchase, repair and making compared."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "clo-laundry",
+     "textile-clothing-production",
+     "clo-footwear-care"
+    ]
+   },
+   "note": "",
+   "label": "seasonal clothing kept wearable",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "clo-laundry",
+     "textile-clothing-production",
+     "clo-footwear-care",
+     "mat-item-recovery",
+     {
+      "if": {
+       "then": "clo-garment-assembly",
+       "condition": "the repair basket shows making simple garments or textiles is worthwhile"
+      }
+     }
+    ]
+   },
+   "note": "Mending and altering may be done at home or by a tailor, cobbler or repair service.",
+   "label": "repair, alter and make when worthwhile",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "clo-laundry",
+     "textile-clothing-production",
+     {
+      "if": {
+       "then": "clo-garment-assembly",
+       "condition": "the repair basket shows making simple garments or textiles is worthwhile"
+      }
+     },
+     "clo-footwear-care",
+     "mat-item-recovery",
+     {
+      "if": {
+       "then": "clo-knit-weave",
+       "condition": "measured labour, cost and durability justify knitting or weaving"
+      }
+     }
+    ]
+   },
+   "note": "The baseline capabilities; the level differs in service life, cost and replacement demand, met by durable purchase, repair and shared services as well as by making.",
+   "label": "longer service at predictable cost",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "CLO03",
+   "capability": "clo-laundry",
+   "name": "Wash, dry and care for clothing and textiles",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Clean, dry and store clothing and bedding.",
+   "covers": {}
+  },
+  {
+   "key": "CLO04",
+   "capability": "textile-clothing-production",
+   "name": "Mend and alter textiles",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Met by household mending or by a tailor or repair service.",
+   "covers": {}
+  },
+  {
+   "key": "CLO05",
+   "capability": "clo-garment-assembly",
+   "name": "Make simple garments and household textiles",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Only where the repair basket shows making is worthwhile, at baseline and improved.",
+   "covers": {}
+  },
+  {
+   "key": "CLO06",
+   "capability": "clo-knit-weave",
+   "name": "Knit, weave and felt textiles",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CLO07",
+   "capability": "clo-footwear-care",
+   "name": "Maintain, repair and make ordinary footwear",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CLO09",
+   "capability": "mat-item-recovery",
+   "name": "Recover serviceable items and components",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Every household retires textiles: by exchange, repair or authorised textile recycling.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "CLO09",
+   "to": "mnt-fault-response",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance"
+  }
+ ],
+ "external": [
+  {
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT06",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON07",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-MOBILITY",
+     "node": "MOB07",
+     "need": "farm-transport-and-traction",
+     "href": "capabilities-farm-transport-and-traction.html"
+    },
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E08",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    },
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W10",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    },
+    {
+     "key": "CM-SHARED",
+     "node": "SHR07",
+     "need": "shared-productive-assets",
+     "href": "capabilities-shared-productive-assets.html"
+    }
+   ]
+  }
+ ],
+ "used_by": []
+}

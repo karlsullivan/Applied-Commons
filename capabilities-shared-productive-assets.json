@@ -1,0 +1,676 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-SHARED",
+ "need": "shared-productive-assets",
+ "name": "Share tools, equipment and facilities",
+ "status": "approved",
+ "family": "service",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Shared items lent and returned under recorded custody, each with a named keeper; hazardous items used only by people shown competent.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Eligible users' requests for the shared assets.",
+   "safety": "High-risk tools only for competent users on suitable premises; lending a machine is not providing a safe work environment; insurance and liability settled before lending.",
+   "locator": "",
+   "outcome": "Shared items lent and returned under recorded custody, each with a named keeper; hazardous items used only by people shown competent.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "each shared item has someone responsible for it and rules for safe use",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "unsuitable assets isolated",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's safety boundary",
+     "state": "assumed",
+     "metric": "no access without the competency the task needs",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Inventory, booking and return trial record.",
+   "unknowns": [
+    {
+     "question": "Which shareable assets exist and who needs them",
+     "research": "map:CM-SHARED:SHR-R1",
+     "significance": "sets the inventory"
+    }
+   ],
+   "acceptance": "Verify the inventory and trial a supervised booking and return; isolate unsuitable assets.",
+   "conditions": "Supervised access to documented assets.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Inventory verified; a supervised booking and return trialled; unsuitable assets isolated."
+  },
+  "baseline": {
+   "condition": "A regular lending or shared-space service with predictable access, items kept in working order, users checked as competent where an item is hazardous, and fees or funding made clear.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Recurring requests from eligible users.",
+   "safety": "High-risk tools only for competent users on suitable premises; lending a machine is not providing a safe work environment; insurance and liability settled before lending.",
+   "locator": "",
+   "outcome": "A regular lending or shared-space service with predictable access, items kept in working order, users checked as competent where an item is hazardous, and fees or funding made clear.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "eligible requests fulfilled",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SHARED:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "",
+     "state": "unknown",
+     "metric": "wait time per request",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SHARED:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "downtime of shared assets",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SHARED:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "fees or funding published",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Loan and session records, incidents, costs, maintenance.",
+   "unknowns": [
+    {
+     "question": "Fill rate and wait time that count as predictable",
+     "research": "map:CM-SHARED:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Own, share or hire for actual requests",
+     "research": "map:CM-SHARED:SHR-R2",
+     "significance": "decides the asset mix"
+    }
+   ],
+   "acceptance": "Observe representative loans or sessions, returns, incidents, actual costs and maintenance.",
+   "conditions": "A recurring service over a representative period.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Representative loans or sessions, returns, incidents, actual costs and maintenance observed."
+  },
+  "improved": {
+   "condition": "Use and demand justify what is shared; access is fair; the service continues and essential items can be replaced.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Recorded demand across all eligible users.",
+   "safety": "High-risk tools only for competent users on suitable premises; lending a machine is not providing a safe work environment; insurance and liability settled before lending.",
+   "locator": "",
+   "outcome": "Use and demand justify what is shared; access is fair; the service continues and essential items can be replaced.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "utilisation in available hours",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SHARED:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "access disparity between user groups",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SHARED:SHR-R4",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "items the service depends on can be replaced when they wear out, unless donated, obsolete or easily replaced",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Access and financial reviews; replacement plan.",
+   "unknowns": [
+    {
+     "question": "Costs, equity and obligations of each option",
+     "research": "map:CM-SHARED:SHR-R4",
+     "significance": "decides the portfolio"
+    }
+   ],
+   "acceptance": "Periodic access and financial review, wait times, downtime, user feedback and an asset replacement plan.",
+   "conditions": "Periodic review over several periods.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "",
+     "state": "unknown",
+     "metric": "days per year without a usable asset for a recurring need",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SHARED:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Periodic access and financial review, wait times, downtime, user feedback and an asset replacement plan."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "shr-asset-inventory",
+     {
+      "if": {
+       "then": "skl-competence-assessment",
+       "condition": "using the item safely needs training or a competence check"
+      }
+     },
+     "mnt-asset-register"
+    ]
+   },
+   "note": "Checkout and return may be informal at this level.",
+   "label": "documented, supervised access",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "shr-asset-inventory",
+     {
+      "if": {
+       "then": "skl-competence-assessment",
+       "condition": "using the item safely needs training or a competence check"
+      }
+     },
+     "mnt-fault-response",
+     "gov-finance-controls",
+     "mnt-asset-register"
+    ]
+   },
+   "note": "",
+   "label": "a recurring lending service",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "shr-asset-inventory",
+     {
+      "if": {
+       "then": "skl-competence-assessment",
+       "condition": "using the item safely needs training or a competence check"
+      }
+     },
+     "mnt-fault-response",
+     "gov-finance-controls",
+     "mnt-asset-register"
+    ]
+   },
+   "note": "",
+   "label": "a justified, funded asset mix",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "SHR03",
+   "capability": "shr-asset-inventory",
+   "name": "Lend and return shared items",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SHR05",
+   "capability": "skl-competence-assessment",
+   "name": "Show the task can be done safely",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SHR07",
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Faulty items quarantined at return and repaired or replaced; planned maintenance under CM-MAINTENANCE. Availability may also be met by a regional hire provider (external).",
+   "covers": {}
+  },
+  {
+   "key": "SHR08",
+   "capability": "gov-finance-controls",
+   "name": "Manage money: budgets, accounts and reserves",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Fees, subscriptions or grants cover running costs and a replacement reserve.",
+   "covers": {}
+  },
+  {
+   "key": "SHR09",
+   "capability": "mnt-asset-register",
+   "name": "Keep an asset register",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Every shared item registered with owner, keeper, location, condition and limits on use.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "SHR08",
+   "to": "gov-purpose-scope",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-GOVERNANCE GOV05 -> GOV04 (moved 2026-12-18 from gov-finance-controls -> gov-roles-authority, closeout phase 7)"
+  },
+  {
+   "from": "SHR07",
+   "to": "con-essential-inventories",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> MNT05 (moved 2026-12-18 from mnt-fault-response -> mnt-spares-services, closeout phase 7)"
+  },
+  {
+   "from": "SHR07",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "mechanical repairs",
+   "phase": "",
+   "note": "bearing, belt, chain and gearbox replacement"
+  },
+  {
+   "from": "SHR07",
+   "to": "mnt-defect-inspection",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "from": "SHR07",
+   "to": "SHR05",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tasks that need verified competence",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> SKL06"
+  },
+  {
+   "from": "SHR07",
+   "to": "ws-digital-fabrication",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "from": "SHR07",
+   "to": "ws-electronics-repair",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "failed controllers, chargers and drives (change 4)"
+  },
+  {
+   "from": "SHR07",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W02"
+  },
+  {
+   "from": "SHR07",
+   "to": "ws-work-holding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W03 (moved 2026-12-18 from mnt-fault-response -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "SHR03",
+   "to": "gov-ownership-legal",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "controlling instruction 2026-12-15, section 4: shared-asset merge"
+  },
+  {
+   "from": "SHR03",
+   "to": "SHR09",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SHARED SHR03 -> MNT01"
+  },
+  {
+   "from": "SHR03",
+   "to": "SHR05",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "controlling instruction 2026-12-15, section 4: shared-asset merge (moved 2026-12-18 from shr-asset-inventory -> shr-competence-check, closeout phase 7)"
+  },
+  {
+   "from": "SHR05",
+   "to": "skl-supervised-instruction",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or validated prior learning"
+  }
+ ],
+ "external": [
+  {
+   "capability": "gov-purpose-scope",
+   "name": "Agree the group's purpose, membership and decision rights",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-GOVERNANCE",
+     "node": "GOV01",
+     "need": "shared-organisation-governance",
+     "href": "capabilities-shared-organisation-governance.html"
+    }
+   ]
+  },
+  {
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT05",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON05",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT04",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-INFRA",
+     "node": "INF09",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-digital-fabrication",
+   "name": "Make small plastic parts, jigs and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W13",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-electronics-repair",
+   "name": "Make and repair electronic assemblies",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W14",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measurement and quality checking",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W03",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "gov-ownership-legal",
+   "name": "Establish ownership and legal structure",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-GOVERNANCE",
+     "node": "GOV02",
+     "need": "shared-organisation-governance",
+     "href": "capabilities-shared-organisation-governance.html"
+    }
+   ]
+  },
+  {
+   "capability": "skl-supervised-instruction",
+   "name": "Learn by supervised practice",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SKILLS",
+     "node": "SKL05",
+     "need": "practical-skills-transfer",
+     "href": "capabilities-practical-skills-transfer.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mat-item-recovery",
+   "name": "Recover serviceable items and components",
+   "node": "SHR07",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance"
+  },
+  {
+   "capability": "mnt-tasks-triggers",
+   "name": "Carry out planned maintenance",
+   "node": "SHR09",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-WATER",
+    "CM-SANITATION"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT03 -> MNT01"
+  },
+  {
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "node": "SHR05",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "welding or brazing done in the shop",
+   "phase": "",
+   "note": "CM-WORKSHOP W08 -> skl-competence-assessment"
+  }
+ ]
+}

@@ -1,0 +1,896 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-ELECTRIC",
+ "need": "household-electricity-access",
+ "name": "Reliable and affordable electrical energy",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Essential loads served safely; in an outage each essential load is either kept supplied or shut down safely with its fallback in place.",
+   "note": "MTF tiers (ESMAP 2015) are references, not targets, and no substitute for local electrical law.",
+   "basis": "ac-proposed",
+   "demand": "The essential loads in the load inventory.",
+   "safety": "Electrical design, installation and verification are qualified work under local rules; no cable, earthing or protection values are given here. No backfeed.",
+   "locator": "",
+   "outcome": "Essential loads served safely; in an outage each essential load is either kept supplied or shut down safely with its fallback in place.",
+   "sources": [
+    "esmap-mtf-2015"
+   ],
+   "capacity": [
+    {
+     "note": "Reference only: MTF Tier 1 is at least 12 Wh a day",
+     "unit": "kWh/day",
+     "basis": "",
+     "state": "unknown",
+     "metric": "energy for essential loads",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:EL-R1",
+     "condition": ""
+    },
+    {
+     "note": "Reference only: MTF Tier 1 is at least 3 W",
+     "unit": "kW",
+     "basis": "",
+     "state": "unknown",
+     "metric": "peak simultaneous demand of essential loads",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:EL-R1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "local electrical rules",
+     "state": "assumed",
+     "metric": "installation verified by a qualified person",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "essential loads have a workable fallback in an outage, or can safely do without power",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Load inventory, measurements, verification record, exercise record.",
+   "unknowns": [
+    {
+     "question": "The essential loads and their energy and peak demand",
+     "research": "map:CM-ELECTRIC:EL-R1",
+     "significance": "sets capacity"
+    }
+   ],
+   "acceptance": "Load inventory, measured power and operating duration, qualified electrical verification, contingency exercise.",
+   "conditions": "Normal supply; an outage plan for the essential loads.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Load inventory, measured power and operating duration, qualified electrical verification, contingency exercise."
+  },
+  "baseline": {
+   "condition": "Normal loads and the tools in use served without unsafe overloads; critical loads covered by a backup route for the duration chosen.",
+   "note": "Reference only: MTF Tier 3 is at least 200 W and 1 kWh a day, 8 hours including 3 in the evening.",
+   "basis": "ac-proposed",
+   "demand": "Normal household loads, the workshop's selected tools, and the agreed critical loads.",
+   "safety": "Electrical design, installation and verification are qualified work under local rules; no cable, earthing or protection values are given here. No backfeed.",
+   "locator": "",
+   "outcome": "Normal loads and the tools in use served without unsafe overloads; critical loads covered by a backup route for the duration chosen.",
+   "sources": [
+    "esmap-mtf-2015"
+   ],
+   "capacity": [
+    {
+     "note": "Reference only: MTF Tier 3 is at least 1 kWh a day",
+     "unit": "kWh/day",
+     "basis": "",
+     "state": "unknown",
+     "metric": "energy for normal loads",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:EL-R1",
+     "condition": ""
+    },
+    {
+     "note": "Reference only: MTF Tier 3 is at least 200 W",
+     "unit": "kVA",
+     "basis": "",
+     "state": "unknown",
+     "metric": "peak simultaneous demand including tool starting surges",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:EL-R1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "backup duration for the critical loads",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "service interruptions per year",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "backup route transfer tested without backfeed",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "a backup supply can feed the installation"
+    }
+   ],
+   "evidence": "Metering log, backup test record, verification record.",
+   "unknowns": [
+    {
+     "question": "Backup duration for the critical-load duty",
+     "research": "map:CM-ELECTRIC:QA1",
+     "significance": "sets backup capacity"
+    },
+    {
+     "question": "Which loads are critical",
+     "research": "map:CM-ELECTRIC:EL-R5",
+     "significance": "sets the backup duty"
+    }
+   ],
+   "acceptance": "Record delivered kWh, peak demand, service interruptions, power quality, backup test and costs.",
+   "conditions": "All seasons, including the winter peak; one documented backup route.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Delivered kWh, peak demand, interruptions, power quality, backup test and costs recorded."
+  },
+  "improved": {
+   "condition": "Critical services survive the specified disruption; lower lifecycle cost or dependence is demonstrated without reducing safety or service quality.",
+   "note": "Reference only: MTF Tier 5 is at least 2 kW and 8.2 kWh a day, 23 hours.",
+   "basis": "ac-proposed",
+   "demand": "The agreed critical loads through the specified disruption.",
+   "safety": "Electrical design, installation and verification are qualified work under local rules; no cable, earthing or protection values are given here. No backfeed.",
+   "locator": "",
+   "outcome": "Critical services survive the specified disruption; lower lifecycle cost or dependence shown without reducing safety or service.",
+   "sources": [
+    "esmap-mtf-2015"
+   ],
+   "capacity": [
+    {
+     "note": "Reference only: MTF Tier 5 is at least 8.2 kWh a day",
+     "unit": "kWh",
+     "basis": "",
+     "state": "unknown",
+     "metric": "critical-load energy through the specified disruption",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "lifecycle cost relative to grid-only service",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:EL-R3",
+     "condition": ""
+    }
+   ],
+   "evidence": "Outage test record, seasonal logs, lifecycle analysis.",
+   "unknowns": [
+    {
+     "question": "The disruption to design for",
+     "research": "map:CM-ELECTRIC:QA1",
+     "significance": "sets the improved targets"
+    },
+    {
+     "question": "Grid upgrade, generation or shared tools for the profile",
+     "research": "map:CM-ELECTRIC:EL-R3",
+     "significance": "sets the route"
+    }
+   ],
+   "acceptance": "Controlled outage, transfer and recovery test; seasonal generation and load measurements; lifecycle sensitivity analysis.",
+   "conditions": "A specified outage, including a winter outage.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "min",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time to restore critical loads",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-ELECTRIC:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Controlled outage, transfer and recovery test; seasonal generation and load measurements; lifecycle sensitivity analysis."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     {
+      "any": [
+       "elec-supply-access",
+       {
+        "if": {
+         "then": "elec-local-generation",
+         "condition": "there is no grid supply, or local generation is justified against grid service"
+        }
+       }
+      ]
+     },
+     "elec-site-distribution",
+     "elec-protection-isolation-transfer",
+     "mnt-fault-response"
+    ]
+   },
+   "note": "E08 limited to the outage plan.",
+   "label": "essential loads served safely, with an outage plan",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     {
+      "any": [
+       "elec-supply-access",
+       {
+        "if": {
+         "then": "elec-local-generation",
+         "condition": "there is no grid supply, or local generation is justified against grid service"
+        }
+       }
+      ]
+     },
+     "elec-battery-storage",
+     "elec-site-distribution",
+     "elec-protection-isolation-transfer",
+     "mnt-fault-response",
+     {
+      "if": {
+       "then": "elec-demand-management",
+       "condition": "measured peak demand exceeds the confirmed supply capacity"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "normal service with a backup route",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     {
+      "any": [
+       "elec-supply-access",
+       {
+        "if": {
+         "then": "elec-local-generation",
+         "condition": "there is no grid supply, or local generation is justified against grid service"
+        }
+       }
+      ]
+     },
+     "elec-battery-storage",
+     "elec-site-distribution",
+     "elec-protection-isolation-transfer",
+     "mnt-fault-response",
+     {
+      "if": {
+       "then": "elec-demand-management",
+       "condition": "measured peak demand exceeds the confirmed supply capacity"
+      }
+     }
+    ]
+   },
+   "note": "Differs from baseline in the disruption survived and the restore time.",
+   "label": "resilient service",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "E02",
+   "capability": "elec-supply-access",
+   "name": "Access electrical supply",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "E03",
+   "capability": "elec-local-generation",
+   "name": "Generate electricity where justified",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "E04",
+   "capability": "elec-battery-storage",
+   "name": "Supply critical loads through an outage",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Any route that serves the agreed critical loads for the required duration: battery, power bank or UPS, permitted or hired generator, or shared backup. A non-electrical fallback for a load is a continuity measure (CM-CONTINUITY).",
+   "covers": {}
+  },
+  {
+   "key": "E05",
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "E06",
+   "capability": "elec-protection-isolation-transfer",
+   "name": "Protect and isolate circuits; transfer safely where there are several supplies",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "E07",
+   "capability": "elec-demand-management",
+   "name": "Keep electrical demand within supply",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "E08",
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Electrical faults: inspection and restoring supply are qualified work under local rules.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "E04",
+   "to": "E03",
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "battery and inverter route",
+   "phase": "",
+   "note": "CM-ELECTRIC E04 -> E03"
+  },
+  {
+   "from": "E04",
+   "to": "E02",
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "battery and inverter route",
+   "phase": "",
+   "note": "CM-ELECTRIC E04 -> E02"
+  },
+  {
+   "from": "E04",
+   "to": "safe-water-storage",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON04 -> safe-water-storage (moved 2026-12-18 from con-fallback-supply -> safe-water-storage, closeout phase 7)"
+  },
+  {
+   "from": "E06",
+   "to": "E05",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-ELECTRIC E06 -> E05"
+  },
+  {
+   "from": "E05",
+   "to": "E03",
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "",
+   "phase": "",
+   "note": "CM-ELECTRIC E05 -> E03"
+  },
+  {
+   "from": "E05",
+   "to": "E02",
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "",
+   "phase": "",
+   "note": "CM-ELECTRIC E05 -> E02"
+  },
+  {
+   "from": "E08",
+   "to": "con-essential-inventories",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> MNT05 (moved 2026-12-18 from mnt-fault-response -> mnt-spares-services, closeout phase 7)"
+  },
+  {
+   "from": "E08",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "mechanical repairs",
+   "phase": "",
+   "note": "bearing, belt, chain and gearbox replacement"
+  },
+  {
+   "from": "E08",
+   "to": "mnt-defect-inspection",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "from": "E08",
+   "to": "skl-competence-assessment",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tasks that need verified competence",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT06 -> SKL06"
+  },
+  {
+   "from": "E08",
+   "to": "ws-digital-fabrication",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "from": "E08",
+   "to": "ws-electronics-repair",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "failed controllers, chargers and drives (change 4)"
+  },
+  {
+   "from": "E08",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W02"
+  },
+  {
+   "from": "E08",
+   "to": "ws-work-holding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W03 (moved 2026-12-18 from mnt-fault-response -> ws-workshop-handling-storage, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "safe-water-storage",
+   "name": "Safe water storage",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON04",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-WATER",
+     "node": "WA05",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  },
+  {
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT05",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON05",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT04",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-INFRA",
+     "node": "INF09",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "skl-competence-assessment",
+   "name": "Show the task can be done safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SKILLS",
+     "node": "SKL06",
+     "need": "practical-skills-transfer",
+     "href": "capabilities-practical-skills-transfer.html"
+    },
+    {
+     "key": "CM-SHARED",
+     "node": "SHR05",
+     "need": "shared-productive-assets",
+     "href": "capabilities-shared-productive-assets.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-digital-fabrication",
+   "name": "Make small plastic parts, jigs and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W13",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-electronics-repair",
+   "name": "Make and repair electronic assemblies",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W14",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measurement and quality checking",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W03",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "comms-site-network",
+   "name": "Property-wide network",
+   "node": "E04",
+   "published": true,
+   "maps": [
+    "CM-COMMS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "LibreRouter runs on battery, solar or mains."
+  },
+  {
+   "capability": "con-warning-coordination",
+   "name": "Coordinate neighbours through disruptions",
+   "node": "E04",
+   "published": true,
+   "maps": [
+    "CM-CONTINUITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON06 -> comms-resilience-check (moved 2026-12-18 from con-warning-coordination -> comms-resilience-check, closeout phase 7)"
+  },
+  {
+   "capability": "mat-item-recovery",
+   "name": "Recover serviceable items and components",
+   "node": "E08",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance"
+  },
+  {
+   "capability": "mech-machine-power",
+   "name": "Drive machines with rotary, hydraulic or pneumatic power",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mains-powered motor",
+   "phase": "",
+   "note": "supply, protection and isolation"
+  },
+  {
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "node": "E04",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "requires",
+   "any_group": "power",
+   "condition": "powered refrigeration route",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> elec-battery-storage"
+  },
+  {
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "node": "E03",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Homa Bay cold room is solar powered."
+  },
+  {
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "requires",
+   "any_group": "power",
+   "condition": "powered refrigeration route",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> elec-site-distribution"
+  },
+  {
+   "capability": "shel-ventilation-moisture",
+   "name": "Ventilation and moisture control",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-AIR",
+    "CM-THERMAL"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered ventilation",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> elec-site-distribution"
+  },
+  {
+   "capability": "space-heating-cold-climate",
+   "name": "Heat living spaces through cold winters",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-CONTINUITY",
+    "CM-THERMAL"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "electric heating or heat pump",
+   "phase": "",
+   "note": "CM-THERMAL H05 -> elec-site-distribution"
+  },
+  {
+   "capability": "water-lifting",
+   "name": "Water lifting (pumping)",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-WATER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "powered pumping",
+   "phase": "",
+   "note": "CM-WATER WA03 -> elec-site-distribution"
+  },
+  {
+   "capability": "winter-protected-cultivation",
+   "name": "Protected cultivation and season extension",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "heated or lit protected cultivation",
+   "phase": "",
+   "note": "CM-FOOD FD10 -> elec-site-distribution"
+  },
+  {
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "node": "E02",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Electric welders need a strong supply or generator."
+  },
+  {
+   "capability": "ws-woodworking",
+   "name": "Cut and shape timber parts",
+   "node": "E05",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP",
+    "CM-TIMBER"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered tools",
+   "phase": "",
+   "note": "power is conditional"
+  }
+ ]
+}

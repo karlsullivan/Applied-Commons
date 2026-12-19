@@ -1,0 +1,561 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-SOIL",
+ "need": "productive-soils",
+ "name": "Maintain productive and fertile soils",
+ "status": "approved",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Each growing area in use tested and free of unmanaged contamination; unsafe inputs kept out; visible erosion stopped.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The plots in intended use and their planned crops.",
+   "safety": "No human-waste fertiliser or unverified nutrient doses; doses only from tests and qualified advice; contaminated land only with competent oversight.",
+   "locator": "",
+   "outcome": "Each growing area in use tested and free of unmanaged contamination; unsafe inputs kept out; visible erosion stopped.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "each growing area's soil assessed",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "obvious erosion and contamination risks known",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's safety boundary",
+     "state": "assumed",
+     "metric": "unsafe inputs excluded",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Zone map, sampling plan, laboratory results, constraint record.",
+   "unknowns": [
+    {
+     "question": "Which indicators and laboratory methods apply regionally",
+     "research": "map:CM-SOIL:SOIL-R2",
+     "significance": "decides the assessment"
+    }
+   ],
+   "acceptance": "Sampling plan, laboratory or qualified assessment, field observations and documented constraints.",
+   "conditions": "Representative sampling of each zone at the time the laboratory advises.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Sampling plan, laboratory or qualified assessment, field observations and documented constraints."
+  },
+  "baseline": {
+   "condition": "Fertility, soil cover, water and traffic managed for the crops grown; results followed through a season.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Each cultivated zone and its crops through a growing season.",
+   "safety": "No human-waste fertiliser or unverified nutrient doses; doses only from tests and qualified advice; contaminated land only with competent oversight.",
+   "locator": "",
+   "outcome": "Fertility, soil cover, water and traffic managed for the crops grown; results followed through a season.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "recorded against the plan",
+     "unit": "kg/m²",
+     "basis": "",
+     "state": "unknown",
+     "metric": "yield by crop",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "a range per crop group",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "soil pH within the range for the planned crop",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "soil cover over the year",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "kg/ha",
+     "basis": "",
+     "state": "unknown",
+     "metric": "nutrient balance (inputs minus removals)",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "A season of field and input records with a repeat sample.",
+   "unknowns": [
+    {
+     "question": "Indicator targets and the nutrient-balance method",
+     "research": "map:CM-SOIL:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Compost, residues and manure compared",
+     "research": "map:CM-SOIL:SOIL-R3",
+     "significance": "decides amendments"
+    }
+   ],
+   "acceptance": "Field records, input log, repeat comparable observations, crop yield and condition; qualified interpretation where necessary.",
+   "conditions": "A full growing season, including spring wetness and summer dry spells.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Field records, input log, repeat comparable observations, crop yield and condition; qualified interpretation where needed."
+  },
+  "improved": {
+   "condition": "Multi-season evidence of stable or improving soil indicators and reduced avoidable external input or erosion losses.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The cultivated zones over several seasons.",
+   "safety": "No human-waste fertiliser or unverified nutrient doses; doses only from tests and qualified advice; contaminated land only with competent oversight.",
+   "locator": "",
+   "outcome": "Several seasons show stable or improving soil indicators and less avoidable external input or erosion loss.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "yield by crop over several seasons relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SOIL:SOIL-R4",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "organic matter change over the sampling interval",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "purchased nutrient input per area relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "erosion events per season",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SOIL:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Multi-season sampling and field records.",
+   "unknowns": [
+    {
+     "question": "Sampling interval and the change that counts as improving",
+     "research": "map:CM-SOIL:QA1",
+     "significance": "sets the improved criteria"
+    },
+    {
+     "question": "Comparative field measurement plan",
+     "research": "map:CM-SOIL:SOIL-R4",
+     "significance": "decides the comparison"
+    }
+   ],
+   "acceptance": "Repeat consistent sampling and records over suitable intervals; compare weather, crop and baseline differences. Repeat soil tests, yields and paired plots compared over several seasons show stable or improving indicators (formerly soil-response-monitoring).",
+   "conditions": "Comparable seasons, read against weather and crop differences.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Repeat consistent sampling and records over suitable intervals; weather, crop and baseline differences compared."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "soil-zone-assessment",
+     {
+      "if": {
+       "then": "soil-erosion-compaction",
+       "condition": "erosion or compaction is visible on a growing area"
+      }
+     }
+    ]
+   },
+   "note": "Unsafe inputs are excluded at every level (safety boundary).",
+   "label": "areas tested and safe, erosion stopped",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "soil-zone-assessment",
+     "soil-cover-organic-matter",
+     "soil-nutrient-acidity",
+     {
+      "if": {
+       "then": "soil-water-management",
+       "condition": "the soil water assessment shows irrigation or drainage is needed"
+      }
+     },
+     {
+      "if": {
+       "then": "soil-erosion-compaction",
+       "condition": "the land is prone to erosion or compaction"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "managed through a season",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "soil-zone-assessment",
+     "soil-cover-organic-matter",
+     "soil-nutrient-acidity",
+     {
+      "if": {
+       "then": "soil-water-management",
+       "condition": "the soil water assessment shows irrigation or drainage is needed"
+      }
+     },
+     {
+      "if": {
+       "then": "soil-erosion-compaction",
+       "condition": "the land is prone to erosion or compaction"
+      }
+     }
+    ]
+   },
+   "note": "Differs from baseline in multi-season indicators and reduced external input.",
+   "label": "stable or improving over seasons",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "SOIL01",
+   "capability": "soil-zone-assessment",
+   "name": "Test and assess the soil of each growing area",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SOIL04",
+   "capability": "soil-cover-organic-matter",
+   "name": "Maintain soil cover and organic matter",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SOIL05",
+   "capability": "soil-nutrient-acidity",
+   "name": "Correct soil nutrients and acidity",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SOIL06",
+   "capability": "soil-water-management",
+   "name": "Manage soil water",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "SOIL07",
+   "capability": "soil-erosion-compaction",
+   "name": "Limit erosion and compaction",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "SOIL04",
+   "to": "mat-organic-processing",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "SOIL04",
+   "to": "waste-solid-recovery",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL04 -> waste-solid-recovery"
+  },
+  {
+   "from": "SOIL07",
+   "to": "SOIL01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL07 -> SOIL01"
+  },
+  {
+   "from": "SOIL05",
+   "to": "env-soil-weather-monitoring",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL05 -> SOIL02"
+  },
+  {
+   "from": "SOIL05",
+   "to": "mat-organic-processing",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "SOIL05",
+   "to": "san-nutrient-recovery",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "eligible, safe, approved nutrient inputs only",
+   "phase": "",
+   "note": "CM-SOIL SOIL05 -> san-nutrient-recovery"
+  },
+  {
+   "from": "SOIL05",
+   "to": "waste-solid-recovery",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL08 -> waste-solid-recovery (moved 2026-12-18 from soil-amendments -> waste-solid-recovery, closeout phase 7)"
+  },
+  {
+   "from": "SOIL06",
+   "to": "ctrl-process-automation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "SOIL06",
+   "to": "infra-surface-water-drainage",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL06 -> INF04"
+  },
+  {
+   "from": "SOIL06",
+   "to": "SOIL01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL06 -> SOIL01"
+  },
+  {
+   "from": "SOIL01",
+   "to": "env-soil-weather-monitoring",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL09 -> SOIL02 (moved 2026-12-18 from soil-response-monitoring -> env-soil-weather-monitoring, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "mat-organic-processing",
+   "name": "Compost and digest organic residues",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SANITATION",
+     "node": "S14",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "waste-solid-recovery",
+   "name": "Screen and segregate waste and recovered materials",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MATERIALS",
+     "node": "MAT02",
+     "need": "useful-materials-recovered",
+     "href": "capabilities-useful-materials-recovered.html"
+    }
+   ]
+  },
+  {
+   "capability": "env-soil-weather-monitoring",
+   "name": "Observe and record local weather",
+   "published": true,
+   "maps": []
+  },
+  {
+   "capability": "san-nutrient-recovery",
+   "name": "Use treated excreta on land lawfully",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SANITATION",
+     "node": "S08",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "ctrl-process-automation",
+   "name": "Control processes automatically",
+   "published": true,
+   "maps": []
+  },
+  {
+   "capability": "infra-surface-water-drainage",
+   "name": "Manage surface water and erosion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF04",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "food-pest-weed-management",
+   "name": "Protect crops from pests, diseases and weeds",
+   "node": "SOIL04",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-FOOD FD08 -> FD02 (moved 2026-12-18 from food-pest-weed-management -> soil-rotation-planning, closeout phase 7)"
+  }
+ ]
+}

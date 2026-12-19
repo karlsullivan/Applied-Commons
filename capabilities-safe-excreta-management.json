@@ -1,0 +1,943 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-SANITATION",
+ "need": "safe-excreta-management",
+ "name": "Safe sanitation and nutrient recovery",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Accessible hygienic toilet and handwashing used by everyone; no uncontrolled exposure or discharge; collected waste contained and treated where it arises or removed by an authorised service.",
+   "note": "Emergency-context reference (FSM TWiG 2021): toilets at least 30 m from water sources unless lined; pit bottom at least 1.5 m above the water table. Local rules govern; no setbacks are derived from assumptions.",
+   "basis": "ac-proposed",
+   "demand": "Every user, including people with limited mobility.",
+   "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+   "locator": "",
+   "outcome": "Accessible hygienic toilet and handwashing used by everyone; no uncontrolled exposure or discharge; collected waste contained and treated where it arises or removed by an authorised service.",
+   "sources": [
+    "who-gsh-2018",
+    "fsm-twig-quality-standards-2021"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "users",
+     "basis": "",
+     "state": "unknown",
+     "metric": "users per toilet",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-SANITATION:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "WHO 2018",
+     "state": "evidenced",
+     "metric": "handwashing with soap and water at the toilet",
+     "source": "who-gsh-2018",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "Emergency-context reference: 30 m unless lined (FSM TWiG 2021); local rules govern",
+     "unit": "m",
+     "basis": "",
+     "state": "unknown",
+     "metric": "distance from toilet containment to water sources",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SANITATION:SA-R1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "a permitted endpoint identified for every collected stream",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Inspection record naming the provider and endpoint.",
+   "unknowns": [
+    {
+     "question": "The applicable approval route and setbacks",
+     "research": "map:CM-SANITATION:SA-R1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Inspect the sanitation chain, hygiene, accessibility and failure modes; identify the responsible service provider and permitted endpoint. A sanitation safety plan (WHO sanitation safety planning) names the users, waste streams, site, groundwater, receptors, rules and exposure pathways before a system is chosen (formerly san-sanitation-safety-planning).",
+   "conditions": "All year, including frost.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Sanitation chain, hygiene, accessibility and failure modes inspected; the responsible service provider and permitted endpoint identified."
+  },
+  "baseline": {
+   "condition": "All selected waste streams managed through approved containment, treatment or authorised removal; drinking-water protection and maintenance demonstrated.",
+   "note": "JMP SDG 6.2.1 'safely managed' is the reference definition.",
+   "basis": "ac-proposed",
+   "demand": "Each waste stream the household produces.",
+   "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+   "locator": "",
+   "outcome": "Every selected waste stream managed through approved containment, treatment or authorised removal; drinking water protected; maintenance demonstrated.",
+   "sources": [
+    "who-ssp-2022",
+    "jmp-sdg621-metadata-2021"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "l/day",
+     "basis": "",
+     "state": "unknown",
+     "metric": "volume by stream",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SANITATION:SA-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the reference definition",
+     "state": "evidenced",
+     "metric": "safely managed as defined by JMP SDG 6.2.1",
+     "source": "jmp-sdg621-metadata-2021",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "treatment performance for faeces and sludge",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SANITATION:QA1",
+     "condition": "faeces or sludge are treated on site"
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "treatment performance for greywater",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SANITATION:QA1",
+     "condition": "greywater is treated on the premises"
+    }
+   ],
+   "evidence": "Safety plan, approval, collection and disposal records.",
+   "unknowns": [
+    {
+     "question": "Treatment performance and testing required",
+     "research": "map:CM-SANITATION:QA1",
+     "significance": "completes the criteria"
+    },
+    {
+     "question": "Cold-climate options",
+     "research": "map:CM-SANITATION:SA-R3",
+     "significance": "decides routes"
+    }
+   ],
+   "acceptance": "Sanitation safety plan, site-specific approval and operational checks; records of collection, treatment and disposal.",
+   "conditions": "All year, including frost and high groundwater.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Sanitation safety plan, site-specific approval and operational checks; records of collection, treatment and disposal through a winter."
+  },
+  "improved": {
+   "condition": "Safe, lawful reuse of eligible nutrients and materials reduces external inputs or waste handling without increasing exposure, pollution or disease risk.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The eligible streams.",
+   "safety": "No dimensioning, setbacks or effluent targets from assumptions; local rules govern. Recovery of human-derived nutrients needs validated treatment, testing, independent review and authorisation.",
+   "locator": "",
+   "outcome": "Safe, lawful reuse of eligible nutrients and materials reduces external inputs or waste handling without increasing exposure, pollution or disease risk.",
+   "sources": [
+    "who-gsh-2018"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg/year",
+     "basis": "",
+     "state": "unknown",
+     "metric": "nutrients recovered and lawfully reused",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SANITATION:SA-R4",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "end use authorised",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "pathogen reduction before reuse",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-SANITATION:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Test results, nutrient balance, review and authorisation.",
+   "unknowns": [
+    {
+     "question": "Which recovery is lawful where applied",
+     "research": "map:CM-SANITATION:SA-R4",
+     "significance": "decides reuse"
+    }
+   ],
+   "acceptance": "Validated treatment and end-use risk controls, testing, nutrient balance, independent review and authorisation.",
+   "conditions": "Validated treatment and authorised end use.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Validated treatment and end-use risk controls, testing, nutrient balance, independent review and authorisation."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "san-toilet-containment",
+     "san-handwashing",
+     "san-stream-separation",
+     {
+      "if": {
+       "then": "san-emptying-conveyance",
+       "condition": "waste is emptied or piped off the premises"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "hygienic toilet, handwashing, waste contained or removed",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "san-toilet-containment",
+     "san-handwashing",
+     "san-bathing",
+     "mnt-tasks-triggers",
+     {
+      "per": {
+       "set": "waste-streams",
+       "each": {
+        "all": [
+         "san-stream-separation",
+         {
+          "any": [
+           "san-lawful-disposal",
+           "san-nutrient-recovery",
+           "mat-organic-processing"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "per": {
+       "set": "streams-needing-treatment",
+       "each": {
+        "any": [
+         "san-excreta-treatment",
+         "san-greywater-treatment"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "then": "san-emptying-conveyance",
+       "condition": "waste is emptied or piped off the premises"
+      }
+     },
+     {
+      "if": {
+       "then": "san-urine-management",
+       "condition": "urine is diverted"
+      }
+     }
+    ]
+   },
+   "note": "Each stream is contained, treated where it carries human pathogens, and ends in lawful disposal or authorised recovery. Emptying and conveyance move waste between these stages; they are neither treatment nor disposal.",
+   "label": "every stream managed safely",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "san-toilet-containment",
+     "san-handwashing",
+     "san-bathing",
+     {
+      "any": [
+       "san-nutrient-recovery",
+       "mat-organic-processing",
+       "san-urine-management"
+      ]
+     },
+     "mnt-tasks-triggers",
+     {
+      "per": {
+       "set": "waste-streams",
+       "each": {
+        "all": [
+         "san-stream-separation",
+         {
+          "any": [
+           "san-lawful-disposal",
+           "san-nutrient-recovery",
+           "mat-organic-processing"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     {
+      "per": {
+       "set": "streams-needing-treatment",
+       "each": {
+        "any": [
+         "san-excreta-treatment",
+         "san-greywater-treatment"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "then": "san-emptying-conveyance",
+       "condition": "waste is emptied or piped off the premises"
+      }
+     },
+     {
+      "if": {
+       "then": "san-urine-management",
+       "condition": "urine is diverted"
+      }
+     }
+    ]
+   },
+   "note": "S08 is never a prerequisite for safe sanitation: only the improved level needs it.",
+   "label": "safe, lawful nutrient recovery",
+   "level": "improved"
+  }
+ ],
+ "sets": {
+  "waste-streams": {
+   "note": "",
+   "basis": "The streams the map's boundary distinguishes.",
+   "members": [
+    "faeces and urine",
+    "greywater",
+    "animal manure",
+    "clean organic waste"
+   ]
+  },
+  "streams-needing-treatment": {
+   "note": "",
+   "basis": "Streams that carry human pathogens and are treated before lawful disposal or authorised reuse.",
+   "members": [
+    "faeces and urine",
+    "greywater"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "key": "S02",
+   "capability": "san-toilet-containment",
+   "name": "Toilet and excreta containment",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Privacy, accessibility, safe maintenance.",
+   "covers": {}
+  },
+  {
+   "key": "S03",
+   "capability": "san-handwashing",
+   "name": "Handwashing with soap",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Safe water, soap, cleanable surfaces.",
+   "covers": {}
+  },
+  {
+   "key": "S04",
+   "capability": "san-stream-separation",
+   "name": "Contain waste streams, and separate them where required",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {
+    "waste-streams": [
+     "faeces and urine",
+     "greywater",
+     "animal manure",
+     "clean organic waste"
+    ]
+   }
+  },
+  {
+   "key": "S05",
+   "capability": "san-emptying-conveyance",
+   "name": "Emptying and conveyance of excreta",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Moves waste between stages, never its treatment or final disposal; worker protection and traceability.",
+   "covers": {
+    "waste-streams": [
+     "faeces and urine",
+     "greywater"
+    ]
+   }
+  },
+  {
+   "key": "S06",
+   "capability": "san-excreta-treatment",
+   "name": "Treat faeces and faecal sludge to make them safe",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "One route per stream: treat, or transfer to authorised treatment; competent design, monitoring, approval.",
+   "covers": {
+    "waste-streams": [
+     "faeces and urine"
+    ],
+    "streams-needing-treatment": [
+     "faeces and urine"
+    ]
+   }
+  },
+  {
+   "key": "S07",
+   "capability": "san-lawful-disposal",
+   "name": "Dispose of treated material lawfully",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Licensed removal is a route for every stream, including manure and clean organic waste.",
+   "covers": {
+    "waste-streams": [
+     "faeces and urine",
+     "greywater",
+     "animal manure",
+     "clean organic waste"
+    ]
+   }
+  },
+  {
+   "key": "S08",
+   "capability": "san-nutrient-recovery",
+   "name": "Use treated excreta on land lawfully",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "An alternative to lawful disposal at the baseline; one recovery route is required at the improved level.",
+   "covers": {
+    "waste-streams": [
+     "animal manure",
+     "clean organic waste"
+    ]
+   }
+  },
+  {
+   "key": "S09",
+   "capability": "mnt-tasks-triggers",
+   "name": "Carry out planned maintenance",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Sanitation systems serviced, inspected and tested, with a known response to failures and spills and pathogen exposure controlled during servicing.",
+   "covers": {}
+  },
+  {
+   "key": "S10",
+   "capability": "san-greywater-treatment",
+   "name": "Greywater and wastewater treatment",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Every greywater stream: sewer to municipal treatment, or an approved system; competent design, approval.",
+   "covers": {
+    "streams-needing-treatment": [
+     "greywater"
+    ]
+   }
+  },
+  {
+   "key": "S11",
+   "capability": "san-urine-management",
+   "name": "Urine collection, storage and use",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Only where urine is diverted: stored until sanitised, then authorised use or lawful disposal.",
+   "covers": {}
+  },
+  {
+   "key": "S12",
+   "capability": "san-bathing",
+   "name": "Bathe and wash",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Bathing for personal hygiene; its greywater goes to S10.",
+   "covers": {}
+  },
+  {
+   "key": "S14",
+   "capability": "mat-organic-processing",
+   "name": "Compost and digest organic residues",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Manure and clean organic waste composted or digested where it arises.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "S09",
+   "to": "ctrl-condition-monitoring",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7)"
+  },
+  {
+   "from": "S09",
+   "to": "mnt-asset-register",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT03 -> MNT01"
+  },
+  {
+   "from": "S09",
+   "to": "water-quality-testing",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA06 (moved 2026-12-18 from water-operation-maintenance -> water-quality-testing, closeout phase 7)"
+  },
+  {
+   "from": "S12",
+   "to": "shel-domestic-hot-water",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Hot water for bathing and laundry; separated from space heating 2026-12-14. (moved 2026-12-18 from san-bathing-laundry -> shel-domestic-hot-water, closeout phase 7)"
+  },
+  {
+   "from": "S12",
+   "to": "water-distribution",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CLOTHING CLO03 -> water-distribution (moved 2026-12-18 from san-bathing-laundry -> water-distribution, closeout phase 7)"
+  },
+  {
+   "from": "S05",
+   "to": "S04",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SANITATION S05 -> S04"
+  },
+  {
+   "from": "S05",
+   "to": "S02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "S06",
+   "to": "S05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Off-site treatment needs emptying; in-situ vault or chamber treatment does not."
+  },
+  {
+   "from": "S06",
+   "to": "S04",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SANITATION S06 -> S04"
+  },
+  {
+   "from": "S06",
+   "to": "S02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "S10",
+   "to": "proc-biological-treatment",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "on-site treatment",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "S10",
+   "to": "proc-solid-liquid-separation",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "on-site treatment",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "S10",
+   "to": "S04",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SANITATION S10 -> S04"
+  },
+  {
+   "from": "S03",
+   "to": "water-distribution",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Handwashing needs water on site."
+  },
+  {
+   "from": "S07",
+   "to": "S06",
+   "kind": "requires",
+   "any_group": "treatment",
+   "condition": "the stream carries human pathogens",
+   "phase": "",
+   "note": "CM-SANITATION S07 -> S06"
+  },
+  {
+   "from": "S07",
+   "to": "S10",
+   "kind": "requires",
+   "any_group": "treatment",
+   "condition": "the stream carries human pathogens",
+   "phase": "",
+   "note": "CM-SANITATION S07 -> S10"
+  },
+  {
+   "from": "S08",
+   "to": "S06",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SANITATION S08 -> S06"
+  },
+  {
+   "from": "S04",
+   "to": "S02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SANITATION S04 -> S02"
+  },
+  {
+   "from": "S11",
+   "to": "S04",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SANITATION S11 -> S04"
+  },
+  {
+   "from": "S11",
+   "to": "S02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  }
+ ],
+ "external": [
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-HEALTH",
+     "node": "HC07",
+     "need": "essential-health-care-access",
+     "href": "capabilities-essential-health-care-access.html"
+    },
+    {
+     "key": "CM-WATER",
+     "node": "WA13",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    },
+    {
+     "key": "CM-PRESERVE",
+     "node": "P10",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H08",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-asset-register",
+   "name": "Keep an asset register",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT01",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-SHARED",
+     "node": "SHR09",
+     "need": "shared-productive-assets",
+     "href": "capabilities-shared-productive-assets.html"
+    }
+   ]
+  },
+  {
+   "capability": "water-quality-testing",
+   "name": "Water-quality testing",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA06",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-domestic-hot-water",
+   "name": "Supply domestic hot water safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H09",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "water-distribution",
+   "name": "Water distribution",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA04",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  },
+  {
+   "capability": "proc-biological-treatment",
+   "name": "Treat water biologically",
+   "published": true,
+   "maps": []
+  },
+  {
+   "capability": "proc-solid-liquid-separation",
+   "name": "Separate solids from liquids",
+   "published": true,
+   "maps": []
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "node": "S09",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MAINTENANCE MNT05 -> MNT03 (moved 2026-12-18 from mnt-spares-services -> mnt-tasks-triggers, closeout phase 7)"
+  },
+  {
+   "capability": "food-post-harvest-handling",
+   "name": "Clean, sort and condition harvested crops",
+   "node": "S03",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-PRESERVE P02 -> san-handwashing (moved 2026-12-18 from food-harvest-cleaning -> san-handwashing, closeout phase 7)"
+  },
+  {
+   "capability": "soil-cover-organic-matter",
+   "name": "Maintain soil cover and organic matter",
+   "node": "S14",
+   "published": true,
+   "maps": [
+    "CM-SOIL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "soil-nutrient-acidity",
+   "name": "Correct soil nutrients and acidity",
+   "node": "S14",
+   "published": true,
+   "maps": [
+    "CM-SOIL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "soil-nutrient-acidity",
+   "name": "Correct soil nutrients and acidity",
+   "node": "S08",
+   "published": true,
+   "maps": [
+    "CM-SOIL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "eligible, safe, approved nutrient inputs only",
+   "phase": "",
+   "note": "CM-SOIL SOIL05 -> san-nutrient-recovery"
+  },
+  {
+   "capability": "timber-residue-use",
+   "name": "Recover timber residues",
+   "node": "S14",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  }
+ ]
+}

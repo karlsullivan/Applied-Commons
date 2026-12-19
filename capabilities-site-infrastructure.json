@@ -1,0 +1,714 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-INFRA",
+ "need": "site-infrastructure",
+ "name": "Build and maintain affordable site infrastructure",
+ "status": "approved",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Site surveyed and its hazards marked; essential areas safely accessible in every season and protected against obvious water ingress; dangerous areas fenced or isolated.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The declared users and activities, including people with limited mobility.",
+   "safety": "Structural, excavation, electrical and significant drainage works need competent site-specific design and approvals; no dimensions or load capacities from assumptions. Existing infrastructure is not assumed sound, accessible or sufficient until inspected.",
+   "locator": "",
+   "outcome": "Site surveyed and its hazards marked; essential areas safely accessible in every season and protected against obvious water ingress; dangerous areas fenced or isolated.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "every essential area reachable by a safe route",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "site hazards and access rights known",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "no obvious water ingress into essential areas",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "dangerous areas isolated",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Condition register, access check record, referrals.",
+   "unknowns": [
+    {
+     "question": "Which existing assets are serviceable",
+     "research": "map:CM-INFRA:INF-R4",
+     "significance": "decides between existing provision and new construction"
+    }
+   ],
+   "acceptance": "Walkdown, condition register, access check, owner or qualified referral for unresolved hazards.",
+   "conditions": "All seasons, including snow, thaw and heavy rain.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Walkdown, condition register and access check; unresolved hazards referred to the owner or a qualified person."
+  },
+  "baseline": {
+   "condition": "Selected premises and site routes support declared users, loads, weather and service duties; approved structures and utility interfaces in place where required.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The declared users, traffic, loads and service duties of each premises and route.",
+   "safety": "Structural, excavation, electrical and significant drainage works need competent site-specific design and approvals; no dimensions or load capacities from assumptions. Existing infrastructure is not assumed sound, accessible or sufficient until inspected.",
+   "locator": "",
+   "outcome": "Premises and routes support the declared users, loads, weather and service duties; approved structures and utility interfaces in place where required.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "route availability through the seasons for the declared traffic",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-INFRA:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "closures of essential routes per year",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-INFRA:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "surface water led to a lawful discharge without ingress or erosion",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "new structures and utility interfaces approved where required",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Survey or as-built records, approvals, wet-weather inspection, access record.",
+   "unknowns": [
+    {
+     "question": "Route availability and closure limits",
+     "research": "map:CM-INFRA:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Access route alternatives and their cost",
+     "research": "map:CM-INFRA:INF-R2",
+     "significance": "decides the route"
+    }
+   ],
+   "acceptance": "Compare surveyed or as-built condition with approved criteria; inspect drainage in relevant weather; demonstrate intended access and operation.",
+   "conditions": "All seasons, including frost heave, thaw and wet periods.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Surveyed or as-built condition compared with approved criteria; drainage inspected in relevant weather; intended access and operation demonstrated."
+  },
+  "improved": {
+   "condition": "Repairable, adaptable infrastructure supports growing production without disproportionate cost or repeated closures.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Growing production: added users, loads and premises.",
+   "safety": "Structural, excavation, electrical and significant drainage works need competent site-specific design and approvals; no dimensions or load capacities from assumptions. Existing infrastructure is not assumed sound, accessible or sufficient until inspected.",
+   "locator": "",
+   "outcome": "Repairable, adaptable infrastructure supports growing production without disproportionate cost or repeated closures.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "m²",
+     "basis": "",
+     "state": "unknown",
+     "metric": "usable area by activity after expansion",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-INFRA:INF-R4",
+     "condition": "the premises are expanded"
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "maintenance cost per year relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-INFRA:INF-R4",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "unplanned closures per year",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-INFRA:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Seasonal inspection records, cost and downtime log, decisions.",
+   "unknowns": [
+    {
+     "question": "Lifecycle cost and downtime of each asset",
+     "research": "map:CM-INFRA:INF-R4",
+     "significance": "sets the improved targets"
+    }
+   ],
+   "acceptance": "Seasonal inspection, tracked cost and downtime, documented maintenance and expansion decision.",
+   "conditions": "Several seasons, including expansion.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time to restore essential access after a failure",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-INFRA:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Seasonal inspection, tracked cost and downtime, documented maintenance and expansion decisions."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "infra-site-assessment",
+     "infra-site-access-routes",
+     "mnt-defect-inspection",
+     {
+      "if": {
+       "then": "infra-surface-water-drainage",
+       "condition": "the walkdown finds water entering essential areas"
+      }
+     },
+     {
+      "if": {
+       "then": "infra-zoning-fencing",
+       "condition": "the walkdown finds dangerous areas"
+      }
+     }
+    ]
+   },
+   "note": "Verified existing access satisfies INF03.",
+   "label": "known hazards, safe access",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "infra-site-assessment",
+     "infra-site-access-routes",
+     {
+      "if": {
+       "then": "infra-surface-water-drainage",
+       "condition": "the assessment finds surface water or erosion affecting the premises or routes"
+      }
+     },
+     {
+      "if": {
+       "then": "shel-structure-envelope",
+       "condition": "the declared activities need sheltered or secure space"
+      }
+     },
+     {
+      "if": {
+       "then": "infra-zoning-fencing",
+       "condition": "the assessment finds dangerous areas, or activities or animals to keep apart"
+      }
+     },
+     "mnt-defect-inspection",
+     {
+      "if": {
+       "then": "shel-frost-safe-foundation",
+       "condition": "new or altered foundations are needed"
+      }
+     }
+    ]
+   },
+   "note": "An inspected existing structure, route or service satisfies its node; INF05 applies only to new or altered foundations and INF08 only where services are extended or connected; drainage, zoning and structures where the assessment or the declared activities call for them.",
+   "label": "premises fit for declared duties",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "infra-site-assessment",
+     "infra-site-access-routes",
+     {
+      "if": {
+       "then": "infra-surface-water-drainage",
+       "condition": "the assessment finds surface water or erosion affecting the premises or routes"
+      }
+     },
+     {
+      "if": {
+       "then": "shel-structure-envelope",
+       "condition": "the declared activities need sheltered or secure space"
+      }
+     },
+     {
+      "if": {
+       "then": "infra-zoning-fencing",
+       "condition": "the assessment finds dangerous areas, or activities or animals to keep apart"
+      }
+     },
+     "mnt-defect-inspection",
+     {
+      "if": {
+       "then": "shel-frost-safe-foundation",
+       "condition": "new or altered foundations are needed"
+      }
+     },
+     {
+      "if": {
+       "then": "farm-traction-earthmoving",
+       "condition": "earthworks are needed for foundations, drainage, tracks or ponds"
+      }
+     },
+     {
+      "if": {
+       "then": "mat-mineral-building-materials",
+       "condition": "building materials are made from local earth or stone"
+      }
+     }
+    ]
+   },
+   "note": "Differs from baseline in cost, closures and restore time.",
+   "label": "adaptable at proportionate cost",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "INF01",
+   "capability": "infra-site-assessment",
+   "name": "Survey and map the site",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "INF03",
+   "capability": "infra-site-access-routes",
+   "name": "Provide serviceable paths and site access",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "INF04",
+   "capability": "infra-surface-water-drainage",
+   "name": "Manage surface water and erosion",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Where the assessment finds surface water or erosion affecting the premises or routes.",
+   "covers": {}
+  },
+  {
+   "key": "INF05",
+   "capability": "shel-frost-safe-foundation",
+   "name": "Support structures safely under local ground conditions",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Foundations and structural support; competent structural and ground assessment; no assumed loading.",
+   "covers": {}
+  },
+  {
+   "key": "INF06",
+   "capability": "shel-structure-envelope",
+   "name": "Weatherproof structure and wall systems",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Where the declared activities need sheltered or secure space: an inspected existing structure or new construction (new construction needs INF05 and approvals).",
+   "covers": {}
+  },
+  {
+   "key": "INF07",
+   "capability": "infra-zoning-fencing",
+   "name": "Delineate zones and protect assets",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Where the assessment finds dangerous areas, or activities or animals to keep apart.",
+   "covers": {}
+  },
+  {
+   "key": "INF09",
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Infrastructure walkdowns, defects graded by severity and closed against criteria; competent structural reassessment.",
+   "covers": {}
+  },
+  {
+   "key": "INF10",
+   "capability": "farm-traction-earthmoving",
+   "name": "Excavate, grade and move earth",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "INF11",
+   "capability": "mat-mineral-building-materials",
+   "name": "Make building materials from local earth and stone",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "INF10",
+   "to": "mech-machine-power",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "LifeTrac 6 used three Power Cubes bolted together (75 hp); a Power Cube can move to other machines."
+  },
+  {
+   "from": "INF10",
+   "to": "ws-metal-fabrication-welding",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "NorTrackTor frame fully welded for durability."
+  },
+  {
+   "from": "INF03",
+   "to": "INF10",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "civil works and snow clearing (change 9)"
+  },
+  {
+   "from": "INF04",
+   "to": "INF01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-INFRA INF04 -> INF01"
+  },
+  {
+   "from": "INF05",
+   "to": "INF01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "new or altered foundations",
+   "phase": "",
+   "note": "CM-INFRA INF05 -> INF01"
+  },
+  {
+   "from": "INF05",
+   "to": "INF11",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "aggregate and concrete made locally (change 10)"
+  },
+  {
+   "from": "INF06",
+   "to": "INF11",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "lime, earth blocks, aggregate and concrete made locally (change 10)"
+  },
+  {
+   "from": "INF06",
+   "to": "INF05",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "new structure; an inspected existing structure satisfies",
+   "phase": "",
+   "note": "CM-INFRA INF06 -> INF05"
+  }
+ ],
+ "external": [
+  {
+   "capability": "mech-machine-power",
+   "name": "Drive machines with rotary, hydraulic or pneumatic power",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W16",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W08",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "food-small-ruminants-bees",
+   "name": "Keep goats and sheep",
+   "node": "INF07",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "mnt-fault-response",
+   "name": "Repair faults and return equipment to use safely",
+   "node": "INF09",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY",
+    "CM-MOBILITY",
+    "CM-ELECTRIC",
+    "CM-WORKSHOP",
+    "CM-SHARED"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "capability": "mob-onsite-handling",
+   "name": "Move materials within the site",
+   "node": "INF10",
+   "published": true,
+   "maps": [
+    "CM-MOBILITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MOBILITY MOB04 -> farm-traction-earthmoving"
+  },
+  {
+   "capability": "mob-onsite-handling",
+   "name": "Move materials within the site",
+   "node": "INF03",
+   "published": true,
+   "maps": [
+    "CM-MOBILITY"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "carts and handling on site routes; existing suitable access may satisfy",
+   "phase": "",
+   "note": "CM-MOBILITY MOB04 -> INF03"
+  },
+  {
+   "capability": "safety-radon",
+   "name": "Keep radon out of living spaces",
+   "node": "INF05",
+   "published": true,
+   "maps": [
+    "CM-AIR"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Radon protection is designed into the foundation and slab of a new building."
+  },
+  {
+   "capability": "shel-insulation-airtightness",
+   "name": "Limit heat loss through the building envelope",
+   "node": "INF06",
+   "published": true,
+   "maps": [
+    "CM-THERMAL"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "capability": "soil-water-management",
+   "name": "Manage soil water",
+   "node": "INF04",
+   "published": true,
+   "maps": [
+    "CM-FOOD",
+    "CM-SOIL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL06 -> INF04"
+  },
+  {
+   "capability": "store-root-cellar",
+   "name": "Store fresh produce at the conditions each crop needs",
+   "node": "INF05",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Earth-sheltered construction below frost depth."
+  },
+  {
+   "capability": "timber-harvest-extraction",
+   "name": "Safely harvest and extract logs",
+   "node": "INF10",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "hauling and loading logs (change 9)"
+  },
+  {
+   "capability": "ws-safe-workspace",
+   "name": "Safe working environment",
+   "node": "INF06",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "workshop in a building; existing suitable premises may satisfy",
+   "phase": "",
+   "note": "CM-INFRA ws-safe-workspace -> INF06"
+  }
+ ]
+}

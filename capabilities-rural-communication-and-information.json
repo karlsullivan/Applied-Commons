@@ -1,0 +1,554 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-COMMS",
+ "need": "rural-communication-and-information",
+ "name": "Stay connected, warned and informed in a rural home",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "A device that reaches the emergency number and receives the national public warnings, at the property.",
+   "note": "The emergency number and warning channels are those of the place of use.",
+   "basis": "ac-proposed",
+   "demand": "Every person at the property, including visitors.",
+   "safety": "Emergency access is verified by safe non-emergency methods, never by calling the emergency number to test.",
+   "locator": "",
+   "outcome": "Anyone at the property can reach emergency services and receives public warnings.",
+   "sources": [
+    "kriis-threat-alert"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time the emergency call path and warning reception run on backup energy",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-COMMS:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "an emergency call can be placed from the house and each work area",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "national public warnings are received at the property",
+     "source": "kriis-threat-alert",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "dBm",
+     "basis": "",
+     "state": "unknown",
+     "metric": "mobile signal level for dependable calls indoors",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-COMMS:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Coverage walk record, warning reception log, outage test record.",
+   "unknowns": [
+    {
+     "question": "Signal level and backup endurance targets",
+     "research": "map:CM-COMMS:QA1",
+     "significance": "complete the minimum"
+    }
+   ],
+   "acceptance": "Verify emergency access by safe non-emergency methods; confirm warning reception at the property.",
+   "conditions": "At any time, including power and network outages, in the house and the work areas where people spend time.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Coverage walk with the operator's test methods; warning reception confirmed at the property; outage test on backup energy."
+  },
+  "baseline": {
+   "condition": "Broadband of roughly 30 Mbps or better at the house (the level rural users describe as adequate for home use), a network covering the buildings and work areas in use, offline maps and references, and backup energy for the devices that matter.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The household and the buildings and work areas it uses.",
+   "safety": "As minimum.",
+   "locator": "",
+   "outcome": "Connected and informed: internet at the house, a network across the buildings, offline references, and communications that survive an outage.",
+   "sources": [
+    "err-rural-internet-2026"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "Mbps",
+     "basis": "the level rural users describe as adequate for home use",
+     "state": "evidenced",
+     "metric": "internet download speed at the house",
+     "source": "err-rural-internet-2026",
+     "target": 30.0,
+     "compare": ">=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time the devices that matter run on backup energy",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-COMMS:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "the network covers the buildings and work areas in use",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "offline maps and references work without the internet",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Speed test log, coverage map, outage test record.",
+   "unknowns": [
+    {
+     "question": "Backup endurance for the devices that matter",
+     "research": "map:CM-COMMS:QA1",
+     "significance": "sets backup capacity"
+    }
+   ],
+   "acceptance": "Speed tests; coverage walk; outage test of backup energy and offline operation.",
+   "conditions": "All year, including outages of power or the network.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Speed tests; coverage walk; outage test of backup energy and offline operation."
+  },
+  "improved": {
+   "condition": "Communications continue through the disruptions likely at the location (power cuts, loss of the internet or mobile link) for as long as the household needs: by a second path, off-grid messaging or backup energy as location and cost allow; sensor readings from across the property where needed.",
+   "note": "Both requirements follow from the improved outcome, not from a standard: a second independent internet path so the loss of one leaves service, and messaging with neighbours for when public networks fail together, as in a long power cut.",
+   "basis": "ac-proposed",
+   "demand": "The household and its neighbours.",
+   "safety": "As minimum; radio use within licence-free rules where applied.",
+   "locator": "",
+   "outcome": "Emergency calls, warnings and household contact continue through likely disruptions; sensor readings from across the property where needed.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "time communications keep working through a credible outage",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-COMMS:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the improved outcome: service through the loss of any one path",
+     "state": "assumed",
+     "metric": "emergency calls, warnings and contact with neighbours continue through the loss of power or of any one network",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "km",
+     "basis": "",
+     "state": "unknown",
+     "metric": "off-grid messaging reach to neighbours",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-COMMS:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Failover and reach test records.",
+   "unknowns": [
+    {
+     "question": "What reach off-grid messaging needs",
+     "research": "map:CM-COMMS:QA1",
+     "significance": "sets the improved criterion"
+    }
+   ],
+   "acceptance": "Failover test of each path; off-grid messaging reach test.",
+   "conditions": "All year, including the loss of one internet path or of the mobile network.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Failover test of each path; off-grid messaging reach test."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "comms-public-warning",
+     "comms-emergency-calling"
+    ]
+   },
+   "note": "",
+   "label": "reach help and receive warnings",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "comms-public-warning",
+     "comms-emergency-calling",
+     "comms-internet-backhaul",
+     "comms-site-network",
+     "comms-offline-knowledge",
+     "elec-battery-storage"
+    ]
+   },
+   "note": "",
+   "label": "connected and informed",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "comms-public-warning",
+     "comms-emergency-calling",
+     "comms-internet-backhaul",
+     "comms-site-network",
+     "comms-offline-knowledge",
+     "comms-offgrid-messaging",
+     {
+      "if": {
+       "then": "comms-sensor-network",
+       "condition": "readings from sensors elsewhere on the property must reach the household"
+      }
+     },
+     "elec-battery-storage"
+    ]
+   },
+   "note": "",
+   "label": "redundant and off-grid",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "CO01",
+   "capability": "comms-public-warning",
+   "name": "Receiving public warnings",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CO02",
+   "capability": "comms-internet-backhaul",
+   "name": "Connect the property to the internet",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CO03",
+   "capability": "comms-site-network",
+   "name": "Property-wide network",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CO04",
+   "capability": "comms-offline-knowledge",
+   "name": "Offline maps and knowledge",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "CO05",
+   "capability": "comms-offgrid-messaging",
+   "name": "Exchange messages without mobile networks or internet",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Any means that reaches the neighbours without public networks: licence-free radio, a mesh messenger, or an agreed check-in where they are close. Required at the improved level.",
+   "covers": {}
+  },
+  {
+   "key": "CO06",
+   "capability": "comms-sensor-network",
+   "name": "Collect sensor readings across the property",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Any telemetry route that reaches the household; LoRaWAN is one. Required at the improved level only where readings from sensors elsewhere on the property must reach the household.",
+   "covers": {}
+  },
+  {
+   "key": "CO07",
+   "capability": "elec-battery-storage",
+   "name": "Supply critical loads through an outage",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Router, phones and radios kept powered through outages (power bank or UPS), checked by safe non-emergency tests.",
+   "covers": {}
+  },
+  {
+   "key": "CO08",
+   "capability": "comms-emergency-calling",
+   "name": "Reach emergency services",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Outbound emergency calls: the other half of the minimum level.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "CO03",
+   "to": "CO07",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "LibreRouter runs on battery, solar or mains."
+  },
+  {
+   "from": "CO07",
+   "to": "elec-local-generation",
+   "external": true,
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "battery and inverter route",
+   "phase": "",
+   "note": "CM-ELECTRIC E04 -> E03"
+  },
+  {
+   "from": "CO07",
+   "to": "elec-supply-access",
+   "external": true,
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "battery and inverter route",
+   "phase": "",
+   "note": "CM-ELECTRIC E04 -> E02"
+  },
+  {
+   "from": "CO07",
+   "to": "safe-water-storage",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON04 -> safe-water-storage (moved 2026-12-18 from con-fallback-supply -> safe-water-storage, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "elec-local-generation",
+   "name": "Generate electricity where justified",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E03",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-supply-access",
+   "name": "Access electrical supply",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E02",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "safe-water-storage",
+   "name": "Safe water storage",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON04",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-WATER",
+     "node": "WA05",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "con-warning-coordination",
+   "name": "Coordinate neighbours through disruptions",
+   "node": "CO05",
+   "published": true,
+   "maps": [
+    "CM-CONTINUITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON06 -> comms-offgrid-messaging"
+  },
+  {
+   "capability": "con-warning-coordination",
+   "name": "Coordinate neighbours through disruptions",
+   "node": "CO01",
+   "published": true,
+   "maps": [
+    "CM-CONTINUITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON06 -> comms-public-warning"
+  },
+  {
+   "capability": "con-warning-coordination",
+   "name": "Coordinate neighbours through disruptions",
+   "node": "CO07",
+   "published": true,
+   "maps": [
+    "CM-CONTINUITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON06 -> comms-resilience-check (moved 2026-12-18 from con-warning-coordination -> comms-resilience-check, closeout phase 7)"
+  },
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "node": "CO06",
+   "published": true,
+   "maps": [
+    "CM-HEALTH",
+    "CM-WATER",
+    "CM-PRESERVE",
+    "CM-THERMAL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "(moved 2026-12-18 from store-cold-chain-monitoring -> comms-sensor-network, closeout phase 7)"
+  },
+  {
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "node": "CO07",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "requires",
+   "any_group": "power",
+   "condition": "powered refrigeration route",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> elec-battery-storage"
+  },
+  {
+   "capability": "skl-learning-materials",
+   "name": "Find, write and keep practical instructions",
+   "node": "CO04",
+   "published": true,
+   "maps": [
+    "CM-SKILLS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SKILLS SKL02 -> comms-offline-knowledge"
+  }
+ ]
+}

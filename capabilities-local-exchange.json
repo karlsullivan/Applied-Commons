@@ -1,0 +1,588 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-EXCHANGE",
+ "need": "local-exchange",
+ "name": "Exchange locally produced goods and services",
+ "status": "approved",
+ "family": "organisation",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Goods or services exchanged on agreed terms and paid for lawfully, with a way to put problems right.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The goods or services agreed between identified counterparties.",
+   "safety": "Personal information protected; no unsecured informal credit or pooled funds without controls; consumer, tax and food rules apply where applied.",
+   "locator": "",
+   "outcome": "Goods or services exchanged on agreed terms and paid for lawfully, with a way to put problems right.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "exchanges completed on the agreed terms",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "settlement lawful and recorded",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "a dispute and refund route available",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Agreement, delivery and payment records.",
+   "unknowns": [
+    {
+     "question": "Which recurring goods and suppliers exist",
+     "research": "map:CM-EXCHANGE:EXC-R1",
+     "significance": "sets demand"
+    }
+   ],
+   "acceptance": "Trace one actual transaction from agreement to fulfilment, including the dispute and refund route.",
+   "conditions": "One transaction from agreement to fulfilment.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "One actual transaction traced from agreement to fulfilment, including the dispute and refund route."
+  },
+  "baseline": {
+   "condition": "Repeat orders and aggregated purchases fulfilled with predictable availability, quality, cost and traceability.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Repeat orders and aggregated purchases.",
+   "safety": "Personal information protected; no unsecured informal credit or pooled funds without controls; consumer, tax and food rules apply where applied.",
+   "locator": "",
+   "outcome": "Repeat orders and aggregated purchases fulfilled with predictable availability, quality, cost and traceability.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "demand fill rate",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-EXCHANGE:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "on-time and complete deliveries",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-EXCHANGE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "order errors",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-EXCHANGE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "orders traceable from order to payment",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "food or other regulated goods are sold"
+    }
+   ],
+   "evidence": "Order sample and reconciliation.",
+   "unknowns": [
+    {
+     "question": "Service levels that count as predictable",
+     "research": "map:CM-EXCHANGE:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Applicable sales, consumer, tax and food rules",
+     "research": "map:CM-EXCHANGE:EXC-R4",
+     "significance": "bounds the exchange"
+    }
+   ],
+   "acceptance": "Sample completed orders, reconcile stock and receipts, measure shortages and late deliveries.",
+   "conditions": "A representative period of orders.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Completed orders sampled; stock and receipts reconciled; shortages and late deliveries measured."
+  },
+  "improved": {
+   "condition": "Shared procurement or coordinated selling improves net value and access without undue administrative burden or market concentration.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Shared procurement or coordinated selling among participants.",
+   "safety": "Personal information protected; no unsecured informal credit or pooled funds without controls; consumer, tax and food rules apply where applied.",
+   "locator": "",
+   "outcome": "Shared procurement or coordinated selling improves net value and access without undue administrative burden or market concentration.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "net delivered cost relative to individual purchase",
+     "source": null,
+     "target": null,
+     "compare": "<",
+     "locator": "",
+     "research": "map:CM-EXCHANGE:EXC-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "min",
+     "basis": "",
+     "state": "unknown",
+     "metric": "administrative time per order",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-EXCHANGE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "share of supply from the largest supplier",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-EXCHANGE:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Before-and-after cost and service records.",
+   "unknowns": [
+    {
+     "question": "Individual, regional or group purchase",
+     "research": "map:CM-EXCHANGE:EXC-R2",
+     "significance": "decides the route"
+    }
+   ],
+   "acceptance": "Compare delivered cost and service quality before and after; review actual margins, losses, time and participant outcomes.",
+   "conditions": "Comparable periods before and after.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Delivered cost and service quality compared before and after; margins, losses, time and participant outcomes reviewed."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "exc-terms-offers",
+     "mob-goods-transport",
+     "exc-settlement",
+     "exc-dispute-resolution"
+    ]
+   },
+   "note": "",
+   "label": "one traceable transaction",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "exc-demand-aggregation",
+     "exc-terms-offers",
+     "exc-procurement-orders",
+     "store-packaging-traceability",
+     "mob-goods-transport",
+     "exc-settlement",
+     "exc-dispute-resolution"
+    ]
+   },
+   "note": "",
+   "label": "repeat, traceable orders",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "exc-demand-aggregation",
+     "exc-terms-offers",
+     "exc-procurement-orders",
+     "store-packaging-traceability",
+     "mob-goods-transport",
+     "exc-settlement",
+     "exc-dispute-resolution"
+    ]
+   },
+   "note": "",
+   "label": "verified net benefit",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "EXC01",
+   "capability": "exc-demand-aggregation",
+   "name": "Pool orders from several buyers",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "EXC02",
+   "capability": "exc-terms-offers",
+   "name": "Agree prices and terms",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "EXC03",
+   "capability": "exc-procurement-orders",
+   "name": "Take and place orders",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "EXC04",
+   "capability": "store-packaging-traceability",
+   "name": "Package, label and trace goods",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Traceability is part of the baseline.",
+   "covers": {}
+  },
+  {
+   "key": "EXC05",
+   "capability": "mob-goods-transport",
+   "name": "Move goods beyond the site",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Pickup, market, shared round or carrier; cold or protected where needed.",
+   "covers": {}
+  },
+  {
+   "key": "EXC06",
+   "capability": "exc-settlement",
+   "name": "Take and record payments",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "EXC07",
+   "capability": "exc-dispute-resolution",
+   "name": "Put wrong orders right",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "EXC07",
+   "to": "EXC02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC07 -> EXC02"
+  },
+  {
+   "from": "EXC03",
+   "to": "EXC01",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-LIVELIHOOD LIV06 -> EXC01 (moved 2026-12-18 from liv-market-delivery -> exc-demand-aggregation, closeout phase 7)"
+  },
+  {
+   "from": "EXC03",
+   "to": "EXC02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC03 -> EXC02"
+  },
+  {
+   "from": "EXC03",
+   "to": "gov-purpose-scope",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "purchases committed on behalf of others",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC03 -> GOV04 (moved 2026-12-18 from exc-procurement-orders -> gov-roles-authority, closeout phase 7)"
+  },
+  {
+   "from": "EXC03",
+   "to": "EXC05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-LIVELIHOOD LIV06 -> EXC05 (moved 2026-12-18 from liv-market-delivery -> exc-delivery-collection, closeout phase 7)"
+  },
+  {
+   "from": "EXC06",
+   "to": "EXC02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC06 -> EXC02"
+  },
+  {
+   "from": "EXC05",
+   "to": "EXC03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC05 -> EXC03 (moved 2026-12-18 from exc-delivery-collection -> exc-procurement-orders, closeout phase 7)"
+  },
+  {
+   "from": "EXC04",
+   "to": "off-grid-cold-storage",
+   "external": true,
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "EXC04",
+   "to": "store-drying",
+   "external": true,
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "EXC04",
+   "to": "store-fermentation-canning",
+   "external": true,
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "EXC04",
+   "to": "store-hermetic-dry-storage",
+   "external": true,
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "EXC04",
+   "to": "store-root-cellar",
+   "external": true,
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  },
+  {
+   "from": "EXC04",
+   "to": "store-thermal-preservation",
+   "external": true,
+   "kind": "requires",
+   "any_group": "route",
+   "condition": "",
+   "phase": "",
+   "note": "any applicable storage or process route"
+  }
+ ],
+ "external": [
+  {
+   "capability": "gov-purpose-scope",
+   "name": "Agree the group's purpose, membership and decision rights",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-GOVERNANCE",
+     "node": "GOV01",
+     "need": "shared-organisation-governance",
+     "href": "capabilities-shared-organisation-governance.html"
+    }
+   ]
+  },
+  {
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P05",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "store-drying",
+   "name": "Dry food to the safe endpoint for its commodity",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P06",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "store-fermentation-canning",
+   "name": "Ferment or acidify food",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P07",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "store-hermetic-dry-storage",
+   "name": "Store dry grain and pulses safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P03",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "store-root-cellar",
+   "name": "Store fresh produce at the conditions each crop needs",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P04",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "store-thermal-preservation",
+   "name": "Thermally preserve food safely",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P08",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "con-essential-inventories",
+   "name": "Keep stocks of essentials and spares",
+   "node": "EXC04",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON05 -> store-packaging-traceability"
+  }
+ ]
+}

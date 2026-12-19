@@ -1,0 +1,420 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-GOVERNANCE",
+ "need": "shared-organisation-governance",
+ "name": "Establish and run cooperatives and shared enterprises",
+ "status": "approved",
+ "family": "organisation",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Purpose, asset ownership, participants, authorised decision-makers, responsibilities, basic financial rules and exit terms agreed before shared commitments.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The participants of a real shared asset or service group.",
+   "safety": "Not legal advice: legal, tax, liability and insurance advice from competent advisers; confidential member finances and personal data stay private.",
+   "locator": "",
+   "outcome": "Purpose, asset ownership, participants, decision-makers, responsibilities, basic financial rules and exit terms agreed before shared commitments.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "purpose, ownership, participants, authority, financial rules and exit terms agreed in writing",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "legal and insurance issues verified or listed as unresolved",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Reviewed agreement; ownership and permissions record.",
+   "unknowns": [
+    {
+     "question": "Lawful organisational options where applied",
+     "research": "map:CM-GOVERNANCE:GOV-R2",
+     "significance": "decides the structure"
+    }
+   ],
+   "acceptance": "Documented agreement reviewed by participants; verify owners, permissions and unresolved legal and insurance issues.",
+   "conditions": "Before any shared commitment.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Agreement reviewed by participants; owners, permissions and unresolved legal and insurance issues verified."
+  },
+  "baseline": {
+   "condition": "A legal or operating structure suited to the group's size and risks; decisions and accounts open to members; commitments within agreed limits; disagreements have a fair route.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The group's decisions, money and commitments.",
+   "safety": "Not legal advice: legal, tax, liability and insurance advice from competent advisers; confidential member finances and personal data stay private.",
+   "locator": "",
+   "outcome": "A legal or operating structure suited to the group's size and risks; decisions and accounts open to members; commitments within agreed limits; disagreements have a fair route.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "a suitable legal or operating structure in place",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "decisions and accounts available to members",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "",
+     "state": "unknown",
+     "metric": "interval between account reconciliations",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-GOVERNANCE:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "a fair route for complaints and disagreements",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Sampled decisions, reconciled accounts, obligations record.",
+   "unknowns": [
+    {
+     "question": "Controls proportionate to the group",
+     "research": "map:CM-GOVERNANCE:QA1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Sample decisions and transactions, reconcile records, verify legal and insurance obligations and members' access to information.",
+   "conditions": "Regular operation.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Decisions and transactions sampled; records reconciled; legal and insurance obligations and members' access to information verified."
+  },
+  "improved": {
+   "condition": "Repeated operating periods demonstrate fair participation, financial continuity, succession and effective oversight; rules evolve through agreed processes.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The group over repeated operating periods.",
+   "safety": "Not legal advice: legal, tax, liability and insurance advice from competent advisers; confidential member finances and personal data stay private.",
+   "locator": "",
+   "outcome": "Repeated periods show fair participation, financial continuity, succession and effective oversight; rules change through agreed processes.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "roles with a named successor",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-GOVERNANCE:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "reserves cover obligations and planned asset replacement",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "the organisation holds obligations or assets that need replacing"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "rules changed only through the agreed process",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Review report; succession and resolution test records.",
+   "unknowns": [
+    {
+     "question": "Whether decisions and accounts hold up in a test",
+     "research": "map:CM-GOVERNANCE:GOV-R4",
+     "significance": "confirms the controls"
+    }
+   ],
+   "acceptance": "Independent or member-authorised review, financial and service outcomes, resolution and succession tests.",
+   "conditions": "Several periods, including role changes.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "overdue obligations",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-GOVERNANCE:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Independent or member-authorised review; financial and service outcomes; dispute resolution and succession tested."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "gov-purpose-scope",
+     "gov-ownership-legal",
+     "gov-finance-controls",
+     "gov-succession-closure"
+    ]
+   },
+   "note": "At this level GOV05 and GOV09 are agreed rules (basic finances, exit terms), not working controls.",
+   "label": "agreed before shared commitments",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "gov-purpose-scope",
+     "gov-ownership-legal",
+     "gov-finance-controls",
+     "gov-risk-accountability",
+     "gov-disputes-protection",
+     "gov-succession-closure"
+    ]
+   },
+   "note": "",
+   "label": "functioning controls",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "gov-purpose-scope",
+     "gov-ownership-legal",
+     "gov-finance-controls",
+     "gov-risk-accountability",
+     "gov-disputes-protection",
+     "gov-succession-closure"
+    ]
+   },
+   "note": "",
+   "label": "continuity demonstrated",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "GOV01",
+   "capability": "gov-purpose-scope",
+   "name": "Agree the group's purpose, membership and decision rights",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "GOV02",
+   "capability": "gov-ownership-legal",
+   "name": "Establish ownership and legal structure",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "GOV05",
+   "capability": "gov-finance-controls",
+   "name": "Manage money: budgets, accounts and reserves",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "GOV06",
+   "capability": "gov-risk-accountability",
+   "name": "Meet legal duties and insure the main risks",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "GOV07",
+   "capability": "gov-disputes-protection",
+   "name": "Resolve disagreements and protect participants",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "GOV09",
+   "capability": "gov-succession-closure",
+   "name": "Hand over roles and wind up fairly",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Exit terms agreed from the minimum level; succession and closure planned at the improved level.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "GOV05",
+   "to": "GOV01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-GOVERNANCE GOV05 -> GOV04 (moved 2026-12-18 from gov-finance-controls -> gov-roles-authority, closeout phase 7)"
+  },
+  {
+   "from": "GOV02",
+   "to": "GOV01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-GOVERNANCE GOV02 -> GOV01"
+  },
+  {
+   "from": "GOV06",
+   "to": "GOV02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-GOVERNANCE GOV06 -> GOV02"
+  },
+  {
+   "from": "GOV09",
+   "to": "GOV02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-GOVERNANCE GOV09 -> GOV02"
+  }
+ ],
+ "external": [],
+ "used_by": [
+  {
+   "capability": "care-safeguarding",
+   "name": "Protect people from abuse and neglect",
+   "node": "GOV06",
+   "published": true,
+   "maps": [
+    "CM-CARE"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "organised service",
+   "phase": "",
+   "note": "CM-CARE CARE07 -> GOV06"
+  },
+  {
+   "capability": "exc-procurement-orders",
+   "name": "Take and place orders",
+   "node": "GOV01",
+   "published": true,
+   "maps": [
+    "CM-EXCHANGE",
+    "CM-LIVELIHOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "purchases committed on behalf of others",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC03 -> GOV04 (moved 2026-12-18 from exc-procurement-orders -> gov-roles-authority, closeout phase 7)"
+  },
+  {
+   "capability": "shr-asset-inventory",
+   "name": "Lend and return shared items",
+   "node": "GOV02",
+   "published": true,
+   "maps": [
+    "CM-SHARED"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "controlling instruction 2026-12-15, section 4: shared-asset merge"
+  }
+ ]
+}

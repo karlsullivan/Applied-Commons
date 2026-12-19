@@ -1,0 +1,490 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-LIVELIHOOD",
+ "need": "sustainable-livelihoods",
+ "name": "Earn a sustainable local livelihood",
+ "status": "approved",
+ "family": "organisation",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "A product or service sold to a paying customer, or a household saving made, at a recorded cost and price.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "A specific customer or household need and the substitute it uses.",
+   "safety": "No opportunity is a recommendation to buy machinery or evidence of revenue; no business structure or investment advice; private financial data stays out of public records.",
+   "locator": "",
+   "outcome": "A product or service sold to a paying customer, or a household saving made, at a recorded cost and price.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "units",
+     "basis": "",
+     "state": "unknown",
+     "metric": "credible demand per season",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-LIVELIHOOD:LIV-R1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "demand evidenced by interviews or observed purchases",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum acceptance",
+     "state": "assumed",
+     "metric": "costs known, including what is still uncertain",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Demand records, quote and cost sheet.",
+   "unknowns": [
+    {
+     "question": "Which production candidates have real demand",
+     "research": "map:CM-LIVELIHOOD:LIV-R1",
+     "significance": "selects the candidate"
+    }
+   ],
+   "acceptance": "Demand interviews or observed purchases; prototype or service quote and cost sheet; unresolved constraints visible.",
+   "conditions": "Before any commitment.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Demand interviews or observed purchases; prototype or service quote and cost sheet."
+  },
+  "baseline": {
+   "condition": "A pilot produces acceptable outputs and real sales or household savings; income covers variable costs, or a subsidy or public-benefit reason to continue is agreed.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The pilot's customers, or the household's verified savings.",
+   "safety": "No opportunity is a recommendation to buy machinery or evidence of revenue; no business structure or investment advice; private financial data stays out of public records.",
+   "locator": "",
+   "outcome": "A pilot produces acceptable outputs and real sales or household savings; income covers variable costs, or a subsidy or public-benefit reason to continue is agreed.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "units",
+     "basis": "",
+     "state": "unknown",
+     "metric": "delivered units per pilot period",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-LIVELIHOOD:LIV-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "income covers variable costs, or a subsidy or public-benefit reason to continue is agreed",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "outputs accepted by customers",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "per hour",
+     "basis": "",
+     "state": "unknown",
+     "metric": "return on owner labour",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-LIVELIHOOD:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Reconciled pilot records.",
+   "unknowns": [
+    {
+     "question": "Prices and costs for the candidate",
+     "research": "map:CM-LIVELIHOOD:LIV-R2",
+     "significance": "sets the economics"
+    },
+    {
+     "question": "Return on labour that counts as viable",
+     "research": "map:CM-LIVELIHOOD:QA1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Reconcile delivered units, invoices and receipts, labour, waste, variable costs, overhead allocation and working capital; verify compliance.",
+   "conditions": "One pilot period with actual sales or savings.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Delivered units, invoices and receipts, labour, waste, variable costs, overhead and working capital reconciled; compliance verified."
+  },
+  "improved": {
+   "condition": "Repeated trading or service periods demonstrate sustainable cashflow and labour economics, replacement funding and manageable risk, or a funded public-benefit service model.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Repeat customers over several trading or service periods.",
+   "safety": "No opportunity is a recommendation to buy machinery or evidence of revenue; no business structure or investment advice; private financial data stays out of public records.",
+   "locator": "",
+   "outcome": "Repeated periods show sustainable cashflow and labour economics, replacement funding and manageable risk, or a funded public-benefit service model.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "operating cash reserve relative to peak working capital",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-LIVELIHOOD:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "equipment the activity depends on can be replaced when it wears out",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "the activity depends on equipment that wears out"
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "share of sales from the largest customer",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-LIVELIHOOD:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Accounts and cash forecast over repeated periods.",
+   "unknowns": [
+    {
+     "question": "Measured pilot results",
+     "research": "map:CM-LIVELIHOOD:LIV-R4",
+     "significance": "confirm sustainability"
+    }
+   ],
+   "acceptance": "Review accounts, cash forecast, return and rework rates, owner labour, equipment condition and demand concentration. Results compared with the costing after each trial period, and the activity continued, changed or stopped on that evidence (formerly liv-review-decision).",
+   "conditions": "Repeated periods, including seasonal gaps.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "periods with positive operating cash",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-LIVELIHOOD:LIV-R4",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Accounts, cash forecast, return and rework rates, owner labour, equipment condition and demand concentration reviewed."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "liv-demand-evidence",
+     "liv-economics",
+     "exc-procurement-orders",
+     "exc-settlement"
+    ]
+   },
+   "note": "",
+   "label": "a first costed sale",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "liv-demand-evidence",
+     "liv-economics",
+     "exc-procurement-orders",
+     "gov-finance-controls",
+     "exc-settlement"
+    ]
+   },
+   "note": "Plus actual pilot results.",
+   "label": "a measured pilot",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "liv-demand-evidence",
+     "liv-economics",
+     "exc-procurement-orders",
+     "gov-finance-controls",
+     "exc-settlement"
+    ]
+   },
+   "note": "",
+   "label": "sustained over repeated periods",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "LIV01",
+   "capability": "liv-demand-evidence",
+   "name": "Find a product or service customers will pay for",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "LIV04",
+   "capability": "liv-economics",
+   "name": "Cost the work and set prices",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "LIV06",
+   "capability": "exc-procurement-orders",
+   "name": "Take and place orders",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Sales through markets, shops, orders or direct sale.",
+   "covers": {}
+  },
+  {
+   "key": "LIV07",
+   "capability": "gov-finance-controls",
+   "name": "Manage money: budgets, accounts and reserves",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "LIV09",
+   "capability": "exc-settlement",
+   "name": "Take and record payments",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Payments taken and recorded for tax.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "LIV06",
+   "to": "exc-demand-aggregation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-LIVELIHOOD LIV06 -> EXC01 (moved 2026-12-18 from liv-market-delivery -> exc-demand-aggregation, closeout phase 7)"
+  },
+  {
+   "from": "LIV06",
+   "to": "exc-terms-offers",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC03 -> EXC02"
+  },
+  {
+   "from": "LIV06",
+   "to": "gov-purpose-scope",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "purchases committed on behalf of others",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC03 -> GOV04 (moved 2026-12-18 from exc-procurement-orders -> gov-roles-authority, closeout phase 7)"
+  },
+  {
+   "from": "LIV06",
+   "to": "mob-goods-transport",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-LIVELIHOOD LIV06 -> EXC05 (moved 2026-12-18 from liv-market-delivery -> exc-delivery-collection, closeout phase 7)"
+  },
+  {
+   "from": "LIV09",
+   "to": "exc-terms-offers",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC06 -> EXC02"
+  },
+  {
+   "from": "LIV07",
+   "to": "gov-purpose-scope",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-GOVERNANCE GOV05 -> GOV04 (moved 2026-12-18 from gov-finance-controls -> gov-roles-authority, closeout phase 7)"
+  },
+  {
+   "from": "LIV04",
+   "to": "LIV01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Costs are worked out for a chosen product (carried from liv-capacity-costing, merged 2026-12-14). (moved 2026-12-18 from liv-economics -> liv-proposition, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "exc-demand-aggregation",
+   "name": "Pool orders from several buyers",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-EXCHANGE",
+     "node": "EXC01",
+     "need": "local-exchange",
+     "href": "capabilities-local-exchange.html"
+    }
+   ]
+  },
+  {
+   "capability": "exc-terms-offers",
+   "name": "Agree prices and terms",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-EXCHANGE",
+     "node": "EXC02",
+     "need": "local-exchange",
+     "href": "capabilities-local-exchange.html"
+    }
+   ]
+  },
+  {
+   "capability": "gov-purpose-scope",
+   "name": "Agree the group's purpose, membership and decision rights",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-GOVERNANCE",
+     "node": "GOV01",
+     "need": "shared-organisation-governance",
+     "href": "capabilities-shared-organisation-governance.html"
+    }
+   ]
+  },
+  {
+   "capability": "mob-goods-transport",
+   "name": "Move goods beyond the site",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MOBILITY",
+     "node": "MOB05",
+     "need": "farm-transport-and-traction",
+     "href": "capabilities-farm-transport-and-traction.html"
+    },
+    {
+     "key": "CM-EXCHANGE",
+     "node": "EXC05",
+     "need": "local-exchange",
+     "href": "capabilities-local-exchange.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mob-goods-transport",
+   "name": "Move goods beyond the site",
+   "node": "LIV06",
+   "published": true,
+   "maps": [
+    "CM-MOBILITY",
+    "CM-EXCHANGE"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-EXCHANGE EXC05 -> EXC03 (moved 2026-12-18 from exc-delivery-collection -> exc-procurement-orders, closeout phase 7)"
+  }
+ ]
+}
