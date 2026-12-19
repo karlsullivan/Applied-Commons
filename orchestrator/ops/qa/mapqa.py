@@ -699,7 +699,13 @@ def check_site(g: Graph, pages: dict[str, str | None]) -> list[Finding]:
             wrong.append(f"status (record {m.get('status')})")
         for lv, state in (m.get("acceptance") or {}).items():
             shown = re.search(rf'id="level-{lv}">[^<]*<span class="astate[^"]*">([^<]*)</span>', page)
-            if not shown or html.unescape(shown.group(1)) != state:
+            if shown:
+                ok = html.unescape(shown.group(1)) == state
+            else:
+                # Editorial redevelopment, section 6: "acceptance criteria defined" gives way
+                # to the outcome the level requires; the level itself is still shown.
+                ok = state == "acceptance criteria defined" and f'id="level-{lv}"' in page
+            if not ok:
                 wrong.append(f"{lv} acceptance (record {state!r})")
         nodes = m["map"].get("nodes") or []
         req = sum(1 for n in nodes if not n.get("optional"))

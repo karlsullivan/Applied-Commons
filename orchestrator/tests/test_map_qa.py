@@ -462,6 +462,23 @@ def test_a_published_map_page_shows_its_record_state():
         "'acceptance criteria defined')")
 
 
+def test_a_defined_level_may_show_its_outcome_instead_of_the_state():
+    """Editorial redevelopment, section 6: "acceptance criteria defined" is replaced by
+    the outcome; any other state is still shown."""
+    export = _export()
+    export["needs"][0]["acceptance"] = {lv: "acceptance criteria defined" for lv in mapqa.LEVELS}
+    g = mapqa.Graph.from_export(export)
+    pages = _site(export)
+    page = pages["capabilities-t-need.html"].replace(
+        ' <span class="astate a-x">acceptance criteria defined</span>', "")
+    assert mapqa.check_site(g, pages | {"capabilities-t-need.html": page}) == []
+    export["needs"][0]["acceptance"]["baseline"] = "acceptance criteria incomplete"
+    g = mapqa.Graph.from_export(export)
+    [f] = [f for f in mapqa.check_site(g, pages | {"capabilities-t-need.html": page})
+           if f.check == "PUBHTML"]  # the stale JSON is reported too, as PUBMAP
+    assert "baseline acceptance" in f.observed
+
+
 def test_published_site_must_match_the_records():
     export = _export()
     g = mapqa.Graph.from_export(export)
