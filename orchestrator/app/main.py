@@ -3938,11 +3938,17 @@ def summary():
 # ---------------------------------------------------------------------------
 
 @app.get("/jobs")
-def get_jobs():
+def get_jobs(brief: bool = False, project_id: int | None = None):
+    """Every job, oldest first, or one project's. ``brief`` leaves out
+    input, output and error: the Apollo console counts jobs per project and
+    reads one project's in full, and the full list passed 50 MB in
+    December 2026."""
+    payload = "" if brief else "input, output, error,"
+    where = "WHERE project_id = %(p)s" if project_id is not None else ""
     with db() as conn:
         with conn.cursor() as cur:
             cur.execute(
-                """
+                f"""
                 SELECT
                     id,
                     project_id,
@@ -3953,15 +3959,15 @@ def get_jobs():
                     priority,
                     attempts,
                     lease_until,
-                    input,
-                    output,
-                    error,
+                    {payload}
                     created_at,
                     started_at,
                     completed_at
                 FROM jobs
+                {where}
                 ORDER BY id;
-                """
+                """,
+                {"p": project_id},
             )
 
             return cur.fetchall()
@@ -5241,6 +5247,13 @@ def _store_assessment(cur, job, assessment) -> dict:
                     (layer, Jsonb(assessment.serves), project_id))
     else:
         layer = served["layer"]
+    if layer is None:  # its graph record serves only technical domains: the stored layer
+        cur.execute("SELECT maslow_level FROM projects WHERE id = %s", (project_id,))
+        layer = (cur.fetchone() or {}).get("maslow_level")
+    if layer is None:
+        raise HTTPException(status_code=422, detail=(
+            f"project {project_id} has no need layer: its capability serves no need "
+            "and none is stored"))
     composite = research.composite_score(layer, assessment.scores)
     cur.execute(
         """

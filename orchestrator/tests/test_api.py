@@ -1223,6 +1223,45 @@ def test_a_domain_screening_must_say_what_it_serves(client, serves):
     assert sql("SELECT count(*) FROM assessments") == [(0,)]
 
 
+def test_a_graph_project_serving_only_a_domain_keeps_its_stored_layer(client, monkeypatch):
+    """A project whose capability serves only a technical domain has no
+    layer from the graph: its assessment uses the stored one, and fails
+    cleanly (422) when there is none (AC job 1802, 2026-12-20)."""
+    import main
+    import research
+
+    seed_gap()
+    discover(client, limit=1)
+    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
+    discover(client)
+    job = claim(client, APOLLO, ["candidate-assessment"]).json()["job"]
+    [(pid,)] = sql("SELECT id FROM projects")
+    monkeypatch.setattr(main, "_served",
+                        lambda cur, project_id: {"serves": [], "layer": None, "graph": True})
+    sql("UPDATE projects SET maslow_level = 2 WHERE id = %s", pid)
+    output = strong_assessment()
+    r = complete(client, job, output)
+    assert r.json()["composite"] == research.composite_score(2, output["assessment"]["scores"])
+    assert sql("SELECT maslow_level FROM projects") == [(2,)]
+
+
+def test_jobs_brief_leaves_out_payloads(client):
+    seed_gap()
+    discover(client, limit=1)
+    run_job(client, "candidate-discovery", candidates("Slow Sand Filter"))
+    discover(client)
+    full = client.get("/jobs").json()
+    brief = client.get("/jobs", params={"brief": "true"}).json()
+    assert full and len(brief) == len(full)
+    assert "input" in full[0] and "output" in full[0]
+    assert not {"input", "output", "error"} & set(brief[0])
+    assert brief[0]["id"] == full[0]["id"] and brief[0]["status"] == full[0]["status"]
+    pid = next(j["project_id"] for j in full if j["project_id"] is not None)
+    one = client.get("/jobs", params={"project_id": pid}).json()
+    assert one and all(j["project_id"] == pid for j in one) and "output" in one[0]
+    assert client.get("/jobs", params={"project_id": 999999}).json() == []
+
+
 def test_a_need_screening_ignores_serves(client):
     seed_gap()
     discover(client, limit=1)
