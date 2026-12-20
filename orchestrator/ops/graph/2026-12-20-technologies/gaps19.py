@@ -604,7 +604,7 @@ TECHS = [
                                  E["OSHA3286"])}),
     T("elec-safe-isolation-lockout", "elec-protection-isolation-transfer", "Safe isolation: lock off, tag "
       "and prove dead", "Before work, the circuit is disconnected at a device suitable for isolation, "
-      "locked off with the worker's own lock and key, labelled, and proved dead at the point of work "
+      "locked off with each person's own lock and key, labelled, and proved dead at the point of work "
       "with a voltage detector checked before and after; stored energy is discharged and the work "
       "earthed where needed (HSE HSG85; OSHA 1910.147).", "practice", "B5", "E5", True,
       ["Wrong circuit isolated; no test before work.", "Another person re-energising the circuit.",
