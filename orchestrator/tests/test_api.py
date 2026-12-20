@@ -35,6 +35,7 @@ def client(tmp_path_factory):
     os.environ.pop("JOB_TYPE_OWNERS", None)
     os.environ["PAUSED_JOB_TYPES"] = ""  # the Rev 2 pause has its own tests
     os.environ["ADMIT_OFF_MAP"] = "1"  # admission's map requirement has its own test
+    os.environ["RANK_TARGET"] = "0"  # the capability ranking step has its own tests
     with psycopg.connect(DB_URL) as conn:
         conn.execute((ROOT / "database" / "schema.sql").read_text())
         for migration in sorted((ROOT / "database" / "migrations").glob("*.sql")):
@@ -4982,3 +4983,135 @@ def test_what_counts_as_a_figure_or_a_standing():
                                      "validation.built", "bootstrap", "licence"))
     assert not any(standing(a) for a in ("hazard.rotating_shaft", "performance.affinity",
                                          "failure_modes", "description.mechanism"))
+
+
+# ---------------------------------------------------------------------------
+# Capability ranking (maintainer 2026-12-20)
+# ---------------------------------------------------------------------------
+
+
+def ranked(client):
+    return [(r["capability"], r["job_type"]) for r in discover(client)["ranked"]]
+
+
+def test_capability_ranking_queues_the_next_stage(client, monkeypatch):
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    for n in range(5):  # enough on the lathe: its capability is asked about instead
+        finding_on("gingery-lathe", f"Lathe finding {n}")
+    # The gap (pumping) first; a review of each candidate technology, then
+    # questions where findings are few; two items per capability a pass.
+    assert ranked(client) == [
+        ("pumping", "graph-review"), ("pumping", "literature-collection"),
+        ("precision-turning", "graph-review"), ("precision-turning", "literature-collection")]
+    rows = sql("SELECT q.question, q.status, q.subject_capability_id, i.code, j.input "
+               "FROM questions q LEFT JOIN implementations i ON i.id = q.subject_implementation_id "
+               "JOIN jobs j ON j.unit_key = 'literature-collection:question:' || q.id ORDER BY q.id")
+    (afridev, status, cap, code, payload), (turning, _, cap2, code2, _) = rows
+    assert afridev.startswith("Afridev hand pump: measured performance") and status == "open"
+    assert (cap, code) == (None, "hand-pump-afridev")
+    assert turning.startswith("Precision turning: the technologies and designs")
+    assert (cap2, code2) == (graph_id("capabilities", "precision-turning"), None)
+    assert payload["workstream"] == "exploratory" and payload["ranked_capability"] == "pumping"
+    assert payload["subject"]["code"] == "hand-pump-afridev" and "maintainer_focus" not in payload
+    # The next pass asks about the capability; then nothing is left to queue.
+    assert ranked(client) == [("pumping", "literature-collection")]
+    assert ranked(client) == []
+
+
+def test_capability_ranking_packs_ask_about_their_own_technology(client, monkeypatch):
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "packs=1")
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "implementations": [
+        tech("manual-turning", "Manual turning on a lathe", capability="precision-turning"),
+        {"code": "ac-bp-gl", "kind": "design", "capability": "precision-turning",
+         "technology": "gingery-lathe", "name": "AC lathe pack", "pathway": "bootstrap"}]})
+    assert ranked(client) == [("precision-turning", "literature-collection"),
+                              ("precision-turning", "graph-review")]
+    # An open question is work in hand: the next pass asks about the
+    # capability, not the same technology again.
+    assert ranked(client) == [("precision-turning", "literature-collection"),
+                              ("precision-turning", "literature-collection")]
+    assert ranked(client) == []
+    questions = [q for (q,) in sql("SELECT question FROM questions ORDER BY id")]
+    assert questions[0].startswith("Build pack AC lathe pack (Gingery-style cast lathe): ")
+    assert questions[1].startswith("Gingery-style cast lathe: measured performance")
+    assert questions[2].startswith("Precision turning: the technologies and designs")
+    assert len(questions) == 3  # nothing on the technology no pack realises
+    reviewed = sql("SELECT unit_key FROM jobs WHERE job_type = 'graph-review'")
+    assert reviewed == [(f"graph-review:implementation:{graph_id('implementations', 'gingery-lathe')}:"
+                         + str(sql("SELECT revision FROM implementations WHERE code = 'gingery-lathe'")[0][0]),)]
+
+
+def test_capability_ranking_waits_while_work_is_in_hand(client, monkeypatch):
+    import main
+    from psycopg.rows import dict_row
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    discover(client)  # the other stages queue their work; ranking is off
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        have = main._rank_queue(cur)
+    monkeypatch.setenv("RANK_LOW", str(have))
+    monkeypatch.setenv("RANK_TARGET", str(have + 10))
+    assert ranked(client) == []
+    monkeypatch.setenv("RANK_LOW", str(have + 1))
+    monkeypatch.setenv("RANK_TARGET", str(have + 1))
+    assert ranked(client) == [("pumping", "graph-review")]  # up to the target, no further
+
+
+def test_capability_ranking_focuses_paused_work(client, monkeypatch):
+    monkeypatch.delenv("PAUSED_JOB_TYPES")
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "rationalisation=1")
+    seed_gap()
+    queued = discover(client)["ranked"]
+    assert [(r["capability"], r["job_type"]) for r in queued] == [
+        ("pumping", "graph-review"), ("precision-turning", "graph-review")]
+    [(payload,)] = sql("SELECT input FROM jobs WHERE id = %s", queued[0]["id"])
+    assert payload["maintainer_focus"]["focus"] == "capability ranking: rationalisation"
+    assert claim(client, APOLLO, ["graph-review"]).json()["job"]["id"] == queued[0]["id"]
+
+
+def test_capability_ranking_shares_work_by_the_allocation():
+    import main
+    shares = {"a": 0.5, "b": 0.3, "c": 0.2}
+    assert main._rank_pick(shares, {}, set(shares)) == "a"
+    assert main._rank_pick(shares, {"a": 1}, set(shares)) == "b"
+    assert main._rank_pick(shares, {"a": 1, "b": 1}, set(shares)) == "c"
+    assert main._rank_pick(shares, {}, {"b", "c"}) == "b"
+
+
+def test_rank_shares_follow_the_allocation(monkeypatch):
+    import research
+    shares = research.rank_shares()
+    assert round(shares["woodshop"], 2) == 0.4 and round(sum(shares.values()), 6) == 1
+    monkeypatch.setenv("RANK_SHARES", "packs=1,woodshop=3,unknown=5")
+    assert research.rank_shares() == {"packs": 0.25, "woodshop": 0.75}
+
+
+def test_ready_for_engineering_lists_proven_technologies_without_a_pack(client):
+    seed_gap()
+    post_graph(client, {
+        **MAINTAINER,
+        "assessments": [{"subject_type": "implementation", "subject": "gingery-lathe",
+                         "attribute": "evidence_maturity", "value": "E3",
+                         "state": "SUPPORTED", "source": "gingery-shop-from-scrap",
+                         "locator": "Book 2"}],
+        "implementations": [{"code": "gingery-plans", "kind": "design",
+                             "capability": "precision-turning", "technology": "gingery-lathe",
+                             "name": "Gingery lathe plans", "pathway": "bootstrap"}]})
+    for code in ("gingery-lathe", "gingery-plans"):
+        r = approve(client, "implementations", graph_id("implementations", code))
+        assert r.status_code == 200, r.text
+    assert discover(client)["ready_for_engineering"] == [
+        {"technology": "gingery-lathe", "capability": "precision-turning",
+         "supported_maturity": "E3"}]
+    post_graph(client, {**MAINTAINER, "implementations": [{
+        "code": "ac-bp-gl", "kind": "design", "capability": "precision-turning",
+        "technology": "gingery-lathe", "name": "AC lathe pack", "pathway": "bootstrap"}]})
+    assert discover(client)["ready_for_engineering"] == []

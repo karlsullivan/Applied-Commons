@@ -915,6 +915,67 @@ def literature_input(question: dict) -> dict[str, Any]:
     }
 
 
+# Capability ranking (maintainer 2026-12-20): when the claimable queue falls
+# below RANK_LOW the maintenance pass queues work up to RANK_TARGET, shared
+# between workstreams by the maintainer's allocation of 2026-12-19.
+WORKSTREAM_SHARES = {"woodshop": 40, "packs": 20, "aquaponics": 10, "rationalisation": 10,
+                     "library": 10, "economics": 5, "exploratory": 5}
+#: Capabilities of a named workstream, by code prefix. Packs are the
+#: capabilities of AC build-pack designs; library and economics work on
+#: woodshop, pack and aquaponics capabilities; exploratory on the rest;
+#: rationalisation reviews technologies anywhere.
+WORKSTREAM_PREFIXES = {"woodshop": ("ws-", "timber-"),
+                       "aquaponics": ("food-aquaculture", "food-soilless-cultivation")}
+PACK_PREFIX = "ac-bp-"
+RANK_LOW, RANK_TARGET = 25, 45
+RANK_PRIORITY = 0.7
+RANK_MIN_FINDINGS = 5  # fewer findings on a subject than this asks again
+RANK_PER_CAPABILITY = 2  # items per capability per pass
+RANK_WINDOW_DAYS = 7  # the work the allocation is balanced over
+RANK_IDLE_DAYS = 30  # idle time counts up to this; never worked counts as this
+
+_FINDINGS = (" Return each value as a finding with its source; an answer with no "
+             "findings is not usable.")
+RANK_QUESTIONS = {
+    "technology": ("{name}: measured performance, limits, failure modes, maintenance and "
+                   "costs at household or small-workshop scale in a cold climate, from tests, "
+                   "field reports, manuals and extension guidance." + _FINDINGS),
+    "capability": ("{name}: the technologies and designs that meet it at household or "
+                   "small-workshop scale, with measured performance, costs and failure modes, "
+                   "judged against the acceptance criteria of the maps that need it." + _FINDINGS),
+    "pack": ("Build pack {name} ({technology}): the standards, test methods, load or "
+             "performance data and recorded failures that apply to it, and published designs "
+             "to compare it with." + _FINDINGS),
+    "library": ("Public-domain and openly licensed manuals, bulletins and plans on {name} "
+                "(Project Gutenberg, Internet Archive, USDA, Canada Plan Service, Practical "
+                "Action, Runeberg, DIGAR): titles, identifiers, copyright status and what each "
+                "gives." + _FINDINGS),
+    "economics": ("{name} at small scale in Estonia and the Nordic countries: prices in EUR "
+                  "of equipment, materials and services with shop or source and date, running "
+                  "costs, and labour time." + _FINDINGS),
+}
+
+
+def rank_shares() -> dict[str, float]:
+    """Workstream shares, summing to 1. RANK_SHARES ("name=N,...") replaces
+    the allocation."""
+    shares = dict(WORKSTREAM_SHARES)
+    env = os.environ.get("RANK_SHARES")
+    if env:
+        shares = {k.strip(): float(v) for k, v in
+                  (part.split("=", 1) for part in env.split(",") if "=" in part)}
+        shares = {k: v for k, v in shares.items() if k in WORKSTREAM_SHARES and v > 0}
+    total = sum(shares.values()) or 1
+    return {k: v / total for k, v in shares.items()}
+
+
+def rank_levels() -> tuple[int, int]:
+    """(RANK_LOW, RANK_TARGET), each overridable by its environment variable;
+    a target of 0 turns the ranking step off."""
+    return (int(os.environ.get("RANK_LOW", RANK_LOW)),
+            int(os.environ.get("RANK_TARGET", RANK_TARGET)))
+
+
 _SCORES_FORMAT = (
     '{"need_severity_reach": 0.0, "effectiveness": 0.0, "ease": 0.0, '
     '"cost": 0.0, "practicality": 0.0, "evidence": 0.0}'

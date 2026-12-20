@@ -830,7 +830,9 @@ def _retry_failed(cur) -> list:
 
 def _enqueue(cur, *, unit_key, job_type, priority, payload,
              project_id=None, question_id=None):
-    if job_type in _paused_job_types():
+    # A paused type is still queued when the maintainer focuses it: the
+    # claim takes such a job (Rev 2.0 pause).
+    if job_type in _paused_job_types() and "maintainer_focus" not in payload:
         return None
     cur.execute(
         """
@@ -1206,23 +1208,28 @@ def _subject_brief(cur, capability_id, implementation_id) -> dict | None:
     return None
 
 
+#: The open questions the literature stage researches (q: the question, p:
+#: its project, if any).
+_FOR_LITERATURE = """q.status = 'open' AND NOT q.subject_unresolved
+          AND (p.status = 'active'
+               OR (q.project_id IS NULL AND EXISTS (
+                   SELECT 1 FROM capability_serves s WHERE s.basis = 'map'
+                   AND s.capability_id = COALESCE(q.subject_capability_id,
+                       (SELECT i.capability_id FROM implementations i
+                        WHERE i.id = q.subject_implementation_id AND i.status <> 'rejected')))))"""
+
+
 def _collect_literature(cur, budget: int) -> list:
     """Stage 4: research each open question about a technical subject: those
     of active projects, and those with no project whose subject's capability
     is on an approved map (closeout 2026-12-17: capability and technology
     research needs no engineering project)."""
     cur.execute(
-        """
+        f"""
         SELECT q.id, q.project_id, q.question, q.priority, p.code AS project_code,
                p.name AS project_name, q.subject_capability_id, q.subject_implementation_id
         FROM questions q LEFT JOIN projects p ON p.id = q.project_id
-        WHERE q.status = 'open' AND NOT q.subject_unresolved
-          AND (p.status = 'active'
-               OR (q.project_id IS NULL AND EXISTS (
-                   SELECT 1 FROM capability_serves s WHERE s.basis = 'map'
-                   AND s.capability_id = COALESCE(q.subject_capability_id,
-                       (SELECT i.capability_id FROM implementations i
-                        WHERE i.id = q.subject_implementation_id AND i.status <> 'rejected')))))
+        WHERE {_FOR_LITERATURE}
         ORDER BY COALESCE(p.priority, false) DESC, COALESCE(q.priority, 0.5) DESC, q.id
         """
     )
@@ -1243,6 +1250,325 @@ def _collect_literature(cur, budget: int) -> list:
             created.append({**job, "question_id": question["id"]})
     return created
 
+
+# ---------------------------------------------------------------------------
+# Capability ranking (maintainer 2026-12-20)
+# ---------------------------------------------------------------------------
+
+
+def _advance_capabilities(cur, budget: int) -> list:
+    """Stage 17: keep the worker supplied. When the claimable queue falls
+    below RANK_LOW, queue work up to RANK_TARGET: each item goes to the
+    workstream furthest below its share of the allocation, and within it to
+    the best-ranked capability that has a next stage of work (_rank_next).
+    Paused types are queued with maintainer focus so they are claimed."""
+    low, target = research.rank_levels()
+    have = _rank_queue(cur)
+    if target <= 0 or have >= low:
+        return []
+    room = min(budget, target - have)
+    shares = research.rank_shares()
+    done = _rank_done(cur)
+    caps = _rank_capabilities(cur)
+    cur.execute("SELECT DISTINCT c.code FROM implementations d JOIN capabilities c ON c.id = d.capability_id "
+                "WHERE d.code LIKE %s AND d.status <> 'rejected'", (research.PACK_PREFIX + "%",))
+    pack_caps = {r["code"] for r in cur.fetchall()}
+    members = {s: [c for c in caps if _rank_member(s, c["code"], pack_caps)] for s in shares}
+    used: dict[str, int] = {}
+    spent: set = set()  # (stream, capability) with no next stage this pass
+    created, streams = [], set(shares)
+    while len(created) < room and streams:
+        stream = _rank_pick(shares, done, streams)
+        job = None
+        for cap in members[stream]:
+            if (used.get(cap["code"], 0) >= research.RANK_PER_CAPABILITY
+                    or (stream, cap["code"]) in spent):
+                continue
+            job = _rank_next(cur, stream, cap)
+            if job:
+                used[cap["code"]] = used.get(cap["code"], 0) + 1
+                break
+            spent.add((stream, cap["code"]))
+        if job is None:
+            streams.discard(stream)
+            continue
+        done[stream] = done.get(stream, 0) + 1
+        created.append({**job, "workstream": stream, "capability": cap["code"]})
+    return created
+
+
+def _rank_pick(shares: dict, done: dict, streams: set) -> str:
+    """The workstream furthest below its share of the work queued so far."""
+    total = sum(done.get(s, 0) for s in shares) or 1
+    return max(sorted(streams), key=lambda s: (shares[s] - done.get(s, 0) / total, shares[s]))
+
+
+def _rank_member(stream: str, code: str, pack_caps: set) -> bool:
+    named = research.WORKSTREAM_PREFIXES
+    if stream in named:
+        return code.startswith(named[stream])
+    if stream == "packs":
+        return code in pack_caps
+    if stream in ("library", "economics"):
+        return code in pack_caps or any(code.startswith(p) for p in named.values())
+    if stream == "exploratory":
+        return code not in pack_caps and not any(code.startswith(p) for p in named.values())
+    return True  # rationalisation: any capability
+
+
+def _rank_queue(cur) -> int:
+    """Work in hand: queued jobs a worker may claim, and open questions the
+    literature stage has still to turn into jobs."""
+    cur.execute("SELECT count(*) AS n FROM jobs WHERE status = 'queued' "
+                "AND (NOT (job_type = ANY(%s)) OR input ? 'maintainer_focus')",
+                (sorted(_paused_job_types()),))
+    queued = cur.fetchone()["n"]
+    cur.execute("SELECT count(*) AS n FROM questions q LEFT JOIN projects p ON p.id = q.project_id "
+                f"WHERE {_FOR_LITERATURE} "
+                "AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.unit_key = %s || q.id)",
+                (f"{research.LITERATURE}:question:",))
+    return queued + cur.fetchone()["n"]
+
+
+def _rank_done(cur) -> dict:
+    """Jobs queued for each workstream in the window, by this step and by the
+    maintainer's allocation batches."""
+    cur.execute(
+        "SELECT COALESCE(input->>'workstream', substring(input->'maintainer_focus'->>'focus' "
+        "FROM 'workstream allocation: (.*)')) AS stream, count(*) AS n FROM jobs "
+        "WHERE created_at > NOW() - make_interval(days => %s) GROUP BY 1",
+        (research.RANK_WINDOW_DAYS,))
+    return {r["stream"]: r["n"] for r in cur.fetchall() if r["stream"]}
+
+
+def _rank_capabilities(cur) -> list:
+    """Approved capabilities on an approved map, best first: the most basic
+    need layer, a gap (no approved technology with field evidence) before a
+    met capability, then the longest without work."""
+    cur.execute(
+        """
+        SELECT c.id, c.code, c.name, min(cat.layer) AS layer,
+               (array_agg(s.category_id ORDER BY cat.layer NULLS LAST, s.category_id))[1] AS category_id,
+               EXTRACT(EPOCH FROM NOW() - GREATEST(
+                   (SELECT max(q.created_at) FROM questions q
+                    LEFT JOIN implementations i ON i.id = q.subject_implementation_id
+                    WHERE q.subject_capability_id = c.id OR i.capability_id = c.id),
+                   (SELECT max(j.created_at) FROM jobs j
+                    WHERE j.input->>'ranked_capability' = c.code))) / 86400 AS idle_days
+        FROM capabilities c
+        JOIN capability_serves s ON s.capability_id = c.id AND s.basis = 'map'
+        JOIN need_categories cat ON cat.id = s.category_id
+        WHERE c.status = 'approved'
+        GROUP BY c.id
+        """)
+    caps = cur.fetchall()
+    gaps = {g["capability"]["code"] for g in _capability_gaps(cur)}
+    for c in caps:
+        idle = research.RANK_IDLE_DAYS if c["idle_days"] is None else float(c["idle_days"])
+        c["gap"] = c["code"] in gaps
+        c["score"] = (research.LAYER_SCORE.get(c["layer"], 0.2) + (0.5 if c["gap"] else 0)
+                      + min(idle, research.RANK_IDLE_DAYS) * 0.02)
+    return sorted(caps, key=lambda c: (-c["score"], c["code"]))
+
+
+def _rank_next(cur, stream: str, cap: dict) -> dict | None:
+    """The next stage of work on a capability for a workstream, queued, or
+    None when there is none: a scan for designs while it has no technology,
+    a review of each candidate technology, then questions on technologies
+    and on the capability while their findings are few. A capability ready
+    for engineering is the maintainer's to start (_ready_for_engineering)."""
+    if stream == "rationalisation":
+        return _rank_review(cur, stream, cap)
+    if stream in ("library", "economics"):
+        return _rank_question(cur, stream, cap, stream, None)
+    steps = [_rank_review, _rank_technology_question, _rank_capability_question]
+    if stream == "packs":
+        steps.insert(0, _rank_pack_question)
+    else:
+        steps.insert(0, _rank_discovery)
+    for step in steps:
+        job = step(cur, stream, cap)
+        if job:
+            return job
+    return None
+
+
+def _rank_tag(stream: str, cap: dict, paused: bool) -> dict:
+    tag = {"workstream": stream, "ranked_capability": cap["code"]}
+    if paused:
+        tag["maintainer_focus"] = {"focus": f"capability ranking: {stream}", "pick": False,
+                                   "note": "Queued by the capability ranking step under the "
+                                           "maintainer's workstream allocation."}
+    return tag
+
+
+def _rank_focus(cur, job_id, stream, cap):
+    """Focus a queued job of a paused type that nobody focused, so it is
+    claimed; None if it is running, not paused, or focused already."""
+    cur.execute("UPDATE jobs SET input = input || %s WHERE id = %s AND status = 'queued' "
+                "AND job_type = ANY(%s) AND NOT input ? 'maintainer_focus' "
+                "RETURNING id, job_type, unit_key, priority",
+                (Jsonb(_rank_tag(stream, cap, True)), job_id, sorted(_paused_job_types())))
+    return cur.fetchone()
+
+
+def _rank_discovery(cur, stream, cap):
+    """A scan for designs of a capability with no technology: the period's
+    waiting scan is focused, or one is queued."""
+    if _capability_technologies(cur, cap["id"]):
+        return None
+    period = int(time.time() // (research.DISCOVERY_PERIOD_DAYS * 86400))
+    key = f"{research.DISCOVERY}:capability:{cap['id']}:{period}"
+    cur.execute("SELECT id FROM jobs WHERE job_type = %s AND status IN ('queued', 'running') "
+                "AND input->>'capability_id' = %s ORDER BY id LIMIT 1",
+                (research.DISCOVERY, str(cap["id"])))
+    waiting = cur.fetchone()
+    if waiting:
+        return _rank_focus(cur, waiting["id"], stream, cap)
+    if _unit_exists(cur, key):
+        return None
+    cur.execute("SELECT * FROM capabilities WHERE id = %s", (cap["id"],))
+    row = cur.fetchone()
+    payload = {"capability_id": cap["id"], "category_id": cap["category_id"],
+               **research.capability_discovery_input(
+                   row, _capability_maps(cur, cap["code"]), [], _capability_known(cur, cap["id"])),
+               **_rank_tag(stream, cap, True)}
+    return _enqueue(cur, unit_key=key, job_type=research.DISCOVERY,
+                    priority=research.LAYER_SCORE.get(cap["layer"], 0.4) * 0.6,
+                    payload=json.loads(json.dumps(payload, default=str)))
+
+
+def _rank_review(cur, stream, cap):
+    """A review of a candidate technology of the capability that has never
+    been reviewed. One reviewed and still a candidate waits for the
+    maintainer; review_due re-reviews changed safety-critical records. For
+    the packs workstream, only the technologies its packs realise."""
+    cur.execute("SELECT * FROM implementations t WHERE t.capability_id = %s "
+                "AND t.kind = 'technology' AND t.status = 'candidate' AND (NOT %s OR EXISTS ("
+                "SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.code LIKE %s "
+                "AND d.status <> 'rejected')) ORDER BY t.id",
+                (cap["id"], stream == "packs", research.PACK_PREFIX + "%"))
+    for row in cur.fetchall():
+        key = f"{graph.REVIEW}:implementation:{row['id']}:{row['revision']}"
+        cur.execute("SELECT id, status FROM jobs WHERE unit_key = %s", (key,))
+        unit = cur.fetchone()
+        if unit and unit["status"] == "queued":
+            job = _rank_focus(cur, unit["id"], stream, cap)
+            if job:
+                return job
+        if unit or graph.latest_review(cur, "implementation", row["id"]):
+            continue
+        payload = {**graph.review_input(cur, "implementation", row),
+                   **_rank_tag(stream, cap, graph.REVIEW in _paused_job_types())}
+        job = _enqueue(cur, unit_key=key, job_type=graph.REVIEW, priority=graph.REVIEW_PRIORITY,
+                       payload=json.loads(json.dumps(payload, default=str)))
+        if job:
+            return job
+    return None
+
+
+def _rank_enough(cur, capability_id=None, implementation_id=None) -> bool:
+    """A subject needs no new question while it has RANK_MIN_FINDINGS
+    findings, or a question about it is still open and not failed."""
+    cur.execute(
+        "SELECT (SELECT count(*) FROM findings f WHERE f.status NOT IN "
+        "('superseded', 'disputed', 'rejected') AND (f.subject_capability_id = %(c)s "
+        "OR f.subject_implementation_id = %(i)s)) AS findings, EXISTS (SELECT 1 FROM questions q "
+        "WHERE q.status = 'open' AND (q.subject_capability_id = %(c)s "
+        "OR q.subject_implementation_id = %(i)s) AND NOT EXISTS (SELECT 1 FROM jobs j "
+        "WHERE j.unit_key = %(k)s || q.id AND j.status = 'failed')) AS asking",
+        {"c": capability_id, "i": implementation_id, "k": f"{research.LITERATURE}:question:"})
+    r = cur.fetchone()
+    return r["asking"] or r["findings"] >= research.RANK_MIN_FINDINGS
+
+
+def _rank_technology_question(cur, stream, cap):
+    """A question on a technology of the capability, approved first; for the
+    packs workstream, only the technologies its packs realise."""
+    cur.execute("SELECT t.id, t.code, t.name FROM implementations t WHERE t.capability_id = %s "
+                "AND t.kind = 'technology' AND t.status <> 'rejected' AND (NOT %s OR EXISTS ("
+                "SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.code LIKE %s "
+                "AND d.status <> 'rejected')) ORDER BY t.status = 'approved' DESC, t.id",
+                (cap["id"], stream == "packs", research.PACK_PREFIX + "%"))
+    for tech in cur.fetchall():
+        if _rank_enough(cur, implementation_id=tech["id"]):
+            continue
+        job = _rank_question(cur, stream, cap, "technology", tech)
+        if job:
+            return job
+    return None
+
+
+def _rank_capability_question(cur, stream, cap):
+    if _rank_enough(cur, capability_id=cap["id"]):
+        return None
+    return _rank_question(cur, stream, cap, "capability", None)
+
+
+def _rank_pack_question(cur, stream, cap):
+    cur.execute("SELECT d.id, d.code, d.name, COALESCE(t.name, %s) AS technology "
+                "FROM implementations d LEFT JOIN implementations t ON t.id = d.technology_id "
+                "WHERE d.capability_id = %s "
+                "AND d.code LIKE %s AND d.status <> 'rejected' ORDER BY d.code",
+                (cap["name"], cap["id"], research.PACK_PREFIX + "%"))
+    for design in cur.fetchall():
+        job = _rank_question(cur, stream, cap, "pack", design)
+        if job:
+            return job
+    return None
+
+
+def _rank_question(cur, stream, cap, template, subject):
+    """Ask a question from the template once, about the subject (a technology
+    or design row) or the capability, and queue its literature job. Economics
+    asks about the technology the capability's packs realise, else its first
+    approved technology, else the capability."""
+    if template == "economics" and subject is None:
+        cur.execute("SELECT t.id, t.code, t.name FROM implementations t WHERE t.capability_id = %s "
+                    "AND t.kind = 'technology' AND t.status <> 'rejected' "
+                    "AND (t.status = 'approved' OR EXISTS (SELECT 1 FROM implementations d "
+                    "WHERE d.technology_id = t.id AND d.code LIKE %s AND d.status <> 'rejected')) "
+                    "ORDER BY EXISTS (SELECT 1 FROM implementations d WHERE d.technology_id = t.id "
+                    "AND d.code LIKE %s AND d.status <> 'rejected') DESC, t.id LIMIT 1",
+                    (cap["id"], research.PACK_PREFIX + "%", research.PACK_PREFIX + "%"))
+        subject = cur.fetchone()
+    text = research.RANK_QUESTIONS[template].format(
+        name=(subject or cap)["name"], technology=(subject or {}).get("technology", ""))
+    cur.execute("SELECT 1 FROM questions WHERE question = %s", (text,))
+    if cur.fetchone():
+        return None
+    impl = subject["id"] if subject else None
+    cur.execute("INSERT INTO questions (question, status, priority, subject_capability_id, "
+                "subject_implementation_id) VALUES (%s, 'open', %s, %s, %s) RETURNING id",
+                (text, research.RANK_PRIORITY, None if impl else cap["id"], impl))
+    qid = cur.fetchone()["id"]
+    question = {"id": qid, "question": text, "project_id": None, "project_code": None,
+                "subject": _subject_brief(cur, None if impl else cap["id"], impl)}
+    return _enqueue(cur, unit_key=f"{research.LITERATURE}:question:{qid}",
+                    job_type=research.LITERATURE, priority=research.RANK_PRIORITY,
+                    payload={**research.literature_input(question),
+                             **_rank_tag(stream, cap, research.LITERATURE in _paused_job_types())},
+                    question_id=qid)
+
+
+def _ready_for_engineering(cur) -> list:
+    """Approved technologies with supported field evidence (E3 or more) and
+    an approved design, under a capability on an approved map, that no AC
+    build pack realises yet. Whether engineering starts is the maintainer's
+    decision."""
+    cur.execute(
+        "SELECT t.id, t.code, c.code AS capability FROM implementations t "
+        "JOIN capabilities c ON c.id = t.capability_id AND c.status = 'approved' "
+        "WHERE t.kind = 'technology' AND t.status = 'approved' "
+        "AND EXISTS (SELECT 1 FROM capability_serves s WHERE s.capability_id = c.id AND s.basis = 'map') "
+        "AND EXISTS (SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.status = 'approved') "
+        "AND NOT EXISTS (SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.code LIKE %s "
+        "AND d.status <> 'rejected') ORDER BY c.code, t.code", (research.PACK_PREFIX + "%",))
+    rows = cur.fetchall()
+    supported = graph._supported(cur, [r["id"] for r in rows])
+    return [{"technology": r["code"], "capability": r["capability"],
+             "supported_maturity": f"E{supported[r['id']]}"}
+            for r in rows if supported.get(r["id"], 0) >= 3]
 
 
 def _decide(cur, project_id, decision, rationale, author) -> None:
@@ -1559,9 +1885,14 @@ def discover_backlog(item: BacklogDiscover):
     15. library research: library-research jobs on open library tasks,
        at most library.MONTHLY_QUOTA a month (section 4l);
     16. retries: a failed review or verification job gets one second
-       round of attempts, RETRY_AFTER_HOURS after it failed.
+       round of attempts, RETRY_AFTER_HOURS after it failed;
+    17. capability ranking (maintainer 2026-12-20): when the claimable
+       queue runs low, the next stage of work on the best-ranked
+       capabilities, shared by the maintainer's workstream allocation
+       (_advance_capabilities).
 
-    Job types in _paused_job_types() are not enqueued (Rev 2.0 focus).
+    Job types in _paused_job_types() are not enqueued (Rev 2.0 focus),
+    unless the maintainer focuses them, directly or through the ranking step.
 
     Every job carries a stable unit key, so repeated runs never enqueue the
     same unit twice; completed or failed units are not re-enqueued. Topics
@@ -1588,6 +1919,8 @@ def discover_backlog(item: BacklogDiscover):
             library_backlog = _library_backlog(cur)
             library_jobs = _research_library(cur, item.limit)
             retried = _retry_failed(cur)
+            ranked = _advance_capabilities(cur, item.limit)
+            ready = _ready_for_engineering(cur)
         conn.commit()
     return {
         "steered": steered,
@@ -1609,6 +1942,8 @@ def discover_backlog(item: BacklogDiscover):
         "library_backlog": library_backlog,
         "library_research": library_jobs,
         "retried": retried,
+        "ranked": ranked,
+        "ready_for_engineering": ready,
         "paused": sorted(_paused_job_types()),
     }
 
