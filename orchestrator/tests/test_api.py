@@ -36,6 +36,7 @@ def client(tmp_path_factory):
     os.environ["PAUSED_JOB_TYPES"] = ""  # the Rev 2 pause has its own tests
     os.environ["ADMIT_OFF_MAP"] = "1"  # admission's map requirement has its own test
     os.environ["RANK_TARGET"] = "0"  # the capability ranking step has its own tests
+    os.environ["APPLY_REVIEWS"] = "0"  # applying technology reviews has its own tests
     with psycopg.connect(DB_URL) as conn:
         conn.execute((ROOT / "database" / "schema.sql").read_text())
         for migration in sorted((ROOT / "database" / "migrations").glob("*.sql")):
@@ -5115,3 +5116,156 @@ def test_ready_for_engineering_lists_proven_technologies_without_a_pack(client):
         "code": "ac-bp-gl", "kind": "design", "capability": "precision-turning",
         "technology": "gingery-lathe", "name": "AC lathe pack", "pathway": "bootstrap"}]})
     assert discover(client)["ready_for_engineering"] == []
+
+
+# ---------------------------------------------------------------------------
+# Returned technology reviews and discovered technologies (maintainer 2026-12-20)
+# ---------------------------------------------------------------------------
+
+
+def returned_review(code, recommendation, hazards=(), maturity=(None, None)):
+    """A graph-review of a technology's current revision, as it returns."""
+    [(iid, revision)] = sql("SELECT id, revision FROM implementations WHERE code = %s", code)
+    sql("INSERT INTO graph_reviews (subject_type, subject_id, revision, reviewer, recommendation, "
+        "summary, missing_hazards, supported_maturity_min, supported_maturity_max) "
+        "VALUES ('implementation', %s, %s, 'test reviewer', %s, 's', %s::jsonb, %s, %s)",
+        iid, revision, recommendation, json.dumps(list(hazards)), *maturity)
+
+
+def test_review_hazards_are_kept_as_statements_for_the_record(client):
+    import graph
+
+    assert graph.review_hazard("freeze damage to the rising main (WHO 2019)") == (
+        "Freeze damage to the rising main (WHO 2019)")
+    assert graph.review_hazard("Seal wear in gritty water - https://example.org/a") == (
+        "Seal wear in gritty water.")
+    assert graph.review_hazard("Corrosion of the cylinder (not listed in the record)") == (
+        "Corrosion of the cylinder.")
+    assert graph.review_hazard("Lead leaching from brass fittings — absent from failure_modes") == (
+        "Lead leaching from brass fittings.")
+    assert graph.review_hazard("Cylinder corrosion in acidic water. Seal wear in grit…") == (
+        "Cylinder corrosion in acidic water.")
+    assert graph.review_hazard(
+        "Light exposure greens potatoes (Canada 1940) - light-greening is not in the record's "
+        "failure modes.") == "Light exposure greens potatoes (Canada 1940)."
+    assert graph.review_hazard("Red-short iron from sulphurous coal (Wikipedia Blacksmithing, "
+                               "https://en.wikipedia.org/wiki/Blacksmithing)") == (
+        "Red-short iron from sulphurous coal (Wikipedia Blacksmithing)")
+    assert graph.review_hazard("Fuel spills on hot exhaust start fires; this is not mentioned "
+                               "in the record.") == "Fuel spills on hot exhaust start fires."
+    assert graph.review_hazard("Fuel gelling and cold exposure in arctic use but not addressed "
+                               "in the record.") == "Fuel gelling and cold exposure in arctic use."
+    assert graph.review_hazard("The record omits freeze damage entirely") is None
+    assert graph.review_hazard("Too short") is None
+    assert graph.review_hazard(None) is None
+
+
+def test_returned_technology_reviews_are_applied_under_the_review_rule(client, monkeypatch):
+    import main
+
+    monkeypatch.setenv("APPLY_REVIEWS", "1")
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "implementations": [{
+        "code": "green-sand-casting", "kind": "technology", "capability": "metal-casting",
+        "name": "Green sand casting", "pathway": "fabricate"}]})
+    returned_review("hand-pump-afridev", "revise", [
+        "leather cup seals wear within a year in gritty water (Practical Action brief)",
+        "Freeze damage not listed in the record"], (3, 4))
+    returned_review("gingery-lathe", "reject")
+    returned_review("green-sand-casting", "approve", maturity=(2, 2))  # its capability is a candidate
+    applied = discover(client)["technology_reviews"]
+    assert applied["approved"] == ["hand-pump-afridev"] and applied["corrected"] == []
+    assert applied["held"] == ["gingery-lathe"] and applied["hazards_dropped"] == 1
+    [row] = sql("SELECT status, claimed_maturity_min, claimed_maturity_max, failure_modes, "
+                "independent_check, decided_by FROM implementations WHERE code = 'hand-pump-afridev'")
+    assert row[:4] == ("approved", 3, 4, [
+        "Leather cup seals wear within a year in gritty water (Practical Action brief)"])
+    assert row[4].startswith("graph-review ") and "recommended revise" in row[4]
+    assert row[5] == main.REVIEW_RULE_BY
+    assert sql("SELECT status FROM implementations WHERE code IN "
+               "('gingery-lathe', 'green-sand-casting') ORDER BY code") == [
+        ("candidate",), ("candidate",)]
+    [(payload, counts)] = sql("SELECT payload, counts FROM graph_updates WHERE id = %s",
+                              applied["update"])
+    assert counts == {"approved": 1, "corrected": 0}
+    [record] = payload["applied_reviews"]
+    assert record["before"]["claimed_maturity_min"] == 4 and record["action"] == "approved"
+    # Applied once; the held record waits for the maintainer.
+    again = discover(client)["technology_reviews"]
+    assert again["approved"] == [] and again["held"] == ["gingery-lathe"]
+    monkeypatch.setenv("APPLY_REVIEWS", "0")
+    assert discover(client)["technology_reviews"] == {}
+
+
+def test_a_medical_technology_is_corrected_reviewed_again_then_held(client, monkeypatch):
+    monkeypatch.setenv("APPLY_REVIEWS", "1")
+    post_graph(client, WOUND_CARE)
+    wound = graph_id("capabilities", "wound-care")
+    r = approve(client, "capabilities", wound, independent_check="Red Cross first aid "
+                "guidelines 2020, checked by the maintainer")
+    assert r.status_code == 200, r.text
+    dressing = graph_id("implementations", "pressure-dressing")
+    [(revision,)] = sql("SELECT revision FROM implementations WHERE id = %s", dressing)
+    returned_review("pressure-dressing", "revise", ["Infection if dressings are reused"], (4, 4))
+    first = discover(client)
+    assert first["technology_reviews"]["corrected"] == ["pressure-dressing"]
+    assert first["graph_reviews"] == []
+    [row] = sql("SELECT status, revision, failure_modes FROM implementations WHERE id = %s", dressing)
+    assert row[0] == "candidate" and row[1] != revision
+    assert row[2] == ["Infection if dressings are reused."]
+    # Changed, so reviewed again; a second revise is the maintainer's.
+    assert [j["unit_key"].split(":")[1] for j in discover(client)["graph_reviews"]] == [
+        "implementation"]
+    _, r = run_job(client, "graph-review", review_out("revise"))
+    assert r.status_code == 200, r.text
+    assert discover(client)["technology_reviews"]["held"] == ["pressure-dressing"]
+    assert sql("SELECT status, failure_modes FROM implementations WHERE id = %s", dressing) == [
+        ("candidate", ["Infection if dressings are reused."])]
+    # A review that recommends approval is the independent check.
+    returned_review("pressure-dressing", "approve", ["Infection if dressings are reused"], (4, 4))
+    assert discover(client)["technology_reviews"]["approved"] == ["pressure-dressing"]
+    [(status, check, modes)] = sql("SELECT status, independent_check, failure_modes FROM "
+                                   "implementations WHERE id = %s", dressing)
+    assert status == "approved" and "recommended approve" in check
+    assert modes == ["Infection if dressings are reused."]
+
+
+def test_sourced_maturity_within_the_reviews_range_is_supported(client):
+    post_graph(client, WOUND_CARE)
+    discover(client)
+    _, r = run_job(client, "graph-review", review_out("approve"))  # the capability
+    assert r.status_code == 200, r.text
+    _, r = run_job(client, "graph-review", review_out("revise", {
+        "attribute": "evidence_maturity", "claim": "Claimed E1", "verdict": "contradicted",
+        "value": "E3", "source_url": "https://www.who.int/first-aid"}, {
+        "attribute": "evidence_maturity", "claim": "Claimed E1", "verdict": "contradicted",
+        "value": "E1", "source_url": "https://www.ifrc.org/first-aid"}, maturity="E3-E4"))
+    assert r.status_code == 200, r.text
+    assert sorted(sql("SELECT s.family, a.state FROM graph_assessments a JOIN graph_sources s "
+                      "ON s.id = a.source_id WHERE a.subject_type = 'implementation' "
+                      "AND a.attribute = 'evidence_maturity'")) == [
+        ("ifrc-org", "CONFLICTED"), ("who-int", "SUPPORTED")]
+
+
+def test_a_discovery_proposes_technologies_for_a_capability_without_one(client):
+    seed_gap()
+    sql("UPDATE implementations SET status = 'rejected' WHERE code = 'hand-pump-afridev'")
+    discover(client, limit=1)
+    [(payload,)] = sql("SELECT input FROM jobs WHERE job_type = 'candidate-discovery'")
+    assert payload["technologies"] == [] and "new_technology" in payload["output_format"]
+    found = candidates("Rope Pump Kit", "Washer Rope Pump", "Mystery Pump")
+    found["candidates"][0].update(new_technology="Rope pump",
+                                  new_technology_summary="A loop of rope with washers.")
+    found["candidates"][1]["new_technology"] = "rope pump"
+    job, r = run_job(client, "candidate-discovery", found)
+    assert r.status_code == 200, r.text
+    assert r.json()["technologies"] == ["pumping-rope-pump"] and r.json()["designs"] == 2
+    assert r.json()["unplaced"] == ["Mystery Pump"]
+    assert sql("SELECT kind, status, name, description FROM implementations "
+               "WHERE code = 'pumping-rope-pump'") == [
+        ("technology", "candidate", "Rope pump", "A loop of rope with washers.")]
+    assert sql("SELECT d.name, t.code FROM implementations d JOIN implementations t "
+               "ON t.id = d.technology_id ORDER BY d.name") == [
+        ("Rope Pump Kit", "pumping-rope-pump"), ("Washer Rope Pump", "pumping-rope-pump")]
+    assert sql("SELECT origin FROM graph_updates WHERE job_id = %s ORDER BY id", job["id"]) == [
+        ("applied-commons",), ("applied-commons",)]

@@ -1256,8 +1256,104 @@ def _collect_literature(cur, budget: int) -> list:
 # ---------------------------------------------------------------------------
 
 
+#: Who applies returned technology reviews (maintainer 2026-12-20).
+REVIEW_RULE_BY = ("maintainer (delegation 2026-12-14; technology review rule, "
+                  "applied by the maintenance pass)")
+
+
+def _apply_technology_reviews(cur, budget: int) -> dict:
+    """Stage 17: a candidate technology's returned graph-review is applied
+    under the maintainer's technology review rule (2026-12-17, automatic from
+    2026-12-20). The review's sourced maturity becomes the record's and the
+    hazards it lists join its failure modes. The record is then approved,
+    naming the review, when the review recommends approve, or revise and the
+    record is neither safety-critical nor medical. A safety-critical or
+    medical record whose first review recommends revise is corrected and
+    reviewed again (stage 13); one whose later review still does, and any
+    record whose review recommends reject, waits for the maintainer, as does
+    a technology whose capability is a candidate. APPLY_REVIEWS=0 stops it."""
+    if os.environ.get("APPLY_REVIEWS", "1") == "0":
+        return {}
+    cur.execute(
+        "SELECT i.*, r.id AS review_id, r.job_id AS review_job, r.reviewer, r.recommendation, "
+        "r.missing_hazards, r.supported_maturity_min AS lo, r.supported_maturity_max AS hi, "
+        "(SELECT count(*) FROM graph_reviews e WHERE e.subject_type = 'implementation' "
+        " AND e.subject_id = i.id) AS reviews "
+        "FROM implementations i JOIN capabilities c ON c.id = i.capability_id "
+        "JOIN LATERAL (SELECT * FROM graph_reviews g WHERE g.subject_type = 'implementation' "
+        " AND g.subject_id = i.id ORDER BY g.created_at DESC, g.id DESC LIMIT 1) r "
+        " ON r.revision = i.revision "
+        "WHERE i.kind = 'technology' AND i.status = 'candidate' AND c.status = 'approved' "
+        "ORDER BY r.id")
+    out: dict[str, Any] = {"approved": [], "corrected": [], "held": [], "hazards_dropped": 0}
+    applied: list[dict] = []
+    update_id = None
+    for row in cur.fetchall():
+        if len(applied) >= budget:
+            break
+        careful = row["safety_critical"] or graph._medical(cur, "implementations", row)
+        rec = row["recommendation"]
+        if rec == "reject" or (careful and rec != "approve" and row["reviews"] > 1):
+            out["held"].append(row["code"])
+            continue
+        failure_modes = list(row["failure_modes"] or [])
+        added = []
+        for hazard in row["missing_hazards"] or []:
+            text = graph.review_hazard(hazard)
+            if text is None:
+                out["hazards_dropped"] += 1
+            elif text not in failure_modes and text not in added:
+                added.append(text)
+        lo, hi = row["claimed_maturity_min"], row["claimed_maturity_max"]
+        if row["lo"] is not None:
+            lo, hi = row["lo"], max(row["lo"], row["hi"] if row["hi"] is not None else row["lo"])
+        if update_id is None:
+            cur.execute("INSERT INTO graph_updates (origin, proposed_by, summary, payload) "
+                        "VALUES ('maintainer', %s, %s, '{}'::jsonb) RETURNING id",
+                        (REVIEW_RULE_BY, "returned technology reviews applied: sourced "
+                                         "maturity and the hazards they list"))
+            update_id = cur.fetchone()["id"]
+        cur.execute("SAVEPOINT review_rule")
+        cur.execute("UPDATE implementations SET claimed_maturity_min = %s, "
+                    "claimed_maturity_max = %s, failure_modes = %s, update_id = %s, "
+                    "updated_at = NOW(), revision = nextval('graph_revision') WHERE id = %s",
+                    (lo, hi, Jsonb(failure_modes + added), update_id, row["id"]))
+        to = f"maturity E{lo}-E{hi} as it sourced" if row["lo"] is not None else "maturity unchanged"
+        record = {"code": row["code"], "review": row["review_id"], "job": row["review_job"],
+                  "recommendation": rec, "maturity": f"E{lo}-E{hi}", "hazards_added": added,
+                  "before": {"claimed_maturity_min": row["claimed_maturity_min"],
+                             "claimed_maturity_max": row["claimed_maturity_max"],
+                             "failure_modes": row["failure_modes"],
+                             "update_id": row["update_id"]}}
+        if rec == "approve" or not careful:
+            check = (f"graph-review {row['review_id']} (job {row['review_job']}, "
+                     f"{row['reviewer']}) recommended {rec}; applied: {to}, the {len(added)} "
+                     f"hazards it listed added to the failure modes")[:500]
+            status, body = graph.decide(cur, "implementations", row["id"], graph.GraphDecision(
+                decision="approved", decided_by=REVIEW_RULE_BY, independent_check=check,
+                note=f"technology review rule: graph-review {row['review_id']} recommended {rec}"))
+            if status != 200:
+                cur.execute("ROLLBACK TO SAVEPOINT review_rule")
+                out["held"].append(f"{row['code']}: {body.get('detail')}")
+                continue
+            record["action"] = "approved"
+            out["approved"].append(row["code"])
+        else:
+            record["action"] = "corrected, to be reviewed again"
+            out["corrected"].append(row["code"])
+        cur.execute("RELEASE SAVEPOINT review_rule")
+        applied.append(record)
+    if update_id is not None:
+        cur.execute("UPDATE graph_updates SET payload = %s, counts = %s WHERE id = %s",
+                    (Jsonb({"applied_reviews": applied}),
+                     Jsonb({"approved": len(out["approved"]),
+                            "corrected": len(out["corrected"])}), update_id))
+        out["update"] = update_id
+    return out
+
+
 def _advance_capabilities(cur, budget: int) -> list:
-    """Stage 17: keep the worker supplied. When the claimable queue falls
+    """Stage 18: keep the worker supplied. When the claimable queue falls
     below RANK_LOW, queue work up to RANK_TARGET: each item goes to the
     workstream furthest below its share of the allocation, and within it to
     the best-ranked capability that has a next stage of work (_rank_next).
@@ -1440,8 +1536,8 @@ def _rank_discovery(cur, stream, cap):
 
 def _rank_review(cur, stream, cap):
     """A review of a candidate technology of the capability that has never
-    been reviewed. One reviewed and still a candidate waits for the
-    maintainer; review_due re-reviews changed safety-critical records. For
+    been reviewed. A returned review is applied (_apply_technology_reviews);
+    review_due re-reviews changed safety-critical records. For
     the packs workstream, only the technologies its packs realise."""
     cur.execute("SELECT * FROM implementations t WHERE t.capability_id = %s "
                 "AND t.kind = 'technology' AND t.status = 'candidate' AND (NOT %s OR EXISTS ("
@@ -1886,7 +1982,10 @@ def discover_backlog(item: BacklogDiscover):
        at most library.MONTHLY_QUOTA a month (section 4l);
     16. retries: a failed review or verification job gets one second
        round of attempts, RETRY_AFTER_HOURS after it failed;
-    17. capability ranking (maintainer 2026-12-20): when the claimable
+    17. technology reviews (maintainer 2026-12-20): a candidate technology's
+       returned graph-review applied under the technology review rule
+       (_apply_technology_reviews);
+    18. capability ranking (maintainer 2026-12-20): when the claimable
        queue runs low, the next stage of work on the best-ranked
        capabilities, shared by the maintainer's workstream allocation
        (_advance_capabilities).
@@ -1919,6 +2018,7 @@ def discover_backlog(item: BacklogDiscover):
             library_backlog = _library_backlog(cur)
             library_jobs = _research_library(cur, item.limit)
             retried = _retry_failed(cur)
+            applied = _apply_technology_reviews(cur, item.limit)
             ranked = _advance_capabilities(cur, item.limit)
             ready = _ready_for_engineering(cur)
         conn.commit()
@@ -1942,6 +2042,7 @@ def discover_backlog(item: BacklogDiscover):
         "library_backlog": library_backlog,
         "library_research": library_jobs,
         "retried": retried,
+        "technology_reviews": applied,
         "ranked": ranked,
         "ready_for_engineering": ready,
         "paused": sorted(_paused_job_types()),
@@ -5060,24 +5161,65 @@ def _store_candidates(cur, job, discovery) -> dict:
     return result
 
 
+def _proposed_code(capability: str, name: str | None) -> str | None:
+    """The code of a technology a discovery proposes for a capability."""
+    if not name:
+        return None
+    return f"{capability.split('-')[0]}-{research.slug(name, 50).rstrip('-')}"
+
+
+def _discovered_technologies(cur, job, capability, new) -> set:
+    """For a capability with no technology (maintainer 2026-12-20): the
+    technologies its discovered designs name become candidates, reviewed like
+    any other (_rank_review). The codes of those created."""
+    proposed: dict[str, dict] = {}
+    for _, c in new:
+        code = _proposed_code(capability["code"], c.new_technology)
+        if code:
+            proposed.setdefault(code, {
+                "code": code, "capability": capability["code"], "kind": "technology",
+                "name": c.new_technology, "description": c.new_technology_summary,
+                "safety_critical": capability["safety_critical"]})
+    cur.execute("SELECT code FROM implementations WHERE code = ANY(%s)", (list(proposed),))
+    for r in cur.fetchall():
+        proposed.pop(r["code"])
+    if not proposed:
+        return set()
+    r = graph.apply_update(cur, graph.GraphUpdate(
+        origin="applied-commons", proposed_by=f"candidate-discovery job {job['id']}",
+        job_id=job["id"], summary=f"technologies found for capability {capability['code']}",
+        implementations=list(proposed.values())))
+    cur.execute("SELECT code FROM implementations WHERE code = ANY(%s) AND kind = 'technology' "
+                "AND status <> 'rejected' AND update_id = %s", (list(proposed), r["update_id"]))
+    return {x["code"] for x in cur.fetchall()}
+
+
 def _discovered_designs(cur, job, new) -> dict:
     """A capability discovery's new projects become candidate designs under
-    the technology each names, when it is one of the capability's own.
+    the technology each names, when it is one of the capability's own, or
+    one it proposed for a capability with none (_discovered_technologies).
     Others are left unlinked for the maintainer: a missing relationship is
     better than a wrong one."""
-    cur.execute("SELECT code FROM capabilities WHERE id = %s", (job["input"]["capability_id"],))
-    cap = cur.fetchone()["code"]
+    cur.execute("SELECT code, safety_critical FROM capabilities WHERE id = %s",
+                (job["input"]["capability_id"],))
+    capability = cur.fetchone()
+    cap = capability["code"]
     techs = {t["code"] for t in _capability_technologies(cur, job["input"]["capability_id"])}
+    proposed = set() if techs else _discovered_technologies(cur, job, capability, new)
     designs, unplaced = [], []
     for project_id, c in new:
-        if c.technology not in techs:
+        technology = (c.technology if c.technology in techs
+                      else _proposed_code(cap, c.new_technology))
+        if technology not in techs | proposed:
             unplaced.append(c.name)
             continue
         designs.append({"code": f"p{project_id}-{research.slug(c.name, 50)}", "capability": cap,
-                        "technology": c.technology, "name": c.name[:200],
+                        "technology": technology, "name": c.name[:200],
                         "description": research.clip_text(c.summary, 600),
                         "project_id": project_id})
-    out = {"designs": 0, "unplaced": unplaced}
+    out: dict[str, Any] = {"designs": 0, "unplaced": unplaced}
+    if proposed:
+        out["technologies"] = sorted(proposed)
     if designs:
         r = graph.apply_update(cur, graph.GraphUpdate(
             origin="applied-commons", proposed_by=f"candidate-discovery job {job['id']}",

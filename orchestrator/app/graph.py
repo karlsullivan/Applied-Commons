@@ -2166,7 +2166,9 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
             "maturity the sources you checked establish (E0 concept, E1 prototype, E2 "
             "independently replicated, E3 field deployed, E4 established engineering, "
             "E5 industrial commodity), or null. " + subject + "List hazards and failure modes the "
-            "record misses. recommendation: approve (the material claims hold; list "
+            "record misses, each as a plain statement for the record with its source in "
+            "brackets (no URLs, no notes about the record or the review). "
+            "recommendation: approve (the material claims hold; list "
             "missing hazards for the record, they do not by themselves require "
             "revise), revise (a material claim is wrong or a serious hazard is "
             "unaddressed: say what to change in the summary) or reject (unsafe or "
@@ -2183,6 +2185,56 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
             '"evidence": [{"source_uri": "<url>", "title": "", "source_type": ""}]}'
         ),
     }
+
+
+def _within(value: Any, maturity: tuple) -> bool:
+    """Whether an evidence level lies in the review's supported range."""
+    level = parse_range(value, "E", 5)
+    return (level is not None and maturity[0] is not None
+            and maturity[0] <= level[0] <= maturity[1])
+
+
+#: A reviewer's note to the maintainer inside a hazard, rather than the hazard.
+_VOICE = (r"absent from|not listed|named in the record|not named|the record|this review|not "
+          r"sourced|could not verify|unverified|caveat|listed conservatively|not separately "
+          r"retrieved|general knowledge|failure_modes|the description|the parent capability|"
+          r"capability's|most important omission|already listed|already in|not addressed|"
+          r"omits|omitted from|does not (?:address|mention|cover|list)|not mentioned|not "
+          r"represented|record should|record must|only implies|already lists|cannot "
+          r"(?:independently )?verify|unavailable from|this environment")
+_NOTE = re.compile(r"\s*\([^()]*\b(?:" + _VOICE + r")[^()]*\)", re.I)
+_URL = re.compile(r"\s*[-–—]?\s*https?://[^\s()\[\]]+")
+_EMPTY = re.compile(r"\s*\([\s,;]*\)")
+_CUT = re.compile(r"\s+but\s|[;:]\s|\s[-–—]\s|,\s")
+HAZARD_CHARS = 600
+
+
+def _clause(text: str) -> str:
+    """A clause of a hazard with its note about the record or the review cut
+    off at the boundary before it; empty when the note is the clause."""
+    voice = re.search(_VOICE, text, re.I)
+    if voice is None:
+        return text
+    cuts = [m.start() for m in _CUT.finditer(text, 0, voice.start())]
+    return text[:cuts[-1]].rstrip(" ;,") + "." if cuts else ""
+
+
+def review_hazard(text: Any) -> str | None:
+    """A hazard a review lists, as a failure mode for the record: the
+    reviewer's notes and URLs taken out. None when what is left is cut off,
+    unbalanced or too short to say anything (the maintenance pass counts
+    those)."""
+    t = _URL.sub("", str(text or "")).strip()
+    t = re.sub(r"\s*[,;]\s*\)", ")", _EMPTY.sub("", t))
+    t = _NOTE.sub("", t).strip(" ;,")
+    if t.endswith(research.ELLIPSIS):
+        end = max(t.rfind(". "), t.rfind("; "))
+        t = t[:end + 1].rstrip(";") if end > 20 else ""
+    t = " ".join(c for c in map(_clause, re.split(r"(?<=[.;])\s+", t)) if c).strip(" ;,")
+    if len(t) < 20 or len(t) > HAZARD_CHARS or t.count("(") != t.count(")"):
+        return None
+    t = t[0].upper() + t[1:]
+    return t if t.endswith((".", ")", "?", "!")) else t + "."
 
 
 def store_review(cur, job: dict, result: GraphReviewResult) -> dict[str, Any]:
@@ -2220,6 +2272,12 @@ def store_review(cur, job: dict, result: GraphReviewResult) -> dict[str, Any]:
         state = {"confirmed": "SUPPORTED", "contradicted": "CONFLICTED"}.get(f.verdict, "UNKNOWN")
         if state == "SUPPORTED" and not f.source_url:
             state = "INFERRED"
+        if (state == "CONFLICTED" and f.attribute == "evidence_maturity" and f.source_url
+                and _within(f.value, maturity)):
+            # The source supports the level it gives; "contradicted" is about the
+            # record's earlier claim, which the review's maturity replaces
+            # (maintainer 2026-12-20). The verdict stays in the basis.
+            state = "SUPPORTED"
         value = f.value if f.attribute in RANGES and f.value is not None else f.claim
         assessments.append(AssessmentIn(
             subject_type=kind, subject=subject["code"], attribute=f.attribute, value=value,

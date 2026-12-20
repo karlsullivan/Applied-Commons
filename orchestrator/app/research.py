@@ -227,12 +227,27 @@ class Candidate(BaseModel):
     #: A capability discovery's candidate: the code of the technology it
     #: realises, from the job's list; empty when none fits.
     technology: str | None = Field(default=None, max_length=120)
+    #: When the capability has no technology yet (maintainer 2026-12-20): the
+    #: technology the design realises, a method or machine class, and what it is.
+    new_technology: str | None = None
+    new_technology_summary: str = ""
 
     @field_validator("technology", mode="before")
     @classmethod
     def _technology(cls, value):
         value = str(value or "").strip().lower()
         return value or None
+
+    @field_validator("new_technology", mode="before")
+    @classmethod
+    def _new_technology(cls, value):
+        value = " ".join(str(value or "").split())[:120]
+        return value if len(value) >= 3 else None
+
+    @field_validator("new_technology_summary", mode="before")
+    @classmethod
+    def _new_technology_summary(cls, value):
+        return clip_text(" ".join(str(value or "").split()), 600)
 
     @field_validator("form", mode="before")
     @classmethod
@@ -797,7 +812,12 @@ def capability_discovery_input(capability: dict, maps: list[dict],
             "software or documented methods, with public designs, code or build "
             "instructions) that realise it. For each, give in technology the code "
             "of the technology it realises, from technologies; leave it empty if "
-            "none fits. Prefer designs that can meet the maps' criteria and guard "
+            "none fits. When technologies is empty, give in new_technology the name of "
+            "the technology the design realises: a general method or machine class "
+            "(for example 'Gravel road construction', not the design's own name), the "
+            "same name for designs that realise the same technology; and in "
+            "new_technology_summary one or two sentences on what it is. Prefer "
+            "designs that can meet the maps' criteria and guard "
             "against the capability's failure modes; mature, documented, low-cost, "
             "locally buildable and maintainable work. Where such designs exist, "
             f"include at least {COLD_DISCOVERY_MIN} that work year-round in cold "
@@ -810,7 +830,8 @@ def capability_discovery_input(capability: dict, maps: list[dict],
             'name>", "summary": "<what it is, who it helps, maturity>", '
             '"source_uris": ["<design or documentation URL>", ...], '
             '"form": "<hardware|software|knowledge|method>", "technology": '
-            '"<technology code, or empty>"}]}'
+            '"<technology code, or empty>", "new_technology": "<when technologies is '
+            'empty: the technology it realises>", "new_technology_summary": ""}]}'
         ),
     }
 
