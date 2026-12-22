@@ -304,8 +304,9 @@ _STAGE_TASKS = {
 
 
 class DraftRequest(BaseModel):
-    """The maintainer's request: one stage of one pack revision."""
-    project_id: int
+    """The maintainer's request: one stage of one pack revision. An Applied
+    Commons design has no catalogue project: project_id is then left out."""
+    project_id: int | None = None
     pack_id: str = Field(pattern=PACK_ID)
     revision: str = Field(pattern=r"^[A-Z]$")
     stage: str

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write accepted pack-draft jobs into a draft revision folder and check it.
 
-    python3 -I export_draft.py --packs DIR --project 72 --pack AC-BP-HP --revision A \\
+    python3 -I export_draft.py --packs DIR --pack AC-BP-HP --revision A \\
         --title "Afridev hand pump" --design afridev-hand-pump --jobs 2401 2405 ... \\
         [--missing KEY=REASON ...] [--not-applicable KEY=RATIONALE ...] [--api URL]
     python3 -I export_draft.py --register --packs DIR --pack AC-BP-HP --revision A \\
@@ -177,7 +177,6 @@ def main() -> int:
     for a in ("--packs", "--pack", "--revision", "--design"):
         ap.add_argument(a, required=True)
     ap.add_argument("--title")
-    ap.add_argument("--project", type=int)
     ap.add_argument("--jobs", type=int, nargs="+")
     ap.add_argument("--missing", action="append", default=[])
     ap.add_argument("--not-applicable", action="append", default=[])
@@ -187,16 +186,15 @@ def main() -> int:
     args = ap.parse_args()
     if args.register:
         return register(args)
-    if not (args.title and args.project and args.jobs):
-        ap.error("an export needs --title, --project and --jobs")
+    if not (args.title and args.jobs):
+        ap.error("an export needs --title and --jobs")
     packs_dir = os.path.abspath(args.packs)
     folder = os.path.join(packs_dir, args.pack, args.revision)
     unit = f"{args.pack}/{args.revision}"
     own = f"{args.pack} revision {args.revision}"
-    jobs = {j["id"]: j for j in get(args.api, f"/jobs?project_id={args.project}")}
     drafted, gaps = [], []
     for jid in args.jobs:
-        j = jobs.get(jid)
+        j = get(args.api, f"/jobs/{jid}")
         inp, out = (j or {}).get("input") or {}, (j or {}).get("output") or {}
         if (j is None or j["status"] != "completed" or inp.get("format") != "ac-pack-draft/1"
                 or inp.get("pack_id") != args.pack or inp.get("revision") != args.revision):

@@ -3938,6 +3938,18 @@ def summary():
 # Jobs
 # ---------------------------------------------------------------------------
 
+@app.get("/jobs/{job_id}")
+def get_job(job_id: int):
+    """One job in full."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT * FROM jobs WHERE id = %s", (job_id,))
+            job = cur.fetchone()
+    if job is None:
+        raise HTTPException(status_code=404, detail="no such job")
+    return job
+
+
 @app.get("/jobs")
 def get_jobs(brief: bool = False, project_id: int | None = None):
     """Every job, oldest first, or one project's. ``brief`` leaves out
@@ -4303,9 +4315,10 @@ def request_pack_draft(item: packs.DraftRequest):
     key = packs.draft_key(item)
     with db() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT 1 FROM projects WHERE id = %s", (item.project_id,))
-            if cur.fetchone() is None:
-                raise HTTPException(status_code=404, detail="no such project")
+            if item.project_id is not None:
+                cur.execute("SELECT 1 FROM projects WHERE id = %s", (item.project_id,))
+                if cur.fetchone() is None:
+                    raise HTTPException(status_code=404, detail="no such project")
             job = _enqueue(cur, unit_key=key, job_type=research.BUILD_PACK,
                            priority=packs.DRAFT_PRIORITY, payload=packs.draft_input(item),
                            project_id=item.project_id)

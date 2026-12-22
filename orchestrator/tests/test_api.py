@@ -3647,6 +3647,22 @@ def test_a_pack_draft_writes_only_its_stage_files(client):
     assert sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0] is None
 
 
+
+def test_a_pack_draft_of_an_ac_design_needs_no_project(client):
+    req = draft_request()
+    del req["project_id"]
+    r = client.post("/packs/drafts/requests", json=req)
+    assert r.status_code == 200, r.text
+    out = draft_out(**{"design-basis.md": "# AC-BP-HP revision A\n"})
+    out["evidence"] = [{"source_uri": "https://example.org/moxon-1703", "title": "Mechanick Exercises",
+                        "source_type": "book"}]
+    job, done = run_job(client, "build-pack", out)
+    assert done.status_code == 200, done.text
+    assert job["project_id"] is None
+    stored = client.get(f"/jobs/{job['id']}").json()
+    assert stored["output"]["files"]["design-basis.md"] == "# AC-BP-HP revision A\n"
+    assert client.get("/jobs/999999").status_code == 404
+
 def test_pack_drafts_do_not_complete_a_project(client):
     pid = project(client, code="PUMP-3")
     for stage in ("basis", "calculations", "materials", "build"):

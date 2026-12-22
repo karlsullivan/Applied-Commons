@@ -57,14 +57,14 @@ OLD_SECTIONS = {"basis": ("design",), "calculations": ("design", "test"),
                 "materials": ("bom",), "costs": ("bom",), "build": ("design", "test"), "operation": ("test",)}
 # What each stage needs from the brief (a worker's context is limited).
 BRIEF = {
-    "basis": ("design", "technology", "technology_knowledge", "project", "assessment_fit", "research",
-              "safety_review", "earlier_build_sections", "sources"),
-    "calculations": ("design", "technology", "technology_knowledge", "project", "safety_review",
+    "basis": ("design", "design_knowledge", "technology", "technology_knowledge", "capability_knowledge", "related_designs",
+              "project", "assessment_fit", "research", "safety_review", "earlier_build_sections", "sources"),
+    "calculations": ("design", "design_knowledge", "technology", "technology_knowledge", "project", "safety_review",
                      "earlier_build_sections"),
-    "materials": ("design", "technology", "project", "earlier_build_sections", "sources"),
-    "costs": ("design", "project", "earlier_build_sections"),
-    "build": ("design", "technology", "project", "safety_review", "earlier_build_sections"),
-    "operation": ("design", "project", "research", "safety_review", "earlier_build_sections"),
+    "materials": ("design", "design_knowledge", "technology", "related_designs", "project", "earlier_build_sections", "sources"),
+    "costs": ("design", "design_knowledge", "project", "earlier_build_sections"),
+    "build": ("design", "design_knowledge", "technology", "project", "safety_review", "earlier_build_sections"),
+    "operation": ("design", "design_knowledge", "project", "research", "safety_review", "earlier_build_sections"),
 }
 LIMIT = 150_000  # packs.MAX_DRAFT_INPUT_CHARS
 
@@ -117,8 +117,38 @@ def _record(x: dict | None) -> dict | None:
     return x
 
 
-def brief(api: str, project: int, design: str, stage: str) -> dict:
-    record = get(api, f"/projects/{project}/record")
+KNOWLEDGE_CHARS = 15_000  # each knowledge block (a capability can hold far more)
+
+
+def _trimmed(block, limit: int = KNOWLEDGE_CHARS):
+    """A knowledge block cut to about ``limit`` characters: list entries are
+    kept in order until the limit, and the number left out is stated."""
+    if not isinstance(block, dict) or len(json.dumps(block)) <= limit:
+        return block
+    out, used = {}, 0
+    for k, v in block.items():
+        if not isinstance(v, list):
+            out[k] = v
+            used += len(json.dumps(v))
+            continue
+        kept = []
+        for item in v:
+            size = len(json.dumps(item))
+            if used + size > limit:
+                break
+            kept.append(item)
+            used += size
+        out[k] = kept
+        if len(kept) < len(v):
+            out[f"{k}_left_out"] = len(v) - len(kept)
+    return out
+
+
+def brief(api: str, project: int | None, design: str, stage: str) -> dict:
+    """What AC knows about the design. An Applied Commons design has no
+    catalogue project: its brief is the graph's (technology, capability,
+    related designs) without a project's research."""
+    record = get(api, f"/projects/{project}/record") if project is not None else {}
     export = get(api, "/graph/export?candidates=true")
     by_code = {x["code"]: x for x in export["implementations"]}
     if design not in by_code:
@@ -126,12 +156,21 @@ def brief(api: str, project: int, design: str, stage: str) -> dict:
     d = by_code[design]
     tech = by_code.get(d.get("technology") or "")
     knowledge = get(api, f"/graph/implementations/{d['technology']}/knowledge") if tech else None
-    p = record["project"]
+    own = get(api, f"/graph/implementations/{design}/knowledge")
+    cap = d.get("primary_capability")
+    cap_knowledge = get(api, f"/graph/capabilities/{cap}/knowledge") if cap else None
+    p = record.get("project") or {}
     out = {
         "design": _record(d),
+        "design_knowledge": _trimmed((own or {}).get("own")),
         "technology": _record(tech),
-        "technology_knowledge": (knowledge or {}).get("own"),
-        "project": {k: p.get(k) for k in ("id", "code", "name", "summary", "source_uris")},
+        "technology_knowledge": _trimmed((knowledge or {}).get("own")),
+        "capability_knowledge": _trimmed((cap_knowledge or {}).get("own")),
+        "related_designs": [{k: x.get(k) for k in ("code", "name", "status", "licence_class", "description")}
+                            for x in export["implementations"]
+                            if x.get("kind") == "design" and x["code"] != design and tech
+                            and x.get("technology") == d.get("technology")],
+        "project": {k: p.get(k) for k in ("id", "code", "name", "summary", "source_uris")} if p else None,
         "assessment_fit": (record.get("reviews") or [{}])[-1].get("fit"),
         "research": [{"question": q["question"], "status": q["status"],
                       "findings": [{"finding": f["finding"], "confidence": f["confidence"]}
@@ -146,8 +185,13 @@ def brief(api: str, project: int, design: str, stage: str) -> dict:
                        if a["source_uri"] not in {e["source_uri"] for e in record.get("evidence") or []}
                        and not a["source_uri"].startswith("https://raw.githubusercontent.com/")]),
     }
-    out = {k: v for k, v in out.items() if k in BRIEF[stage]}
-    if out["earlier_build_sections"]:
+    out = {k: v for k, v in out.items() if k in BRIEF[stage] and v}
+    if out.get("related_designs"):
+        out["related_designs_note"] = (
+            "Other designs of the same technology, to learn from: copy from one only what its "
+            "licence allows (open or share-alike, with attribution); an unknown or restricted "
+            "licence means nothing is copied.")
+    if out.get("earlier_build_sections"):
         out["earlier_build_sections_note"] = (
             "Sections an earlier, pre-Rev 2 build-pack job wrote for this project: research to "
             "check against the primary sources, not accepted design.")
@@ -165,7 +209,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     for a in ("--packs", "--pack", "--revision", "--stage", "--title", "--design", "--template", "--by"):
         ap.add_argument(a, required=True)
-    ap.add_argument("--project", type=int, required=True)
+    ap.add_argument("--project", type=int, help="the catalogue project; none for an AC design")
     ap.add_argument("--redraft", type=int)
     ap.add_argument("--findings")
     ap.add_argument("--focus", action="append", default=[])
@@ -179,9 +223,8 @@ def main() -> int:
     earlier = read_files(os.path.join(args.packs, args.pack, args.revision), EARLIER[args.stage])
     previous = {}
     if args.redraft:
-        jobs = get(args.api, f"/jobs?project_id={args.project}")
-        job = next((j for j in jobs if j["id"] == args.redraft), None)
-        if job is None or not (job.get("output") or {}).get("files"):
+        job = get(args.api, f"/jobs/{args.redraft}")
+        if not (job.get("output") or {}).get("files"):
             sys.exit(f"job {args.redraft} has no draft files")
         previous = job["output"]["files"]
     req = {"project_id": args.project, "pack_id": args.pack, "revision": args.revision,
