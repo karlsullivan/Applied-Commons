@@ -11,6 +11,7 @@ A system has:
 - `connections`: co-products and outputs used by other capabilities, each with the conditions it holds under;
 - `dependencies`: what the system depends on and how each can be met (local, recovered, repaired, substituted, regional, purchased, reduced);
 - `monitoring`, where the system needs it: what to measure, the range to keep, the alarm, how often to check and what to do, each with its source;
+- `aliases`, optional: the everyday words the site's search finds the system by ("woodshop");
 - `open` and `sources`.
 
 Every quantity carries a value state from the graph's scale (evidenced, calculated, estimated, assumed, unknown, n/a) and the source or basis that state needs. No residue value, closed loop or saving is claimed until it is measured.
