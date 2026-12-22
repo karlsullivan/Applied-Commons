@@ -1,0 +1,40 @@
+{
+  "id": "AC-BP-HS",
+  "revision": "A",
+  "title": "Shaving horse with a foot-operated pivoting clamp",
+  "units": "mm",
+  "note": "Every value is cited to sources/sources.md, calculated in this pack from cited geometry, or marked 'assumption: check at commissioning'. No value is a measurement or a test result.",
+  "seat": {
+    "height_min": {"value": 360, "unit": "mm", "source": "S5 seat design: 5th percentile popliteal height female 36 cm; basis states a fixed seat at or below the 5th percentile popliteal"},
+    "height_max": {"value": 490, "unit": "mm", "source": "design choice: upper shim step within the 95th-percentile-male popliteal range (US 5th-95th %ile M 395-495 mm, F 360-450 mm, S5); assumption: check"},
+    "height_step": {"value": 25, "unit": "mm", "source": "design choice (shim steps); assumption: check"},
+    "width": {"value": 190, "unit": "mm", "source": "design choice for straddle comfort; laminated seat plank from two 45 x 95 mm boards (S6 stock); assumption: check against user range"},
+    "length": {"value": 1200, "unit": "mm", "source": "design choice: seat plank length; assumption: check"},
+    "thickness": {"value": 90, "unit": "mm", "source": "design choice: two 45 x 95 mm boards laminated (45+45 thick); assumption: check"},
+    "slide_travel": {"value": 100, "unit": "mm", "source": "S6 sliding seat between rails; travel is a design choice; assumption: check"}
+  },
+  "head": {
+    "pivot_height_above_seat": {"value": 200, "unit": "mm", "source": "design choice so work centre sits near waist while seated (posture of S2); three positions 150/200/250; assumption: check"},
+    "v_notch_angle": {"value": 90, "unit": "deg", "source": "design choice for round and square stock; assumption: check"},
+    "material": {"value": "hard maple or white oak", "unit": "", "source": "S6: recommended for high-wear jaw parts"},
+    "jaw_face_thickness": {"value": 45, "unit": "mm", "source": "design choice: hardwood face on timber head; assumption: check"},
+    "jaw_opening_max": {"value": 60, "unit": "mm", "source": "design choice: maximum workpiece diameter/width; assumption: check"}
+  },
+  "clamp": {
+    "pivot_bolt": {"value": "M10", "unit": "", "source": "hardware choice; assumption: check"},
+    "treadle_bolt": {"value": "M10", "unit": "", "source": "hardware choice; assumption: check"},
+    "lever_ratio": {"value": 3.5, "unit": "", "source": "calculated in this pack from lever arms (foot 350 mm to pivot, jaw 100 mm to pivot); assumption: check by build"},
+    "foot_force_design": {"value": 400, "unit": "N", "source": "assumption: no quantitative foot-force source retrieved; gated by commissioning push test"},
+    "joint_efficiency": {"value": 0.7, "unit": "", "source": "assumption: pivoting-head losses; gated by commissioning pull test"},
+    "clamp_force_design": {"value": 1000, "unit": "N", "source": "calculated in this pack: 400 N x 3.5 x 0.7 = 1000 N (assumption-gated)"},
+    "friction_coefficient": {"value": 0.5, "unit": "", "source": "assumption: green wood on hardwood jaw; check at commissioning slip test"},
+    "hold_required_at_workpiece": {"value": 500, "unit": "N", "source": "calculated in this pack: 250 N design drawknife pull x 2 safety margin; achieved hold = clamp force 1000 N x friction 0.5; assumption-gated"},
+    "drawknife_pull_design": {"value": 250, "unit": "N", "source": "assumption: firm two-hand pull in green wood; no quantitative source; gated by commissioning pull test"}
+  },
+  "stability": {
+    "tipping_check_pull": {"value": 375, "unit": "N", "source": "calculated in this pack: 1.5 x 250 N design pull, applied horizontally at work centre; check at commissioning"}
+  },
+  "duty": {
+    "mode": {"value": "intermittent hand strokes", "unit": "", "source": "design description; no cyclic/fatigue case claimed"}
+  }
+}
