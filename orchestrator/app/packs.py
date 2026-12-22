@@ -9,11 +9,14 @@ manifest hash it read, so a changed pack needs a new review. A review
 recommends; it grants no maturity and releases nothing (that stays the
 maintainer's decision, and safety-critical items need a competent person).
 """
+import csv
 import hashlib
+import io
+import json
 import re
 from typing import Any
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from modular import _Clipped
 
@@ -212,3 +215,243 @@ def store_review(cur, job: dict, result: PackReviewResult) -> dict[str, Any]:
 def _json(value) -> str:
     import json
     return json.dumps(value)
+
+
+# ---------------------------------------------------------------------------
+# Drafting a pack revision in stages (Rev 2 format)
+# ---------------------------------------------------------------------------
+
+#: A build-pack job whose input carries this format drafts the files of one
+#: stage of a pack revision. The maintainer reviews each stage against a
+#: released pack and the pack checks, exports the accepted files into
+#: packs/<id>/<revision>/ and sends findings back as a redraft. The old
+#: section-per-project build pack (research.BUILD_SECTIONS) stays paused.
+DRAFT_FORMAT = "ac-pack-draft/1"
+DRAFT_PRIORITY = 0.95
+#: The files each stage writes, in drafting order.
+STAGES = {
+    "basis": ("design-basis.md", "design/parameters.json", "sources/sources.md", "ATTRIBUTION.md"),
+    "calculations": ("engineering/calculations/calc.py", "engineering/calculations/results.md",
+                     "engineering/calculations/results.json", "engineering/risk-assessment.md"),
+    "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
+                  "materials/cut-list.csv", "materials/stock-plan.csv"),
+    "costs": ("materials/prices.csv", "economics/productive-economics.md"),
+    "build": ("construction/instructions.md", "commissioning/acceptance-tests.md",
+              "commissioning/test-record.csv"),
+    "operation": ("operation/operating-guide.md", "operation/maintenance.md", "README.md"),
+}
+MAX_DRAFT_INPUT_CHARS = 150_000
+MAX_DRAFT_FILE_CHARS = 60_000
+MAX_DRAFT_OUTPUT_CHARS = 180_000
+REQUIREMENT_ROWS = ("Intended application", "Required performance", "Capacity and working envelope",
+                    "Operating environment", "Duty cycle", "Accuracy and tolerances",
+                    "Available materials and components", "Manufacturing constraints",
+                    "Maintenance requirements", "Safety requirements", "Cost constraints",
+                    "Acceptance criteria")
+TEST_RECORD_HEADER = "test,date,tester,revision,as_built_changes,measured,predicted_or_limit,result,notes"
+
+_STAGE_TASKS = {
+    "basis": (
+        "design-basis.md: the scope (what this pack covers, and what it leaves to suppliers or "
+        "other documents), the design selected and why, a '## Requirements' table with one row "
+        "for each of: " + "; ".join(REQUIREMENT_ROWS) + " (each stated, or 'not applicable: "
+        "<reason>'), the design parameters with units and sources, the assumptions, and the "
+        "limits of use. design/parameters.json: one JSON object of the governing parameters, "
+        "each {\"value\", \"unit\", \"source\"}. sources/sources.md: every source the pack relies "
+        "on, with URL, licence and what it supports. ATTRIBUTION.md: the upstream design, its "
+        "authors and licence, and what this pack adds or changes."),
+    "calculations": (
+        "engineering/calculations/calc.py: a Python 3 standard-library script, run from the pack "
+        "folder, that reads design/parameters.json and checks each performance requirement and "
+        "failure mode the design basis names, citing the method and material values it uses. "
+        "Run it and write its output into results.json (pack, revision, parameters_sha256_12: "
+        "the first 12 hex digits of the SHA-256 of parameters.json's bytes, and checks: [{id, "
+        "what, value, limit, unit, pass}]) and results.md (each check: method, inputs, source, "
+        "margin, and the assumptions). engineering/risk-assessment.md: the hazards of making, "
+        "installing, using and maintaining it, each with severity, likelihood, controls and "
+        "residual risk."),
+    "materials": (
+        "materials/bom.csv: every part and material, with quantity, unit, specification and "
+        "standard, and the parameter or document it comes from. procurement.md: where and how "
+        "to buy each item, lead times, the substitutes allowed and what must not be "
+        "substituted. tools.csv: the tools and gauges each step needs. cut-list.csv and "
+        "stock-plan.csv: parts cut from stock and the stock to buy (with no cut parts, a header "
+        "and one row saying so). Prices are the next stage's work."),
+    "costs": (
+        "materials/prices.csv: a dated price for each line of materials/bom.csv (in 'earlier'), "
+        "with the seller, its source URL, the currency and whether tax is included; a price you "
+        "cannot find is blank, with the reason. economics/productive-economics.md: the cost to "
+        "build, run and maintain it, and what it delivers, from these prices."),
+    "build": (
+        "construction/instructions.md: the competencies needed; the build and installation in "
+        "a buildable order, each step with its tools, dimensions and tolerances, its quality "
+        "check (what to measure, the acceptable range, what to do outside it) and the hazards "
+        "and controls from engineering/risk-assessment.md. commissioning/acceptance-tests.md: "
+        "a table of tests with ids T1, T2, ... in its first column, each with its method, the "
+        "predicted value or limit from results.md and its pass criterion. "
+        "commissioning/test-record.csv: header " + TEST_RECORD_HEADER + ", one row per test "
+        "with revision filled in and result blank: nobody has tested it."),
+    "operation": (
+        "operation/operating-guide.md: who may operate it, daily use, limits, hazards and "
+        "controls, faults and what to do. operation/maintenance.md: the inspections and "
+        "maintenance tasks with their intervals, parts and tools, and the end-of-life "
+        "criteria. README.md: what the pack is and its status (a draft: not built, not "
+        "reviewed, not released), its files in reading order, and its limits of use."),
+}
+
+
+class DraftRequest(BaseModel):
+    """The maintainer's request: one stage of one pack revision."""
+    project_id: int
+    pack_id: str = Field(pattern=PACK_ID)
+    revision: str = Field(pattern=r"^[A-Z]$")
+    stage: str
+    title: str = Field(min_length=3, max_length=200)
+    requested_by: str = Field(min_length=3, max_length=200)
+    hazard: str = Field(default="low", pattern=r"^(low|moderate|high)$")
+    brief: dict[str, Any]
+    template: dict[str, str]
+    earlier: dict[str, str] = Field(default_factory=dict)
+    previous: dict[str, str] = Field(default_factory=dict)
+    findings: list[str] = Field(default_factory=list, max_length=60)
+    focus: list[str] = Field(default_factory=list, max_length=20)
+
+    @field_validator("stage")
+    @classmethod
+    def _stage(cls, value):
+        if value not in STAGES:
+            raise ValueError(f"stage must be one of {list(STAGES)}")
+        return value
+
+    @field_validator("template", "earlier", "previous")
+    @classmethod
+    def _paths(cls, files):
+        for path in files:
+            _check_path(path)
+        return dict(sorted(files.items()))
+
+    @field_validator("findings", mode="before")
+    @classmethod
+    def _findings(cls, value):
+        return _texts(value, 60, 1500)
+
+    @field_validator("focus", mode="before")
+    @classmethod
+    def _focus(cls, value):
+        return _texts(value, 20, 400)
+
+    @model_validator(mode="after")
+    def _size(self):
+        if not self.template:
+            raise ValueError("template must hold the released pack's files for this stage")
+        total = (len(_json(self.brief)) + sum(len(v) for f in (self.template, self.earlier, self.previous)
+                                              for v in f.values()))
+        if total > MAX_DRAFT_INPUT_CHARS:
+            raise ValueError(f"the request holds {total} characters; the limit is {MAX_DRAFT_INPUT_CHARS}")
+        return self
+
+
+def _check_path(path: str) -> None:
+    if not re.fullmatch(r"[A-Za-z0-9._/-]{1,200}", path) or ".." in path or path.startswith("/"):
+        raise ValueError(f"bad file path {path!r}")
+
+
+def is_draft(payload: dict | None) -> bool:
+    return (payload or {}).get("format") == DRAFT_FORMAT
+
+
+def draft_key(req: DraftRequest) -> str:
+    digest = hashlib.sha256(_json(req.model_dump(exclude={"requested_by"})).encode()).hexdigest()
+    return f"build-pack:draft:{req.pack_id}:{req.revision}:{req.stage}:{digest[:16]}"
+
+
+def draft_input(req: DraftRequest) -> dict[str, Any]:
+    """The job input for drafting one stage of a pack revision."""
+    files = list(STAGES[req.stage])
+    own = f"{req.pack_id} revision {req.revision}"
+    redraft = (" 'previous' is your earlier draft of these files and 'findings' the review of it: "
+               "address every finding, and say how in 'summary'." if req.findings else "")
+    focus = "".join(f" Pay particular attention to: {f}." for f in req.focus)
+    return {
+        "format": DRAFT_FORMAT, "pack_id": req.pack_id, "revision": req.revision,
+        "stage": req.stage, "title": req.title, "hazard": req.hazard,
+        "requested_by": req.requested_by, "files_allowed": files,
+        "maintainer_focus": {"focus": f"pack draft {own}: {req.stage}", "note": "", "pick": False},
+        "instructions": (
+            f"Draft the '{req.stage}' stage of {own}, '{req.title}': an Applied Commons "
+            "engineering pack (development instruction Rev 2), the documents from which a "
+            "suitably skilled builder makes, installs, commissions, operates and maintains this "
+            "design without further design work. Write only these files: " + ", ".join(files)
+            + ". 'template' holds the same files from a released Applied Commons pack for a "
+            "different design: follow their structure, headings, tables, CSV columns and level "
+            "of detail, not their content. 'brief' holds what Applied Commons knows about this "
+            "design (its record, the technology it realises, research findings, the safety "
+            "review, earlier draft sections and the sources); read the primary documents it "
+            "names with web search and page extraction. 'earlier' holds this revision's files "
+            "from stages already accepted: stay consistent with them (names, parameters, "
+            "numbers) and do not rewrite them. " + _STAGE_TASKS[req.stage] + " Rules: state "
+            f"'{own}' near the top of every Markdown file; give every number its source, the "
+            "calculation in this pack it comes from, or mark it an assumption to check; never "
+            "invent sources, measurements, prices, test results or approvals (a test not done "
+            "is not done); copy only what a source's licence allows, and mark non-commercial "
+            "material; name the competent person a safety-critical step needs. A file you "
+            "cannot write properly from the sources, leave out and say why in 'gaps'."
+            + redraft + focus + " Write each file to disk first, then build the result object "
+            "with a short script (json.dump), so the file text is escaped correctly."),
+        "output_format": (
+            '{"summary": "<what you drafted, what you could not, and how each finding was '
+            'addressed>", "files": {"<path>": "<the full file text>"}, "gaps": ["<file or '
+            'topic: what is missing and why>"], "evidence": [{"source_uri": "<url>", "title": '
+            '"", "source_type": ""}]}'),
+        "brief": req.brief, "template": req.template, "earlier": req.earlier,
+        "previous": req.previous, "findings": req.findings,
+    }
+
+
+class DraftResult(BaseModel):
+    summary: str = Field(min_length=10, max_length=4000)
+    files: dict[str, str]
+    gaps: list[str] = Field(default_factory=list)
+
+    @field_validator("gaps", mode="before")
+    @classmethod
+    def _gaps(cls, value):
+        return _texts(value, 40, 800)
+
+
+def validate_draft(payload: dict, output: dict) -> dict[str, Any]:
+    """A draft's files, checked against its stage and cleaned (line ends, sizes,
+    parseable JSON and CSV); the job output stores what this returns."""
+    result = DraftResult(**output)
+    allowed = STAGES.get(payload.get("stage"), ())
+    files = {}
+    for path, text in sorted(result.files.items()):
+        _check_path(path)
+        if path not in allowed:
+            raise ValueError(f"{path} is not a file of the {payload.get('stage')!r} stage "
+                             f"(allowed: {', '.join(allowed)})")
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+        if not text.strip():
+            raise ValueError(f"{path} is empty")
+        if len(text) > MAX_DRAFT_FILE_CHARS:
+            raise ValueError(f"{path} holds {len(text)} characters; the limit is {MAX_DRAFT_FILE_CHARS}")
+        if path.endswith(".json"):
+            try:
+                json.loads(text)
+            except ValueError as exc:
+                raise ValueError(f"{path} is not JSON: {exc}") from exc
+        if path.endswith(".csv"):
+            rows = list(csv.reader(io.StringIO(text)))
+            if not rows or len(rows[0]) < 2:
+                raise ValueError(f"{path} has no header row")
+            if path == "commissioning/test-record.csv" and ",".join(rows[0]) != TEST_RECORD_HEADER:
+                raise ValueError(f"{path} columns must be {TEST_RECORD_HEADER}")
+        files[path] = text if text.endswith("\n") else text + "\n"
+    if not files:
+        raise ValueError("files must not be empty")
+    total = sum(len(v) for v in files.values())
+    if total > MAX_DRAFT_OUTPUT_CHARS:
+        raise ValueError(f"files hold {total} characters; the limit is {MAX_DRAFT_OUTPUT_CHARS}")
+    missing = [p for p in allowed if p not in files]
+    return {**output, "summary": result.summary, "files": files, "gaps": result.gaps,
+            "missing": missing}

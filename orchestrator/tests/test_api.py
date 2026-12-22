@@ -3575,6 +3575,99 @@ def test_a_pack_review_needs_a_valid_request_and_recommendation(client):
     assert client.get("/packs/reviews").json() == []
 
 
+def draft_request(**overrides):
+    req = {"project_id": None, "pack_id": "AC-BP-HP", "revision": "A", "stage": "basis",
+           "title": "Afridev hand pump", "requested_by": "maintainer (test)",
+           "brief": {"design": {"code": "afridev-hand-pump"}},
+           "template": {"design-basis.md": "# AC-BP-PB revision B\n\n## Requirements\n"}}
+    req.update(overrides)
+    return req
+
+
+def draft_out(**files):
+    return {"summary": "Drafted the design basis from the RWSN specification.",
+            "files": files, "gaps": ["sources/sources.md: not written"]}
+
+
+def test_a_pack_draft_is_a_focused_build_pack_job_that_stores_its_files(client, monkeypatch):
+    monkeypatch.setenv("PAUSED_JOB_TYPES", "build-pack")
+    pid = project(client, status="completed", code="PUMP-1")
+    r = client.post("/packs/drafts/requests", json=draft_request(project_id=pid))
+    assert r.status_code == 200, r.text
+    assert r.json()["queued"] is True
+    again = client.post("/packs/drafts/requests", json=draft_request(project_id=pid)).json()
+    assert again["queued"] is False and again["job"]["id"] == r.json()["job"]["id"]
+    redraft = client.post("/packs/drafts/requests", json=draft_request(
+        project_id=pid, findings=["State the rising main material."],
+        previous={"design-basis.md": "x"})).json()
+    assert redraft["queued"] is True
+
+    job, done = run_job(client, "build-pack", draft_out(**{
+        "design-basis.md": "# AC-BP-HP revision A\r\n\r\n## Requirements\r\n",
+        "design/parameters.json": '{"cylinder_bore": {"value": 50, "unit": "mm", "source": "s"}}'}))
+    assert done.status_code == 200, done.text
+    assert job["input"]["format"] == "ac-pack-draft/1"
+    assert "Write only these files: design-basis.md, design/parameters.json" in job["input"]["instructions"]
+    assert "'previous'" not in job["input"]["instructions"]
+    out = sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0]
+    assert out["files"]["design-basis.md"] == "# AC-BP-HP revision A\n\n## Requirements\n"
+    assert out["files"]["design/parameters.json"].endswith("}\n")
+    assert out["missing"] == ["sources/sources.md", "ATTRIBUTION.md"]
+    assert sql("SELECT count(*) FROM build_packs WHERE job_id = %s", job["id"])[0][0] == 0
+    second, _ = run_job(client, "build-pack", draft_out(**{"design-basis.md": "# AC-BP-HP revision A\n"}))
+    assert "address every finding" in second["input"]["instructions"]
+    assert second["input"]["findings"] == ["State the rising main material."]
+
+
+def test_a_pack_draft_writes_only_its_stage_files(client):
+    import packs
+    pid = project(client, status="completed", code="PUMP-2")
+    post = lambda **kw: client.post("/packs/drafts/requests", json=draft_request(project_id=pid, **kw))
+    assert post(stage="drawings").status_code == 422
+    assert post(template={}).status_code == 422
+    assert post(template={"../design-basis.md": "x"}).status_code == 422
+    assert post(revision="AB").status_code == 422
+    assert post(brief={"research": "y" * 150_001}).status_code == 422
+    assert client.post("/packs/drafts/requests", json=draft_request(project_id=999999)).status_code == 404
+    assert client.post("/packs/drafts/requests", json=draft_request(project_id=pid),
+                       headers={"X-AC-Maintainer": ""}).status_code == 403
+    for stage, bad in (("basis", draft_out(**{"materials/bom.csv": "line,item\n"})),
+                       ("basis", draft_out(**{"design/parameters.json": "{not json"})),
+                       ("basis", draft_out(**{"../design-basis.md": "x"})),
+                       ("basis", draft_out(**{"design-basis.md": "  \n"})),
+                       ("basis", draft_out()),
+                       ("build", draft_out(**{"commissioning/test-record.csv": "test,result\nT1,\n"})),
+                       ("materials", draft_out(**{"materials/bom.csv": "just one column\n"}))):
+        with pytest.raises(ValueError):
+            packs.validate_draft({"stage": stage}, bad)
+    assert post().status_code == 200
+    job, r = run_job(client, "build-pack", draft_out(**{"materials/bom.csv": "line,item\n"}))
+    assert r.status_code == 422
+    assert "not a file of the 'basis' stage" in r.text
+    assert sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0] is None
+
+
+def test_pack_drafts_do_not_complete_a_project(client):
+    pid = project(client, code="PUMP-3")
+    for stage in ("basis", "calculations", "materials", "build"):
+        sql("INSERT INTO jobs (project_id, job_type, status, input) "
+            "VALUES (%s, 'build-pack', 'completed', %s::jsonb)",
+            pid, json.dumps({"format": "ac-pack-draft/1", "stage": stage}))
+    discover(client)
+    assert sql("SELECT status FROM projects WHERE id = %s", pid)[0][0] == "active"
+
+
+def test_the_draft_scripts_know_the_stages(client):
+    import importlib.util
+    import packs
+    spec = importlib.util.spec_from_file_location("draft_job", ROOT / "ops" / "packs" / "draft_job.py")
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    assert script.STAGES == packs.STAGES
+    assert set(script.EARLIER) == set(script.OLD_SECTIONS) == set(script.BRIEF) == set(packs.STAGES)
+    assert script.LIMIT == packs.MAX_DRAFT_INPUT_CHARS
+
+
 # ---------------------------------------------------------------------------
 # Research builds on earlier research (maintainer decision 2026-12-12)
 # ---------------------------------------------------------------------------

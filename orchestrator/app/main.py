@@ -1923,11 +1923,12 @@ def _complete_builds(cur) -> list:
                count(*) FILTER (WHERE j.status = 'failed') AS failed
         FROM projects p
         JOIN jobs j ON j.project_id = p.id AND j.job_type = %s
+                    AND COALESCE(j.input->>'format', '') <> %s
         WHERE p.status = 'active'
         GROUP BY p.id
         HAVING count(*) FILTER (WHERE j.status IN ('completed', 'failed')) = %s
         """,
-        (research.BUILD_PACK, len(sections)),
+        (research.BUILD_PACK, packs.DRAFT_FORMAT, len(sections)),
     )
     done = []
     for row in cur.fetchall():
@@ -4292,6 +4293,30 @@ def request_pack_review(item: packs.ReviewRequest):
     return {"queued": True, "job": job}
 
 
+@app.post("/packs/drafts/requests", dependencies=MAINTAINER)
+def request_pack_draft(item: packs.DraftRequest):
+    """Queue one stage of drafting a pack revision in the Rev 2 format: a
+    build-pack job carrying the stage's files from a released pack as the
+    template, what AC knows about the design, and the revision's accepted
+    earlier stages. The same request is queued once; a redraft carries the
+    review findings and the previous draft, so it is a new request."""
+    key = packs.draft_key(item)
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT 1 FROM projects WHERE id = %s", (item.project_id,))
+            if cur.fetchone() is None:
+                raise HTTPException(status_code=404, detail="no such project")
+            job = _enqueue(cur, unit_key=key, job_type=research.BUILD_PACK,
+                           priority=packs.DRAFT_PRIORITY, payload=packs.draft_input(item),
+                           project_id=item.project_id)
+            if job is None:
+                cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
+                            "WHERE unit_key = %s", (key,))
+                return {"queued": False, "job": cur.fetchone()}
+        conn.commit()
+    return {"queued": True, "job": job}
+
+
 @app.get("/packs/reviews")
 def pack_reviews(pack_id: str | None = None, revision: str | None = None, limit: int = 50):
     """Independent reviews of engineering pack revisions, newest first."""
@@ -4931,8 +4956,12 @@ def complete_job(job_id: int, item: JobComplete):
                  if job_type == research.NEED_BRIEF else None)
         review = (research.ReviewResult(**item.output).review
                   if job_type == research.REVIEW else None)
+        # A build-pack job in the Rev 2 format drafts one stage's files; the
+        # old section-per-project build pack stores into build_packs.
+        drafting = job_type == research.BUILD_PACK and packs.is_draft(row["input"])
         build = (research.validate_build(section, item.output)
-                 if job_type == research.BUILD_PACK else None)
+                 if job_type == research.BUILD_PACK and not drafting else None)
+        draft = packs.validate_draft(row["input"], item.output) if drafting else None
         stage2 = (modular.validate(job_type, item.output)
                   if job_type in modular.JOB_TYPES else None)
         relations = (research.RelationsResult(**item.output)
@@ -4981,7 +5010,7 @@ def complete_job(job_id: int, item: JobComplete):
                 RETURNING *;
                 """,
                 (
-                    Jsonb(item.output),
+                    Jsonb(draft if draft is not None else item.output),
                     job_id,
                     item.worker,
                 ),
