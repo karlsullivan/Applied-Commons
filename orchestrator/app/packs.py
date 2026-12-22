@@ -59,6 +59,10 @@ class ReviewRequest(BaseModel):
     files: dict[str, str]
     check_report: str = Field(default="", max_length=20_000)
     focus: list[str] = Field(default_factory=list, max_length=20)
+    #: An earlier review of this pack revision (pack_reviews.id) that this
+    #: request supplements: only the points in ``focus`` are reviewed, with
+    #: what follows from them (follow-up audit 2026-12-22).
+    supplement_of: int | None = None
 
     @field_validator("files")
     @classmethod
@@ -133,7 +137,13 @@ class PackReviewResult(BaseModel):
 
 
 def unit_key(req: ReviewRequest) -> str:
-    return f"{REVIEW}:{req.pack_id}:{req.revision}:{req.manifest_sha256[:16]}"
+    """One review of a manifest; a supplement of an earlier review is its own
+    unit, once for each set of points it is asked to check."""
+    key = f"{REVIEW}:{req.pack_id}:{req.revision}:{req.manifest_sha256[:16]}"
+    if req.supplement_of is not None:
+        points = hashlib.sha256("\n".join(req.focus).encode()).hexdigest()[:8]
+        key += f":supplement:{req.supplement_of}:{points}"
+    return key
 
 
 def files_digest(files: dict[str, str]) -> str:
@@ -143,15 +153,33 @@ def files_digest(files: dict[str, str]) -> str:
     return h.hexdigest()
 
 
-def review_input(req: ReviewRequest) -> dict[str, Any]:
-    """The job input for an independent review of one pack revision."""
+def review_input(req: ReviewRequest, earlier: dict | None = None) -> dict[str, Any]:
+    """The job input for an independent review of one pack revision; with
+    ``earlier`` (a stored review of it), for a supplemental review of the
+    points the request names."""
     focus = "".join(f" Pay particular attention to: {f}." for f in req.focus)
+    supplement = {} if earlier is None else {
+        "supplement_of": earlier["id"],
+        "earlier_review": {k: earlier[k] for k in ("id", "recommendation", "summary", "findings",
+                                                   "unchecked")}}
+    lead = "" if earlier is None else (
+        f"This is a supplemental review. Review {earlier['id']} of this pack revision is in "
+        "'earlier_review'. Check only the points named under 'Pay particular attention to' and "
+        "what follows from them: whether each earlier finding they concern is closed, and "
+        "whether the change has consequences elsewhere in the pack. Do not repeat the rest of "
+        "the review; your recommendation is about those points. ")
+    out = _review_input(req, focus, lead)
+    out.update(supplement)
+    return out
+
+
+def _review_input(req: ReviewRequest, focus: str, lead: str) -> dict[str, Any]:
     return {
         "pack_id": req.pack_id, "revision": req.revision, "title": req.title,
         "manifest_sha256": req.manifest_sha256, "commit": req.commit, "location": req.location,
         "requested_by": req.requested_by, "hazard": req.hazard,
         "files_sha256": files_digest(req.files),
-        "instructions": (
+        "instructions": lead + (
             "Independently review this engineering pack revision before the maintainer "
             "decides on it (Applied Commons development instruction Rev 2, section 8). It "
             "was drafted by another run (requested_by names who asked): you are its "
@@ -280,6 +308,9 @@ _STAGE_TASKS = {
         "and one row saying so). Leave the BOM's price columns blank: the next stage fills them."),
     "costs": (
         "materials/prices.csv: a dated price for each line of materials/bom.csv (in 'earlier'), "
+        "with a 'match' column for each (specified: the product priced meets the line's "
+        "specification; substitute: it does not, and the price is indicative; unconfirmed: its "
+        "grade or treatment is still to be confirmed), "
         "from a seller of that part wherever it is sold, with the seller, its source URL, the "
         "region and whether tax is included, in EUR as the template's columns (converted at a "
         "stated rate and date where the seller prices in another currency); a price you cannot "

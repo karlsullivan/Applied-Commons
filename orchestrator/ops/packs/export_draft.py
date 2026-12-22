@@ -138,6 +138,16 @@ def cost(folder: str) -> tuple[dict, list]:
     dates = sorted(r["price_date"] for r in rows if (r.get("price_date") or "").strip())
     out = {"complete": not unknown, "currency": "EUR", "known_total_eur": round(known, 2),
            "unknown_items": unknown}
+    # A price for something other than the part specified is said apart (prices.csv 'match').
+    prices = os.path.join(folder, "materials/prices.csv")
+    if os.path.exists(prices):
+        with open(prices, encoding="utf-8") as fh:
+            match = {(r.get("item") or "").strip(): (r.get("match") or "").strip().lower()
+                     for r in csv.DictReader(fh)}
+        for word in ("substitute", "unconfirmed"):
+            items = [i for i, m in match.items() if m == word and i not in unknown]
+            if items:
+                out[f"{word}_items"] = items
     if dates:
         out.update(price_from=dates[0], price_date=dates[-1])
     return out, ([f"prices unknown for: {', '.join(unknown)}"] if unknown else [])

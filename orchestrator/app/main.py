@@ -4354,8 +4354,22 @@ def request_pack_review(item: packs.ReviewRequest):
     key = packs.unit_key(item)
     with db() as conn:
         with conn.cursor() as cur:
+            earlier = None
+            if item.supplement_of is not None:
+                # A supplemental review names the earlier review and the points to check;
+                # it does not go over the whole pack again (follow-up audit 2026-12-22).
+                if not item.focus:
+                    raise HTTPException(status_code=422,
+                                        detail="a supplemental review names what to check in focus")
+                cur.execute("SELECT id, recommendation, summary, findings, unchecked FROM pack_reviews "
+                            "WHERE id = %s AND pack_id = %s AND revision = %s",
+                            (item.supplement_of, item.pack_id, item.revision))
+                earlier = cur.fetchone()
+                if earlier is None:
+                    raise HTTPException(status_code=404, detail="no such review of this pack revision")
             job = _enqueue(cur, unit_key=key, job_type=packs.REVIEW,
-                           priority=packs.REVIEW_PRIORITY, payload=packs.review_input(item))
+                           priority=packs.REVIEW_PRIORITY,
+                           payload=packs.review_input(item, earlier))
             if job is None:
                 cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
                             "WHERE unit_key = %s", (key,))

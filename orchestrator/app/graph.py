@@ -156,6 +156,48 @@ VALIDATION = {
 #: Assessment attributes holding a bootstrap or maturity range.
 RANGES = {"bootstrap_level": ("B", 7), "evidence_maturity": ("E", 5)}
 
+#: The risk matrix (maintainer 2026-12-22). A capability or technology is
+#: rated on two scales and the product gives its class. The question is the
+#: same at each level and is asked of the record as it stands: if what this
+#: record says is wrong, or is done as it says by a competent person, what is
+#: the worst credible harm, and how likely is it. A capability is a scope and
+#: is rated on the hazards of its kind of work; a technology on its own
+#: hazards and operating conditions; a design carries its own risk
+#: assessment in its pack; an installation is assessed where it stands.
+#: A rating is an assessment (attributes risk.severity and risk.likelihood)
+#: and the record's rating is the maintainer's latest. High is the class that
+#: needs an independent review before approval: the safety_critical flag.
+RISK_SEVERITY = {
+    1: "Minor: first aid or brief discomfort, no lasting harm",
+    2: "Moderate: injury or illness that needs treatment, with full recovery",
+    3: "Serious: permanent injury, serious illness, or harm to several people",
+    4: "Critical: death or life-threatening harm",
+}
+RISK_LIKELIHOOD = {
+    1: "Remote: needs several failures at once or gross misuse; the work is done to codes by "
+       "qualified people, or with bought certified equipment",
+    2: "Unlikely: one lapse or failure could lead to it, with a warning or a barrier in between",
+    3: "Possible: one ordinary lapse or failure leads to it; people act directly on what the "
+       "record says, or build it themselves without an outside check",
+    4: "Likely: expected at some point in normal use unless specific controls are kept working",
+}
+RISK_ATTRIBUTES = {"risk.severity": "S", "risk.likelihood": "L"}
+RISK_CLASSES = {"low": "ordinary record", "medium": "reviewed once, its hazards recorded",
+                "high": "safety-critical: independently reviewed before approval"}
+
+
+def risk_level(value: Any, prefix: str) -> int | None:
+    """1-4 from 'S3', 'L2' or 3; None when it is not a level of the scale."""
+    m = re.fullmatch(rf"\s*{prefix}?\s*([1-4])\s*", str(value), re.I)
+    return int(m.group(1)) if m else None
+
+
+def risk_class(severity: int, likelihood: int) -> str:
+    """Low (product 1-3), medium (4-6) or high (8-16)."""
+    product = severity * likelihood
+    return "low" if product <= 3 else "medium" if product <= 6 else "high"
+
+
 CODE = r"^[a-z0-9][a-z0-9-]{1,79}$"
 NODES = {"needs": "need", "capabilities": "capability", "implementations": "implementation"}
 EDGES = ("links", "dependencies", "relations", "secondary")
@@ -1487,6 +1529,9 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             up.skip(f"{what}: a rejected or retired record")
             continue
         value = _range_value(a.attribute, a.value)
+        if a.attribute in RISK_ATTRIBUTES:
+            level = risk_level(a.value, RISK_ATTRIBUTES[a.attribute])
+            value = None if level is None else f"{RISK_ATTRIBUTES[a.attribute]}{level}"
         if value is None:
             up.skip(f"{what}: unreadable value {a.value!r}")
             continue
@@ -1736,6 +1781,33 @@ def _decision(row: dict) -> dict[str, Any]:
                                     "independent_check")}
 
 
+def _risks(cur) -> dict[tuple[str, int], dict[str, Any]]:
+    """Each record's risk rating: the maintainer's latest severity and
+    likelihood (a reviewer's or a worker's rating is an assessment like any
+    other and does not set it), with the class the matrix gives."""
+    cur.execute(
+        "SELECT DISTINCT ON (a.subject_type, a.subject_id, a.attribute) a.subject_type, "
+        "a.subject_id, a.attribute, a.value, a.basis, a.assessor, a.created_at "
+        "FROM graph_assessments a JOIN graph_updates u ON u.id = a.update_id "
+        "WHERE a.attribute = ANY(%s) AND u.origin = 'maintainer' "
+        "ORDER BY a.subject_type, a.subject_id, a.attribute, a.id DESC", (list(RISK_ATTRIBUTES),))
+    found: dict[tuple[str, int], dict[str, Any]] = {}
+    for r in cur.fetchall():
+        level = risk_level(r["value"], RISK_ATTRIBUTES[r["attribute"]])
+        if level is not None:
+            found.setdefault((r["subject_type"], r["subject_id"]), {})[r["attribute"]] = (level, r)
+    out = {}
+    for key, parts in found.items():
+        if len(parts) < 2:
+            continue
+        (severity, s), (likelihood, l) = parts["risk.severity"], parts["risk.likelihood"]
+        out[key] = {"severity": severity, "likelihood": likelihood,
+                    "class": risk_class(severity, likelihood),
+                    "basis": " ".join(x for x in dict.fromkeys((s["basis"], l["basis"])) if x),
+                    "assessed_by": l["assessor"], "assessed_at": max(s["created_at"], l["created_at"])}
+    return out
+
+
 def _capability(row: dict) -> dict[str, Any]:
     out = {k: row[k] for k in ("id", "code", "name", "status", "description", "purpose",
                                "requires", "produces", "external_dependencies",
@@ -1967,6 +2039,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                 "WHERE r.status = 'active' AND r.technology_id = ANY(%s) AND r.related_id = ANY(%s) "
                 "ORDER BY a.code, r.kind, b.code", (impl_ids, impl_ids))
     relations = cur.fetchall()
+    risks = _risks(cur)
     # Capabilities a technology provides beside the one it is filed under; one
     # that became its own capability since is not repeated.
     cur.execute("SELECT t.id, a.code AS technology, c.code AS capability, t.note, t.state, "
@@ -1988,6 +2061,10 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
         "graph_revision": seq["last_value"] if seq["is_called"] else 0,
         "includes": list(wanted),
         "scales": {"bootstrap": {f"B{k}": v for k, v in BOOTSTRAP.items()},
+                   "risk": {"severity": {f"S{k}": v for k, v in RISK_SEVERITY.items()},
+                            "likelihood": {f"L{k}": v for k, v in RISK_LIKELIHOOD.items()},
+                            "classes": RISK_CLASSES,
+                            "rule": "severity times likelihood: 1-3 low, 4-6 medium, 8-16 high"},
                    "value_states": list(VALUE_STATES), "acceptance_states": list(acceptance.STATES),
                    "approvals": list(acceptance.APPROVALS), "dependency_phases": list(DEPENDENCY_PHASES[1:]),
                    "evidence_maturity": {f"E{k}": v for k, v in MATURITY.items()},
@@ -2004,7 +2081,8 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                    "acceptance": ({lv: acceptance.level_state((n["map"].get("thresholds") or {}).get(lv))
                                    for lv in MAP_LEVELS} if n.get("map") else {})}
                   for n in needs],
-        "capabilities": [_capability(c) for c in caps],
+        "capabilities": [{**_capability(c), "risk": risks.get(("capability", c["id"]))}
+                         for c in caps],
         "pending": pending,
         "retired": retired,
         "problems": problems,
@@ -2017,6 +2095,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
         # A technology's capability is its primary one; a design is applied
         # to its own capability and owned by its technology's.
         "implementations": [{**_implementation(i, supported),
+                             "risk": risks.get(("implementation", i["id"])),
                              "capability": cap_code[i["capability_id"]],
                              "primary_capability": (i["technology_capability"]
                                                     if i["kind"] in REALISING
@@ -2231,7 +2310,9 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
             "cite it. A claim that simply holds needs no finding: the summary says the "
             "rest hold. Each finding gives attribute (what the claim is about, e.g. "
             "evidence_maturity, threshold, hazard, description), the claim and the "
-            "verdict. " + maturity + subject + "List hazards and failure modes the "
+            "verdict. " + maturity + subject + "Where the claims hold a risk rating "
+            "(risk.severity S1-S4, risk.likelihood L1-L4) that you would put higher, give "
+            "a finding with that attribute, your value and the reason. List hazards and failure modes the "
             "record misses, each as a plain statement for the record with its source in "
             "brackets (no URLs, no notes about the record or the review). "
             "recommendation: approve (the material claims hold; missing hazards do not "

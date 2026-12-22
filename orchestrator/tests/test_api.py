@@ -3619,6 +3619,33 @@ def test_a_pack_review_is_queued_once_per_manifest_and_stored(client):
     assert stored[0]["reviewer"].startswith("ac-research worker (pack-review job")
 
 
+def test_a_supplemental_pack_review_checks_named_points_of_an_earlier_one(client):
+    """Follow-up audit 2026-12-22: the same manifest is reviewed once, and a
+    correction to it is checked by a supplement that names the earlier review
+    and the points, not by the whole review again."""
+    client.post("/packs/reviews/requests", json=pack_request())
+    run_job(client, "pack-review", pack_review_out("revise", {
+        "area": "Calculations", "severity": "major", "file": "engineering/calculations/calc.py",
+        "location": "TIP-WIDTH", "issue": "Ballast case ignores the edge load.", "suggestion": "Include it."}))
+    [first] = client.get("/packs/reviews", params={"pack_id": "AC-BP-WB"}).json()
+    supplement = pack_request(supplement_of=first["id"], focus=["TIP-WIDTH now includes the edge load"])
+    r = client.post("/packs/reviews/requests", json=supplement)
+    assert r.status_code == 200 and r.json()["queued"] is True, r.text
+    assert client.post("/packs/reviews/requests", json=supplement).json()["queued"] is False
+    [(payload,)] = sql("SELECT input FROM jobs WHERE id = %s", r.json()["job"]["id"])
+    assert payload["instructions"].startswith("This is a supplemental review. Review ")
+    assert "TIP-WIDTH now includes the edge load" in payload["instructions"]
+    assert payload["supplement_of"] == first["id"]
+    assert payload["earlier_review"]["recommendation"] == "revise"
+    assert payload["earlier_review"]["findings"][0]["location"] == "TIP-WIDTH"
+    other = pack_request(supplement_of=first["id"], focus=["the cut list"])
+    assert client.post("/packs/reviews/requests", json=other).json()["queued"] is True
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(supplement_of=first["id"], focus=[])).status_code == 422
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(supplement_of=999, focus=["x"])).status_code == 404
+
+
 def test_a_pack_review_needs_a_valid_request_and_recommendation(client):
     assert client.post("/packs/reviews/requests",
                        json=pack_request(pack_id="workbench")).status_code == 422
@@ -5477,6 +5504,47 @@ def test_a_revise_that_finds_a_claim_wrong_is_not_approved_by_the_rule(client, m
     sql("UPDATE graph_reviews SET findings = %s::jsonb WHERE id = %s", json.dumps(wrong[:2] + wrong[3:]),
         review)
     assert discover(client)["technology_reviews"]["approved"] == ["hand-pump-afridev"]
+
+
+def test_the_risk_matrix_rates_a_record_from_the_maintainers_assessments(client):
+    """Risk matrix (maintainer 2026-12-22): severity and likelihood are
+    assessments; the record's rating is the maintainer's latest, and the
+    class is their product. A worker's rating is kept and sets nothing."""
+    import graph
+
+    assert [graph.risk_class(s, l) for s, l in ((1, 3), (4, 1), (3, 2), (2, 4), (4, 2), (3, 3))] == [
+        "low", "medium", "medium", "high", "high", "high"]
+    assert graph.risk_level("S3", "S") == 3 and graph.risk_level(" l2 ", "L") == 2
+    assert graph.risk_level("S5", "S") is None and graph.risk_level("high", "S") is None
+    seed_gap()
+
+    def rate(who, subject_type, subject, severity, likelihood, basis=""):
+        return post_graph(client, {**who, "assessments": [
+            {"subject_type": subject_type, "subject": subject, "attribute": "risk.severity",
+             "value": severity, "basis": basis},
+            {"subject_type": subject_type, "subject": subject, "attribute": "risk.likelihood",
+             "value": likelihood, "basis": basis}]})
+
+    r = rate(MAINTAINER, "capability", "pumping", "S4", "L1", "pathogens if the supply is unsafe")
+    assert r["counts"]["assessments_created"] == 2 and r["skipped"] == []
+    rate(MAINTAINER, "implementation", "hand-pump-afridev", 2, "L2")
+    rate(AGENT, "implementation", "hand-pump-afridev", "S4", "L4")      # kept, sets nothing
+    r = rate(MAINTAINER, "capability", "precision-turning", "severe", "L2")
+    assert "unreadable value" in " | ".join(r["skipped"])                 # and one half is no rating
+    g = client.get("/graph/export?candidates=true").json()
+    risk = {c["code"]: c["risk"] for c in g["capabilities"]}
+    assert risk["pumping"]["severity"] == 4 and risk["pumping"]["likelihood"] == 1
+    assert risk["pumping"]["class"] == "medium" and risk["pumping"]["basis"] == (
+        "pathogens if the supply is unsafe")
+    assert risk["precision-turning"] is None
+    pump = next(i for i in g["implementations"] if i["code"] == "hand-pump-afridev")
+    assert (pump["risk"]["severity"], pump["risk"]["likelihood"], pump["risk"]["class"]) == (2, 2, "medium")
+    assert set(g["scales"]["risk"]["severity"]) == {"S1", "S2", "S3", "S4"}
+    # A later rating by the maintainer replaces the earlier one.
+    rate(MAINTAINER, "capability", "pumping", "S4", "L3")
+    g = client.get("/graph/export?candidates=true").json()
+    assert next(c for c in g["capabilities"] if c["code"] == "pumping")["risk"]["class"] == "high"
+    assert sql("SELECT count(*) FROM graph_assessments WHERE attribute LIKE 'risk.%%'")[0][0] == 8
 
 
 def test_a_reviewer_is_told_what_the_record_is(client):
