@@ -1,0 +1,184 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-TC",
+  "revision": "A",
+  "title": "Wall-hung tool cabinet",
+  "parameters_sha256_12": "5c11c8469dec",
+  "graph": {
+    "design": "ac-bp-tc",
+    "capabilities": [
+      "mat-collection-storage"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no CAD model yet: AC workers do not draw",
+      "no assembly views or drawings yet: AC workers do not draw",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2372): design-basis.md / Cost constraints: no budget or price source was available in the brief, so the row is stated as 'not applicable: no cost source' rather than given a figure.",
+      "basis (job 2372): design-basis.md / stated load: the 20 kg doors-open contents load is an assumption to check; no tool-weight source exists in the brief, so the builder must weigh actual contents before service.",
+      "basis (job 2372): design-basis.md / duty cycle: no duty-cycle source is available; stated as a use limit (occasional access, not a platform) rather than a quantified cycle life.",
+      "basis (job 2372): design/parameters.json / lock hardware: a cabinet lock is specified by type and function only; no manufacturer or model is sourced.",
+      "basis (job 2372): general: the design is concept-stage (E0) and has not been physically tested; no test report or certification is claimed anywhere in the pack."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2372,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-22T14:44:12.381569+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no CAD model yet: AC workers do not draw"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "0bae570ee34390a067f578fbed3e16efd695dab4c74b44aa6d3f56b3144555bb",
+      "bytes": 2206
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "f849684635747668dd49d96022eeefdc7d956570370a4e3111b6131811cbb757",
+      "bytes": 297
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "805336af2aecb90fd60acfbd7083df5dba6b025ad90239ede047bbd734f8315c",
+      "bytes": 445
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "730ed03de8087cdac4e15203fbf714ec41caae1ba97ae7ef7986a5e292a1a9ed",
+      "bytes": 12061
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "5c11c8469dec7ca53cb037f4f67ec5c8c06d5bbbdc7d059f0374bf1e0d25e781",
+      "bytes": 5751
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "59583ea026e4f22a39549890c012a990bd2c99bac4c913be36d4ef5817f36519",
+      "bytes": 557
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "8fee9027a361639641867348d007c20900f877bf62d5681fdf78d6cca0ded25d",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "3bd87b1da3a2508913c4017ef7603e07bc6ee9c5c8af068efcf678866c4c1920",
+      "bytes": 5467
+    }
+  ]
+}
