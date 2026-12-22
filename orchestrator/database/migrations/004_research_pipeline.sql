@@ -33,7 +33,8 @@ SELECT * FROM (VALUES
     (5, 'Creativity and discovery', 'Creative expression, scientific enquiry, exploration and developing personal potential.'),
     (5, 'Meaning and purposeful contribution', 'Personal growth, purposeful activity and contributing to something people value.')
 ) AS v(layer, name, scope)
-WHERE NOT EXISTS (SELECT 1 FROM need_categories WHERE name = 'Healthy living environment')
+WHERE NOT EXISTS (SELECT 1 FROM need_categories
+                  WHERE name IN ('Healthy living environment', 'Environmental integrity'))
 ON CONFLICT (name) DO NOTHING;
 
 ALTER TABLE projects

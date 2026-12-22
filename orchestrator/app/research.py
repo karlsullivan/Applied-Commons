@@ -96,12 +96,12 @@ FORMER_PRIMARY = "primary category before the taxonomy migration of 2026-12-14"
 #: essential services) a cross-cutting requirement, not a need.
 CATEGORY_RENAMES = {
     "Reproductive and early-life needs": "Physical and mental health",
-    "Mobility and independent living": "Mobility and independence",
+    "Mobility and independent living": "Mobility and accessibility",
     "Continuity of essential services": None,
-    "Environmental stability and resource security": "Healthy living environment",
-    "Communication and relationships": "Relationships and communication",
-    "Learning, competence and achievement": "Learning and competence",
-    "Autonomy and productive capability": "Autonomy and self-determination",
+    "Environmental stability and resource security": "Environmental integrity",
+    "Communication and relationships": "Communication and social connection",
+    "Learning, competence and achievement": "Learning, knowledge and creativity",
+    "Autonomy and productive capability": "Productive autonomy",
     "Fabrication and tools": "Manufacturing and fabrication",
     "Materials and circularity": "Materials and resource processing",
     "Communications and information": "Information, computing and communications",
@@ -109,9 +109,21 @@ CATEGORY_RENAMES = {
     "Instrumentation and control": "Measurement, instrumentation and control",
     "Mapping and geospatial": None,
     "Cold chain and storage": None,
-    "Environment and climate": "Healthy living environment",
-    "Skills and know-how": "Learning and competence",
-    "Finance and payments": "Economic and livelihood security",
+    "Environment and climate": "Environmental integrity",
+    "Skills and know-how": "Learning, knowledge and creativity",
+    "Finance and payments": None,
+    # Needs consolidation 2026-12-22 (migration 037): the 18 needs became 13.
+    "Shelter and thermal comfort": "Shelter, comfort and rest",
+    "Sleep and rest": "Shelter, comfort and rest",
+    "Mobility and independence": "Mobility and accessibility",
+    "Healthy living environment": "Environmental integrity",
+    "Relationships and communication": "Communication and social connection",
+    "Community and participation": "Communication and social connection",
+    "Autonomy and self-determination": "Productive autonomy",
+    "Learning and competence": "Learning, knowledge and creativity",
+    "Creativity and discovery": "Learning, knowledge and creativity",
+    "Economic and livelihood security": None,
+    "Meaning and purposeful contribution": None,
 }
 
 

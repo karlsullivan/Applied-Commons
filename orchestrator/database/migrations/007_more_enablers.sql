@@ -14,5 +14,6 @@ SELECT * FROM (VALUES
     (NULL::smallint, 'Finance and payments', 'Ways to pay for, finance and sustain what essential needs depend on: mobile money, savings groups, pay-as-you-go models, cooperative accounting tools.', 'enabler'),
     (NULL::smallint, 'Materials and circularity', 'Materials that essential needs depend on: local and low-cost building and manufacturing materials, recycling and reuse, low-embodied-carbon inputs.', 'enabler')
 ) AS v(layer, name, scope, track)
-WHERE NOT EXISTS (SELECT 1 FROM need_categories WHERE name = 'Healthy living environment')
+WHERE NOT EXISTS (SELECT 1 FROM need_categories
+                  WHERE name IN ('Healthy living environment', 'Environmental integrity'))
 ON CONFLICT (name) DO NOTHING;

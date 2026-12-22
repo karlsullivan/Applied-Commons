@@ -427,16 +427,16 @@ CODE_HOSTS = {"github.com", "gitlab.com", "codeberg.org"}
 DOMAIN_CATEGORIES = {
     "food": ["Food and nutrition"], "water": ["Water"],
     "sanitation": ["Sanitation and hygiene"], "energy": ["Energy"],
-    "shelter": ["Shelter and thermal comfort"], "transport": ["Transport and logistics"],
+    "shelter": ["Shelter, comfort and rest"], "transport": ["Transport and logistics"],
     "textiles": ["Clothing and bodily protection"],
     "digital": ["Information, computing and communications",
                 "Measurement, instrumentation and control"],
-    "knowledge": ["Learning and competence"],
+    "knowledge": ["Learning, knowledge and creativity"],
     "health": ["Physical and mental health", "Sanitation and hygiene"],
-    "environment": ["Healthy living environment", "Materials and resource processing"],
+    "environment": ["Environmental integrity", "Materials and resource processing"],
     "workshop": ["Manufacturing and fabrication"],
     "materials": ["Materials and resource processing"],
-    "production": ["Manufacturing and fabrication", "Autonomy and self-determination"],
+    "production": ["Manufacturing and fabrication", "Productive autonomy"],
 }
 
 

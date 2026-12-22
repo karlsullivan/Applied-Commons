@@ -21,5 +21,6 @@ SELECT * FROM (VALUES
     (NULL::smallint, 'Communications and information', 'Connectivity and information systems that essential needs depend on: low-cost networks, early warning, access to health, market and technical information.', 'enabler'),
     (NULL::smallint, 'Environment and climate', 'Environmental systems that all needs depend on: carbon removal and durable storage, ecosystem restoration, climate adaptation. Exposure to pollution and resource access stay under the Safety layer.', 'enabler')
 ) AS v(layer, name, scope, track)
-WHERE NOT EXISTS (SELECT 1 FROM need_categories WHERE name = 'Healthy living environment')
+WHERE NOT EXISTS (SELECT 1 FROM need_categories
+                  WHERE name IN ('Healthy living environment', 'Environmental integrity'))
 ON CONFLICT (name) DO NOTHING;

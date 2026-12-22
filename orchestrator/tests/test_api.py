@@ -319,7 +319,7 @@ def test_status_endpoints_validate(client):
 # Autonomous research pipeline (rubric v1)
 # ---------------------------------------------------------------------------
 
-FOCUS_CATEGORIES = 12  # layers 1 and 2 of the 18 needs; technical domains generate none
+FOCUS_CATEGORIES = 10  # layers 1 and 2 of the 13 needs; technical domains generate none
 
 
 def discover(client, limit=200):
@@ -1152,9 +1152,16 @@ def domain_candidate(name="Solar Water Pump", category="Energy"):
     return pid
 
 
-def test_the_taxonomy_has_18_needs_and_six_technical_domains(client):
+def test_the_taxonomy_has_13_needs_and_six_technical_domains(client):
     assert dict(sql("SELECT track, count(*) FROM need_categories GROUP BY 1")) == {
-        "need": 18, "domain": 6, "retired": 8}
+        "need": 13, "domain": 6, "retired": 13}
+    # Needs consolidation 2026-12-22 (migration 037): the layers and their needs.
+    assert sql("SELECT layer, name FROM need_categories WHERE track = 'need' AND layer <> 2 "
+               "ORDER BY layer, name") == [
+        (1, "Air and breathing"), (1, "Clothing and bodily protection"), (1, "Food and nutrition"),
+        (1, "Sanitation and hygiene"), (1, "Shelter, comfort and rest"), (1, "Water"),
+        (3, "Communication and social connection"), (4, "Productive autonomy"),
+        (5, "Learning, knowledge and creativity")]
     assert sorted(n for (n,) in sql("SELECT name FROM need_categories WHERE track = 'domain'")) == [
         "Energy", "Information, computing and communications", "Manufacturing and fabrication",
         "Materials and resource processing", "Measurement, instrumentation and control",
@@ -1162,12 +1169,16 @@ def test_the_taxonomy_has_18_needs_and_six_technical_domains(client):
     assert sql("SELECT layer, name FROM need_categories WHERE track = 'need' AND layer = 2 "
                "ORDER BY id") == [
         (2, "Physical and mental health"), (2, "Personal safety and protection"),
-        (2, "Mobility and independence"), (2, "Economic and livelihood security"),
-        (2, "Healthy living environment")]
+        (2, "Mobility and accessibility"), (2, "Environmental integrity")]
     successors = dict(sql("SELECT c.name, s.name FROM need_categories c LEFT JOIN "
                           "need_categories s ON s.id = c.successor_id WHERE c.track = 'retired'"))
     assert successors["Reproductive and early-life needs"] == "Physical and mental health"
     assert successors["Computing and open data"] == "Information, computing and communications"
+    assert successors["Sleep and rest"] == "Shelter, comfort and rest"
+    assert successors["Community and participation"] == "Communication and social connection"
+    assert successors["Creativity and discovery"] == "Learning, knowledge and creativity"
+    assert successors["Economic and livelihood security"] is None
+    assert successors["Meaning and purposeful contribution"] is None
     assert successors["Cold chain and storage"] is None
     assert successors["Continuity of essential services"] is None
 
@@ -1195,7 +1206,7 @@ def test_domain_projects_are_screened_on_the_needs_they_serve(client):
     discover(client)
     job = claim(client, APOLLO, ["candidate-assessment"]).json()["job"]
     assert job["priority"] == research.DOMAIN_ASSESSMENT_PRIORITY
-    assert job["input"]["track"] == "domain" and len(job["input"]["serves_options"]) == 12
+    assert job["input"]["track"] == "domain" and len(job["input"]["serves_options"]) == 10
     assert '"serves"' in job["input"]["output_format"]
     output = strong_assessment()
     # An old name counts as its successor; an unknown name is dropped.
@@ -1204,7 +1215,7 @@ def test_domain_projects_are_screened_on_the_needs_they_serve(client):
     r = complete(client, job, output)
     [(level, serves, score)] = sql("SELECT maslow_level, serves, score FROM projects")
     assert level == 1  # Water is layer 1, the most basic it serves
-    assert serves == ["Physical and mental health", "Water", "Healthy living environment"]
+    assert serves == ["Physical and mental health", "Water", "Environmental integrity"]
     assert score == r.json()["composite"] == research.composite_score(
         1, output["assessment"]["scores"])
     row = client.get("/catalogue").json()["projects"][0]
@@ -1354,7 +1365,7 @@ def test_the_briefly_deployed_sensing_category_is_removed(client):
 def test_seed_migrations_do_not_bring_old_categories_back(client):
     before = sql("SELECT id, name, track FROM need_categories ORDER BY id")
     for name in ("004_research_pipeline.sql", "006_enablers.sql", "007_more_enablers.sql",
-                 "031_taxonomy.sql"):
+                 "031_taxonomy.sql", "037_needs_consolidation.sql"):
         with psycopg.connect(DB_URL) as conn:
             conn.execute((ROOT / "database" / "migrations" / name).read_text())
     assert sql("SELECT id, name, track FROM need_categories ORDER BY id") == before
@@ -2095,14 +2106,14 @@ def test_categories_list_every_category_with_its_brief(client):
     [(cid,)] = sql("SELECT id FROM need_categories WHERE name = 'Water'")
     sql("INSERT INTO need_briefs (category_id, brief) VALUES (%s, %s)", cid, Jsonb(BRIEF))
     cats = client.get("/categories").json()  # retired categories are not listed
-    assert len(cats) == 24 == sql("SELECT count(*) FROM need_categories "
+    assert len(cats) == 19 == sql("SELECT count(*) FROM need_categories "
                                   "WHERE track <> 'retired'")[0][0]
     water = next(c for c in cats if c["name"] == "Water")
     assert water["focus"] and water["brief"]["users"] == BRIEF["users"]
     assert all(c["brief"] is None for c in cats if c["name"] != "Water")
     assert {c["focus"] for c in cats if c["layer"] and c["layer"] > 2} == {False}
     tracks = [c["track"] for c in cats]
-    assert tracks == ["need"] * 18 + ["domain"] * 6  # needs first
+    assert tracks == ["need"] * 13 + ["domain"] * 6  # needs first
     assert not any(c["focus"] for c in cats if c["track"] != "need")
 
 
@@ -2525,7 +2536,7 @@ def test_a_graph_update_adds_candidates_under_the_existing_taxonomy(client):
     # Everything arrives as a candidate, linked to the existing categories.
     assert {r[0] for r in sql("SELECT status FROM capabilities")} == {"candidate"}
     caps = {c["code"]: c for c in client.get("/graph/capabilities").json()}
-    assert caps["precision-turning"]["serves"] == ["Autonomy and self-determination", "Energy"]  # an old name stands for its successor
+    assert caps["precision-turning"]["serves"] == ["Energy", "Productive autonomy"]  # an old name stands for its successor
     assert caps["precision-turning"]["bootstrap"] == "B2"
     detail = client.get(f"/graph/capabilities/{caps['precision-turning']['id']}").json()
     assert detail["capability"]["resilience"]["grid_dependency"] == "medium"
