@@ -92,16 +92,27 @@ def revisions(packs_dir):
         yield "%s/%s" % (os.path.basename(os.path.dirname(p)), os.path.basename(p)), p
 
 
+def declared_missing(man, *keys):
+    """A deliverable the manifest declares missing (schema 0.2): a draft's files may be absent."""
+    d = man.get("deliverables", {})
+    return any(isinstance(d.get(k), dict) and "missing" in d[k] for k in keys)
+
+
 def check_revision(unit, pack, man, r):
     pid, rev = man.get("id"), man.get("revision")
     folder_id, folder_rev = unit.split("/")
     r.add(unit, "revision.folder", pid == folder_id and rev == folder_rev and re.fullmatch(r"[A-Z]", rev or ""),
           "manifest %s revision %s in folder %s" % (pid, rev, unit))
-    res = json.loads(read(os.path.join(pack, "engineering/calculations/results.json")))
-    errs = ["results.json %s %s, manifest %s" % (k, res.get(k), v)
-            for k, v in (("pack", pid), ("revision", rev), ("parameters_sha256_12", man.get("parameters_sha256_12")))
-            if res.get(k) != v]
-    r.add(unit, "revision.results", not errs, "; ".join(errs))
+    results = os.path.join(pack, "engineering/calculations/results.json")
+    if not os.path.exists(results) and declared_missing(man, "calculations"):
+        r.add(unit, "revision.results", True, "no results.json: calculations declared missing")
+    else:
+        res = json.loads(read(results))
+        errs = ["results.json %s %s, manifest %s" % (k, res.get(k), v)
+                for k, v in (("pack", pid), ("revision", rev),
+                             ("parameters_sha256_12", man.get("parameters_sha256_12")))
+                if res.get(k) != v]
+        r.add(unit, "revision.results", not errs, "; ".join(errs))
     own = "%s revision %s" % (pid, rev)
     skip = vendored(man)
     stated = [f for f in STATED if os.path.exists(os.path.join(pack, f))]
@@ -178,6 +189,9 @@ def check_contract(unit, pack, man, r):
                 errs.append("%s: %s not in the pack" % (k, ", ".join(gone)))
     r.add(unit, "contract.deliverables", not errs, "; ".join(errs))
     if schema != "ac-pack-manifest/0.1":
+        if not os.path.exists(os.path.join(pack, "design-basis.md")) and declared_missing(man, "design_basis"):
+            r.add(unit, "contract.requirements", True, "no design-basis.md: declared missing")
+            return
         basis = read(os.path.join(pack, "design-basis.md"))
         sec = re.search(r"^## Requirements\s*$(.*?)(?=^## |\Z)", basis, re.M | re.S)
         rows = dict(re.findall(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|", sec.group(1), re.M)) if sec else {}
@@ -216,7 +230,11 @@ def check_library(unit, pack, man, packs_dir, r):
 
 def check_test_record(unit, pack, man, r):
     rev = man.get("revision")
-    rows = list(csv.reader(io.StringIO(read(os.path.join(pack, "commissioning/test-record.csv")))))
+    record = os.path.join(pack, "commissioning/test-record.csv")
+    if not os.path.exists(record) and declared_missing(man, "commissioning", "validation"):
+        r.add(unit, "validation.test_record", True, "no test-record.csv: commissioning declared missing")
+        return
+    rows = list(csv.reader(io.StringIO(read(record))))
     errs = []
     if not rows or rows[0] != TEST_RECORD_COLUMNS:
         errs.append("test-record.csv columns %s" % (rows[0] if rows else None))

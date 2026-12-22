@@ -290,6 +290,40 @@ def test_an_unregistered_or_missing_revision_fails():
     assert registration_failures(d, rows) == {UNIT, "%s/Z" % rows[0]["pack"]}
 
 
+
+DRAFT_02 = "AC-BP-CH/B"  # a draft on manifest schema 0.2, which has missing deliverables
+
+
+def declare_missing(d, files, keys, reason="the calculations stage is not accepted yet", unit=DRAFT_02):
+    for f in files:
+        os.remove(path(d, f, unit))
+
+    def fn(m):
+        for k in keys:
+            m["deliverables"][k] = {"missing": reason}
+        m["status"]["blockers"] = m["status"].get("blockers", []) + [reason]
+        return m
+    edit_json(d, "manifest.json", fn, unit)
+
+
+def test_a_draft_may_declare_its_calculations_and_tests_missing():
+    d = copy()
+    declare_missing(d, ["engineering/calculations/results.json", "commissioning/test-record.csv"],
+                    ["calculations", "commissioning", "validation"])
+    assert failing(d, DRAFT_02) == set()
+
+
+def test_a_missing_results_file_that_is_not_declared_fails():
+    d = copy()
+    os.remove(path(d, "engineering/calculations/results.json", DRAFT_02))
+    assert "files.readable" in failing(d, DRAFT_02)
+
+
+def test_a_missing_test_record_that_is_not_declared_fails():
+    d = copy()
+    os.remove(path(d, "commissioning/test-record.csv", DRAFT_02))
+    assert "files.readable" in failing(d, DRAFT_02)
+
 if __name__ == "__main__":
     fails = 0
     for n, f in sorted(globals().items()):

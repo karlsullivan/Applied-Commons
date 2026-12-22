@@ -235,7 +235,7 @@ STAGES = {
                      "engineering/calculations/results.json", "engineering/risk-assessment.md"),
     "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
                   "materials/cut-list.csv", "materials/stock-plan.csv"),
-    "costs": ("materials/prices.csv", "economics/productive-economics.md"),
+    "costs": ("materials/prices.csv", "materials/bom.csv", "economics/productive-economics.md"),
     "build": ("construction/instructions.md", "commissioning/acceptance-tests.md",
               "commissioning/test-record.csv"),
     "operation": ("operation/operating-guide.md", "operation/maintenance.md", "README.md"),
@@ -276,12 +276,15 @@ _STAGE_TASKS = {
         "to buy each item, lead times, the substitutes allowed and what must not be "
         "substituted. tools.csv: the tools and gauges each step needs. cut-list.csv and "
         "stock-plan.csv: parts cut from stock and the stock to buy (with no cut parts, a header "
-        "and one row saying so). Prices are the next stage's work."),
+        "and one row saying so). Leave the BOM's price columns blank: the next stage fills them."),
     "costs": (
         "materials/prices.csv: a dated price for each line of materials/bom.csv (in 'earlier'), "
-        "with the seller, its source URL, the currency and whether tax is included; a price you "
-        "cannot find is blank, with the reason. economics/productive-economics.md: the cost to "
-        "build, run and maintain it, and what it delivers, from these prices."),
+        "from a seller of that part wherever it is sold, with the seller, its source URL, the "
+        "region and whether tax is included, in EUR as the template's columns (converted at a "
+        "stated rate and date where the seller prices in another currency); a price you cannot "
+        "find is blank, with the reason. materials/bom.csv: the same file with its price columns "
+        "filled from prices.csv and nothing else changed. economics/productive-economics.md: the "
+        "cost to build, run and maintain it, and what it delivers, from these prices."),
     "build": (
         "construction/instructions.md: the competencies needed; the build and installation in "
         "a buildable order, each step with its tools, dimensions and tolerances, its quality "

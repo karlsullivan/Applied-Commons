@@ -2,21 +2,28 @@
 """Write accepted pack-draft jobs into a draft revision folder and check it.
 
     python3 -I export_draft.py --packs DIR --project 72 --pack AC-BP-HP --revision A \\
-        --title "Afridev hand pump" --jobs 2401 2405 ... \\
+        --title "Afridev hand pump" --design afridev-hand-pump --jobs 2401 2405 ... \\
         [--missing KEY=REASON ...] [--not-applicable KEY=RATIONALE ...] [--api URL]
+    python3 -I export_draft.py --register --packs DIR --pack AC-BP-HP --revision A \\
+        --design afridev-hand-pump --by "maintainer (...)" [--api URL]
 
-DIR is a packs folder (a copy of the repository's packs/). Each job's files go
-to DIR/<pack>/<revision>/ in the order given, so a redraft listed later
-replaces its stage's files. The script then writes what no stage drafts:
-manifest.json (each deliverable a path, not applicable, or missing with its
-reason in status.blockers), LICENSE.md, CHANGELOG.md and evidence/README.md,
-and runs the pack checks on this revision. engineering/review.md belongs to
-the reviewer and is left as it is. It runs none of the drafted code.
+DIR is the repository's packs/ folder: a draft is published like any other
+revision, so collaborators can take it further before it is released. Each
+job's files go to DIR/<pack>/<revision>/ in the order given, so a redraft
+listed later replaces its stage's files. The script then writes what no stage
+drafts: manifest.json (each deliverable a path, not applicable, or missing
+with its reason in status.blockers; the cost and calculation summary the site
+shows), LICENSE.md, CHANGELOG.md and evidence/README.md, and runs the pack
+checks on this revision. engineering/review.md belongs to the reviewer and is
+left as it is. It runs none of the drafted code. --register records the
+revision's manifest against its design (a graph update), once the revision
+is in the production checkout.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import hashlib
 import json
@@ -24,7 +31,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from draft_job import STAGES, get  # noqa: E402
+from draft_job import STAGES, call, get  # noqa: E402
 
 SCHEMA = "ac-pack-manifest/0.2"
 DELIVERABLES = {
@@ -54,7 +61,14 @@ REASONS = {
     "okh": "pack.html, pack.pdf and okh.yml are made at release",
     "schematics": "schematics: applicability not yet decided",
 }
-STAGE_OF = {p: s for s, paths in STAGES.items() for p in paths}
+STAGE_OF: dict = {}
+for _s, _paths in STAGES.items():
+    for _p in _paths:
+        STAGE_OF.setdefault(_p, _s)  # the stage that first writes it
+LICENCES = {"documentation": "CC-BY-SA-4.0", "hardware": "CERN-OHL-S-2.0", "software": "GPL-3.0-or-later"}
+# Until the release gate: the site reads these to place the revision on its ladder.
+STANDING = ["no independent review recorded (engineering/review.md)",
+            "no physical test evidence (evidence/README.md)"]
 
 
 def pairs(values) -> dict:
@@ -98,6 +112,52 @@ def deliverables(folder: str, missing: dict, not_applicable: dict) -> tuple[dict
     return out, sorted(set(blockers))
 
 
+def calculations(folder: str) -> dict:
+    f = os.path.join(folder, "engineering/calculations/results.json")
+    if not os.path.exists(f):
+        return {}
+    with open(f, encoding="utf-8") as fh:
+        checks = json.load(fh).get("checks") or []
+    return {"checks_pass": all(bool(c.get("pass")) for c in checks)} if checks else {}
+
+
+def cost(folder: str) -> tuple[dict, list]:
+    f = os.path.join(folder, "materials/bom.csv")
+    if not os.path.exists(f):
+        return {}, []
+    with open(f, encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    if not rows or "line_total_eur" not in rows[0]:
+        return {}, []
+    known, unknown = 0.0, []
+    for r in rows:
+        try:
+            known += float(r["line_total_eur"])
+        except (TypeError, ValueError):
+            unknown.append(r.get("item") or r.get("line") or "?")
+    dates = sorted(r["price_date"] for r in rows if (r.get("price_date") or "").strip())
+    out = {"complete": not unknown, "currency": "EUR", "known_total_eur": round(known, 2),
+           "unknown_items": unknown}
+    if dates:
+        out.update(price_from=dates[0], price_date=dates[-1])
+    return out, ([f"prices unknown for: {', '.join(unknown)}"] if unknown else [])
+
+
+def register(args) -> int:
+    rel = f"packs/{args.pack}/{args.revision}/manifest.json"
+    with open(os.path.join(args.packs, args.pack, args.revision, "manifest.json"), "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    status, body = call(args.api, "/graph/updates", {
+        "origin": "maintainer", "proposed_by": args.by,
+        "summary": f"pack {args.pack} revision {args.revision}: draft registered against {args.design}",
+        "revisions": [{"design": args.design, "pack": args.pack, "revision": args.revision,
+                       "manifest_path": rel, "manifest_sha256": sha, "status": "draft",
+                       "note": "drafted by AC build-pack jobs stage by stage; not independently "
+                               "reviewed, not released"}]})
+    print(status, json.dumps({k: body.get(k) for k in ("update_id", "counts", "skipped", "detail")}))
+    return 0 if status == 200 and not body.get("skipped") else 1
+
+
 def check(packs_dir: str, unit: str, folder: str, man: dict) -> list:
     sys.path.insert(0, packs_dir)
     import check_packs as cp
@@ -114,14 +174,21 @@ def check(packs_dir: str, unit: str, folder: str, man: dict) -> list:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    for a in ("--packs", "--pack", "--revision", "--title"):
+    for a in ("--packs", "--pack", "--revision", "--design"):
         ap.add_argument(a, required=True)
-    ap.add_argument("--project", type=int, required=True)
-    ap.add_argument("--jobs", type=int, nargs="+", required=True)
+    ap.add_argument("--title")
+    ap.add_argument("--project", type=int)
+    ap.add_argument("--jobs", type=int, nargs="+")
     ap.add_argument("--missing", action="append", default=[])
     ap.add_argument("--not-applicable", action="append", default=[])
+    ap.add_argument("--register", action="store_true")
+    ap.add_argument("--by", default="maintainer (export_draft.py)")
     ap.add_argument("--api", default="http://127.0.0.1:8100")
     args = ap.parse_args()
+    if args.register:
+        return register(args)
+    if not (args.title and args.project and args.jobs):
+        ap.error("an export needs --title, --project and --jobs")
     packs_dir = os.path.abspath(args.packs)
     folder = os.path.join(packs_dir, args.pack, args.revision)
     unit = f"{args.pack}/{args.revision}"
@@ -160,10 +227,20 @@ def main() -> int:
             "signed test records from builds go here, named by test id (commissioning/test-record.csv).\n"))
     params = os.path.join(folder, "design/parameters.json")
     d, blockers = deliverables(folder, pairs(args.missing), pairs(args.not_applicable))
+    priced, unpriced = cost(folder)
+    graph = {x["code"]: x for x in get(args.api, "/graph/export?candidates=true")["implementations"]}
+    design = graph.get(args.design) or {}
+    if design.get("kind") != "design":
+        sys.exit(f"{args.design} is not a design in the graph")
     man = {
         "schema": SCHEMA, "id": args.pack, "revision": args.revision, "title": args.title,
         "parameters_sha256_12": sha256(folder, "design/parameters.json")[:12] if os.path.exists(params) else None,
-        "status": {"release": "draft", "build_ready": False, "blockers": blockers,
+        "graph": {"design": args.design,
+                  "capabilities": [c for c in [design.get("primary_capability")] if c]},
+        "licences": LICENCES,
+        "calculations": calculations(folder),
+        **({"cost": priced} if priced else {}),
+        "status": {"release": "draft", "build_ready": False, "blockers": STANDING + blockers + unpriced,
                    "limitations": ["a draft: not built, not independently reviewed, not released"] + gaps,
                    "package_maturity": {"claimed_by_author": None, "granted": None,
                                         "note": "the author may not grant maturity; the release gate "

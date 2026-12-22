@@ -34,7 +34,7 @@ STAGES = {
                      "engineering/calculations/results.json", "engineering/risk-assessment.md"),
     "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
                   "materials/cut-list.csv", "materials/stock-plan.csv"),
-    "costs": ("materials/prices.csv", "economics/productive-economics.md"),
+    "costs": ("materials/prices.csv", "materials/bom.csv", "economics/productive-economics.md"),
     "build": ("construction/instructions.md", "commissioning/acceptance-tests.md",
               "commissioning/test-record.csv"),
     "operation": ("operation/operating-guide.md", "operation/maintenance.md", "README.md"),
