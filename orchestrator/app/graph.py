@@ -20,8 +20,8 @@ The architecture is locked (controlling instruction 2026-12-15, section 3):
 an update from anyone but the maintainer may add implementations, sources
 and assessments, but its needs, maps, capabilities, links and dependencies
 are held in quarantine (kept in the update's payload, applied to nothing)
-until the maintainer posts them; so are relations between technologies and
-the pack revisions of designs. Only a request carrying the maintainer token
+until the maintainer posts them; so are relations between technologies, a
+technology's secondary capabilities and the pack revisions of designs. Only a request carrying the maintainer token
 may post as the maintainer (main.require_maintainer).
 An implementation is a technology or an engineering design, stated in its
 kind (migration 035), never read from an empty technology: a design names a
@@ -158,9 +158,9 @@ RANGES = {"bootstrap_level": ("B", 7), "evidence_maturity": ("E", 5)}
 
 CODE = r"^[a-z0-9][a-z0-9-]{1,79}$"
 NODES = {"needs": "need", "capabilities": "capability", "implementations": "implementation"}
-EDGES = ("links", "dependencies", "relations")
+EDGES = ("links", "dependencies", "relations", "secondary")
 EDGE_TABLES = {"links": "capability_links", "dependencies": "capability_dependencies",
-               "relations": "technology_relations"}
+               "relations": "technology_relations", "secondary": "technology_capabilities"}
 
 
 # ---------------------------------------------------------------------------
@@ -895,6 +895,22 @@ class ImplementationIn(_Clipped):
         return _choice(value, LICENCE_CLASSES, "unknown")
 
 
+class SecondaryIn(_Clipped):
+    """``technology`` also directly provides ``capability``, beside the
+    capability it is filed under (migration 038)."""
+    technology: str
+    capability: str
+    note: str = Field(default="", max_length=1000)
+    state: str = "INFERRED"
+    source: str | None = None
+    locator: str = Field(default="", max_length=300)
+
+    @field_validator("technology", "capability", mode="before")
+    @classmethod
+    def _code(cls, value):
+        return _code(value)
+
+
 class RelationIn(_Clipped):
     """``technology`` is composed of, enabled by, an alternative to,
     manufactured with or maintained with ``related``: two technologies."""
@@ -984,6 +1000,7 @@ class GraphUpdate(_Clipped):
     dependencies: list[DependencyIn] = Field(default_factory=list, max_length=500)
     implementations: list[ImplementationIn] = Field(default_factory=list, max_length=300)
     relations: list[RelationIn] = Field(default_factory=list, max_length=500)
+    secondary: list[SecondaryIn] = Field(default_factory=list, max_length=500)
     revisions: list[DesignRevisionIn] = Field(default_factory=list, max_length=100)
     assessments: list[AssessmentIn] = Field(default_factory=list, max_length=1000)
 
@@ -1405,6 +1422,27 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
               ("technology_id", "related_id", "kind"), {
             "technology_id": ends[0]["id"], "related_id": ends[1]["id"], "kind": r.kind,
             "note": r.note, "state": state, "source_id": source_id, "locator": r.locator})
+
+    for s in item.secondary:
+        what = f"secondary capability {s.technology} -> {s.capability}"
+        tech = up.lookup("implementations", "code", s.technology)
+        cap = up.lookup("capabilities", "code", s.capability)
+        if tech is None or tech["kind"] != "technology" or tech["status"] == "rejected":
+            up.skip(f"{what}: {s.technology} is not a live technology")
+            continue
+        if cap is None or cap["status"] == "rejected":
+            up.skip(f"{what}: {s.capability} is not a live capability")
+            continue
+        if cap["id"] == tech["capability_id"]:
+            up.skip(f"{what}: it is the capability the technology is filed under")
+            continue
+        if up.hold(what):
+            continue
+        state, source_id = up.evidence(s.state, s.source, what)
+        _edge(up, "technology_capabilities", "technology_id, capability_id",
+              ("technology_id", "capability_id"), {
+            "technology_id": tech["id"], "capability_id": cap["id"],
+            "note": s.note, "state": state, "source_id": source_id, "locator": s.locator})
 
     for v in item.revisions:
         what = f"pack {v.pack} revision {v.revision}"
@@ -1929,6 +1967,17 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                 "WHERE r.status = 'active' AND r.technology_id = ANY(%s) AND r.related_id = ANY(%s) "
                 "ORDER BY a.code, r.kind, b.code", (impl_ids, impl_ids))
     relations = cur.fetchall()
+    # Capabilities a technology provides beside the one it is filed under; one
+    # that became its own capability since is not repeated.
+    cur.execute("SELECT t.id, a.code AS technology, c.code AS capability, t.note, t.state, "
+                "s.key AS source, t.locator FROM technology_capabilities t "
+                "JOIN implementations a ON a.id = t.technology_id "
+                "JOIN capabilities c ON c.id = t.capability_id "
+                "LEFT JOIN graph_sources s ON s.id = t.source_id "
+                "WHERE t.status = 'active' AND t.technology_id = ANY(%s) AND t.capability_id = ANY(%s) "
+                "AND t.capability_id <> a.capability_id AND a.kind = 'technology' "
+                "ORDER BY a.code, c.code", (impl_ids, list(cap_code)))
+    secondary = cur.fetchall()
     cur.execute("SELECT d.code AS design, r.pack_id AS pack, r.revision, r.manifest_path, "
                 "r.manifest_sha256, r.status, r.note FROM design_revisions r "
                 "JOIN implementations d ON d.id = r.design_id WHERE r.design_id = ANY(%s) "
@@ -1974,6 +2023,7 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                                                     else cap_code[i["capability_id"]])}
                             for i in impls],
         "relations": relations,
+        "secondary": secondary,
         "design_revisions": design_revisions,
         "assessments": assessments,
         "sources": sources,

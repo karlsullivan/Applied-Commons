@@ -1362,6 +1362,54 @@ def test_the_briefly_deployed_sensing_category_is_removed(client):
     assert sql("SELECT count(*) FROM jobs WHERE job_type = 'need-brief'") == [(FOCUS_CATEGORIES,)]
 
 
+def test_a_technology_may_serve_capabilities_beside_its_own(client):
+    """Secondary capabilities (migration 038): the maintainer's are stored and
+    exported, an agent's is held, and one is rejected as a relation is."""
+    pump_graph(client)
+    own = {i["code"]: i["capability"]
+           for i in client.get("/graph/export?candidates=true").json()["implementations"]}
+    assert own["centrifugal-pump"] == "pumping" and own["sand-casting"] != "precision-turning"
+    r = post_graph(client, {**MAINTAINER, "secondary": [
+        {"technology": "sand-casting", "capability": "precision-turning", "note": "castings are turned"},
+        {"technology": "centrifugal-pump", "capability": "pumping"},
+        {"technology": "no-such", "capability": "pumping"},
+        {"technology": "centrifugal-pump", "capability": "no-such"}]})
+    assert r["counts"]["technology_capabilities_created"] == 1
+    why = " | ".join(r["skipped"])
+    assert "it is the capability the technology is filed under" in why
+    assert "no-such is not a live technology" in why and "no-such is not a live capability" in why
+    rows = client.get("/graph/export?candidates=true").json()["secondary"]
+    assert [(x["technology"], x["capability"], x["note"]) for x in rows] == [
+        ("sand-casting", "precision-turning", "castings are turned")]
+    # A design names a technology; it has no secondary capabilities of its own.
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "pump-design", "capability": "pumping", "name": "A pump design",
+         "technology": "centrifugal-pump"}]})
+    r = post_graph(client, {**MAINTAINER, "secondary": [
+        {"technology": "pump-design", "capability": "precision-turning"}]})
+    assert "pump-design is not a live technology" in " | ".join(r["skipped"])
+    # An agent's is held for the maintainer, never applied.
+    r = post_graph(client, {**AGENT, "secondary": [
+        {"technology": "centrifugal-pump", "capability": "precision-turning"}]})
+    assert r["quarantined"] == ["secondary capability centrifugal-pump -> precision-turning"]
+    assert sql("SELECT count(*) FROM technology_capabilities")[0][0] == 1
+    # Posted again it is updated, not repeated; rejected, it leaves the export.
+    r = post_graph(client, {**MAINTAINER, "secondary": [
+        {"technology": "sand-casting", "capability": "precision-turning", "note": "castings are machined"}]})
+    assert r["counts"]["technology_capabilities_updated"] == 1
+    one = client.get("/graph/export?candidates=true").json()["secondary"][0]
+    assert one["note"] == "castings are machined"
+    decide = {"decision": "rejected", "note": "not so"}
+    assert client.post(f"/graph/secondary/{one['id']}/decision", json=decide,
+                       headers={"X-AC-Maintainer": ""}).status_code == 403
+    assert client.post(f"/graph/secondary/{one['id']}/decision", json=decide).json()["status"] == "rejected"
+    assert client.get("/graph/export?candidates=true").json()["secondary"] == []
+    # The migration may run again.
+    with psycopg.connect(DB_URL) as conn:
+        conn.execute((ROOT / "database" / "migrations" / "038_secondary_capabilities.sql").read_text())
+    assert sql("SELECT count(*) FROM technology_capabilities")[0][0] == 1
+
+
 def test_seed_migrations_do_not_bring_old_categories_back(client):
     before = sql("SELECT id, name, track FROM need_categories ORDER BY id")
     for name in ("004_research_pipeline.sql", "006_enablers.sql", "007_more_enablers.sql",
