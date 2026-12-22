@@ -1,0 +1,184 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-HP",
+  "revision": "A",
+  "title": "Afridev hand pump",
+  "parameters_sha256_12": "3e68f111374c",
+  "graph": {
+    "design": "afridev-hand-pump",
+    "capabilities": [
+      "water-lifting"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no CAD model yet: AC workers do not draw",
+      "no assembly views or drawings yet: AC workers do not draw",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2369): design-basis.md: the manual's printed text leaves the joint-set time blank (\u00a76.1.8) and the lowering-rope diameter blank (\u00a76.1.7); the safety review's 5-minute and 6 mm figures are assumptions, not manual figures.",
+      "basis (job 2369): design-basis.md: no rope breaking-load figure is given in the manual text; any strength figure is an assumption to check.",
+      "basis (job 2369): design-basis.md: the RWSN Afridev specification PDF (Rev 5, 2007) is image-only (no text layer); its figures are not quoted here.",
+      "basis (job 2369): design-basis.md: water pH is unmeasured; rod option A is not recommended when pH < 6.5, so pH must be measured before rod selection.",
+      "basis (job 2369): design-basis.md: the galvanised-steel workshop fabrication, the PVC-U component manufacture, and the cost model are outside this basis stage."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2369,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-22T12:49:08.031223+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no CAD model yet: AC workers do not draw"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "9f0590614f9f24ef5d16c5343e8f0beb6fe6c3fa0696fba5456f0de6ca239e5b",
+      "bytes": 1426
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3fb918b0039a5d06551c25a8904cce789612236189d830dfc5f5d7734a6e934f",
+      "bytes": 297
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "805336af2aecb90fd60acfbd7083df5dba6b025ad90239ede047bbd734f8315c",
+      "bytes": 445
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "69944597b139e6fb073349e50ff81e740f7eb4e71c9fdd8d46aee0186a245fda",
+      "bytes": 12160
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "3e68f111374c6148224ee7bc442d8d32e01fa35a97898edb59b85985cc0b2724",
+      "bytes": 7929
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "59583ea026e4f22a39549890c012a990bd2c99bac4c913be36d4ef5817f36519",
+      "bytes": 557
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "c5a37be81ba38e60fdb7a05d85a92bd91970e91ade9093bd77c34a257a359890",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "bba25e44c26742227d003c5467f2dd6b381ce36d23fa8e9b3883ad4149fc6a38",
+      "bytes": 6857
+    }
+  ]
+}

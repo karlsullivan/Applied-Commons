@@ -1,0 +1,82 @@
+{
+  "pack_id": "AC-BP-HP",
+  "revision": "A",
+  "stage": "basis",
+  "title": "Afridev handpump — borehole/dug-well village handpump (public domain, RWSN)",
+  "date": "2026-12-22",
+  "status": "draft — basis stage; site inputs are placeholders until survey data exists",
+  "controlled": {
+    "cylinder_diameter": {"value": 50.0, "unit": "mm", "source": "RWSN Afridev public-domain page, Technical data 'Cylinder dia.: 50.0 mm' (evidence/afridev_page.txt)"},
+    "maximum_stroke": {"value": 225, "unit": "mm", "source": "RWSN Afridev page, Technical data 'Maximum Stroke: 225 mm'"},
+    "maximum_recommended_lift": {"value": 45, "unit": "m", "source": "RWSN Afridev page, 'The maximum recommended lift is 45 m'"},
+    "depths_to_be_used": {"value": [10, 45], "unit": "m", "source": "RWSN Afridev page, Technical data 'Depths to be used: 10-45 m'"},
+    "rising_main": {"value": "PVC-U pipe, diameter 63 mm", "unit": "-", "source": "RWSN Afridev page, Material section"},
+    "cylinder_construction": {"value": "PVC-U pipe with brass liner", "unit": "-", "source": "RWSN Afridev page, Material section"},
+    "plunger_footvalve": {"value": "brass or plastic", "unit": "-", "source": "RWSN Afridev page, Material section"},
+    "pump_rods": {"value": "stainless steel or FRP", "unit": "-", "source": "RWSN Afridev page, Material section"},
+    "head_handle_stand": {"value": "galvanised steel", "unit": "-", "source": "RWSN Afridev page, Material section"},
+    "design_population": {"value": 300, "unit": "persons (approx.)", "source": "RWSN Afridev page, Technical data 'Population served: ~ 300 people'"},
+    "households": {"value": [30, 50], "unit": "households", "source": "RWSN Afridev page, Technical data 'Households: 30 - 50 hh'"},
+    "water_consumption": {"value": [15, 20], "unit": "litres per capita per day", "source": "RWSN Afridev page, Technical data 'Water cons.: 15 - 20 lt/per capita'"},
+    "discharge_at_75w": {"value": {"10 m": 1.4, "15 m": 1.1, "20 m": 0.9, "30 m": 0.7}, "unit": "m3/hour", "source": "RWSN Afridev page, Technical data 'Approx. discharge (75 watt input)'"}
+  },
+  "installation": {
+    "bell_end_insertion_mark": {"value": 115, "unit": "mm", "source": "Afridev I&M Manual Rev 2-2007, §5.3.6 (mark each pipe end at 115 mm)"},
+    "chamfer_pipe_ends": {"value": "5 x 15 degrees, inside and outside", "unit": "-", "source": "Manual §5.3.8"},
+    "jointing_surface_roughness": {"value": "60-80 grit sandpaper", "unit": "-", "source": "Manual §5.3 tooling list"},
+    "solvent_cleaning": {"value": "cleaning fluid, free of oil or grease", "unit": "-", "source": "Manual §5.3 (clean with cleaning fluid, wipe with new paper)"},
+    "test_pump_rate": {"value": 1000, "unit": "litres/hour (maximum)", "source": "Manual §5.1.2, 'the test pump should be set for 1000 litres per hour (maximum)'"},
+    "deep_installation_tools": {"value": "Resting tool B2415 and Connecting tool B2420 for 30-45 m", "unit": "-", "source": "Manual §8.2.1"},
+    "joint_set_time": {"value": null, "unit": "minutes", "source": "NOT SOURCED: Manual §6.1.8 prints 'Allow the joint to set at least for ___ minutes' with the number blank; the safety review's 5 minutes is an assumption to check"},
+    "lowering_rope_diameter": {"value": null, "unit": "mm", "source": "NOT SOURCED: Manual §6.1.7 prints '___ mm, Nylon rope' with the diameter blank; the safety review's 6 mm is an assumption to check"}
+  },
+  "platform": {
+    "concrete_layer": {"value": 12, "unit": "cm, compacted by tamping", "source": "Manual §4.5.3"},
+    "wire_netting": {"value": "1.7 x 1.7 m panels, mesh 50 x 50 x diameter 3 mm", "unit": "-", "source": "Manual §4.3.2"},
+    "concrete_materials_borehole": {"value": "washed sand 2 m3; gravel ~20 mm 4 m3; cement 8 x 50 kg; burned bricks 3x4.5x9 in 100 nos", "unit": "-", "source": "Manual §4.3.2"},
+    "drainage_gradient": {"value": 2, "unit": "%", "source": "Manual §4.5.4"},
+    "drainage_channel_length": {"value": 6, "unit": "m (typical)", "source": "Manual §4.5.4, 'formwork of the 6m long drainage channel'"},
+    "shuttering_removal": {"value": "1-2 hours after casting", "unit": "h", "source": "Manual §4.5.3"},
+    "cement_curing": {"value": 7, "unit": "days minimum, watered regularly", "source": "Manual §4.6, 'all cement work needs a curing time of at least one week'"}
+  },
+  "siting": {
+    "min_distance_latrine": {"value": 40, "unit": "m, and uphill", "source": "Manual §4.1.2, 'at least 40 meters away from a latrine and uphill'"},
+    "min_distance_cattle_kraal": {"value": 30, "unit": "m, and uphill", "source": "Manual §4.1.2, 'at least 30 meters away from a cattle kraal, and uphill of the kraal'"},
+    "ground": {"value": "elevated place; away from depressions (rubbish tipping, brick making)", "unit": "-", "source": "Manual §4.1.2"}
+  },
+  "disinfection": {
+    "borehole_dose": {"value": 300, "unit": "g bleaching powder in 15 L water, poured into the borehole", "source": "Manual §4.9"},
+    "dug_well_dose": {"value": [150, 200], "unit": "g bleaching powder per m3 of water", "source": "Manual §4.9"},
+    "flush_before_use": {"value": 30, "unit": "minutes (approx.)", "source": "Manual §6.2.32"}
+  },
+  "commissioning": {
+    "discharge_check": {"value": 16, "unit": "litres at approx. 40 strokes/min (must be above)", "source": "Manual §6.2.29"},
+    "bucket_discharge_floor": {"value": 15, "unit": "litres in one minute at approx. 40 full strokes/min", "source": "Manual §7.1.4, 'not less than 15 litres'"},
+    "leakage_limit": {"value": 5, "unit": "strokes before water comes from the spout (more than 5 = leaking)", "source": "Manual §7.1"},
+    "strokes_per_metre_lift": {"value": 6, "unit": "full strokes per m (approx.)", "source": "Manual §6.2.28"},
+    "initial_priming_strokes": {"value": "installation depth / maximum stroke (approx.)", "unit": "full strokes", "source": "Manual §6.2.27"},
+    "turbidity_clearing": {"value": "15-30 minutes of operation", "unit": "min", "source": "Manual §6.2.28"},
+    "identification_mark": {"value": "support agency mark painted or stamped", "unit": "-", "source": "Manual §6.2.29"}
+  },
+  "derived": {
+    "cylinder_area": {"value": 1963.5, "unit": "mm2", "source": "DERIVED in this pack: pi/4 * 50.0^2 (not a quoted figure)"},
+    "stroke_volume": {"value": 0.442, "unit": "litres", "source": "DERIVED in this pack: 1963.5 mm2 * 225 mm = 441840 mm3 (not a quoted figure)"}
+  },
+  "rod_options": [
+    {"option": "A", "material": "mild steel", "connector": "threaded", "drawing": "A2206", "caveat": "manual option-table legend: 'not recommended when PH value is < 6.5' (the '<' glyph was lost in text extraction; read from the rendered page image)"},
+    {"option": "B", "material": "stainless steel", "connector": "threaded", "drawing": "A2209", "caveat": ""},
+    {"option": "C", "material": "stainless steel", "connector": "hook and eye", "drawing": "A2110", "caveat": "manual option-table legend: 'not any longer recommended'"},
+    {"option": "D", "material": "FRP", "connector": "brass", "drawing": "A5889", "caveat": ""}
+  ],
+  "site_inputs_placeholders": {
+    "static_water_level": {"value": null, "unit": "m", "source": "site survey — not yet measured"},
+    "dynamic_water_level": {"value": null, "unit": "m", "source": "test pumping at 1000 L/h (Manual §5.1.2) — not yet measured"},
+    "borehole_yield": {"value": null, "unit": "litres/hour", "source": "test pumping — not yet measured"},
+    "water_ph": {"value": null, "unit": "-", "source": "laboratory — not yet measured; gates rod option A (not recommended when pH < 6.5)"}
+  },
+  "source_documents": [
+    "Afridev Handpump, Installation and Maintenance Manual, Revision 2-2007, SKAT - RWSN (evidence/afridev_manual.txt)",
+    "RWSN public-domain handpump page — Afridev (evidence/afridev_page.txt)",
+    "RWSN public-domain handpump page — India Mark II, comparison only (evidence/markii_page.txt)"
+  ]
+}
