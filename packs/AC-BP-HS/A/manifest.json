@@ -2,8 +2,8 @@
   "schema": "ac-pack-manifest/0.2",
   "id": "AC-BP-HS",
   "revision": "A",
-  "title": "Shaving horse",
-  "parameters_sha256_12": "4d83396325bf",
+  "title": "Shaving horse with a foot-operated pivoting clamp",
+  "parameters_sha256_12": "1db9e34554fe",
   "graph": {
     "design": "ac-bp-hs",
     "capabilities": [
@@ -38,7 +38,10 @@
       "basis (job 2371): design-basis.md cost row: no price source was retrieved for this revision, so the Requirements table states that rather than inventing prices; a retail price check is a later-stage item.",
       "basis (job 2371): design-basis.md and parameters.json: foot force (400 N), drawknife pull (250 N), joint efficiency (0.7) and wood-on-wood friction (0.5) have no quantitative source in anything retrieved; they are marked assumptions gated by the commissioning pull, slip and push tests, which are not done.",
       "basis (job 2371): sources/sources.md: S3 and S10-S13 keys are reserved and unused; no EN strength-class or fastener-capacity values are used in this revision, so no standard is cited. If a later stage needs them, they must come from EN 338 or a published data sheet.",
-      "basis (job 2371): drawings, cut list and instructions: later stages of the pack; this basis only fixes the parameters they generate from."
+      "basis (job 2371): drawings, cut list and instructions: later stages of the pack; this basis only fixes the parameters they generate from.",
+      "basis (job 2418): design/parameters.json - no structural strength values: EN 338 C24 and fastener-capacity data were not retrieved in this revision, so no Eurocode utilisation is claimed; the basis states the duty cases and the lever/hold/stability arithmetic, and leaves the member checks to the calculations stage with cited standards.",
+      "basis (job 2418): design-basis.md cost row - no price source retrieved; no price claimed.",
+      "basis (job 2418): Commissioning tests (hold, slip, overturning, stability observation) are acceptance criteria, not results: they have not been run."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -52,6 +55,18 @@
       "stage": "basis",
       "worker": "maintainer-recovery",
       "completed_at": "2026-12-22T12:16:59.043191+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 2418,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-22T16:58:25.790522+00:00",
       "files": [
         "ATTRIBUTION.md",
         "design-basis.md",
@@ -141,13 +156,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "c29e4fed29cf14d01e5ea75f5a6904880dc4fb1aa965d140a8c3310a88e3b4a2",
-      "bytes": 2067
+      "sha256": "491c29d68dc606b625265623b50cd7c9055ea20d43542ba45eccdafb65f78631",
+      "bytes": 3100
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f27ab2a8ec734cab126a1bc5e2cc9e95d1377da69f9271081f88a418ebe87b2e",
-      "bytes": 297
+      "sha256": "f1cb3deec14b3a6a6cda1bd6670961df5cb81d3c9666d58fe71fe38cc5aab84a",
+      "bytes": 311
     },
     {
       "path": "LICENSE.md",
@@ -156,13 +171,13 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "c38b16e08fe8070ef18b1af0db2278f7142fba3f72b9599c13b02336cbf58b31",
-      "bytes": 11466
+      "sha256": "f0215f4330ea39d1838667ee1d8d19387dcb439b071bfb8037f4d53e274ed864",
+      "bytes": 21906
     },
     {
       "path": "design/parameters.json",
-      "sha256": "4d83396325bfcc9a47bd0ed2067e945c55cc769ea7b96c65d187828d673fe52d",
-      "bytes": 3821
+      "sha256": "1db9e34554feb3bfa6f9e1b869b9b3d44ed6711d7653b762d01d8640f7a6b500",
+      "bytes": 8559
     },
     {
       "path": "engineering/review.md",
@@ -176,8 +191,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "270cdc43319ea0058f9d0df6ba091f635c31ef80cc3903c8be23bdbe84f5e10b",
-      "bytes": 4819
+      "sha256": "2947b7c24711f3d9686993c187293aa71298dd3556e9f607eb97a97b8c6e6d7f",
+      "bytes": 6054
     }
   ]
 }
