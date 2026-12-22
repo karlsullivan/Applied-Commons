@@ -290,6 +290,14 @@ def test_an_unregistered_or_missing_revision_fails():
     assert registration_failures(d, rows) == {UNIT, "%s/Z" % rows[0]["pack"]}
 
 
+def test_a_superseded_revision_need_not_be_in_the_repository():
+    d = copy()
+    rows = registered_rows(d)
+    rows.append(dict(rows[0], revision="Z", status="superseded",
+                     manifest_path="packs/%s/Z/manifest.json" % rows[0]["pack"]))
+    assert registration_failures(d, rows) == set()
+
+
 
 DRAFT_02 = "AC-BP-CH/B"  # a draft on manifest schema 0.2, which has missing deliverables
 

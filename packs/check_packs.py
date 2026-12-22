@@ -8,7 +8,7 @@ matches calc/, and test records that hold together.
 
 --own also runs each revision's own tools/check.py. --api=URL also checks that each revision is
 registered against its design (design_revisions) with this manifest's SHA-256, and that each
-registered revision is here. Exit status 0 when every check passes, or fails only as recorded
+registered revision is here unless it was superseded or withdrawn. Exit status 0 when every check passes, or fails only as recorded
 in OPEN; 1 otherwise. A recorded issue that no longer fails is an error too, so the record
 stays true.
 """
@@ -292,6 +292,8 @@ def check_registered(packs_dir, registered, r):
               "design %s registered %s %s; here %s %s" % (x["design"], x["manifest_path"],
                                                          x["manifest_sha256"][:12], where, sha[:12]))
     for unit in sorted(rows.keys() - here.keys()):
+        if rows[unit].get("status") in ("superseded", "withdrawn"):
+            continue  # a replaced revision may be in the git history only
         r.add(unit, "design.registered", False,
               "registered against design %s, not in the repository" % rows[unit]["design"])
 
