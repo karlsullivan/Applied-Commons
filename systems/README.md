@@ -1,15 +1,15 @@
 # Productive systems
 
-Each `<code>/system.json` is one productive system (controlling instruction section 16): a composition of capabilities, technologies and designs, written as the process chain of retained section 10. It names live graph records by code and AC packs by id and revision; it holds no copies of either.
+Each `<code>/system.json` is one productive system: a composition of capabilities, technologies and designs, written as a process chain. It names live graph records by code and AC packs by id and revision; it holds no copies of either.
 
 A system has:
 
 - `materials`: what flows, main and co-products;
 - `balance`: a sourced volume or mass balance, where one exists;
-- `processes`: each transformation, its capabilities, technologies and packs, and the ten section 10 headings (equipment, material, labour, energy, capacity, yield, quality, economics, alternatives, safety);
+- `processes`: each transformation, its capabilities, technologies and packs, and ten headings (equipment, material, labour, energy, capacity, yield, quality, economics, alternatives, safety);
 - `products`: what the chain makes, with figures taken from the packs;
 - `connections`: co-products and outputs used by other capabilities, each with the conditions it holds under;
-- `dependencies`: the section 15 dependencies and how each can be met (local, recovered, repaired, substituted, regional, purchased, reduced);
+- `dependencies`: what the system depends on and how each can be met (local, recovered, repaired, substituted, regional, purchased, reduced);
 - `monitoring`, where the system needs it: what to measure, the range to keep, the alarm, how often to check and what to do, each with its source;
 - `open` and `sources`.
 

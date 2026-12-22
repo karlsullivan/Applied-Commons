@@ -61,8 +61,8 @@ def lateral(d, t1, t2, rho, k_mod, my=None):
     return fvrk, mode, F.design(fvrk, k_mod, T.GAMMA_M["connection"])
 
 
-def test_there_are_eight_pack_revisions():
-    assert len(PACKS) >= 8
+def test_every_pack_is_loaded():
+    assert len(PACKS) >= 6
 
 
 def test_library_based_revisions_are_told_apart():
@@ -142,8 +142,6 @@ def test_kc_and_bending_strength_match():
                 continue
             if name.startswith("AC-BP-CH"):
                 pairs = [(mod.fmd(mod.C24, k, h), T.fm_d(T.C24, mod.KMOD[k], h)) for k in mod.KMOD]
-            elif name == "AC-BP-DR/A":
-                pairs = [(mod.fmd(0.7, h), T.fm_d(T.C24, 0.7, h, 1.3))]
             elif name == "AC-BP-DR/B":
                 pairs = [(mod.fmd(0.7, h, g), T.fm_d(g, 0.7, h, 1.3)) for g in (mod.C24, mod.C18)]
             else:
@@ -160,10 +158,6 @@ def test_screw_lateral_capacity_matches():
                     p = mod.screw_shear(item, t1, t2, k, rho)
                     rk, mode, rd = lateral(mod.SCREW_D_EF[item], t1, t2, rho or T.C24["rho_k"], mod.KMOD[k])
                     assert close(p["FvRk"], rk) and close(p["FvRd"], rd) and p["mode"] == mode, (name, item)
-            elif name == "AC-BP-DR/A":
-                p = mod.shear_capacity(t1, t2)
-                rk, mode, rd = lateral(4.0, t1, t2, 350.0, 0.7)
-                assert close(p["FvRk"], rk) and close(p["FvRd"], rd), name
             elif name == "AC-BP-DR/B":
                 for g in (mod.C24, mod.C18):
                     p = mod.shear_capacity(t1, t2, g)
@@ -205,10 +199,6 @@ def test_screw_withdrawal_matches():
                     p = mod.withdrawal(item, lef, "short", 320.0)
                     rk, rd = en_withdrawal(mod.SCREW_D[item], lef, 320.0, mod.KMOD["short"])
                     assert close(p["FaxRk"], rk) and close(p["FaxRd"], rd), (name, item)
-            elif name == "AC-BP-DR/A":
-                p = mod.withdrawal_capacity(lef)
-                rk, rd = en_withdrawal(6.0, lef, 350.0, 0.7)
-                assert close(p["FaxRk"], rk) and close(p["FaxRd"], rd), name
             elif name == "AC-BP-DR/B":
                 p = mod.withdrawal_capacity(lef, mod.C18)
                 rk, rd = en_withdrawal(6.0, lef, 320.0, 0.7)

@@ -1,7 +1,6 @@
 # Technology articles
 
-The editorial synthesis step of the editorial redevelopment (2026-12-18,
-section 11). An article is the published text of one technology record:
+An article is the published text of one technology record:
 research findings, assessments and established literature combined into
 one cited explanation. The record, its findings and its assessments stay
 the evidence; the article is what the site shows. A technology without an

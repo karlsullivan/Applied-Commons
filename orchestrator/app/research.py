@@ -1,10 +1,9 @@
 """Applied Commons autonomous research pipeline: job specifications,
 result validation, rubric scoring and admission.
 
-The policy this implements is orchestrator/policies/project-selection.md
-(sections 4a to 4d). Applied Commons owns what each job asks for and
-how results are judged; executors (Apollo/Hermes, the NUC worker) only
-run the instructions carried in each job's input.
+Applied Commons owns what each job asks for and how results are judged;
+the executor (Apollo and Hermes) only runs the instructions carried in each
+job's input.
 """
 
 from __future__ import annotations

@@ -4475,7 +4475,7 @@ def test_approval_does_not_propagate_through_the_hierarchy(client):
 
 # ---------------------------------------------------------------------------
 # Database architecture correction (controlling instruction phase 8,
-# policies/database-architecture-correction.md; migration 035)
+# migration 035)
 # ---------------------------------------------------------------------------
 
 DOE_PUMPS = {"key": "doe-pumping-sourcebook-2006", "family": "us-doe", "source_type": "book_manual",
@@ -4792,8 +4792,7 @@ def test_only_the_maintainer_token_changes_the_architecture(client, monkeypatch,
 
 
 # ---------------------------------------------------------------------------
-# Final redevelopment closeout (policies/final-redevelopment-closeout.md;
-# migration 036, knowledge.py)
+# Final redevelopment closeout (# migration 036, knowledge.py)
 # ---------------------------------------------------------------------------
 
 def finding_on(code, text, job_id=None, confidence=0.7):

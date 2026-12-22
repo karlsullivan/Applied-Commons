@@ -22,9 +22,19 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "..", "graph", "2026-12-13"))
 import mapqa  # noqa: E402
-from maps_common import FORBIDDEN_SHA256  # noqa: E402
+
+#: SHA-256 of the lower-case place names that stay private (the names are not
+#: written here): nothing that contains one is written out.
+FORBIDDEN_SHA256 = frozenset({
+    "74358ef1a5dbe17bf2974a9442afc9b4f1b65ab3d187249e7d58ef19117eb3fa",
+    "f819ca73a64d33cd290b6b2033948f562c672f80cfb3fade231ecf0c5bd343d1",
+    "36d2c3997d6b67084312734d8b84f1db57ed93904bf565eda54318951029a0da",
+    "9307bc48547715ba4e61d24cfcce0f39f39db1f3149317a08712b4b068837eb0",
+    "9edd0f65bb3db1fbf03443452ce793dbe7567aedc74397a63b834c4169690d66",
+    "e63813b5bbb333172cb5f3024bd8d1005f8687be6142630ad2246deb21a1ce40",
+    "67b559462968f630b0fdf50ebb0938315163e9a45551989cc93b226451ae1bc2",
+})
 
 
 def place_names(text: str) -> int:

@@ -1,15 +1,13 @@
 # Contributing
 
-Contribute useful technical work: prior-art research, designs, software, instrumentation, modelling, experiments, datasets, replication, documentation, or expert review. Well-documented failures are welcome.
+Useful contributions: building a design and reporting the result, reviewing a pack's engineering, taking a draft pack further, technology articles, calculation methods and sources. Well-documented failures are welcome.
 
 ## Make a contribution
 
-1. Read the relevant project README and [SAFETY.md](SAFETY.md). For a substantial change, briefly describe the problem and proposed output in an issue or pull request before investing heavily.
-2. Keep the change focused. Use [PROJECT.md](templates/PROJECT.md) for a new project, [EXPERIMENT.md](templates/EXPERIMENT.md) for a test and [IMPLEMENTATION-REPORT.md](templates/IMPLEMENTATION-REPORT.md) when you have built an AC design; mark unknowns rather than inventing detail.
-3. Include enough information to review or reproduce the work: sources, design versions, methods, data locations, results, and limitations. Separate measured results from assumptions and estimates.
-4. Open a pull request explaining what changed, why it is useful, and how it was checked. Flag hazards and any expertise needed for review.
-
-Prefer a small, usable output over extra process. Keep project records beside the work and link to large datasets rather than duplicating them. Explain unavailable evidence and publication restrictions.
+1. Read the pack or record you are working on and [SAFETY.md](SAFETY.md). For a substantial change, describe the problem and the proposed output in an issue or pull request before investing heavily.
+2. Keep the change focused. When you have built an AC design, report with [IMPLEMENTATION-REPORT.md](packs/IMPLEMENTATION-REPORT.md) and the pack's `commissioning/test-record.csv`. Mark unknowns rather than inventing detail.
+3. Include what a reviewer needs to reproduce the work: sources, design revision, method, data, results and limits. Keep measured results apart from assumptions and estimates.
+4. Open a pull request saying what changed, why it is useful and how it was checked. Flag hazards and any expertise the review needs.
 
 ## Attribution and licensing
 

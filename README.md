@@ -1,94 +1,46 @@
 # Applied Commons
 
-**Engineering practical solutions for the common good.**
+Applied Commons is an open research lab and workshop. Its aim is to put the means of production within everyone's reach: to develop and document the physical means of meeting human needs, so that anyone can build them.
 
-Applied Commons is a for-purpose engineering initiative focused on developing practical, reproducible solutions to environmental, humanitarian, and public-interest challenges.
+The site is <https://karlsullivan.github.io/Applied-Commons/>.
 
-The emphasis is on **building, testing, measuring, and publishing**.
+## How the work is organised
 
-We are interested in problems where useful technologies may be overlooked because they are difficult to commercialise, span multiple disciplines, or primarily create public benefit.
+| | Question it answers |
+| --- | --- |
+| Need | Why is this needed? |
+| Capability | What must we be able to do? Capability maps hold how capabilities depend on each other. |
+| Technology | How can it be done? |
+| Design | How is it built? |
+| Productive system | How do technologies and designs work together? |
+| Build | Does it work? |
 
-## Principles
+Needs determine the capabilities required. Technologies establish capabilities. Engineering develops reproducible designs that realise technologies. Research establishes the evidence and resolves the questions engineering needs. Physical validation, by anyone who builds a design, establishes whether it delivers the capability. Everything else supports this.
 
-Applied Commons is built around a few simple principles:
+## What is here
 
-* Build practical systems, not just concepts.
-* Publish designs, methods, data, and failures where possible.
-* Prefer reproducible engineering over advocacy or speculation.
-* Measure real outcomes rather than activity.
-* Design for accessibility and replication.
-* Encourage collaboration across engineering, science, research, and field practice.
-* Keep public-benefit work open: anyone may use, build, adapt and sell it, and improvements stay open.
-* Treat commercialisation as a means to scale impact where appropriate, not as the primary objective.
+| Folder | Holds |
+| --- | --- |
+| [packs/](packs/) | Engineering packs: one folder per design revision, complete for offline workshop use (drawings, bill of materials, calculations, instructions, acceptance tests). |
+| [systems/](systems/) | Productive systems: the process chain, what it needs and what it makes. |
+| [calc/](calc/) | The calculation library the packs use, with each method's basis and limits. |
+| [articles/](articles/) | Technology articles: the cited text the site shows for a technology. |
+| [orchestrator/](orchestrator/) | The service that holds the catalogue (needs, capabilities, technologies, designs, sources) and queues research and drafting work. |
 
-Progress is measured in tangibles. We measure ourselves on **experiments, designs, datasets, deployments, and verified outcomes. We are not interested in meetings, memberships, funding, or publicity.**
+## Status of the work
 
-## How We Work
-
-Projects should move toward tangible outputs such as:
-
-* experimental hardware
-* software
-* datasets
-* test results
-* reproducible designs
-* engineering analysis
-* documented negative results
-* field evidence
-
-Where possible, experiments should document:
-
-1. the problem or hypothesis
-2. the proposed approach
-3. the design and bill of materials
-4. the test method
-5. raw or processed data
-6. results
-7. limitations and failures
-8. next steps
-
-A failed experiment that is properly documented is still a useful contribution.
+A design is experimental until a test record says otherwise. Each pack states what has been calculated, what has been reviewed and what has been physically tested. Draft packs are published while they are worked on, so that others can take them further.
 
 ## Contributing
 
-Applied Commons welcomes contributions from engineers, researchers, scientists, makers, field practitioners, students, and anyone able to contribute useful technical work.
+Build a design and report what happened, review a pack, or take a draft further: see [CONTRIBUTING.md](CONTRIBUTING.md) and [SAFETY.md](SAFETY.md).
 
-Contributions can include:
+## Licence
 
-* research and prior-art discovery
-* engineering design
-* software
-* electronics and instrumentation
-* modelling and analysis
-* experimental testing
-* documentation
-* replication of previous experiments
-* review by subject-matter experts
+Anyone may use, build, modify and sell this work, including commercially; improvements stay open.
 
-See `CONTRIBUTING.md` for contribution guidelines.
+- Software: GNU GPL v3 or later ([Licence.md](Licence.md)).
+- Hardware designs: CERN Open Hardware Licence v2, Strongly Reciprocal ([Licence-Hardware.md](Licence-Hardware.md)).
+- Documentation: CC BY-SA 4.0 ([Licence-Docs.md](Licence-Docs.md)).
 
-## Safety
-
-Some Applied Commons projects may involve hazardous equipment, chemicals, electrical systems, pressure, heat, field environments, or safety-critical applications.
-
-Published work should be treated as experimental unless explicitly demonstrated otherwise.
-
-See `SAFETY.md` for more information.
-
-## Licensing
-
-Applied Commons is primarily for the public good. Its work is open: anyone may use, build, modify and sell it, including commercially, and improvements must stay open (share-alike).
-
-* Software: **GNU GPL v3 or later** ([Licence.md](Licence.md)).
-* Hardware designs: **CERN Open Hardware Licence v2, Strongly Reciprocal** ([Licence-Hardware.md](Licence-Hardware.md)).
-* Documentation and other non-software materials: **Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)** ([Licence-Docs.md](Licence-Docs.md)).
-
-Full licence texts are in [LICENSES/](LICENSES/). Unless otherwise stated, these apply to everything in this repository. Individual projects or third-party components may use different licences; where this occurs, the applicable licence is identified within that project.
-
-## Status
-
-Applied Commons is at an early stage.
-
-The initial focus is on establishing a lightweight framework for practical, openly developed engineering work without creating unnecessary organisational overhead.
-
-The first active technical work will be developed under the OpenCarbon project, with MineDetector maintained initially as a future research stream.
+Full texts are in [LICENSES/](LICENSES/). Third-party material keeps its own licence, stated where it appears.

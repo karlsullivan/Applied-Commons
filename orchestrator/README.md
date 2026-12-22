@@ -1,33 +1,10 @@
-# Applied Commons Orchestrator
+# Orchestrator
 
-The Applied Commons orchestrator is the persistent control plane for autonomous
-and assisted engineering research.
+The service behind Applied Commons: a FastAPI application over PostgreSQL. It holds the catalogue (needs, capability maps, capabilities, technologies, designs, sources and the library) and a job queue. A worker claims a job, does the research or drafting its input describes, and returns a result that the service checks before it stores anything.
 
-It manages:
-
-- projects
-- research questions
-- evidence
-- findings
-- jobs
-- worker dispatch
-- retries and execution leases
-
-The orchestrator is deterministic infrastructure. Language models and compute
-workers propose or execute work through controlled interfaces rather than
-owning project state directly.
-
-## Architecture
-
-PostgreSQL is the authoritative state store.
-
-FastAPI provides controlled access to project and job state.
-
-Workers claim compatible jobs atomically and return results to the control
-plane.
-
-The initial deployment supports:
-
-- NUC-based lightweight workers
-- future local Qwen orchestration
-- future NVIDIA Spark heavy-compute workers
+| Folder | Holds |
+| --- | --- |
+| `app/` | The API. `main.py` jobs and catalogue; `graph.py` needs to designs; `research.py` job instructions and result checks; `packs.py` pack drafting; `library.py`, `knowledge.py`, `acceptance.py`. |
+| `database/` | `schema.sql` and the numbered migrations. |
+| `ops/` | Scripts run on the host (backup, source checks, design archiving, deploy, pack drafting, map QA) and their systemd units. |
+| `tests/` | `python3 -m pytest orchestrator/tests`, against a scratch PostgreSQL. |

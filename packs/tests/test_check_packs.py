@@ -115,7 +115,7 @@ def test_a_citation_of_a_missing_revision_fails():
 
 def test_a_citation_of_a_present_revision_passes():
     d = copy()
-    edit(d, "sources/sources.md", lambda s: s + "\n- Bench heights from AC-BP-PB revision A and AC-BP-DR revision B.\n")
+    edit(d, "sources/sources.md", lambda s: s + "\n- Bench heights from AC-BP-PB revision B and AC-BP-DR revision B.\n")
     assert "citations.resolve" not in failing(d)
 
 

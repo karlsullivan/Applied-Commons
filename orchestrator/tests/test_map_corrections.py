@@ -1,5 +1,5 @@
 """Targeted regression cases for the corrections of the nine candidate maps
-(maintainer instruction 2026-12-14, section 3.2; ops/graph/2026-12-14-corrections).
+(maintainer instruction 2026-12-14, section 3.2).
 
 The rules, levels and sets are the corrected maps, copied into
 map_corrections_cases.json. Each case is one household's situation, chosen
