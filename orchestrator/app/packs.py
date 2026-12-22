@@ -174,9 +174,10 @@ def review_input(req: ReviewRequest) -> dict[str, Any]:
             "severity (blocker: must change before anyone builds it; major: must "
             "change before release; minor; note), file, location, issue, suggestion. "
             "recommendation: approve (no blocker or major issue), revise (say what in "
-            "the summary) or reject (unsafe or unworkable). List what you checked and "
-            "what you could not check. You grant no maturity and release nothing; an "
-            "unknown stays unknown." + focus + " Never invent sources, measurements or "
+            "the summary) or reject (unsafe or unworkable). Report briefly: a pack "
+            "with no blocker or major issue needs a summary of a few sentences and no "
+            "more. Leave 'checked' empty and list only what you could not check. You "
+            "grant no maturity and release nothing; an unknown stays unknown." + focus + " Never invent sources, measurements or "
             "test results."
         ),
         "output_format": (

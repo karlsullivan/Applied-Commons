@@ -1270,13 +1270,35 @@ REVIEW_RULE_BY = ("maintainer (delegation 2026-12-14; technology review rule, "
                   "applied by the maintenance pass)")
 
 
+#: What a review finding is about when the review rule itself puts it right:
+#: the maturity it replaces and the hazards it adds.
+_RULE_CORRECTS = re.compile(r"^(evidence_maturity|supported_maturity|failure_modes?|missing_hazards?|"
+                            r"hazards?)$")
+
+
+def _uncorrected(findings) -> list[str]:
+    """The attributes of a review's contradicted findings that the review
+    rule does not correct, in order, each once."""
+    out: list[str] = []
+    for f in findings or []:
+        if not isinstance(f, dict) or f.get("verdict") != "contradicted":
+            continue
+        attribute = str(f.get("attribute") or "claim").strip().lower()
+        if not _RULE_CORRECTS.match(attribute) and attribute not in out:
+            out.append(attribute)
+    return out
+
+
 def _apply_technology_reviews(cur, budget: int) -> dict:
     """Stage 17: a candidate technology's returned graph-review is applied
     under the maintainer's technology review rule (2026-12-17, automatic from
     2026-12-20). The review's sourced maturity becomes the record's and the
     hazards it lists join its failure modes. The record is then approved,
     naming the review, when the review recommends approve, or revise and the
-    record is neither safety-critical nor medical. A safety-critical or
+    record is neither safety-critical nor medical. A revise that finds a claim
+    wrong which the rule does not correct (anything but the maturity and the
+    hazards) is not applied: the record waits, unchanged, for whoever corrects
+    it (follow-up audit 2026-12-22). A safety-critical or
     medical record whose first review recommends revise is corrected and
     reviewed again (stage 13); one whose later review still does, and any
     record whose review recommends reject, waits for the maintainer, as does
@@ -1285,7 +1307,8 @@ def _apply_technology_reviews(cur, budget: int) -> dict:
         return {}
     cur.execute(
         "SELECT i.*, r.id AS review_id, r.job_id AS review_job, r.reviewer, r.recommendation, "
-        "r.missing_hazards, r.supported_maturity_min AS lo, r.supported_maturity_max AS hi, "
+        "r.missing_hazards, r.findings, r.supported_maturity_min AS lo, "
+        "r.supported_maturity_max AS hi, "
         "(SELECT count(*) FROM graph_reviews e WHERE e.subject_type = 'implementation' "
         " AND e.subject_id = i.id) AS reviews "
         "FROM implementations i JOIN capabilities c ON c.id = i.capability_id "
@@ -1304,6 +1327,11 @@ def _apply_technology_reviews(cur, budget: int) -> dict:
         rec = row["recommendation"]
         if rec == "reject" or (careful and rec != "approve" and row["reviews"] > 1):
             out["held"].append(row["code"])
+            continue
+        wrong = _uncorrected(row["findings"]) if rec == "revise" else []
+        if wrong:
+            out["held"].append(f"{row['code']}: review {row['review_id']} finds wrong, and the "
+                               f"rule does not correct: {', '.join(wrong)[:200]}")
             continue
         failure_modes = list(row["failure_modes"] or [])
         added = []
@@ -1446,11 +1474,35 @@ def _rank_done(cur) -> dict:
     return {r["stream"]: r["n"] for r in cur.fetchall() if r["stream"]}
 
 
+def _gap_ids(cur, capability_ids: list) -> set:
+    """The capabilities among these that are gaps: a human need requires the
+    capability (an active link of relevance 'required' to a need or to its
+    category) and no approved technology or design with supported field
+    evidence (E3 or more) provides it, filed under it or as a secondary
+    capability. No map is consulted: the maps are deferred (maintainer
+    2026-12-22). On the maps as they stood it gives the gaps they gave."""
+    cur.execute(
+        "SELECT DISTINCT l.capability_id FROM capability_links l "
+        "JOIN need_categories c ON c.id = l.category_id "
+        "WHERE l.status = 'active' AND l.relevance = 'required' AND c.track = 'need' "
+        "AND l.capability_id = ANY(%s)", (capability_ids,))
+    required = {r["capability_id"] for r in cur.fetchall()}
+    cur.execute(
+        "SELECT i.id, i.capability_id FROM implementations i "
+        "WHERE i.status = 'approved' AND i.capability_id = ANY(%s) "
+        "UNION SELECT i.id, t.capability_id FROM technology_capabilities t "
+        "JOIN implementations i ON i.id = t.technology_id "
+        "WHERE t.status = 'active' AND i.status = 'approved' AND t.capability_id = ANY(%s)",
+        (capability_ids, capability_ids))
+    rows = cur.fetchall()
+    supported = graph._supported(cur, [r["id"] for r in rows])
+    return required - {r["capability_id"] for r in rows if supported.get(r["id"], 0) >= 3}
+
+
 def _rank_capabilities(cur) -> list:
     """Approved capabilities on an approved map or linked to a human need
-    (_WORKED), best first: the most basic need layer, a gap (no approved
-    technology with field evidence) before a met capability, then the longest
-    without work."""
+    (_WORKED), best first: the most basic need layer, a gap (_gap_ids)
+    before a met capability, then the longest without work."""
     cur.execute(
         """
         SELECT c.id, c.code, c.name, min(cat.layer) AS layer,
@@ -1468,10 +1520,10 @@ def _rank_capabilities(cur) -> list:
         GROUP BY c.id
         """)
     caps = cur.fetchall()
-    gaps = {g["capability"]["code"] for g in _capability_gaps(cur)}
+    gaps = _gap_ids(cur, [c["id"] for c in caps])
     for c in caps:
         idle = research.RANK_IDLE_DAYS if c["idle_days"] is None else float(c["idle_days"])
-        c["gap"] = c["code"] in gaps
+        c["gap"] = c["id"] in gaps
         c["score"] = (research.LAYER_SCORE.get(c["layer"], 0.2) + (0.5 if c["gap"] else 0)
                       + min(idle, research.RANK_IDLE_DAYS) * 0.02)
     return sorted(caps, key=lambda c: (-c["score"], c["code"]))

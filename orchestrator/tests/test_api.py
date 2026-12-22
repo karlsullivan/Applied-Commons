@@ -5208,15 +5208,16 @@ def test_capability_ranking_queues_the_next_stage(client, monkeypatch):
     seed_gap()
     for n in range(5):  # enough on the lathe: its capability is asked about instead
         finding_on("gingery-lathe", f"Lathe finding {n}")
-    # The gap (pumping) first; a review of each candidate technology, then
-    # questions where findings are few; two items per capability a pass.
+    # Both are gaps a need requires, equally basic: in code order. A review of
+    # each candidate technology, then questions where findings are few; two
+    # items per capability a pass.
     assert ranked(client) == [
-        ("pumping", "graph-review"), ("pumping", "literature-collection"),
-        ("precision-turning", "graph-review"), ("precision-turning", "literature-collection")]
+        ("precision-turning", "graph-review"), ("precision-turning", "literature-collection"),
+        ("pumping", "graph-review"), ("pumping", "literature-collection")]
     rows = sql("SELECT q.question, q.status, q.subject_capability_id, i.code, j.input "
                "FROM questions q LEFT JOIN implementations i ON i.id = q.subject_implementation_id "
                "JOIN jobs j ON j.unit_key = 'literature-collection:question:' || q.id ORDER BY q.id")
-    (afridev, status, cap, code, payload), (turning, _, cap2, code2, _) = rows
+    (turning, _, cap2, code2, _), (afridev, status, cap, code, payload) = rows
     assert afridev.startswith("Afridev hand pump: measured performance") and status == "open"
     assert (cap, code) == (None, "hand-pump-afridev")
     assert turning.startswith("Precision turning: the technologies and designs")
@@ -5311,7 +5312,7 @@ def test_capability_ranking_waits_while_work_is_in_hand(client, monkeypatch):
     assert ranked(client) == []
     monkeypatch.setenv("RANK_LOW", str(have + 1))
     monkeypatch.setenv("RANK_TARGET", str(have + 1))
-    assert ranked(client) == [("pumping", "graph-review")]  # up to the target, no further
+    assert ranked(client) == [("precision-turning", "graph-review")]  # up to the target, no further
 
 
 def test_capability_ranking_focuses_paused_work(client, monkeypatch):
@@ -5322,7 +5323,7 @@ def test_capability_ranking_focuses_paused_work(client, monkeypatch):
     seed_gap()
     queued = discover(client)["ranked"]
     assert [(r["capability"], r["job_type"]) for r in queued] == [
-        ("pumping", "graph-review"), ("precision-turning", "graph-review")]
+        ("precision-turning", "graph-review"), ("pumping", "graph-review")]
     [(payload,)] = sql("SELECT input FROM jobs WHERE id = %s", queued[0]["id"])
     assert payload["maintainer_focus"]["focus"] == "capability ranking: rationalisation"
     assert claim(client, APOLLO, ["graph-review"]).json()["job"]["id"] == queued[0]["id"]
@@ -5445,6 +5446,93 @@ def test_returned_technology_reviews_are_applied_under_the_review_rule(client, m
     assert again["approved"] == [] and again["held"] == ["gingery-lathe"]
     monkeypatch.setenv("APPLY_REVIEWS", "0")
     assert discover(client)["technology_reviews"] == {}
+
+
+def test_a_revise_that_finds_a_claim_wrong_is_not_approved_by_the_rule(client, monkeypatch):
+    """Follow-up audit 2026-12-22: the rule corrects the maturity and the
+    hazards. A revise that contradicts anything else is left for whoever
+    corrects the record; nothing is changed and nothing approved."""
+    import main
+
+    monkeypatch.setenv("APPLY_REVIEWS", "1")
+    seed_gap()
+    before = sql("SELECT status, claimed_maturity_min, claimed_maturity_max, failure_modes, revision "
+                 "FROM implementations WHERE code = 'hand-pump-afridev'")
+    returned_review("hand-pump-afridev", "revise", [
+        "leather cup seals wear within a year in gritty water (Practical Action brief)"], (3, 4))
+    [(review,)] = sql("SELECT max(id) FROM graph_reviews")
+    wrong = [{"attribute": "evidence_maturity", "claim": "E4", "verdict": "contradicted"},
+             {"attribute": "failure_modes", "claim": "none listed", "verdict": "contradicted"},
+             {"attribute": "description.lift", "claim": "lifts 80 m", "verdict": "contradicted"},
+             {"attribute": "bootstrap_level", "claim": "B1", "verdict": "unsupported"}]
+    sql("UPDATE graph_reviews SET findings = %s::jsonb WHERE id = %s", json.dumps(wrong), review)
+    assert main._uncorrected(wrong) == ["description.lift"]
+    applied = discover(client)["technology_reviews"]
+    assert applied["approved"] == [] and applied["corrected"] == [] and "update" not in applied
+    assert applied["held"] == [f"hand-pump-afridev: review {review} finds wrong, and the rule does "
+                               f"not correct: description.lift"]
+    assert sql("SELECT status, claimed_maturity_min, claimed_maturity_max, failure_modes, revision "
+               "FROM implementations WHERE code = 'hand-pump-afridev'") == before
+    # What the rule does correct (maturity, hazards) is no bar to approval.
+    sql("UPDATE graph_reviews SET findings = %s::jsonb WHERE id = %s", json.dumps(wrong[:2] + wrong[3:]),
+        review)
+    assert discover(client)["technology_reviews"]["approved"] == ["hand-pump-afridev"]
+
+
+def test_a_reviewer_is_told_what_the_record_is(client):
+    """Follow-up audit 2026-12-22: an ordinary technology is not described to
+    its reviewer as safety-critical, and a review reports what it changes or
+    establishes, not every claim it confirmed."""
+    import graph
+    from psycopg.rows import dict_row
+
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "pressure-vessel", "kind": "technology", "capability": "pumping",
+         "name": "Pressure vessel", "safety_critical": True}]})
+    with psycopg.connect(DB_URL, row_factory=dict_row) as conn:
+        cur = conn.cursor()
+        brief = {}
+        for code in ("hand-pump-afridev", "pressure-vessel"):
+            cur.execute("SELECT * FROM implementations WHERE code = %s", (code,))
+            row = cur.fetchone()
+            brief[code] = (row["safety_critical"], graph.review_input(cur, "implementation", row)["instructions"])
+        cur.execute("SELECT * FROM capabilities WHERE code = 'pumping'")
+        capability = graph.review_input(cur, "capability", cur.fetchone())["instructions"]
+    critical, text = brief["pressure-vessel"]
+    assert critical and "It is safety-critical or medical: you are its independent check" in text
+    critical, text = brief["hand-pump-afridev"]
+    assert not critical and "It is not classified safety-critical or medical" in text
+    assert "It is safety-critical or medical" not in text
+    for text in (brief["hand-pump-afridev"][1], brief["pressure-vessel"][1], capability):
+        assert "Give a finding only where it changes or establishes something" in text
+        assert "one finding per claim" not in text and "one to three sentences" in text
+    assert "Always give one evidence_maturity finding" in brief["hand-pump-afridev"][1]
+    assert "evidence_maturity finding" not in capability
+
+
+def test_a_gap_is_judged_without_a_map(client, monkeypatch):
+    """The ranking step's gap is the capability's own: no approved technology
+    with field evidence. A capability on no map is a gap like any other."""
+    import main
+    from psycopg.rows import dict_row
+
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "capabilities": [
+        {"code": "fuel-making", "name": "Produce and prepare fuels"},
+        {"code": "feed-making", "name": "Produce and prepare animal feed"}],
+        "links": [{"capability": "fuel-making", "category": "Shelter, comfort and rest"},
+                  {"capability": "feed-making", "category": "Food and nutrition",
+                   "relevance": "supporting"}]})
+    for code in ("fuel-making", "feed-making"):
+        assert approve(client, "capabilities", graph_id("capabilities", code)).status_code == 200
+    with psycopg.connect(DB_URL, row_factory=dict_row) as conn:
+        cur = conn.cursor()
+        ranked_caps = {c["code"]: c for c in main._rank_capabilities(cur)}
+    # Required by a need and nothing proven for it: a gap, on a map or not. One
+    # that only supports a need is worked, but is no gap.
+    assert ranked_caps["fuel-making"]["gap"] and ranked_caps["pumping"]["gap"]
+    assert not ranked_caps["feed-making"]["gap"]
 
 
 def test_a_medical_technology_is_corrected_reviewed_again_then_held(client, monkeypatch):

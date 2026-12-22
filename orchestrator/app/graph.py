@@ -2168,8 +2168,25 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
     assessments = _assessments(cur, kind, row["id"])
     keys = {a["source"] for a in assessments if a.get("source")}
     record = _review_record(cur, kind, row)
+    # What the reviewer is told about the record is what the record is
+    # (follow-up audit 2026-12-22): the ranking step reviews ordinary candidate
+    # technologies with this brief too.
+    careful = bool(row.get("safety_critical")) or _medical(
+        cur, {v: k for k, v in NODES.items()}[kind], row)
+    why = ("It is safety-critical or medical: you are its independent check before the "
+           "maintainer decides on it, and health and safety material needs conservative "
+           "inference: an unknown stays unknown. " if careful else
+           "It is not classified safety-critical or medical: this review checks that it "
+           "is sound before it is approved. If you find it should be classified "
+           "safety-critical, say so first in the summary. ")
+    maturity = ""
     subject = ""
     if kind == "implementation":
+        maturity = ("Always give one evidence_maturity finding, with value E0-E5 and the "
+                    "source that establishes it. supported_maturity is the evidence maturity "
+                    "the sources you checked establish (E0 concept, E1 prototype, E2 "
+                    "independently replicated, E3 field deployed, E4 established engineering, "
+                    "E5 industrial commodity), or null. ")
         keys |= {s for s in (v.get("source_id") for v in row["validation"].values()) if s}
         if row.get("kind") in REALISING:
             cur.execute("SELECT name FROM implementations WHERE id = %s", (row["technology_id"],))
@@ -2199,34 +2216,33 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
         "sources": sources,
         "instructions": (
             "Independently review this candidate record in Applied Commons' capability "
-            "graph before the maintainer decides on it. It is safety-critical or medical, "
-            "and it was drafted by someone else (proposed_by): you are its independent "
-            "check, so do not take its claims on trust. Check each material claim, such "
-            "as evidence maturity, validation answers, performance figures and thresholds, "
-            "hazards and failure modes, and bootstrap level, against the cited source or "
-            "other reputable sources you retrieve yourself (standards bodies, WHO and other "
-            "UN agencies, peer-reviewed studies, established engineering references, "
-            "practitioner organisations). Applied Commons' own pages do not count. Give "
-            "one finding per claim: attribute (what the claim is about, e.g. "
-            "evidence_maturity, validation.built, threshold, hazard), the claim, and a "
-            "verdict: confirmed (a retrieved source says so: give its URL and the page or "
-            "section), unsupported (nothing found either way), contradicted (a source "
-            "says otherwise: give it) or unclear. For an evidence_maturity finding give "
-            "value as E0-E5. For an implementation, supported_maturity is the evidence "
-            "maturity the sources you checked establish (E0 concept, E1 prototype, E2 "
-            "independently replicated, E3 field deployed, E4 established engineering, "
-            "E5 industrial commodity), or null. " + subject + "List hazards and failure modes the "
+            "graph. It was drafted by someone else (proposed_by): do not take its claims "
+            "on trust. " + why + "Check each material claim, such as evidence maturity, "
+            "validation answers, performance figures and thresholds, hazards and failure "
+            "modes, and bootstrap level, against the cited source or other reputable "
+            "sources you retrieve yourself (standards bodies, WHO and other UN agencies, "
+            "peer-reviewed studies, established engineering references, practitioner "
+            "organisations). Applied Commons' own pages do not count. Review thoroughly "
+            "and report briefly. Give a finding only where it changes or establishes "
+            "something: a claim a source contradicts (contradicted: give the source), a "
+            "material claim you found nothing for either way (unsupported) or could not "
+            "settle (unclear), and each threshold, limit or safety figure you confirmed "
+            "(confirmed: give the source URL and the page or section), so the record can "
+            "cite it. A claim that simply holds needs no finding: the summary says the "
+            "rest hold. Each finding gives attribute (what the claim is about, e.g. "
+            "evidence_maturity, threshold, hazard, description), the claim and the "
+            "verdict. " + maturity + subject + "List hazards and failure modes the "
             "record misses, each as a plain statement for the record with its source in "
             "brackets (no URLs, no notes about the record or the review). "
-            "recommendation: approve (the material claims hold; list "
-            "missing hazards for the record, they do not by themselves require "
-            "revise), revise (a material claim is wrong or a serious hazard is "
-            "unaddressed: say what to change in the summary) or reject (unsafe or "
-            "wrong). List what you could not check. Health and safety material needs "
-            "conservative inference: an unknown stays unknown. " + research._COMMON
+            "recommendation: approve (the material claims hold; missing hazards do not "
+            "by themselves require revise), revise (a material claim is wrong or a "
+            "serious hazard is unaddressed: every change the record needs is a finding "
+            "or a missing hazard, and the summary says what to change) or reject (unsafe "
+            "or wrong). List only what you could not check. The summary is one to three "
+            "sentences. " + research._COMMON
         ),
         "output_format": (
-            '{"summary": "<one paragraph>", "review": {"recommendation": '
+            '{"summary": "<one to three sentences>", "review": {"recommendation": '
             '"approve|revise|reject", "summary": "", "findings": [{"attribute": '
             '"evidence_maturity", "claim": "", "verdict": "confirmed|unsupported|'
             'contradicted|unclear", "value": "E3", "source_url": "<url>", '
