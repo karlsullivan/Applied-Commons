@@ -5228,6 +5228,50 @@ def test_capability_ranking_queues_the_next_stage(client, monkeypatch):
     assert ranked(client) == []
 
 
+def test_capability_ranking_takes_a_capability_linked_to_a_need(client, monkeypatch):
+    """The maps are deferred (maintainer 2026-12-22): an approved capability on
+    no map is worked on when it is linked to a human need; a link to a
+    technical domain alone does not bring it in, nor does a link before the
+    capability is approved."""
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "capabilities": [
+        {"code": "fuel-making", "name": "Produce and prepare fuels"},
+        {"code": "fluid-handling", "name": "Contain and convey fluids"},
+        {"code": "feed-making", "name": "Produce and prepare animal feed"}],
+        "links": [{"capability": "fuel-making", "category": "Energy"},
+                  {"capability": "fuel-making", "category": "Shelter, comfort and rest",
+                   "relevance": "supporting"},
+                  {"capability": "fluid-handling", "category": "Energy"},
+                  {"capability": "feed-making", "category": "Food and nutrition"}],
+        "implementations": [
+            {"code": "firewood", "kind": "technology", "capability": "fuel-making", "name": "Seasoned firewood"},
+            {"code": "pipework", "kind": "technology", "capability": "fluid-handling", "name": "Pipework"},
+            {"code": "feed-mixing", "kind": "technology", "capability": "feed-making", "name": "Feed mixing"}]})
+    for code in ("fuel-making", "fluid-handling"):  # feed-making stays a candidate
+        assert approve(client, "capabilities", graph_id("capabilities", code)).status_code == 200
+    got = ranked(client)
+    assert ("fuel-making", "graph-review") in got and ("fuel-making", "literature-collection") in got
+    assert not {c for c, _ in got} & {"fluid-handling", "feed-making"}
+    [(subject,)] = sql("SELECT j.input->'subject'->>'code' FROM jobs j WHERE j.job_type = "
+                       "'literature-collection' AND j.input->>'ranked_capability' = 'fuel-making'")
+    assert subject == "firewood"
+    # Its question is one the literature stage researches; the candidate's would not be.
+    import main
+    [(n,)] = sql(f"SELECT count(*) FROM questions q LEFT JOIN projects p ON p.id = q.project_id "
+                 f"WHERE {main._FOR_LITERATURE} AND q.subject_implementation_id = %s",
+                 graph_id("implementations", "firewood"))
+    assert n == 1
+    sql("INSERT INTO questions (question, status, subject_implementation_id) VALUES ('How is feed mixed?', 'open', %s)",
+        graph_id("implementations", "feed-mixing"))
+    [(n,)] = sql(f"SELECT count(*) FROM questions q LEFT JOIN projects p ON p.id = q.project_id "
+                 f"WHERE {main._FOR_LITERATURE} AND q.subject_implementation_id = %s",
+                 graph_id("implementations", "feed-mixing"))
+    assert n == 0
+
+
 def test_capability_ranking_packs_ask_about_their_own_technology(client, monkeypatch):
     monkeypatch.setenv("RANK_TARGET", "1000")
     monkeypatch.setenv("RANK_LOW", "1000")

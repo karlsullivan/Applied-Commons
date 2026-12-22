@@ -1208,12 +1208,21 @@ def _subject_brief(cur, capability_id, implementation_id) -> dict | None:
     return None
 
 
+#: A capability is worked on when it is a node of an approved map, or when it
+#: is approved and linked to a human need (maintainer 2026-12-22: the maps are
+#: deferred, and a capability added since is on none). A link to a technical
+#: domain alone does not bring one in. s: capability_serves, sn: its category,
+#: sc: its capability.
+_WORKED = "(s.basis = 'map' OR (sn.track = 'need' AND sc.status = 'approved'))"
+_WORKED_JOIN = ("capability_serves s JOIN need_categories sn ON sn.id = s.category_id "
+                "JOIN capabilities sc ON sc.id = s.capability_id")
+
 #: The open questions the literature stage researches (q: the question, p:
 #: its project, if any).
-_FOR_LITERATURE = """q.status = 'open' AND NOT q.subject_unresolved
+_FOR_LITERATURE = f"""q.status = 'open' AND NOT q.subject_unresolved
           AND (p.status = 'active'
                OR (q.project_id IS NULL AND EXISTS (
-                   SELECT 1 FROM capability_serves s WHERE s.basis = 'map'
+                   SELECT 1 FROM {_WORKED_JOIN} WHERE {_WORKED}
                    AND s.capability_id = COALESCE(q.subject_capability_id,
                        (SELECT i.capability_id FROM implementations i
                         WHERE i.id = q.subject_implementation_id AND i.status <> 'rejected')))))"""
@@ -1222,7 +1231,7 @@ _FOR_LITERATURE = """q.status = 'open' AND NOT q.subject_unresolved
 def _collect_literature(cur, budget: int) -> list:
     """Stage 4: research each open question about a technical subject: those
     of active projects, and those with no project whose subject's capability
-    is on an approved map (closeout 2026-12-17: capability and technology
+    is worked on (_WORKED; closeout 2026-12-17: capability and technology
     research needs no engineering project)."""
     cur.execute(
         f"""
@@ -1438,9 +1447,10 @@ def _rank_done(cur) -> dict:
 
 
 def _rank_capabilities(cur) -> list:
-    """Approved capabilities on an approved map, best first: the most basic
-    need layer, a gap (no approved technology with field evidence) before a
-    met capability, then the longest without work."""
+    """Approved capabilities on an approved map or linked to a human need
+    (_WORKED), best first: the most basic need layer, a gap (no approved
+    technology with field evidence) before a met capability, then the longest
+    without work."""
     cur.execute(
         """
         SELECT c.id, c.code, c.name, min(cat.layer) AS layer,
@@ -1452,9 +1462,9 @@ def _rank_capabilities(cur) -> list:
                    (SELECT max(j.created_at) FROM jobs j
                     WHERE j.input->>'ranked_capability' = c.code))) / 86400 AS idle_days
         FROM capabilities c
-        JOIN capability_serves s ON s.capability_id = c.id AND s.basis = 'map'
+        JOIN capability_serves s ON s.capability_id = c.id
         JOIN need_categories cat ON cat.id = s.category_id
-        WHERE c.status = 'approved'
+        WHERE c.status = 'approved' AND (s.basis = 'map' OR cat.track = 'need')
         GROUP BY c.id
         """)
     caps = cur.fetchall()
@@ -1649,14 +1659,14 @@ def _rank_question(cur, stream, cap, template, subject):
 
 def _ready_for_engineering(cur) -> list:
     """Approved technologies with supported field evidence (E3 or more) and
-    an approved design, under a capability on an approved map, that no AC
-    build pack realises yet. Whether engineering starts is the maintainer's
-    decision."""
+    an approved design, under a capability that is worked on (_WORKED), that
+    no AC build pack realises yet. Whether engineering starts is the
+    maintainer's decision."""
     cur.execute(
         "SELECT t.id, t.code, c.code AS capability FROM implementations t "
         "JOIN capabilities c ON c.id = t.capability_id AND c.status = 'approved' "
         "WHERE t.kind = 'technology' AND t.status = 'approved' "
-        "AND EXISTS (SELECT 1 FROM capability_serves s WHERE s.capability_id = c.id AND s.basis = 'map') "
+        f"AND EXISTS (SELECT 1 FROM {_WORKED_JOIN} WHERE s.capability_id = c.id AND {_WORKED}) "
         "AND EXISTS (SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.status = 'approved') "
         "AND NOT EXISTS (SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.code LIKE %s "
         "AND d.status <> 'rejected') ORDER BY c.code, t.code", (research.PACK_PREFIX + "%",))
