@@ -16,14 +16,19 @@
     "software": "GPL-3.0-or-later"
   },
   "calculations": {},
+  "variant": {
+    "length": 600,
+    "width": 218,
+    "height": 400
+  },
   "status": {
     "release": "draft",
     "build_ready": false,
     "blockers": [
       "no independent review recorded (engineering/review.md)",
       "no physical test evidence (evidence/README.md)",
-      "no CAD model yet: AC workers do not draw",
-      "no assembly views or drawings yet: AC workers do not draw",
+      "no assembly views yet: they follow the model and the build stage",
+      "no nameplate yet: made at release",
       "pack.html, pack.pdf and okh.yml are made at release",
       "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
@@ -39,7 +44,13 @@
       "basis (job 2372): design-basis.md / stated load: the 20 kg doors-open contents load is an assumption to check; no tool-weight source exists in the brief, so the builder must weigh actual contents before service.",
       "basis (job 2372): design-basis.md / duty cycle: no duty-cycle source is available; stated as a use limit (occasional access, not a platform) rather than a quantified cycle life.",
       "basis (job 2372): design/parameters.json / lock hardware: a cabinet lock is specified by type and function only; no manufacturer or model is sourced.",
-      "basis (job 2372): general: the design is concept-stage (E0) and has not been physically tested; no test report or certification is claimed anywhere in the pack."
+      "basis (job 2372): general: the design is concept-stage (E0) and has not been physically tested; no test report or certification is claimed anywhere in the pack.",
+      "model (job 2452): design/parameters.json cleat.engagement: the basis states engagement = 90 x sin(45 deg) = 63.6 mm of bevel length, but the maintainer's review condition is the vertical bearing overlap of the two 18 mm cleats where they seat, which equals the panel thickness (18 mm). The model checks the 18 mm overlap (C1); the basis must reconcile the 63.6 mm figure with the 18 mm bearing-overlap condition before the fixing calculations are finalised.",
+      "model (job 2452): design/model.json let.top: the basis gives no installation/mounting height for the cabinet. The model assumes the cabinet top is 1400 mm above the floor (a standing-user height) so the fixings and load point can be placed; the basis must confirm or change the mounting height.",
+      "model (job 2452): design/parameters.json duty.loaded_cg_outboard: the 120 mm outboard centre of gravity is an assumption that depends on shelf arrangement; the basis should confirm it against the actual loaded-shelf layout, since the fixing moment is taken from it.",
+      "model (job 2452): design/parameters.json duty.stated_contents_load_doors_open: the 20 kg contents load is an assumption (no tool-weight source); the basis must have the builder weigh actual contents and confirm the total within the stated load and cleat capacity.",
+      "model (job 2452): design-basis.md: the basis names a lock and hinges in scope but gives no lock type, hinge positions or handle/reach point; the model places no lock/hinge/handle geometry because none is sourced. The basis should specify the lock type and door hardware so the model can place them.",
+      "model (job 2452): design-basis.md: fixing counts (4 lags into 2 studs for timber; 6 concrete screws for masonry) are pack decisions; the model places the two wall-cleat fixing points but the basis should confirm the fixing count and spacing against the actual wall type on site."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -59,18 +70,28 @@
         "design/parameters.json",
         "sources/sources.md"
       ]
+    },
+    {
+      "job": 2452,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-23T16:33:15.411715+00:00",
+      "files": [
+        "design/model.json"
+      ]
     }
   ],
   "deliverables": {
     "assembly_views": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no assembly views yet: they follow the model and the build stage"
     },
     "bom": {
       "missing": "the materials stage is not accepted yet"
     },
-    "cad": {
-      "missing": "no CAD model yet: AC workers do not draw"
-    },
+    "cad": [
+      "design/cad/model.scad",
+      "design/cad/model.stl"
+    ],
     "calculations": {
       "missing": "the calculations stage is not accepted yet"
     },
@@ -88,9 +109,9 @@
       "missing": "the materials stage is not accepted yet"
     },
     "design_basis": "design-basis.md",
-    "drawings": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
-    },
+    "drawings": [
+      "design/drawings/TC-001-general-arrangement.svg"
+    ],
     "economics": {
       "missing": "the costs stage is not accepted yet"
     },
@@ -102,7 +123,7 @@
       "missing": "the operation stage is not accepted yet"
     },
     "nameplate": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no nameplate yet: made at release"
     },
     "offline": {
       "missing": "pack.html, pack.pdf and okh.yml are made at release"
@@ -147,13 +168,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f52687903e119ff9673bff7d556c19990c1a7a1638a86d9611ed0712a3b2013d",
-      "bytes": 297
+      "sha256": "0efefeb6d3ca02d115b9681176d434eaabd21de6880bd24a4bfb283362bda688",
+      "bytes": 270
     },
     {
       "path": "LICENSE.md",
-      "sha256": "805336af2aecb90fd60acfbd7083df5dba6b025ad90239ede047bbd734f8315c",
-      "bytes": 445
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
     },
     {
       "path": "design-basis.md",
@@ -161,9 +182,39 @@
       "bytes": 12061
     },
     {
+      "path": "design/cad/model.scad",
+      "sha256": "0c8c15b1a4ab225eb46e486c37f45c52e183564bd0d045e9d993e801d0321e1d",
+      "bytes": 3101
+    },
+    {
+      "path": "design/cad/model.stl",
+      "sha256": "5b1ecaf3ecb19847a37188a3a6590994db9708ab6aa45e5c9ac9ebe07dbd3c14",
+      "bytes": 13792
+    },
+    {
+      "path": "design/drawings/TC-001-general-arrangement.svg",
+      "sha256": "cc90f58e0baf2f29b326625d3debba7a0510d7b6acf2772901ce1c27eef2993a",
+      "bytes": 8479
+    },
+    {
+      "path": "design/model-report.md",
+      "sha256": "86dbac5998c4603de4e55e8c7043cac927c70990e0825b5890630f326d735689",
+      "bytes": 2368
+    },
+    {
+      "path": "design/model.json",
+      "sha256": "a405a78b2b6b7d444516434d624d347645d0def68a11f5f156979b26f3502752",
+      "bytes": 6367
+    },
+    {
       "path": "design/parameters.json",
       "sha256": "5c11c8469dec7ca53cb037f4f67ec5c8c06d5bbbdc7d059f0374bf1e0d25e781",
       "bytes": 5751
+    },
+    {
+      "path": "design/parts.csv",
+      "sha256": "95b7108179f9795da3eb377fa29caaf024826e0dad605dd3ae37516ae7657ddc",
+      "bytes": 859
     },
     {
       "path": "engineering/review.md",
@@ -179,6 +230,11 @@
       "path": "sources/sources.md",
       "sha256": "3bd87b1da3a2508913c4017ef7603e07bc6ee9c5c8af068efcf678866c4c1920",
       "bytes": 5467
+    },
+    {
+      "path": "tools/model.py",
+      "sha256": "b19866de22589033f04876c2ac1adcbcd069d329e002ba16543a3b38ed8690de",
+      "bytes": 34962
     }
   ]
 }
