@@ -201,6 +201,50 @@ def check_contract(unit, pack, man, r):
         r.add(unit, "contract.requirements", not errs, "; ".join(errs))
 
 
+def _model_tool():
+    """The pack model tool (orchestrator/app/packmodel.py), or None away from the repository."""
+    app = os.path.abspath(os.path.join(HERE, "..", "orchestrator", "app"))
+    if not os.path.isfile(os.path.join(app, "packmodel.py")):
+        return None
+    if app not in sys.path:
+        sys.path.insert(0, app)
+    import packmodel
+    return packmodel
+
+
+def check_model(unit, pack, man, r):
+    """A revision with a parametric model (design/model.json): its drawing, CAD model, parts
+    list and report are what the model tool derives from the model, and every model check
+    passes. In a draft a failing check may stand if the manifest names it as a blocker."""
+    if not os.path.exists(os.path.join(pack, "design/model.json")):
+        return
+    tool = _model_tool()
+    if tool is None:
+        r.add(unit, "model.derived", True, "model tool not found beside the packs: not re-derived")
+        return
+    params = os.path.join(pack, "design/parameters.json")
+    res, files = tool.derive(read(params) if os.path.exists(params) else "{}",
+                             read(os.path.join(pack, "design/model.json")),
+                             str(man.get("id")), str(man.get("revision")), str(man.get("title") or ""))
+    own = os.path.join(pack, "tools/model.py")
+    if os.path.exists(own) and read(own) == read(tool.__file__):
+        differ = [p for p, text in sorted(files.items())
+                  if not os.path.exists(os.path.join(pack, p)) or read(os.path.join(pack, p)) != text]
+        r.add(unit, "model.derived", not differ,
+              "not what design/model.json gives: " + ", ".join(differ) if differ else "")
+    else:
+        r.add(unit, "model.derived", True, "made with another version of the model tool: not re-derived")
+    s = tool.summary(res)
+    bad = s["errors"] + s["failing"]
+    status = man.get("status") or {}
+    blockers = " ".join(status.get("blockers") or [])
+    named = (all("model check " + f.split(":")[0] in blockers for f in s["failing"])
+             and (not s["errors"] or "model cannot be drawn" in blockers))
+    stands = bool(bad) and named and not status.get("build_ready")
+    r.add(unit, "model.checks", not bad or stands,
+          "%d failing, each named as a blocker" % len(bad) if stands else "; ".join(bad)[:600])
+
+
 def _lib_version(folder):
     v = re.search(r"^VERSION = \"([^\"]+)\"", read(os.path.join(folder, "__init__.py")), re.M)
     return v and v.group(1)
@@ -307,6 +351,7 @@ def run(packs_dir, own=False, registered=None):
             check_revision(unit, pack, man, r)
             check_citations(unit, pack, man, packs_dir, r)
             check_contract(unit, pack, man, r)
+            check_model(unit, pack, man, r)
             check_library(unit, pack, man, packs_dir, r)
             check_test_record(unit, pack, man, r)
         except (OSError, KeyError, ValueError, AttributeError) as e:

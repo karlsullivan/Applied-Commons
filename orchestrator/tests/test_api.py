@@ -3749,6 +3749,39 @@ def test_a_pack_draft_of_an_ac_design_needs_no_project(client):
     assert stored["output"]["files"]["design-basis.md"] == "# AC-BP-HP revision A\n"
     assert client.get("/jobs/999999").status_code == 404
 
+def test_the_model_stage_is_checked_by_the_model_tool(client):
+    """The model stage's one file is worked out by the model tool when the job returns: a
+    model that cannot be drawn is refused, a failing check is kept with the result."""
+    import packmodel
+    import packs
+    import test_packmodel
+    parameters = json.dumps(test_packmodel.PARAMS)
+    r = client.post("/packs/drafts/requests", json=draft_request(
+        stage="model", template={"design/model.json": packmodel.example()},
+        earlier={"design/parameters.json": parameters}))
+    assert r.status_code == 200, r.text
+    job, done = run_job(client, "build-pack", draft_out(**{"design/model.json": packmodel.example()}))
+    assert done.status_code == 200, done.text
+    assert set(job["input"]["tools"]) == {"model.py", "MODEL-GUIDE.md"}
+    assert "python3 model.py" in job["input"]["instructions"]
+    assert job["input"]["files_allowed"] == ["design/model.json"]
+    out = sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0]
+    assert out["model"]["failing"] == [] and out["model"]["errors"] == [] and out["model"]["parts"] == 9
+
+    broken = json.loads(packmodel.example())
+    broken["parts"][0]["size"] = ["=no.such.parameter", 45, 95]
+    with pytest.raises(ValueError, match="cannot be drawn"):
+        packs.validate_draft(job["input"], draft_out(**{"design/model.json": json.dumps(broken)}))
+    with pytest.raises(ValueError, match="format must be"):
+        packs.validate_draft(job["input"], draft_out(**{"design/model.json": "{}"}))
+    failing = json.loads(packmodel.example())
+    failing["checks"].append({"id": "C9", "what": "never true", "expr": "=1 > 2"})
+    kept = packs.validate_draft(job["input"], draft_out(**{"design/model.json": json.dumps(failing)}))
+    assert kept["model"]["failing"] == ["C9: never true"]
+    # Other stages carry no tools.
+    assert "tools" not in packs.draft_input(packs.DraftRequest(**draft_request()))
+
+
 def test_pack_drafts_do_not_complete_a_project(client):
     pid = project(client, code="PUMP-3")
     for stage in ("basis", "calculations", "materials", "build"):

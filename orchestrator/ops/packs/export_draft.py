@@ -33,6 +33,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_job import STAGES, call, get  # noqa: E402
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+import packmodel  # noqa: E402
+
 SCHEMA = "ac-pack-manifest/0.2"
 DELIVERABLES = {
     "assembly_views": None, "bom": "materials/bom.csv", "cad": None,
@@ -52,10 +55,10 @@ DELIVERABLES = {
     "validation": ["commissioning/test-record.csv", "evidence/README.md"],
 }
 REASONS = {
-    "assembly_views": "no assembly views or drawings yet: AC workers do not draw",
-    "cad": "no CAD model yet: AC workers do not draw",
-    "drawings": "no assembly views or drawings yet: AC workers do not draw",
-    "nameplate": "no assembly views or drawings yet: AC workers do not draw",
+    "assembly_views": "no assembly views yet: they follow the model and the build stage",
+    "cad": "no drawing or CAD model yet: the model stage is not accepted",
+    "drawings": "no drawing or CAD model yet: the model stage is not accepted",
+    "nameplate": "no nameplate yet: made at release",
     "offline": "pack.html, pack.pdf and okh.yml are made at release",
     "printable_pdf": "pack.html, pack.pdf and okh.yml are made at release",
     "okh": "pack.html, pack.pdf and okh.yml are made at release",
@@ -93,9 +96,39 @@ def sha256(folder: str, path: str) -> str:
         return hashlib.sha256(fh.read()).hexdigest()
 
 
-def deliverables(folder: str, missing: dict, not_applicable: dict) -> tuple[dict, list]:
+def model_files(folder: str, pack: str, revision: str, title: str) -> tuple[dict, dict | None]:
+    """With a parametric model in the revision (design/model.json): write what the model tool
+    derives from it (drawing, CAD model, parts list, report) and a copy of the tool, and return
+    the deliverables they fill and the tool's summary. The tool is arithmetic on two JSON
+    files: no drafted code runs."""
+    model = os.path.join(folder, "design/model.json")
+    if not os.path.exists(model):
+        return {}, None
+    params = os.path.join(folder, "design/parameters.json")
+    with open(model, encoding="utf-8") as fh:
+        model_text = fh.read()
+    parameters_text = "{}"
+    if os.path.exists(params):
+        with open(params, encoding="utf-8") as fh:
+            parameters_text = fh.read()
+    res, files = packmodel.derive(parameters_text, model_text, pack, revision, title)
+    drawing = packmodel.DRAWING.format(code=packmodel.code_of(pack))
+    for path in (drawing, packmodel.SCAD, packmodel.STL, packmodel.PARTS):
+        if path not in files and os.path.exists(os.path.join(folder, path)):
+            os.remove(os.path.join(folder, path))  # a model that cannot be drawn keeps no old drawing
+    for path, text in files.items():
+        write(folder, path, text)
+    with open(packmodel.__file__, encoding="utf-8") as fh:
+        write(folder, "tools/model.py", fh.read())
+    derived = {"drawings": [drawing], "cad": [packmodel.SCAD, packmodel.STL]} if drawing in files else {}
+    return derived, packmodel.summary(res)
+
+
+def deliverables(folder: str, missing: dict, not_applicable: dict,
+                 derived: dict | None = None) -> tuple[dict, list]:
     out, blockers = {}, []
     for key, paths in DELIVERABLES.items():
+        paths = (derived or {}).get(key, paths)
         if key in not_applicable:
             out[key] = {"applicable": False, "rationale": not_applicable[key]}
             continue
@@ -173,7 +206,7 @@ def check(packs_dir: str, unit: str, folder: str, man: dict) -> list:
     import check_packs as cp
     r = cp.Report()
     for fn, extra in ((cp.check_revision, ()), (cp.check_citations, (packs_dir,)),
-                      (cp.check_contract, ()), (cp.check_test_record, ())):
+                      (cp.check_contract, ()), (cp.check_model, ()), (cp.check_test_record, ())):
         args = (unit, folder, man) + extra + (r,)
         try:
             fn(*args)
@@ -222,19 +255,26 @@ def main() -> int:
         "root: `Licence-Hardware.md`, `Licence-Docs.md`, `Licence.md`).\n\n| Files | Licence |\n|---|---|\n"
         "| Design files: `design/`, `materials/` | CERN-OHL-S-2.0 |\n"
         "| Documents: all `.md` files | CC-BY-SA-4.0 |\n"
-        "| Software: `engineering/calculations/calc.py` | GPL-3.0-or-later |\n\n"
+        "| Software: `engineering/calculations/calc.py`, `tools/` | GPL-3.0-or-later |\n\n"
         "Upstream designs and third-party material keep their own licences: see `ATTRIBUTION.md`.\n"))
     write(folder, "CHANGELOG.md", (
         f"# Change log\n\n## Revision {args.revision} (draft {today})\n\n"
         f"- Drafted by AC build-pack jobs {jobs_text}, stage by stage, from the released packs' "
-        "format; each stage reviewed by Claude Code against the template and the pack checks "
-        "(engineering/review.md). Not built, not independently reviewed, not released.\n"))
+        "format. engineering/review.md says which stages have been reviewed. Not built, not "
+        "independently reviewed, not released.\n"))
     if not os.path.exists(os.path.join(folder, "evidence/README.md")):
         write(folder, "evidence/README.md", (
             f"# Evidence: {own}\n\nNo physical test evidence yet. Photographs, measurements and "
             "signed test records from builds go here, named by test id (commissioning/test-record.csv).\n"))
     params = os.path.join(folder, "design/parameters.json")
-    d, blockers = deliverables(folder, pairs(args.missing), pairs(args.not_applicable))
+    derived, model = model_files(folder, args.pack, args.revision, args.title)
+    d, blockers = deliverables(folder, pairs(args.missing), pairs(args.not_applicable), derived)
+    model_blockers, model_notes = [], []
+    if model:
+        if model["errors"]:
+            model_blockers.append("model cannot be drawn: " + "; ".join(model["errors"][:3]))
+        model_blockers += [f"model check {f}" for f in model["failing"]]
+        model_notes = [f"model: {w}" for w in model["warnings"][:12]]
     priced, unpriced = cost(folder)
     graph = {x["code"]: x for x in get(args.api, "/graph/export?candidates=true")["implementations"]}
     design = graph.get(args.design) or {}
@@ -248,8 +288,13 @@ def main() -> int:
         "licences": LICENCES,
         "calculations": calculations(folder),
         **({"cost": priced} if priced else {}),
-        "status": {"release": "draft", "build_ready": False, "blockers": STANDING + blockers + unpriced,
-                   "limitations": ["a draft: not built, not independently reviewed, not released"] + gaps,
+        **({"variant": {k: int(v) if float(v).is_integer() else v
+                        for k, v in zip(("length", "width", "height"), model["size"])}}
+           if model and model.get("size") else {}),
+        "status": {"release": "draft", "build_ready": False,
+                   "blockers": STANDING + blockers + model_blockers + unpriced,
+                   "limitations": ["a draft: not built, not independently reviewed, not released"] + gaps
+                   + model_notes,
                    "package_maturity": {"claimed_by_author": None, "granted": None,
                                         "note": "the author may not grant maturity; the release gate "
                                                 "and an independent review do"}},

@@ -14,10 +14,12 @@ import hashlib
 import io
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+import packmodel
 from modular import _Clipped
 
 REVIEW = "pack-review"
@@ -260,6 +262,7 @@ DRAFT_PRIORITY = 0.95
 #: The files each stage writes, in drafting order.
 STAGES = {
     "basis": ("design-basis.md", "design/parameters.json", "sources/sources.md", "ATTRIBUTION.md"),
+    "model": ("design/model.json",),
     "calculations": ("engineering/calculations/calc.py", "engineering/calculations/results.md",
                      "engineering/calculations/results.json", "engineering/risk-assessment.md"),
     "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
@@ -269,6 +272,8 @@ STAGES = {
               "commissioning/test-record.csv"),
     "operation": ("operation/operating-guide.md", "operation/maintenance.md", "README.md"),
 }
+#: The model tool's own text: the worker of a model stage runs it on its draft.
+_MODEL_TOOL = Path(packmodel.__file__).read_text(encoding="utf-8")
 MAX_DRAFT_INPUT_CHARS = 150_000
 MAX_DRAFT_FILE_CHARS = 60_000
 MAX_DRAFT_OUTPUT_CHARS = 180_000
@@ -289,6 +294,21 @@ _STAGE_TASKS = {
         "each {\"value\", \"unit\", \"source\"}. sources/sources.md: every source the pack relies "
         "on, with URL, licence and what it supports. ATTRIBUTION.md: the upstream design, its "
         "authors and licence, and what this pack adds or changes."),
+    "model": (
+        "design/model.json: the whole design placed in space as one parametric model, format "
+        "ac-pack-model/1. 'tools' holds MODEL-GUIDE.md (the format, with a worked example: read it "
+        "first) and model.py (the checker that will be run on your file). Put every physical part "
+        "of the design, and every point its function depends on (pivots, contact points, fixings, "
+        "what the user must reach), in one frame in millimetres, each number a value or an "
+        "'=expression' of design/parameters.json (in 'earlier'), so that the drawing, the CAD "
+        "model and the parts list are generated from this file and from nothing else. State a "
+        "check for every geometric condition the design needs to work and for every overall "
+        "dimension the design basis gives. Save design/parameters.json and your "
+        "design/model.json in a folder, save model.py beside it and run 'python3 model.py "
+        "<folder>' until it reports no ERROR, no FAIL and nothing FOUND: a failing check is "
+        "fixed in the geometry, never deleted or loosened. If design/parameters.json or "
+        "design-basis.md is wrong, or lacks a value the geometry needs, do not change them: put "
+        "the value in the model's 'let' with a note, and say in 'gaps' what the basis must change."),
     "calculations": (
         "engineering/calculations/calc.py: a Python 3 standard-library script, run from the pack "
         "folder, that reads design/parameters.json and checks each performance requirement and "
@@ -296,7 +316,8 @@ _STAGE_TASKS = {
         "Run it and write its output into results.json (pack, revision, parameters_sha256_12: "
         "the first 12 hex digits of the SHA-256 of parameters.json's bytes, and checks: [{id, "
         "what, value, limit, unit, pass}]) and results.md (each check: method, inputs, source, "
-        "margin, and the assumptions). engineering/risk-assessment.md: the hazards of making, "
+        "margin, and the assumptions). Where 'earlier' holds design/model.json, take spans, "
+        "heights and positions from it, not from prose. engineering/risk-assessment.md: the hazards of making, "
         "installing, using and maintaining it, each with severity, likelihood, controls and "
         "residual risk."),
     "materials": (
@@ -305,7 +326,9 @@ _STAGE_TASKS = {
         "to buy each item, lead times, the substitutes allowed and what must not be "
         "substituted. tools.csv: the tools and gauges each step needs. cut-list.csv and "
         "stock-plan.csv: parts cut from stock and the stock to buy (with no cut parts, a header "
-        "and one row saying so). Leave the BOM's price columns blank: the next stage fills them."),
+        "and one row saying so). Where 'earlier' holds design/parts.csv (generated from the "
+        "model), take every cut part, its size and its quantity from it. Leave the BOM's price "
+        "columns blank: the next stage fills them."),
     "costs": (
         "materials/prices.csv: a dated price for each line of materials/bom.csv (in 'earlier'), "
         "with a 'match' column for each (specified: the product priced meets the line's "
@@ -441,6 +464,8 @@ def draft_input(req: DraftRequest) -> dict[str, Any]:
             '"", "source_type": ""}]}'),
         "brief": req.brief, "template": req.template, "earlier": req.earlier,
         "previous": req.previous, "findings": req.findings,
+        **({"tools": {"model.py": _MODEL_TOOL, "MODEL-GUIDE.md": packmodel.GUIDE}}
+           if req.stage == "model" else {}),
     }
 
 
@@ -485,9 +510,23 @@ def validate_draft(payload: dict, output: dict) -> dict[str, Any]:
         files[path] = text if text.endswith("\n") else text + "\n"
     if not files:
         raise ValueError("files must not be empty")
+    extra = {}
+    if "design/model.json" in files:
+        # The model tool works the file out (arithmetic only: no drafted code runs). A model
+        # it cannot draw is refused like any unreadable file; a failing check or a part that
+        # touches nothing is kept with the result, for the export and the reviewer.
+        model = json.loads(files["design/model.json"])
+        if not isinstance(model, dict) or model.get("format") != packmodel.FORMAT:
+            raise ValueError(f"design/model.json: format must be {packmodel.FORMAT!r}")
+        parameters = (payload.get("earlier") or {}).get("design/parameters.json")
+        if parameters:
+            res = packmodel.resolve(json.loads(parameters), model)
+            if res["errors"]:
+                raise ValueError("design/model.json cannot be drawn: " + "; ".join(res["errors"][:6]))
+            extra["model"] = packmodel.summary(res)
     total = sum(len(v) for v in files.values())
     if total > MAX_DRAFT_OUTPUT_CHARS:
         raise ValueError(f"files hold {total} characters; the limit is {MAX_DRAFT_OUTPUT_CHARS}")
     missing = [p for p in allowed if p not in files]
     return {**output, "summary": result.summary, "files": files, "gaps": result.gaps,
-            "missing": missing}
+            "missing": missing, **extra}

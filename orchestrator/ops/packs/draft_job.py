@@ -30,6 +30,7 @@ import urllib.request
 # As orchestrator/app/packs.py STAGES (a test keeps them the same).
 STAGES = {
     "basis": ("design-basis.md", "design/parameters.json", "sources/sources.md", "ATTRIBUTION.md"),
+    "model": ("design/model.json",),
     "calculations": ("engineering/calculations/calc.py", "engineering/calculations/results.md",
                      "engineering/calculations/results.json", "engineering/risk-assessment.md"),
     "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
@@ -42,23 +43,27 @@ STAGES = {
 # The accepted files each stage works from (the whole revision does not fit one request).
 EARLIER = {
     "basis": (),
-    "calculations": ("design-basis.md", "design/parameters.json", "sources/sources.md"),
+    "model": ("design-basis.md", "design/parameters.json"),
+    "calculations": ("design-basis.md", "design/parameters.json", "sources/sources.md",
+                     "design/model.json", "design/parts.csv"),
     "materials": ("design-basis.md", "design/parameters.json", "sources/sources.md",
-                  "engineering/calculations/results.md"),
+                  "engineering/calculations/results.md", "design/parts.csv"),
     "costs": ("design-basis.md", "materials/bom.csv", "materials/procurement.md"),
     "build": ("design-basis.md", "design/parameters.json", "engineering/calculations/results.md",
-              "engineering/risk-assessment.md", "materials/bom.csv", "materials/tools.csv"),
+              "engineering/risk-assessment.md", "materials/bom.csv", "materials/tools.csv",
+              "design/parts.csv"),
     "operation": ("design-basis.md", "engineering/calculations/results.md",
                   "engineering/risk-assessment.md", "materials/bom.csv",
                   "construction/instructions.md", "commissioning/acceptance-tests.md"),
 }
 # The project's old-format build sections each stage can use.
-OLD_SECTIONS = {"basis": ("design",), "calculations": ("design", "test"),
+OLD_SECTIONS = {"basis": ("design",), "model": ("design",), "calculations": ("design", "test"),
                 "materials": ("bom",), "costs": ("bom",), "build": ("design", "test"), "operation": ("test",)}
 # What each stage needs from the brief (a worker's context is limited).
 BRIEF = {
     "basis": ("design", "design_knowledge", "technology", "technology_knowledge", "capability_knowledge", "related_designs",
               "project", "assessment_fit", "research", "safety_review", "earlier_build_sections", "sources"),
+    "model": ("design", "design_knowledge", "technology", "project"),
     "calculations": ("design", "design_knowledge", "technology", "technology_knowledge", "project", "safety_review",
                      "earlier_build_sections"),
     "materials": ("design", "design_knowledge", "technology", "related_designs", "project", "earlier_build_sections", "sources"),
@@ -220,6 +225,11 @@ def main() -> int:
     if args.stage not in STAGES:
         sys.exit(f"stage must be one of {list(STAGES)}")
     template = read_files(os.path.join(args.packs, args.template), STAGES[args.stage])
+    if args.stage == "model" and not template:
+        # No released pack has a model yet: the tool's own worked example stands in.
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+        import packmodel
+        template = {"design/model.json": packmodel.example()}
     earlier = read_files(os.path.join(args.packs, args.pack, args.revision), EARLIER[args.stage])
     previous = {}
     if args.redraft:

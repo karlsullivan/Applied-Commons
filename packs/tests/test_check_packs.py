@@ -231,6 +231,44 @@ def test_a_numbered_requirements_heading_is_read():
     assert "contract.requirements" in failing(d)
 
 
+MODEL = {"format": "ac-pack-model/1", "parts": [
+    {"id": "base", "name": "Base", "shape": "box", "size": [400, 300, 45], "at": [0, 0, 0]},
+    {"id": "post", "name": "Post", "shape": "box", "size": [45, 45, 500], "at": [0, 0, 45]}],
+    "checks": [{"id": "C1", "what": "the post stands on the base", "expr": "=zmin('post') == zmax('base')"}]}
+
+
+def add_model(d, model):
+    """Put a parametric model into the test revision as the export does: the model, what the
+    model tool derives from it, and a copy of the tool."""
+    tool = G._model_tool()
+    man = json.loads(G.read(path(d, "manifest.json")))
+    _, files = tool.derive(G.read(path(d, "design/parameters.json")), json.dumps(model),
+                           man["id"], man["revision"], man.get("title") or "")
+    files = dict(files, **{"design/model.json": json.dumps(model), "tools/model.py": G.read(tool.__file__)})
+    for rel, text in files.items():
+        os.makedirs(os.path.dirname(path(d, rel)), exist_ok=True)
+        with open(path(d, rel), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+
+
+def test_a_model_and_what_is_derived_from_it_must_agree():
+    d = copy()
+    add_model(d, MODEL)
+    assert not {"model.derived", "model.checks"} & failing(d)
+    edit(d, "design/parts.csv", lambda s: s.replace(",500,", ",480,"))
+    assert "model.derived" in failing(d)
+
+
+def test_a_failing_model_check_stops_a_released_pack_and_may_stand_in_a_draft():
+    d = copy()
+    bad = dict(MODEL, checks=[{"id": "C1", "what": "the post floats", "expr": "=zmin('post') > 100"}])
+    add_model(d, bad)
+    assert "model.checks" in failing(d)
+    edit_json(d, "manifest.json", lambda m: dict(m, status=dict(
+        m["status"], build_ready=False, blockers=["model check C1: the post floats"])))
+    assert "model.checks" not in failing(d)
+
+
 def set_record(d, fn):
     p = path(d, "commissioning/test-record.csv")
     rows = list(csv.DictReader(open(p, encoding="utf-8")))
