@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage was reviewed on 2026-12-23 and sent back for a redraft.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage was reviewed twice on 2026-12-23: sent back, then passed to the model stage with conditions that the model and the calculations must settle.** Nothing in this revision is released, built or tested, the conditions are open, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -26,6 +26,30 @@ Findings that must be settled:
 What holds and should be kept: the scope; the torque-to-force arithmetic (9 N m / (0.20 x 0.019 m) = 2.4 kN) with its factor marked as an assumption; the rule that the vise is fixed to the bench before any load, with its tests; the assumptions list and the limits of use.
 
 Not checked in this review: design/parameters.json; the source quotations against the sources.
+
+### Basis redraft, as returned by draft job 2441
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design-basis.md |
+| Date | 2026-12-23 |
+| Recommendation (approve, revise, reject) | approve to proceed to the model stage, with conditions; the basis text is corrected when the model and the calculations are accepted |
+
+Settled since the first review: the headings are the template's; the vise is described as it is (a rear jaw fixed to the bench with the two screws held in it, a front jaw pressed on by a nut on each screw, holes larger than the screw); one set of dimensions (screws 360 apart, 340 clear, jaws 500 long, opening 100); M20 rod, ISO nuts and washers, C24 or European hardwood; a holding test in place of the luggage scale.
+
+Errors in the basis as it stands, each a condition on a later stage:
+
+1. **The holding test load is five times too small.** "49 N per kilogram" makes 10 kg stand for 490 N; 10 kg is 98 N. The 450 N the vise must resist is about 46 kg. For the calculations stage.
+2. **The washer bearing check is wrong three ways.** It puts the force of both screws (4500 N) on one washer, takes the washer's bearing area as 763 mm2 where it is 729, and compares with 12 N/mm2 where C24 compression across the grain is 2.5 N/mm2 (EN 338; the calculation library's value). Done properly, 2250 N on 729 mm2 is 3.1 N/mm2: more than C24 allows, so softwood jaws need a larger washer. For the calculations stage.
+3. **Where the vise sits is contradictory.** The coordinates put the jaws above the bench top; the fixing puts the rear carrier against the bench's front edge. For the model stage.
+4. **The parts are not one list**: a rear carrier 50 thick and 60 thick; a front carrier and a separate "front jaw". For the model stage.
+5. **The screw is 530 long by an unexplained 245 mm margin**, to be made from two rods and a coupler; and the 200 mm overhang limit is reached by the jaws alone at maximum opening, before nuts and screw ends. For the model stage.
+6. EN 338 is cited as [S1], which is another source.
+
+The arithmetic in the basis prose is where the errors are: the checks belong in the calculations stage, done with the calculation library.
+
+Not checked in this review: design/parameters.json, sources/sources.md and ATTRIBUTION.md; the source quotations against the sources.
 
 ## Required before release
 
