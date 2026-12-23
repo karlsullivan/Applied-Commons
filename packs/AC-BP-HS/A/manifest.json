@@ -3,7 +3,7 @@
   "id": "AC-BP-HS",
   "revision": "A",
   "title": "Shaving horse with a foot-operated pivoting clamp",
-  "parameters_sha256_12": "1db9e34554fe",
+  "parameters_sha256_12": "7f344c809afa",
   "graph": {
     "design": "ac-bp-hs",
     "capabilities": [
@@ -22,8 +22,9 @@
     "blockers": [
       "no independent review recorded (engineering/review.md)",
       "no physical test evidence (evidence/README.md)",
-      "no CAD model yet: AC workers do not draw",
-      "no assembly views or drawings yet: AC workers do not draw",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
       "pack.html, pack.pdf and okh.yml are made at release",
       "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
@@ -41,7 +42,13 @@
       "basis (job 2371): drawings, cut list and instructions: later stages of the pack; this basis only fixes the parameters they generate from.",
       "basis (job 2418): design/parameters.json - no structural strength values: EN 338 C24 and fastener-capacity data were not retrieved in this revision, so no Eurocode utilisation is claimed; the basis states the duty cases and the lever/hold/stability arithmetic, and leaves the member checks to the calculations stage with cited standards.",
       "basis (job 2418): design-basis.md cost row - no price source retrieved; no price claimed.",
-      "basis (job 2418): Commissioning tests (hold, slip, overturning, stability observation) are acceptance criteria, not results: they have not been run."
+      "basis (job 2418): Commissioning tests (hold, slip, overturning, stability observation) are acceptance criteria, not results: they have not been run.",
+      "basis (job 2440): Friction coefficient mu = 0.5 (hardwood on wet hardwood) is an assumption to check by slip test on the prototype; it is not a measured value.",
+      "basis (job 2440): Drawknife pull 250 N is an assumption to check by pull test; not measured.",
+      "basis (job 2440): Linkage efficiency 0.7 (pin friction, link alignment) is an assumption to check by measuring clamp force against foot force on the prototype.",
+      "basis (job 2440): Fastener capacities (ISO 8.8 screws, M12 pivot bolt) are supplier-declared, not computed here.",
+      "basis (job 2440): The <= EUR 150 material cost is an estimate marked supplier-declared; no price source was retrieved for this revision.",
+      "basis (job 2440): No commissioning or slip test has been run; the acceptance criteria are stated but unverified (a test not done is not done)."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -73,17 +80,29 @@
         "design/parameters.json",
         "sources/sources.md"
       ]
+    },
+    {
+      "job": 2440,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-23T09:51:08.889180+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
     }
   ],
   "deliverables": {
     "assembly_views": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no assembly views yet: they follow the model and the build stage"
     },
     "bom": {
       "missing": "the materials stage is not accepted yet"
     },
     "cad": {
-      "missing": "no CAD model yet: AC workers do not draw"
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
     },
     "calculations": {
       "missing": "the calculations stage is not accepted yet"
@@ -103,7 +122,7 @@
     },
     "design_basis": "design-basis.md",
     "drawings": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
     },
     "economics": {
       "missing": "the costs stage is not accepted yet"
@@ -116,7 +135,7 @@
       "missing": "the operation stage is not accepted yet"
     },
     "nameplate": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no nameplate yet: made at release"
     },
     "offline": {
       "missing": "pack.html, pack.pdf and okh.yml are made at release"
@@ -156,28 +175,28 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "491c29d68dc606b625265623b50cd7c9055ea20d43542ba45eccdafb65f78631",
-      "bytes": 3100
+      "sha256": "e9d320190297122a8fa58c74dde78075b08a1ce4838931598f416ec5bf51efef",
+      "bytes": 3727
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "886f5fe2b1d9f68574f8d8762d0d28d3a45274e066908a2c3648a6446a406549",
-      "bytes": 311
+      "sha256": "07ece0e2c046429977d2bd1508b7a0f29cc17755984c6d3f667b4d630826915d",
+      "bytes": 284
     },
     {
       "path": "LICENSE.md",
-      "sha256": "805336af2aecb90fd60acfbd7083df5dba6b025ad90239ede047bbd734f8315c",
-      "bytes": 445
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
     },
     {
       "path": "design-basis.md",
-      "sha256": "f0215f4330ea39d1838667ee1d8d19387dcb439b071bfb8037f4d53e274ed864",
-      "bytes": 21906
+      "sha256": "70f6c7e288b9d3ae16d6d24be6f3c3fd7d5b8f3d53d0bdce9b017337887676f4",
+      "bytes": 19969
     },
     {
       "path": "design/parameters.json",
-      "sha256": "1db9e34554feb3bfa6f9e1b869b9b3d44ed6711d7653b762d01d8640f7a6b500",
-      "bytes": 8559
+      "sha256": "7f344c809afa02e309974f873bde16de32918dddc6af8a00eb367fc95d36a30c",
+      "bytes": 3459
     },
     {
       "path": "engineering/review.md",
@@ -191,8 +210,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "2947b7c24711f3d9686993c187293aa71298dd3556e9f607eb97a97b8c6e6d7f",
-      "bytes": 6054
+      "sha256": "25d3e27532811c59569b25c47808bcacab8606884fb94c4f5c80fdc7ac95ac8f",
+      "bytes": 5660
     }
   ]
 }

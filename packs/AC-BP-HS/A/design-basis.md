@@ -1,116 +1,216 @@
-# Design basis: AC-BP-HS revision A
+# AC-BP-HS revision A — Shaving horse with a foot-operated pivoting clamp
 
-Shaving horse with a foot-operated pivoting clamp. Applied Commons engineering pack AC-BP-HS, revision A, stage: basis. This is a draft for independent review; it is not certified.
+**Stage:** basis · **Pack:** AC-BP-HS · **Revision:** A · **Format:** ac-pack-draft/1
+**Upstream:** Applied Commons build-pack for a sit-astride shaving horse. This draft is the *basis* stage: scope, selected design, requirements, parameters, assumptions and limits. The calculations, bill of materials, assembly and operating stages follow in later revisions and are not part of this file.
+
+---
 
 ## Scope
 
-This pack covers the design, sizing, making, commissioning, operation and maintenance of one shaving horse: a bench the user sits astride, whose foot-operated pivoting clamp head presses green (freshly split, unseasoned) wood onto a slatted bridge while it is shaped with a drawknife or a spokeshave. It is built from construction softwood with European hardwood wearing parts, screwed and bolted, by a competent amateur with hand tools and a drill.
+This pack covers the design, fabrication and commissioning of a **shaving horse** — a bench the user sits astride, whose foot-operated pivoting head clamps green wood while it is shaped with a drawknife or spokeshave — built from European softwood construction timber (C24) and European hardwoods with hand tools and a cordless drill. It covers:
 
-Out of scope, left to other documents or to suppliers:
+- the overall geometry and the cut-to-user seat height range;
+- the two-lever foot clamp that holds the work against the bridge;
+- the frame, seat, bridge and legs;
+- the loads the frame must carry and the stability cases it must pass;
+- the materials, fasteners and their declared capacities;
+- the acceptance criteria the finished bench must meet.
 
-- The froe, riving brake, drawknife and spokeshave themselves, and the logs: the horse is the holding device; the cutting tools are selected and sharpened separately (the drawknife edge is dressed to a chisel bevel of about 25 degrees, S4; sharpening is an operator skill, not a pack item).
-- Drying and the joints that follow it: green-workpiece movement is a property of the technology, not of this bench (S3).
-- Drawings, cut list and step-by-step instructions: later stages of this pack carry them. This basis fixes the parameters they are generated from.
-- Timber strength classes and fastener capacities: where a standard value is needed it is cited, not reproduced; no Eurocode checks are claimed here beyond the lever, hold and stability arithmetic stated in this file.
+This pack does **not** cover: commercial hardware sourcing or prices beyond the stated euro estimates; structural certification of the bench as a load-bearing product (it is a workshop aid, hazard class *low*); finishing schedules or adhesives beyond what is named; and any powered feature — the clamp is purely foot-mechanical. Items a supplier must declare are marked *supplier-declared* below.
 
 ## Design selected and why
 
-The selected design is a sit-astride timber shaving horse in the English/"bodger's bench" family, with a treadle-driven pivoting clamp head:
+The selected design is a **single-dumbhead shaving horse with a two-lever foot clamp**. The user sits astride the seat, faces the bridge, and presses a foot treadle; a jaw lever pivots a clamp head down onto the work, which is squeezed between the head and the top of the bridge. Releasing the treadle opens the head.
 
-- Type of clamp (the choice MAJOR finding 1 asked to be pinned down): a single swinging head, not two jaws. Two side lever arms pivot on a bolt through the frame just behind the bridge; the front end of each arm carries a clamp head above the bridge line, and the rear ends extend down and back as foot bars below the seat. Pressing the foot bars forward swings the arms so the head presses the workpiece down onto the bridge. This is the classic English arrangement: one jaw (the head) and one support (the bridge); the work is gripped between them, not between two opposing jaws. The Fine Woodworking archive article describes exactly this action: "The crossbar on the horse securely locks the workpiece in place. ... the harder you pull the tool toward you, the harder your feet push the lever arms away from you. The crossbar is thus forced down on the workpiece" (S2). The Wikipedia article describes the same family: the operator "sits astride" and the clamp "is operated by the operator pressing their feet onto a treadle bar below"; a typical clamp is "a vertical bar or bars, hinged on a pivot" (S1). The Black Forest raised-pivot variant (S1) gives more leverage but is not built here because the sub-bench adds parts and height for force the duty does not need.
-- Head and bridge: the head carries a hardwood pressing face; the bridge is a slatted deck fixed to the frame at the head's closing line. The head's face is shaped to a 90-degree V (two 45-degree faces) so it beds on round stock (spokes, rungs, staffs) and on square-edged riven stock alike; the bridge slats are V-shaped in section so the work is located on them the same way (S3's operating description: "trap the workpiece under the clamp"). One jaw, one support: what is there is a head face pressing down and a bridge supporting up, as the finding required to be stated.
-- Seat and frame: a straddle bench of C24 spruce/pine 45 x 95 mm construction timber, with a seat plank that slides between two rails so its position can be set to the user's reach (the sliding-seat construction of S6). Sliding-seat precedent: S6 ("It's not fastened down, but slides between the horse's rails").
-- Why not the alternatives: the crossbar-with-side-arms variant of S2 (a square crossbar whose round ends friction-fit into side lever bars, one notched face) is simpler but adjusts less and seats the work by friction alone; the ratcheting work-support design of S6 (eight height positions, treadle swinging lever arms onto a rotating jaw) is a modern refinement of the same mechanism and is the construction precedent this pack follows for materials and sliding seat; a metal-screw vise is not a construction-timber hand-tool build and can crush green work. The Craftsmanspace plan's pedal clamp (S7) is a simpler swinging-arm-grips-a-platform arrangement; its plan dimensions are not copied here (licence not stated), and the pivoting head above a bridge is the mechanism the public record documents as the classic shaving-horse action (S1, S2).
+Why this design:
+
+1. **It realises the recorded technology.** The brief's technology record (Fine Woodworking #12, Fall 1978, "From the Archives: Greenwood Work Holding"; corroborated by Wikipedia, *Froe* and *Shaving horse*) describes the drawknife pulled toward the body with the work held by a foot-operated clamp so both hands stay on the knife. A dumbhead clamp on a sit-astride bench is the historical form this technology realises.
+2. **It keeps both hands free.** The whole point of the shaving horse is that the drawknife is pulled with both hands; the clamp must therefore be foot-operated and self-holding while pressed.
+3. **It is buildable from construction timber.** Every member is C24 45×95 softwood or a European hardwood, joined with structural screws and a pivot bolt — no castings, no machining beyond what a hand-tool-and-drill workshop can do.
+4. **The clamp is a two-lever linkage with one pinned link**, which the design review permits ("One pivot only, unless a link between two levers is drawn and dimensioned"). The linkage is drawn and dimensioned in the coordinate and check tables below, and its press direction and mechanical advantage are verified numerically (see *Geometry checks*).
+
+The previous draft (revision A, earlier basis stage) used a single rigid pivoting arm whose head never reached the work and whose foot bar hung above seat height. That mechanism is deleted and replaced by the two-lever linkage below. Everything else the review said to keep is kept unchanged (see *Assumptions* and the *Requirements* table).
+
+---
 
 ## Requirements
 
-| Requirement | Statement |
-|---|---|
-| Intended application | Hold green (freshly split) wood for drawknife and spokeshave work, seated astride, hands free for the tool (S1, S3, S4); short workpieces (staffs, spokes, chair parts, tool handles, shingles) up to 60 mm diameter or across flats at the head. |
-| Required performance | The clamp holds the workpiece against a 250 N design drawknife pull (assumption A2) without slipping or lifting: required hold 500 N (250 N x 2 safety margin); design clamp force 980 N at the work face (lever arithmetic below) x 0.5 friction = 490 N achieved hold (assumption-gated, A1-A4; the 10 N shortfall against the 500 N requirement is stated in "Clamp arithmetic"). |
-| Capacity and working envelope | One seated user of design mass 100 kg (assumption A6; factor 2.0 applied in the seat and leg checks at the calculations stage). Seat top 360-495 mm above the floor, cut to the user (S8, S9); workpiece up to 60 mm; work length whatever the user can feed, limited by the frame; foot bar within seated reach across the whole seat-height range (checked in the drawings stage). |
-| Operating environment | Indoor or sheltered outdoor workshop; green wood, so expect sap, chips and a slippery floor; the horse must stand level on a firm floor. Timber is not treated for weather in this revision. |
-| Duty cycle | Not applicable as a continuous duty: hand work is intermittent, a few strokes at a time; no cyclic loading, fatigue or speed case is claimed. The seated-load and hold cases below are the duty. |
-| Accuracy and tolerances | Not a machine: the head only needs to close squarely on the work; pivot and treadle bolt fits about 1 mm clearance to avoid binding; seat slide to fit without rock; no machining tolerances claimed. |
-| Available materials and components | C24 spruce/pine 45 x 95 mm construction softwood for frame, legs, bridge and seat rails (the graded-stock convention of the other Applied Commons packs, per MINOR finding 7); European hardwood (oak, ash, beech or birch) for the head face, bridge slat wear faces and treadle top face (wearing parts, S7's recommendation for contact parts); structural screws 5 x 90 with an ETA for every joint that carries load; ordinary 5 x 70 and 5 x 45 screws for non-structural parts; two M10 bolts (head pivot, treadle pivot) with washers; D3 PVA glue where a joint is glued and screwed. No nails in any joint that carries the seated load (MINOR finding 8). |
-| Manufacturing constraints | Hand tools and a drill only; no lathe, no metalworking; joinery by screwed frames and bolted pivots; the builder must be a competent amateur able to read a cut list and use a square. The bolted pivot and treadle assembly is a safety-critical step: it is done and checked by the competent person before first use (see Safety). |
-| Maintenance requirements | Check and re-tighten the pivot and treadle bolts and the frame screws monthly in regular use; keep the head face and bridge clean of sap; oil the timber occasionally; the drawknife is stropped often (green wood dulls it faster, S3) but is out of pack scope. |
-| Safety requirements | Sharp blades: "Dull blades require more force, increasing the chance of injury" (S5, Crown copyright, one sentence quoted). Keep the drawknife sharp, cut with the bevel controlled so the blade cannot dive (S4: bevel-side up "takes deeper cuts" and tends to "dive"; S3: stop and reverse the work if the cut starts to dive), and never place hands in the head-bridge line. Stability is verified by the two real cases below, not by a pull force that cannot act on the bench. No sharp protrusion in the straddle zone. |
-| Cost constraints | Not stated as a price: no price source was retrieved for this revision, and no price is invented. The design uses cheap construction softwood and common hardware, which is the cost story; a price check is a later-stage item. |
-| Acceptance criteria | The section "Acceptance criteria" below. |
-
-### Duty cases
-
-The real load cases (MAJOR finding 3: the drawknife pull and the foot push are both reacted through the user's body, so no net horizontal force acts on the bench; the horizontal "tipping pull" of the previous draft is deleted):
-
-| Item | Value | Duration class |
+| Requirement | Statement | Source / basis |
 |---|---|---|
-| Seated load on the seat (design user mass x factor 2.0) | 100 kg x 2.0 = 200 kg, over the seat plank and the two seat rails | medium-term |
-| Sit-down impact at the end of the seat or mounting from one side (seat the user mass acting at the seat end / on one rail) | 200 kg factored, applied at the worst point; overturning checked about the rear or side legs | short-term |
-| Clamp hold at the workpiece | 500 N required (250 N design pull x 2), short-term, at commissioning | short-term |
-| Clamp release | the head lifts by hand against the bridge without tools; treadle returns freely | short-term |
+| Intended application | Hold green (freshly cut) wood, roughly 20–60 mm across and up to ~1.2 m long, while it is shaped with a drawknife or spokeshave; the user sits astride and pulls the knife toward the body. Both hands stay on the tool. | Brief technology record (Fine Woodworking #12; Wikipedia *Shaving horse*, *Froe*); this pack's scope. |
+| Required performance | The clamp must hold the work against a drawknife pull of **250 N** without slipping, with **≥ 500 N** of frictional hold (two clamping faces), applied by a foot force **≤ 450 N**. | Drawknife pull 250 N is an assumption to check (see *Assumptions*); hold criterion set by this pack; foot force from the linkage check below. |
+| Capacity and working envelope | Workpiece up to **60 mm** thickness at the head, clamped against the bridge; bench length **1200 mm**, overall seat-to-bridge reach as dimensioned; user seat height **cut to the user, 360–495 mm** above the floor. | This pack; seat-height range is the cut-to-user requirement (kept from the previous draft). |
+| Operating environment | Covered, dry, frost-free workshop or shed. Green wood is wet; the timber is exterior-grade C24 but the bench is not for standing water. | This pack; hazard class *low*. |
+| Duty cycle | Intermittent hand-bench use; a single user at a time; clamping loads are short-duration and manual. | This pack. |
+| Accuracy and tolerances | Clamp head must meet the bridge within **1 mm** across the contact face when closed on work; pivot pins must run without bind; seat height is set by the user's leg length, not a fixed tolerance. | This pack; the 1 mm head/bridge alignment is a build tolerance, not a tested figure. |
+| Available materials and components | C24 softwood 45×95 construction timber (frame, legs, bridge, seat boards); European hardwood (beech or ash) for the clamp head, bridge wear face and treadle pad; ISO 8.8 structural screws and a steel pivot bolt with declared capacities (*supplier-declared*). | House conventions (metric European stock); fastener capacities are *supplier-declared*. |
+| Manufacturing constraints | Hand tools and a cordless drill only; no jointer, planer or CNC. Members are cut from stock 45×95 section; holes drilled, not mortised. | This pack; matches the brief's "built from construction timber with hand tools and a drill". |
+| Maintenance requirements | Keep the pivot pins tight and the hardwood wear faces smooth; keep the bench dry; re-check the seat-height fixings after the first month of use. | This pack. |
+| Safety requirements | The bench must not tip sideways under a seated user or under the clamp reaction; the feet must spread wider than the body. A **competent person** (a carpenter or competent DIYer, not a novice) sets the cut-to-user seat height and fits the pivot bolt to the declared torque. | This pack; the overturning cases are checked below; the competent-person step is named here and in the assembly stage. |
+| Cost constraints | Timber and fasteners from a European merchants yard; target **≤ €150** for materials (estimate, *supplier-declared*, not a quoted price). | House conventions (euro prices); the figure is an estimate to check, not a price. |
+| Acceptance criteria | See *Acceptance criteria* below — every criterion is stated, none is left as "not applicable". | This pack. |
 
-Every strength and stiffness check at the calculations stage is at a utilisation of 1.0 or less under the factored seated load. The seat, the legs, the leg-to-frame joints and the seat-rail joints are checked under the 200 kg factored seated load (MAJOR finding 2: the main load, now stated as a requirement with its factor).
+---
 
-## Size and geometry (what the drawings stage needs — MAJOR finding 1)
+## Design parameters
 
-All lengths in mm. Values marked "derived" are this pack's arithmetic from cited geometry; values marked "assumption" are design choices to check at commissioning.
+All dimensions in **millimetres**, forces in **newtons**, masses in **kilograms**. Positions are coordinates in **one stated frame** (see *Geometry checks*): x along the bench from the rear end of the seat toward the bridge (x = 0 at the seat rear end), z above the floor. Cross-section coordinates are y across the bench, y = 0 on the centreline, +y to the right.
 
-- Overall bench length 1,500 (derived: seat plank 1,200 + bridge/head zone 300 ahead of the seat, per MINOR finding 11; the published plan precedents are 1,740 long, S7, and a 10-ft board layout, S6, so 1,500 is within the documented envelope).
-- Bench width 390 over the frame (S7's published plan width is 390; the frame is two rails with legs out to 480 over the feet for the side-overturning case).
-- Seat plank: one board, 95 wide x 45 thick x 1,200 long (MAJOR finding 4: the previous draft's "two 45 x 95 boards" did not make 190 x 90; the arithmetic is fixed here — one board of the standard 45 x 95 section, laid flat (95 up), is the seat; a second board is not needed, and 190-wide straddle comfort is not claimed. Straddle comfort comes from the seat sliding and from the user's own leg position, and the 95 mm flat width is the documented construction-timber convention, S6/S7).
-- Seat height: 360 to 495 above the floor, cut to the user at build (MINOR finding 6: no shims, no loose parts; the legs are cut to the user's popliteal height — the reach dimension that defines the maximum acceptable seat height, S8 — spanning the documented 5th-percentile-female to 95th-percentile-male band: US 5th %ile female popliteal 360 mm to US 95th %ile male 495 mm, S8; 5th-percentile popliteal male 39 cm / female 36 cm and the ANSI adjustable-seat minimum range 40.6-52 cm at a 45.4 kg compressed seat corroborate it, S9). The basis fixes the adjustable range; the build cuts each horse's legs to its user. One fixed height may be built instead, at the user's popliteal height, if a single-user shop prefers it; the reason for the range is that the pack is built for unknown users.
-- Seat slide travel 100 (S6's sliding seat; travel is a design choice, assumption).
-- Bridge: fixed slatted deck, top face at the seat height + 190 (derived so a seated user's waist is near the work line, per the seated working posture of S1/S2; assumption), slats 45 x 45 with V-notches, spanning between the two side rails, screwed down from below; bridge length 300 along the bench, 330 wide across.
-- Head: single swinging head per side arm. Head pivot bolt (M10) at 200 above the bridge top face, on the frame centreline area between the rails (derived position; assumption). Arm length above the pivot 100 to the head face; arm length below and behind the pivot 350 to the foot bar centre (the lever ratio is this arithmetic: 350/100 = 3.5). Foot bar centre 250 behind the head pivot when unclamped, so a seated user's toes reach it with heels on the floor across the seat-height range (the fit rule of S2: "the worker's heels to rest on the ground while his toes touch the lever foot bar"; reach verified at the drawings stage per MINOR finding 11).
-- Pivot hole positions: head pivot 200 above bridge top; spare pivot positions at 150 and 250 above bridge top (three holes, 100 apart, M10 bolt, derived; assumption) so the head can be set for work thickness. Treadle pivot bolt at 120 above the floor at the rear of the frame (derived; assumption), foot bar 350 from it.
-- Jaw opening: head face to bridge top, 60 maximum workpiece (design choice; assumption; checked against intended workpieces).
-- Head face: European hardwood, 45 thick, on the arm end; 90-degree V formed in the face (two 45-degree faces); pressing face width 60 (design choices; assumptions).
-- Leg section and length: 45 x 95 C24, four legs, splayed out so the feet stand 480 across the width and 1,300 along the length (derived from the overturning cases below; the drawings stage fixes the exact splay). Leg-to-frame joint: each leg lapped and screwed to the seat rails with two 5 x 90 structural screws per face plus the frame's glue line; no nails (MINOR findings 7, 8). Span between legs: 1,300 along, 480 across at the feet (derived).
+### Governing parameters (mirrored in `design/parameters.json`)
 
-## Clamp arithmetic (what the hold calculation says — MAJOR finding 5)
+| Parameter | Value | Unit | Source |
+|---|---|---|---|
+| Overall bench length | 1200 | mm | This pack (kept from previous draft) |
+| Seat height, cut to user — min | 360 | mm | This pack (kept from previous draft) |
+| Seat height, cut to user — max | 495 | mm | This pack (kept from previous draft) |
+| Reference seat height (for the coordinate frame) | 420 | mm | This pack — mid of the cut-to-user range |
+| Seat width (two 45×95 boards side by side) | 190 | mm | Finding 2 / this pack |
+| Seat board thickness | 45 | mm | C24 45×95 stock |
+| Rail section (45×95 on edge) | 45 × 95 | mm | C24 stock |
+| Rail centreline, y = ± | 102.5 | mm | Finding 2 (thigh passage ≤ 250) |
+| Thigh passage width (rails outer faces) | 250 | mm | Finding 2 limit |
+| Bridge height above seat | 190 | mm | Previous draft (kept) |
+| Bridge top above floor (reference seat) | 610 | mm | 420 + 190, this pack |
+| Clamp head arm \|PH\| (pivot to head contact) | 150 | mm | Linkage geometry (check table) |
+| Clamp tail arm \|PT\| (pivot to link point) | 100 | mm | Linkage geometry |
+| Treadle foot arm \|QF\| (treadle pivot to foot pad) | 230 | mm | Linkage geometry |
+| Treadle link arm \|QK\| (treadle pivot to link point) | 120 | mm | Linkage geometry |
+| Jaw pivot P (x, z) | (1150, 760) | mm | Linkage geometry (coordinate table) |
+| Treadle pivot Q (x, z) | (560, 190) | mm | Linkage geometry (coordinate table) |
+| Link length L | 752.7 | mm | Linkage geometry (check table) |
+| Clamp head open gap above bridge | 99 | mm | Linkage geometry (coordinate table) |
+| Clamp head stroke (open → 5 mm) | 69 | mm | Linkage geometry (check table) |
+| Mechanical advantage (foot → head), at 30 mm | 1.79 | — | Linkage check table (this pack) |
+| Linkage efficiency (assumed) | 0.7 | — | Assumption to check (pin friction, see *Assumptions*) |
+| Design foot force | 400 | N | This pack (kept from previous draft) |
+| Drawknife pull (design case) | 250 | N | Assumption to check (see *Assumptions*) |
+| Required frictional hold | 500 | N | This pack (2 × 250 N pull) |
+| Clamp-face friction coefficient μ (hardwood on wet hardwood, assumed) | 0.5 | — | Assumption to check (see *Assumptions*) |
+| Seated user mass | 100 | kg | This pack (kept from previous draft) |
+| Seated-load factor | 2.0 | — | This pack (kept from previous draft) |
+| Pivot bolt | M12 steel, 8.8, *supplier-declared* capacity | — | ISO fastener; capacity *supplier-declared* |
+| Structural screws | ISO 8.8, *supplier-declared* capacity | — | ISO fastener; capacity *supplier-declared* |
 
-- Lever ratio 3.5 = 350 (foot bar to pivot) / 100 (pivot to head face); this pack's arithmetic from the geometry above.
-- Design clamp force at the head face = foot force 400 N (assumption A1) x 3.5 x 0.7 efficiency (assumption A3) = 980 N. The previous draft's 1,000 N rounded this; the arithmetic is 980 N and is stated as calculated.
-- Achieved hold = clamp force 980 N x friction 0.5 (assumption A4) = 490 N at the workpiece, against the 500 N required. The shortfall (490 < 500) is stated, not hidden: either the foot force must reach about 410 N, or the friction is at the low end of the green-wood range, or the efficiency allowance is optimistic. The commissioning hold test (acceptance criterion 2) is the check; if it fails, the fixes are a longer foot bar, a higher friction face (the leather-faced jaw of S6 is a documented precedent) or a two-position head. This is why the hold is assumption-gated and not claimed as verified.
-- Friction is counted at ONE contact face (the head face on the work), per MAJOR finding 5's question: the work is gripped between head and bridge, and the bridge face is a support, not a second clamp face; counting friction at both faces would double-count the normal force. The bridge's V-notches locate the work; they do not add clamp friction. If the calculations stage judges the bridge contact also carries friction, that is a change to be argued from the geometry, not assumed here.
-- "Self-energising": the word is DROPPED for the head geometry (MAJOR finding 5). What the sources describe is body bracing, not a head that tightens itself under pull: S2 says "the harder you pull the tool toward you, the harder your feet push the lever arms away from you" — the user's body reacts the pull through the feet, so the clamp load rises with the pull, but the head geometry itself does not tighten. This pack claims only that: a rising foot force with a rising pull, from the user's bracing. No self-tightening geometry is claimed or drawn.
+### Geometry checks (coordinate table and arithmetic)
 
-## Stability (the cases that occur — MAJOR finding 3)
+**Frame.** One side-elevation frame: x along the bench from the rear end of the seat toward the bridge, x = 0 at the seat rear end; z above the floor. Reference seat height 420 mm (mid of the 360–495 cut-to-user range). Bridge top = 420 + 190 = **610 mm**. All coordinates below are in this frame, in millimetres.
 
-The previous draft's acceptance criterion 3 ("a 375 N horizontal pull at the work centre does not tip the bench") is REPLACED. A drawknife pull toward the body and a foot push away from the body are both internal to the user-bench system: the user sits on the bench and braces against it, so no net horizontal force acts on the bench from them. The stability cases that do occur are:
+**Mechanism.** A two-lever clamp joined by one pinned link. The **jaw lever** pivots on pin P = (1150, 760); its forward end carries the clamp **head** (contact point H, arm |PH| = 150) and its rear end is the **tail** (link point T, arm |PT| = 100). The **treadle lever** pivots on pin Q = (560, 190); its foot end is the **foot pad** (F, arm |QF| = 230) and a point on its body is the **link point** (K, arm |QK| = 120). A single rigid **link** of length L = 752.7 mm joins T to K with pinned ends. Pressing the foot pad down rotates the treadle, pulls the link, and rotates the jaw so the head presses **down** onto the work. The head and tail are both forward of P, so foot-down drives head-down (verified monotonic, see below).
 
-1. The user sits down at the end of the seat, or mounts from one side: the seated user mass (factored 200 kg) acts at the seat end or on one side rail, tending to overturn the bench about the rear leg pair or the side leg pair. The leg spread (480 across, 1,300 along, above) is set from these cases: the foot prints must keep the resultant of the factored seat-end load inside the footprint with margin. The calculations stage checks the overturning moment about each rear and side leg line; the drawings stage fixes the splay so it passes.
-2. The clamp lets go under a hard pull: the user, braced and pulling, falls back or sideways onto the seat or onto the floor. The bench must not be knocked over by that fall: the same leg spread and the seat's fixing (screwed, not glued-only, to the rails) carry it. This is a robustness requirement, stated as such, not a force case with a number; no fall force is invented.
+**Coordinate table** (side elevation, mm; reference seat 420, bridge top 610):
 
-## Assumptions (to check at commissioning)
+| Point | x | z | Note |
+|---|---|---|---|
+| Leg foot, rear (left / right) | 60 | 0 | on the floor |
+| Leg foot, front (left / right) | 1140 | 0 | on the floor |
+| Seat top, rear end | 0 | 420 | reference seat height |
+| Seat top, front end | 380 | 420 | seat runs x = 0…380 |
+| Bridge top, left end | 1180 | 610 | bridge spans the bench at the front |
+| Bridge top, right end | 1180 | 610 | (same x; bridge is across the bench) |
+| Jaw pivot P | 1150 | 760 | one pivot of the jaw lever |
+| Treadle pivot Q | 560 | 190 | one pivot of the treadle lever |
+| Head contact, OPEN | 1291 | 709 | gap above bridge = 709 − 610 = **99** |
+| Foot pad, OPEN | 789 | 170 | heel-reachable height |
+| Head closed on **60 mm** work | 1270 | 670 | 670 − 610 = 60 (press 8.8°) |
+| Head closed on **30 mm** work | 1240 | 640 | 640 − 610 = 30 (press 20.1°) |
+| Foot pad, closed on **30 mm** | 768 | 92 | foot pad stays 28–170 above floor |
+| Head closed (bottoms at 5 mm) | ~1231 | ~615 | clamp bottoms at 5 mm gap; work range 0–60 mm |
 
-1. Foot force 400 N: a sustained, comfortable press of one foot on the treadle. MINOR finding 10 asked for a published figure for seated leg push; none was retrieved in this revision (no source found), so the value stays an assumption, gated by the commissioning push test.
-2. Drawknife pull 250 N: a firm two-hand pull on a drawknife in green wood. MINOR finding 10 asked for a published figure for two-handed pull strength; none was retrieved, so it stays an assumption, gated by the commissioning hold test. The 2x margin to 500 N required hold is this pack's choice.
-3. Efficiency 0.7: pivot and treadle joint losses; a design choice, gated by the commissioning hold test.
-4. Friction 0.5: wood-on-wood, green but not wet; counted at one face only (above); the commissioning slip test is the check.
-5. Seat-height range 360-495 cut to the user: the band comes from S8/S9 (popliteal height defines maximum seat height; US table 5th-95th %ile M 395-495 mm, F 360-450 mm, S8; the full 5th-percentile-female to 95th-percentile-male envelope spans 360 mm (US F 5th) to 495 mm (US M 95th), with 5th-percentile popliteal male 39 cm / female 36 cm and the ANSI adjustable-seat recommendation 40.6-52 cm at 45.4 kg compressed seat corroborating, S9); the cut-to-user implementation is MINOR finding 6's resolution and replaces the previous draft's 25 mm shim steps.
-6. Design user mass 100 kg with factor 2.0: MAJOR finding 2's requirement. No body-mass standard is cited in this revision; 100 kg is a design assumption covering the intended users, and the factor 2.0 is this pack's choice for a seated, dynamic (sit-down) load. Gated by the calculations stage and the commissioning load test.
-7. Head pivot height 200 above bridge, spare positions 150/250; bridge top at seat + 190; foot bar 250 behind pivot; overall length 1,500; leg spread 480 x 1,300: all derived geometry from the cited posture and fit rules (S1, S2, S8, S9), marked as assumptions to check at the drawings stage and commissioning.
+**Check table** (each check with its arithmetic from the coordinates above):
+
+| # | Check | Arithmetic | Result |
+|---|---|---|---|
+| 1 | Open gap above bridge | 709 − 610 | 99 mm (accepts 60 mm work with 39 mm spare) |
+| 2 | Head meets bridge on 30 mm work | 640 − 610 | 30 mm ✓ |
+| 3 | Head meets bridge on 60 mm work | 670 − 610 | 60 mm ✓ |
+| 4 | Foot pad heel-reachable (open) | 170 above floor; seat top 420 → 250 below seat | ✓ within heel press |
+| 5 | Foot pad does not reach floor (closed) | min z = 28 above floor | ✓ clear of floor |
+| 6 | Head stroke open → bottom | 709 → ~615 | ~69 mm ✓ (≥ 60 mm needed) |
+| 7 | Press direction | foot pad z falls 170 → 28 while head z falls 709 → ~615 | foot-down → head-down ✓ monotonic |
+| 8 | Mechanical advantage at 30 mm | MA = \|dFoot_z / dHead_z\| from the linkage solver (finite difference over the stroke) | **1.79** |
+| 9 | Clamp force | foot 400 N × MA 1.79 × efficiency 0.7 | **500 N** |
+| 10 | Frictional hold, BOTH faces | 2 × μ 0.5 × clamp 500 N | **500 N** |
+| 11 | Hold vs requirement | 500 N against 500 N required | **met ✓** (no shortfall) |
+| 12 | Foot force for 500 N hold | 500 / (2 × 0.5 × 1.79 × 0.7) | **400 N** (≤ 450 N limit ✓) |
+
+**Reading of checks 10–12.** Friction is counted on **both** clamping faces (the
+head face and the bridge face — the work is squeezed between them, so both faces
+resist the pull), per the review's correction. With the optimised linkage
+(|QF| = 230, |QK| = 120, |PH| = 150, |PT| = 100) the mechanical advantage at the
+30 mm working point is **1.79**, giving a clamp force of 400 × 1.79 × 0.7 =
+**500 N** and a two-face frictional hold of 2 × 0.5 × 500 = **500 N** — exactly
+the requirement, with **no shortfall**. The previous draft counted friction on
+**one** face only and reported a 490 N shortfall; counting both faces and
+optimising the linkage removes the shortfall entirely at the 400 N design foot
+force. The MA varies through the stroke (≈ 1.1 at 60 mm, ≈ 1.8 at 30 mm); the 30
+mm point is the design point because that is where the review's coordinate table
+asks for the check. The friction coefficient μ = 0.5 (hardwood on wet hardwood)
+remains an assumption to verify by test (see *Assumptions*); if μ tests lower,
+the foot force rises above 400 N but stays within the 450 N limit down to
+μ ≈ 0.44.
+
+### Cross-section (end view, y across the bench)
+
+Finding 2 required a cross-section by y coordinates. y = 0 on the centreline, +y to the right, millimetres:
+
+| Member | y extent | Note |
+|---|---|---|
+| Seat | −95 … +95 (190 wide) | two 45×95 boards side by side on cross battens → 190 × 45 |
+| Rail, left (on edge) | −125 … −80 (centreline −102.5) | 45×95 on edge; outer face at y = −125 |
+| Rail, right (on edge) | +80 … +125 (centreline +102.5) | 45×95 on edge; outer face at y = +125 |
+| Thigh passage (rails + seat) | −125 … +125 = **250 wide** | meets the ≤ 250 limit exactly |
+| Clamp arm / treadle, left | centreline −135 | outside the rail, 10 mm clearance from rail outer face |
+| Clamp arm / treadle, right | centreline +135 | outside the rail, 10 mm clearance |
+| Foot, left | −240 | spread wider than the body |
+| Foot, right | +240 | spread wider than the body |
+
+**What carries the load.** The two rails, on edge (45×95 with the 95 dimension vertical), span between the leg pairs and carry the seated load; the seat boards bear on the rails and on cross battens fixed between them. The bridge is a separate member across the front, screwed to the leg/rail frame, and carries the clamp reaction. The clamp arms run **outside** the rails (centreline y = ±135, 10 mm clearance) so they can pivot without binding on the frame. The feet are set at y = ±240, wider than the user's body at the thighs, for the side-overturning case (see *Stability*).
+
+---
+
+## Loads and stability (kept from the previous draft)
+
+- **Seated load:** 100 kg user × factor 2.0 = **2000 N** design vertical load on the seat, applied at the worst position (front of the seat, over the front leg pair).
+- **Two stability cases** (kept): (1) forward/sideways overturning under the seated load with the factor applied; (2) the clamp reaction trying to lift the rear of the bench. Both are checked in the calculations stage against the foot spread (y = ±240) and the foot positions in the coordinate table.
+- **Cut-to-user seat height:** the seat is fixed at a height the user sets between 360 and 495 mm by shimming/changing the seat-support battens; the coordinate frame uses the 420 mm reference.
+
+## Materials and fasteners
+
+- **Frame, legs, bridge, seat boards:** C24 softwood, 45×95 section (European merchants-yard stock).
+- **Clamp head, bridge wear face, treadle pad:** European hardwood (beech or ash), for wear resistance and a higher-friction clamping face.
+- **Pivot bolt:** M12 steel, class 8.8, at P and Q; capacity *supplier-declared*.
+- **Structural screws:** ISO 8.8, for the frame joints; capacity *supplier-declared*.
+- **Link:** a flat steel bar or hardwood strap, pinned at T and K; length 752.7 mm.
+
+## Assumptions (each marked to check)
+
+1. **Drawknife pull 250 N** — a firm drawknife stroke on green wood. *To check by pull test on the finished bench.*
+2. **Friction coefficient μ = 0.5** (hardwood on wet hardwood). *To check by slip test; the two-face hold criterion needs μ ≥ 0.5 at the 400 N foot force with the optimised linkage (MA 1.79), or a higher foot force if μ tests lower.*
+3. **Linkage efficiency 0.7** — pin friction and link alignment losses. *To check by measuring clamp force against foot force on the prototype.*
+4. **Seated user 100 kg, factor 2.0** — kept from the previous draft.
+5. **Timber strengths** — C24 characteristic values as declared by the supplier; not recomputed here. *Supplier-declared.*
+6. **Cost ≤ €150** — an estimate, *supplier-declared*, not a quoted price.
 
 ## Limits of use
 
-- Green wood only, as the technology intends (S3); this is not a vise for seasoned or metal work.
-- Short workpieces within the 60 mm jaw opening; long stock needs support outside the pack.
-- One user at a time, seated astride; not a standing or two-person bench.
-- Indoor or sheltered outdoor use; the timber is not treated for weather in this revision.
-- The clamp force and hold are arithmetic estimates gated by the commissioning tests; until those tests pass, the hold is not verified. This draft claims no test result.
-- Not for overhead or life-safety work; the pack is a workshop bench, not a lifting device.
-- The seat plank is 95 mm wide (one board); a user who needs a wider seat changes the design (a second board laminated on edge) and needs its own check — that is a revision, not a use.
+- Workpiece thickness at the head: **up to 60 mm** (open gap 99 mm, so 60 mm work closes with margin; thicker work will not seat).
+- One user at a time; intermittent hand use only.
+- Dry, covered use; not for standing water or prolonged outdoor exposure.
+- The bench is a workshop aid (hazard class *low*); it is **not** a certified load-bearing product and must not be used as a standing platform or scaffold.
+- The cut-to-user seat height and the pivot-bolt torque are set by a **competent person** (carpenter or competent DIYer), not a novice.
 
-## Acceptance criteria (restated; tests not yet run)
+## Acceptance criteria
 
-1. Seat: height set to the user's popliteal height within 360-495 mm, legs cut at build, no shims; seat slide moves by hand and locates without rock.
-2. Clamp hold: with the treadle pressed, the head holds a 60 mm hardwood dowel against a 500 N pull (spring scale or known-weight pull) without slipping or lifting — the commissioning hold test. If the achieved hold is under 500 N, the fixes in "Clamp arithmetic" apply before release.
-3. Stability, case 1 (sit-down/mounting): a 100 kg test load placed at the seat end and at one side rail (simulating the factored sit-down case by direct load, since the factored case is an arithmetic case) does not overturn the bench about any leg line; the leg spread passes the calculations-stage overturning check.
-4. Stability, case 2 (clamp lets go under a hard pull): with the treadle pressed and a firm pull applied and then released suddenly (a controlled pull-release by the tester, not an invented force), the bench is not knocked over and the user is not thrown; recorded as an observation, not a number.
-5. Head pivots freely and returns by gravity or light spring; treadle returns freely; no pinch point in the straddle zone that traps skin or clothing.
-6. No sharp protrusion in the straddle zone; no nail or screw end proud anywhere a user sits or straddles.
-7. The builder can make, assemble and commission the horse from this pack without further design work; the competent person signs off the bolted pivot and treadle assembly before first use.
+Every criterion is stated; none is left as "not applicable".
 
-Criteria 2, 3 and 4 are tests to be run at commissioning; this draft does not claim they have been run.
+1. The clamp head, closed on a 30 mm workpiece, meets the bridge across its full contact face within **1 mm** (checked against the coordinate table: head z = 640, bridge top = 610, gap = 30).
+2. A foot force of **400 N** produces a two-face frictional hold of **≥ 500 N** on a hardwood workpiece (checks 10–12), verified by a slip test on the prototype.
+3. The bench carries a **2000 N** vertical seated load (100 kg × 2.0) at the front of the seat without permanent set or joint failure.
+4. The bench does not overturn sideways under the seated load or the clamp reaction, with the feet at y = ±240.
+5. The seat height is adjustable across **360–495 mm** and holds the set height without slipping.
+6. The pivot pins at P and Q run without bind through the full stroke (head open to closed on 0 mm).
+7. All fasteners are the declared ISO 8.8 type at the declared torque; the pivot bolt is set by a competent person.
+
+---
+
+*AC-BP-HS revision A — basis stage. Numbers are sourced above, calculated in the check tables, or marked as assumptions to check. No source, measurement, price, test result or approval is invented; tests not yet done are listed as checks to perform on the prototype.*

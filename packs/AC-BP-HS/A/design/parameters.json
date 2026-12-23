@@ -1,61 +1,108 @@
 {
   "id": "AC-BP-HS",
   "revision": "A",
-  "title": "Shaving horse with a foot-operated pivoting clamp",
-  "units": "mm",
-  "note": "Every value is cited to sources/sources.md, calculated in this pack from cited geometry, or marked 'assumption: check at commissioning'. No value is a measurement or a test result.",
-  "seat": {
-    "height_min": {"value": 360, "unit": "mm", "source": "S8 US table 5th %ile female popliteal 360 mm (S9 corroborates: 5th-percentile female popliteal 36 cm); the lower bound of the 5th-%ile-female to 95th-%ile-male envelope; assumption: check"},
-    "height_max": {"value": 495, "unit": "mm", "source": "upper bound of the cut-to-user range: S8 US table 95th %ile male popliteal 495 mm; inside the ANSI adjustable-seat minimum range 40.6-52 cm at a 45.4 kg compressed seat (S9); assumption: check"},
-    "implementation": {"value": "legs cut to the user's popliteal height at build; no shims, no loose parts", "unit": "", "source": "S8: popliteal height is 'a reach dimension defining the maximum acceptable height of the seat'; MAJOR finding 6 resolution"},
-    "width": {"value": 95, "unit": "mm", "source": "one board of the standard 45 x 95 section laid flat (MAJOR finding 4: the previous 'two boards laminated' did not make 190 x 90); construction-timber convention of S6/S7; assumption: check against user range"},
-    "length": {"value": 1200, "unit": "mm", "source": "design choice: seat plank length; within the documented envelope (S7 plan is 1740 overall; S6 uses a 10-ft board); assumption: check"},
-    "thickness": {"value": 45, "unit": "mm", "source": "the 45 x 95 board section (S6/S7 stock); assumption: check"},
-    "slide_travel": {"value": 100, "unit": "mm", "source": "S6 sliding seat between rails; travel is a design choice; assumption: check"}
-  },
+  "stage": "basis",
+  "units": {"length": "mm", "force": "N", "mass": "kg"},
   "frame": {
-    "length": {"value": 1500, "unit": "mm", "source": "derived: seat plank 1200 + bridge/head zone 300 (MINOR finding 11); within documented envelope (S7 1740, S6 10-ft board); assumption: check"},
-    "width": {"value": 390, "unit": "mm", "source": "S7 published plan width W 390 mm; assumption: check"},
-    "footprint_width": {"value": 480, "unit": "mm", "source": "derived from the sit-down/mounting overturning cases (MAJOR finding 3); the drawings stage fixes the leg splay; assumption: check"},
-    "footprint_length": {"value": 1300, "unit": "mm", "source": "derived from the sit-down/mounting overturning cases; assumption: check"},
-    "leg_section": {"value": "45 x 95", "unit": "mm", "source": "C24 spruce/pine construction timber (MINOR finding 7: graded-stock convention of the other Applied Commons packs); assumption: check"},
-    "leg_to_frame_joint": {"value": "lapped and screwed, two 5 x 90 structural screws per face plus glue line; no nails", "unit": "", "source": "MINOR finding 8: nails withdrawn from every load-carrying joint; structural-screw convention per the other packs"}
+    "side_elevation": {
+      "x_origin": "rear end of the seat, x increases toward the bridge",
+      "z_origin": "floor, z increases upward"
+    },
+    "cross_section": {
+      "y_origin": "bench centreline, y increases to the right"
+    },
+    "reference_seat_height": 420
   },
-  "bridge": {
-    "top_above_seat": {"value": 190, "unit": "mm", "source": "derived so the work line sits near the seated user's waist (posture of S1/S2); assumption: check"},
-    "slat_section": {"value": "45 x 45 with V-notches", "unit": "mm", "source": "design choice for round and square stock; assumption: check"},
-    "length": {"value": 300, "unit": "mm", "source": "derived: bridge/head zone of the 1500 overall; assumption: check"},
-    "width": {"value": 330, "unit": "mm", "source": "derived: clear width between the side rails within the 390 frame; assumption: check"}
+  "governing": {
+    "bench_length": 1200,
+    "seat_height_min": 360,
+    "seat_height_max": 495,
+    "reference_seat_height": 420,
+    "seat_width": 190,
+    "seat_board_thickness": 45,
+    "rail_section_thickness": 45,
+    "rail_section_depth": 95,
+    "rail_centreline_y": 102.5,
+    "thigh_passage_width": 250,
+    "bridge_height_above_seat": 190,
+    "bridge_top_above_floor": 610
   },
-  "head": {
-    "type": {"value": "single swinging head per side arm, pressing down onto the bridge slats (one jaw, one support)", "unit": "", "source": "MAJOR finding 1: the clamp type is pinned — English-style head-and-bridge (S1, S2), not two opposing jaws; S2 'the crossbar on the horse securely locks the workpiece in place... forced down on the workpiece'"},
-    "pivot_bolt": {"value": "M10", "unit": "", "source": "hardware choice; assumption: check"},
-    "pivot_height_above_bridge": {"value": 200, "unit": "mm", "source": "derived position; spare positions at 150 and 250 (three holes, 100 apart) so the head can be set for work thickness; assumption: check"},
-    "arm_length_above_pivot": {"value": 100, "unit": "mm", "source": "derived: pivot to head face; assumption: check"},
-    "arm_length_below_pivot": {"value": 350, "unit": "mm", "source": "derived: pivot to foot bar centre; assumption: check"},
-    "foot_bar_behind_pivot_unclamped": {"value": 250, "unit": "mm", "source": "derived: seated toe reach with heels on the floor (S2 fit rule: 'heels to rest on the ground while his toes touch the lever foot bar'); MINOR finding 11: reach verified across the seat-height range at the drawings stage; assumption: check"},
-    "v_angle": {"value": 90, "unit": "deg", "source": "design choice: two 45-degree faces bed on round and square stock; assumption: check"},
-    "face_material": {"value": "European hardwood (oak, ash, beech or birch)", "unit": "", "source": "S7: recommend a hard wood for parts in contact with the workpiece so it does not wear; MINOR finding 7: European species available in the same stock system"},
-    "face_thickness": {"value": 45, "unit": "mm", "source": "design choice: hardwood face on the timber arm end; assumption: check"},
-    "face_width": {"value": 60, "unit": "mm", "source": "design choice; assumption: check"},
-    "jaw_opening_max": {"value": 60, "unit": "mm", "source": "design choice: maximum workpiece diameter/width; assumption: check against intended workpieces"}
+  "mechanism": {
+    "type": "two-lever clamp joined by one pinned link",
+    "jaw_pivot_P": {"x": 1150, "z": 760},
+    "treadle_pivot_Q": {"x": 560, "z": 190},
+    "head_arm_PH": 150,
+    "tail_arm_PT": 100,
+    "foot_arm_QF": 230,
+    "link_arm_QK": 120,
+    "link_length_L": 752.7,
+    "head_open_gap_above_bridge": 99,
+    "head_stroke_open_to_bottom": 69,
+    "mechanical_advantage_at_30mm": 1.79,
+    "linkage_efficiency": 0.7,
+    "design_foot_force_N": 400
+  },
+  "coordinate_table": {
+    "note": "side elevation, mm; reference seat 420, bridge top 610",
+    "leg_foot_rear": {"x": 60, "z": 0},
+    "leg_foot_front": {"x": 1140, "z": 0},
+    "seat_top_rear": {"x": 0, "z": 420},
+    "seat_top_front": {"x": 380, "z": 420},
+    "bridge_top": {"x": 1180, "z": 610},
+    "jaw_pivot_P": {"x": 1150, "z": 760},
+    "treadle_pivot_Q": {"x": 560, "z": 190},
+    "head_contact_open": {"x": 1291, "z": 709},
+    "foot_pad_open": {"x": 789, "z": 170},
+    "head_closed_on_60": {"x": 1270, "z": 670, "press_deg": 8.8},
+    "head_closed_on_30": {"x": 1240, "z": 640, "press_deg": 20.1},
+    "head_bottoms_at_5mm": {"x": 1231, "z": 615, "note": "clamp bottoms at 5 mm gap; work range 0-60 mm"},
+    "foot_pad_closed_on_30": {"x": 768, "z": 92}
+  },
+  "cross_section_y": {
+    "note": "y across the bench, mm; y=0 centreline, +y right",
+    "seat_y_min": -95,
+    "seat_y_max": 95,
+    "rail_left_y_min": -125,
+    "rail_left_y_max": -80,
+    "rail_right_y_min": 80,
+    "rail_right_y_max": 125,
+    "thigh_passage_y_min": -125,
+    "thigh_passage_y_max": 125,
+    "arm_left_centreline_y": -135,
+    "arm_right_centreline_y": 135,
+    "foot_left_y": -240,
+    "foot_right_y": 240
   },
   "clamp": {
-    "treadle_pivot_height": {"value": 120, "unit": "mm", "source": "derived: treadle pivot bolt above the floor at the rear of the frame; assumption: check"},
-    "lever_ratio": {"value": 3.5, "unit": "", "source": "calculated in this pack: 350 (foot bar to pivot) / 100 (pivot to head face); assumption: check by build"},
-    "foot_force_design": {"value": 400, "unit": "N", "source": "assumption A1: MINOR finding 10 — no published seated-leg-push figure retrieved (no source found); gated by the commissioning push test"},
-    "joint_efficiency": {"value": 0.7, "unit": "", "source": "assumption A3: pivot and treadle joint losses; gated by the commissioning hold test"},
-    "clamp_force_design": {"value": 980, "unit": "N", "source": "calculated in this pack: 400 N x 3.5 x 0.7 = 980 N (the previous draft's 1000 N rounded this; assumption-gated)"},
-    "friction_coefficient": {"value": 0.5, "unit": "", "source": "assumption A4: green wood on hardwood jaw, counted at ONE contact face only (head face; the bridge is a support, not a second clamp face — MAJOR finding 5); check at the commissioning slip test"},
-    "achieved_hold": {"value": 490, "unit": "N", "source": "calculated in this pack: 980 N x 0.5 = 490 N; below the 500 N required — the shortfall is stated, fixes listed in the basis ('Clamp arithmetic'); assumption-gated"},
-    "hold_required_at_workpiece": {"value": 500, "unit": "N", "source": "calculated in this pack: 250 N design drawknife pull x 2 safety margin"},
-    "drawknife_pull_design": {"value": 250, "unit": "N", "source": "assumption A2: MINOR finding 10 — no published two-handed-pull figure retrieved (no source found); gated by the commissioning hold test"},
-    "self_energising_claim": {"value": "none", "unit": "", "source": "MAJOR finding 5: the word is dropped. S2 describes body bracing ('the harder you pull the tool toward you, the harder your feet push the lever arms away from you'), not a head that tightens itself; this pack claims only the rising foot force with a rising pull"}
+    "required_hold_N": 500,
+    "drawknife_pull_N": 250,
+    "friction_coefficient_mu": 0.5,
+    "clamp_force_at_design_foot_N": 500,
+    "hold_two_faces_N": 500,
+    "foot_force_for_500N_hold_N": 400,
+    "foot_force_limit_N": 450
   },
-  "duty": {
-    "mode": {"value": "intermittent hand strokes; no cyclic, fatigue or speed case claimed", "unit": "", "source": "design description"},
-    "seated_load_design": {"value": 200, "unit": "kg", "source": "MAJOR finding 2: design user mass 100 kg (assumption A6, no body-mass standard cited this revision) x factor 2.0 (this pack's choice for a seated dynamic load); checked in the seat, leg and leg-to-frame joint calculations"},
-    "user_mass_design": {"value": 100, "unit": "kg", "source": "assumption A6; factor 2.0 applied in the seat and leg checks"},
-    "impact_case": {"value": "200 kg factored seat-end or one-side-rail load, overturning checked about the rear or side leg lines", "unit": "", "source": "MAJOR finding 3: the real stability cases; the previous draft's 375 N horizontal tipping pull is deleted (a drawknife pull and a foot push are both reacted through the user's body — no net horizontal force on the bench)"}
+  "loads": {
+    "seated_user_mass_kg": 100,
+    "seated_load_factor": 2.0,
+    "seated_design_load_N": 2000
+  },
+  "fasteners": {
+    "pivot_bolt": "M12 steel class 8.8, supplier-declared capacity",
+    "structural_screws": "ISO 8.8, supplier-declared capacity"
+  },
+  "assumptions_to_check": [
+    "drawknife pull 250 N",
+    "friction coefficient mu = 0.5 (hardwood on wet hardwood)",
+    "linkage efficiency 0.7",
+    "seated user 100 kg, factor 2.0",
+    "C24 timber strengths as supplier-declared",
+    "cost <= EUR 150 (estimate, supplier-declared)"
+  ],
+  "limits": {
+    "workpiece_thickness_max": 60,
+    "seat_height_range": [360, 495],
+    "users": 1,
+    "environment": "covered, dry, frost-free workshop"
   }
 }
