@@ -1,0 +1,186 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-MV",
+  "revision": "A",
+  "title": "Moxon vise",
+  "parameters_sha256_12": "7bf8a28fef8b",
+  "graph": {
+    "design": "ac-bp-mv",
+    "capabilities": [
+      "ws-work-holding"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no CAD model yet: AC workers do not draw",
+      "no assembly views or drawings yet: AC workers do not draw",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2370): Clamping force: no measured clamp-force data exists in any source in S1-S8; \u00a74.2 gives a derivation (T=K\u00b7F\u00b7d) and \u00a77 test 4 gives a verification procedure, but the figure is an estimate until the builder performs the test. A K=0.20 nut factor is a textbook value, not sourced (A2).",
+      "basis (job 2370): Load/durability testing: no load-test or fatigue result is claimed anywhere in the pack because none was performed; \u00a77's tests are the acceptance procedure the builder must run and record, not results this pack asserts.",
+      "basis (job 2370): Overhang limit (200 mm, A4) and rod-spacing choice (18 in, A1) are geometric assumptions, not sourced figures; each names the check that would confirm it (\u00a77 test 6; build-and-measure).",
+      "basis (job 2370): Timber species selection and glue-line behaviour under clamp load are stated qualitatively from S5 and general practice; no species-specific glue-shear data was sourced, and none was needed for the stated duty \u2014 flagged so a future revision with machining duty can add it.",
+      "basis (job 2370): Cost figures (target < USD 150) are 2026 general-hardware retail estimates (A6); no supplier was queried, so they are planning figures, not quotes.",
+      "basis (job 2370): USDA Wood Handbook ch.10 PDF endpoint returned 403 to curl; its text was recovered via page extraction and pinned from that extraction rather than from the original PDF bytes \u2014 a completeness caveat on S5, not a content gap.",
+      "basis (job 2370): Wikipedia (S8) is used for background definitions only; no load-bearing figure relies on it alone, so its CC BY-SA status does not infect the pack's engineering values."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2370,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-22T14:55:43.097493+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no CAD model yet: AC workers do not draw"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no assembly views or drawings yet: AC workers do not draw"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "fd965467c7e7d50b6e6ededa1abc822cf4f1e2af3c6d9c3662a3f532e97149cf",
+      "bytes": 3363
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "eee992b57c356b1d1869df6ec7f50f91a8e218057b96dc1c3fe8f59bf807652a",
+      "bytes": 297
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "805336af2aecb90fd60acfbd7083df5dba6b025ad90239ede047bbd734f8315c",
+      "bytes": 445
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "e0caab1cd95602a502116321cf6c4de187bc4b8f70ddae6424a5344680e68776",
+      "bytes": 16519
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "7bf8a28fef8b8c4975d633c92e30f9332159c701f4a704cda491e29c3b5532f1",
+      "bytes": 4002
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "59e5317212b15e67cf97f915c098224567218c92a4fb854fe67ca79557a0ae20",
+      "bytes": 2291
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "d59433ff0cdc6f2b118bbee599d323889d4701d57a1b19100bbba7af2cc35527",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "e3b1c94a13b329cc861dbda052648360b82d380018e805e04c182f5e41ba6572",
+      "bytes": 4158
+    }
+  ]
+}
