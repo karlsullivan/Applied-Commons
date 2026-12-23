@@ -6,6 +6,6 @@ This pack revision follows the Applied Commons licensing policy (repository root
 |---|---|
 | Design files: `design/`, `materials/` | CERN-OHL-S-2.0 |
 | Documents: all `.md` files | CC-BY-SA-4.0 |
-| Software: `engineering/calculations/calc.py` | GPL-3.0-or-later |
+| Software: `engineering/calculations/calc.py`, `tools/` | GPL-3.0-or-later |
 
 Upstream designs and third-party material keep their own licences: see `ATTRIBUTION.md`.

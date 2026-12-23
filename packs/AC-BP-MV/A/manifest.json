@@ -3,7 +3,7 @@
   "id": "AC-BP-MV",
   "revision": "A",
   "title": "Moxon vise",
-  "parameters_sha256_12": "7bf8a28fef8b",
+  "parameters_sha256_12": "b5ef0149f9f9",
   "graph": {
     "design": "ac-bp-mv",
     "capabilities": [
@@ -22,8 +22,9 @@
     "blockers": [
       "no independent review recorded (engineering/review.md)",
       "no physical test evidence (evidence/README.md)",
-      "no CAD model yet: AC workers do not draw",
-      "no assembly views or drawings yet: AC workers do not draw",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
       "pack.html, pack.pdf and okh.yml are made at release",
       "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
@@ -41,7 +42,12 @@
       "basis (job 2370): Timber species selection and glue-line behaviour under clamp load are stated qualitatively from S5 and general practice; no species-specific glue-shear data was sourced, and none was needed for the stated duty \u2014 flagged so a future revision with machining duty can add it.",
       "basis (job 2370): Cost figures (target < USD 150) are 2026 general-hardware retail estimates (A6); no supplier was queried, so they are planning figures, not quotes.",
       "basis (job 2370): USDA Wood Handbook ch.10 PDF endpoint returned 403 to curl; its text was recovered via page extraction and pinned from that extraction rather than from the original PDF bytes \u2014 a completeness caveat on S5, not a content gap.",
-      "basis (job 2370): Wikipedia (S8) is used for background definitions only; no load-bearing figure relies on it alone, so its CC BY-SA status does not infect the pack's engineering values."
+      "basis (job 2370): Wikipedia (S8) is used for background definitions only; no load-bearing figure relies on it alone, so its CC BY-SA status does not infect the pack's engineering values.",
+      "basis (job 2441): sources/sources.md: the sha256 evidence pins for S1-S8 were set in the literature-collection run (task t_4d632ae6) and are not carried into this build-pack workspace, so they are referenced here, not re-verified.",
+      "basis (job 2441): sources/sources.md (S5): the USDA Wood Handbook ch.10 PDF endpoint returned 403 to curl during collection; its text was recovered via page extraction and pinned from that extraction - a completeness gap carried from the collection run.",
+      "basis (job 2441): design-basis.md: no web_search tool in this session, so the S1-S8 primary documents were not re-fetched for this revision; all carried-forward values trace to the previous revision's pinned sources and the brief. Figures introduced in revision A are design decisions or assumptions A1-A7.",
+      "basis (job 2441): design/parameters.json: cost figures are 2026 general-hardware retail estimates (assumption A7); no supplier was queried.",
+      "basis (job 2441): design-basis.md: hand torque (A2), nut factor K (A1) and the friction coefficient (A6) are working assumptions pending acceptance tests 4 and 7; the derived clamp forces are estimates until those tests pass."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -61,17 +67,29 @@
         "design/parameters.json",
         "sources/sources.md"
       ]
+    },
+    {
+      "job": 2441,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-23T05:33:54.439869+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
     }
   ],
   "deliverables": {
     "assembly_views": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no assembly views yet: they follow the model and the build stage"
     },
     "bom": {
       "missing": "the materials stage is not accepted yet"
     },
     "cad": {
-      "missing": "no CAD model yet: AC workers do not draw"
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
     },
     "calculations": {
       "missing": "the calculations stage is not accepted yet"
@@ -91,7 +109,7 @@
     },
     "design_basis": "design-basis.md",
     "drawings": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
     },
     "economics": {
       "missing": "the costs stage is not accepted yet"
@@ -104,7 +122,7 @@
       "missing": "the operation stage is not accepted yet"
     },
     "nameplate": {
-      "missing": "no assembly views or drawings yet: AC workers do not draw"
+      "missing": "no nameplate yet: made at release"
     },
     "offline": {
       "missing": "pack.html, pack.pdf and okh.yml are made at release"
@@ -144,28 +162,28 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "fd965467c7e7d50b6e6ededa1abc822cf4f1e2af3c6d9c3662a3f532e97149cf",
-      "bytes": 3363
+      "sha256": "37cdaa915b9ca31d1e5fab94fc91b3b36004ae26f1d97fdd36c3cd955621d953",
+      "bytes": 4552
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "eee992b57c356b1d1869df6ec7f50f91a8e218057b96dc1c3fe8f59bf807652a",
-      "bytes": 297
+      "sha256": "ba16133bef7eb216f6532fd08ab8558107d64f9a767ab4b82d3560e933840c1b",
+      "bytes": 270
     },
     {
       "path": "LICENSE.md",
-      "sha256": "805336af2aecb90fd60acfbd7083df5dba6b025ad90239ede047bbd734f8315c",
-      "bytes": 445
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
     },
     {
       "path": "design-basis.md",
-      "sha256": "e0caab1cd95602a502116321cf6c4de187bc4b8f70ddae6424a5344680e68776",
-      "bytes": 16519
+      "sha256": "104aea1aad9af48d501cfb399b88caaf1f55f0c538cf55ed4ebba8b01207284f",
+      "bytes": 23560
     },
     {
       "path": "design/parameters.json",
-      "sha256": "7bf8a28fef8b8c4975d633c92e30f9332159c701f4a704cda491e29c3b5532f1",
-      "bytes": 4002
+      "sha256": "b5ef0149f9f9e731e0fa685d5eb4c063948e38a44fbeb120832b746239fc082e",
+      "bytes": 9318
     },
     {
       "path": "engineering/review.md",
@@ -179,8 +197,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "e3b1c94a13b329cc861dbda052648360b82d380018e805e04c182f5e41ba6572",
-      "bytes": 4158
+      "sha256": "fa105b83ce3f809dbe43ac4b7a771b7d38690d986a1114a7264431b6c4e88c68",
+      "bytes": 4342
     }
   ]
 }
