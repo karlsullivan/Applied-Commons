@@ -1401,7 +1401,7 @@ def _advance_capabilities(cur, budget: int) -> list:
         return []
     room = min(budget, target - have)
     shares = research.rank_shares()
-    done = _rank_done(cur)
+    done = _rank_done(cur, set(shares))
     caps = _rank_capabilities(cur)
     cur.execute("SELECT DISTINCT c.code FROM implementations d JOIN capabilities c ON c.id = d.capability_id "
                 "WHERE d.code LIKE %s AND d.status <> 'rejected'", (research.PACK_PREFIX + "%",))
@@ -1425,7 +1425,7 @@ def _advance_capabilities(cur, budget: int) -> list:
         if job is None:
             streams.discard(stream)
             continue
-        done[stream] = done.get(stream, 0) + 1
+        done[stream] = done.get(stream, 0) + research.RANK_NOMINAL_HOURS
         created.append({**job, "workstream": stream, "capability": cap["code"]})
     return created
 
@@ -1463,15 +1463,27 @@ def _rank_queue(cur) -> int:
     return queued + cur.fetchone()["n"]
 
 
-def _rank_done(cur) -> dict:
-    """Jobs queued for each workstream in the window, by this step and by the
-    maintainer's allocation batches."""
+def _rank_done(cur, streams: set) -> dict:
+    """Job hours of each workstream in the window: a job's start to its end, or to
+    now while it runs; a job not yet started counts RANK_NOMINAL_HOURS (directive
+    2026-12-22, item 1: the allocation is by time worked, not by jobs). The two
+    workstreams of the directive count every job of their kind, whoever queued
+    it: reviews for "rationalisation", literature for "packs". A topic
+    workstream named in RANK_SHARES counts the jobs tagged with it, by this
+    step or by the maintainer's allocation batches."""
+    topics = sorted(streams - {"packs", "rationalisation"})
     cur.execute(
-        "SELECT COALESCE(input->>'workstream', substring(input->'maintainer_focus'->>'focus' "
-        "FROM 'workstream allocation: (.*)')) AS stream, count(*) AS n FROM jobs "
-        "WHERE created_at > NOW() - make_interval(days => %s) GROUP BY 1",
-        (research.RANK_WINDOW_DAYS,))
-    return {r["stream"]: r["n"] for r in cur.fetchall() if r["stream"]}
+        "WITH tagged AS (SELECT job_type, COALESCE(input->>'workstream', "
+        "substring(input->'maintainer_focus'->>'focus' FROM 'workstream allocation: (.*)')) AS tag, "
+        "CASE WHEN started_at IS NULL THEN %s ELSE "
+        "extract(epoch FROM COALESCE(completed_at, NOW()) - started_at) / 3600.0 END AS hours "
+        "FROM jobs WHERE created_at > NOW() - make_interval(days => %s) "
+        "AND status IN ('queued', 'running', 'completed')) "
+        "SELECT CASE WHEN tag = ANY(%s) THEN tag WHEN job_type = ANY(%s) THEN 'rationalisation' "
+        "WHEN job_type = ANY(%s) THEN 'packs' END AS stream, sum(hours) AS n FROM tagged GROUP BY 1",
+        (research.RANK_NOMINAL_HOURS, research.RANK_WINDOW_DAYS, topics,
+         [graph.REVIEW, packs.REVIEW], [research.LITERATURE, library.RESEARCH]))
+    return {r["stream"]: float(r["n"]) for r in cur.fetchall() if r["stream"]}
 
 
 def _gap_ids(cur, capability_ids: list) -> set:
@@ -1539,11 +1551,13 @@ def _rank_next(cur, stream: str, cap: dict) -> dict | None:
         return _rank_review(cur, stream, cap)
     if stream in ("library", "economics"):
         return _rank_question(cur, stream, cap, stream, None)
-    steps = [_rank_review, _rank_technology_question, _rank_capability_question]
     if stream == "packs":
-        steps.insert(0, _rank_pack_question)
+        # Literature for engineering requirements only (directive 2026-12-22, item 3):
+        # the design being drafted and the technology it realises, no general question
+        # on the capability.
+        steps = [_rank_pack_question, _rank_review, _rank_technology_question]
     else:
-        steps.insert(0, _rank_discovery)
+        steps = [_rank_discovery, _rank_review, _rank_technology_question, _rank_capability_question]
     for step in steps:
         job = step(cur, stream, cap)
         if job:

@@ -949,9 +949,16 @@ def literature_input(question: dict) -> dict[str, Any]:
 
 # Capability ranking (maintainer 2026-12-20): when the claimable queue falls
 # below RANK_LOW the maintenance pass queues work up to RANK_TARGET, shared
-# between workstreams by the maintainer's allocation of 2026-12-19.
-WORKSTREAM_SHARES = {"woodshop": 40, "packs": 20, "aquaponics": 10, "rationalisation": 10,
-                     "library": 10, "economics": 5, "exploratory": 5}
+# between workstreams. The engineering directive of 2026-12-22 gives engineering
+# packages, calculations and systems 65% of the workers' time (pack-draft jobs,
+# queued stage by stage and claimed first), literature 15%, restricted to
+# engineering requirements, and independent reviews 15%; discovery is suspended.
+# This step supplies those two: "packs" asks about the AC designs being drafted
+# and the technologies they realise; "rationalisation" reviews technologies. The
+# topic workstreams of the allocation of 2026-12-19 stay known, at no share:
+# RANK_SHARES can still name them.
+WORKSTREAM_SHARES = {"packs": 50, "rationalisation": 50, "woodshop": 0, "aquaponics": 0,
+                     "library": 0, "economics": 0, "exploratory": 0}
 #: Capabilities of a named workstream, by code prefix. Packs are the
 #: capabilities of AC build-pack designs; library and economics work on
 #: woodshop, pack and aquaponics capabilities; exploratory on the rest;
@@ -964,6 +971,7 @@ RANK_PRIORITY = 0.7
 RANK_MIN_FINDINGS = 5  # fewer findings on a subject than this asks again
 RANK_PER_CAPABILITY = 2  # items per capability per pass
 RANK_WINDOW_DAYS = 7  # the work the allocation is balanced over
+RANK_NOMINAL_HOURS = 1.5  # a job not yet started counts as this many job hours
 RANK_IDLE_DAYS = 30  # idle time counts up to this; never worked counts as this
 
 _FINDINGS = (" Return each value as a finding with its source; an answer with no "
@@ -997,6 +1005,7 @@ def rank_shares() -> dict[str, float]:
         shares = {k.strip(): float(v) for k, v in
                   (part.split("=", 1) for part in env.split(",") if "=" in part)}
         shares = {k: v for k, v in shares.items() if k in WORKSTREAM_SHARES and v > 0}
+    shares = {k: v for k, v in shares.items() if v > 0}
     total = sum(shares.values()) or 1
     return {k: v / total for k, v in shares.items()}
 

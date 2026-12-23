@@ -5344,16 +5344,15 @@ def test_capability_ranking_packs_ask_about_their_own_technology(client, monkeyp
          "technology": "gingery-lathe", "name": "AC lathe pack", "pathway": "bootstrap"}]})
     assert ranked(client) == [("precision-turning", "literature-collection"),
                               ("precision-turning", "graph-review")]
-    # An open question is work in hand: the next pass asks about the
-    # capability, not the same technology again.
-    assert ranked(client) == [("precision-turning", "literature-collection"),
-                              ("precision-turning", "literature-collection")]
+    # An open question is work in hand: the next pass asks about the technology the
+    # pack realises. The packs workstream asks no general question on the capability
+    # (engineering directive 2026-12-22: literature for engineering requirements only).
+    assert ranked(client) == [("precision-turning", "literature-collection")]
     assert ranked(client) == []
     questions = [q for (q,) in sql("SELECT question FROM questions ORDER BY id")]
     assert questions[0].startswith("Build pack AC lathe pack (Gingery-style cast lathe): ")
     assert questions[1].startswith("Gingery-style cast lathe: measured performance")
-    assert questions[2].startswith("Precision turning: the technologies and designs")
-    assert len(questions) == 3  # nothing on the technology no pack realises
+    assert len(questions) == 2  # nothing on the capability, nor on the technology no pack realises
     reviewed = sql("SELECT unit_key FROM jobs WHERE job_type = 'graph-review'")
     assert reviewed == [(f"graph-review:implementation:{graph_id('implementations', 'gingery-lathe')}:"
                          + str(sql("SELECT revision FROM implementations WHERE code = 'gingery-lathe'")[0][0]),)]
@@ -5398,10 +5397,39 @@ def test_capability_ranking_shares_work_by_the_allocation():
     assert main._rank_pick(shares, {}, {"b", "c"}) == "b"
 
 
+def test_the_allocation_is_balanced_on_job_hours(client):
+    """A workstream's share of the window is its job hours, not its number of jobs
+    (engineering directive 2026-12-22, item 1)."""
+    import main
+    import research
+    tag = lambda s: json.dumps({"workstream": s})
+    sql("INSERT INTO jobs (job_type, status, input, started_at, completed_at) VALUES "
+        "('literature-collection', 'completed', %s::jsonb, NOW() - interval '9 hours', NOW() - interval '3 hours')",
+        tag("packs"))
+    for _ in range(2):
+        sql("INSERT INTO jobs (job_type, status, input, started_at, completed_at) VALUES "
+            "('graph-review', 'completed', %s::jsonb, NOW() - interval '2 hours', NOW() - interval '1 hour')",
+            tag("rationalisation"))
+    # A review queued by hand, with no workstream on it, counts as a review all the same.
+    sql("INSERT INTO jobs (job_type, status, input) VALUES ('graph-review', 'queued', '{}'::jsonb)")
+    # A topic workstream counts its tagged jobs only when the allocation names it.
+    sql("INSERT INTO jobs (job_type, status, input) VALUES ('literature-collection', 'queued', %s::jsonb)",
+        tag("woodshop"))
+    with main.db() as conn, conn.cursor() as cur:
+        done = main._rank_done(cur, {"packs", "rationalisation"})
+        named = main._rank_done(cur, {"packs", "rationalisation", "woodshop"})
+    assert round(done["packs"], 1) == 6.0 + research.RANK_NOMINAL_HOURS
+    assert round(done["rationalisation"], 1) == 2 + research.RANK_NOMINAL_HOURS
+    assert round(named["packs"], 1) == 6.0 and named["woodshop"] == research.RANK_NOMINAL_HOURS
+    # One long job outweighs three short ones: reviews are the stream below its share.
+    assert main._rank_pick(research.rank_shares(), done, {"packs", "rationalisation"}) == "rationalisation"
+
+
 def test_rank_shares_follow_the_allocation(monkeypatch):
     import research
     shares = research.rank_shares()
-    assert round(shares["woodshop"], 2) == 0.4 and round(sum(shares.values()), 6) == 1
+    # Engineering directive 2026-12-22: literature for the packs and reviews, in equal shares.
+    assert shares == {"packs": 0.5, "rationalisation": 0.5}
     monkeypatch.setenv("RANK_SHARES", "packs=1,woodshop=3,unknown=5")
     assert research.rank_shares() == {"packs": 0.25, "woodshop": 0.75}
 
