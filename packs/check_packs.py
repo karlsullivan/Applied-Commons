@@ -193,7 +193,8 @@ def check_contract(unit, pack, man, r):
             r.add(unit, "contract.requirements", True, "no design-basis.md: declared missing")
             return
         basis = read(os.path.join(pack, "design-basis.md"))
-        sec = re.search(r"^## Requirements\s*$(.*?)(?=^## |\Z)", basis, re.M | re.S)
+        # A drafting run may number its headings ("## 3. Requirements").
+        sec = re.search(r"^## (?:\d+[.)]?\s+)?Requirements\s*$(.*?)(?=^## |\Z)", basis, re.M | re.S)
         rows = dict(re.findall(r"^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|", sec.group(1), re.M)) if sec else {}
         errs = ["no '## Requirements' section in design-basis.md"] if not sec else []
         errs += ["requirement %r not stated" % q for q in REQUIREMENTS if not rows.get(q)]

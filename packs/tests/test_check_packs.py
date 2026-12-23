@@ -218,6 +218,19 @@ def test_schema_0_2_blank_requirement_fails():
     assert "contract.requirements" in failing(d)
 
 
+def test_a_numbered_requirements_heading_is_read():
+    """A drafting run may number its headings: the Moxon vise draft (job 2370) was
+    refused, and so not displayed, for "## 3. Requirements" alone (2026-12-22)."""
+    d = copy()
+    edit_json(d, "manifest.json", contract_02)
+    edit(d, "design-basis.md", lambda s: s + REQ_TABLE.replace("## Requirements", "## 3. Requirements"))
+    assert "contract.requirements" not in failing(d)
+    d = copy()
+    edit_json(d, "manifest.json", contract_02)
+    edit(d, "design-basis.md", lambda s: s + REQ_TABLE.replace("## Requirements", "## Requirements met elsewhere"))
+    assert "contract.requirements" in failing(d)
+
+
 def set_record(d, fn):
     p = path(d, "commissioning/test-record.csv")
     rows = list(csv.DictReader(open(p, encoding="utf-8")))
