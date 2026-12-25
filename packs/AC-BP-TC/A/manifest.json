@@ -17,7 +17,7 @@
   },
   "calculations": {},
   "variant": {
-    "length": 600,
+    "length": 700,
     "width": 218,
     "height": 400
   },
@@ -50,7 +50,11 @@
       "model (job 2452): design/parameters.json duty.loaded_cg_outboard: the 120 mm outboard centre of gravity is an assumption that depends on shelf arrangement; the basis should confirm it against the actual loaded-shelf layout, since the fixing moment is taken from it.",
       "model (job 2452): design/parameters.json duty.stated_contents_load_doors_open: the 20 kg contents load is an assumption (no tool-weight source); the basis must have the builder weigh actual contents and confirm the total within the stated load and cleat capacity.",
       "model (job 2452): design-basis.md: the basis names a lock and hinges in scope but gives no lock type, hinge positions or handle/reach point; the model places no lock/hinge/handle geometry because none is sourced. The basis should specify the lock type and door hardware so the model can place them.",
-      "model (job 2452): design-basis.md: fixing counts (4 lags into 2 studs for timber; 6 concrete screws for masonry) are pack decisions; the model places the two wall-cleat fixing points but the basis should confirm the fixing count and spacing against the actual wall type on site."
+      "model (job 2452): design-basis.md: fixing counts (4 lags into 2 studs for timber; 6 concrete screws for masonry) are pack decisions; the model places the two wall-cleat fixing points but the basis should confirm the fixing count and spacing against the actual wall type on site.",
+      "model (job 2604): design/parameters.json: cleat.engagement (63.6 mm = 90 x sin 45 deg) is the bevel-face length, not the vertical bearing overlap of two seated cleats; the review (finding 5) requires it removed. The model does not use it - it checks the overlap against the panel thickness - and the basis should either drop the parameter or redefine it as the vertical overlap of the seated pair.",
+      "model (job 2604): design-basis.md: must state what the 200 mm envelope depth includes. The model places the carcass body from y = 2t (back inner face) to y = D, with the back at y t to 2t, so the external depth (back outer face to door outer face) is D = 200 mm and the cabinet projects 218 mm from the wall (200 + the 18 mm cleat layer); the basis should say whether its 200 mm is the external carcass depth on this convention and note the 218 mm wall projection (finding 5).",
+      "model (job 2604): design-basis.md: the basis gives no mounting height, but the model needs one to place the cabinet in the frame. The model's let puts the cabinet top at z = 1400 mm with a note that this is a pack reference only (no check depends on it); the basis should either adopt a mounting-height reference or confirm the builder sets it on site (finding 5).",
+      "model (job 2604): design/model.json: the 45 degree bevels on the cleats are cutting operations on the top edge (wall cleat) and bottom edge (cabinet cleat); the ac-pack-model/1 box parts cannot draw a bevel, so the bevel is stated in the model notes and the z overlap of the two boxes equals t (the bevel height in 18 mm stock). The drawing/CAD stage must add the bevel cut from this note."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -76,6 +80,15 @@
       "stage": "model",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-23T16:33:15.411715+00:00",
+      "files": [
+        "design/model.json"
+      ]
+    },
+    {
+      "job": 2604,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-25T23:31:45.020358+00:00",
       "files": [
         "design/model.json"
       ]
@@ -168,8 +181,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "966e4b11885de73f3850e2514448e04d6de37d05f3b95a8f5735829c9488d4cb",
-      "bytes": 270
+      "sha256": "7b2c06a00621050fdd1bbafe5b55ed3891356a8c6cf10677dde1e80bef24a44f",
+      "bytes": 284
     },
     {
       "path": "LICENSE.md",
@@ -183,28 +196,28 @@
     },
     {
       "path": "design/cad/model.scad",
-      "sha256": "0c8c15b1a4ab225eb46e486c37f45c52e183564bd0d045e9d993e801d0321e1d",
-      "bytes": 3101
+      "sha256": "6b8e1d4277bf4207a7d87cfc83cf56fffd35f6ecde1116921599d7fc6647f8bf",
+      "bytes": 3121
     },
     {
       "path": "design/cad/model.stl",
-      "sha256": "5b1ecaf3ecb19847a37188a3a6590994db9708ab6aa45e5c9ac9ebe07dbd3c14",
+      "sha256": "61e80a3b6f3f8bab59462228014d0ac3c56ae0260ddcfcbfe95a66fd78435da9",
       "bytes": 13792
     },
     {
       "path": "design/drawings/TC-001-general-arrangement.svg",
-      "sha256": "cc90f58e0baf2f29b326625d3debba7a0510d7b6acf2772901ce1c27eef2993a",
-      "bytes": 8479
+      "sha256": "df628bbe0f4c32b8a86122628e763ea86ccc5b1a9465739709960d32933c5281",
+      "bytes": 22629
     },
     {
       "path": "design/model-report.md",
-      "sha256": "86dbac5998c4603de4e55e8c7043cac927c70990e0825b5890630f326d735689",
-      "bytes": 2368
+      "sha256": "dc96591b6ebc22d19ed7e6ee8f7d8d78946763e40ad21546a3cd701c60e68d4b",
+      "bytes": 6250
     },
     {
       "path": "design/model.json",
-      "sha256": "a405a78b2b6b7d444516434d624d347645d0def68a11f5f156979b26f3502752",
-      "bytes": 6367
+      "sha256": "f3e0ac54eff2ba7b9fa7c4d6b20ce15c649554e3cf67fee61b3cf99a0d740c0c",
+      "bytes": 15830
     },
     {
       "path": "design/parameters.json",
@@ -213,8 +226,8 @@
     },
     {
       "path": "design/parts.csv",
-      "sha256": "95b7108179f9795da3eb377fa29caaf024826e0dad605dd3ae37516ae7657ddc",
-      "bytes": 859
+      "sha256": "2dba097ebdf2df20397acb7e977bbf1509e85da32773a0b5c11bc855a0c0a6e9",
+      "bytes": 879
     },
     {
       "path": "engineering/review.md",
