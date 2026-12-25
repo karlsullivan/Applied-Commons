@@ -1,0 +1,20 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,1,C2022 Handle T-bar,"E 235 solid round bar, hot-dip galvanised ISO 1461","drawing C2022, dia 32 x 400",cylinder,400,32,,tbar
+P02,1,C2051 Stand pipe column,"E 235 steel rolled from 4 mm sheet, hot-dip galvanised ISO 1461","drawing C2051, dia 185 x 4 x 690",cylinder,690,185,,stand_column
+P03,1,C2005 Pump-head flange,"E 235 steel, hot-dip galvanised ISO 1461","drawing C2005, 230 x 190 x 6, bore dia 78",box,230,190,6,flange
+P04,1,C2016 Fulcrum housing,"E 235 steel, hot-dip galvanised ISO 1461","drawing C2016, dia 75 x 109.5, bore dia 50.4",cylinder,109.5,75,,fulcrum
+P05,1,Stand top plate,"E 235 steel, hot-dip galvanised ISO 1461",plate 230 x 190 x 10,box,230,190,10,stand_top_plate
+P06,1,Stand base plate,"E 235 steel, hot-dip galvanised ISO 1461","plate, dia 250 x 10",cylinder,10,250,,stand_base
+P07,1,Pump cylinder,PVC-U (moulded),cylinder A/A2070,cylinder,3000,115,,cylinder
+P08,1,Borehole casing riser above platform,PVC-U / steel borehole casing,casing,cylinder,500,200,,casing_riser
+P09,1,Rising main pipe 1 (3 m),"PVC-U pressure pipe, bell ends","A2099, 3 m",cylinder,3000,50,,riser_1
+P10,1,Rising main pipe 2 (3 m),"PVC-U pressure pipe, bell ends","A2099, 3 m",cylinder,3000,50,,riser_2
+P11,1,Rising main pipe 3 (3 m),"PVC-U pressure pipe, bell ends","A2099, 3 m",cylinder,3000,50,,riser_3
+P12,1,Rising main pipe 4 (3 m),"PVC-U pressure pipe, bell ends","A2099, 3 m",cylinder,3000,50,,riser_4
+P13,1,Rising main pipe 5 (3 m),"PVC-U pressure pipe, bell ends","A2099, 3 m",cylinder,3000,50,,riser_5
+P14,1,Rising main pipe 6 (3 m),"PVC-U pressure pipe, bell ends","A2099, 3 m",cylinder,3000,50,,riser_6
+P15,1,Handle pivot arm,ST 320 steel,tube 48.4 sq,box,200,48.4,48.4,handle_pivot_arm
+P16,1,C2021 Handle extension pipe,"ST 320 steel to ISO 559 (NB 40 heavy), hot-dip galvanised ISO 1461","drawing C2021, dia 48.4 x 4.05 x 615",cylinder,615,48.4,,extension_pipe
+P17,1,C2010 Spout,"ST 320 steel to ISO 559, hot-dip galvanised ISO 1461","drawing C2010, dia 48.4 x 3.25 x 580",cylinder,580,48.4,,spout
+P18,1,Concrete platform slab,concrete C20/25,cast in situ 1800 x 1800 x 120,box,1800,1800,120,platform
+P19,1,Platform drain channel,"concrete, graded to soak away","150 wide, 20 deep at low point",box,1800,150,20,drain
