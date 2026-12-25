@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage was reviewed on 2026-12-23 and passed to the calculations stage with seven conditions that stage must settle.** Nothing in this revision is released, built or tested, the conditions are open, and the pack has not had its independent review before release.
+**Status: the basis was passed on with conditions on 2026-12-23; the model was reviewed on 2026-12-25 and sent back; the calculations job failed without a result and waits for the model.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -26,6 +26,27 @@ Conditions the calculations stage must settle (each is an error or a gap in the 
 7. **Pounds, inches and psi** where the other packs use millimetres, newtons and kilograms.
 
 Not checked in this review: the source quotations against the sources; the plywood strength values against the manufacturer's table.
+
+### Model, as returned by draft job 2452
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design/model.json and the files the model tool derives from it |
+| Date | 2026-12-25 |
+| Recommendation (approve, revise, reject) | revise: three findings; a redraft is queued (job 2604) |
+
+The tool's checks all pass and it found nothing, because the checks were written to the placement drawn. The placement is wrong at the joint that matters.
+
+1. **The cleat pair is drawn so that nothing hooks.** The cabinet cleat is inside the back panel, lower than the wall cleat, and touches it face to face. Both cleats belong in one layer between the wall and the back panel, the cabinet cleat above the wall cleat, their bevels overlapping by one panel thickness.
+2. **The doors are the size of the opening but stand in front of the carcass.** Overlay or inset is not decided, and no hinge is named or placed.
+3. **The wall fixings are 300 mm apart**, which reaches two studs at neither 400 nor 600 mm centres. The wall cleat's length and the fixing positions for each wall type are not given.
+
+Also asked of the redraft: the screws that carry the load from the carcass into the back and from the back into the cabinet cleat as named points; a statement that the cabinet stands 218 mm from the wall (200 mm of cabinet and the 18 mm cleat layer).
+
+What holds: the spacer strip at the bottom of the back; a pair of doors; the load point; every size taken from design/parameters.json. From the parts list the cabinet without contents is about 11 kg.
+
+**Calculations (job 2442): no result.** The first run finished the work in four hours and handed back a reference to a file in place of the file text, which the queue refused; eleven further runs ended before handing anything back. Two causes are the pipeline's, not the worker's: a result of about 50,000 characters has to be pasted in one piece, and the review's condition 6 asked for the calculation library while the stage's instructions asked for a standard-library script and did not supply the library. The calculations are queued again when the model is accepted.
 
 ## Required before release
 

@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage was reviewed on 2026-12-22 and sent back for a redraft.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis was sent back on 2026-12-22; its redraft was reviewed on 2026-12-25 and passed to the model stage with conditions (job 2607).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -25,6 +25,25 @@ Findings that must be settled:
 Smaller points: the commissioning discharge of "above 16 litres at about 40 strokes a minute" has no time base (40 strokes of 0.442 litres are 17.7 litres, so it is per minute); the two priming figures disagree (depth divided by stroke gives 133 strokes for 30 m, six strokes a metre gives 180) and the manual gives the second as the correction of the first; disinfection has a dose but no contact time, no chlorine strength and no second source, and the gap sources.md says the basis flags is not in the basis; the India Mark II statement cites [4], which the list says is not used, where [3] is meant; the test pumping rate sits under "Accuracy and tolerances"; "a qualified person" is required for installation without saying who that is at village level.
 
 What holds and should be kept: every figure is traced to a section of its source; the arithmetic is right; nothing was invented where the text gave no figure; the pH condition on mild steel rods was read from the page and not guessed.
+
+### Basis redraft, as returned by draft job 2419
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design-basis.md, design/parameters.json |
+| Date | 2026-12-25 |
+| Recommendation (approve, revise, reject) | approve to proceed to the model stage, with conditions |
+
+Settled since the first review: the cylinder setting rule is stated from manual sections 5.1.3 to 5.1.5 and the two quotations that were not in the manual are removed; the joint setting time is sourced to section 5.4.5 and the two blanks are confirmed on the page images; the pump is checked against the demand (300 people at 15 to 20 litres is 4.5 to 6 m3 a day; 210 to 280 people at 30 m within six hours of pumping) with a minimum borehole yield; a default configuration is selected by drawing number with a rule by depth and pH; fabrication of the steel parts is outstanding work in this pack and no longer a pack that does not exist.
+
+Conditions on the later stages:
+
+1. **The model is of the installation**: platform, drain, stand, head, spout and handle above ground, and the cylinder, rising main and rods at the selected depth below. The pump's inner parts are not modelled.
+2. **The steel parts are made by the steel fabrication workshop system; this pack keeps their drawings.** The basis says the specification's drawings have not been read. The literature has since read part numbers, sizes, steels, welds and galvanising from them (findings 3157 to 3165), and the model takes its sizes from those.
+3. **Discharge is stated per cylinder size and pumping rate.** The 0.7 m3/h at 30 m (RWSN, 75 W) and the 1.24 m3/h at 30 m (IFRC catalogue, 50 strokes a minute) are both in the record; the calculations say which applies to the selected cylinder.
+
+Not checked in this review: the manual quotations and section numbers the redraft cites, against the manual; the page-image readings of the two blanks.
 
 ## Required before release
 

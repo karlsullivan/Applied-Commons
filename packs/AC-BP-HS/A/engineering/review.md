@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage has been reviewed twice (2026-12-22, 2026-12-23) and sent back both times; a second redraft is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis has been reviewed three times (2026-12-22, 2026-12-23, 2026-12-25) and sent back each time; the maintainer has been told; a third redraft from published dimensions is queued (job 2606).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -46,6 +46,24 @@ Smaller point: the clamp force acts on both faces of the work, head and bridge, 
 Not checked in this review: the source quotations against the sources; the anthropometric figures.
 
 The reviewer set the form of the geometry the redraft must give (the coordinate frame and the checks). A later review of that geometry by this reviewer is not independent of it.
+
+### Second basis redraft, as returned by draft job 2440
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design-basis.md |
+| Date | 2026-12-25 |
+| Recommendation (approve, revise, reject) | revise: the clamp is redesigned as a linkage that does not suit the user; reported to the maintainer |
+
+Settled since the second review: the cross-section holds together (a seat 190 wide on two rails, 250 across where the thighs pass); friction is counted on both faces of the work; the geometry is given as coordinates with a check table.
+
+1. **The clamp is now a two-lever linkage that no published shaving horse uses, and it does not work for the person on it.** The bridge is a bar across the bench with the clamp 860 mm ahead of the seat's front edge, out of reach for drawknife work. The treadle is pressed down 410 mm ahead of the seat, so the foot force is carried by the user's weight and no longer balances the pull. The 753 mm link runs where the user's lower legs are. The post that carries the jaw pivot is not described.
+2. **The design forces are above what people are measured to give.** A 400 N foot force held through the work and a 250 N pull, against a 5th percentile seated leg push of 261 N and a mean two-handed pull of 176 N in the literature now recorded.
+
+Why three drafts failed at the same place: each had to invent the mechanism's geometry, with no published dimensions in the record. The literature asked on 2026-12-23 has since returned dimensions of six published horses and measured push and pull forces. The third redraft is asked for the form those horses share (one swing arm between two rails on one pin, a head above, a foot bar below pushed forward, the work on a sloping bridge), with each main dimension beside the published figure it follows. The published figures are used as facts; no plan's drawing or cut list is copied.
+
+The reviewer set the form the third redraft must take. A later review of it by this reviewer is not independent of that choice.
 
 ## Required before release
 

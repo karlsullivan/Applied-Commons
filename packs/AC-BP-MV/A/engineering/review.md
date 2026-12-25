@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage was reviewed twice on 2026-12-23: sent back, then passed to the model stage with conditions that the model and the calculations must settle.** Nothing in this revision is released, built or tested, the conditions are open, and the pack has not had its independent review before release.
+**Status: the basis was passed on with conditions on 2026-12-23; the model was reviewed on 2026-12-25 and accepted with one requirement restated; the calculations are queued (job 2605).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -50,6 +50,25 @@ Errors in the basis as it stands, each a condition on a later stage:
 The arithmetic in the basis prose is where the errors are: the checks belong in the calculations stage, done with the calculation library.
 
 Not checked in this review: design/parameters.json, sources/sources.md and ATTRIBUTION.md; the source quotations against the sources.
+
+### Model, as returned by draft job 2453
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design/model.json and the files the model tool derives from it |
+| Date | 2026-12-25 |
+| Recommendation (approve, revise, reject) | approve to proceed to calculations; the overhang limit is restated by this review |
+
+The model settles the four conditions set on it. The vise hangs on the bench's front edge with the jaw tops level with the bench top. The carriers are the jaws; there are no separate jaw faces. Each screw is 250 mm, worked from the stack (50 + 100 + 50 + 3 + 16 + 30), in place of the basis's 530 mm and its coupler. Twelve checks pass.
+
+**Check C10 fails as it should**: the screws are held in the rear jaw, so their tips stand 249 mm past the bench edge at every opening, against the basis's 200 mm limit. The opening and the jaw thickness are fixed by the duty, so the limit changes: **nothing projects more than 250 mm past the bench's front edge, hardware included.** The calculations check the bench against tipping at that limit.
+
+Carried to the calculations: the holding test mass (450 N is about 46 kg, not 10 kg); the washer bearing on C24 across the grain; the clamp force a user can apply with the chosen handle, from published nut factors and hand torques, where the basis takes only the force the work needs; the jaws in bending for a narrow workpiece; the two coach screws into the bench rail.
+
+design-basis.md still contradicts the model where the model's gaps say so (the placement datum, the 60 mm carrier, the separate front jaw, the 530 mm screw, the 200 mm limit, the costed jaw faces). It is corrected when the calculations are accepted.
+
+Not checked in this review: the standard washer and nut sizes the model carries; the bench reference dimensions against AC-BP-WB.
 
 ## Required before release
 
