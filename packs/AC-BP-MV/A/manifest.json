@@ -15,7 +15,9 @@
     "hardware": "CERN-OHL-S-2.0",
     "software": "GPL-3.0-or-later"
   },
-  "calculations": {},
+  "calculations": {
+    "checks_pass": false
+  },
   "variant": {
     "length": 1200,
     "width": 185,
@@ -32,7 +34,6 @@
       "pack.html, pack.pdf and okh.yml are made at release",
       "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
-      "the calculations stage is not accepted yet",
       "the costs stage is not accepted yet",
       "the materials stage is not accepted yet",
       "the materials stage is not accepted yet; the costs stage is not accepted yet",
@@ -57,7 +58,11 @@
       "model (job 2453): Finding C2 - the parts: the basis names a rear carrier 50 thick in one place and 60 in another (the screw arithmetic's 'rear carrier 60'), and both a front carrier 50 thick and a separate 'front jaw' 50 thick, while the opening is measured between the carriers. Resolved per the Structure section: the carriers ARE the jaws; there are no separate jaw faces - the carrier faces are the working faces (sealed and planed in maintenance, not replaced as separate parts). design-basis.md must delete the 'rear carrier 60' and 'front jaw 50' mentions, and resolve the Cost and Manufacturing rows, which still price and glue 'two jaw faces' that this enumeration says do not exist (either delete them or dimension them as real parts).",
       "model (job 2453): Finding C3 - screw length: the basis makes each screw 530 mm by adding an unexplained 245 mm margin to a 285 mm stack and joining two rods with a coupler. The model works the length from the stack: 50 + 100 + 50 + 3 + 16 + 30 = 249 mm (nearest stock cut 250 mm), in 'let' with the note; the anchor nuts are let into the rear carrier's back face and bear on the bench, adding no projection. design-basis.md must restate the screw length, drop the coupler scheme, and carry the washer (3 mm) and nut (16 mm) standard sizes it currently omits.",
       "model (job 2453): Finding C3 - overhang limit: on the basis's own dimensions the timber alone reaches the 200 mm limit exactly (C9 passes at 200), and the handle hardware (washer, nut, screw tip) reaches 249 mm, so C10 fails. The finding asks which of the limit, the opening or the jaw thickness must change: the opening (100 mm) is fixed by the duty and the jaw thickness (50 mm) by the bearing and strength stack, so the LIMIT must change - either its scope is restated as timber-only (as the Requirements row words it: 'jaws ... protruding at most 200 mm', which passes at exactly 200) or its value is raised to at least 250 mm to cover the hardware at maximum opening. Test 6 (10 kg tipping at the limit) must be re-run at whichever limit is adopted.",
-      "model (job 2453): Standard sizes and reference dimensions not in the basis, carried in 'let' with notes: anchor, handle washer and handle nut standard sizes (ISO standards, basis silent on heights and thicknesses); coach-screw inset 25 mm from each jaw end and axis height (design decisions, safety-critical fixing step, to check at the build); bench top 40 mm thick and front rail 45 x 145 mm (reference parts of AC-BP-WB, confirm against that pack). design-basis.md and parameters.json should carry these when revised."
+      "model (job 2453): Standard sizes and reference dimensions not in the basis, carried in 'let' with notes: anchor, handle washer and handle nut standard sizes (ISO standards, basis silent on heights and thicknesses); coach-screw inset 25 mm from each jaw end and axis height (design decisions, safety-critical fixing step, to check at the build); bench top 40 mm thick and front rail 45 x 145 mm (reference parts of AC-BP-WB, confirm against that pack). design-basis.md and parameters.json should carry these when revised.",
+      "calculations (job 2605): beech/hardwood fc,90,k: EN 338 covers softwood classes only; no published European-hardwood fc,90,k page could be retrieved (wood-database hardness/strength pages do not list fc,90, and the search endpoints blocked repeated queries). calc.py scales the confirmed C24 value with the density ratio (2.5 x 710/350 = 5.1 N/mm2, beech density 710 kg/m3 from wood-database) and flags it as an assumption to check; the hardwood plate sizing (37 mm washer suffices) rests on it.",
+      "calculations (job 2605): EN 1995-1-1 clause bodies: the retrieved PDF renders the formulas as images, so clause numbers (6.1.5, 8.7.1, 8.7.2) and symbol lists are verified but the formula forms (f_ax,k = 0.52 rho^0.8 d^-0.5 l_ef^-0.1; f_h,k = 0.082(1-0.01d) rho) are taken from a worked-example source (Calctree), not the clause body. Re-check against the purchased standard before manufacture.",
+      "calculations (job 2605): k_mod = 0.8 assumes service class 1, short-to-medium-term load duration; the service class is not stated in design/parameters.json.",
+      "calculations (job 2605): holding-test mass: 450 N / 9.81 = 45.9 kg, stated as about 46 kg (condition 3); the basis's '49 N per kilogram' is wrong (10 kg = 98 N) and was not reused."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -98,6 +103,18 @@
       "files": [
         "design/model.json"
       ]
+    },
+    {
+      "job": 2605,
+      "stage": "calculations",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-26T01:50:25.353073+00:00",
+      "files": [
+        "engineering/calculations/calc.py",
+        "engineering/calculations/results.json",
+        "engineering/calculations/results.md",
+        "engineering/risk-assessment.md"
+      ]
     }
   ],
   "deliverables": {
@@ -111,9 +128,11 @@
       "design/cad/model.scad",
       "design/cad/model.stl"
     ],
-    "calculations": {
-      "missing": "the calculations stage is not accepted yet"
-    },
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md",
+      "engineering/calculations/results.json"
+    ],
     "changelog": "CHANGELOG.md",
     "commissioning": {
       "missing": "the build stage is not accepted yet"
@@ -163,9 +182,7 @@
       "missing": "the build stage is not accepted yet"
     },
     "review": "engineering/review.md",
-    "risk_assessment": {
-      "missing": "the calculations stage is not accepted yet"
-    },
+    "risk_assessment": "engineering/risk-assessment.md",
     "schematics": {
       "missing": "schematics: applicability not yet decided"
     },
@@ -187,8 +204,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "5b67c753d028484c403ba1cb36dd3859b08e91fa018ba29c690d3cc952e9fe0e",
-      "bytes": 284
+      "sha256": "1de87f348520c7d9de453cc96e7cae8694dff10d396f832cef5ade51e61d4e41",
+      "bytes": 305
     },
     {
       "path": "LICENSE.md",
@@ -236,9 +253,29 @@
       "bytes": 952
     },
     {
+      "path": "engineering/calculations/calc.py",
+      "sha256": "3cc0b002f1a0520a07980ec486e3e7c912b00418b7d9bf10c3d999728dc1e1b0",
+      "bytes": 8767
+    },
+    {
+      "path": "engineering/calculations/results.json",
+      "sha256": "4f2004f64ca8f48112531b3d9fb3669d6388db2be34f264ebcdbc7456101ed06",
+      "bytes": 3071
+    },
+    {
+      "path": "engineering/calculations/results.md",
+      "sha256": "e00bf0a1dee8d588e268e309d8a0da47ee1bb69d5427b3a70967ffdc5cdd98af",
+      "bytes": 5345
+    },
+    {
       "path": "engineering/review.md",
       "sha256": "ad73915af2c0b4f5194af7d8b28d34e92442d351fb2fcda6b592c356d6b6915e",
       "bytes": 6691
+    },
+    {
+      "path": "engineering/risk-assessment.md",
+      "sha256": "b0a0d2d8757e827238f8a228d251f8701da20064cad72684c15f8a17d475984d",
+      "bytes": 3263
     },
     {
       "path": "evidence/README.md",
