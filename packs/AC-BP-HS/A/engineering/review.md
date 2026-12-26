@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis has been reviewed three times (2026-12-22, 2026-12-23, 2026-12-25) and sent back each time; the maintainer has been told; a third redraft from published dimensions is queued (job 2606).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 2440) is drafted; its review by AC's worker is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
