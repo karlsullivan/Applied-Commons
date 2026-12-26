@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis was passed on with conditions on 2026-12-23; the model was reviewed on 2026-12-25 and sent back; the calculations job failed without a result and waits for the model.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis was passed on with conditions on 2026-12-23; the model was sent back on 2026-12-25 and its redraft accepted on 2026-12-26; the calculations are queued again (job 2628).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -47,6 +47,28 @@ Also asked of the redraft: the screws that carry the load from the carcass into 
 What holds: the spacer strip at the bottom of the back; a pair of doors; the load point; every size taken from design/parameters.json. From the parts list the cabinet without contents is about 11 kg.
 
 **Calculations (job 2442): no result.** The first run finished the work in four hours and handed back a reference to a file in place of the file text, which the queue refused; eleven further runs ended before handing anything back. Two causes are the pipeline's, not the worker's: a result of about 50,000 characters has to be pasted in one piece, and the review's condition 6 asked for the calculation library while the stage's instructions asked for a standard-library script and did not supply the library. The calculations are queued again when the model is accepted.
+
+### Model redraft, as returned by draft job 2604
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design/model.json and the model report the tool derives from it |
+| Date | 2026-12-26 |
+| Recommendation (approve, revise, reject) | approve to proceed to calculations, with two points carried to them |
+
+The redraft settles the five findings. Worked by the reviewer from the file, with the cabinet top at 1400: the cabinet cleat stands at z 1310 to 1400 and the wall cleat at 1238 to 1328, both in the 18 mm layer between the wall and the back panel, overlapping by 18 mm. The back panel is planted on the back edges of the carcass. Overlay doors of 299 x 400 each stand in front of the carcass with a 2 mm gap. The cabinet stands 218 mm from the wall. The wall cleat is 700 mm long and shows 50 mm at each side, so that studs at 600 mm centres are reached. Sixteen screws carry the load from the carcass into the back and from the back into the cabinet cleat, each a named point. Eighteen checks pass and the tool found nothing.
+
+The placement of the cleats is the one the first model review prescribed. This review checks that it was followed; it is not independent of that choice.
+
+Carried to the calculations:
+
+1. **The wall fixings are close together.** Only 72 mm of the 90 mm wall cleat is full thickness, so the model puts two fixings in each stud 24 mm apart, and for masonry two rows of three 24 mm apart. The calculations check spacing and edge distances and state the layout or the cleat width that meets them; the model is corrected from that.
+2. **Twelve screws through the back into the edges of the carcass panels and four through the back into the cabinet cleat carry everything in the cabinet.** Their size, and whether the joints are also glued, is for the calculations.
+
+Not yet corrected in design-basis.md and design/parameters.json: the 63.6 mm cleat engagement, what the 200 mm depth includes, the mounting height. Check C18 is worded as the overlap of the two cleats; its expression tests the cabinet cleat only.
+
+Not checked in this review: the hinge against a product; the drawing and CAD files the tool derived.
 
 ## Required before release
 

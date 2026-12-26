@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis was sent back on 2026-12-22; its redraft was reviewed on 2026-12-25 and passed to the model stage with conditions (job 2607).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis redraft was passed to the model stage on 2026-12-25; the model was reviewed on 2026-12-26 and sent back; a redraft is queued (job 2629).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -44,6 +44,28 @@ Conditions on the later stages:
 3. **Discharge is stated per cylinder size and pumping rate.** The 0.7 m3/h at 30 m (RWSN, 75 W) and the 1.24 m3/h at 30 m (IFRC catalogue, 50 strokes a minute) are both in the record; the calculations say which applies to the selected cylinder.
 
 Not checked in this review: the manual quotations and section numbers the redraft cites, against the manual; the page-image readings of the two blanks.
+
+### Model, as returned by draft job 2607
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude (claude-fable-5-2), an AI reviewer that is not the drafting run |
+| Scope | design/model.json and the model report the tool derives from it |
+| Date | 2026-12-26 |
+| Recommendation (approve, revise, reject) | revise: the pump above ground is not drawn as the pump is; a redraft is queued (job 2629) |
+
+The nine checks pass and the tool found nothing. Six of the nine compare a number with itself or with a constant, and the tool compares boxes only, where most of these parts are cylinders.
+
+1. **The handle is drawn as a vertical stack on the borehole axis**: fulcrum housing, an arm, the extension pipe and the T-bar one above the other, to about 1.5 m above the platform. The handle is a lever on a fulcrum pin in the pump head. Its two ends of stroke are set equal to the assumed reach limit, so the reach check cannot fail.
+2. **Every named point is on the borehole axis.** The spout is drawn centred across the axis and its outlet is the top of the pipe at the centre. The platform's high edge and its drain are one place at two heights, so no fall is drawn.
+3. **Parts share space.** A casing 200 mm in diameter stands 380 mm above the platform inside a stand column of 177 mm bore. The rising main starts at the platform surface, not where the stand carries it.
+4. **Counts are typed in, not worked.** Six pipes and six rods are literals beside a placeholder depth of 20 m, and the cylinder is drawn as long as a pipe.
+
+What holds: the installation is what is modelled; the steel parts carry their RWSN drawing numbers; the string below ground is in 3 m pipes; placeholders are marked and listed in the gaps.
+
+Raised by the model against the basis, and right: design/parameters.json holds ranges as text where the model needs numbers, and gives no default setting depth; the stand the basis selects (B2055) has no height in the record; there are no platform dimensions. Found in this review: stroke length (0.442 m) and stroke volume (0.442 litres) carry the same number in design/parameters.json, and one is probably a copying error.
+
+Not checked in this review: the sizes quoted from the specification, against the specification; how the published pump arranges the handle and the spout, beyond what is generally known of it. The redraft is asked to take that arrangement from the manual's figures and the specification's drawings.
 
 ## Required before release
 
