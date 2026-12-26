@@ -5463,12 +5463,16 @@ def test_ready_for_engineering_lists_proven_technologies_without_a_pack(client):
 
 
 def returned_review(code, recommendation, hazards=(), maturity=(None, None)):
-    """A graph-review of a technology's current revision, as it returns."""
+    """A graph-review of a technology's current revision, as it returns from
+    its job."""
     [(iid, revision)] = sql("SELECT id, revision FROM implementations WHERE code = %s", code)
-    sql("INSERT INTO graph_reviews (subject_type, subject_id, revision, reviewer, recommendation, "
-        "summary, missing_hazards, supported_maturity_min, supported_maturity_max) "
-        "VALUES ('implementation', %s, %s, 'test reviewer', %s, 's', %s::jsonb, %s, %s)",
-        iid, revision, recommendation, json.dumps(list(hazards)), *maturity)
+    [(job,)] = sql("INSERT INTO jobs (job_type, status, unit_key, input) VALUES ('graph-review', "
+                   "'completed', 'test-review:' || gen_random_uuid(), '{}'::jsonb) RETURNING id")
+    sql("INSERT INTO graph_reviews (subject_type, subject_id, revision, job_id, reviewer, "
+        "recommendation, summary, missing_hazards, supported_maturity_min, "
+        "supported_maturity_max) "
+        "VALUES ('implementation', %s, %s, %s, 'test reviewer', %s, 's', %s::jsonb, %s, %s)",
+        iid, revision, job, recommendation, json.dumps(list(hazards)), *maturity)
 
 
 def test_review_hazards_are_kept_as_statements_for_the_record(client):
@@ -5503,6 +5507,7 @@ def test_returned_technology_reviews_are_applied_under_the_review_rule(client, m
     import main
 
     monkeypatch.setenv("APPLY_REVIEWS", "1")
+    monkeypatch.setenv("RULE_APPROVES", "1")  # the approving rule; held approvals have their own test
     seed_gap()
     post_graph(client, {**MAINTAINER, "implementations": [{
         "code": "green-sand-casting", "kind": "technology", "capability": "metal-casting",
@@ -5526,7 +5531,7 @@ def test_returned_technology_reviews_are_applied_under_the_review_rule(client, m
         ("candidate",), ("candidate",)]
     [(payload, counts)] = sql("SELECT payload, counts FROM graph_updates WHERE id = %s",
                               applied["update"])
-    assert counts == {"approved": 1, "corrected": 0}
+    assert counts == {"approved": 1, "ready": 0, "corrected": 0}
     [record] = payload["applied_reviews"]
     assert record["before"]["claimed_maturity_min"] == 4 and record["action"] == "approved"
     # Applied once; the held record waits for the maintainer.
@@ -5543,6 +5548,7 @@ def test_a_revise_that_finds_a_claim_wrong_is_not_approved_by_the_rule(client, m
     import main
 
     monkeypatch.setenv("APPLY_REVIEWS", "1")
+    monkeypatch.setenv("RULE_APPROVES", "1")
     seed_gap()
     before = sql("SELECT status, claimed_maturity_min, claimed_maturity_max, failure_modes, revision "
                  "FROM implementations WHERE code = 'hand-pump-afridev'")
@@ -5555,6 +5561,9 @@ def test_a_revise_that_finds_a_claim_wrong_is_not_approved_by_the_rule(client, m
              {"attribute": "bootstrap_level", "claim": "B1", "verdict": "unsupported"}]
     sql("UPDATE graph_reviews SET findings = %s::jsonb WHERE id = %s", json.dumps(wrong), review)
     assert main._uncorrected(wrong) == ["description.lift"]
+    monkeypatch.delenv("RULE_APPROVES")  # held approvals also correct what it finds unsupported
+    assert main._uncorrected(wrong) == ["description.lift", "bootstrap_level"]
+    monkeypatch.setenv("RULE_APPROVES", "1")
     applied = discover(client)["technology_reviews"]
     assert applied["approved"] == [] and applied["corrected"] == [] and "update" not in applied
     assert applied["held"] == [f"hand-pump-afridev: review {review} finds wrong, and the rule does "
@@ -5620,7 +5629,7 @@ def test_a_held_technology_is_corrected_and_the_correction_reviewed_again(client
     seed_gap()
     review = held_review("hand-pump-afridev", LIFT_WRONG)
     [job] = rank_reviews_of(client, "pumping")
-    assert job["unit_key"].endswith(":correct") and job["input"]["correct"] is True
+    assert job["unit_key"].endswith(f":correct-{review}") and job["input"]["correct"] is True
     assert "Correct this record" in job["input"]["instructions"]
     assert '"correction": {"description"' in job["input"]["output_format"]
     assert job["input"]["previous_review"]["id"] == review
@@ -5708,6 +5717,113 @@ def test_technology_research_follows_the_productive_systems():
     assert sorted(codes, key=research.rank_system) == [
         "proc-aeration", "food-seed-commons", "soil-nutrient-acidity", "ws-forging",
         "mat-ceramics", "water-acquisition", "proc-fluid-handling"]
+
+
+def ranking_env(monkeypatch):
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    monkeypatch.setenv("APPLY_REVIEWS", "1")
+
+
+def test_a_passing_review_leaves_the_technology_ready_for_the_maintainer(client, monkeypatch):
+    """Approval review of 2026-12-26: technology approvals are held. A review
+    that passes is applied (its sourced maturity and hazards) and the record
+    waits for the maintainer, reviewed no further. RULE_APPROVES=1 restores
+    the rule's approval."""
+    ranking_env(monkeypatch)
+    monkeypatch.delenv("RULE_APPROVES", raising=False)
+    seed_gap()
+    iid = graph_id("implementations", "hand-pump-afridev")
+    returned_review("hand-pump-afridev", "approve", ("Seal wear in gritty water (RWSN 2010)",),
+                    (4, 4))
+    out = discover(client)
+    assert out["technology_reviews"]["ready"] == ["hand-pump-afridev"]
+    assert out["technology_reviews"]["approved"] == []
+    [(status, failure_modes, lo)] = sql("SELECT status, failure_modes, claimed_maturity_min "
+                                        "FROM implementations WHERE id = %s", iid)
+    assert status == "candidate" and lo == 4
+    assert "Seal wear in gritty water (RWSN 2010)" in failure_modes
+    discover(client)
+    assert sql("SELECT count(*) FROM jobs WHERE job_type = 'graph-review' "
+               "AND unit_key LIKE %s", f"graph-review:implementation:{iid}:%") == [(0,)]
+    monkeypatch.setenv("RULE_APPROVES", "1")
+    returned_review("hand-pump-afridev", "approve")
+    assert discover(client)["technology_reviews"]["approved"] == ["hand-pump-afridev"]
+
+
+def test_an_external_review_asks_for_a_correction_and_is_never_applied(client, monkeypatch):
+    """A review recorded for the maintainer without a job (the approval review
+    of 2026-12-26) is not applied by the rule, even one that approves; its
+    findings, unsupported ones too, are what the correction puts right."""
+    ranking_env(monkeypatch)
+    monkeypatch.setenv("RULE_APPROVES", "1")
+    seed_gap()
+    [(iid, revision)] = sql("SELECT id, revision FROM implementations "
+                            "WHERE code = 'hand-pump-afridev'")
+    finding = {"attribute": "description", "verdict": "unsupported",
+               "claim": "Explain the lever and cylinder, and when to choose it over a rope pump."}
+    [(review,)] = sql(
+        "INSERT INTO graph_reviews (subject_type, subject_id, revision, reviewer, recommendation, "
+        "summary, findings, missing_hazards, unchecked) VALUES ('implementation', %s, %s, "
+        "'external approval review', 'revise', 'Develop the explanation.', %s::jsonb, "
+        "'[]'::jsonb, '[]'::jsonb) RETURNING id", iid, revision, json.dumps([finding]))
+    out = discover(client)
+    assert out["technology_reviews"]["approved"] == []
+    assert sql("SELECT status, revision FROM implementations WHERE id = %s", iid) == [
+        ("candidate", revision)]
+    ids = [r["id"] for r in out["ranked"]
+           if r["capability"] == "pumping" and r["job_type"] == "graph-review"]
+    [(key, payload)] = sql("SELECT unit_key, input FROM jobs WHERE id = ANY(%s)", ids)
+    assert key == f"graph-review:implementation:{iid}:{revision}:correct-{review}"
+    assert payload["correct"] is True and payload["previous_review"]["findings"] == [finding]
+
+
+def test_a_correction_withdraws_the_records_own_statements_and_keeps_them(client, monkeypatch):
+    """Approval review of 2026-12-26: public statements about the record rather
+    than the technology are withdrawn by the correction; each is kept in its
+    update. Another record's statement is never touched."""
+    ranking_env(monkeypatch)
+    seed_gap()
+    iid = graph_id("implementations", "hand-pump-afridev")
+    [(talk,)] = sql("INSERT INTO graph_assessments (subject_type, subject_id, attribute, value, "
+                    "state, assessor, revision) VALUES ('implementation', %s, 'description.citation', "
+                    "%s::jsonb, 'INFERRED', 'test', 1) RETURNING id",
+                    iid, json.dumps("Description cites RWSN 2010."))
+    [(elsewhere,)] = sql("INSERT INTO graph_assessments (subject_type, subject_id, attribute, "
+                         "value, state, assessor, revision) VALUES ('capability', %s, "
+                         "'description', %s::jsonb, 'INFERRED', 'test', 1) RETURNING id",
+                         graph_id("capabilities", "pumping"), json.dumps("Moves water."))
+    held_review("hand-pump-afridev", LIFT_WRONG)
+    [job] = rank_reviews_of(client, "pumping")
+    assert talk in [c["id"] for c in job["input"]["claims"]]
+    assert '"withdraw": [0]' in job["input"]["output_format"]
+    sql("DELETE FROM jobs WHERE status = 'queued' AND id <> %s", job["id"])
+    out = review_out("revise")
+    out["review"]["correction"] = {"withdraw": [talk, elsewhere, "x"],
+                                   "note": "Removed a note about the record."}
+    claimed, r = run_job(client, "graph-review", out)
+    assert claimed["id"] == job["id"] and r.status_code == 200, r.text
+    assert sql("SELECT id FROM graph_assessments WHERE id = ANY(%s)", [talk, elsewhere]) == [
+        (elsewhere,)]
+    [(update_id,)] = sql("SELECT update_id FROM implementations WHERE id = %s", iid)
+    [(payload, counts)] = sql("SELECT payload, counts FROM graph_updates WHERE id = %s", update_id)
+    assert [a["id"] for a in payload["withdrawn"]] == [talk] and payload["fields"] == []
+    assert payload["withdrawn"][0]["value"] == "Description cites RWSN 2010."
+    assert counts == {"corrected": 1, "withdrawn": 1}
+
+
+def test_a_technology_review_asks_for_mechanism_choice_limitation_and_evidence(client):
+    import graph
+    from psycopg.rows import dict_row
+
+    seed_gap()
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        [row] = cur.execute("SELECT * FROM implementations "
+                            "WHERE code = 'hand-pump-afridev'").fetchall()
+        brief = graph.review_input(cur, "implementation", row)["instructions"]
+    assert "how it works (the mechanism), when to choose it over the alternatives" in brief
+    assert "build tests belong to designs" in brief
 
 
 def test_the_risk_matrix_rates_a_record_from_the_maintainers_assessments(client):
@@ -5809,6 +5925,7 @@ def test_a_gap_is_judged_without_a_map(client, monkeypatch):
 
 def test_a_medical_technology_is_corrected_reviewed_again_then_held(client, monkeypatch):
     monkeypatch.setenv("APPLY_REVIEWS", "1")
+    monkeypatch.setenv("RULE_APPROVES", "1")
     post_graph(client, WOUND_CARE)
     wound = graph_id("capabilities", "wound-care")
     r = approve(client, "capabilities", wound, independent_check="Red Cross first aid "

@@ -1276,12 +1276,24 @@ _RULE_CORRECTS = re.compile(r"^(evidence_maturity|supported_maturity|failure_mod
                             r"hazards?)$")
 
 
-def _uncorrected(findings) -> list[str]:
-    """The attributes of a review's contradicted findings that the review
-    rule does not correct, in order, each once."""
+def _rule_approves() -> bool:
+    """Whether the review rule approves technologies. The maintainer held
+    all candidate technologies on 2026-12-26 (approval review of publication
+    85849b80): a record whose review passes waits for the maintainer's
+    decision. RULE_APPROVES=1 restores the automatic approval."""
+    return os.environ.get("RULE_APPROVES", "0") == "1"
+
+
+def _uncorrected(findings, external: bool = False) -> list[str]:
+    """The attributes of a review's findings that the review rule does not
+    correct, in order, each once: those it finds wrong and, while approvals
+    are held or when the review is an external one (no job), those it finds
+    unsupported."""
+    verdicts = ("contradicted",) if _rule_approves() and not external else (
+        "contradicted", "unsupported")
     out: list[str] = []
     for f in findings or []:
-        if not isinstance(f, dict) or f.get("verdict") != "contradicted":
+        if not isinstance(f, dict) or f.get("verdict") not in verdicts:
             continue
         attribute = str(f.get("attribute") or "claim").strip().lower()
         if not _RULE_CORRECTS.match(attribute) and attribute not in out:
@@ -1295,14 +1307,17 @@ def _apply_technology_reviews(cur, budget: int) -> dict:
     2026-12-20). The review's sourced maturity becomes the record's and the
     hazards it lists join its failure modes. The record is then approved,
     naming the review, when the review recommends approve, or revise and the
-    record is neither safety-critical nor medical. A revise that finds a claim
+    record is neither safety-critical nor medical; while approvals are held
+    (_rule_approves) it is marked ready for the maintainer instead and gets
+    no further review. A revise that finds a claim
     wrong which the rule does not correct (anything but the maturity and the
-    hazards) is not applied: the record waits, unchanged, for whoever corrects
-    it (follow-up audit 2026-12-22). A safety-critical or
+    hazards) is not applied: the record waits, unchanged, for its correction
+    (_rank_review; follow-up audit 2026-12-22). A safety-critical or
     medical record whose first review recommends revise is corrected and
     reviewed again (stage 13); one whose later review still does, and any
     record whose review recommends reject, waits for the maintainer, as does
-    a technology whose capability is a candidate. APPLY_REVIEWS=0 stops it."""
+    a technology whose capability is a candidate. An external review (no job)
+    is never applied: it only asks for a correction. APPLY_REVIEWS=0 stops it."""
     if os.environ.get("APPLY_REVIEWS", "1") == "0":
         return {}
     cur.execute(
@@ -1310,14 +1325,15 @@ def _apply_technology_reviews(cur, budget: int) -> dict:
         "r.missing_hazards, r.findings, r.supported_maturity_min AS lo, "
         "r.supported_maturity_max AS hi, "
         "(SELECT count(*) FROM graph_reviews e WHERE e.subject_type = 'implementation' "
-        " AND e.subject_id = i.id) AS reviews "
+        " AND e.subject_id = i.id AND e.job_id IS NOT NULL) AS reviews "
         "FROM implementations i JOIN capabilities c ON c.id = i.capability_id "
         "JOIN LATERAL (SELECT * FROM graph_reviews g WHERE g.subject_type = 'implementation' "
         " AND g.subject_id = i.id ORDER BY g.created_at DESC, g.id DESC LIMIT 1) r "
         " ON r.revision = i.revision "
         "WHERE i.kind = 'technology' AND i.status = 'candidate' AND c.status = 'approved' "
-        "ORDER BY r.id")
-    out: dict[str, Any] = {"approved": [], "corrected": [], "held": [], "hazards_dropped": 0}
+        "AND r.job_id IS NOT NULL ORDER BY r.id")
+    out: dict[str, Any] = {"approved": [], "ready": [], "corrected": [], "held": [],
+                           "hazards_dropped": 0}
     applied: list[dict] = []
     update_id = None
     for row in cur.fetchall():
@@ -1362,7 +1378,10 @@ def _apply_technology_reviews(cur, budget: int) -> dict:
                              "claimed_maturity_max": row["claimed_maturity_max"],
                              "failure_modes": row["failure_modes"],
                              "update_id": row["update_id"]}}
-        if rec == "approve" or not careful:
+        if (rec == "approve" or not careful) and not _rule_approves():
+            record["action"] = READY
+            out["ready"].append(row["code"])
+        elif rec == "approve" or not careful:
             check = (f"graph-review {row['review_id']} (job {row['review_job']}, "
                      f"{row['reviewer']}) recommended {rec}; applied: {to}, the {len(added)} "
                      f"hazards it listed added to the failure modes")[:500]
@@ -1383,10 +1402,27 @@ def _apply_technology_reviews(cur, budget: int) -> dict:
     if update_id is not None:
         cur.execute("UPDATE graph_updates SET payload = %s, counts = %s WHERE id = %s",
                     (Jsonb({"applied_reviews": applied}),
-                     Jsonb({"approved": len(out["approved"]),
+                     Jsonb({"approved": len(out["approved"]), "ready": len(out["ready"]),
                             "corrected": len(out["corrected"])}), update_id))
         out["update"] = update_id
     return out
+
+
+#: The review rule's action on a record whose review passed while approvals
+#: are held: the record waits for the maintainer's decision.
+READY = "ready for the maintainer"
+
+
+def _ready(cur, row: dict, review: dict) -> bool:
+    """Whether the record's last change was the review rule applying this
+    review and leaving the record ready for the maintainer."""
+    if row.get("update_id") is None:
+        return False
+    cur.execute("SELECT 1 FROM graph_updates WHERE id = %s AND proposed_by = %s "
+                "AND payload->'applied_reviews' @> %s",
+                (row["update_id"], REVIEW_RULE_BY,
+                 Jsonb([{"review": review["id"], "action": READY}])))
+    return cur.fetchone() is not None
 
 
 def _advance_capabilities(cur, budget: int) -> list:
@@ -1650,17 +1686,22 @@ def technology_review_input(cur, row: dict, previous: dict | None = None,
                  "request find wrong or unsupported, from sources you retrieve. Change only "
                  "that and keep the rest word for word. Return review.correction with the "
                  "fields you changed, each whole (description: the full new text; "
-                 "failure_modes: the full new list; comparison; external_dependencies) and "
-                 "note: what you changed and why. Cite each source you rely on as a "
-                 "confirmed finding with its URL and locator, so it is attached to the "
-                 "record. Where no source supports a claim, remove or qualify it; never "
-                 "invent one. The recommendation is for the record as you corrected it; "
-                 "another run checks your correction. ")
+                 "failure_modes: the full new list; comparison; external_dependencies), "
+                 "withdraw: the ids of claims that are wrong, repeated or about the record "
+                 "rather than the technology, and note: what you changed and why. Each "
+                 "confirmed finding is attached to the record and published as a cited "
+                 "statement: give what the page lacks (how it works, when to choose it, a "
+                 "limitation, performance with its conditions) as confirmed findings with "
+                 "attribute mechanism, comparison, failure_mode or performance, each claim a "
+                 "plain sentence about the technology with its source URL and locator. "
+                 "Where no source supports a claim, remove or qualify it; never invent one. "
+                 "The recommendation is for the record as you corrected it; another run "
+                 "checks your correction. ")
         payload["output_format"] = payload["output_format"].replace(
             '"supported_maturity": "E3"}',
             '"supported_maturity": "E3", "correction": {"description": "", '
             '"failure_modes": [""], "comparison": {}, "external_dependencies": [""], '
-            '"note": ""}}')
+            '"withdraw": [0], "note": ""}}')
     else:
         lead += ("The record was changed after it: check that each change it asked for was "
                  "made correctly, and anything the change touched. Do not research again "
@@ -1671,7 +1712,7 @@ def technology_review_input(cur, row: dict, previous: dict | None = None,
 
 def _corrections(cur, implementation_id: int) -> int:
     cur.execute("SELECT count(*) AS n FROM jobs WHERE unit_key LIKE %s AND status = 'completed'",
-                (f"{graph.REVIEW}:implementation:{implementation_id}:%:correct",))
+                (f"{graph.REVIEW}:implementation:{implementation_id}:%:correct%",))
     return cur.fetchone()["n"]
 
 
@@ -1680,10 +1721,11 @@ def _rank_review(cur, stream, cap):
     review of one never reviewed; a review of one changed since its last
     review; or a correcting review of one whose review finds wrong what the
     review rule does not correct (held by _apply_technology_reviews), up to
-    CORRECTION_LIMIT corrections. Returned reviews are applied
-    (_apply_technology_reviews, _apply_correction). A record whose review the
-    rule applies, or that waits for the maintainer, gets nothing. For the
-    packs workstream, only the technologies its packs realise."""
+    CORRECTION_LIMIT corrections, one for each review. Returned reviews are
+    applied (_apply_technology_reviews, _apply_correction). A record whose
+    review the rule applies, or that waits for the maintainer (_ready), gets
+    nothing. For the packs workstream, only the technologies its packs
+    realise."""
     cur.execute("SELECT * FROM implementations t WHERE t.capability_id = %s "
                 "AND t.kind = 'technology' AND t.status = 'candidate' AND (NOT %s OR EXISTS ("
                 "SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.code LIKE %s "
@@ -1694,11 +1736,14 @@ def _rank_review(cur, stream, cap):
         latest = graph.latest_review(cur, "implementation", row["id"])
         correct = False
         if latest is not None and latest["revision"] == row["revision"]:
-            if latest["recommendation"] != "revise" or not _uncorrected(latest["findings"]):
+            if (latest["recommendation"] != "revise"
+                    or not _uncorrected(latest["findings"], latest["job_id"] is None)):
                 continue
             if _corrections(cur, row["id"]) >= CORRECTION_LIMIT:
                 continue
-            key, correct = f"{key}:correct", True
+            key, correct = f"{key}:correct-{latest['id']}", True
+        elif latest is not None and _ready(cur, row, latest):
+            continue
         cur.execute("SELECT id, status FROM jobs WHERE unit_key = %s", (key,))
         unit = cur.fetchone()
         if unit and unit["status"] == "queued":
@@ -1720,34 +1765,49 @@ def _apply_correction(cur, job: dict, review: graph.GraphReview, stored: dict) -
     """A correcting review's changes, applied to the candidate technology it
     corrected while the record is still the revision it read. The new
     revision is reviewed again by another run (_rank_review); the correcting
-    review itself approves nothing. The record before is kept in the
-    update's payload."""
+    review itself approves nothing. The record before, and each statement it
+    withdraws, are kept in the update's payload."""
     payload = job["input"] or {}
     if not payload.get("correct") or payload.get("subject_type") != "implementation":
         return {}
     changes = review.correction.changes() if review.correction else {}
-    if not changes:
+    withdraw = review.correction.withdraw if review.correction else []
+    if not changes and not withdraw:
         return {"correction": "none returned"}
     cur.execute("SELECT * FROM implementations WHERE id = %s", (payload.get("subject_id"),))
     row = cur.fetchone()
     if (row is None or row["status"] != "candidate" or row["kind"] != "technology"
             or row["revision"] != payload.get("revision")):
         return {"correction": "not applied: the record changed or was decided meanwhile"}
+    withdrawn = []
+    if withdraw:
+        # The record's own statements only, as the job read them.
+        cur.execute("SELECT * FROM graph_assessments WHERE id = ANY(%s) "
+                    "AND subject_type = 'implementation' AND subject_id = %s "
+                    "AND revision <= %s ORDER BY id", (withdraw, row["id"], row["revision"]))
+        withdrawn = [json.loads(json.dumps(a, default=str)) for a in cur.fetchall()]
+    if not changes and not withdrawn:
+        return {"correction": "none returned"}
     cur.execute(
         "INSERT INTO graph_updates (origin, proposed_by, job_id, summary, payload, counts) "
         "VALUES ('applied-commons', %s, %s, %s, %s, %s) RETURNING id",
         (f"ac-research worker (graph-review job {job['id']}, correction)", job["id"],
          f"{row['code']}: corrected as review {stored.get('review')} found"[:500],
          Jsonb({"corrected": row["code"], "fields": sorted(changes),
-                "note": review.correction.note, "before": {k: row[k] for k in changes}}),
-         Jsonb({"corrected": 1})))
+                "note": review.correction.note, "before": {k: row[k] for k in changes},
+                "withdrawn": withdrawn}),
+         Jsonb({"corrected": 1, "withdrawn": len(withdrawn)})))
     update_id = cur.fetchone()["id"]
-    sets = ", ".join(f"{k} = %s" for k in changes)
+    if withdrawn:
+        cur.execute("DELETE FROM graph_assessments WHERE id = ANY(%s)",
+                    ([a["id"] for a in withdrawn],))
+    sets = "".join(f"{k} = %s, " for k in changes)
     values = [v if k == "description" else Jsonb(v) for k, v in changes.items()]
-    cur.execute(f"UPDATE implementations SET {sets}, update_id = %s, updated_at = NOW(), "
+    cur.execute(f"UPDATE implementations SET {sets}update_id = %s, updated_at = NOW(), "
                 "revision = nextval('graph_revision') WHERE id = %s RETURNING revision",
                 (*values, update_id, row["id"]))
     return {"correction": {"update": update_id, "fields": sorted(changes),
+                           "withdrawn": [a["id"] for a in withdrawn],
                            "revision": cur.fetchone()["revision"]}}
 
 

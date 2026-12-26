@@ -2158,17 +2158,27 @@ class Finding(_Clipped):
 class Correction(_Clipped):
     """A correcting review's changes to a candidate technology (instruction
     of 2026-12-26, targeted closure): only the fields it gives change, each
-    given whole; the sources it relies on are its confirmed findings."""
+    given whole; the sources it relies on are its confirmed findings. withdraw
+    names the record's published statements (claims[].id) that are wrong,
+    repeated or about the record rather than the technology (approval review
+    of 2026-12-26: internal commentary in public content)."""
     description: str | None = Field(default=None, max_length=2000)
     failure_modes: list[str] | None = None
     comparison: dict[str, str] | None = None
     external_dependencies: list[str] | None = None
+    withdraw: list[int] = Field(default_factory=list, max_length=40)
     note: str = Field(default="", max_length=1000)
 
     @field_validator("failure_modes", "external_dependencies", mode="before")
     @classmethod
     def _lists(cls, value):
         return None if value is None else _texts(value)
+
+    @field_validator("withdraw", mode="before")
+    @classmethod
+    def _ids(cls, value):
+        values = value if isinstance(value, list) else []
+        return [int(v) for v in values if str(v).strip().isdigit()][:40]
 
     @field_validator("comparison", mode="before")
     @classmethod
@@ -2184,7 +2194,8 @@ class Correction(_Clipped):
         return text if len(text) >= 20 else None
 
     def changes(self) -> dict[str, Any]:
-        return {k: v for k, v in self.model_dump(exclude={"note"}).items() if v is not None}
+        return {k: v for k, v in self.model_dump(exclude={"note", "withdraw"}).items()
+                if v is not None}
 
 
 class GraphReview(_Clipped):
@@ -2315,9 +2326,24 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
                        "claims and that its method is sound; supported_maturity is how "
                        "established the reference is in use. ")
         else:
+            # The basis of the approval review of 2026-12-26 (publication 85849b80).
             subject = ("This record is a technology, not one product or design: "
                        "supported_maturity is how established the technology is in general, "
-                       "from engineering references and field use. ")
+                       "from engineering references and field use. Its page must let a reader "
+                       "decide on it: how it works (the mechanism), when to choose it over "
+                       "the alternatives, at least one material limitation, and traceable "
+                       "evidence for each; one short worked example can show several. "
+                       "Drawings, bills of materials, cost estimates and build tests belong "
+                       "to designs: do not ask them of a technology. Each confirmed finding "
+                       "is published on its page as a cited statement, so word its claim as "
+                       "a plain sentence about the technology. Give a description finding "
+                       "(unsupported) for each of the four the record lacks, and for public "
+                       "text (description, claims) that repeats itself, lists equipment "
+                       "without what each item does, is a placeholder, talks about the "
+                       "record, its review or its sources rather than the technology, "
+                       "states hazards out of proportion to the use, or cites a reference "
+                       "that does not bear on the claim. Recommend approve only when the "
+                       "four are present and sourced. ")
     cur.execute("SELECT key, title, uri, revision FROM graph_sources WHERE key = ANY(%s) "
                 "OR id = ANY(%s) ORDER BY key",
                 ([k for k in keys if isinstance(k, str)], [k for k in keys if isinstance(k, int)]))
@@ -2326,7 +2352,7 @@ def review_input(cur, kind: str, row: dict) -> dict[str, Any]:
         "subject_type": kind, "subject_id": row["id"], "revision": row["revision"],
         "proposed_by": row["proposed_by"],
         "record": record,
-        "claims": [{k: a[k] for k in ("attribute", "value", "state", "source", "locator",
+        "claims": [{k: a[k] for k in ("id", "attribute", "value", "state", "source", "locator",
                                       "basis", "assessor")} for a in assessments],
         "sources": sources,
         "instructions": (
