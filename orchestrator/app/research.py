@@ -949,15 +949,17 @@ def literature_input(question: dict) -> dict[str, Any]:
 
 # Capability ranking (maintainer 2026-12-20): when the claimable queue falls
 # below RANK_LOW the maintenance pass queues work up to RANK_TARGET, shared
-# between workstreams. The engineering directive of 2026-12-22 gives engineering
-# packages, calculations and systems 65% of the workers' time (pack-draft jobs,
-# queued stage by stage and claimed first), literature 15%, restricted to
-# engineering requirements, and independent reviews 15%; discovery is suspended.
-# This step supplies those two: "packs" asks about the AC designs being drafted
-# and the technologies they realise; "rationalisation" reviews technologies. The
-# topic workstreams of the allocation of 2026-12-19 stay known, at no share:
+# between workstreams. The instruction of 2026-12-26 (section 12.2) weights AC
+# compute 40 engineering design, 20 corrective engineering, 20 review and
+# verification, 15 targeted technical research, 5 general discovery and
+# maintenance. The first three are the pack drafts and stage reviews, queued by
+# the draft run and claimed first. This step supplies the other two, as weights
+# for work that is needed, never to fill a quota: "packs" asks what the AC designs
+# being drafted and their technologies need; "rationalisation" reviews
+# technologies. Capability reviews are not repeated (section 12.4). The topic
+# workstreams of the allocation of 2026-12-19 stay known, at no share:
 # RANK_SHARES can still name them.
-WORKSTREAM_SHARES = {"packs": 50, "rationalisation": 50, "woodshop": 0, "aquaponics": 0,
+WORKSTREAM_SHARES = {"packs": 15, "rationalisation": 5, "woodshop": 0, "aquaponics": 0,
                      "library": 0, "economics": 0, "exploratory": 0}
 #: Capabilities of a named workstream, by code prefix. Packs are the
 #: capabilities of AC build-pack designs; library and economics work on

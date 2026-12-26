@@ -5422,14 +5422,14 @@ def test_the_allocation_is_balanced_on_job_hours(client):
     assert round(done["rationalisation"], 1) == 2 + research.RANK_NOMINAL_HOURS
     assert round(named["packs"], 1) == 6.0 and named["woodshop"] == research.RANK_NOMINAL_HOURS
     # One long job outweighs three short ones: reviews are the stream below its share.
-    assert main._rank_pick(research.rank_shares(), done, {"packs", "rationalisation"}) == "rationalisation"
+    assert main._rank_pick({"packs": 0.5, "rationalisation": 0.5}, done, {"packs", "rationalisation"}) == "rationalisation"
 
 
 def test_rank_shares_follow_the_allocation(monkeypatch):
     import research
     shares = research.rank_shares()
-    # Engineering directive 2026-12-22: literature for the packs and reviews, in equal shares.
-    assert shares == {"packs": 0.5, "rationalisation": 0.5}
+    # Instruction 2026-12-26, section 12.2: targeted research 15, discovery and maintenance 5.
+    assert shares == {"packs": 0.75, "rationalisation": 0.25}
     monkeypatch.setenv("RANK_SHARES", "packs=1,woodshop=3,unknown=5")
     assert research.rank_shares() == {"packs": 0.25, "woodshop": 0.75}
 
