@@ -968,6 +968,23 @@ WORKSTREAM_SHARES = {"packs": 15, "rationalisation": 5, "woodshop": 0, "aquaponi
 WORKSTREAM_PREFIXES = {"woodshop": ("ws-", "timber-"),
                        "aquaponics": ("food-aquaculture", "food-soilless-cultivation")}
 PACK_PREFIX = "ac-bp-"
+#: The order in which capabilities' technologies are researched (instruction
+#: of 2026-12-26, targeted closure): the aquaponics process technologies, then
+#: agricultural production, workshop equipment and locally made materials;
+#: any other capability after them.
+RANK_SYSTEMS = (
+    ("proc-aeration", "proc-solid-liquid-separation", "proc-biological-treatment",
+     "food-aquaculture", "food-soilless-cultivation"),
+    ("food-", "soil-", "feed-"),
+    ("ws-", "mech-", "timber-"),
+    ("mat-",),
+)
+
+
+def rank_system(code: str) -> int:
+    """The place of a capability in RANK_SYSTEMS."""
+    return next((n for n, prefixes in enumerate(RANK_SYSTEMS) if code.startswith(prefixes)),
+                len(RANK_SYSTEMS))
 RANK_LOW, RANK_TARGET = 25, 45
 RANK_PRIORITY = 0.7
 RANK_MIN_FINDINGS = 5  # fewer findings on a subject than this asks again

@@ -2155,6 +2155,38 @@ class Finding(_Clipped):
         return text if re.match(r"^https?://", text) else None
 
 
+class Correction(_Clipped):
+    """A correcting review's changes to a candidate technology (instruction
+    of 2026-12-26, targeted closure): only the fields it gives change, each
+    given whole; the sources it relies on are its confirmed findings."""
+    description: str | None = Field(default=None, max_length=2000)
+    failure_modes: list[str] | None = None
+    comparison: dict[str, str] | None = None
+    external_dependencies: list[str] | None = None
+    note: str = Field(default="", max_length=1000)
+
+    @field_validator("failure_modes", "external_dependencies", mode="before")
+    @classmethod
+    def _lists(cls, value):
+        return None if value is None else _texts(value)
+
+    @field_validator("comparison", mode="before")
+    @classmethod
+    def _comparison(cls, value):
+        if not isinstance(value, dict):
+            return None
+        return {k: str(v)[:300] for k, v in value.items() if k in COMPARISON and v is not None}
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def _description(cls, value):
+        text = str(value or "").strip()
+        return text if len(text) >= 20 else None
+
+    def changes(self) -> dict[str, Any]:
+        return {k: v for k, v in self.model_dump(exclude={"note"}).items() if v is not None}
+
+
 class GraphReview(_Clipped):
     recommendation: str
     summary: str = Field(min_length=10, max_length=2000)
@@ -2162,6 +2194,7 @@ class GraphReview(_Clipped):
     missing_hazards: list[str] = Field(default_factory=list)
     unchecked: list[str] = Field(default_factory=list)
     supported_maturity: Any = None
+    correction: Correction | None = None
 
     @field_validator("recommendation", mode="before")
     @classmethod
@@ -2232,8 +2265,11 @@ def _review_record(cur, kind: str, row: dict) -> dict[str, Any]:
                                               "source", "locator")} for l in detail["serves"]],
                 "requires": [{k: d[k] for k in ("requires", "kind", "note", "state")}
                              for d in detail["requires"]],
+                # A rejected record is no longer the capability's: listing it
+                # sent reviews back for records already gone (review 579, 2026-12-26).
                 "implementations": [{k: i[k] for k in ("code", "name", "pathway", "bootstrap")}
-                                    for i in detail["implementations"]]}
+                                    for i in detail["implementations"]
+                                    if i["status"] != "rejected"]}
     supported = _supported(cur, [row["id"]])
     cur.execute("SELECT code, name, description FROM capabilities WHERE id = %s",
                 (row["capability_id"],))

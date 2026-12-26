@@ -5567,6 +5567,149 @@ def test_a_revise_that_finds_a_claim_wrong_is_not_approved_by_the_rule(client, m
     assert discover(client)["technology_reviews"]["approved"] == ["hand-pump-afridev"]
 
 
+def rank_reviews_of(client, capability):
+    """The graph-reviews one ranking pass queues for a capability, as job rows."""
+    ids = [r["id"] for r in discover(client)["ranked"]
+           if r["capability"] == capability and r["job_type"] == "graph-review"]
+    return [dict(zip(("id", "unit_key", "input"), row)) for row in
+            sql("SELECT id, unit_key, input FROM jobs WHERE id = ANY(%s) ORDER BY id", ids)]
+
+
+def held_review(code, *findings):
+    returned_review(code, "revise")
+    [(review,)] = sql("SELECT max(id) FROM graph_reviews")
+    sql("UPDATE graph_reviews SET findings = %s::jsonb WHERE id = %s", json.dumps(list(findings)),
+        review)
+    return review
+
+
+LIFT_WRONG = {"attribute": "description.lift", "claim": "lifts 80 m", "verdict": "contradicted"}
+
+
+def test_a_technology_changed_since_its_review_is_reviewed_again(client, monkeypatch):
+    """Instruction of 2026-12-26: a candidate technology changed after a review
+    is reviewed again, on what that review asked, not researched afresh."""
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    review = held_review("hand-pump-afridev", LIFT_WRONG,
+                         {"attribute": "hazard", "claim": "Seals wear", "verdict": "confirmed"})
+    sql("UPDATE implementations SET revision = nextval('graph_revision') "
+        "WHERE code = 'hand-pump-afridev'")
+    [job] = rank_reviews_of(client, "pumping")
+    [(revision,)] = sql("SELECT revision FROM implementations WHERE code = 'hand-pump-afridev'")
+    assert job["unit_key"] == f"graph-review:implementation:{graph_id('implementations', 'hand-pump-afridev')}:{revision}"
+    payload = job["input"]
+    assert "correct" not in payload and payload["revision"] == revision
+    assert payload["previous_review"]["id"] == review
+    assert [f["claim"] for f in payload["previous_review"]["findings"]] == ["lifts 80 m"]
+    assert payload["instructions"].startswith(f"Review {review} (revise, revision ")
+    assert "Do not research again what it confirmed" in payload["instructions"]
+    assert rank_reviews_of(client, "pumping") == []  # once a revision
+
+
+def test_a_held_technology_is_corrected_and_the_correction_reviewed_again(client, monkeypatch):
+    """Instruction of 2026-12-26: a review that finds wrong what the review rule
+    does not correct gets a correcting review; its changes make a new revision,
+    which another run reviews. The correcting review approves nothing."""
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    monkeypatch.setenv("APPLY_REVIEWS", "1")
+    seed_gap()
+    review = held_review("hand-pump-afridev", LIFT_WRONG)
+    [job] = rank_reviews_of(client, "pumping")
+    assert job["unit_key"].endswith(":correct") and job["input"]["correct"] is True
+    assert "Correct this record" in job["input"]["instructions"]
+    assert '"correction": {"description"' in job["input"]["output_format"]
+    assert job["input"]["previous_review"]["id"] == review
+    sql("DELETE FROM jobs WHERE status = 'queued' AND id <> %s", job["id"])
+    [(rev_before, failure_modes)] = sql("SELECT revision, failure_modes FROM implementations "
+                                        "WHERE code = 'hand-pump-afridev'")
+    out = review_out("approve", {"attribute": "description.lift", "claim": "Lifts water from up "
+                                 "to 45 m", "verdict": "confirmed", "locator": "p. 2",
+                                 "source_url": "https://www.rural-water-supply.net/en/afridev"})
+    out["review"]["correction"] = {
+        "description": "Afridev hand pump: a community lever pump lifting water from up to 45 m.",
+        "comparison": {"capital": "about 1,000 EUR installed", "not-a-key": "x"},
+        "note": "Lift corrected from 80 m to 45 m (RWSN specification)."}
+    claimed, r = run_job(client, "graph-review", out)
+    assert claimed["id"] == job["id"] and r.status_code == 200, r.text
+    [row] = sql("SELECT status, revision, description, comparison, failure_modes, update_id "
+                "FROM implementations WHERE code = 'hand-pump-afridev'")
+    assert row[0] == "candidate" and row[1] > rev_before
+    assert row[2].endswith("up to 45 m.") and row[3] == {"capital": "about 1,000 EUR installed"}
+    assert row[4] == failure_modes  # not given, not changed
+    [(origin, payload)] = sql("SELECT origin, payload FROM graph_updates WHERE id = %s", row[5])
+    assert origin == "applied-commons" and payload["fields"] == ["comparison", "description"]
+    assert payload["before"]["description"] == "" and payload["note"].startswith("Lift corrected")
+    # The source it relied on is attached; its own "approve" decides nothing.
+    assert sql("SELECT state FROM graph_assessments WHERE attribute = 'description.lift'") == [
+        ("SUPPORTED",)]
+    after = discover(client)
+    assert after["technology_reviews"].get("approved", []) == []
+    ids = [r["id"] for r in after["ranked"]
+           if r["capability"] == "pumping" and r["job_type"] == "graph-review"]
+    [(key, again)] = sql("SELECT unit_key, input FROM jobs WHERE id = ANY(%s)", ids)
+    assert key.endswith(f":{row[1]}") and "correct" not in again
+    assert again["previous_review"]["recommendation"] == "approve"
+
+
+def test_corrections_stop_at_the_limit_and_skip_a_changed_record(client, monkeypatch):
+    import main
+
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    iid = graph_id("implementations", "hand-pump-afridev")
+    held_review("hand-pump-afridev", LIFT_WRONG)
+    [job] = rank_reviews_of(client, "pumping")
+    # The record changes before the correction returns: nothing is applied.
+    sql("UPDATE implementations SET revision = nextval('graph_revision') WHERE id = %s", iid)
+    sql("DELETE FROM jobs WHERE status = 'queued' AND id <> %s", job["id"])
+    out = review_out("revise")
+    out["review"]["correction"] = {"description": "A corrected description of the pump."}
+    _, r = run_job(client, "graph-review", out)
+    assert r.status_code == 200, r.text
+    assert sql("SELECT description FROM implementations WHERE id = %s", iid) == [("",)]
+    # Three completed corrections: the fourth is the maintainer's.
+    held_review("hand-pump-afridev", LIFT_WRONG)
+    for n in range(main.CORRECTION_LIMIT - 1):
+        sql("INSERT INTO jobs (job_type, status, unit_key, input) VALUES ('graph-review', "
+            "'completed', %s, '{}'::jsonb)", f"graph-review:implementation:{iid}:{n}:correct")
+    assert rank_reviews_of(client, "pumping") == []
+
+
+def test_a_capability_review_does_not_list_its_rejected_records(client):
+    import graph
+    from psycopg.rows import dict_row
+
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "implementations": [{
+        "code": "pump-model-library", "kind": "technology", "capability": "pumping",
+        "name": "Pump model library", "pathway": "other"}]})
+    r = client.post(f"/graph/implementations/{graph_id('implementations', 'pump-model-library')}"
+                    "/decision", json={"decision": "rejected", "decided_by": "maintainer",
+                                       "note": "a modelling tool, not a technology"})
+    assert r.status_code == 200, r.text
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        [row] = cur.execute("SELECT * FROM capabilities WHERE code = 'pumping'").fetchall()
+        record = graph.review_input(cur, "capability", row)["record"]
+    assert [i["code"] for i in record["implementations"]] == ["hand-pump-afridev"]
+
+
+def test_technology_research_follows_the_productive_systems():
+    import research
+
+    codes = ["water-acquisition", "mat-ceramics", "ws-forging", "food-seed-commons",
+             "proc-aeration", "proc-fluid-handling", "soil-nutrient-acidity"]
+    assert sorted(codes, key=research.rank_system) == [
+        "proc-aeration", "food-seed-commons", "soil-nutrient-acidity", "ws-forging",
+        "mat-ceramics", "water-acquisition", "proc-fluid-handling"]
+
+
 def test_the_risk_matrix_rates_a_record_from_the_maintainers_assessments(client):
     """Risk matrix (maintainer 2026-12-22): severity and likelihood are
     assessments; the record's rating is the maintainer's latest, and the

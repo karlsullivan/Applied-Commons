@@ -1513,8 +1513,9 @@ def _gap_ids(cur, capability_ids: list) -> set:
 
 def _rank_capabilities(cur) -> list:
     """Approved capabilities on an approved map or linked to a human need
-    (_WORKED), best first: the most basic need layer, a gap (_gap_ids)
-    before a met capability, then the longest without work."""
+    (_WORKED), best first: by the productive systems of research.RANK_SYSTEMS,
+    then the most basic need layer, a gap (_gap_ids) before a met capability,
+    then the longest without work."""
     cur.execute(
         """
         SELECT c.id, c.code, c.name, min(cat.layer) AS layer,
@@ -1538,7 +1539,7 @@ def _rank_capabilities(cur) -> list:
         c["gap"] = c["id"] in gaps
         c["score"] = (research.LAYER_SCORE.get(c["layer"], 0.2) + (0.5 if c["gap"] else 0)
                       + min(idle, research.RANK_IDLE_DAYS) * 0.02)
-    return sorted(caps, key=lambda c: (-c["score"], c["code"]))
+    return sorted(caps, key=lambda c: (research.rank_system(c["code"]), -c["score"], c["code"]))
 
 
 def _rank_next(cur, stream: str, cap: dict) -> dict | None:
@@ -1610,11 +1611,79 @@ def _rank_discovery(cur, stream, cap):
                     payload=json.loads(json.dumps(payload, default=str)))
 
 
+#: Corrections a technology gets before it waits for the maintainer
+#: (instruction of 2026-12-26, section 8: a fourth rejection goes to the
+#: exception queue). Failed jobs do not count.
+CORRECTION_LIMIT = 3
+
+
+def _review_ask(review: dict) -> dict:
+    """What a review asked of a record: its recommendation and summary, and
+    the findings it did not confirm, for the next run to check."""
+    return {"id": review["id"], "revision": review["revision"],
+            "recommendation": review["recommendation"], "summary": review["summary"],
+            "findings": [f for f in review["findings"] or [] if isinstance(f, dict)
+                         and f.get("verdict") in ("contradicted", "unsupported")],
+            "missing_hazards": review["missing_hazards"] or []}
+
+
+def technology_review_input(cur, row: dict, previous: dict | None = None,
+                            correct: bool = False, focus: str = "") -> dict:
+    """A graph-review of a candidate technology: a first review; a review of a
+    record changed since an earlier review, which checks what that review
+    asked for; or a correcting review, which also returns the corrected
+    fields (instruction of 2026-12-26: targeted correction, no repeated
+    full-record research where one correction is needed)."""
+    payload = graph.review_input(cur, "implementation", row)
+    if previous is None and not correct:
+        return payload
+    lead = ""
+    if previous is not None:
+        payload["previous_review"] = _review_ask(previous)
+        lead = (f"Review {previous['id']} ({previous['recommendation']}, revision "
+                f"{previous['revision']}) is in previous_review with the findings it did not "
+                "confirm. ")
+    if correct:
+        payload["correct"] = True
+        lead += ((f"Maintainer's request: {focus.strip()} " if focus.strip() else "")
+                 + "Correct this record: put right what previous_review and the maintainer's "
+                 "request find wrong or unsupported, from sources you retrieve. Change only "
+                 "that and keep the rest word for word. Return review.correction with the "
+                 "fields you changed, each whole (description: the full new text; "
+                 "failure_modes: the full new list; comparison; external_dependencies) and "
+                 "note: what you changed and why. Cite each source you rely on as a "
+                 "confirmed finding with its URL and locator, so it is attached to the "
+                 "record. Where no source supports a claim, remove or qualify it; never "
+                 "invent one. The recommendation is for the record as you corrected it; "
+                 "another run checks your correction. ")
+        payload["output_format"] = payload["output_format"].replace(
+            '"supported_maturity": "E3"}',
+            '"supported_maturity": "E3", "correction": {"description": "", '
+            '"failure_modes": [""], "comparison": {}, "external_dependencies": [""], '
+            '"note": ""}}')
+    else:
+        lead += ("The record was changed after it: check that each change it asked for was "
+                 "made correctly, and anything the change touched. Do not research again "
+                 "what it confirmed. ")
+    payload["instructions"] = lead + payload["instructions"]
+    return payload
+
+
+def _corrections(cur, implementation_id: int) -> int:
+    cur.execute("SELECT count(*) AS n FROM jobs WHERE unit_key LIKE %s AND status = 'completed'",
+                (f"{graph.REVIEW}:implementation:{implementation_id}:%:correct",))
+    return cur.fetchone()["n"]
+
+
 def _rank_review(cur, stream, cap):
-    """A review of a candidate technology of the capability that has never
-    been reviewed. A returned review is applied (_apply_technology_reviews);
-    review_due re-reviews changed safety-critical records. For
-    the packs workstream, only the technologies its packs realise."""
+    """The next review of a candidate technology of the capability: a first
+    review of one never reviewed; a review of one changed since its last
+    review; or a correcting review of one whose review finds wrong what the
+    review rule does not correct (held by _apply_technology_reviews), up to
+    CORRECTION_LIMIT corrections. Returned reviews are applied
+    (_apply_technology_reviews, _apply_correction). A record whose review the
+    rule applies, or that waits for the maintainer, gets nothing. For the
+    packs workstream, only the technologies its packs realise."""
     cur.execute("SELECT * FROM implementations t WHERE t.capability_id = %s "
                 "AND t.kind = 'technology' AND t.status = 'candidate' AND (NOT %s OR EXISTS ("
                 "SELECT 1 FROM implementations d WHERE d.technology_id = t.id AND d.code LIKE %s "
@@ -1622,21 +1691,64 @@ def _rank_review(cur, stream, cap):
                 (cap["id"], stream == "packs", research.PACK_PREFIX + "%"))
     for row in cur.fetchall():
         key = f"{graph.REVIEW}:implementation:{row['id']}:{row['revision']}"
+        latest = graph.latest_review(cur, "implementation", row["id"])
+        correct = False
+        if latest is not None and latest["revision"] == row["revision"]:
+            if latest["recommendation"] != "revise" or not _uncorrected(latest["findings"]):
+                continue
+            if _corrections(cur, row["id"]) >= CORRECTION_LIMIT:
+                continue
+            key, correct = f"{key}:correct", True
         cur.execute("SELECT id, status FROM jobs WHERE unit_key = %s", (key,))
         unit = cur.fetchone()
         if unit and unit["status"] == "queued":
             job = _rank_focus(cur, unit["id"], stream, cap)
             if job:
                 return job
-        if unit or graph.latest_review(cur, "implementation", row["id"]):
+        if unit:
             continue
-        payload = {**graph.review_input(cur, "implementation", row),
+        payload = {**technology_review_input(cur, row, latest, correct),
                    **_rank_tag(stream, cap, graph.REVIEW in _paused_job_types())}
         job = _enqueue(cur, unit_key=key, job_type=graph.REVIEW, priority=graph.REVIEW_PRIORITY,
                        payload=json.loads(json.dumps(payload, default=str)))
         if job:
             return job
     return None
+
+
+def _apply_correction(cur, job: dict, review: graph.GraphReview, stored: dict) -> dict:
+    """A correcting review's changes, applied to the candidate technology it
+    corrected while the record is still the revision it read. The new
+    revision is reviewed again by another run (_rank_review); the correcting
+    review itself approves nothing. The record before is kept in the
+    update's payload."""
+    payload = job["input"] or {}
+    if not payload.get("correct") or payload.get("subject_type") != "implementation":
+        return {}
+    changes = review.correction.changes() if review.correction else {}
+    if not changes:
+        return {"correction": "none returned"}
+    cur.execute("SELECT * FROM implementations WHERE id = %s", (payload.get("subject_id"),))
+    row = cur.fetchone()
+    if (row is None or row["status"] != "candidate" or row["kind"] != "technology"
+            or row["revision"] != payload.get("revision")):
+        return {"correction": "not applied: the record changed or was decided meanwhile"}
+    cur.execute(
+        "INSERT INTO graph_updates (origin, proposed_by, job_id, summary, payload, counts) "
+        "VALUES ('applied-commons', %s, %s, %s, %s, %s) RETURNING id",
+        (f"ac-research worker (graph-review job {job['id']}, correction)", job["id"],
+         f"{row['code']}: corrected as review {stored.get('review')} found"[:500],
+         Jsonb({"corrected": row["code"], "fields": sorted(changes),
+                "note": review.correction.note, "before": {k: row[k] for k in changes}}),
+         Jsonb({"corrected": 1})))
+    update_id = cur.fetchone()["id"]
+    sets = ", ".join(f"{k} = %s" for k in changes)
+    values = [v if k == "description" else Jsonb(v) for k, v in changes.items()]
+    cur.execute(f"UPDATE implementations SET {sets}, update_id = %s, updated_at = NOW(), "
+                "revision = nextval('graph_revision') WHERE id = %s RETURNING revision",
+                (*values, update_id, row["id"]))
+    return {"correction": {"update": update_id, "fields": sorted(changes),
+                           "revision": cur.fetchone()["revision"]}}
 
 
 def _rank_enough(cur, capability_id=None, implementation_id=None) -> bool:
@@ -5187,6 +5299,7 @@ def complete_job(job_id: int, item: JobComplete):
                                          str(item.output.get("summary") or ""))
                 elif graph_review is not None:
                     extra = graph.store_review(cur, result, graph_review)
+                    extra.update(_apply_correction(cur, result, graph_review.review, extra))
                 elif pack_review is not None:
                     extra = packs.store_review(cur, result, pack_review)
                 elif library_research is not None:
