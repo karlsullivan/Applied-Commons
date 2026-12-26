@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis was passed on with conditions on 2026-12-23; the model was reviewed on 2026-12-25 and accepted with one requirement restated; the calculations are queued (job 2605).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the calculations stage (draft job 2605) is drafted; its review by AC's worker is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
