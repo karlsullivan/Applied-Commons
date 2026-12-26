@@ -1,0 +1,670 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-MATERIALS",
+ "need": "useful-materials-recovered",
+ "name": "Recover useful materials from waste and surplus",
+ "status": "approved",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Clean recoverable materials segregated, stored safely and put to an identified use or passed to an authorised recycler; suspect materials quarantined; nothing counted as recovered until it is used.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The material streams the households and workshop produce or receive.",
+   "safety": "No DIY hazardous-waste processing, battery opening, unknown plastic heating, suspect insulation removal or uncertified safety-critical parts; visual identification is not proof of chemical safety.",
+   "locator": "",
+   "outcome": "Clean recoverable materials segregated, stored safely and put to an identified use or passed to an authorised recycler; suspect materials quarantined; nothing counted as recovered until it is used.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg/month",
+     "basis": "",
+     "state": "unknown",
+     "metric": "clean recoverable material segregated",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:MAT-R1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "every stored material has an intended use or a lawful collection route",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "suspect materials quarantined",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Inventory, destination records, quarantine log.",
+   "unknowns": [
+    {
+     "question": "Which streams arise and in what quantity",
+     "research": "map:CM-MATERIALS:MAT-R1",
+     "significance": "sets capacity"
+    }
+   ],
+   "acceptance": "Inventory and walkdown, destination records and rejected-stream checks.",
+   "conditions": "Storage through the year, protected from weather, fire and pests.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Inventory and walkdown, destination records and rejected-stream checks."
+  },
+  "baseline": {
+   "condition": "Regular recovery and reuse routes supply verified fit-for-purpose materials or repaired items, with traceable residual disposal.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Each material stream recorded in the flow audit.",
+   "safety": "No DIY hazardous-waste processing, battery opening, unknown plastic heating, suspect insulation removal or uncertified safety-critical parts; visual identification is not proof of chemical safety.",
+   "locator": "",
+   "outcome": "Regular recovery and reuse routes supply verified fit-for-purpose materials or repaired items, with traceable residual disposal.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg/month",
+     "basis": "",
+     "state": "unknown",
+     "metric": "material reused or recycled, by stream",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:MAT-R1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "recovered material passing fitness checks",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "rejected or contaminated share, by stream",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "residual disposal traceable to an authorised receiver",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Batch records, quality checks, mass and cost balance.",
+   "unknowns": [
+    {
+     "question": "Acceptance checks and contamination limits per stream",
+     "research": "map:CM-MATERIALS:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Reuse, repair and authorised outlets",
+     "research": "map:CM-MATERIALS:MAT-R2",
+     "significance": "decides routes"
+    }
+   ],
+   "acceptance": "Observe representative batches, quality checks, actual mass and cost balance.",
+   "conditions": "A representative period of regular recovery.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Representative batches observed with quality checks and the actual mass and cost balance."
+  },
+  "improved": {
+   "condition": "Measured avoidance of purchases or waste and reliable outlets justify expanded recovery without transferring risks or costs to users.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Expanded recovery from existing and new sources.",
+   "safety": "No DIY hazardous-waste processing, battery opening, unknown plastic heating, suspect insulation removal or uncertified safety-critical parts; visual identification is not proof of chemical safety.",
+   "locator": "",
+   "outcome": "Measured avoided purchases or waste and reliable outlets justify expanded recovery without moving risks or costs to users.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "per year",
+     "basis": "",
+     "state": "unknown",
+     "metric": "verified avoided purchases and waste costs",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:MAT-R4",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "per year",
+     "basis": "",
+     "state": "unknown",
+     "metric": "net value after labour and handling",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:MAT-R4",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "safety incidents per year",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Mass and value ledger over several periods; safety records.",
+   "unknowns": [
+    {
+     "question": "Net value of each route",
+     "research": "map:CM-MATERIALS:MAT-R4",
+     "significance": "decides expansion"
+    }
+   ],
+   "acceptance": "Multi-period net-value and mass-balance review, acceptance and rejection and safety records. A batch ledger of mass in and out, cost and disposal, without double-counting avoided cost and sale revenue (formerly mat-balance-economics).",
+   "conditions": "Several comparable periods.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "periods in which every recovered stream had an accepting outlet",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MATERIALS:MAT-R2",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Multi-period net-value and mass-balance review with acceptance, rejection and safety records."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "waste-solid-recovery",
+     "mat-collection-storage"
+    ]
+   },
+   "note": "MAT08 as needed; a lawful route identified.",
+   "label": "segregated, safe, assigned",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "waste-solid-recovery",
+     "mat-collection-storage",
+     {
+      "per": {
+       "set": "material-streams",
+       "each": {
+        "any": [
+         "waste-solid-recovery",
+         "mat-stock-preparation"
+        ]
+       }
+      }
+     },
+     "ws-materials-quality"
+    ]
+   },
+   "note": "Each stream the audit finds has a route: reuse, stock, authorised recycling or hazardous handling.",
+   "label": "regular recovery and reuse",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "waste-solid-recovery",
+     "mat-collection-storage",
+     {
+      "per": {
+       "set": "material-streams",
+       "each": {
+        "any": [
+         "waste-solid-recovery",
+         "mat-stock-preparation"
+        ]
+       }
+      }
+     },
+     "ws-materials-quality",
+     {
+      "if": {
+       "then": "mat-ceramics",
+       "condition": "fired clay products are made"
+      }
+     },
+     {
+      "if": {
+       "then": "ws-digital-fabrication",
+       "condition": "plastic is recycled into stock or products"
+      }
+     }
+    ]
+   },
+   "note": "Differs from baseline in measured net value, outlets and incidents.",
+   "label": "justified expansion",
+   "level": "improved"
+  }
+ ],
+ "sets": {
+  "material-streams": {
+   "note": "",
+   "basis": "Non-hazardous streams of the map's boundary, and the hazardous streams it rejects; the flow audit (MAT-R1) selects those that apply.",
+   "members": [
+    "metals",
+    "clean timber and boards",
+    "plastics",
+    "textiles",
+    "serviceable items and appliances",
+    "hazardous or suspect materials"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "key": "MAT02",
+   "capability": "waste-solid-recovery",
+   "name": "Sort waste and recover serviceable items and materials",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Screen and segregate; unknowns quarantined; visual identification is not proof of chemical safety. Takes in mat-item-recovery, merged here 2026-12-22 (capability and technology review). Takes in mat-hazardous-streams, merged here 2026-12-22 (capability and technology review).",
+   "covers": {
+    "material-streams": [
+     "metals",
+     "plastics",
+     "textiles",
+     "serviceable items and appliances",
+     "hazardous or suspect materials"
+    ]
+   }
+  },
+  {
+   "key": "MAT03",
+   "capability": "mat-collection-storage",
+   "name": "Store materials and stock safely",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "MAT05",
+   "capability": "mat-stock-preparation",
+   "name": "Prepare raw and recovered materials as stock",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "material-streams": [
+     "metals",
+     "clean timber and boards"
+    ]
+   }
+  },
+  {
+   "key": "MAT06",
+   "capability": "ws-materials-quality",
+   "name": "Inspect and accept materials and parts",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "MAT10",
+   "capability": "mat-ceramics",
+   "name": "Make fired clay products",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  },
+  {
+   "key": "MAT11",
+   "capability": "ws-digital-fabrication",
+   "name": "Make and recycle small plastic parts, jigs and spares",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4). Takes in ws-polymer-recycling, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "MAT03",
+   "to": "MAT02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT03 -> MAT02"
+  },
+  {
+   "from": "MAT05",
+   "to": "ws-metal-cutting-forming",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT05 -> ws-metal-cutting-forming"
+  },
+  {
+   "from": "MAT05",
+   "to": "ws-woodworking",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT05 -> ws-woodworking"
+  },
+  {
+   "from": "MAT02",
+   "to": "mnt-fault-response",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MAT11",
+   "to": "ws-design-cad",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "MAT11",
+   "to": "ws-metal-fabrication-welding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the machines are built locally",
+   "phase": "",
+   "note": "Precious Plastic machines are welded steel. (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MAT06",
+   "to": "timber-grading",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT06 -> timber-grading (moved 2026-12-18 from mat-fitness-verification -> timber-grading, closeout phase 7)"
+  },
+  {
+   "from": "MAT06",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W12 -> W02"
+  }
+ ],
+ "external": [
+  {
+   "capability": "ws-metal-cutting-forming",
+   "name": "Cut, drill and form metal",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W07",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-woodworking",
+   "name": "Cut and shape timber parts",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W05",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    },
+    {
+     "key": "CM-TIMBER",
+     "node": "T07",
+     "need": "local-timber-conversion",
+     "href": "capabilities-local-timber-conversion.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-fault-response",
+   "name": "Maintain and repair equipment, machinery and vehicles",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT06",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-CONTINUITY",
+     "node": "CON07",
+     "need": "essential-service-continuity",
+     "href": "capabilities-essential-service-continuity.html"
+    },
+    {
+     "key": "CM-MOBILITY",
+     "node": "MOB07",
+     "need": "farm-transport-and-traction",
+     "href": "capabilities-farm-transport-and-traction.html"
+    },
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E08",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    },
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W10",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    },
+    {
+     "key": "CM-WATER",
+     "node": "WA12",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    },
+    {
+     "key": "CM-SANITATION",
+     "node": "S09",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-design-cad",
+   "name": "Design for repeatable production",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W11",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W08",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "timber-grading",
+   "name": "Identify, grade and allocate timber",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-TIMBER",
+     "node": "T06",
+     "need": "local-timber-conversion",
+     "href": "capabilities-local-timber-conversion.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measure dimensions and physical quantities against specifications",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mnt-fault-response",
+   "name": "Maintain and repair equipment, machinery and vehicles",
+   "node": "MAT11",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY",
+    "CM-MOBILITY",
+    "CM-ELECTRIC",
+    "CM-WORKSHOP",
+    "CM-WATER",
+    "CM-SANITATION"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "capability": "soil-nutrient-acidity",
+   "name": "Maintain soil fertility, cover and structure",
+   "node": "MAT02",
+   "published": true,
+   "maps": [],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-SOIL SOIL08 -> waste-solid-recovery (moved 2026-12-18 from soil-amendments -> waste-solid-recovery, closeout phase 7)"
+  },
+  {
+   "capability": "water-filtration",
+   "name": "Reduce turbidity and remove pathogens physically",
+   "node": "MAT10",
+   "published": true,
+   "maps": [
+    "CM-WATER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "ceramic filters are made locally",
+   "phase": "",
+   "note": "Ceramic pot filters are fired clay products."
+  }
+ ]
+}

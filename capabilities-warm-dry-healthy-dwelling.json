@@ -1,0 +1,869 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-THERMAL",
+ "need": "warm-dry-healthy-dwelling",
+ "name": "Maintain warm, dry and healthy buildings year-round",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Weatherproof, safe occupied space, adequate ventilation and protection against dangerous cold and heat. WHO proposes 18 °C as a general-population cold-season indoor reference for temperate and cold climates; higher may be needed for vulnerable people.",
+   "note": "The 18 °C reference is external (WHO 2018); the rest of the level is an AC proposal.",
+   "basis": "external",
+   "demand": "The occupants, including vulnerable people who need warmer conditions.",
+   "safety": "Structural, combustion, chimney, electrical and pressure work needs qualified review; a building is not sealed without resolving ventilation and combustion air.",
+   "locator": "",
+   "outcome": "Weatherproof, safe occupied space with adequate ventilation and protection against dangerous cold and heat.",
+   "sources": [
+    "who-housing-health-2018"
+   ],
+   "capacity": [
+    {
+     "note": "higher may be needed for vulnerable people",
+     "unit": "°C",
+     "basis": "WHO 2018 general-population reference for temperate and cold climates",
+     "state": "evidenced",
+     "metric": "indoor temperature in occupied rooms in the cold season",
+     "source": "who-housing-health-2018",
+     "target": 18.0,
+     "compare": ">=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "CO2 is a proxy only",
+     "unit": "l/s per person",
+     "basis": "",
+     "state": "unknown",
+     "metric": "ventilation in occupied rooms",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's safety boundary",
+     "state": "assumed",
+     "metric": "no hazard from combustion appliances (CO alarm, flue checked)",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "combustion appliances are used in the building"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold (weatherproof)",
+     "state": "assumed",
+     "metric": "no water entering occupied rooms",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "",
+     "state": "unknown",
+     "metric": "indoor temperature in occupied rooms in the warm season",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": "the assessment shows a summer overheating risk"
+    }
+   ],
+   "evidence": "Inspection record, temperature and CO2 logs.",
+   "unknowns": [
+    {
+     "question": "Ventilation rate and summer limit",
+     "research": "map:CM-THERMAL:QA1",
+     "significance": "complete the criteria"
+    }
+   ],
+   "acceptance": "Inspect envelope and hazards; log indoor conditions during representative weather; check applicable health and building requirements.",
+   "conditions": "Representative cold and hot weather.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Envelope and hazards inspected; indoor conditions logged in representative weather; applicable health and building requirements checked."
+  },
+  "baseline": {
+   "condition": "Agreed occupied temperature and ventilation requirements achieved through representative seasons; moisture sources controlled and no persistent damp or mould.",
+   "note": "WHO 2009: persistent dampness and microbial growth avoided or minimised.",
+   "basis": "ac-proposed",
+   "demand": "The occupants in each occupied room.",
+   "safety": "Structural, combustion, chimney, electrical and pressure work needs qualified review; a building is not sealed without resolving ventilation and combustion air.",
+   "locator": "",
+   "outcome": "The agreed occupied temperature and ventilation achieved through the seasons; moisture sources controlled; no persistent damp or mould.",
+   "sources": [
+    "who-dampness-mould-2009"
+   ],
+   "capacity": [
+    {
+     "note": "higher may be needed for vulnerable people",
+     "unit": "°C",
+     "basis": "WHO 2018 general-population reference for temperate and cold climates",
+     "state": "evidenced",
+     "metric": "indoor temperature in occupied rooms in the cold season",
+     "source": "who-housing-health-2018",
+     "target": 18.0,
+     "compare": ">=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "occupied hours within the agreed temperature range",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "CO2 is a proxy only",
+     "unit": "l/s per person",
+     "basis": "",
+     "state": "unknown",
+     "metric": "ventilation in occupied rooms",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "relative humidity in occupied rooms",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "WHO 2009: persistent dampness and microbial growth avoided or minimised",
+     "state": "evidenced",
+     "metric": "no persistent dampness or mould",
+     "source": "who-dampness-mould-2009",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's safety boundary",
+     "state": "assumed",
+     "metric": "no hazard from combustion appliances (CO alarm, flue checked)",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "combustion appliances are used in the building"
+    },
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "",
+     "state": "unknown",
+     "metric": "indoor temperature in occupied rooms in the warm season",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": "the assessment shows a summer overheating risk"
+    }
+   ],
+   "evidence": "A year of logs and inspection records.",
+   "unknowns": [
+    {
+     "question": "Humidity range and agreed temperature range",
+     "research": "map:CM-THERMAL:QA1",
+     "significance": "complete the criteria"
+    }
+   ],
+   "acceptance": "Seasonal temperature and RH logs, moisture inspection, ventilation and heating performance tests appropriate to the building.",
+   "conditions": "Representative seasons, including the coldest and wettest periods.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Seasonal temperature and RH logs; moisture inspection; ventilation and heating performance tests appropriate to the building."
+  },
+  "improved": {
+   "condition": "Equivalent or better healthy indoor service with demonstrably lower weather-normalised energy use, cost and downtime.",
+   "note": "Reference only: Passive House criteria (space heating at most 15 kWh/m2a, n50 at most 0.6/h) are one benchmark for new building, not a target here.",
+   "basis": "ac-proposed",
+   "demand": "The occupants.",
+   "safety": "Structural, combustion, chimney, electrical and pressure work needs qualified review; a building is not sealed without resolving ventilation and combustion air.",
+   "locator": "",
+   "outcome": "The same or better healthy indoor service with demonstrably lower weather-normalised energy use, cost and downtime.",
+   "sources": [
+    "phi-certification-criteria"
+   ],
+   "capacity": [
+    {
+     "note": "higher may be needed for vulnerable people",
+     "unit": "°C",
+     "basis": "WHO 2018 general-population reference for temperate and cold climates",
+     "state": "evidenced",
+     "metric": "indoor temperature in occupied rooms in the cold season",
+     "source": "who-housing-health-2018",
+     "target": 18.0,
+     "compare": ">=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "occupied hours within the agreed temperature range",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "Reference only: Passive House is 15 kWh/m²a for new building",
+     "unit": "kWh/m²a",
+     "basis": "",
+     "state": "unknown",
+     "metric": "weather-normalised heating energy per floor area",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:TH-R3",
+     "condition": ""
+    },
+    {
+     "note": "CO2 is a proxy only",
+     "unit": "l/s per person",
+     "basis": "",
+     "state": "unknown",
+     "metric": "ventilation in occupied rooms",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's safety boundary",
+     "state": "assumed",
+     "metric": "no hazard from combustion appliances (CO alarm, flue checked)",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "combustion appliances are used in the building"
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "relative humidity in occupied rooms",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "WHO 2009: persistent dampness and microbial growth avoided or minimised",
+     "state": "evidenced",
+     "metric": "no persistent dampness or mould",
+     "source": "who-dampness-mould-2009",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "°C",
+     "basis": "",
+     "state": "unknown",
+     "metric": "indoor temperature in occupied rooms in the warm season",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": "the assessment shows a summer overheating risk"
+    }
+   ],
+   "evidence": "Energy, weather and indoor logs for the comparison periods.",
+   "unknowns": [
+    {
+     "question": "Heat loss and the heat-source comparison",
+     "research": "map:CM-THERMAL:TH-R3",
+     "significance": "sets the energy target"
+    }
+   ],
+   "acceptance": "Pre and post energy comparison with occupancy, weather and service conditions documented; check for unintended moisture or air-quality effects.",
+   "conditions": "Weather-normalised over comparable seasons.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "recovery time to the agreed temperature after an outage",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-THERMAL:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Energy before and after with occupancy, weather and service conditions documented; checked for unintended moisture or air-quality effects."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "shel-building-energy-design",
+     "shel-moisture-exclusion",
+     "shel-ventilation-moisture",
+     "space-heating-cold-climate",
+     {
+      "if": {
+       "then": "shel-insulation-airtightness",
+       "condition": "the assessment shows a summer overheating risk"
+      }
+     },
+     {
+      "if": {
+       "then": "shel-domestic-hot-water",
+       "condition": "hot water is heated in the building"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "weatherproof, ventilated, protected from cold",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "shel-building-energy-design",
+     "shel-moisture-exclusion",
+     {
+      "if": {
+       "then": "shel-insulation-airtightness",
+       "condition": "the heat-loss assessment shows insulation or airtightness work is needed"
+      }
+     },
+     "shel-ventilation-moisture",
+     "space-heating-cold-climate",
+     {
+      "if": {
+       "then": "shel-insulation-airtightness",
+       "condition": "the assessment shows a summer overheating risk"
+      }
+     },
+     "ctrl-condition-monitoring",
+     {
+      "if": {
+       "then": "shel-domestic-hot-water",
+       "condition": "hot water is heated in the building"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "warm and dry through the seasons",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "shel-building-energy-design",
+     "shel-moisture-exclusion",
+     {
+      "if": {
+       "then": "shel-insulation-airtightness",
+       "condition": "the heat-loss assessment shows insulation or airtightness work is needed"
+      }
+     },
+     "shel-ventilation-moisture",
+     "space-heating-cold-climate",
+     {
+      "if": {
+       "then": "shel-insulation-airtightness",
+       "condition": "the assessment shows a summer overheating risk"
+      }
+     },
+     "ctrl-condition-monitoring",
+     {
+      "if": {
+       "then": "shel-domestic-hot-water",
+       "condition": "hot water is heated in the building"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "lower energy, same health",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "H01",
+   "capability": "shel-building-energy-design",
+   "name": "Assess building condition and heat and moisture loads",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "H02",
+   "capability": "shel-moisture-exclusion",
+   "name": "Exclude bulk water and ground moisture",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "H03",
+   "capability": "shel-insulation-airtightness",
+   "name": "Limit heat loss and overheating through the building envelope",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Where needed; moisture-safe assembly and fire requirements first. Takes in shel-overheating-control, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  },
+  {
+   "key": "H04",
+   "capability": "shel-ventilation-moisture",
+   "name": "Ventilation, air cleaning and moisture control",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Verify actual flow where applicable.",
+   "covers": {}
+  },
+  {
+   "key": "H05",
+   "capability": "space-heating-cold-climate",
+   "name": "Heat living spaces through cold winters",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Where heating is required; qualified installation. Takes in heat-storage, merged here 2026-12-22 (capability and technology review). Takes in heat-distribution, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  },
+  {
+   "key": "H08",
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Indoor temperature, humidity and CO2 logged through representative seasons; heating and ventilation maintained under CM-MAINTENANCE.",
+   "covers": {}
+  },
+  {
+   "key": "H09",
+   "capability": "shel-domestic-hot-water",
+   "name": "Supply domestic hot water safely",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Placed 2026-12-15 (controlling instruction 2026-12-15, section 4).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "H08",
+   "to": "comms-site-network",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "(moved 2026-12-18 from store-cold-chain-monitoring -> comms-sensor-network, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "H08",
+   "to": "H02",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H02 (moved 2026-12-18 from shel-indoor-climate-control -> shel-moisture-exclusion, closeout phase 7)"
+  },
+  {
+   "from": "H08",
+   "to": "H04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H04 (moved 2026-12-18 from shel-indoor-climate-control -> shel-ventilation-moisture, closeout phase 7)"
+  },
+  {
+   "from": "H08",
+   "to": "H05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H05 (moved 2026-12-18 from shel-indoor-climate-control -> space-heating-cold-climate, closeout phase 7)"
+  },
+  {
+   "from": "H09",
+   "to": "H05",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "H03",
+   "to": "H01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H03 -> H01"
+  },
+  {
+   "from": "H03",
+   "to": "H02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H03 -> H02"
+  },
+  {
+   "from": "H03",
+   "to": "shel-structure-envelope",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "from": "H03",
+   "to": "H04",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the envelope is made airtight",
+   "phase": "",
+   "note": "An airtight envelope needs mechanical ventilation; sealing without it raises damp and radon (reversed from the edge recorded the other way round, 2026-12-14)."
+  },
+  {
+   "from": "H04",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered ventilation",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> elec-site-distribution"
+  },
+  {
+   "from": "H04",
+   "to": "H01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> H01"
+  },
+  {
+   "from": "H04",
+   "to": "shel-frost-safe-foundation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Radon protection is designed into the foundation and slab of a new building. (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "H05",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "electric heating or heat pump",
+   "phase": "",
+   "note": "CM-THERMAL H05 -> elec-site-distribution"
+  },
+  {
+   "from": "H05",
+   "to": "heat-distribution",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "H05",
+   "to": "H01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H05 -> H01"
+  },
+  {
+   "from": "H05",
+   "to": "H03",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  }
+ ],
+ "external": [
+  {
+   "capability": "comms-site-network",
+   "name": "Connect devices across a site",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-COMMS",
+     "node": "CO03",
+     "need": "rural-communication-and-information",
+     "href": "capabilities-rural-communication-and-information.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-structure-envelope",
+   "name": "Weatherproof structure and wall systems",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF06",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-frost-safe-foundation",
+   "name": "Support structures safely under local ground conditions",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF05",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "heat-distribution",
+   "name": "Transfer, store and distribute heat",
+   "published": true,
+   "maps": []
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "ctrl-process-automation",
+   "name": "Control processes automatically",
+   "node": "H08",
+   "published": true,
+   "maps": [],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "food-aquaculture",
+   "name": "Farm fish (aquaculture)",
+   "node": "H08",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "tank culture",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "food-soilless-cultivation",
+   "name": "Grow crops without soil",
+   "node": "H08",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "capability": "heat-distribution",
+   "name": "Transfer, store and distribute heat",
+   "node": "H05",
+   "published": true,
+   "maps": [],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H06 -> H05 (moved 2026-12-18 from shel-heat-storage-distribution -> space-heating-cold-climate, closeout phase 7)"
+  },
+  {
+   "capability": "mnt-fault-response",
+   "name": "Maintain and repair equipment, machinery and vehicles",
+   "node": "H08",
+   "published": true,
+   "maps": [
+    "CM-MAINTENANCE",
+    "CM-CONTINUITY",
+    "CM-MOBILITY",
+    "CM-ELECTRIC",
+    "CM-WORKSHOP",
+    "CM-WATER",
+    "CM-SANITATION"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "capability": "san-handwashing",
+   "name": "Wash hands and bathe",
+   "node": "H09",
+   "published": true,
+   "maps": [
+    "CM-SANITATION"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Hot water for bathing and laundry; separated from space heating 2026-12-14. (moved 2026-12-18 from san-bathing-laundry -> shel-domestic-hot-water, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "capability": "store-root-cellar",
+   "name": "Store fresh produce at the conditions each crop needs",
+   "node": "H08",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Monitor humidity with a hygrometer and temperature with a recording thermometer. (moved 2026-12-18 from store-root-cellar -> store-cold-chain-monitoring, closeout phase 7)"
+  },
+  {
+   "capability": "winter-protected-cultivation",
+   "name": "Protected cultivation and season extension",
+   "node": "H05",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "In colder climates growers often add furnaces or boilers."
+  }
+ ]
+}

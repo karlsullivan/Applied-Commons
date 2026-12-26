@@ -1,0 +1,260 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-HP",
+  "revision": "A",
+  "title": "Afridev hand pump",
+  "parameters_sha256_12": "c8877f0ab54b",
+  "graph": {
+    "design": "afridev-hand-pump",
+    "capabilities": [
+      "water-lifting"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "variant": {
+    "length": 1800,
+    "width": 1800,
+    "height": 22547
+  },
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2369): design-basis.md: the manual's printed text leaves the joint-set time blank (\u00a76.1.8) and the lowering-rope diameter blank (\u00a76.1.7); the safety review's 5-minute and 6 mm figures are assumptions, not manual figures.",
+      "basis (job 2369): design-basis.md: no rope breaking-load figure is given in the manual text; any strength figure is an assumption to check.",
+      "basis (job 2369): design-basis.md: the RWSN Afridev specification PDF (Rev 5, 2007) is image-only (no text layer); its figures are not quoted here.",
+      "basis (job 2369): design-basis.md: water pH is unmeasured; rod option A is not recommended when pH < 6.5, so pH must be measured before rod selection.",
+      "basis (job 2369): design-basis.md: the galvanised-steel workshop fabrication, the PVC-U component manufacture, and the cost model are outside this basis stage.",
+      "basis (job 2419): design-basis.md / fabrication instruction: the RWSN Afridev Handpump Specification Rev 5-2007 is an image-only PDF whose drawings have not been read; no cutting/welding instruction is released. Why: the drawings must be read from the page images (rendered-page OCR or manual transcription) before fabrication instructions can be written.",
+      "basis (job 2419): design-basis.md / cost model: no prices are stated in any source; a cost model is a later stage. Why: never invent prices.",
+      "basis (job 2419): design-basis.md / water-quality laboratory compliance: out of scope; the pack fixes only the installation disinfection dose and the pH gate. Why: full water-quality compliance is a laboratory/public-health function.",
+      "basis (job 2419): design/parameters.json / rope specification: the manual prints only the 10 mm rod hole for the rope (\u00a75.3.12); diameter, material and length are not printed anywhere, so the rope is an assumption to check. Why: never invent a measurement.",
+      "basis (job 2419): design/parameters.json / test-pump duration: blank in the printed manual (\u00a75.1.2); the operator records it on the installation card. Why: a blank in a source is carried as a blank, not filled.",
+      "basis (job 2419): design-basis.md / discharge beyond 30 m head: the RWSN discharge table stops at 30 m; no figure is quoted for 30-45 m. Why: never invent a measurement; the served population must be re-derived from a measured discharge test.",
+      "model (job 2607): design/parameters.json / basis: no cylinder setting depth is given. The model uses a 20000 mm PLACEHOLDER in 'let' (setting_depth) and works the 3 m rising-main count (6) and pump-rod count (6) from it. The basis must state the setting depth (manual sections 5.1.3-5.1.5) so the true pipe/rod counts replace the placeholder.",
+      "model (job 2607): design/parameters.json / basis: the basis selects stand B/B2055 but no source gives its height. The model uses the sourced C2051 stand-pipe stack (base 10 + column 690 + top plate 10 = 710 mm) as stand_height. Findings 3159 give B2050 (596 mm) and B2221 (750 mm) as alternative stands; the basis must confirm which stand and its height.",
+      "model (job 2607): design/model.json: the user reach range (handle_reach_min=1000, handle_reach_max=2000) is an ASSUMPTION - no source gives it; check C7 is marked as an assumption to check.",
+      "model (job 2607): design/model.json: the 20 litre container height for check C6 (bucket_height=300 mm) is an ASSUMPTION - no source gives it.",
+      "model (job 2607): design/model.json: platform_size=1800, platform_thickness=120, platform_fall=20, drain_width=150, drain_depth=20 are PLACEHOLDERS - the basis covers platform/drainage construction but the accepted parameters carry no platform dimensions; values are stated and flagged.",
+      "model (job 2607): design/model.json: casing_riser_height=500, casing_riser_diameter=200, stand_base_diameter=250, stand top plate 230x190x10, pivot_arm_l=200, spout_lift=20 are small placeholders/offsets, noted in the model's notes.",
+      "model (job 2607): design/model.json: the pump rods are counted (rod_count=6) and checked equal to the rising-main pipe count, but not modelled as individual below-ground parts, because the pump-rod arrangement (option table) is not resolved in the accepted parameters. Condition 1 asks for the rods below ground; this is raised rather than guessed.",
+      "model (job 2607): design/model.json: the checker's floor datum ('ground') is set to the bottom of the modelled below-ground string so the intentionally underground rising main and cylinder are not misreported as floating below an arbitrary floor; the platform surface remains at z=0. This is a modelling-datum choice, noted in the model."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2369,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-22T12:49:08.031223+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 2419,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-23T08:45:15.832217+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 2607,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-25T23:04:44.291069+00:00",
+      "files": [
+        "design/model.json"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": [
+      "design/cad/model.scad",
+      "design/cad/model.stl"
+    ],
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/HP-001-general-arrangement.svg"
+    ],
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "0b231b7a9f3cb0a83c757d2216c400b52704a4961800c2bfd53e7a232c189ce8",
+      "bytes": 1618
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "1fa912b7bd47e7586adc242ec6b879cccf8e73e9b59f9c3f80decb49b7833e49",
+      "bytes": 284
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "1341b615bc48ed797791de3690e42af53818f363e52ad75140983c6b482dd730",
+      "bytes": 17689
+    },
+    {
+      "path": "design/cad/model.scad",
+      "sha256": "6dead48b62370d80f1c71f75b548735d4be8bb0b65e137bd3487bc9d105f9886",
+      "bytes": 13606
+    },
+    {
+      "path": "design/cad/model.stl",
+      "sha256": "18efa44def7c6d61e14e246de0660583a7ccc36647d3fc2a8d5952767232c02a",
+      "bytes": 81194
+    },
+    {
+      "path": "design/drawings/HP-001-general-arrangement.svg",
+      "sha256": "e5dfd19642cc157f7db1bacc6025d0b52749f9dc5bdb644d6662b6c598b14a58",
+      "bytes": 39325
+    },
+    {
+      "path": "design/model-report.md",
+      "sha256": "81392db689e27b8b0e58ae214189a995e6cbd44baa0f39d3abf5f5826c598821",
+      "bytes": 2144
+    },
+    {
+      "path": "design/model.json",
+      "sha256": "18061df2d3f183fddfc31730822c3fd9ff931254fa2fb5f5c7cf69763c66b4a8",
+      "bytes": 16039
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "c8877f0ab54b8f99d30cdb13e3a017c5adc72f375ebb034e4dadcf8c5439e45e",
+      "bytes": 2050
+    },
+    {
+      "path": "design/parts.csv",
+      "sha256": "cad838d12eea6cd3c5cef03312f9b77c63b2e42be98258c17ab9d749aa1e6ce5",
+      "bytes": 2306
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "2909a0e0c3d9bf7838aa49e7453fcb902b05d145641609128dab29f228bcb2ce",
+      "bytes": 9196
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "c5a37be81ba38e60fdb7a05d85a92bd91970e91ade9093bd77c34a257a359890",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "326d6f600fb3642ea95119c92e6988c6d2bbe9e7816d0258d013a542aad836c4",
+      "bytes": 2395
+    },
+    {
+      "path": "tools/model.py",
+      "sha256": "b19866de22589033f04876c2ac1adcbcd069d329e002ba16543a3b38ed8690de",
+      "bytes": 34962
+    }
+  ]
+}

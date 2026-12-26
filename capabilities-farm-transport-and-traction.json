@@ -1,0 +1,713 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-MOBILITY",
+ "need": "farm-transport-and-traction",
+ "name": "Move people and goods affordably and safely, year-round",
+ "status": "approved",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Each essential journey (health care, food, work or school) and essential delivery made safely by at least one means available in every season.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every essential journey class and load in the trip and payload matrix.",
+   "safety": "Lifting systems, child transport, road trailers, braking and structural vehicle repairs need competent design or approval; no ratings inferred from generic designs.",
+   "locator": "",
+   "outcome": "Each essential journey (health care, food, work or school) and essential delivery made safely by at least one means available in every season.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "each essential journey class has a safe feasible route or a recorded gap with a contingency",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the map's users",
+     "state": "assumed",
+     "metric": "routes usable by the people who make the trip, including people with limited mobility",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "per month",
+     "basis": "",
+     "state": "unknown",
+     "metric": "missed essential journeys",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Trip and delivery diary; route and service checks.",
+   "unknowns": [
+    {
+     "question": "Which journeys and loads are essential",
+     "research": "map:CM-MOBILITY:MOB-R1",
+     "significance": "selects the journey classes that apply"
+    }
+   ],
+   "acceptance": "Trip and delivery diary, route and service verification; check user and load accessibility.",
+   "conditions": "All seasons, including snow, ice, thaw and darkness.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Trip and delivery diary, route and service verification, user and load accessibility checked."
+  },
+  "baseline": {
+   "condition": "Routine trips and goods movements served within locally agreed cost, time and availability; maintenance and seasonal alternatives defined.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Routine trips and goods movements from the matrix.",
+   "safety": "Lifting systems, child transport, road trailers, braking and structural vehicle repairs need competent design or approval; no ratings inferred from generic designs.",
+   "locator": "",
+   "outcome": "Routine trips and goods movements served within agreed cost, time and availability; maintenance and seasonal alternatives defined.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "kg",
+     "basis": "",
+     "state": "unknown",
+     "metric": "largest routine load moved",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:MOB-R1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "min",
+     "basis": "",
+     "state": "unknown",
+     "metric": "door-to-door time per routine trip",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "",
+     "basis": "",
+     "state": "unknown",
+     "metric": "cost per trip or delivery",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Journey records with cost, missed trips and handling.",
+   "unknowns": [
+    {
+     "question": "Agreed cost, time and availability",
+     "research": "map:CM-MOBILITY:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Vehicle, traffic and access rules",
+     "research": "map:CM-MOBILITY:MOB-R3",
+     "significance": "bounds the routes"
+    }
+   ],
+   "acceptance": "Representative journeys in applicable conditions; costs, missed trips and payload and handling records. Journeys and deliveries pooled where it saves cost, and a winter fallback agreed for each essential journey (formerly mob-journey-coordination).",
+   "conditions": "Representative seasons.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "seasonal availability of each route",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Representative journeys in applicable conditions; costs, missed trips, payload and handling recorded."
+  },
+  "improved": {
+   "condition": "Shared or active transport and consolidated logistics measurably reduce avoidable cost and dependence without excluding users.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The same journeys and loads.",
+   "safety": "Lifting systems, child transport, road trailers, braking and structural vehicle repairs need competent design or approval; no ratings inferred from generic designs.",
+   "locator": "",
+   "outcome": "Shared or active transport and consolidated logistics measurably reduce avoidable cost and dependence without excluding users.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "journeys and deliveries pooled or consolidated",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:MOB-R4",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "total transport cost relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<",
+     "locator": "",
+     "research": "map:CM-MOBILITY:MOB-R4",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "no user loses access to an essential journey",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Comparable-period trip records and user feedback.",
+   "unknowns": [
+    {
+     "question": "Savings consolidation achieves",
+     "research": "map:CM-MOBILITY:MOB-R4",
+     "significance": "sets the improved target"
+    }
+   ],
+   "acceptance": "Compare comparable trip periods, total cost, service reliability, access and user feedback.",
+   "conditions": "Comparable trip periods.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "missed journeys relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-MOBILITY:QA1",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Comparable trip periods compared: total cost, reliability, access and user feedback."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     {
+      "per": {
+       "set": "journey-classes",
+       "each": {
+        "any": [
+         "infra-site-access-routes",
+         "trans-light-cargo",
+         "mob-onsite-handling"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "note": "A class without a route is recorded as an access gap with a contingency (MOB08).",
+   "label": "a safe route for each essential journey class",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     {
+      "per": {
+       "set": "journey-classes",
+       "each": {
+        "any": [
+         "infra-site-access-routes",
+         "trans-light-cargo",
+         "mob-onsite-handling"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "then": "mnt-fault-response",
+       "condition": "transport equipment is owned or shared"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "routine trips served and maintained",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     {
+      "per": {
+       "set": "journey-classes",
+       "each": {
+        "any": [
+         "infra-site-access-routes",
+         "trans-light-cargo",
+         "mob-onsite-handling"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "then": "mnt-fault-response",
+       "condition": "transport equipment is owned or shared"
+      }
+     }
+    ]
+   },
+   "note": "Differs from baseline in measured cost, pooling and missed journeys.",
+   "label": "lower cost and dependence, no one excluded",
+   "level": "improved"
+  }
+ ],
+ "sets": {
+  "journey-classes": {
+   "note": "Left the set 2026-12-22 with the capabilities archived by the capability and technology review: healthcare and emergency trips; trips by people with limited mobility; regional and longer-distance trips.",
+   "basis": "Journey and load classes of the map's boundary; the trip and payload matrix (MOB-R1) selects those that apply.",
+   "members": [
+    "daily trips (work, school, shopping)",
+    "goods deliveries and collections",
+    "bulk and heavy loads",
+    "loads within the premises"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "key": "MOB02",
+   "capability": "infra-site-access-routes",
+   "name": "Provide site access, paths and earthworks",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Paths people can walk or roll on the site in every season; public paths are external.",
+   "covers": {
+    "journey-classes": [
+     "daily trips (work, school, shopping)"
+    ]
+   }
+  },
+  {
+   "key": "MOB03",
+   "capability": "trans-light-cargo",
+   "name": "Make short trips and move light loads locally",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Takes in mob-goods-transport, merged here 2026-12-22 (capability and technology review).",
+   "covers": {
+    "journey-classes": [
+     "daily trips (work, school, shopping)",
+     "goods deliveries and collections",
+     "bulk and heavy loads"
+    ]
+   }
+  },
+  {
+   "key": "MOB04",
+   "capability": "mob-onsite-handling",
+   "name": "Move materials within the site",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {
+    "journey-classes": [
+     "loads within the premises"
+    ]
+   }
+  },
+  {
+   "key": "MOB07",
+   "capability": "mnt-fault-response",
+   "name": "Maintain and repair equipment, machinery and vehicles",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Transport equipment: basic checks and bicycle repair locally; brakes, steering and structure by qualified service.",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "MOB02",
+   "to": "mech-machine-power",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "LifeTrac 6 used three Power Cubes bolted together (75 hp); a Power Cube can move to other machines. (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MOB02",
+   "to": "ws-metal-fabrication-welding",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "NorTrackTor frame fully welded for durability. (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MOB07",
+   "to": "ctrl-condition-monitoring",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MOB07",
+   "to": "food-post-harvest-handling",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON05 -> store-packaging-traceability (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MOB07",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "mechanical repairs",
+   "phase": "",
+   "note": "bearing, belt, chain and gearbox replacement"
+  },
+  {
+   "from": "MOB07",
+   "to": "mnt-defect-inspection",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "from": "MOB07",
+   "to": "water-quality-testing",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA06 (moved 2026-12-18 from water-operation-maintenance -> water-quality-testing, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "MOB07",
+   "to": "ws-digital-fabrication",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "from": "MOB07",
+   "to": "ws-electronics-repair",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "failed controllers, chargers and drives (change 4)"
+  },
+  {
+   "from": "MOB07",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W02"
+  },
+  {
+   "from": "MOB07",
+   "to": "ws-work-holding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W03 (moved 2026-12-18 from mnt-fault-response -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "MOB04",
+   "to": "MOB02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "carts and handling on site routes; existing suitable access may satisfy",
+   "phase": "",
+   "note": "CM-MOBILITY MOB04 -> INF03"
+  }
+ ],
+ "external": [
+  {
+   "capability": "mech-machine-power",
+   "name": "Provide mechanical, hydraulic and pneumatic drive power",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W16",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metal-fabrication-welding",
+   "name": "Join metal parts permanently",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W08",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA13",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    },
+    {
+     "key": "CM-PRESERVE",
+     "node": "P10",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H08",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "food-post-harvest-handling",
+   "name": "Clean, sort, condition and pack harvested crops",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P02",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT04",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-INFRA",
+     "node": "INF09",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "water-quality-testing",
+   "name": "Water-quality testing",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA06",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-digital-fabrication",
+   "name": "Make and recycle small plastic parts, jigs and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W13",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    },
+    {
+     "key": "CM-MATERIALS",
+     "node": "MAT11",
+     "need": "useful-materials-recovered",
+     "href": "capabilities-useful-materials-recovered.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-electronics-repair",
+   "name": "Make and repair electronic assemblies",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W14",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measure dimensions and physical quantities against specifications",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W03",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "timber-harvest-extraction",
+   "name": "Safely harvest and extract logs",
+   "node": "MOB02",
+   "published": true,
+   "maps": [
+    "CM-TIMBER"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "hauling and loading logs (change 9) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "capability": "waste-solid-recovery",
+   "name": "Sort waste and recover serviceable items and materials",
+   "node": "MOB07",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance (moved 2026-12-22 with the merged capability)"
+  }
+ ]
+}

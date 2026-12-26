@@ -1,0 +1,912 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-CONTINUITY",
+ "need": "essential-service-continuity",
+ "name": "Maintain essential services during disruptions",
+ "status": "approved",
+ "family": "service",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Through a 72-hour loss of power, water supply, heating or communications, the household keeps drinking water, warmth, essential food and medicines, and a way to call for help, without unsafe improvisation (European Commission, Preparedness Union Strategy, March 2025: at least 72 hours of self-sufficiency).",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every household member's critical services, including vulnerable members.",
+   "safety": "Protection is never bypassed for a fallback; no exercise or simulated disruption may create an actual hazard; fallback power, fuel and heat follow their own maps' safety boundaries.",
+   "locator": "",
+   "outcome": "Through a 72-hour loss of power, water supply, heating or communications, the household keeps drinking water, warmth, essential food and medicines, and a way to call for help, without unsafe improvisation (European Commission, Preparedness Union Strategy, March 2025: at least 72 hours of self-sufficiency).",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "every critical service has an immediate safe fallback or a safe stop",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "emergency contacts confirmed and reachable offline",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "unsafe operation stops when its service is lost",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Criticality list, contact list, tabletop record.",
+   "unknowns": [
+    {
+     "question": "Tolerable interruption per service",
+     "research": "map:CM-CONTINUITY:QA1",
+     "significance": "sets the restoration targets"
+    }
+   ],
+   "acceptance": "Review scenarios and responsibilities; tabletop check of outage and referral procedures.",
+   "conditions": "Any credible disruption, including winter outages.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Scenarios and responsibilities reviewed; tabletop check of outage and referral procedures."
+  },
+  "baseline": {
+   "condition": "For the disruptions likely in the area, each essential service has a fallback shown to work in a safe test, and is restored safely by competent repair.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The essential services in each selected scenario.",
+   "safety": "Protection is never bypassed for a fallback; no exercise or simulated disruption may create an actual hazard; fallback power, fuel and heat follow their own maps' safety boundaries.",
+   "locator": "",
+   "outcome": "For the disruptions likely in the area, each essential service has a fallback shown to work in a safe test, and is restored safely by competent repair.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "verified fallback duration at stated load, per service",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CONTINUITY:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "restoration time per service",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-CONTINUITY:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "each fallback shown to work, in a safe test or a real event",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Exercise, inventory and recovery records.",
+   "unknowns": [
+    {
+     "question": "Fallback resources for one service",
+     "research": "map:CM-CONTINUITY:CON-R3",
+     "significance": "sizes fallbacks"
+    },
+    {
+     "question": "Which scenarios are credible",
+     "research": "map:CM-CONTINUITY:CON-R2",
+     "significance": "selects the scenarios"
+    }
+   ],
+   "acceptance": "Safe planned exercises, inventories, contact confirmation, measured fallback duration and recovery records. Each fallback shown to work in a safe functional test or tabletop exercise before it is needed; lessons from real outages recorded (formerly con-exercises).",
+   "conditions": "Each selected scenario, including a winter outage.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Safe planned exercises, inventories, contact confirmation, measured fallback duration and recovery records."
+  },
+  "improved": {
+   "condition": "Real events and exercises show services recovering faster; failures that would take out several services at once, and the needs of vulnerable people, are dealt with.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The same services through repeated exercises and real events.",
+   "safety": "Protection is never bypassed for a fallback; no exercise or simulated disruption may create an actual hazard; fallback power, fuel and heat follow their own maps' safety boundaries.",
+   "locator": "",
+   "outcome": "Real events and exercises show services recovering faster; failures that would take out several services at once, and the needs of vulnerable people, are dealt with.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "verified fallback duration at stated load, per service",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-CONTINUITY:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "common-cause failures identified and addressed",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "vulnerable users' needs addressed in the recovery priorities",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Exercise and event reviews.",
+   "unknowns": [
+    {
+     "question": "Improvement the exercises show",
+     "research": "map:CM-CONTINUITY:CON-R4",
+     "significance": "confirms the improved level"
+    }
+   ],
+   "acceptance": "Compare recovery time and unmet service with locally agreed targets; independent post-event review.",
+   "conditions": "Repeat exercises and real events over time.",
+   "reliability": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "recovery time against the agreed target",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-CONTINUITY:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "h",
+     "basis": "",
+     "state": "unknown",
+     "metric": "unmet service hours per event",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-CONTINUITY:CON-R4",
+     "condition": ""
+    }
+   ],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Recovery time and unmet service compared with agreed targets; independent post-event review."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "safe-water-storage",
+     "mnt-fault-response",
+     {
+      "if": {
+       "then": "space-heating-cold-climate",
+       "condition": "the outage can fall in the cold season"
+      }
+     },
+     {
+      "if": {
+       "then": "elec-battery-storage",
+       "condition": "a critical load needs power through the outage (medical device, water pump, heating controls, sump pump)"
+      }
+     },
+     {
+      "if": {
+       "then": "san-toilet-containment",
+       "condition": "the household's toilet depends on power or piped water the outage can cut"
+      }
+     }
+    ]
+   },
+   "note": "Plus a documented safe stop or fallback.",
+   "label": "72 hours without the essential services",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "safe-water-storage",
+     "mnt-fault-response",
+     {
+      "if": {
+       "then": "space-heating-cold-climate",
+       "condition": "the outage can fall in the cold season"
+      }
+     },
+     {
+      "if": {
+       "then": "elec-battery-storage",
+       "condition": "a critical load needs power through the outage (medical device, water pump, heating controls, sump pump)"
+      }
+     },
+     {
+      "if": {
+       "then": "san-toilet-containment",
+       "condition": "the household's toilet depends on power or piped water the outage can cut"
+      }
+     }
+    ]
+   },
+   "note": "Each essential service on the criticality list has a fallback supply, inventory or warning route.",
+   "label": "tested fallbacks for each essential service",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "safe-water-storage",
+     "mnt-fault-response",
+     {
+      "if": {
+       "then": "space-heating-cold-climate",
+       "condition": "the outage can fall in the cold season"
+      }
+     },
+     {
+      "if": {
+       "then": "elec-battery-storage",
+       "condition": "a critical load needs power through the outage (medical device, water pump, heating controls, sump pump)"
+      }
+     },
+     {
+      "if": {
+       "then": "san-toilet-containment",
+       "condition": "the household's toilet depends on power or piped water the outage can cut"
+      }
+     }
+    ]
+   },
+   "note": "Differs from baseline in repeated exercises, recovery times and common-cause failures.",
+   "label": "resilience demonstrated",
+   "level": "improved"
+  }
+ ],
+ "sets": {
+  "essential-services": {
+   "note": "Left the set 2026-12-22 with the capabilities archived by the capability and technology review: communications and warnings.",
+   "basis": "Services the map's other needs provide; the household's own list of essential services (assumption) selects those that apply.",
+   "members": [
+    "heating and shelter",
+    "drinking water",
+    "power for critical loads",
+    "food",
+    "sanitation"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "key": "CON04",
+   "capability": "safe-water-storage",
+   "name": "Safe water storage",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Stored drinking water for the outage period.",
+   "covers": {
+    "essential-services": [
+     "drinking water"
+    ]
+   }
+  },
+  {
+   "key": "CON07",
+   "capability": "mnt-fault-response",
+   "name": "Maintain and repair equipment, machinery and vehicles",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Services restored by competent repair with safe isolation, tested before use. Takes in con-essential-inventories, merged here 2026-12-22 (capability and technology review).",
+   "covers": {
+    "essential-services": [
+     "food",
+     "drinking water"
+    ]
+   }
+  },
+  {
+   "key": "CON10",
+   "capability": "space-heating-cold-climate",
+   "name": "Heat living spaces through cold winters",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "A heat source that works without grid power, or a warm refuge.",
+   "covers": {
+    "essential-services": [
+     "heating and shelter"
+    ]
+   }
+  },
+  {
+   "key": "CON11",
+   "capability": "elec-battery-storage",
+   "name": "Store electricity and supply loads from storage",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Backup supply for the critical loads.",
+   "covers": {
+    "essential-services": [
+     "power for critical loads"
+    ]
+   }
+  },
+  {
+   "key": "CON12",
+   "capability": "san-toilet-containment",
+   "name": "Toilet and excreta containment",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "A toilet that works without power or piped water through the outage (a dry or bagged toilet), its waste stored safely until normal service returns.",
+   "covers": {
+    "essential-services": [
+     "sanitation"
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "from": "CON11",
+   "to": "elec-local-generation",
+   "external": true,
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "battery and inverter route",
+   "phase": "",
+   "note": "CM-ELECTRIC E04 -> E03"
+  },
+  {
+   "from": "CON11",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "supply",
+   "condition": "battery and inverter route",
+   "phase": "",
+   "note": "CM-ELECTRIC E04 -> E02 (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "CON11",
+   "to": "CON04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON04 -> safe-water-storage (moved 2026-12-18 from con-fallback-supply -> safe-water-storage, closeout phase 7)"
+  },
+  {
+   "from": "CON07",
+   "to": "ctrl-condition-monitoring",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA13 (moved 2026-12-18 from water-operation-maintenance -> water-system-monitoring, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "CON07",
+   "to": "food-post-harvest-handling",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-CONTINUITY CON05 -> store-packaging-traceability (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "CON07",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "mechanical repairs",
+   "phase": "",
+   "note": "bearing, belt, chain and gearbox replacement"
+  },
+  {
+   "from": "CON07",
+   "to": "mnt-defect-inspection",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or a fault report"
+  },
+  {
+   "from": "CON07",
+   "to": "water-quality-testing",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WATER WA12 -> WA06 (moved 2026-12-18 from water-operation-maintenance -> water-quality-testing, closeout phase 7) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "CON07",
+   "to": "ws-digital-fabrication",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "printed, moulded or machined spares and jigs (change 4)"
+  },
+  {
+   "from": "CON07",
+   "to": "ws-electronics-repair",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "failed controllers, chargers and drives (change 4)"
+  },
+  {
+   "from": "CON07",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W02"
+  },
+  {
+   "from": "CON07",
+   "to": "ws-work-holding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical repairs in the workshop",
+   "phase": "",
+   "note": "CM-WORKSHOP W10 -> W03 (moved 2026-12-18 from mnt-fault-response -> ws-workshop-handling-storage, closeout phase 7)"
+  },
+  {
+   "from": "CON10",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "electric heating or heat pump",
+   "phase": "",
+   "note": "CM-THERMAL H05 -> elec-site-distribution"
+  },
+  {
+   "from": "CON10",
+   "to": "heat-distribution",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "CON10",
+   "to": "shel-building-energy-design",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H05 -> H01"
+  },
+  {
+   "from": "CON10",
+   "to": "shel-insulation-airtightness",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  }
+ ],
+ "external": [
+  {
+   "capability": "elec-local-generation",
+   "name": "Generate electricity on site",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E03",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA13",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    },
+    {
+     "key": "CM-PRESERVE",
+     "node": "P10",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    },
+    {
+     "key": "CM-THERMAL",
+     "node": "H08",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "food-post-harvest-handling",
+   "name": "Clean, sort, condition and pack harvested crops",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-PRESERVE",
+     "node": "P02",
+     "need": "safe-food-storage",
+     "href": "capabilities-safe-food-storage.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "mnt-defect-inspection",
+   "name": "Inspect and identify defects",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MAINTENANCE",
+     "node": "MNT04",
+     "need": "asset-maintenance",
+     "href": "capabilities-asset-maintenance.html"
+    },
+    {
+     "key": "CM-INFRA",
+     "node": "INF09",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "water-quality-testing",
+   "name": "Water-quality testing",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WATER",
+     "node": "WA06",
+     "need": "safe-drinking-water",
+     "href": "capabilities-safe-drinking-water.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-digital-fabrication",
+   "name": "Make and recycle small plastic parts, jigs and spares",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W13",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    },
+    {
+     "key": "CM-MATERIALS",
+     "node": "MAT11",
+     "need": "useful-materials-recovered",
+     "href": "capabilities-useful-materials-recovered.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-electronics-repair",
+   "name": "Make and repair electronic assemblies",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W14",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measure dimensions and physical quantities against specifications",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W03",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "heat-distribution",
+   "name": "Transfer, store and distribute heat",
+   "published": true,
+   "maps": []
+  },
+  {
+   "capability": "shel-building-energy-design",
+   "name": "Assess building condition and heat and moisture loads",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H01",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-insulation-airtightness",
+   "name": "Limit heat loss and overheating through the building envelope",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H03",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "comms-site-network",
+   "name": "Connect devices across a site",
+   "node": "CON11",
+   "published": true,
+   "maps": [
+    "CM-COMMS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "LibreRouter runs on battery, solar or mains."
+  },
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "node": "CON10",
+   "published": true,
+   "maps": [
+    "CM-WATER",
+    "CM-PRESERVE",
+    "CM-THERMAL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H05 (moved 2026-12-18 from shel-indoor-climate-control -> space-heating-cold-climate, closeout phase 7)"
+  },
+  {
+   "capability": "heat-distribution",
+   "name": "Transfer, store and distribute heat",
+   "node": "CON10",
+   "published": true,
+   "maps": [],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H06 -> H05 (moved 2026-12-18 from shel-heat-storage-distribution -> space-heating-cold-climate, closeout phase 7)"
+  },
+  {
+   "capability": "off-grid-cold-storage",
+   "name": "Keep food chilled and frozen",
+   "node": "CON11",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "requires",
+   "any_group": "power",
+   "condition": "powered refrigeration route",
+   "phase": "",
+   "note": "CM-PRESERVE P05 -> elec-battery-storage"
+  },
+  {
+   "capability": "san-emptying-conveyance",
+   "name": "Hold, empty and convey excreta and waste streams",
+   "node": "CON12",
+   "published": true,
+   "maps": [
+    "CM-SANITATION"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "capability": "san-excreta-treatment",
+   "name": "Treat excreta and recover its nutrients safely",
+   "node": "CON12",
+   "published": true,
+   "maps": [
+    "CM-SANITATION"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": ""
+  },
+  {
+   "capability": "shel-domestic-hot-water",
+   "name": "Supply domestic hot water safely",
+   "node": "CON10",
+   "published": true,
+   "maps": [
+    "CM-THERMAL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "capability": "waste-solid-recovery",
+   "name": "Sort waste and recover serviceable items and materials",
+   "node": "CON07",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT04 -> ws-mechanical-maintenance (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "capability": "winter-protected-cultivation",
+   "name": "Protected cultivation and season extension",
+   "node": "CON10",
+   "published": true,
+   "maps": [
+    "CM-FOOD"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "In colder climates growers often add furnaces or boilers."
+  }
+ ]
+}

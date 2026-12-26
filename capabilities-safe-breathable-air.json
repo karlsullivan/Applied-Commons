@@ -1,0 +1,491 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-AIR",
+ "need": "safe-breathable-air",
+ "name": "Breathe clean air at home and at work",
+ "status": "candidate",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "No smoke from cooking or heating in living spaces; a carbon monoxide alarm wherever fuel is burned indoors; kitchens and bathrooms ventilated so damp and odours clear; the home's air hazards named.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every occupied room, through the heating season.",
+   "safety": "Combustion appliances, radon mitigation and respiratory protection are safety-critical: designs and installations follow the product's instructions and the applicable building and product rules, and gas or flue work is done by competent installers.",
+   "locator": "",
+   "outcome": "No smoke from cooking or heating in living spaces; carbon monoxide detected wherever fuel is burned indoors; damp and odours cleared from kitchens and bathrooms; the home's air hazards named.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "the air hazards of the occupied rooms identified",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "no visible smoke or smoke smell in living spaces during cooking and heating",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "a working carbon monoxide alarm in each room where fuel is burned",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "fuel is burned indoors"
+    },
+    {
+     "note": "",
+     "unit": "ug/m3",
+     "basis": "",
+     "state": "unknown",
+     "metric": "24-hour mean indoor PM2.5 in living spaces",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-AIR:AIR-R1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Walk-through record and monitor readings, kept by the household.",
+   "unknowns": [
+    {
+     "question": "Indoor particle and carbon monoxide targets for homes, and emission targets for household stoves",
+     "research": "map:CM-AIR:AIR-R1",
+     "significance": "sets the criteria"
+    }
+   ],
+   "acceptance": "Walk through the home, test the alarms and read a monitor over 24 hours of ordinary cooking and heating.",
+   "conditions": "Windows shut in the heating season; normal cooking and heating.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Walk-through record; alarm test; a 24-hour particle reading in the main living space during cooking and heating."
+  },
+  "baseline": {
+   "condition": "Radon measured in living spaces and kept below the reference level; fine particles and carbon dioxide in living spaces within the targets; smoke events and work dust controlled at source, by filtration or by respiratory protection.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every occupied room and indoor workspace, all year.",
+   "safety": "Combustion appliances, radon mitigation and respiratory protection are safety-critical: designs and installations follow the product's instructions and the applicable building and product rules, and gas or flue work is done by competent installers.",
+   "locator": "",
+   "outcome": "Radon in living spaces below the reference level; fine particles and carbon dioxide within the targets; smoke events and work dust controlled.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's baseline threshold",
+     "state": "assumed",
+     "metric": "living spaces with a long-term radon measurement",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "Bq/m3",
+     "basis": "",
+     "state": "unknown",
+     "metric": "annual mean indoor radon in living spaces",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-AIR:AIR-R2",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "ug/m3",
+     "basis": "",
+     "state": "unknown",
+     "metric": "24-hour mean indoor PM2.5 in living spaces",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-AIR:AIR-R1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "ppm",
+     "basis": "",
+     "state": "unknown",
+     "metric": "carbon dioxide in occupied bedrooms overnight",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-AIR:AIR-R1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Radon test report and monitor logs.",
+   "unknowns": [
+    {
+     "question": "Radon reference level and measurement protocol",
+     "research": "map:CM-AIR:AIR-R2",
+     "significance": "sets the radon criterion"
+    },
+    {
+     "question": "Indoor particle and ventilation targets",
+     "research": "map:CM-AIR:AIR-R1",
+     "significance": "sets the particle and carbon dioxide criteria"
+    }
+   ],
+   "acceptance": "Read the radon report and a heating-season week of monitor logs against the targets.",
+   "conditions": "A full heating season, and any smoke event.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Long-term radon test results; a week of particle and carbon dioxide readings in the heating season."
+  },
+  "improved": {
+   "condition": "Indoor fine particles near the long-term health guideline all year, with ventilation and controls matched to the sources in the home.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every occupied room, all year.",
+   "safety": "Combustion appliances, radon mitigation and respiratory protection are safety-critical: designs and installations follow the product's instructions and the applicable building and product rules, and gas or flue work is done by competent installers.",
+   "locator": "",
+   "outcome": "Indoor fine particles near the long-term health guideline all year.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's acceptance at this level, as an outcome (maintainer review 2026-12-14)",
+     "state": "assumed",
+     "metric": "sources of fine particles controlled at source, by ventilation or by filtration",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "ug/m3",
+     "basis": "",
+     "state": "unknown",
+     "metric": "annual mean indoor PM2.5 in living spaces",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-AIR:AIR-R1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Annual monitor summary.",
+   "unknowns": [
+    {
+     "question": "Long-term indoor particle target",
+     "research": "map:CM-AIR:AIR-R1",
+     "significance": "sets the improved criterion"
+    }
+   ],
+   "acceptance": "Review a year of monitor data against the target.",
+   "conditions": "All seasons, including smoke events.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "A year of monitor data from the living spaces."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "clean-cooking",
+     "shel-ventilation-moisture"
+    ]
+   },
+   "note": "",
+   "label": "smoke-free living spaces, carbon monoxide detected, damp cleared",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "clean-cooking",
+     "shel-ventilation-moisture",
+     {
+      "if": {
+       "then": "ws-safe-workspace",
+       "condition": "dusty, smoky or fume-producing work is done"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "radon low; particles and ventilation within targets",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "clean-cooking",
+     "shel-ventilation-moisture",
+     {
+      "if": {
+       "then": "ws-safe-workspace",
+       "condition": "dusty, smoky or fume-producing work is done"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "near-guideline particles all year, monitored",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "AIR02",
+   "capability": "clean-cooking",
+   "name": "Cook and bake food cleanly and efficiently",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "AIR03",
+   "capability": "shel-ventilation-moisture",
+   "name": "Ventilation, air cleaning and moisture control",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Shared with CM-THERMAL H04. Takes in safety-radon, merged here 2026-12-22 (capability and technology review). Takes in shel-indoor-air-cleaning, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  },
+  {
+   "key": "AIR07",
+   "capability": "ws-safe-workspace",
+   "name": "Maintain safe workshop conditions",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "Takes in air-respiratory-protection, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "AIR02",
+   "to": "mat-organic-processing",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "biogas is used for cooking",
+   "phase": "",
+   "note": "external capability review 2026-12-20: energy from organic residues"
+  },
+  {
+   "from": "AIR03",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered ventilation",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> elec-site-distribution"
+  },
+  {
+   "from": "AIR03",
+   "to": "shel-building-energy-design",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> H01"
+  },
+  {
+   "from": "AIR03",
+   "to": "shel-frost-safe-foundation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Radon protection is designed into the foundation and slab of a new building. (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "AIR07",
+   "to": "shel-structure-envelope",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "workshop in a building; existing suitable premises may satisfy",
+   "phase": "",
+   "note": "CM-INFRA ws-safe-workspace -> INF06"
+  }
+ ],
+ "external": [
+  {
+   "capability": "mat-organic-processing",
+   "name": "Convert organic residues into useful products",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SANITATION",
+     "node": "S14",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-building-energy-design",
+   "name": "Assess building condition and heat and moisture loads",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H01",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-frost-safe-foundation",
+   "name": "Support structures safely under local ground conditions",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF05",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-structure-envelope",
+   "name": "Weatherproof structure and wall systems",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF06",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "ctrl-condition-monitoring",
+   "name": "Monitor conditions and raise alarms",
+   "node": "AIR03",
+   "published": true,
+   "maps": [
+    "CM-WATER",
+    "CM-PRESERVE",
+    "CM-THERMAL"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-THERMAL H08 -> H04 (moved 2026-12-18 from shel-indoor-climate-control -> shel-ventilation-moisture, closeout phase 7)"
+  },
+  {
+   "capability": "shel-insulation-airtightness",
+   "name": "Limit heat loss and overheating through the building envelope",
+   "node": "AIR03",
+   "published": true,
+   "maps": [
+    "CM-THERMAL"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the envelope is made airtight",
+   "phase": "",
+   "note": "An airtight envelope needs mechanical ventilation; sealing without it raises damp and radon (reversed from the edge recorded the other way round, 2026-12-14)."
+  },
+  {
+   "capability": "ws-tool-sharpening",
+   "name": "Maintain cutting tools",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W04 -> W01"
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W03 -> W01 (moved 2026-12-18 from ws-workshop-handling-storage -> ws-safe-workspace, closeout phase 7)"
+  }
+ ]
+}

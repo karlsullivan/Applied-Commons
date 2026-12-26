@@ -1,0 +1,757 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-TIMBER",
+ "need": "local-timber-conversion",
+ "name": "Convert local timber into useful products",
+ "status": "approved",
+ "family": "first-wave",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "Access to identified, suitable timber stock for simple non-structural products, with safe handling and storage.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The non-structural products the households need.",
+   "safety": "Felling, extraction and sawmilling are hazardous qualified work; no strength grade is assigned by AI; structural use only with recognised grading and approvals.",
+   "locator": "",
+   "outcome": "Identified, suitable timber stock for simple non-structural products, handled and stored safely.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "m³",
+     "basis": "",
+     "state": "unknown",
+     "metric": "usable stock available",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-TIMBER:TI-R2",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's minimum threshold",
+     "state": "assumed",
+     "metric": "source, species and condition of the stock known",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "moisture content for indoor use",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Stock record and inspection of the item.",
+   "unknowns": [
+    {
+     "question": "Moisture targets per use",
+     "research": "map:CM-TIMBER:QA1",
+     "significance": "completes the criteria"
+    }
+   ],
+   "acceptance": "Verify source, condition, dimensions and suitability; build and inspect a simple item.",
+   "conditions": "Bought or available dry stock.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Source, condition, dimensions and suitability verified; a simple item built and inspected."
+  },
+  "baseline": {
+   "condition": "Selected logs or bought rough timber converted, dried and graded for defined non-structural uses with measured yield and moisture.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "The defined non-structural uses.",
+   "safety": "Felling, extraction and sawmilling are hazardous qualified work; no strength grade is assigned by AI; structural use only with recognised grading and approvals.",
+   "locator": "",
+   "outcome": "Selected logs or bought rough timber converted, dried and graded for defined non-structural uses, with measured yield and moisture.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "m³",
+     "basis": "",
+     "state": "unknown",
+     "metric": "accepted stock per batch",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "conversion yield, log to accepted stock",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "moisture content at use",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "rejects and defects",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    }
+   ],
+   "evidence": "Batch records with moisture readings.",
+   "unknowns": [
+    {
+     "question": "Yield and moisture targets",
+     "research": "map:CM-TIMBER:QA1",
+     "significance": "sets the criteria"
+    },
+    {
+     "question": "Milling route: own, mobile or regional",
+     "research": "map:CM-TIMBER:TI-R3",
+     "significance": "decides the condition on T04"
+    }
+   ],
+   "acceptance": "Track log or rough stock to accepted product: moisture measurements, defects and cost.",
+   "conditions": "Own logs, bought logs or rough stock; drying through the seasons.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Log or rough stock tracked to accepted product: moisture measurements, defects and cost."
+  },
+  "improved": {
+   "condition": "A repeatable timber-to-product route with lower waste or external dependency and validated quality; structural use only with recognised grading and approvals.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Repeat products from local timber.",
+   "safety": "Felling, extraction and sawmilling are hazardous qualified work; no strength grade is assigned by AI; structural use only with recognised grading and approvals.",
+   "locator": "",
+   "outcome": "A repeatable timber-to-product route with lower waste or external dependency and validated quality.",
+   "sources": [],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "m³",
+     "basis": "",
+     "state": "unknown",
+     "metric": "accepted stock per year",
+     "source": null,
+     "target": null,
+     "compare": ">=",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "%",
+     "basis": "",
+     "state": "unknown",
+     "metric": "waste relative to baseline",
+     "source": null,
+     "target": null,
+     "compare": "<",
+     "locator": "",
+     "research": "map:CM-TIMBER:QA1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the need's improved threshold",
+     "state": "assumed",
+     "metric": "quality checked against the product's use, independently where it is structural or sold",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Batch records and independent check reports.",
+   "unknowns": [
+    {
+     "question": "Structural grading route",
+     "research": "map:CM-TIMBER:TI-R5",
+     "significance": "decides structural use"
+    }
+   ],
+   "acceptance": "Multiple batches across seasons, independent quality checks, measured yield, cost and accepted service.",
+   "conditions": "Multiple batches across seasons.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Multiple batches across seasons, independent quality checks, measured yield, cost and accepted service."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria defined"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "timber-supply",
+     "timber-grading",
+     "mat-collection-storage"
+    ]
+   },
+   "note": "",
+   "label": "bought dry timber route",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "timber-supply",
+     {
+      "if": {
+       "then": "timber-harvest-extraction",
+       "condition": "own logs are harvested"
+      }
+     },
+     {
+      "if": {
+       "then": "timber-sawmilling",
+       "condition": "logs are sawn locally rather than bought as rough stock"
+      }
+     },
+     {
+      "if": {
+       "then": "timber-drying",
+       "condition": "own or rough stock is dried locally"
+      }
+     },
+     "timber-grading",
+     "ws-woodworking",
+     "mat-collection-storage",
+     "timber-residue-use"
+    ]
+   },
+   "note": "Outsourcing milling or drying is valid; the conditions name when each applies.",
+   "label": "own logs or rough stock",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "timber-supply",
+     {
+      "if": {
+       "then": "timber-harvest-extraction",
+       "condition": "own logs are harvested"
+      }
+     },
+     {
+      "if": {
+       "then": "timber-sawmilling",
+       "condition": "logs are sawn locally rather than bought as rough stock"
+      }
+     },
+     {
+      "if": {
+       "then": "timber-drying",
+       "condition": "own or rough stock is dried locally"
+      }
+     },
+     "timber-grading",
+     "ws-woodworking",
+     "mat-collection-storage",
+     "timber-residue-use"
+    ]
+   },
+   "note": "",
+   "label": "repeatable, lower waste",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "T01",
+   "capability": "timber-supply",
+   "name": "Assess woodland and set a sustainable cut",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "T02",
+   "capability": "timber-harvest-extraction",
+   "name": "Safely harvest and extract logs",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "T04",
+   "capability": "timber-sawmilling",
+   "name": "Convert logs to rough stock",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "T05",
+   "capability": "timber-drying",
+   "name": "Dry and condition timber stock",
+   "status": "approved",
+   "published": true,
+   "optional": true,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "T06",
+   "capability": "timber-grading",
+   "name": "Identify, grade and allocate timber",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "T07",
+   "capability": "ws-woodworking",
+   "name": "Cut and shape timber parts",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "Cross-map: CM-WORKSHOP W05.",
+   "covers": {}
+  },
+  {
+   "key": "T08",
+   "capability": "mat-collection-storage",
+   "name": "Store materials and stock safely",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "T09",
+   "capability": "timber-residue-use",
+   "name": "Recover timber residues",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "T08",
+   "to": "waste-solid-recovery",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT03 -> MAT02"
+  },
+  {
+   "from": "T05",
+   "to": "T04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or bought rough stock"
+  },
+  {
+   "from": "T06",
+   "to": "T05",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "own or rough stock dried locally",
+   "phase": "",
+   "note": "CM-TIMBER T06 -> T05"
+  },
+  {
+   "from": "T02",
+   "to": "infra-site-access-routes",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "hauling and loading logs (change 9) (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "T02",
+   "to": "T01",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "own logs",
+   "phase": "",
+   "note": "CM-TIMBER T02 -> T01"
+  },
+  {
+   "from": "T09",
+   "to": "mat-organic-processing",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "closeout phase 7 (2026-12-18)"
+  },
+  {
+   "from": "T09",
+   "to": "T04",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-TIMBER T09 -> T04"
+  },
+  {
+   "from": "T09",
+   "to": "T07",
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-TIMBER T09 -> T07"
+  },
+  {
+   "from": "T04",
+   "to": "mech-machine-power",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "where the mill is driven electrically",
+   "phase": "",
+   "note": "high starting load; dust-protected enclosure"
+  },
+  {
+   "from": "T04",
+   "to": "mech-power-transmission",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "blade or band drive, guarded"
+  },
+  {
+   "from": "T04",
+   "to": "T06",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-TIMBER T04 -> T03 (moved 2026-12-18 from timber-sawmilling -> timber-identification-sorting, closeout phase 7)"
+  },
+  {
+   "from": "T04",
+   "to": "T02",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "logs harvested on site",
+   "phase": "",
+   "note": "CM-TIMBER T04 -> T02"
+  },
+  {
+   "from": "T04",
+   "to": "ws-tool-sharpening",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "saw teeth"
+  },
+  {
+   "from": "T07",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered tools",
+   "phase": "",
+   "note": "power is conditional"
+  },
+  {
+   "from": "T07",
+   "to": "T06",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "products made from own or local timber stock",
+   "phase": "",
+   "note": "CM-TIMBER T07 -> T06"
+  },
+  {
+   "from": "T07",
+   "to": "ws-metrology",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W05 -> W02"
+  },
+  {
+   "from": "T07",
+   "to": "ws-tool-sharpening",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or bought replacement blades"
+  },
+  {
+   "from": "T07",
+   "to": "ws-work-holding",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W05 -> W03 (moved 2026-12-18 from ws-woodworking -> ws-workshop-handling-storage, closeout phase 7)"
+  }
+ ],
+ "external": [
+  {
+   "capability": "waste-solid-recovery",
+   "name": "Sort waste and recover serviceable items and materials",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-CLOTHING",
+     "node": "CLO09",
+     "need": "durable-clothing",
+     "href": "capabilities-durable-clothing.html"
+    },
+    {
+     "key": "CM-MATERIALS",
+     "node": "MAT02",
+     "need": "useful-materials-recovered",
+     "href": "capabilities-useful-materials-recovered.html"
+    }
+   ]
+  },
+  {
+   "capability": "infra-site-access-routes",
+   "name": "Provide site access, paths and earthworks",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-MOBILITY",
+     "node": "MOB02",
+     "need": "farm-transport-and-traction",
+     "href": "capabilities-farm-transport-and-traction.html"
+    },
+    {
+     "key": "CM-INFRA",
+     "node": "INF03",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "mat-organic-processing",
+   "name": "Convert organic residues into useful products",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SANITATION",
+     "node": "S14",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-machine-power",
+   "name": "Provide mechanical, hydraulic and pneumatic drive power",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W16",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "mech-power-transmission",
+   "name": "Transmit mechanical power and motion",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W17",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-tool-sharpening",
+   "name": "Maintain cutting tools",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W04",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-metrology",
+   "name": "Measure dimensions and physical quantities against specifications",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W02",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-WORKSHOP",
+     "node": "W03",
+     "need": "local-make-and-repair",
+     "href": "capabilities-local-make-and-repair.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mat-stock-preparation",
+   "name": "Prepare raw and recovered materials as stock",
+   "node": "T07",
+   "published": true,
+   "maps": [
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT05 -> ws-woodworking"
+  },
+  {
+   "capability": "ws-casting",
+   "name": "Cast metal parts",
+   "node": "T07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Castings from wooden patterns. (moved 2026-12-18 from ws-casting-forging -> ws-woodworking, closeout phase 7)"
+  },
+  {
+   "capability": "ws-hand-tools-fastening",
+   "name": "Assemble, fasten and finish parts",
+   "node": "T07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "or purchased prepared parts"
+  },
+  {
+   "capability": "ws-materials-quality",
+   "name": "Inspect and accept materials and parts",
+   "node": "T06",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP",
+    "CM-MATERIALS"
+   ],
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-MATERIALS MAT06 -> timber-grading (moved 2026-12-18 from mat-fitness-verification -> timber-grading, closeout phase 7)"
+  }
+ ]
+}

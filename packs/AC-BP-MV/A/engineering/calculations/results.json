@@ -1,0 +1,32 @@
+{
+ "pack": "AC-BP-MV",
+ "revision": "A",
+ "parameters_sha256_12": "b5ef0149f9f9",
+ "screw_length_mm": 249,
+ "clamp_force_band_N": [2500, 7500],
+ "clamp_force_limit_torque_Nm": 13.5,
+ "bearing_plate_od_c24_mm": 48.0,
+ "bearing_plate_od_beech_mm": 36.9,
+ "holding_test_mass_kg": 45.9,
+ "checks": [
+  {"id": "CLAMP-F", "what": "Clamp force per screw at design torque 9 N m", "value": 2250, "limit": 6000, "unit": "N", "pass": true},
+  {"id": "SCREW-T", "what": "Screw tensile stress at band top 30 N m vs 8.8 yield", "value": 23.9, "limit": 640, "unit": "N/mm2", "pass": true},
+  {"id": "WASHER-B", "what": "Washer bearing stress on C24 at 2250 N per screw", "value": 3.09, "limit": 1.54, "unit": "N/mm2", "pass": false},
+  {"id": "PLATE-C24", "what": "Bearing plate OD required on C24 at 2250 N", "value": 48, "limit": 60, "unit": "mm", "pass": true},
+  {"id": "PLATE-HW", "what": "Bearing plate OD required on beech at 2250 N", "value": 36.9, "limit": 37, "unit": "mm", "pass": true},
+  {"id": "HOLD-KG", "what": "Holding-test load: 450 N as a mass", "value": 45.9, "limit": 50, "unit": "kg", "pass": true},
+  {"id": "SLIP-2F", "what": "Slip resistance, two faces vs 450 N", "value": 2700, "limit": 450, "unit": "N", "pass": true},
+  {"id": "SLIP-1F", "what": "Slip resistance, single face vs 450 N", "value": 1350, "limit": 450, "unit": "N", "pass": true},
+  {"id": "COACH-WD", "what": "Coach-screw withdrawal resistance per screw", "value": 3375, "limit": 2250, "unit": "N", "pass": true},
+  {"id": "CLAMP-LIM", "what": "Handle torque at which coach withdrawal governs", "value": 13.5, "limit": 30, "unit": "N m", "pass": true},
+  {"id": "COACH-LAT", "what": "Coach-screw lateral resistance per screw", "value": 7153, "limit": 587, "unit": "N", "pass": true},
+  {"id": "COACH-END", "what": "Coach-screw end distance from carrier end", "value": 25, "limit": 15, "unit": "mm", "pass": true},
+  {"id": "JAW-B", "what": "Carrier bending stress, narrow work at mid-span", "value": 7.2, "limit": 14.8, "unit": "N/mm2", "pass": true},
+  {"id": "JAW-D", "what": "Carrier deflection, narrow work (L/300)", "value": 0.094, "limit": 1.2, "unit": "mm", "pass": true},
+  {"id": "TIP-M", "what": "Tipping: overturning vs restoring at 250 mm overhang", "value": 102420, "limit": 147150, "unit": "N mm", "pass": true},
+  {"id": "SCREW-L", "what": "Screw length worked from model stack", "value": 249, "limit": 250, "unit": "mm", "pass": true}
+ ],
+ "all_pass": false,
+ "failed": ["WASHER-B"],
+ "notes": "WASHER-B fails by design (condition 5): the 37 mm ISO 7089 washer is undersized on C24 (fc,90,d 1.54 N/mm2, EN 338 C24 fc,90,k 2.5, EN 1995-1-1 6.1.5); bearing plate >= 48 mm OD required on C24, standard washer suffices on beech. Coach-screw withdrawal (EN 1995-1-1 8.7.2) governs handle torque at 13.5 N m: timber limits the clamp force. Holding test is 46 kg, not 10 kg (condition 3). Screw length 249 mm from model stack, not the basis's 530 (condition 2). fc,90,k for beech density-scaled from C24 (assumption, flagged gap). EN 338 cited under its own key [C1] (condition 8)."
+}

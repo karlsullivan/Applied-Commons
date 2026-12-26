@@ -1,0 +1,222 @@
+{
+  "pack_id": "AC-BP-MV",
+  "revision": "A",
+  "stage": "basis",
+  "title": "Moxon vise, twin-screw, clamped to a bench top",
+  "frame": {
+    "x": "across the jaw length",
+    "y": "up from the bench top surface",
+    "z": "out from the bench front edge",
+    "origin": "centre of the bench front edge, on the top surface",
+    "source": "design-basis.md, Size and variants (house convention: one stated frame)"
+  },
+  "parameters": {
+    "screw_centre_distance": {
+      "value": 360,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: 500 mm jaw length less 2 x 70 mm end margins; positions x = -180 and x = +180; check 70 > 1.5 x 20 = 30 mm (assumption A5)"
+    },
+    "jaw_length": {
+      "value": 500,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: 360 + 2 x 70 = 500; positions x = -250 to +250"
+    },
+    "jaw_height": {
+      "value": 150,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: y = 0 to 150, bench top to jaw top; duty and envelope decision (Requirements, Capacity row)"
+    },
+    "jaw_opening_max": {
+      "value": 100,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: front carrier travels 0 to 100 mm; requirement for boards 15 to 50 mm thick plus glue-up packing"
+    },
+    "jaw_thickness_carrier": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design-basis.md Structure: carriers 500 x 150 x 50 mm; S2 rear jaw >= 1-1/2 in = 38 mm minimum, 50 mm adopted for screw length and bearing"
+    },
+    "screw_diameter": {
+      "value": 20,
+      "unit": "mm",
+      "source": "M20 nominal diameter, ISO metric thread; design selection (Environment and materials: M20 class 8.8 rod, general hardware retail)"
+    },
+    "screw_thread": {
+      "value": "M20 coarse",
+      "unit": "-",
+      "source": "ISO metric coarse thread; design selection (house convention: metric stock, Requirements Available materials row)"
+    },
+    "screw_grade": {
+      "value": "8.8",
+      "unit": "-",
+      "source": "property class of purchased rod; design selection (Environment and materials); yield 640 N/mm2 used in the screw-stress check, Size and variants"
+    },
+    "screw_length": {
+      "value": 530,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants arithmetic: 60 + 100 + 50 + 50 + 25 = 285 mm used, 245 mm margin for thread run-out and nut position"
+    },
+    "screw_axis_height": {
+      "value": 75,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: y = +75 mm, mid-height of the 150 mm jaw; coordinate frame, origin at bench front edge"
+    },
+    "clear_width_between_screws": {
+      "value": 340,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants check: 360 - 20 = 340 > 300 mm widest board; assumption A3, checked by Acceptance criteria test 2"
+    },
+    "board_width_max": {
+      "value": 300,
+      "unit": "mm",
+      "source": "Requirements, Capacity and working envelope row; bounded by clear width 340 mm (check, Size and variants)"
+    },
+    "board_thickness_min": {
+      "value": 15,
+      "unit": "mm",
+      "source": "Requirements, Capacity row"
+    },
+    "board_thickness_max": {
+      "value": 50,
+      "unit": "mm",
+      "source": "Requirements, Capacity row"
+    },
+    "hand_torque_design": {
+      "value": 9,
+      "unit": "N m",
+      "source": "assumption A2: 60 N pull at 150 mm tommy bar or wrench; input to the clamp force derivation; checked by Acceptance criteria test 7"
+    },
+    "nut_factor_K": {
+      "value": 0.2,
+      "unit": "-",
+      "source": "assumption A1: textbook nut factor, lightly oiled steel-on-steel; not published by any source in S1-S8; checked by tests 4 and 7"
+    },
+    "clamp_force_per_screw": {
+      "value": 2250,
+      "unit": "N",
+      "source": "design-basis.md clamp force derivation: F = T / (K d) = 9 / (0.20 x 0.020) = 2250 N; bounded by the S7 hand-clamp band 370-1350 lbf (1.6-6.0 kN)"
+    },
+    "clamp_force_total_design": {
+      "value": 4500,
+      "unit": "N",
+      "source": "design-basis.md clamp force derivation: 2 x 2250 = 4500 N; used in the bearing and slip arithmetic; estimate until test 4 passes"
+    },
+    "front_carrier_hole_diameter": {
+      "value": 22,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants consistency check: clearance hole 22 > 20 mm rod; design decision, 1 mm clearance per side"
+    },
+    "front_jaw_skew_slot_width": {
+      "value": 24,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants check and Structure: skew slot 24 wide > 20 mm rod, allowing the front jaw to skew a few degrees; design decision"
+    },
+    "rear_carrier_anchor_hole_diameter": {
+      "value": 21,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants check: 21 > 20 mm rod for the anchored screw end in the rear carrier; design decision"
+    },
+    "end_distance_min": {
+      "value": 70,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants check: 70 > 1.5 x screw diameter = 30 mm; lower bound is a design rule (assumption A5), not a sourced value"
+    },
+    "washer_od": {
+      "value": 37,
+      "unit": "mm",
+      "source": "ISO 7089 M20 flat washer outside diameter; standard size; bearing area used in the bearing-stress check"
+    },
+    "washer_bearing_area": {
+      "value": 763,
+      "unit": "mm2",
+      "source": "design-basis.md bearing check arithmetic: pi/4 x (37^2 - 21^2) = 763 mm2"
+    },
+    "bearing_stress_design": {
+      "value": 5.9,
+      "unit": "N/mm2",
+      "source": "design-basis.md bearing check arithmetic: 4500 / 763 = 5.9 N/mm2 < 12 N/mm2 C24 compression perpendicular to grain (EN 338 characteristic, S1)"
+    },
+    "screw_tension_stress": {
+      "value": 7.2,
+      "unit": "N/mm2",
+      "source": "design-basis.md screw-stress check arithmetic: 2250 / (pi/4 x 20^2) = 7.2 N/mm2, against 8.8-class yield 640 N/mm2"
+    },
+    "overhang_limit": {
+      "value": 200,
+      "unit": "mm",
+      "source": "assumption A5; design-basis.md Size and variants: carrier depths 50 + 50 + 50 plus screw protrusion; checked by Acceptance criteria test 6"
+    },
+    "safety_factor_slip": {
+      "value": 1.5,
+      "unit": "-",
+      "source": "design-basis.md Duty row: largest working force 300 N x 1.5 = 450 N holding-test load; working assumption, checked by test 4"
+    },
+    "holding_test_load": {
+      "value": 10,
+      "unit": "kg",
+      "source": "design-basis.md Duty and test 4 arithmetic: 450 / 49 = 9.2 kg rounded up to the next standard weight; 10 kg = 490 N hanging load"
+    },
+    "friction_coefficient_assumed": {
+      "value": 0.3,
+      "unit": "-",
+      "source": "assumption A6: dry jaw face against dry softwood or hardwood work; working assumption, the slip test is the real check"
+    },
+    "slip_resistance_two_faces": {
+      "value": 2700,
+      "unit": "N",
+      "source": "design-basis.md test 4 arithmetic: 2 x 0.3 x 4500 = 2700 N against the 490 N test load, margin 5.5; conservative single-face figure 0.3 x 4500 = 1350 N, margin 2.75"
+    },
+    "parallelism_tolerance": {
+      "value": 0.5,
+      "unit": "mm",
+      "source": "Requirements, Accuracy and tolerances row; checked by Acceptance criteria tests 1 and 3; assumption A4 covers humidity movement"
+    },
+    "bench_fixing_screw": {
+      "value": "10 x 100 mm coach screw",
+      "unit": "-",
+      "source": "design-basis.md Bench fixing: two screws into the bench front edge or apron, 6 mm pilot in carrier, 7 mm in bench timber; safety-critical step, tests 5 and 6"
+    },
+    "bench_mass_min": {
+      "value": 50,
+      "unit": "kg",
+      "source": "Requirements, Intended application row: prerequisite bench mass; the bench itself is out of scope (companion pack AC-BP-WB)"
+    },
+    "glue_class": {
+      "value": "EN 204 D3",
+      "unit": "-",
+      "source": "S5 USDA Wood Handbook ch.10 (public domain): PVA class D3; glued joints carry no clamp load (Structure)"
+    },
+    "glue_pressure_note": {
+      "value": "pressure promotes wetting of the glue line; a starved joint is weak",
+      "unit": "-",
+      "source": "S5 USDA Wood Handbook ch.10, qualitative guidance adopted in the clamp force derivation"
+    },
+    "cost_target_hardware_timber": {
+      "value": 120,
+      "unit": "EUR",
+      "source": "Requirements, Cost constraints row: 2026 general-hardware retail estimates, all lines under assumption A7 (no supplier queried); build estimate 60-82 EUR"
+    }
+  },
+  "references_not_adopted": {
+    "s1_improved_moxon_24in_centres": {
+      "value": 610,
+      "unit": "mm",
+      "note": "S1 24 in screw centres: commercial reference value, not adopted; this pack uses 360 mm for the small-workshop envelope"
+    },
+    "s2_jaw_height_range": {
+      "value": "102-152 (4-6 in)",
+      "unit": "mm",
+      "note": "S2 jaw-height range: reference only; this pack adopts 150 mm"
+    },
+    "s2_rear_jaw_min_thickness": {
+      "value": 38,
+      "unit": "mm",
+      "note": "S2 rear jaw >= 1-1/2 in: reference minimum; this pack adopts 50 mm carriers"
+    },
+    "s7_hand_clamp_band": {
+      "value": "1.6-6.0 kN (370-1350 lbf)",
+      "unit": "N",
+      "note": "S7 published hand-clamp force band: bounds the derivation target; the derived 4500 N total sits inside it"
+    }
+  }
+}

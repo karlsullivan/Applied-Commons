@@ -1,0 +1,108 @@
+{
+  "id": "AC-BP-HS",
+  "revision": "A",
+  "stage": "basis",
+  "units": {"length": "mm", "force": "N", "mass": "kg"},
+  "frame": {
+    "side_elevation": {
+      "x_origin": "rear end of the seat, x increases toward the bridge",
+      "z_origin": "floor, z increases upward"
+    },
+    "cross_section": {
+      "y_origin": "bench centreline, y increases to the right"
+    },
+    "reference_seat_height": 420
+  },
+  "governing": {
+    "bench_length": 1200,
+    "seat_height_min": 360,
+    "seat_height_max": 495,
+    "reference_seat_height": 420,
+    "seat_width": 190,
+    "seat_board_thickness": 45,
+    "rail_section_thickness": 45,
+    "rail_section_depth": 95,
+    "rail_centreline_y": 102.5,
+    "thigh_passage_width": 250,
+    "bridge_height_above_seat": 190,
+    "bridge_top_above_floor": 610
+  },
+  "mechanism": {
+    "type": "two-lever clamp joined by one pinned link",
+    "jaw_pivot_P": {"x": 1150, "z": 760},
+    "treadle_pivot_Q": {"x": 560, "z": 190},
+    "head_arm_PH": 150,
+    "tail_arm_PT": 100,
+    "foot_arm_QF": 230,
+    "link_arm_QK": 120,
+    "link_length_L": 752.7,
+    "head_open_gap_above_bridge": 99,
+    "head_stroke_open_to_bottom": 69,
+    "mechanical_advantage_at_30mm": 1.79,
+    "linkage_efficiency": 0.7,
+    "design_foot_force_N": 400
+  },
+  "coordinate_table": {
+    "note": "side elevation, mm; reference seat 420, bridge top 610",
+    "leg_foot_rear": {"x": 60, "z": 0},
+    "leg_foot_front": {"x": 1140, "z": 0},
+    "seat_top_rear": {"x": 0, "z": 420},
+    "seat_top_front": {"x": 380, "z": 420},
+    "bridge_top": {"x": 1180, "z": 610},
+    "jaw_pivot_P": {"x": 1150, "z": 760},
+    "treadle_pivot_Q": {"x": 560, "z": 190},
+    "head_contact_open": {"x": 1291, "z": 709},
+    "foot_pad_open": {"x": 789, "z": 170},
+    "head_closed_on_60": {"x": 1270, "z": 670, "press_deg": 8.8},
+    "head_closed_on_30": {"x": 1240, "z": 640, "press_deg": 20.1},
+    "head_bottoms_at_5mm": {"x": 1231, "z": 615, "note": "clamp bottoms at 5 mm gap; work range 0-60 mm"},
+    "foot_pad_closed_on_30": {"x": 768, "z": 92}
+  },
+  "cross_section_y": {
+    "note": "y across the bench, mm; y=0 centreline, +y right",
+    "seat_y_min": -95,
+    "seat_y_max": 95,
+    "rail_left_y_min": -125,
+    "rail_left_y_max": -80,
+    "rail_right_y_min": 80,
+    "rail_right_y_max": 125,
+    "thigh_passage_y_min": -125,
+    "thigh_passage_y_max": 125,
+    "arm_left_centreline_y": -135,
+    "arm_right_centreline_y": 135,
+    "foot_left_y": -240,
+    "foot_right_y": 240
+  },
+  "clamp": {
+    "required_hold_N": 500,
+    "drawknife_pull_N": 250,
+    "friction_coefficient_mu": 0.5,
+    "clamp_force_at_design_foot_N": 500,
+    "hold_two_faces_N": 500,
+    "foot_force_for_500N_hold_N": 400,
+    "foot_force_limit_N": 450
+  },
+  "loads": {
+    "seated_user_mass_kg": 100,
+    "seated_load_factor": 2.0,
+    "seated_design_load_N": 2000
+  },
+  "fasteners": {
+    "pivot_bolt": "M12 steel class 8.8, supplier-declared capacity",
+    "structural_screws": "ISO 8.8, supplier-declared capacity"
+  },
+  "assumptions_to_check": [
+    "drawknife pull 250 N",
+    "friction coefficient mu = 0.5 (hardwood on wet hardwood)",
+    "linkage efficiency 0.7",
+    "seated user 100 kg, factor 2.0",
+    "C24 timber strengths as supplier-declared",
+    "cost <= EUR 150 (estimate, supplier-declared)"
+  ],
+  "limits": {
+    "workpiece_thickness_max": 60,
+    "seat_height_range": [360, 495],
+    "users": 1,
+    "environment": "covered, dry, frost-free workshop"
+  }
+}

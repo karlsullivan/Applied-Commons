@@ -1,0 +1,296 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-MV",
+  "revision": "A",
+  "title": "Moxon vise",
+  "parameters_sha256_12": "b5ef0149f9f9",
+  "graph": {
+    "design": "ac-bp-mv",
+    "capabilities": [
+      "ws-work-holding"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {
+    "checks_pass": false
+  },
+  "variant": {
+    "length": 1200,
+    "width": 185,
+    "height": 849
+  },
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "model check C10: Finding C3 overhang, hardware included: nothing projects more than the 200 mm limit past the bench front edge at maximum opening. FAILS on the basis's own dimensions (screw tip at 249 mm), exactly as finding C3 anticipates; stated, not loosened; see gaps"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2370): Clamping force: no measured clamp-force data exists in any source in S1-S8; \u00a74.2 gives a derivation (T=K\u00b7F\u00b7d) and \u00a77 test 4 gives a verification procedure, but the figure is an estimate until the builder performs the test. A K=0.20 nut factor is a textbook value, not sourced (A2).",
+      "basis (job 2370): Load/durability testing: no load-test or fatigue result is claimed anywhere in the pack because none was performed; \u00a77's tests are the acceptance procedure the builder must run and record, not results this pack asserts.",
+      "basis (job 2370): Overhang limit (200 mm, A4) and rod-spacing choice (18 in, A1) are geometric assumptions, not sourced figures; each names the check that would confirm it (\u00a77 test 6; build-and-measure).",
+      "basis (job 2370): Timber species selection and glue-line behaviour under clamp load are stated qualitatively from S5 and general practice; no species-specific glue-shear data was sourced, and none was needed for the stated duty \u2014 flagged so a future revision with machining duty can add it.",
+      "basis (job 2370): Cost figures (target < USD 150) are 2026 general-hardware retail estimates (A6); no supplier was queried, so they are planning figures, not quotes.",
+      "basis (job 2370): USDA Wood Handbook ch.10 PDF endpoint returned 403 to curl; its text was recovered via page extraction and pinned from that extraction rather than from the original PDF bytes \u2014 a completeness caveat on S5, not a content gap.",
+      "basis (job 2370): Wikipedia (S8) is used for background definitions only; no load-bearing figure relies on it alone, so its CC BY-SA status does not infect the pack's engineering values.",
+      "basis (job 2441): sources/sources.md: the sha256 evidence pins for S1-S8 were set in the literature-collection run (task t_4d632ae6) and are not carried into this build-pack workspace, so they are referenced here, not re-verified.",
+      "basis (job 2441): sources/sources.md (S5): the USDA Wood Handbook ch.10 PDF endpoint returned 403 to curl during collection; its text was recovered via page extraction and pinned from that extraction - a completeness gap carried from the collection run.",
+      "basis (job 2441): design-basis.md: no web_search tool in this session, so the S1-S8 primary documents were not re-fetched for this revision; all carried-forward values trace to the previous revision's pinned sources and the brief. Figures introduced in revision A are design decisions or assumptions A1-A7.",
+      "basis (job 2441): design/parameters.json: cost figures are 2026 general-hardware retail estimates (assumption A7); no supplier was queried.",
+      "basis (job 2441): design-basis.md: hand torque (A2), nut factor K (A1) and the friction coefficient (A6) are working assumptions pending acceptance tests 4 and 7; the derived clamp forces are estimates until those tests pass.",
+      "model (job 2453): Finding C1 - placement: the basis puts the jaws at y = 0 to 150 above the bench top (Size section) AND fixes the rear carrier's back face against the bench front edge with two horizontal coach screws (Structure, Bench fixing); both cannot be true. The model chooses the hangs-on-edge reading the physical fixing sections describe (carriers at y = -150 to 0, jaw top level with the top, screw axis 75 mm below the top). design-basis.md must restate the jaw and screw-axis datums for this placement, or choose the sits-on-top reading and restate the fixing (coach screws down into the top, not into the edge). Until then the model's C1 check encodes the chosen reading.",
+      "model (job 2453): Finding C2 - the parts: the basis names a rear carrier 50 thick in one place and 60 in another (the screw arithmetic's 'rear carrier 60'), and both a front carrier 50 thick and a separate 'front jaw' 50 thick, while the opening is measured between the carriers. Resolved per the Structure section: the carriers ARE the jaws; there are no separate jaw faces - the carrier faces are the working faces (sealed and planed in maintenance, not replaced as separate parts). design-basis.md must delete the 'rear carrier 60' and 'front jaw 50' mentions, and resolve the Cost and Manufacturing rows, which still price and glue 'two jaw faces' that this enumeration says do not exist (either delete them or dimension them as real parts).",
+      "model (job 2453): Finding C3 - screw length: the basis makes each screw 530 mm by adding an unexplained 245 mm margin to a 285 mm stack and joining two rods with a coupler. The model works the length from the stack: 50 + 100 + 50 + 3 + 16 + 30 = 249 mm (nearest stock cut 250 mm), in 'let' with the note; the anchor nuts are let into the rear carrier's back face and bear on the bench, adding no projection. design-basis.md must restate the screw length, drop the coupler scheme, and carry the washer (3 mm) and nut (16 mm) standard sizes it currently omits.",
+      "model (job 2453): Finding C3 - overhang limit: on the basis's own dimensions the timber alone reaches the 200 mm limit exactly (C9 passes at 200), and the handle hardware (washer, nut, screw tip) reaches 249 mm, so C10 fails. The finding asks which of the limit, the opening or the jaw thickness must change: the opening (100 mm) is fixed by the duty and the jaw thickness (50 mm) by the bearing and strength stack, so the LIMIT must change - either its scope is restated as timber-only (as the Requirements row words it: 'jaws ... protruding at most 200 mm', which passes at exactly 200) or its value is raised to at least 250 mm to cover the hardware at maximum opening. Test 6 (10 kg tipping at the limit) must be re-run at whichever limit is adopted.",
+      "model (job 2453): Standard sizes and reference dimensions not in the basis, carried in 'let' with notes: anchor, handle washer and handle nut standard sizes (ISO standards, basis silent on heights and thicknesses); coach-screw inset 25 mm from each jaw end and axis height (design decisions, safety-critical fixing step, to check at the build); bench top 40 mm thick and front rail 45 x 145 mm (reference parts of AC-BP-WB, confirm against that pack). design-basis.md and parameters.json should carry these when revised.",
+      "calculations (job 2605): beech/hardwood fc,90,k: EN 338 covers softwood classes only; no published European-hardwood fc,90,k page could be retrieved (wood-database hardness/strength pages do not list fc,90, and the search endpoints blocked repeated queries). calc.py scales the confirmed C24 value with the density ratio (2.5 x 710/350 = 5.1 N/mm2, beech density 710 kg/m3 from wood-database) and flags it as an assumption to check; the hardwood plate sizing (37 mm washer suffices) rests on it.",
+      "calculations (job 2605): EN 1995-1-1 clause bodies: the retrieved PDF renders the formulas as images, so clause numbers (6.1.5, 8.7.1, 8.7.2) and symbol lists are verified but the formula forms (f_ax,k = 0.52 rho^0.8 d^-0.5 l_ef^-0.1; f_h,k = 0.082(1-0.01d) rho) are taken from a worked-example source (Calctree), not the clause body. Re-check against the purchased standard before manufacture.",
+      "calculations (job 2605): k_mod = 0.8 assumes service class 1, short-to-medium-term load duration; the service class is not stated in design/parameters.json.",
+      "calculations (job 2605): holding-test mass: 450 N / 9.81 = 45.9 kg, stated as about 46 kg (condition 3); the basis's '49 N per kilogram' is wrong (10 kg = 98 N) and was not reused."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2370,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-22T14:55:43.097493+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 2441,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-23T05:33:54.439869+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 2453,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-23T14:40:26.478300+00:00",
+      "files": [
+        "design/model.json"
+      ]
+    },
+    {
+      "job": 2605,
+      "stage": "calculations",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-26T01:50:25.353073+00:00",
+      "files": [
+        "engineering/calculations/calc.py",
+        "engineering/calculations/results.json",
+        "engineering/calculations/results.md",
+        "engineering/risk-assessment.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": [
+      "design/cad/model.scad",
+      "design/cad/model.stl"
+    ],
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md",
+      "engineering/calculations/results.json"
+    ],
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/MV-001-general-arrangement.svg"
+    ],
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": "engineering/risk-assessment.md",
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "37cdaa915b9ca31d1e5fab94fc91b3b36004ae26f1d97fdd36c3cd955621d953",
+      "bytes": 4552
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "1de87f348520c7d9de453cc96e7cae8694dff10d396f832cef5ade51e61d4e41",
+      "bytes": 305
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "104aea1aad9af48d501cfb399b88caaf1f55f0c538cf55ed4ebba8b01207284f",
+      "bytes": 23560
+    },
+    {
+      "path": "design/cad/model.scad",
+      "sha256": "025befbbd5ae3825d96939664e9ade877dbef17c7b4702639ed4ba6ae9d688ba",
+      "bytes": 9737
+    },
+    {
+      "path": "design/cad/model.stl",
+      "sha256": "b74ead3293a10b04f126f933f51e7a72ad8c653e1ae29842e096510231b83dbf",
+      "bytes": 57341
+    },
+    {
+      "path": "design/drawings/MV-001-general-arrangement.svg",
+      "sha256": "880d2a95020f0bfae83cb2935e3c42281504e05532ff10796a6159a1f0f34127",
+      "bytes": 26801
+    },
+    {
+      "path": "design/model-report.md",
+      "sha256": "b8721f1a65bea8def3e0968076a80930657b19c3c71955f68d49507a704f31a4",
+      "bytes": 4847
+    },
+    {
+      "path": "design/model.json",
+      "sha256": "ed3e316b2c7d558109d335f93e5e917b94514cff1edebd4fe399ec628c73c190",
+      "bytes": 18308
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "b5ef0149f9f9e731e0fa685d5eb4c063948e38a44fbeb120832b746239fc082e",
+      "bytes": 9318
+    },
+    {
+      "path": "design/parts.csv",
+      "sha256": "e390845091c3c6b708a60442f2c5c0250046c267028ee35ecf4b3c2e08606de1",
+      "bytes": 952
+    },
+    {
+      "path": "engineering/calculations/calc.py",
+      "sha256": "3cc0b002f1a0520a07980ec486e3e7c912b00418b7d9bf10c3d999728dc1e1b0",
+      "bytes": 8767
+    },
+    {
+      "path": "engineering/calculations/results.json",
+      "sha256": "4f2004f64ca8f48112531b3d9fb3669d6388db2be34f264ebcdbc7456101ed06",
+      "bytes": 3071
+    },
+    {
+      "path": "engineering/calculations/results.md",
+      "sha256": "e00bf0a1dee8d588e268e309d8a0da47ee1bb69d5427b3a70967ffdc5cdd98af",
+      "bytes": 5345
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "e96ca8eef60fad721b20368f3ea40830dbe85cbfc2aaf6fa37fefae6a9505930",
+      "bytes": 6604
+    },
+    {
+      "path": "engineering/risk-assessment.md",
+      "sha256": "b0a0d2d8757e827238f8a228d251f8701da20064cad72684c15f8a17d475984d",
+      "bytes": 3263
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "d59433ff0cdc6f2b118bbee599d323889d4701d57a1b19100bbba7af2cc35527",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "fa105b83ce3f809dbe43ac4b7a771b7d38690d986a1114a7264431b6c4e88c68",
+      "bytes": 4342
+    },
+    {
+      "path": "tools/model.py",
+      "sha256": "b19866de22589033f04876c2ac1adcbcd069d329e002ba16543a3b38ed8690de",
+      "bytes": 34962
+    }
+  ]
+}
