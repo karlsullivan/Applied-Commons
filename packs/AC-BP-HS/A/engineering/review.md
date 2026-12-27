@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage (draft job 2440) was reviewed by AC's worker (pack review 18: revise); the basis stage is being redrafted on its findings (third rejection: the reference design and its assumptions are reassessed).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 2679) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
