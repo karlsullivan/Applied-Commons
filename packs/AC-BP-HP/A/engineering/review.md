@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the model stage (draft job 2607) is drafted; its review by AC's worker is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the model stage (draft job 2607) was reviewed by AC's worker (pack review 20: revise); the model stage is being redrafted on its findings.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -66,6 +66,47 @@ What holds: the installation is what is modelled; the steel parts carry their RW
 Raised by the model against the basis, and right: design/parameters.json holds ranges as text where the model needs numbers, and gives no default setting depth; the stand the basis selects (B2055) has no height in the record; there are no platform dimensions. Found in this review: stroke length (0.442 m) and stroke volume (0.442 litres) carry the same number in design/parameters.json, and one is probably a copying error.
 
 Not checked in this review: the sizes quoted from the specification, against the specification; how the published pump arranges the handle and the spout, beyond what is generally known of it. The redraft is asked to take that arrangement from the manual's figures and the specification's drawings.
+
+### Model stage, as returned by draft job 2607: pack review 20
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | ac-research worker (pack-review job 2681): a run of AC's worker that is not the drafting run, on the same model; queued by the pipeline |
+| Scope | the model stage's files, read against the stages drafted before it |
+| Date | 2026-12-27 |
+| Recommendation (approve, revise, reject) | revise |
+
+Revise. Before the calculations stage builds on the model: (1) correct stroke_length from 0.442 m to the 0.225 m maximum stroke in the pack's cited source, keeping stroke_volume 0.442 L consistent with a 50 mm bore; (2) redraw the cylinder as 50 mm with brass liner and the rising main as 63 mm PVC-U per design-basis.md and the cited source; (3) rebuild the handle as a lever on a fulcrum pin and place handle_end_top / handle_end_bottom at the real handle end; (4) connect the rising main to the pump-head flange (currently a 710 mm gap with no pump-head body part) and remove the casing-riser / stand-column and base-plate collisions; (5) place the cylinder at setting_depth and rewrite check C3 to test that relation; (6) move the spout outlet point to the physical outlet clear of the borehole and separate the spout from the fulcrum; (7) rewrite checks C2, C4, C7, C8 and C9 so each can actually fail and matches its stated description.
+
+1. (blocker), design/parameters.json stroke_length / stroke_volume (attributed to manual section 3, source [1]): stroke_length = 0.442 m contradicts the pack's own cited source (RWSN: Afridev maximum stroke 225 mm) and is internally inconsistent with stroke_volume = 0.442 L in the same file: a 50 mm bore at 225 mm stroke gives 0.442 L, but at 442 mm stroke it gives 0.868 L. Both fields carry the identical number 0.442, indicating 0.442 L was mis-transcribed as metres. Suggested: Set stroke_length to 0.225 m per the cited RWSN source (or re-derive from the manual with units stated explicitly) and keep stroke_volume = 0.442 L consistent with a 50 mm bore; state the units and source for each field.
+
+2. (blocker), design/model.json cylinder and rising-main parts: The model draws the cylinder at 115 mm diameter with no liner and the rising main at 50 mm. design-basis.md and the cited source specify a 50 mm PVC-U cylinder with brass liner and a 63 mm PVC-U rising main. As drawn the model does not realise the Afridev the basis specifies, and no drawn diameter reproduces stroke_volume 0.442 L (115 mm over a 0.442 m stroke is 4.59 L). Suggested: Redraw the cylinder as 50 mm with a brass liner and the rising main as 63 mm PVC-U to match design-basis.md and the cited source, or restate the basis if a different pump is genuinely intended.
+
+3. (blocker), design/model.json handle parts; named points handle_end_top / handle_end_bottom; check C7: The handle is drawn as a vertical stack on the borehole axis (fulcrum z716-825.5, pivot arm z716-916 inside the fulcrum, extension pipe z916-1531, T-bar at about z1547). An Afridev handle is a lever pivoting on a fulcrum pin, not a vertical stack. The named points handle_end_top = 2000 and handle_end_bottom = 1558 do not correspond to the drawn handle (top about 1547), and check C7 is tautological because handle_end_top is defined as handle_reach_max. Suggested: Model the handle as a lever on a fulcrum pin with realistic pivot geometry, and place handle_end_top / handle_end_bottom at the actual handle end; rewrite C7 to test lever travel against the rod stroke rather than restating a definition.
+
+4. (blocker), design/model.json casing riser, stand column and base plate, rising main, pump-head flange: The 200 mm casing riser (z -120..380) collides with the 177 mm stand column bore and pierces the stand base plate; riser_1 (top z = 0) overlaps the casing-riser band; and nothing connects the rising main top (z = 0) to the pump-head flange (z 710..716, bore 78) - a 710 mm gap - with no pump-head body part although the frame says the model includes it. The box-only checker cannot see cylinder-cylinder overlaps. Suggested: Route the rising main through the stand to the pump head, add the pump-head body, and remove the casing-riser / stand-column and base-plate collisions; extend the checker to detect solid-solid overlaps, not just bounding-box overlaps.
+
+5. (major), design/model.json setting_depth vs cylinder placement; check C3: setting_depth = 20000 but the cylinder is drawn at z -21000..-18000, so the cylinder top sits 2 m above the stated setting depth. Check C3 tests riser_reach + cylinder_length >= setting_depth (21000 >= 20000), which tests the cylinder bottom reach rather than the cylinder position against the setting depth, so it passes while the geometry contradicts the parameter. Suggested: Place the cylinder so its position matches setting_depth, and rewrite C3 to test the cylinder position (not the bottom reach) against setting_depth.
+
+6. (major), design/model.json spout outlet named point; check C6: The spout outlet named point is at (0, 0, 869.7) - the pipe centre over the borehole - while the spout spans y -290..+290, so the physical outlet is at y = +/-290. As drawn, water discharges over the open borehole, a contamination path; the spout bottom (821.3) also interpenetrates the fulcrum top (825.5). Check C6 tests height only. Suggested: Move the outlet point to the physical outlet, orient the spout away from the borehole, and separate the spout from the fulcrum; extend C6 to test the outlet position, not just its height.
+
+7. (major), tools/model.py checks C1-C9 (outcomes reported in design/model-report.md): Several deterministic checks cannot fail or prove nothing: C7 is tautological (handle_end_top is defined as handle_reach_max); C9's expression (platform_half - drain_width/2 - stand_base_diameter/2 >= 0) subtracts the drain width, not matching its stated stand-base-margin description; C1 (1800 >= 1500), C5 (20000 <= 30000) and C8 (20 > 0) compare placeholders against unsourced constants; C2 compares stand_seat with stand_height built from the same stack; C4 compares two typed literals; C3 tests the wrong relation. Suggested: Rewrite each check to test a real design requirement against a sourced bound, so that a wrong geometry fails it; remove or re-scope the checks that restate definitions.
+
+8. (minor), design/parameters.json manual section 3 (source [1]): The cited Afridev installation & maintenance manual is image-only in this pack, so the section 3 figure attributed to it (stroke 0.442 / 0.442 L) cannot be re-verified against the manual text; the basis has already retracted the bogus section 5.2 sentences and the rope citation. Suggested: Attach a text or OCR extract of the manual page carrying the stroke figure, or cite the RWSN specification page (source [2]) for the stroke value.
+
+9. (minor), design-basis.md duty / yield claim: The basis duty figure is not reconciled with the head-dependent discharge of the cited source: RWSN gives 1.4 / 1.1 / 0.9 / 0.7 cubic metres per hour at 10 / 15 / 20 / 30 m head at 75 W, while the design demand is 4.5-6.0 cubic metres per day (300 persons at 15-20 lpcd, source [2]). Meeting 6.0 cubic metres per day at 30 m head needs about 8.6 hours per day of pumping. Suggested: State the design lift/head in the basis and reconcile the duty figure against the head-dependent discharge table from the cited source.
+
+10. (minor), design/model.json casing_riser note vs placement: The casing_riser note says '500 mm above the platform' but the part is placed at z = platform_bottom (-120), so it stands only 380 mm above the platform top. Suggested: Correct the note or move the part so the stated height and the placement agree.
+
+11. (minor), design/parts.csv row P08: P08 material is given as 'PVC-U / steel borehole casing' - one part listed with two different materials, which the materials stage cannot resolve. Suggested: Split P08 into the PVC-U riser and the steel borehole casing as separate rows, or specify which material the part actually is.
+
+12. (minor), design/model.json platform fall and drain: The platform 'fall' is not drawn: the platform is a flat slab (platform_high_edge and platform_drain share the same x,y at two heights) and the drain is a groove in a flat slab with no gradient, so surface water has no defined path away from the pump. Suggested: Draw the platform fall and the drain gradient so the drainage intent is geometric, not just noted.
+
+13. (note), ATTRIBUTION.md stage labels: ATTRIBUTION.md and sources/sources.md still describe the pack as a 'basis-stage draft' although the model stage has landed. Suggested: Update the stage labels to reflect the model stage.
+
+14. (note), manifest.json status.blockers list: The manifest blockers list carries a duplicated materials/costs entry. Suggested: De-duplicate the manifest blockers entry.
+
+Not checked in this review: design/cad/model.scad and design/cad/model.stl - listed in the manifest but not shipped in this review input; the CAD geometry could not be independently re-built; drawings SVGs - not shipped in this review input; tools/model.py - the deterministic checker is not shipped; its checks could not be re-run, only the outcomes reported in design/model-report.md read; CHANGELOG.md, LICENSE.md and evidence/README.md - not shipped in this review input; Afridev installation & maintenance manual section 3 (source [1]) - image-only in the pack; the stroke figure attributed to it could not be re-verified against the manual text; ISO fastener designations and standards clauses (ISO 559 / E 235 / ST 320, WHO TN1) - these govern the not-yet-drafted materials and build stages; not verified in this review.
 
 ## Required before release
 
