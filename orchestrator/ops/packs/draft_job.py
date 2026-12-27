@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -72,6 +73,46 @@ BRIEF = {
     "operation": ("design", "design_knowledge", "project", "research", "safety_review", "earlier_build_sections"),
 }
 LIMIT = 150_000  # packs.MAX_DRAFT_INPUT_CHARS
+
+# Engineering evidence by relevance (maintainer 2026-12-27): a brief carries the
+# findings that bear on the design or its technology, or state a hazard or limit,
+# with those the stage uses first; the capability's findings that do neither stay
+# in the library, counted. Findings disputed, or found not supported or
+# contradicted by a verification, are left out of every block, counted.
+STAGE_TERMS = {  # the maintainer's stage table, 2026-12-27
+    "basis": "requirement requirements function functional duty load loads capacity condition conditions "
+             "operating climate temperature user users height constraint constraints limit limits standard "
+             "standards plan plans configuration configurations alternative alternatives comparable "
+             "performance published",
+    "model": "dimension dimensions length width height thickness diameter angle radius clearance spacing "
+             "tolerance tolerances interface interfaces fit",
+    "calculations": "strength stress load loads bending shear deflection modulus density factor capacity span "
+                    "mpa equation equations stiffness fatigue property properties limit limits",
+    "materials": "species grade timber steel specification specifications stock section quantity quantities "
+                 "availability available supplier moisture cost costs price",
+    "costs": "price prices cost costs euro budget supplier",
+    "build": "tool tools tooling jig joint joints assembly sequence process drill glue clamp screw screws bolt "
+             "bolts finish tolerance fit",
+    "operation": "test tests acceptance criteria failure failures maintenance inspect inspection wear adjust "
+                 "store clean",
+}
+HAZARD = re.compile(r"hazard|injur|fatal|death|burn|scald|shock|electrocut|fire|explos|toxic|poison|carcino|"
+                    r"crush|pinch|entangl|kickback|amputat|laceration|dust|fume|noise|hearing|eye protection|"
+                    r"collapse|overload|tip over|tipping|must not|never |unsafe|guard", re.I)
+WORD = re.compile(r"[a-z][a-z0-9-]{3,}")
+COMMON = frozenset("""
+about above after again against also among another because been before being below between both built
+cannot could does doing done down during each either else every from further have having here into itself
+just made make makes making many more most much must need needs only other over same should since some such
+than that their them then there these they this those through under until upon used uses using very were what
+when where whether which while will with within without would your year years
+also approx approximately around based common commonly typical typically general generally usually often well
+high higher low lower small large larger good best better full part parts type types kind form forms main
+work works working worked hand hands home household rural workshop scale level levels range ranges value values
+source sources data report reports study studies found finding findings research note notes page pages free
+design designs designed technology technologies capability system systems method methods process processes
+""".split())
+FAILED_VERIFICATION = ("not-supported", "contradicted")
 
 
 def maintainer_headers() -> dict:
@@ -149,6 +190,50 @@ def _trimmed(block, limit: int = KNOWLEDGE_CHARS):
     return out
 
 
+def _stem(word: str) -> str:
+    for suffix in ("ing", "ed", "es", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+            return word[:-len(suffix)]
+    return word
+
+
+def _words(text) -> set:
+    return {_stem(w) for w in WORD.findall(str(text or "").lower()) if w not in COMMON}
+
+
+def _selected(block, about: set, stage: str, strict: bool):
+    """A knowledge block's findings for this design and stage, those using more of
+    the stage's terms first. In a strict block (the capability's, which holds
+    findings about every use of it), those that share a word with the design or
+    its technology come first, and one that shares none and states no hazard or
+    limit is left out and counted."""
+    if not isinstance(block, dict) or not isinstance(block.get("findings"), list):
+        return block
+    terms = {_stem(t) for t in STAGE_TERMS[stage].split()}
+    kept, unrelated, failed = [], 0, 0
+    for n, f in enumerate(block["findings"]):
+        if not isinstance(f, dict):
+            continue
+        if f.get("status") == "disputed" or (f.get("verification") or {}).get("status") in FAILED_VERIFICATION:
+            failed += 1
+            continue
+        words = _words(f.get("finding"))
+        bears = bool(words & about)
+        if strict and not bears and not HAZARD.search(str(f.get("finding") or "")):
+            unrelated += 1
+            continue
+        kept.append((strict and not bears, -len(words & terms), n, f))
+    out = {**block, "findings": [f for *_, f in sorted(kept, key=lambda k: k[:3])]}
+    if unrelated:
+        out["findings_not_about_this_design"] = (
+            f"{unrelated} findings about the capability neither bear on this design nor state a hazard or "
+            "limit; they stay in the library")
+    if failed:
+        out["findings_disputed_or_unsupported"] = (
+            f"{failed} findings disputed, or found not supported or contradicted, are left out")
+    return out
+
+
 def brief(api: str, project: int | None, design: str, stage: str) -> dict:
     """What AC knows about the design. An Applied Commons design has no
     catalogue project: its brief is the graph's (technology, capability,
@@ -165,12 +250,15 @@ def brief(api: str, project: int | None, design: str, stage: str) -> dict:
     cap = d.get("primary_capability")
     cap_knowledge = get(api, f"/graph/capabilities/{cap}/knowledge") if cap else None
     p = record.get("project") or {}
+    about = (_words(" ".join(str((x or {}).get(k) or "") for x in (d, tech) for k in ("code", "name", "description")))
+             - _words(" ".join(str(((cap_knowledge or {}).get("subject") or {}).get(k) or "") for k in ("code", "name"))
+                      + " " + str(cap or "").replace("-", " ")))
     out = {
         "design": _record(d),
-        "design_knowledge": _trimmed((own or {}).get("own")),
+        "design_knowledge": _trimmed(_selected((own or {}).get("own"), about, stage, False)),
         "technology": _record(tech),
-        "technology_knowledge": _trimmed((knowledge or {}).get("own")),
-        "capability_knowledge": _trimmed((cap_knowledge or {}).get("own")),
+        "technology_knowledge": _trimmed(_selected((knowledge or {}).get("own"), about, stage, False)),
+        "capability_knowledge": _trimmed(_selected((cap_knowledge or {}).get("own"), about, stage, True)),
         "related_designs": [{k: x.get(k) for k in ("code", "name", "status", "licence_class", "description")}
                             for x in export["implementations"]
                             if x.get("kind") == "design" and x["code"] != design and tech

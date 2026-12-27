@@ -3107,11 +3107,14 @@ def _apply_verifications(cur, job: dict, entries, read: set, worker: str) -> dic
     """Record, finding by finding, what a verification job found (maintainer
     2026-12-27): only for findings it was shown. Supported and partly-supported
     need an address the job lists as read, a location and the quoted passage,
-    or the entry is refused. A contradicted finding is also disputed."""
+    or the entry is refused. A contradicted finding is also disputed. What rests
+    on a finding found not supported or contradicted is checked again
+    (_recheck_dependents)."""
     shown = _known_ids(job["input"]) | {
         int(v["id"]) for v in (job["input"] or {}).get("verify") or []
         if isinstance(v, dict) and str(v.get("id", "")).isdigit()}
-    counts: dict[str, int] = {}
+    counts: dict[str, Any] = {}
+    failed: dict[int, dict] = {}
     for e in entries if isinstance(entries, list) else []:
         if not isinstance(e, dict):
             continue
@@ -3142,7 +3145,122 @@ def _apply_verifications(cur, job: dict, entries, read: set, worker: str) -> dic
                     (Jsonb(record), status == "contradicted", fid))
         if cur.rowcount:
             counts[status] = counts.get(status, 0) + 1
+            if status in FAILED_VERIFICATION:
+                failed[fid] = record
+    if failed:
+        counts["rechecks"] = _recheck_dependents(cur, job, failed)
     return counts
+
+
+#: Verification outcomes that send what rests on a finding back for review
+#: (maintainer 2026-12-27).
+FAILED_VERIFICATION = ("not-supported", "contradicted")
+#: At most this many rechecked findings join one pack review's focus; the
+#: rest join the next review of the same revision.
+PACK_RECHECKS = 6
+_CITED_RANGE = re.compile(r"findings? (\d{1,7})\s*[–-]\s*(\d{1,7})")
+_CITED_ONE = re.compile(r"findings? (\d{1,7})\b(?!\s*[–-])")
+
+
+def _cited_findings(text) -> set[int]:
+    """Finding numbers a record's text cites ("findings 4325-4334", "finding 3553")."""
+    t = str(text or "")
+    out = {int(a) for a in _CITED_ONE.findall(t)}
+    for a, b in _CITED_RANGE.findall(t):
+        if 0 <= int(b) - int(a) <= 200:
+            out |= set(range(int(a), int(b) + 1))
+    return out
+
+
+def _failed_note(fid: int, finding: dict | None, v: dict) -> str:
+    text = ((finding or {}).get("finding") or "").strip()
+    note = f'Finding {fid} ("{text}") was found {v["status"]} by verification job {v["job_id"]}'
+    why = (v.get("limitations") or "").strip().rstrip(".")[:300]
+    against = "; ".join(" ".join(x for x in (c.get("source_url"), c.get("locator")) if x)
+                        for c in v.get("contradicting") or [])[:300]
+    return note + (f": {why}." if why else ".") + (f" Contradicting: {against}." if against else "")
+
+
+def _recheck_dependents(cur, job: dict, failed: dict) -> dict:
+    """What rests on findings a verification found not supported or
+    contradicted is checked again (maintainer 2026-12-27), once for each
+    verification job: each record they are about or that cites them by
+    number gets a focused graph-review of its current revision, and each pack
+    whose drafts were given them has them put to its next review
+    (_pack_rechecks). Nothing is changed here: the reviews decide, under the
+    rules that already apply to them."""
+    ids = sorted(failed)
+    cur.execute("SELECT id, left(finding, 200) AS finding, subject_capability_id, "
+                "subject_implementation_id FROM findings WHERE id = ANY(%s)", (ids,))
+    found = {f["id"]: f for f in cur.fetchall()}
+    records: dict[tuple, set] = {}
+    for f in found.values():
+        if f["subject_capability_id"]:
+            records.setdefault(("capability", f["subject_capability_id"]), set()).add(f["id"])
+        if f["subject_implementation_id"]:
+            records.setdefault(("implementation", f["subject_implementation_id"]), set()).add(f["id"])
+    for kind, table in (("capability", "capabilities"), ("implementation", "implementations")):
+        cur.execute(f"SELECT id, description FROM {table} WHERE status <> 'rejected' "
+                    "AND description ~ 'findings? [0-9]'")
+        for r in cur.fetchall():
+            cited = _cited_findings(r["description"]) & set(ids)
+            if cited:
+                records.setdefault((kind, r["id"]), set()).update(cited)
+    reviews: list[int] = []
+    by_finding: dict[int, list] = {}
+    for (kind, rid), fids in sorted(records.items()):
+        table = "capabilities" if kind == "capability" else "implementations"
+        cur.execute(f"SELECT * FROM {table} WHERE id = %s AND status <> 'rejected'", (rid,))
+        row = cur.fetchone()
+        if row is None:
+            continue
+        note = " ".join(_failed_note(fid, found.get(fid), failed[fid]) for fid in sorted(fids)) + (
+            " Check every statement of this record that rests on these findings: say which stand on "
+            "other evidence you can cite, and for any that do not, recommend revise and give the "
+            "corrected statement with its source.")
+        payload = {**graph.review_input(cur, kind, row),
+                   "maintainer_focus": {"focus": "finding recheck", "note": note, "pick": False,
+                                        "findings": sorted(fids)}}
+        made = _enqueue(cur, unit_key=f"{graph.REVIEW}:{kind}:{rid}:{row['revision']}:recheck-{job['id']}",
+                        job_type=graph.REVIEW, priority=graph.REVIEW_PRIORITY, payload=payload)
+        if made:
+            reviews.append(made["id"])
+            for fid in fids:
+                by_finding.setdefault(fid, []).append(made["id"])
+    cur.execute(
+        "SELECT f.id, array_agg(DISTINCT split_part(j.unit_key, ':', 3)) AS packs FROM findings f "
+        "JOIN jobs j ON j.job_type = %s AND j.unit_key LIKE 'build-pack:draft:%%' AND jsonb_path_exists("
+        "j.input->'brief', '$.*.findings[*].id ? (@ == $id || @ == $sid)', "
+        "jsonb_build_object('id', f.id, 'sid', f.id::text)) WHERE f.id = ANY(%s) GROUP BY f.id",
+        (research.BUILD_PACK, ids))
+    packs_by = {r["id"]: sorted(r["packs"]) for r in cur.fetchall()}
+    for fid in ids:
+        cur.execute("UPDATE findings SET verification = verification || %s WHERE id = %s",
+                    (Jsonb({"rechecks": by_finding.get(fid, []), "packs": packs_by.get(fid, [])}), fid))
+    return {"reviews": reviews, "packs": sorted(set().union(*packs_by.values()))}
+
+
+def _pack_rechecks(cur, item) -> tuple[list[str], list[int]]:
+    """Findings this pack's drafts were given that a verification found not
+    supported or contradicted, and that no review of this revision has been
+    asked about yet: focus points for its review (maintainer 2026-12-27)."""
+    room = max(0, min(PACK_RECHECKS, 20 - len(item.focus)))
+    if not room:
+        return [], []
+    cur.execute(
+        "SELECT id, left(finding, 160) AS finding, verification FROM findings "
+        "WHERE verification->'packs' ? %s AND verification->>'status' = ANY(%s) "
+        "AND id NOT IN (SELECT x::bigint FROM jobs, jsonb_array_elements_text(CASE WHEN "
+        "jsonb_typeof(input->'recheck_findings') = 'array' THEN input->'recheck_findings' "
+        "ELSE '[]'::jsonb END) x WHERE job_type = %s AND input->>'pack_id' = %s "
+        "AND input->>'revision' = %s) ORDER BY id LIMIT %s",
+        (item.pack_id, list(FAILED_VERIFICATION), packs.REVIEW, item.pack_id, item.revision, room))
+    rows = cur.fetchall()
+    lines = [(f'finding {r["id"]} ("{r["finding"]}"), which drafts of this pack were given, was found '
+              f'{r["verification"]["status"]} by verification job {r["verification"].get("job_id")}: '
+              "check every statement in these files that rests on it; one that stands only on it is "
+              "a major finding")[:400] for r in rows]
+    return lines, [r["id"] for r in rows]
 
 
 def _apply_question_status(cur, job: dict, triage) -> int:
@@ -4634,9 +4752,15 @@ def request_pack_review(item: packs.ReviewRequest):
                 earlier = cur.fetchone()
                 if earlier is None:
                     raise HTTPException(status_code=404, detail="no such review of this pack revision")
+            lines, rechecked = _pack_rechecks(cur, item)
+            if lines:
+                item.focus = [*item.focus, *lines]
+            payload = packs.review_input(item, earlier)
+            if rechecked:
+                payload["recheck_findings"] = rechecked
             job = _enqueue(cur, unit_key=key, job_type=packs.REVIEW,
                            priority=packs.REVIEW_PRIORITY,
-                           payload=packs.review_input(item, earlier), worker=item.worker)
+                           payload=payload, worker=item.worker)
             if job is None:
                 cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
                             "WHERE unit_key = %s", (key,))
@@ -4669,8 +4793,13 @@ def request_pack_draft(item: packs.DraftRequest):
                 cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
                             "WHERE unit_key = %s", (key,))
                 return {"queued": False, "job": cur.fetchone()}
+            verification = None
+            material = _material_findings(item.brief) if item.stage == next(iter(packs.STAGES)) else []
+            if material:
+                verification = _queue_verifications(
+                    cur, material, f"material to pack {item.pack_id} revision {item.revision} (draft job {job['id']})")
         conn.commit()
-    return {"queued": True, "job": job}
+    return {"queued": True, "job": job, **({"verification": verification} if verification else {})}
 
 
 @app.get("/packs/reviews")
@@ -5101,54 +5230,78 @@ def request_verification(item: VerificationRequest):
     record, superseded, or already waiting for verification is skipped."""
     with db() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT id, finding, job_id, status, subject_capability_id AS cap, "
-                        "subject_implementation_id AS impl FROM findings WHERE id = ANY(%s) "
-                        "ORDER BY id", (item.finding_ids,))
-            rows = cur.fetchall()
-            cur.execute("SELECT (v->>'id')::bigint AS id FROM jobs, jsonb_array_elements("
-                        "CASE WHEN jsonb_typeof(input->'verify') = 'array' THEN input->'verify' "
-                        "ELSE '[]'::jsonb END) v WHERE job_type = %s AND status IN ('queued', 'running')",
-                        (research.LITERATURE,))
-            waiting = {r["id"] for r in cur.fetchall()}
-            found = {r["id"] for r in rows}
-            skipped = [{"finding_id": i, "why": "not found"}
-                       for i in dict.fromkeys(item.finding_ids) if i not in found]
-            groups: dict[tuple, list] = {}
-            for r in rows:
-                why = ("superseded" if r["status"] == "superseded" else "already queued"
-                       if r["id"] in waiting else "no record" if not (r["cap"] or r["impl"]) else None)
-                if why:
-                    skipped.append({"finding_id": r["id"], "why": why})
-                else:
-                    groups.setdefault((None if r["impl"] else r["cap"], r["impl"]), []).append(r)
-            sources = knowledge._finding_sources(
-                cur, sorted({r["job_id"] for r in rows if r["job_id"]}), per_job=8)
-            jobs = []
-            for (cap, impl), fs in groups.items():
-                subject = _subject_brief(cur, cap, impl) or {}
-                for i in range(0, len(fs), research.VERIFY_BATCH):
-                    part = fs[i:i + research.VERIFY_BATCH]
-                    ids = [f["id"] for f in part]
-                    text = research.VERIFY_QUESTION.format(
-                        n=len(part), name=subject.get("name") or subject.get("code") or "its record",
-                        ids=", ".join(map(str, ids)))
-                    cur.execute("INSERT INTO questions (question, status, priority, subject_capability_id, "
-                                "subject_implementation_id) VALUES (%s, 'open', %s, %s, %s) RETURNING id",
-                                (text, research.VERIFY_PRIORITY, cap, impl))
-                    qid = cur.fetchone()["id"]
-                    payload = research.verification_input(
-                        {"id": qid, "question": text, "subject": subject or None},
-                        [{"id": f["id"], "finding": f["finding"],
-                          "sources_read": sources.get(f["job_id"], [])} for f in part])
-                    payload["maintainer_focus"] = {"focus": "finding verification", "note": item.note,
-                                                   "pick": False}
-                    queued = _enqueue(cur, unit_key=f"{research.LITERATURE}:verify:{'-'.join(map(str, ids))}",
-                                      job_type=research.LITERATURE, priority=research.VERIFY_PRIORITY,
-                                      payload=payload, question_id=qid)
-                    jobs.append({"job": (queued or {}).get("id"), "question": qid,
-                                 "subject": subject.get("code"), "findings": ids})
+            out = _queue_verifications(cur, item.finding_ids, item.note)
         conn.commit()
+    return out
+
+
+def _queue_verifications(cur, finding_ids: list[int], note: str) -> dict:
+    cur.execute("SELECT id, finding, job_id, status, subject_capability_id AS cap, "
+                "subject_implementation_id AS impl FROM findings WHERE id = ANY(%s) "
+                "ORDER BY id", (finding_ids,))
+    rows = cur.fetchall()
+    cur.execute("SELECT (v->>'id')::bigint AS id FROM jobs, jsonb_array_elements("
+                "CASE WHEN jsonb_typeof(input->'verify') = 'array' THEN input->'verify' "
+                "ELSE '[]'::jsonb END) v WHERE job_type = %s AND status IN ('queued', 'running')",
+                (research.LITERATURE,))
+    waiting = {r["id"] for r in cur.fetchall()}
+    found = {r["id"] for r in rows}
+    skipped = [{"finding_id": i, "why": "not found"}
+               for i in dict.fromkeys(finding_ids) if i not in found]
+    groups: dict[tuple, list] = {}
+    for r in rows:
+        why = ("superseded" if r["status"] == "superseded" else "already queued"
+               if r["id"] in waiting else "no record" if not (r["cap"] or r["impl"]) else None)
+        if why:
+            skipped.append({"finding_id": r["id"], "why": why})
+        else:
+            groups.setdefault((None if r["impl"] else r["cap"], r["impl"]), []).append(r)
+    sources = knowledge._finding_sources(
+        cur, sorted({r["job_id"] for r in rows if r["job_id"]}), per_job=8)
+    jobs = []
+    for (cap, impl), fs in groups.items():
+        subject = _subject_brief(cur, cap, impl) or {}
+        for i in range(0, len(fs), research.VERIFY_BATCH):
+            part = fs[i:i + research.VERIFY_BATCH]
+            ids = [f["id"] for f in part]
+            text = research.VERIFY_QUESTION.format(
+                n=len(part), name=subject.get("name") or subject.get("code") or "its record",
+                ids=", ".join(map(str, ids)))
+            cur.execute("INSERT INTO questions (question, status, priority, subject_capability_id, "
+                        "subject_implementation_id) VALUES (%s, 'open', %s, %s, %s) RETURNING id",
+                        (text, research.VERIFY_PRIORITY, cap, impl))
+            qid = cur.fetchone()["id"]
+            payload = research.verification_input(
+                {"id": qid, "question": text, "subject": subject or None},
+                [{"id": f["id"], "finding": f["finding"],
+                  "sources_read": sources.get(f["job_id"], [])} for f in part])
+            payload["maintainer_focus"] = {"focus": "finding verification", "note": note, "pick": False}
+            queued = _enqueue(cur, unit_key=f"{research.LITERATURE}:verify:{'-'.join(map(str, ids))}",
+                              job_type=research.LITERATURE, priority=research.VERIFY_PRIORITY,
+                              payload=payload, question_id=qid)
+            jobs.append({"job": (queued or {}).get("id"), "question": qid,
+                         "subject": subject.get("code"), "findings": ids})
     return {"jobs": jobs, "skipped": skipped}
+
+
+#: A newly started pack's material findings are verified (maintainer
+#: 2026-12-27): when its first stage is queued, up to this many findings of its
+#: brief that state a quantity or a hazard and are not verified yet.
+MATERIAL_VERIFY = 24
+_MATERIAL_HAZARD = re.compile(r"hazard|injur|fatal|burn|scald|shock|electrocut|fire|explos|toxic|poison|"
+                              r"carcino|crush|pinch|entangl|kickback|amputat|collapse|overload|tipping|"
+                              r"must not|unsafe", re.I)
+
+
+def _material_findings(brief: dict) -> list[int]:
+    out = []
+    for block in ("design_knowledge", "technology_knowledge", "capability_knowledge"):
+        for f in ((brief or {}).get(block) or {}).get("findings") or []:
+            if (isinstance(f, dict) and str(f.get("id", "")).isdigit() and not f.get("verification")
+                    and f.get("status") != "disputed"
+                    and (f.get("quantitative") or _MATERIAL_HAZARD.search(str(f.get("finding") or "")))):
+                out.append(int(f["id"]))
+    return list(dict.fromkeys(out))[:MATERIAL_VERIFY]
 
 
 @app.post("/graph/{kind}/{item_id}/decision", dependencies=MAINTAINER)

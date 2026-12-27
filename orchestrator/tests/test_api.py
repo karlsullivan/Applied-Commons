@@ -3884,6 +3884,36 @@ def test_the_draft_scripts_know_the_stages(client):
     assert script.STAGES == packs.STAGES
     assert set(script.EARLIER) == set(script.OLD_SECTIONS) == set(script.BRIEF) == set(packs.STAGES)
     assert script.LIMIT == packs.MAX_DRAFT_INPUT_CHARS
+    assert set(script.STAGE_TERMS) == set(packs.STAGES)
+
+
+def test_a_draft_brief_carries_the_evidence_that_bears_on_the_design(client):
+    """Engineering evidence by relevance (maintainer 2026-12-27): the capability's
+    findings that share no word with the design and state no hazard are left out,
+    counted; disputed and failed findings are left out of every block; the
+    stage's terms order what is kept."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("draft_job", ROOT / "ops" / "packs" / "draft_job.py")
+    dj = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dj)
+    about = dj._words("Shaving horse: a foot-operated clamp for drawknife work on green wood")
+    cap = {"findings": [
+        {"id": 1, "finding": "Archive search works through GET requests with a scope parameter."},
+        {"id": 2, "finding": "Monthly network fees rise with the main fuse size."},
+        {"id": 3, "finding": "A drawknife edge held at 30 degrees cuts green ash cleanly."},
+        {"id": 4, "finding": "Kickback injures the operator's hands at the table saw."},
+        {"id": 5, "finding": "A drawknife slipped off a knot.", "status": "disputed"},
+        {"id": 6, "finding": "The clamp holds 2 kN.", "verification": {"status": "not-supported"}}],
+        "assessments": []}
+    got = dj._selected(cap, about, "basis", True)
+    assert [f["id"] for f in got["findings"]] == [3, 4]
+    assert got["findings_not_about_this_design"].startswith("2 findings")
+    assert got["findings_disputed_or_unsupported"].startswith("2 findings")
+    own = {"findings": [{"id": 7, "finding": "The seat height suits most users."},
+                        {"id": 8, "finding": "Ash costs 900 euro per cubic metre."},
+                        {"id": 9, "finding": "The jaw closes on the clamp load from the foot bar."}]}
+    assert [f["id"] for f in dj._selected(own, about, "costs", False)["findings"]] == [8, 7, 9]
+    assert [f["id"] for f in dj._selected(own, about, "calculations", False)["findings"]] == [9, 7, 8]
 
 
 # ---------------------------------------------------------------------------
@@ -5050,6 +5080,72 @@ def test_findings_are_verified_one_by_one_against_their_sources(client):
     own = client.get("/graph/implementations/centrifugal-pump/knowledge").json()["own"]
     shown = {f["id"]: f for f in own["findings"]}
     assert shown[a]["verification"]["status"] == "supported" and "verification" not in shown[b]
+
+
+def test_a_new_packs_material_findings_go_to_verification(client):
+    """When a pack's first stage is queued, the findings of its brief that state
+    a quantity or a hazard and are not verified go to verification (maintainer
+    2026-12-27); later stages and the rest of the brief do not."""
+    pump_graph(client)
+    q = finding_on("centrifugal-pump", "Head falls to 3 m at half speed.")
+    h = finding_on("centrifugal-pump", "Exposed couplings entangle clothing.")
+    plain = finding_on("centrifugal-pump", "Pumps come in many colours.")
+    done = finding_on("centrifugal-pump", "Efficiency peaks near 70 %.")
+    brief = {"design": {"code": "afridev-hand-pump"}, "technology_knowledge": {"findings": [
+        {"id": q, "finding": "Head falls to 3 m at half speed.", "quantitative": True},
+        {"id": h, "finding": "Exposed couplings entangle clothing.", "quantitative": False},
+        {"id": plain, "finding": "Pumps come in many colours.", "quantitative": False},
+        {"id": done, "finding": "Efficiency peaks near 70 %.", "quantitative": True,
+         "verification": {"status": "supported"}}]}}
+    r = client.post("/packs/drafts/requests", json=draft_request(brief=brief)).json()
+    assert r["queued"] and [j["findings"] for j in r["verification"]["jobs"]] == [[q, h]]
+    later = client.post("/packs/drafts/requests", json=draft_request(brief=brief, stage="calculations")).json()
+    assert later["queued"] and "verification" not in later
+
+
+def test_a_failed_verification_sends_what_rests_on_the_finding_back_for_review(client):
+    """A finding found contradicted or not supported (maintainer 2026-12-27):
+    the record it is about and each record citing it by number get a focused
+    review of their current revision, once per verification job; each pack whose
+    drafts were given it has it put to the next review of each revision."""
+    from psycopg.types.json import Jsonb
+    pump_graph(client)
+    [(src_job,)] = sql("INSERT INTO jobs (job_type, worker, status, input) VALUES "
+                       "('literature-collection', 'apollo-hermes', 'completed', '{}') RETURNING id")
+    a = finding_on("centrifugal-pump", "Seals last 20 years.", src_job)
+    ok = finding_on("centrifugal-pump", "Head falls with the square of speed.", src_job)
+    sql("UPDATE implementations SET description = description || %s WHERE code = 'electric-motor'",
+        f" Sources from AC research findings {a}-{a + 1}, not yet reviewed.")
+    sql("INSERT INTO jobs (job_type, worker, status, input, unit_key) VALUES "
+        "('build-pack', 'apollo-hermes', 'completed', %s, 'build-pack:draft:AC-BP-WB:A:basis:x')",
+        Jsonb({"brief": {"technology_knowledge": {"findings": [{"id": a}]}}}))
+    client.post("/findings/verification-requests", json={"finding_ids": [a, ok]})
+    j = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    complete(client, j, {"summary": "checked", "findings": [], "evidence": [], "verifications": [
+        {"finding_id": a, "status": "contradicted", "limitations": "The sourcebook gives 2 to 5 years.",
+         "contradicting": [{"source_url": "https://www.energy.gov/pump-sourcebook.pdf", "locator": "p. 52"}]},
+        {"finding_id": ok, "status": "source-unavailable"}]})
+    rechecks = {k: v for k, v in sql(
+        "SELECT unit_key, input->'maintainer_focus' FROM jobs WHERE unit_key LIKE %s",
+        f"graph-review:%:recheck-{j['id']}")}
+    pump, motor = graph_id("implementations", "centrifugal-pump"), graph_id("implementations", "electric-motor")
+    assert sorted(k.split(":")[2] for k in rechecks) == sorted([str(pump), str(motor)])
+    for focus in rechecks.values():
+        assert focus["findings"] == [a] and "contradicted" in focus["note"] and "p. 52" in focus["note"]
+    [(v,)] = sql("SELECT verification FROM findings WHERE id = %s", a)
+    assert v["packs"] == ["AC-BP-WB"] and len(v["rechecks"]) == 2
+    [(v_ok,)] = sql("SELECT verification FROM findings WHERE id = %s", ok)
+    assert "rechecks" not in v_ok
+    first = client.post("/packs/reviews/requests", json=pack_request()).json()["job"]
+    [(inp,)] = sql("SELECT input FROM jobs WHERE id = %s", first["id"])
+    assert inp["recheck_findings"] == [a] and any(f"finding {a} " in f for f in inp["focus"])
+    second = client.post("/packs/reviews/requests", json=pack_request(manifest_sha256="b" * 64)).json()["job"]
+    [(inp2,)] = sql("SELECT input FROM jobs WHERE id = %s", second["id"])
+    assert "recheck_findings" not in inp2
+    other = client.post("/packs/reviews/requests",
+                        json=pack_request(revision="B", manifest_sha256="c" * 64)).json()["job"]
+    [(inp3,)] = sql("SELECT input FROM jobs WHERE id = %s", other["id"])
+    assert inp3["recheck_findings"] == [a]
 
 
 def assessment(code, attribute, value, state="INFERRED", source=None, locator=""):
