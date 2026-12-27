@@ -5085,6 +5085,12 @@ STARVE_MAX = 2.0
 #: other jobs, starvation prevention included, is unchanged by it.
 ENGINEERING = (research.BUILD_PACK, packs.REVIEW)
 ENGINEERING_FIRST = 3.5
+#: One worker position reserved (maintainer 2026-12-27: engineering priority
+#: must not starve the reviews that close Phase 1). While no job whose
+#: maintainer_focus is marked "reserved" runs, the next one goes ahead of all
+#: other work, engineering included; once one runs, the rest wait in the
+#: ordinary order. The reservation ends by itself when none is left waiting.
+RESERVED_FIRST = 10.0
 
 
 @app.post("/jobs/claim")
@@ -5142,6 +5148,12 @@ def claim_job(item: JobClaim):
                         ) + LEAST(GREATEST(
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 - %s, 0) * %s, %s)
                         + CASE WHEN job_type = ANY(%s) THEN %s ELSE 0 END
+                        + CASE WHEN input->'maintainer_focus'->>'reserved' = 'true'
+                                    AND NOT EXISTS (
+                                        SELECT 1 FROM jobs r WHERE r.status = 'running'
+                                          AND r.lease_until >= NOW()
+                                          AND r.input->'maintainer_focus'->>'reserved' = 'true')
+                                 THEN %s ELSE 0 END
                         + CASE WHEN input ? 'maintainer_focus'
                                    OR project_id IN (SELECT id FROM projects WHERE priority)
                                  THEN 1 ELSE 0 END
@@ -5189,6 +5201,7 @@ def claim_job(item: JobClaim):
                     STARVE_MAX,
                     list(ENGINEERING),
                     ENGINEERING_FIRST,
+                    RESERVED_FIRST,
                     list(research.SOFTWARE_CATEGORIES),
                     research.FORMER_PRIMARY,
                     list(research.SOFTWARE_CATEGORIES),

@@ -2319,6 +2319,29 @@ def test_waiting_jobs_gain_priority_with_age(client):
         packs.REVIEW_PRIORITY, packs.DRAFT_PRIORITY)
 
 
+def test_one_position_is_kept_for_reserved_jobs(client):
+    """While no reserved job runs, the next one goes ahead of engineering
+    (maintainer 2026-12-27: the reviews that close Phase 1 are not starved);
+    once one runs, the next reserved job waits its turn behind engineering."""
+    import main
+    from psycopg.types.json import Jsonb
+    pid = project(client)
+    first, second = (job(client, project_id=pid) for _ in range(2))
+    sql("UPDATE jobs SET input = input || %s WHERE id IN (%s, %s)",
+        Jsonb({"maintainer_focus": {"focus": "phase 1 closure", "reserved": True}}), first, second)
+    sql("UPDATE jobs SET created_at = NOW() - INTERVAL '1 hour' WHERE id = %s", first)
+    reviews = [r for (r,) in sql("INSERT INTO jobs (job_type, worker, priority, input) "
+                                 "VALUES ('pack-review', 'unassigned', 0.9, '{}'), "
+                                 "('pack-review', 'unassigned', 0.9, '{}') RETURNING id")]
+    take = lambda: claim(client, APOLLO, ["literature-collection", "pack-review"]).json()["job"]["id"]
+    assert take() == first  # the reserved position was free
+    assert take() in reviews  # it is taken: the second reserved job does not jump engineering
+    sql("UPDATE jobs SET status = 'completed' WHERE id = %s", first)
+    assert take() == second  # free again
+    assert take() in reviews
+    assert main.RESERVED_FIRST > main.ENGINEERING_FIRST + 1 + 1 + main.AGING_MAX + main.STARVE_MAX
+
+
 def test_progress_levels_are_capped_by_the_records(client):
     cid = water_progress_setup()
     discover(client)
