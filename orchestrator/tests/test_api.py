@@ -5907,6 +5907,40 @@ def test_the_risk_matrix_rates_a_record_from_the_maintainers_assessments(client)
     assert sql("SELECT count(*) FROM graph_assessments WHERE attribute LIKE 'risk.%%'")[0][0] == 8
 
 
+def test_an_agent_never_clears_a_safety_flag(client):
+    """Maintainer 2026-12-27: agents never lower a safety classification. An
+    agent's correction that omits or clears the flag leaves it set, and says
+    so; an agent may raise it; the maintainer may clear it."""
+    seed_gap()
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "pressure-vessel", "kind": "technology", "capability": "pumping",
+         "name": "Pressure vessel", "safety_critical": True},
+        {"code": "rope-pump", "kind": "technology", "capability": "pumping",
+         "name": "Rope pump"}]})
+
+    def flags():
+        return dict(sql("SELECT code, safety_critical FROM implementations "
+                        "WHERE code IN ('pressure-vessel', 'rope-pump')"))
+
+    r = post_graph(client, {**AGENT, "implementations": [
+        {"code": "pressure-vessel", "kind": "technology", "capability": "pumping",
+         "name": "Pressure vessel", "description": "corrected"},
+        {"code": "rope-pump", "kind": "technology", "capability": "pumping",
+         "name": "Rope pump", "safety_critical": True}]})
+    assert r["counts"]["implementations_updated"] == 2
+    assert "pressure-vessel: stays safety-critical" in " | ".join(r["skipped"])
+    assert flags() == {"pressure-vessel": True, "rope-pump": True}
+    assert sql("SELECT description FROM implementations WHERE code = 'pressure-vessel'")[0][0] == "corrected"
+    post_graph(client, {**AGENT, "implementations": [
+        {"code": "rope-pump", "kind": "technology", "capability": "pumping",
+         "name": "Rope pump", "safety_critical": False}]})
+    assert flags()["rope-pump"] is True
+    post_graph(client, {**MAINTAINER, "implementations": [
+        {"code": "rope-pump", "kind": "technology", "capability": "pumping",
+         "name": "Rope pump", "safety_critical": False}]})
+    assert flags()["rope-pump"] is False
+
+
 def test_a_reviewer_is_told_what_the_record_is(client):
     """Follow-up audit 2026-12-22: an ordinary technology is not described to
     its reviewer as safety-critical, and a review reports what it changes or

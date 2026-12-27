@@ -1416,6 +1416,13 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
                     "technology it realises")
             continue
         kind, technology, parent, why = _kind_and_parents(up, i, existing)
+        # An agent never lowers a safety classification (maintainer
+        # 2026-12-27): only the maintainer clears the flag.
+        critical = i.safety_critical or bool(
+            up.agent and existing is not None and existing["safety_critical"])
+        if critical and not i.safety_critical and existing["status"] == "candidate":
+            up.skip(f"implementation {i.code}: stays safety-critical; only the maintainer "
+                    "clears the flag")
         if why:
             # Never stored as something else: a design whose technology is
             # unusable is not kept as a technology (migration 035).
@@ -1441,7 +1448,7 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             "requires": Jsonb(i.requires.model_dump()),
             "external_dependencies": Jsonb(i.external_dependencies),
             "failure_modes": Jsonb(i.failure_modes), "licence_class": i.licence_class,
-            "safety_critical": i.safety_critical})
+            "safety_critical": critical})
 
     for r in item.relations:
         what = f"relation {r.technology} {r.kind} {r.related}"
