@@ -3,7 +3,9 @@ be built from a starting configuration, in what order, and what each enables.
 
 A design is manufactured with technologies (tools, equipment and processes):
 technology_relations of kind manufactured-with. Edges sharing a route are one
-way to make it; different routes are alternatives. A design that states no
+way to make it; different routes are alternatives. The unnamed route is the
+record's own way and is taken when it can be; otherwise the named route that
+needs least. A design that states no
 route takes its technology's, and the same for each other kind. A design
 that is built provides the technology it realises; an approved design is
 preferred as the provider. What a design is composed of (components and
@@ -156,7 +158,7 @@ def plan(cur, have: list[str]) -> dict[str, Any]:
                 continue
             fit = [(r, need) for r, need in routes[d["id"]][0].items() if need <= available.keys()]
             if fit:
-                route, need = min(fit, key=lambda x: (len(x[1]), x[0]))
+                route, need = min(fit, key=lambda x: (x[0] != "", len(x[1]), x[0]))
                 new.append((d, route, need))
         if not new:
             break
