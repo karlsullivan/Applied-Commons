@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the calculations stage (draft job 2605) was reviewed by AC's worker (pack review 17: revise); the basis stage is being redrafted on its findings (second rejection: the root cause and another approach).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 2658) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
