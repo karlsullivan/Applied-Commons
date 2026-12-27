@@ -878,6 +878,10 @@ class ImplementationIn(_Clipped):
     failure_modes: list[str] = Field(default_factory=list)
     licence_class: str = "unknown"
     safety_critical: bool = False
+    #: Why the maintainer admits this new technology while the admission lock
+    #: stands (a named exception, with its primary capability and the duplicate
+    #: check of _misfiled_implementation).
+    lock_exception: str = Field(default="", max_length=500)
 
     @field_validator("code", "capability", mode="before")
     @classmethod
@@ -1221,6 +1225,33 @@ def _misfiled_capability(cur, code: str, name: str, agent: bool) -> str | None:
     return None
 
 
+#: Technology admission lock (maintainer 2026-12-27, Phase 2 development
+#: instruction, section 3): while it stands, an autonomous update adds no
+#: technology and does not rename one, move its primary capability or the
+#: technology it specialises; the change is held for the maintainer, who may
+#: admit a named exception. Descriptions, evidence, safety, designs and
+#: decisions go on as before. The maintainer sets and lifts it as decisions; it
+#: lapses LOCK_MONTHS after it was set (four months, or until lifted by hand).
+LOCK, UNLOCK = "technology-lock", "technology-unlock"
+LOCK_MONTHS = 4
+
+
+def admission_lock(cur) -> dict | None:
+    """The admission lock set last, standing now (live) or due to start, or
+    None when it was lifted or has lapsed. Its decision's time is its start."""
+    cur.execute("SELECT decision, rationale, author, created_at, "
+                "created_at + make_interval(months => %s) AS until, "
+                "created_at + make_interval(months => %s) > NOW() AS current, "
+                "created_at <= NOW() AS started FROM decisions "
+                "WHERE project_id IS NULL AND decision IN (%s, %s) ORDER BY id DESC LIMIT 1",
+                (LOCK_MONTHS, LOCK_MONTHS, LOCK, UNLOCK))
+    r = cur.fetchone()
+    if r is None or r["decision"] != LOCK or not r["current"]:
+        return None
+    return {"since": r["created_at"], "until": r["until"], "live": r["started"],
+            "by": r["author"], "reason": r["rationale"]}
+
+
 def _misfiled_implementation(cur, code: str, name: str, capability_id: int) -> str | None:
     """Why an agent's implementation is refused: its code is a live
     capability's, or it repeats an implementation of the same capability."""
@@ -1311,6 +1342,8 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
          Jsonb(item.model_dump(mode="json"))))
     up = _Update(cur, cur.fetchone()["id"], item.proposed_by,
                  agent=item.origin != "maintainer")
+    lock = admission_lock(cur) if item.implementations else None
+    lock = lock if lock and lock["live"] else None
 
     for s in item.sources:
         row = s.row()
@@ -1438,6 +1471,29 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             # unusable is not kept as a technology (migration 035).
             up.skip(f"implementation {i.code}: {why}; not stored")
             continue
+        name, capability_id, parent_id = i.name, capability["id"], parent["id"] if parent else None
+        if lock and kind == "technology" and up.agent and existing is None:
+            up.quarantined.append(f"technology {i.code} ({i.name}): not added while the admission "
+                                  f"lock stands (until {lock['until']:%Y-%m-%d})"[:300])
+            up.count("held_by_lock")
+            continue
+        if lock and kind == "technology" and up.agent and existing["status"] == "candidate":
+            moved = [f for f, old, new in (("name", existing["name"], name),
+                                           ("primary capability", existing["capability_id"], capability_id),
+                                           ("parent", existing["parent_id"], parent_id)) if old != new]
+            if moved:
+                up.quarantined.append(f"technology {i.code}: {', '.join(moved)} kept while the "
+                                      "admission lock stands"[:300])
+                up.count("held_by_lock")
+                name, capability_id, parent_id = (existing["name"], existing["capability_id"],
+                                                  existing["parent_id"])
+        if lock and kind == "technology" and not up.agent and existing is None:
+            clash = _misfiled_implementation(cur, i.code, i.name, capability["id"])
+            if not i.lock_exception.strip() or clash:
+                up.skip(f"technology {i.code}: a new technology while the admission lock stands is a "
+                        "named exception: " + (clash or "give lock_exception, the reason"))
+                continue
+            up.count("lock_exceptions")
         validation = {}
         for key, answer in i.validation.items():
             state, source_id = up.evidence(answer.state, answer.source,
@@ -1447,11 +1503,11 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         boot = parse_range(i.bootstrap_level, "B", 7) or (None, None)
         claimed = parse_range(i.evidence_maturity, "E", 5) or (0, 0)
         _upsert_node(up, "implementations", i.code, {
-            "capability_id": capability["id"], "name": i.name, "description": i.description,
+            "capability_id": capability_id, "name": name, "description": i.description,
             "pathway": i.pathway, "role": i.role, "project_id": project_id,
             "module_id": module["id"] if module else None, "kind": kind,
             "technology_id": technology["id"] if technology else None,
-            "parent_id": parent["id"] if parent else None,
+            "parent_id": parent_id,
             "bootstrap_min": boot[0], "bootstrap_max": boot[1],
             "claimed_maturity_min": claimed[0], "claimed_maturity_max": claimed[1],
             "validation": Jsonb(validation), "comparison": Jsonb(i.comparison),

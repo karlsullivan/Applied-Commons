@@ -4833,6 +4833,42 @@ def _review_graph(cur, budget: int) -> list:
     return created
 
 
+class AdmissionLock(BaseModel):
+    lock: bool
+    reason: str = Field(min_length=3, max_length=2000)
+    #: When a lock starts (default now); it lapses graph.LOCK_MONTHS later.
+    starts: datetime | None = None
+    decided_by: str = Field(default="maintainer", min_length=3, max_length=200)
+
+
+def _lock_state(cur) -> dict:
+    state = graph.admission_lock(cur)
+    return {"locked": bool(state and state["live"]), "months": graph.LOCK_MONTHS, **(state or {})}
+
+
+@app.get("/graph/admission-lock")
+def graph_admission_lock():
+    """The technology admission lock (maintainer 2026-12-27): whether it
+    stands, since when, until when and why."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            return _lock_state(cur)
+
+
+@app.post("/graph/admission-lock", dependencies=MAINTAINER)
+def set_graph_admission_lock(item: AdmissionLock):
+    """Set the admission lock (it lapses after graph.LOCK_MONTHS) or lift it."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("INSERT INTO decisions (project_id, decision, rationale, author, policy_revision, "
+                        "created_at) VALUES (NULL, %s, %s, %s, %s, COALESCE(%s, NOW()))",
+                        (graph.LOCK if item.lock else graph.UNLOCK, item.reason, item.decided_by,
+                         "Phase 2 development instruction 2026-12-27, section 3", item.starts))
+            state = _lock_state(cur)
+        conn.commit()
+    return state
+
+
 @app.get("/graph/export")
 def graph_export(candidates: bool = False):
     """The approved graph (with candidates if asked) as one document that

@@ -5084,6 +5084,63 @@ def test_findings_are_verified_one_by_one_against_their_sources(client):
     assert shown[a]["verification"]["status"] == "supported" and "verification" not in shown[b]
 
 
+def test_the_admission_lock_holds_catalogue_growth_for_four_months(client):
+    """Technology admission lock (maintainer 2026-12-27): while it stands an
+    agent adds no technology and cannot rename one or move its primary
+    capability; content and designs go on; a maintainer's new technology is a
+    named exception. It lapses after four months or when lifted."""
+    post_graph(client, {
+        "origin": "maintainer", "proposed_by": "test", "summary": "a shop",
+        "capabilities": [{"code": "shop", "name": "Workshop production"},
+                         {"code": "yard", "name": "Yard work"}],
+        "implementations": [{"code": "saws", "kind": "technology", "capability": "shop", "name": "Saws"}]})
+    assert client.get("/graph/admission-lock").json()["locked"] is False
+    due = client.post("/graph/admission-lock", json={"lock": True, "reason": "from new year",
+                                                     "starts": "2999-01-01T00:00:00Z"}).json()
+    assert due["locked"] is False and due["live"] is False and due["since"].startswith("2999-01-01")
+    post_graph(client, {"origin": "applied-commons", "proposed_by": "an agent", "summary": "before the lock",
+                        "implementations": [{"code": "clamps", "kind": "technology", "capability": "shop",
+                                             "name": "Clamps"}]})
+    assert sql("SELECT status FROM implementations WHERE code = 'clamps'") == [("candidate",)]
+    state = client.post("/graph/admission-lock", json={"lock": True, "reason": "phase 2 pilot"}).json()
+    assert state["locked"] is True and state["reason"] == "phase 2 pilot" and state["months"] == 4
+    assert sql("SELECT (%s::timestamptz - %s::timestamptz) BETWEEN interval '119 days' AND interval '124 days'",
+               state["until"], state["since"]) == [(True,)]
+    agent = {"origin": "applied-commons", "proposed_by": "an agent", "summary": "growth"}
+    out = post_graph(client, {**agent, "implementations": [
+        {"code": "drills", "kind": "technology", "capability": "shop", "name": "Drills"},
+        {"code": "saws", "kind": "technology", "capability": "yard", "name": "Cutting tools",
+         "description": "Saws cut timber across and along the grain."},
+        {"code": "saw-a", "capability": "shop", "name": "Saw A", "technology": "saws"}]})
+    assert out["counts"]["held_by_lock"] == 2 and len(out["quarantined"]) == 2
+    assert sql("SELECT code FROM implementations WHERE code = 'drills'") == []
+    assert sql("SELECT i.name, c.code, i.description FROM implementations i JOIN capabilities c "
+               "ON c.id = i.capability_id WHERE i.code = 'saws'") == [
+        ("Saws", "shop", "Saws cut timber across and along the grain.")]
+    assert sql("SELECT kind FROM implementations WHERE code = 'saw-a'") == [("design",)]
+    maintainer = {"origin": "maintainer", "proposed_by": "test", "summary": "exception"}
+    out = post_graph(client, {**maintainer, "implementations": [
+        {"code": "planers", "kind": "technology", "capability": "shop", "name": "Planers"}]})
+    assert "named exception" in str(out["skipped"]) and sql("SELECT 1 FROM implementations WHERE code = 'planers'") == []
+    out = post_graph(client, {**maintainer, "implementations": [
+        {"code": "planers", "kind": "technology", "capability": "shop", "name": "Planers",
+         "lock_exception": "named by the maintainer"}]})
+    assert out["counts"]["lock_exceptions"] == 1
+    out = post_graph(client, {**maintainer, "implementations": [
+        {"code": "saws-again", "kind": "technology", "capability": "shop", "name": "Saws",
+         "lock_exception": "a duplicate"}]})
+    assert "again" in str(out["skipped"]) and sql("SELECT 1 FROM implementations WHERE code = 'saws-again'") == []
+    assert client.post("/graph/admission-lock", json={"lock": False, "reason": "lifted"}).json()["locked"] is False
+    post_graph(client, {**agent, "implementations": [
+        {"code": "drills", "kind": "technology", "capability": "shop", "name": "Drills"}]})
+    assert sql("SELECT status FROM implementations WHERE code = 'drills'") == [("candidate",)]
+    client.post("/graph/admission-lock", json={"lock": True, "reason": "again"})
+    sql("UPDATE decisions SET created_at = NOW() - interval '4 months 1 day' WHERE decision = 'technology-lock'")
+    assert client.get("/graph/admission-lock").json()["locked"] is False
+    assert client.post("/graph/admission-lock", json={"lock": True, "reason": "x"},
+                       headers={"X-AC-Maintainer": ""}).status_code == 403
+
+
 def test_manufacturing_pathways_from_a_starting_configuration(client):
     """Manufacturing dependencies (maintainer 2026-12-27): a design is made with
     technologies by alternative routes; a built design provides its technology;
@@ -6358,6 +6415,21 @@ def test_sourced_maturity_within_the_reviews_range_is_supported(client):
                       "ON s.id = a.source_id WHERE a.subject_type = 'implementation' "
                       "AND a.attribute = 'evidence_maturity'")) == [
         ("ifrc-org", "CONFLICTED"), ("who-int", "SUPPORTED")]
+
+
+def test_a_discovery_adds_no_technology_while_the_admission_lock_stands(client):
+    seed_gap()
+    sql("UPDATE implementations SET status = 'rejected' WHERE code = 'hand-pump-afridev'")
+    client.post("/graph/admission-lock", json={"lock": True, "reason": "phase 2 pilot"})
+    discover(client, limit=1)
+    found = candidates("Rope Pump Kit", "Mystery Pump")
+    found["candidates"][0].update(new_technology="Rope pump", new_technology_summary="A loop of rope.")
+    job, r = run_job(client, "candidate-discovery", found)
+    assert r.status_code == 200, r.text
+    assert r.json().get("technologies") is None and r.json()["designs"] == 0
+    assert r.json()["unplaced"] == ["Rope Pump Kit", "Mystery Pump"] and r.json()["candidates"] == 2
+    assert sql("SELECT 1 FROM implementations WHERE code = 'pumping-rope-pump'") == []
+    assert sql("SELECT counts->>'held_by_lock' FROM graph_updates WHERE job_id = %s", job["id"]) == [("1",)]
 
 
 def test_a_discovery_proposes_technologies_for_a_capability_without_one(client):
