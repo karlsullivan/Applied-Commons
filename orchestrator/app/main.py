@@ -1115,9 +1115,16 @@ def _assess_candidates(cur, budget: int) -> list:
             priority = research.DOMAIN_ASSESSMENT_PRIORITY
         else:
             priority = research.LAYER_SCORE.get(project["layer"], 0.4) * 0.7
+        # A design found under a workstream or the maintainer's focus is assessed
+        # under it, so the assessment is claimed as the scan was (maintainer
+        # 2026-12-27: woodshop assessments queued on 2026-12-20 starved a week).
+        cur.execute("SELECT d.input FROM projects p JOIN jobs d ON d.id = p.discovered_by_job "
+                    "WHERE p.id = %s", (project["id"],))
+        found = (cur.fetchone() or {}).get("input") or {}
+        tag = {k: found[k] for k in ("maintainer_focus", "workstream", "ranked_capability") if k in found}
         job = _enqueue(cur, unit_key=key, job_type=research.ASSESSMENT,
                        priority=priority,
-                       payload=research.assessment_input(project),
+                       payload={**research.assessment_input(project), **tag},
                        project_id=project["id"])
         if job:
             created.append(job)
@@ -1433,12 +1440,16 @@ def _advance_capabilities(cur, budget: int) -> list:
     below RANK_LOW, queue work up to RANK_TARGET: each item goes to the
     workstream furthest below its share of the allocation, and within it to
     the best-ranked capability that has a next stage of work (_rank_next).
-    Paused types are queued with maintainer focus so they are claimed."""
+    Paused types are queued with maintainer focus so they are claimed. Jobs
+    starved past RANK_STALE_HOURS do not count as work in hand; all queued work
+    together is held below twice the target."""
     low, target = research.rank_levels()
     have = _rank_queue(cur)
     if target <= 0 or have >= low:
         return []
-    room = min(budget, target - have)
+    room = min(budget, target - have, 2 * target - _rank_queue(cur, every=True))
+    if room <= 0:
+        return []
     shares = research.rank_shares()
     done = _rank_done(cur, set(shares))
     caps = _rank_capabilities(cur)
@@ -1488,12 +1499,15 @@ def _rank_member(stream: str, code: str, pack_caps: set) -> bool:
     return True  # rationalisation: any capability
 
 
-def _rank_queue(cur) -> int:
+def _rank_queue(cur, every: bool = False) -> int:
     """Work in hand: queued jobs a worker may claim, and open questions the
-    literature stage has still to turn into jobs."""
+    literature stage has still to turn into jobs. A job queued more than
+    RANK_STALE_HOURS ago is starved, not in hand (maintainer 2026-12-27: a
+    blocked job never holds the ranking step off); every counts it too."""
     cur.execute("SELECT count(*) AS n FROM jobs WHERE status = 'queued' "
-                "AND (NOT (job_type = ANY(%s)) OR input ? 'maintainer_focus')",
-                (sorted(_paused_job_types()),))
+                "AND (NOT (job_type = ANY(%s)) OR input ? 'maintainer_focus') "
+                "AND (%s OR created_at > NOW() - make_interval(hours => %s))",
+                (sorted(_paused_job_types()), every, research.RANK_STALE_HOURS))
     queued = cur.fetchone()["n"]
     cur.execute("SELECT count(*) AS n FROM questions q LEFT JOIN projects p ON p.id = q.project_id "
                 f"WHERE {_FOR_LITERATURE} "
@@ -1605,6 +1619,17 @@ def _rank_next(cur, stream: str, cap: dict) -> dict | None:
     return None
 
 
+def _starved(cur) -> list:
+    """Queued jobs a worker may claim that have waited past RANK_STALE_HOURS,
+    by type and worker, for the maintainer to see."""
+    cur.execute("SELECT job_type, worker, count(*) AS jobs, min(created_at) AS since FROM jobs "
+                "WHERE status = 'queued' AND (NOT (job_type = ANY(%s)) OR input ? 'maintainer_focus') "
+                "AND created_at <= NOW() - make_interval(hours => %s) "
+                "GROUP BY job_type, worker ORDER BY min(created_at)",
+                (sorted(_paused_job_types()), research.RANK_STALE_HOURS))
+    return cur.fetchall()
+
+
 def _rank_tag(stream: str, cap: dict, paused: bool) -> dict:
     tag = {"workstream": stream, "ranked_capability": cap["code"]}
     if paused:
@@ -1625,9 +1650,14 @@ def _rank_focus(cur, job_id, stream, cap):
 
 
 def _rank_discovery(cur, stream, cap):
-    """A scan for designs of a capability with no technology: the period's
-    waiting scan is focused, or one is queued."""
-    if _capability_technologies(cur, cap["id"]):
+    """A scan for designs of a capability with no technology or, in a named
+    workstream (the woodshop and aquaponics; maintainer 2026-12-27), with fewer
+    designs than technologies: the period's waiting scan is focused, or one is
+    queued, with the technologies the designs should realise."""
+    techs = _capability_technologies(cur, cap["id"])
+    short = (stream in research.WORKSTREAM_PREFIXES
+             and sum(len(t["designs"]) for t in techs) < len(techs))
+    if techs and not short:
         return None
     period = int(time.time() // (research.DISCOVERY_PERIOD_DAYS * 86400))
     key = f"{research.DISCOVERY}:capability:{cap['id']}:{period}"
@@ -1643,7 +1673,7 @@ def _rank_discovery(cur, stream, cap):
     row = cur.fetchone()
     payload = {"capability_id": cap["id"], "category_id": cap["category_id"],
                **research.capability_discovery_input(
-                   row, _capability_maps(cur, cap["code"]), [], _capability_known(cur, cap["id"])),
+                   row, _capability_maps(cur, cap["code"]), techs, _capability_known(cur, cap["id"])),
                **_rank_tag(stream, cap, True)}
     return _enqueue(cur, unit_key=key, job_type=research.DISCOVERY,
                     priority=research.LAYER_SCORE.get(cap["layer"], 0.4) * 0.6,
@@ -2273,6 +2303,7 @@ def discover_backlog(item: BacklogDiscover):
             applied = _apply_technology_reviews(cur, item.limit)
             ranked = _advance_capabilities(cur, item.limit)
             ready = _ready_for_engineering(cur)
+            starved = _starved(cur)
         conn.commit()
     return {
         "steered": steered,
@@ -2297,6 +2328,7 @@ def discover_backlog(item: BacklogDiscover):
         "technology_reviews": applied,
         "ranked": ranked,
         "ready_for_engineering": ready,
+        "starved": starved,
         "paused": sorted(_paused_job_types()),
     }
 

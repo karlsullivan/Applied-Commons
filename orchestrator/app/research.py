@@ -956,10 +956,11 @@ def literature_input(question: dict) -> dict[str, Any]:
 # the draft run and claimed first. This step supplies the other two, as weights
 # for work that is needed, never to fill a quota: "packs" asks what the AC designs
 # being drafted and their technologies need; "rationalisation" reviews
-# technologies. Capability reviews are not repeated (section 12.4). The topic
-# workstreams of the allocation of 2026-12-19 stay known, at no share:
-# RANK_SHARES can still name them.
-WORKSTREAM_SHARES = {"packs": 15, "rationalisation": 5, "woodshop": 0, "aquaponics": 0,
+# technologies. Capability reviews are not repeated (section 12.4). Design
+# discovery resumes at a modest share (maintainer 2026-12-27): the woodshop,
+# then aquaponics. The other topic workstreams of the allocation of 2026-12-19
+# stay known, at no share: RANK_SHARES can still name them.
+WORKSTREAM_SHARES = {"packs": 15, "rationalisation": 5, "woodshop": 3, "aquaponics": 2,
                      "library": 0, "economics": 0, "exploratory": 0}
 #: Capabilities of a named workstream, by code prefix. Packs are the
 #: capabilities of AC build-pack designs; library and economics work on
@@ -986,6 +987,10 @@ def rank_system(code: str) -> int:
     return next((n for n, prefixes in enumerate(RANK_SYSTEMS) if code.startswith(prefixes)),
                 len(RANK_SYSTEMS))
 RANK_LOW, RANK_TARGET = 25, 45
+#: A queued job older than this is not reaching a worker: it is not work in hand, so
+#: it does not hold the ranking step off (maintainer 2026-12-27). The step still
+#: stops while all queued work, starved included, is twice RANK_TARGET.
+RANK_STALE_HOURS = 48
 RANK_PRIORITY = 0.7
 RANK_MIN_FINDINGS = 5  # fewer findings on a subject than this asks again
 RANK_PER_CAPABILITY = 2  # items per capability per pass

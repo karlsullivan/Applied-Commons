@@ -5414,6 +5414,67 @@ def test_capability_ranking_waits_while_work_is_in_hand(client, monkeypatch):
     assert ranked(client) == [("precision-turning", "graph-review")]  # up to the target, no further
 
 
+def test_starved_jobs_do_not_hold_the_ranking_step_off(client, monkeypatch):
+    """A job queued past RANK_STALE_HOURS is not reaching a worker: it is not work in
+    hand (maintainer 2026-12-27; 21 assessments starved for a week and kept ranking
+    off). All queued work, starved included, stays below twice the target, and the
+    starved jobs are listed."""
+    import main
+    from psycopg.rows import dict_row
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    discover(client)
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        have = main._rank_queue(cur)
+    old = "INSERT INTO jobs (job_type, status, worker, input, created_at) VALUES " \
+          "('candidate-assessment', 'queued', 'unassigned', '{}'::jsonb, NOW() - interval '3 days')"
+    sql(old)
+    monkeypatch.setenv("RANK_LOW", str(have + 1))
+    monkeypatch.setenv("RANK_TARGET", str(have + 1))
+    with psycopg.connect(DB_URL) as conn, conn.cursor(row_factory=dict_row) as cur:
+        assert main._rank_queue(cur) == have and main._rank_queue(cur, every=True) == have + 1
+    out = discover(client)
+    assert [(r["capability"], r["job_type"]) for r in out["ranked"]] == [
+        ("precision-turning", "graph-review")]
+    [starved] = out["starved"]
+    assert (starved["job_type"], starved["worker"], starved["jobs"]) == (
+        "candidate-assessment", "unassigned", 1)
+    # Work in hand is below the threshold, but starved work fills twice the target.
+    monkeypatch.setenv("RANK_LOW", str(have + 10))
+    monkeypatch.setenv("RANK_TARGET", str(have + 10))
+    for _ in range(have + 20):
+        sql(old)
+    assert ranked(client) == []
+
+
+def test_woodshop_discovery_scans_a_capability_short_of_designs(client, monkeypatch):
+    """Design discovery resumes in the woodshop and aquaponics workstreams (maintainer
+    2026-12-27): a capability there with fewer designs than technologies is scanned
+    with its technologies, and the assessment of a design found keeps the scan's
+    focus, so it is claimed beside other focused work. The exploratory workstream
+    still scans only a capability with no technology."""
+    import research
+    monkeypatch.setitem(research.WORKSTREAM_PREFIXES, "woodshop", ("precision-turning",))
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "woodshop=1")
+    seed_gap()
+    assert ranked(client)[0] == ("precision-turning", "candidate-discovery")
+    [(payload,)] = sql("SELECT input FROM jobs WHERE job_type = 'candidate-discovery' "
+                       "AND input->>'workstream' = 'woodshop'")
+    assert [t["code"] for t in payload["technologies"]] == ["gingery-lathe"]
+    assert payload["maintainer_focus"]["focus"] == "capability ranking: woodshop"
+    found = candidates("Shop Lathe Plans")
+    found["candidates"][0]["technology"] = "gingery-lathe"
+    job, r = run_job(client, "candidate-discovery", found)
+    assert r.status_code == 200, r.text
+    assert job["input"]["workstream"] == "woodshop"  # focused: claimed before the gap scan
+    [assessment] = discover(client)["assessment"]
+    [(a,)] = sql("SELECT input FROM jobs WHERE id = %s", assessment["id"])
+    assert a["workstream"] == "woodshop" and a["ranked_capability"] == "precision-turning"
+    assert a["maintainer_focus"]["focus"] == "capability ranking: woodshop"
+
+
 def test_capability_ranking_focuses_paused_work(client, monkeypatch):
     monkeypatch.delenv("PAUSED_JOB_TYPES")
     monkeypatch.setenv("RANK_TARGET", "1000")
@@ -5468,8 +5529,9 @@ def test_the_allocation_is_balanced_on_job_hours(client):
 def test_rank_shares_follow_the_allocation(monkeypatch):
     import research
     shares = research.rank_shares()
-    # Instruction 2026-12-26, section 12.2: targeted research 15, discovery and maintenance 5.
-    assert shares == {"packs": 0.75, "rationalisation": 0.25}
+    # Instruction 2026-12-26, section 12.2: targeted research 15, discovery and maintenance 5;
+    # design discovery at a modest share, the woodshop then aquaponics (maintainer 2026-12-27).
+    assert shares == {"packs": 0.6, "rationalisation": 0.2, "woodshop": 0.12, "aquaponics": 0.08}
     monkeypatch.setenv("RANK_SHARES", "packs=1,woodshop=3,unknown=5")
     assert research.rank_shares() == {"packs": 0.25, "woodshop": 0.75}
 
