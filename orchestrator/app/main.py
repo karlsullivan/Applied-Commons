@@ -5064,14 +5064,27 @@ def graph_decision(kind: str, item_id: int, item: graph.GraphDecision):
 
 #: A waiting job gains priority with age, so lower-priority work (need
 #: progress, discovery, literature) is not starved by a steady flow of
-#: higher-priority jobs (maintainer decision 2026-10-19). Capped, so a
-#: fresh verification or module job still goes first.
+#: higher-priority jobs (maintainer decision 2026-10-19): gently at first,
+#: so small differences in age do not reorder the queue, then, past
+#: STARVE_AFTER_DAYS, steeply enough that within about a week any eligible
+#: job overtakes fresh focused work (maintainer 2026-12-27: no eligible job
+#: waits indefinitely).
 #: Job types of which only one runs at a time: a standard verification can
 #: hold a long context for hours, and six at once filled the Spark's KV
 #: cache and stopped all other work (2026-12-12).
 SINGLE_FLIGHT = (modular.VERIFY,)
 AGING_PER_DAY = 0.01
 AGING_MAX = 0.15
+STARVE_AFTER_DAYS = 3
+STARVE_PER_DAY = 0.3
+STARVE_MAX = 2.0
+#: Engineering first (maintainer 2026-12-27: most of the Spark's AC work
+#: goes to producing designs): pack drafts and pack reviews go ahead of
+#: every other job. The bonus is more than any other job can reach
+#: (priority 1, focus 1, aging AGING_MAX and STARVE_MAX), so the order among
+#: other jobs, starvation prevention included, is unchanged by it.
+ENGINEERING = (research.BUILD_PACK, packs.REVIEW)
+ENGINEERING_FIRST = 3.5
 
 
 @app.post("/jobs/claim")
@@ -5126,7 +5139,10 @@ def claim_job(item: JobClaim):
                     ORDER BY
                         priority + LEAST(
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 * %s, %s
-                        ) + CASE WHEN input ? 'maintainer_focus'
+                        ) + LEAST(GREATEST(
+                            EXTRACT(EPOCH FROM NOW() - created_at) / 86400 - %s, 0) * %s, %s)
+                        + CASE WHEN job_type = ANY(%s) THEN %s ELSE 0 END
+                        + CASE WHEN input ? 'maintainer_focus'
                                    OR project_id IN (SELECT id FROM projects WHERE priority)
                                  THEN 1 ELSE 0 END
                         - CASE WHEN project_id IN (
@@ -5168,6 +5184,11 @@ def claim_job(item: JobClaim):
                     sorted(_paused_job_types()),
                     AGING_PER_DAY,
                     AGING_MAX,
+                    STARVE_AFTER_DAYS,
+                    STARVE_PER_DAY,
+                    STARVE_MAX,
+                    list(ENGINEERING),
+                    ENGINEERING_FIRST,
                     list(research.SOFTWARE_CATEGORIES),
                     research.FORMER_PRIMARY,
                     list(research.SOFTWARE_CATEGORIES),

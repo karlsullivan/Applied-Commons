@@ -2286,17 +2286,37 @@ def test_one_waiting_progress_job_per_need_is_refreshed(client):
 
 
 def test_waiting_jobs_gain_priority_with_age(client):
+    import main
+    import packs
+    from psycopg.types.json import Jsonb
     pid = project(client)
     old, new, urgent = (job(client, project_id=pid) for _ in range(3))
-    sql("UPDATE jobs SET priority = 0.53, created_at = NOW() - INTERVAL '12 days' WHERE id = %s", old)
-    sql("UPDATE jobs SET priority = 0.64 WHERE id = %s", new)
+    sql("UPDATE jobs SET priority = 0.53, created_at = NOW() - INTERVAL '2 days' WHERE id = %s", old)
+    sql("UPDATE jobs SET priority = 0.54 WHERE id = %s", new)
     sql("UPDATE jobs SET priority = 0.90 WHERE id = %s", urgent)
     order = [claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] for _ in range(3)]
     assert order == [urgent, old, new]
-    # The boost is capped: a month-old low-priority job stays behind fresh urgent work.
-    sql("UPDATE jobs SET status = 'queued', created_at = NOW() - INTERVAL '30 days' WHERE id = %s", old)
-    sql("UPDATE jobs SET status = 'queued', created_at = NOW() WHERE id = %s", urgent)
+    # Nothing eligible starves (maintainer 2026-12-27): past STARVE_AFTER_DAYS a
+    # waiting job gains steeply, and within about a week it overtakes fresh focused work.
+    requeue = lambda: sql("UPDATE jobs SET status = 'queued', worker = 'unassigned'")
+    requeue()
+    sql("UPDATE jobs SET input = input || %s WHERE id = %s", Jsonb({"maintainer_focus": {"focus": "now"}}), urgent)
+    sql("UPDATE jobs SET created_at = NOW() - INTERVAL '6 days' WHERE id = %s", old)
     assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == urgent
+    requeue()
+    sql("UPDATE jobs SET created_at = NOW() - INTERVAL '10 days' WHERE id = %s", old)
+    assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == old
+    # Engineering first: a fresh pack review goes ahead of the most a waiting,
+    # focused, top-priority job can reach.
+    requeue()
+    sql("UPDATE jobs SET priority = 1.0, input = input || %s, created_at = NOW() - INTERVAL '90 days' "
+        "WHERE id = %s", Jsonb({"maintainer_focus": {"focus": "long ago"}}), old)
+    [(review,)] = sql("INSERT INTO jobs (job_type, worker, priority, input) "
+                      "VALUES ('pack-review', 'unassigned', 0.9, '{}') RETURNING id")
+    assert claim(client, APOLLO, ["literature-collection", "pack-review"]).json()["job"]["id"] == review
+    assert claim(client, APOLLO, ["literature-collection", "pack-review"]).json()["job"]["id"] == old
+    assert main.ENGINEERING_FIRST > 1 + 1 + main.AGING_MAX + main.STARVE_MAX - min(
+        packs.REVIEW_PRIORITY, packs.DRAFT_PRIORITY)
 
 
 def test_progress_levels_are_capped_by_the_records(client):
