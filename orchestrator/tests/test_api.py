@@ -5004,6 +5004,54 @@ def finding_on(code, text, job_id=None, confidence=0.7):
     return fid
 
 
+def test_findings_are_verified_one_by_one_against_their_sources(client):
+    """Finding-level verification (maintainer 2026-12-27): findings the maintainer
+    names go, by record, to a literature job shown them with the sources their
+    research read. It records per finding a status, the source, the location, the
+    quoted passage, the reviewer and the date. Support needs an address the job
+    read, a location and a passage; a contradicted finding is disputed."""
+    from psycopg.types.json import Jsonb
+    pump_graph(client)
+    [(src_job,)] = sql("INSERT INTO jobs (job_type, worker, status, input) VALUES "
+                       "('literature-collection', 'apollo-hermes', 'completed', '{}') RETURNING id")
+    sql("INSERT INTO evidence (source_uri, title, metadata) VALUES (%s, %s, %s)",
+        "https://blog.example/pumps", "A blog quoting the pump sourcebook", Jsonb({"job_id": src_job}))
+    a, b, c = (finding_on("centrifugal-pump", t, src_job) for t in (
+        "Head falls with the square of speed.", "Efficiency peaks near 70 %.", "Seals last 20 years."))
+    [(loose,)] = sql("INSERT INTO findings (finding, confidence, subject_unresolved) VALUES ('no record', 0.5, true) RETURNING id")
+    r = client.post("/findings/verification-requests",
+                    json={"finding_ids": [a, b, c, loose, 999999], "note": "second-hand citations"})
+    assert r.status_code == 200, r.text
+    [queued] = r.json()["jobs"]
+    assert queued["findings"] == [a, b, c] and queued["subject"] == "centrifugal-pump"
+    assert {s["finding_id"]: s["why"] for s in r.json()["skipped"]} == {loose: "no record", 999999: "not found"}
+    again = client.post("/findings/verification-requests", json={"finding_ids": [a]}).json()
+    assert again == {"jobs": [], "skipped": [{"finding_id": a, "why": "already queued"}]}
+    j = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+    assert j["id"] == queued["job"] and [v["id"] for v in j["input"]["verify"]] == [a, b, c]
+    assert j["input"]["verify"][0]["sources_read"][0]["uri"] == "https://blog.example/pumps"
+    assert '"verifications"' in j["input"]["output_format"]
+    doe = "https://www.energy.gov/pump-sourcebook.pdf"
+    complete(client, j, {"summary": "checked", "findings": [], "evidence": [
+        {"source_uri": doe, "title": "Pump sourcebook", "source_type": "government"}], "verifications": [
+        {"finding_id": a, "status": "supported", "source_url": doe + "#p31", "locator": "p. 31",
+         "excerpt": "head varies as the square of speed"},
+        {"finding_id": b, "status": "supported", "source_url": "https://unread.example/", "locator": "p. 1",
+         "excerpt": "x"},
+        {"finding_id": c, "status": "contradicted",
+         "limitations": "The sourcebook gives 2 to 5 years for mechanical seals."},
+        {"finding_id": loose, "status": "supported", "source_url": doe, "locator": "p. 2", "excerpt": "y"}]})
+    got = {fid: (st, v) for fid, st, v in sql(
+        "SELECT id, status, verification FROM findings WHERE id IN (%s, %s, %s)", a, b, c)}
+    assert got[a][1]["status"] == "supported" and got[a][1]["locator"] == "p. 31"
+    assert got[a][1]["reviewer"] == f"{APOLLO} (job {j['id']})" and got[a][1]["verified_at"]
+    assert got[b][1] is None  # the address was not one the job read
+    assert got[c][0] == "disputed" and "2 to 5 years" in got[c][1]["limitations"]
+    own = client.get("/graph/implementations/centrifugal-pump/knowledge").json()["own"]
+    shown = {f["id"]: f for f in own["findings"]}
+    assert shown[a]["verification"]["status"] == "supported" and "verification" not in shown[b]
+
+
 def assessment(code, attribute, value, state="INFERRED", source=None, locator=""):
     return {"subject_type": "implementation", "subject": code, "attribute": attribute,
             "value": value, "state": state, **({"source": source} if source else {}),

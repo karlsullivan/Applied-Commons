@@ -3099,6 +3099,52 @@ def _apply_revisions(cur, job: dict, revisions) -> int:
     return done
 
 
+def _norm_url(url) -> str:
+    return str(url or "").strip().split("#")[0].rstrip("/")
+
+
+def _apply_verifications(cur, job: dict, entries, read: set, worker: str) -> dict:
+    """Record, finding by finding, what a verification job found (maintainer
+    2026-12-27): only for findings it was shown. Supported and partly-supported
+    need an address the job lists as read, a location and the quoted passage,
+    or the entry is refused. A contradicted finding is also disputed."""
+    shown = _known_ids(job["input"]) | {
+        int(v["id"]) for v in (job["input"] or {}).get("verify") or []
+        if isinstance(v, dict) and str(v.get("id", "")).isdigit()}
+    counts: dict[str, int] = {}
+    for e in entries if isinstance(entries, list) else []:
+        if not isinstance(e, dict):
+            continue
+        try:
+            fid = int(e.get("finding_id"))
+        except (TypeError, ValueError):
+            continue
+        status = str(e.get("status") or "").strip().lower()
+        url = str(e.get("source_url") or "").strip()
+        locator = str(e.get("locator") or "").strip()
+        excerpt = str(e.get("excerpt") or "").strip()
+        if fid not in shown or status not in research.VERIFY_STATES or (
+                status in ("supported", "partly-supported")
+                and not (url.startswith("http") and _norm_url(url) in read and locator and excerpt)):
+            counts["refused"] = counts.get("refused", 0) + 1
+            continue
+        record = {
+            "status": status, "source_url": url or None, "locator": locator[:300] or None,
+            "excerpt": excerpt[:600] or None,
+            "limitations": str(e.get("limitations") or "").strip()[:1000] or None,
+            "contradicting": [{k: str(c.get(k) or "")[:500] for k in ("source_url", "locator", "note")}
+                              for c in (e.get("contradicting") or [])[:5] if isinstance(c, dict)],
+            "reviewer": f"{worker} (job {job['id']})", "job_id": job["id"],
+            "verified_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        cur.execute("UPDATE findings SET verification = %s, status = CASE WHEN %s AND "
+                    "status <> 'superseded' THEN 'disputed' ELSE status END WHERE id = %s",
+                    (Jsonb(record), status == "contradicted", fid))
+        if cur.rowcount:
+            counts[status] = counts.get(status, 0) + 1
+    return counts
+
+
 def _apply_question_status(cur, job: dict, triage) -> int:
     """A review's triage of its project's questions (those it was shown)."""
     shown = {q["id"] for q in ((job["input"] or {}).get("known") or {}).get("questions") or []
@@ -5042,6 +5088,69 @@ def library_task_status(task_id: int, item: LibraryDecision):
             return {"id": row["id"], "status": row["status"]}
 
 
+class VerificationRequest(BaseModel):
+    finding_ids: list[int] = Field(min_length=1, max_length=500)
+    note: str = Field(default="", max_length=1000)
+
+
+@app.post("/findings/verification-requests", dependencies=MAINTAINER)
+def request_verification(item: VerificationRequest):
+    """Queue finding-level verification (maintainer 2026-12-27): the findings,
+    grouped by the record they are about, research.VERIFY_BATCH to a
+    literature job that reads the source each rests on. A finding with no
+    record, superseded, or already waiting for verification is skipped."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT id, finding, job_id, status, subject_capability_id AS cap, "
+                        "subject_implementation_id AS impl FROM findings WHERE id = ANY(%s) "
+                        "ORDER BY id", (item.finding_ids,))
+            rows = cur.fetchall()
+            cur.execute("SELECT (v->>'id')::bigint AS id FROM jobs, jsonb_array_elements("
+                        "CASE WHEN jsonb_typeof(input->'verify') = 'array' THEN input->'verify' "
+                        "ELSE '[]'::jsonb END) v WHERE job_type = %s AND status IN ('queued', 'running')",
+                        (research.LITERATURE,))
+            waiting = {r["id"] for r in cur.fetchall()}
+            found = {r["id"] for r in rows}
+            skipped = [{"finding_id": i, "why": "not found"}
+                       for i in dict.fromkeys(item.finding_ids) if i not in found]
+            groups: dict[tuple, list] = {}
+            for r in rows:
+                why = ("superseded" if r["status"] == "superseded" else "already queued"
+                       if r["id"] in waiting else "no record" if not (r["cap"] or r["impl"]) else None)
+                if why:
+                    skipped.append({"finding_id": r["id"], "why": why})
+                else:
+                    groups.setdefault((None if r["impl"] else r["cap"], r["impl"]), []).append(r)
+            sources = knowledge._finding_sources(
+                cur, sorted({r["job_id"] for r in rows if r["job_id"]}), per_job=8)
+            jobs = []
+            for (cap, impl), fs in groups.items():
+                subject = _subject_brief(cur, cap, impl) or {}
+                for i in range(0, len(fs), research.VERIFY_BATCH):
+                    part = fs[i:i + research.VERIFY_BATCH]
+                    ids = [f["id"] for f in part]
+                    text = research.VERIFY_QUESTION.format(
+                        n=len(part), name=subject.get("name") or subject.get("code") or "its record",
+                        ids=", ".join(map(str, ids)))
+                    cur.execute("INSERT INTO questions (question, status, priority, subject_capability_id, "
+                                "subject_implementation_id) VALUES (%s, 'open', %s, %s, %s) RETURNING id",
+                                (text, research.VERIFY_PRIORITY, cap, impl))
+                    qid = cur.fetchone()["id"]
+                    payload = research.verification_input(
+                        {"id": qid, "question": text, "subject": subject or None},
+                        [{"id": f["id"], "finding": f["finding"],
+                          "sources_read": sources.get(f["job_id"], [])} for f in part])
+                    payload["maintainer_focus"] = {"focus": "finding verification", "note": item.note,
+                                                   "pick": False}
+                    queued = _enqueue(cur, unit_key=f"{research.LITERATURE}:verify:{'-'.join(map(str, ids))}",
+                                      job_type=research.LITERATURE, priority=research.VERIFY_PRIORITY,
+                                      payload=payload, question_id=qid)
+                    jobs.append({"job": (queued or {}).get("id"), "question": qid,
+                                 "subject": subject.get("code"), "findings": ids})
+        conn.commit()
+    return {"jobs": jobs, "skipped": skipped}
+
+
 @app.post("/graph/{kind}/{item_id}/decision", dependencies=MAINTAINER)
 def graph_decision(kind: str, item_id: int, item: graph.GraphDecision):
     """The maintainer approves, rejects or reopens a need, capability or
@@ -5395,6 +5504,11 @@ def complete_job(job_id: int, item: JobComplete):
                     revised = _apply_revisions(cur, result, item.output.get("revisions"))
                     if revised:
                         extra["findings_revised"] = revised
+                    verified = _apply_verifications(cur, result, item.output.get("verifications"),
+                                                    {_norm_url(e.source_uri) for e in evidence},
+                                                    item.worker)
+                    if verified:
+                        extra["findings_verification"] = verified
                 if discovery is not None:
                     extra = {**extra, **_store_candidates(cur, result, discovery)}
                 elif assessment is not None:

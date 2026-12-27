@@ -207,11 +207,17 @@ def _finding_sources(cur, job_ids: list[int], per_job: int = 4) -> dict[int, lis
     return out
 
 
+def _verification(v: dict) -> dict:
+    """What a finding's verification says, as research and packs are shown it."""
+    return {k: v.get(k) for k in ("status", "source_url", "locator", "limitations", "reviewer",
+                                  "verified_at") if v.get(k)}
+
+
 def _findings(cur, column: str, ids: list[int], size: int) -> dict[int, list[dict]]:
     if not ids:
         return {}
     cur.execute(
-        f"SELECT id, {column} AS node, finding, confidence, status, job_id FROM findings "
+        f"SELECT id, {column} AS node, finding, confidence, status, job_id, verification FROM findings "
         f"WHERE {column} = ANY(%s) AND status <> 'superseded' "
         "ORDER BY confidence DESC NULLS LAST, id", (ids,))
     rows = cur.fetchall()
@@ -222,6 +228,7 @@ def _findings(cur, column: str, ids: list[int], size: int) -> dict[int, list[dic
             "id": r["id"], "finding": _clip(r["finding"], size), "confidence": r["confidence"],
             **({"status": r["status"]} if r["status"] == "disputed" else {}),
             "job_id": r["job_id"], "sources_read": sources.get(r["job_id"], []),
+            **({"verification": _verification(r["verification"])} if r["verification"] else {}),
             "quantitative": quantitative(r["finding"])})
     return out
 
@@ -452,6 +459,7 @@ def for_job(k: dict, own_limit: int = 80, inherited_limit: int = 40,
         return {"id": f["id"], "finding": _clip(f["finding"], size),
                 "confidence": f["confidence"],
                 **({"status": f["status"]} if f.get("status") else {}),
+                **({"verification": f["verification"]} if f.get("verification") else {}),
                 "sources_read": [s["uri"] for s in f["sources_read"]]}
 
     def assessment(a):

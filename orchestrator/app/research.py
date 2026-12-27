@@ -923,6 +923,52 @@ def served_layer(serves: list[str], layers: dict[str, int]) -> int | None:
     return min(served) if served else None
 
 
+#: Finding-level verification (maintainer 2026-12-27): a literature job shown
+#: findings in 'verify' reads the source each rests on and records, finding by
+#: finding, whether it supports it, where, and with what limits. An address
+#: that responds is not support: support is a passage, quoted, at a location.
+VERIFY_STATES = ("supported", "partly-supported", "not-supported", "contradicted",
+                 "source-unavailable")
+VERIFY_PRIORITY = 0.85
+VERIFY_BATCH = 8
+VERIFY_QUESTION = "Verify {n} findings about {name} against the sources they rest on (findings {ids})"
+
+
+def verification_input(question: dict, findings: list[dict]) -> dict[str, Any]:
+    """A literature job that verifies known findings rather than adding new ones."""
+    subject = question.get("subject")
+    return {
+        "question": question["question"],
+        **({"subject": subject} if subject else {}),
+        "verify": findings,
+        "instructions": (
+            "Verify the findings in 'verify', which Applied Commons already holds about the "
+            "subject; do not research new ones. For each, find and read the primary source it "
+            "rests on: the standard, regulation, agency publication, paper or manufacturer "
+            "document it names, at that body's own site or a faithful copy, not a page that "
+            "quotes or summarises it. 'sources_read' lists what the research that wrote it read. "
+            "Return one entry in 'verifications' per finding, with status: supported (the "
+            "source states it); partly-supported (it states part of it, or only under conditions "
+            "the finding leaves out: say which in limitations); not-supported (the source does "
+            "not state it); contradicted (the source states otherwise: give what it states in "
+            "limitations); or source-unavailable (you could not read the source: say what you "
+            "tried). For supported and partly-supported give source_url (the address you read, "
+            "also listed in evidence), locator (section, clause, table or page) and excerpt (the "
+            "passage, quoted, at most 500 characters); without all three the entry is not "
+            "recorded. List any other source that disagrees in contradicting. Never mark a "
+            "finding supported from a page that only quotes its source. Add a finding only to "
+            "correct one. " + _COMMON
+        ),
+        "output_format": (
+            '{"summary": "<one paragraph>", "verifications": [{"finding_id": 0, "status": '
+            '"supported|partly-supported|not-supported|contradicted|source-unavailable", '
+            '"source_url": "<url>", "locator": "", "excerpt": "", "limitations": "", '
+            '"contradicting": [{"source_url": "<url>", "locator": "", "note": ""}]}], '
+            '"findings": [], "evidence": [{"source_uri": "<url>", "title": "", "source_type": ""}]}'
+        ),
+    }
+
+
 def literature_input(question: dict) -> dict[str, Any]:
     """A question about a technical subject (closeout 2026-12-17), asked
     within a project or on its own."""
