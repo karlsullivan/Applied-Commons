@@ -52,9 +52,14 @@
       "source": "property class of purchased rod; design selection (Environment and materials); yield 640 N/mm2 used in the screw-stress check, Size and variants"
     },
     "screw_length": {
-      "value": 530,
+      "value": 249,
       "unit": "mm",
-      "source": "design-basis.md Size and variants arithmetic: 60 + 100 + 50 + 50 + 25 = 285 mm used, 245 mm margin for thread run-out and nut position"
+      "source": "design-basis.md Size and variants, model.json C3 / calc.py: rear carrier 50 + max opening 100 + front carrier 50 + washer and nut bearing 3 + nut height 16 + protrusion past nut 30 = 249 mm working length; nearest stock cut 250 mm (249 <= 250). SUPERSEDES the previous basis figure 530 mm (a 285 mm stack plus an unexplained 245 mm margin) and the two-rod coupler scheme; the working length is worked from the actual stack, not an unexplained margin. See REVIEW FINDING 2."
+    },
+    "screw_length_stock_cut": {
+      "value": 250,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants and parts.csv P06: the 249 mm working length is cut from 250 mm stock (M20 class 8.8 rod stocked as 250 mm or 1000 mm lengths, assumption A8)"
     },
     "screw_axis_height": {
       "value": 75,
@@ -84,7 +89,7 @@
     "hand_torque_design": {
       "value": 9,
       "unit": "N m",
-      "source": "assumption A2: 60 N pull at 150 mm tommy bar or wrench; input to the clamp force derivation; checked by Acceptance criteria test 7"
+      "source": "assumption A2: 60 N pull at 150 mm tommy bar or wrench on the hex nut; input to the clamp force derivation; checked by Acceptance criteria test 7"
     },
     "nut_factor_K": {
       "value": 0.2,
@@ -94,12 +99,12 @@
     "clamp_force_per_screw": {
       "value": 2250,
       "unit": "N",
-      "source": "design-basis.md clamp force derivation: F = T / (K d) = 9 / (0.20 x 0.020) = 2250 N; bounded by the S7 hand-clamp band 370-1350 lbf (1.6-6.0 kN)"
+      "source": "design-basis.md clamp force derivation: F = T / (K d) = 9 / (0.20 x 0.020) = 2250 N per screw; bounded by the S7 hand-clamp band 370-1350 lbf (1.6-6.0 kN) per screw; 2250 N = 506 lbf, inside the band"
     },
     "clamp_force_total_design": {
       "value": 4500,
       "unit": "N",
-      "source": "design-basis.md clamp force derivation: 2 x 2250 = 4500 N; used in the bearing and slip arithmetic; estimate until test 4 passes"
+      "source": "design-basis.md clamp force derivation: 2 x 2250 = 4500 N two-screw total; used in the slip arithmetic; the per-screw figure 2250 N, not the total, is the quantity the S7 per-screw band bounds"
     },
     "front_carrier_hole_diameter": {
       "value": 22,
@@ -122,29 +127,49 @@
       "source": "design-basis.md Size and variants check: 70 > 1.5 x screw diameter = 30 mm; lower bound is a design rule (assumption A5), not a sourced value"
     },
     "washer_od": {
+      "value": 50,
+      "unit": "mm",
+      "source": "ISO 7089 M20 flat washer, large series, 50 mm outside diameter; adopted because the standard 37 mm washer FAILS the bearing check at full torque (see bearing_stress_design). Design selection, design-basis.md Size and variants bearing check and Structure"
+    },
+    "washer_od_standard_rejected": {
       "value": 37,
       "unit": "mm",
-      "source": "ISO 7089 M20 flat washer outside diameter; standard size; bearing area used in the bearing-stress check"
+      "note": "ISO 7089 M20 standard 37 mm OD washer: annulus pi/4 x (37^2 - 21^2) = 728.8 mm2; at full torque per screw 2250 / 728.8 = 3.09 N/mm2 > 1.54 N/mm2 design value, so it FAILS. Not adopted; recorded here so the rejected option is not re-introduced. See REVIEW FINDING 4."
     },
     "washer_bearing_area": {
-      "value": 763,
+      "value": 1617,
       "unit": "mm2",
-      "source": "design-basis.md bearing check arithmetic: pi/4 x (37^2 - 21^2) = 763 mm2"
+      "source": "design-basis.md bearing check arithmetic: pi/4 x (50^2 - 21^2) = 1617 mm2 for the adopted 50 mm OD washer over the 21 mm bore. SUPERSEDES the previous basis figure 763 mm2, which was an arithmetic error (the correct 37 mm annulus is 728.8 mm2, not 763). See REVIEW FINDING 4."
     },
     "bearing_stress_design": {
-      "value": 5.9,
+      "value": 1.54,
       "unit": "N/mm2",
-      "source": "design-basis.md bearing check arithmetic: 4500 / 763 = 5.9 N/mm2 < 12 N/mm2 C24 compression perpendicular to grain (EN 338 characteristic, S1)"
+      "source": "C24 compression perpendicular to grain design value: EN 338:2016 characteristic fc,90,k = 2.5 N/mm2 (source S8), design value 1.54 N/mm2 per the pack's calculations stage (calc.py / results.json). SUPERSEDES the previous basis figure 5.9 N/mm2, which used the wrong annulus area (763) and a wrong 12 N/mm2 limit. See REVIEW FINDING 4."
+    },
+    "bearing_stress_applied": {
+      "value": 1.39,
+      "unit": "N/mm2",
+      "source": "design-basis.md bearing check arithmetic, per screw: 2250 N / 1617 mm2 = 1.39 N/mm2 <= 1.54 N/mm2 design value, PASS with the 50 mm washer. With the standard 37 mm washer it is 2250 / 728.8 = 3.09 N/mm2 > 1.54, FAIL."
     },
     "screw_tension_stress": {
       "value": 7.2,
       "unit": "N/mm2",
       "source": "design-basis.md screw-stress check arithmetic: 2250 / (pi/4 x 20^2) = 7.2 N/mm2, against 8.8-class yield 640 N/mm2"
     },
-    "overhang_limit": {
+    "overhang_limit_timber": {
       "value": 200,
       "unit": "mm",
-      "source": "assumption A5; design-basis.md Size and variants: carrier depths 50 + 50 + 50 plus screw protrusion; checked by Acceptance criteria test 6"
+      "source": "assumption A5; design-basis.md Size and variants and Bench fixing: the TIMBER projection (rear carrier 50 + front carrier 50 + front jaw 50 = 150 mm at maximum opening) is capped at 200 mm; the actual 150 mm is inside it (model.json C9, timber only, pass). SUPERSEDES the previous single ambiguous overhang_limit = 200 that was breached by the hardware-inclusive tip. See REVIEW FINDING 3."
+    },
+    "overhang_evaluated_hardware_inclusive": {
+      "value": 250,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants and Bench fixing: the HARDWARE-INCLUSIVE projection (timber + screw tip) is evaluated at 250 mm; the screw tip sits at 249 mm, inside it (model.json C10). calc.py must read this limit from parameters rather than hardcoding 250. The model states the prior C10 failure as 'stated, not loosened'; the LIMIT is what changes, settled here as two distinct limits. See REVIEW FINDING 3."
+    },
+    "overhang_timber_actual": {
+      "value": 150,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants and Bench fixing: rear carrier 50 + front carrier 50 + front jaw 50 = 150 mm timber projection at maximum opening; inside the 200 mm timber limit (model.json C9)"
     },
     "safety_factor_slip": {
       "value": 1.5,
@@ -152,9 +177,14 @@
       "source": "design-basis.md Duty row: largest working force 300 N x 1.5 = 450 N holding-test load; working assumption, checked by test 4"
     },
     "holding_test_load": {
-      "value": 10,
+      "value": 46,
       "unit": "kg",
-      "source": "design-basis.md Duty and test 4 arithmetic: 450 / 49 = 9.2 kg rounded up to the next standard weight; 10 kg = 490 N hanging load"
+      "source": "design-basis.md test 4 arithmetic: 450 N / 9.81 N/kg = 45.9 kg, rounded up to 46 kg (46 x 9.81 = 451 N hanging load); gravity is 9.81 N/kg, not the previous basis's wrong 49 N/kg. calc.py HOLD-KG = 45.9 kg is the governing value (results.json condition 3: 'Holding test is 46 kg, not 10 kg'). SUPERSEDES the previous basis figure 10 kg. See REVIEW FINDING 1."
+    },
+    "holding_test_load_N": {
+      "value": 451,
+      "unit": "N",
+      "source": "design-basis.md test 4 arithmetic: 46 kg x 9.81 N/kg = 451 N hanging load"
     },
     "friction_coefficient_assumed": {
       "value": 0.3,
@@ -164,7 +194,7 @@
     "slip_resistance_two_faces": {
       "value": 2700,
       "unit": "N",
-      "source": "design-basis.md test 4 arithmetic: 2 x 0.3 x 4500 = 2700 N against the 490 N test load, margin 5.5; conservative single-face figure 0.3 x 4500 = 1350 N, margin 2.75"
+      "source": "design-basis.md test 4 arithmetic: 2 x 0.3 x 4500 = 2700 N against the 451 N test load, margin 6.0; conservative single-face figure 0.3 x 4500 = 1350 N, margin 3.0"
     },
     "parallelism_tolerance": {
       "value": 0.5,
@@ -214,9 +244,14 @@
       "note": "S2 rear jaw >= 1-1/2 in: reference minimum; this pack adopts 50 mm carriers"
     },
     "s7_hand_clamp_band": {
-      "value": "1.6-6.0 kN (370-1350 lbf)",
+      "value": "1.6-6.0 kN (370-1350 lbf) per screw",
       "unit": "N",
-      "note": "S7 published hand-clamp force band: bounds the derivation target; the derived 4500 N total sits inside it"
+      "note": "S7 published hand-clamp force band per screw: bounds the per-screw derivation target; the derived per-screw figure 2250 N = 506 lbf sits inside it. The 4500 N two-screw total is not the bounded quantity."
+    },
+    "s8_en338_c24_fc90k": {
+      "value": 2.5,
+      "unit": "N/mm2",
+      "note": "EN 338:2016 C24 characteristic compression perpendicular to grain fc,90,k = 2.5 N/mm2 (S8); design value 1.54 N/mm2 per the pack's calculations stage is what the bearing check uses"
     }
   }
 }

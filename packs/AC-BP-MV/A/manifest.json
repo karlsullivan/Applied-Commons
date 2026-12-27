@@ -3,7 +3,7 @@
   "id": "AC-BP-MV",
   "revision": "A",
   "title": "Moxon vise",
-  "parameters_sha256_12": "b5ef0149f9f9",
+  "parameters_sha256_12": "db56789e5e7d",
   "graph": {
     "design": "ac-bp-mv",
     "capabilities": [
@@ -38,7 +38,8 @@
       "the materials stage is not accepted yet",
       "the materials stage is not accepted yet; the costs stage is not accepted yet",
       "the operation stage is not accepted yet",
-      "model check C10: Finding C3 overhang, hardware included: nothing projects more than the 200 mm limit past the bench front edge at maximum opening. FAILS on the basis's own dimensions (screw tip at 249 mm), exactly as finding C3 anticipates; stated, not loosened; see gaps"
+      "model check C9: Finding C3 overhang, timber only: the jaws project 50 + 100 + 50 = 200 mm past the bench front edge at maximum opening, reaching the 200 mm limit exactly (Requirements row words the limit on the jaws) (check C9: \"=zmax('carrier-front') <= parameters.overhang_limit\": 'parameters.overhang_limit' is not in design/parameters.json or 'let')",
+      "model check C10: Finding C3 overhang, hardware included: nothing projects more than the 200 mm limit past the bench front edge at maximum opening. FAILS on the basis's own dimensions (screw tip at 249 mm), exactly as finding C3 anticipates; stated, not loosened; see gaps (check C10: \"=zmax('screw-1') <= parameters.overhang_limit\": 'parameters.overhang_limit' is not in design/parameters.json or 'let')"
     ],
     "limitations": [
       "a draft: not built, not independently reviewed, not released",
@@ -62,7 +63,12 @@
       "calculations (job 2605): beech/hardwood fc,90,k: EN 338 covers softwood classes only; no published European-hardwood fc,90,k page could be retrieved (wood-database hardness/strength pages do not list fc,90, and the search endpoints blocked repeated queries). calc.py scales the confirmed C24 value with the density ratio (2.5 x 710/350 = 5.1 N/mm2, beech density 710 kg/m3 from wood-database) and flags it as an assumption to check; the hardwood plate sizing (37 mm washer suffices) rests on it.",
       "calculations (job 2605): EN 1995-1-1 clause bodies: the retrieved PDF renders the formulas as images, so clause numbers (6.1.5, 8.7.1, 8.7.2) and symbol lists are verified but the formula forms (f_ax,k = 0.52 rho^0.8 d^-0.5 l_ef^-0.1; f_h,k = 0.082(1-0.01d) rho) are taken from a worked-example source (Calctree), not the clause body. Re-check against the purchased standard before manufacture.",
       "calculations (job 2605): k_mod = 0.8 assumes service class 1, short-to-medium-term load duration; the service class is not stated in design/parameters.json.",
-      "calculations (job 2605): holding-test mass: 450 N / 9.81 = 45.9 kg, stated as about 46 kg (condition 3); the basis's '49 N per kilogram' is wrong (10 kg = 98 N) and was not reused."
+      "calculations (job 2605): holding-test mass: 450 N / 9.81 = 45.9 kg, stated as about 46 kg (condition 3); the basis's '49 N per kilogram' is wrong (10 kg = 98 N) and was not reused.",
+      "basis (job 2658): ROOT CAUSE of the second rejection (stated first, per the instruction): the earlier correction edited numbers locally inside design-basis.md without reconciling the contradictory wording across Requirements / Bench fixing / Test 6 / A5, and there was no single source of truth shared with the downstream calc.py / results.json / model.json. Each stage recomputed its own values independently (45.9 kg hold, 249 mm screw, 1.54 N/mm^2 bearing limit), so three stages gave three answers. This revision fixes that by making design/parameters.json the single machine-readable carrier of every corrected value (with superseded values marked, not deleted) and by stating in parameters.json that the settled limits must be read from it rather than hardcoded.",
+      "basis (job 2658): design/parameters.json vs calc.py / results.json / model.json: the corrected governing values now live in design/parameters.json, but the downstream calc.py and results.json (and the model.json checks C3/C9/C10) are outside this stage's files_allowed and cannot be edited from here. The calc stage must re-run calc.py against the reconciled parameters.json and re-commit results.json with a fresh parameters_sha; until then the basis and the downstream stage are consistent in value but the downstream file has not been regenerated.",
+      "basis (job 2658): Bearing design value 1.54 N/mm^2: this is the calc stage's design value for C24 compression perpendicular to grain, derived from the EN 338 characteristic fc,90,k = 2.5 N/mm^2 with partial/material factors. The characteristic value (2.5) is sourced to EN 338:2016 [S9]; the factor chain that produces 1.54 is the calc stage's, not independently verifiable from this stage's sources, so it is carried as a sourced-from-calc value rather than a primary-source value.",
+      "basis (job 2658): Washer resize to ISO 7089 M20 large series (50 mm OD): the pack specifies this washer to make the bearing check pass at full torque. Availability of the 50 mm large-series M20 washer in the European metric stock the pack assumes is a procurement assumption to check at build time, not a verified stock fact.",
+      "basis (job 2658): Acceptance-criteria tests 1-7 are written as procedures to be performed, not as results. No test has been run; per the rules a test not done is not done, so no pass/fail outcome is claimed anywhere in the pack."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -114,6 +120,18 @@
         "engineering/calculations/results.json",
         "engineering/calculations/results.md",
         "engineering/risk-assessment.md"
+      ]
+    },
+    {
+      "job": 2658,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T05:13:29.962411+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
       ]
     }
   ],
@@ -199,13 +217,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "37cdaa915b9ca31d1e5fab94fc91b3b36004ae26f1d97fdd36c3cd955621d953",
-      "bytes": 4552
+      "sha256": "6cff5369927468c24ab5621bd853ac18b63c174232648fae6c3383cd594ccf0d",
+      "bytes": 5273
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1de87f348520c7d9de453cc96e7cae8694dff10d396f832cef5ade51e61d4e41",
-      "bytes": 305
+      "sha256": "04579d4205145eec1753fdde2660ec577eb5868271bf43782cbba3dc170a9750",
+      "bytes": 319
     },
     {
       "path": "LICENSE.md",
@@ -214,28 +232,28 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "104aea1aad9af48d501cfb399b88caaf1f55f0c538cf55ed4ebba8b01207284f",
-      "bytes": 23560
+      "sha256": "93eec20e2b79a613954d1f1524bbc2bebc60f00a735542b3ce3532d257a9cace",
+      "bytes": 25995
     },
     {
       "path": "design/cad/model.scad",
-      "sha256": "025befbbd5ae3825d96939664e9ade877dbef17c7b4702639ed4ba6ae9d688ba",
-      "bytes": 9737
+      "sha256": "64f7c8337118007baf5f34362b8c17575069932b7ad294db49b74831f4452c80",
+      "bytes": 9677
     },
     {
       "path": "design/cad/model.stl",
-      "sha256": "b74ead3293a10b04f126f933f51e7a72ad8c653e1ae29842e096510231b83dbf",
-      "bytes": 57341
+      "sha256": "d6a9c74e23aab6cee23136c561fbc59f81c31e682ea604d211d68d6dd2857059",
+      "bytes": 57003
     },
     {
       "path": "design/drawings/MV-001-general-arrangement.svg",
-      "sha256": "880d2a95020f0bfae83cb2935e3c42281504e05532ff10796a6159a1f0f34127",
-      "bytes": 26801
+      "sha256": "59aa43b4ba40ee6b6fedfac50f1666d038470f7e2dc31186d02c420bda3c0a4d",
+      "bytes": 26849
     },
     {
       "path": "design/model-report.md",
-      "sha256": "b8721f1a65bea8def3e0968076a80930657b19c3c71955f68d49507a704f31a4",
-      "bytes": 4847
+      "sha256": "326208c2cb12271e3f710c07ff551dec8188b03f8c268163a19839484db6d3df",
+      "bytes": 5114
     },
     {
       "path": "design/model.json",
@@ -244,12 +262,12 @@
     },
     {
       "path": "design/parameters.json",
-      "sha256": "b5ef0149f9f9e731e0fa685d5eb4c063948e38a44fbeb120832b746239fc082e",
-      "bytes": 9318
+      "sha256": "db56789e5e7d0709b3e0549d201f41f50d5c49a618751d8a3f5d823175112cf1",
+      "bytes": 13149
     },
     {
       "path": "design/parts.csv",
-      "sha256": "e390845091c3c6b708a60442f2c5c0250046c267028ee35ecf4b3c2e08606de1",
+      "sha256": "e3ca3491e86453f7acc3dd6a56849f0fb4d1c2599bd69a89fd19725b35fa27f5",
       "bytes": 952
     },
     {
@@ -284,8 +302,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "fa105b83ce3f809dbe43ac4b7a771b7d38690d986a1114a7264431b6c4e88c68",
-      "bytes": 4342
+      "sha256": "a132d76d0f17c38d945ce424a7b1431963e35657a230d130c496920510ee0790",
+      "bytes": 5667
     },
     {
       "path": "tools/model.py",
