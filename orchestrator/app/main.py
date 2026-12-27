@@ -154,6 +154,9 @@ class JobCreate(BaseModel):
 class JobClaim(BaseModel):
     worker: str
     job_types: list[str]
+    #: This job only, if it is claimable by this worker (one of job_types,
+    #: queued for it or unassigned, or its lease lapsed); otherwise nothing.
+    job_id: int | None = None
 
 
 class FindingIn(BaseModel):
@@ -829,7 +832,7 @@ def _retry_failed(cur) -> list:
 
 
 def _enqueue(cur, *, unit_key, job_type, priority, payload,
-             project_id=None, question_id=None):
+             project_id=None, question_id=None, worker="unassigned"):
     # A paused type is still queued when the maintainer focuses it: the
     # claim takes such a job (Rev 2.0 pause).
     if job_type in _paused_job_types() and "maintainer_focus" not in payload:
@@ -837,11 +840,11 @@ def _enqueue(cur, *, unit_key, job_type, priority, payload,
     cur.execute(
         """
         INSERT INTO jobs (project_id, question_id, job_type, worker, priority, input, unit_key)
-        VALUES (%s, %s, %s, 'unassigned', %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (unit_key) WHERE unit_key IS NOT NULL DO NOTHING
-        RETURNING id, job_type, unit_key, priority;
+        RETURNING id, job_type, unit_key, priority, worker;
         """,
-        (project_id, question_id, job_type, min(max(priority, 0.0), 1.0),
+        (project_id, question_id, job_type, worker, min(max(priority, 0.0), 1.0),
          Jsonb(payload), unit_key),
     )
     return cur.fetchone()
@@ -4555,7 +4558,7 @@ def request_pack_review(item: packs.ReviewRequest):
                     raise HTTPException(status_code=404, detail="no such review of this pack revision")
             job = _enqueue(cur, unit_key=key, job_type=packs.REVIEW,
                            priority=packs.REVIEW_PRIORITY,
-                           payload=packs.review_input(item, earlier))
+                           payload=packs.review_input(item, earlier), worker=item.worker)
             if job is None:
                 cur.execute("SELECT id, job_type, unit_key, priority, status FROM jobs "
                             "WHERE unit_key = %s", (key,))
@@ -5066,6 +5069,7 @@ def claim_job(item: JobClaim):
                     SELECT id
                     FROM jobs
                     WHERE job_type = ANY(%s)
+                      AND (%s::bigint IS NULL OR id = %s::bigint)
                       AND NOT (job_type = ANY(%s) AND EXISTS (
                             SELECT 1 FROM jobs r WHERE r.job_type = jobs.job_type
                               AND r.status = 'running' AND r.lease_until >= NOW()))
@@ -5125,6 +5129,8 @@ def claim_job(item: JobClaim):
                 """,
                 (
                     item.job_types,
+                    item.job_id,
+                    item.job_id,
                     list(SINGLE_FLIGHT),
                     item.worker,
                     sorted(_paused_job_types()),

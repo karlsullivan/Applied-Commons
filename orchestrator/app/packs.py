@@ -61,6 +61,11 @@ class ReviewRequest(BaseModel):
     files: dict[str, str]
     check_report: str = Field(default="", max_length=20_000)
     focus: list[str] = Field(default_factory=list, max_length=20)
+    #: The worker the job is queued for. 'unassigned' (the default) lets AC's
+    #: worker take it; a named worker (the daily Mistral review window,
+    #: 'mistral-review') is the only one that claims it until a failed attempt
+    #: hands it back to AC's worker.
+    worker: str = Field(default="unassigned", pattern=r"^[a-z][a-z0-9-]{2,40}$")
     #: An earlier review of this pack revision (pack_reviews.id) that this
     #: request supplements: only the points in ``focus`` are reviewed, with
     #: what follows from them (follow-up audit 2026-12-22).
@@ -136,6 +141,9 @@ class PackReview(_Clipped):
 
 class PackReviewResult(BaseModel):
     review: PackReview
+    #: Who reviewed, as the completing worker names itself (a model and how it
+    #: was run); without it the review is AC's worker's.
+    reviewer: str | None = Field(default=None, max_length=300)
 
 
 def unit_key(req: ReviewRequest) -> str:
@@ -219,6 +227,7 @@ def _review_input(req: ReviewRequest, focus: str, lead: str) -> dict[str, Any]:
             '[{"source_uri": "<url>", "title": "", "source_type": ""}]}'
         ),
         "check_report": req.check_report,
+        "focus": list(req.focus),
         "files": req.files,
     }
 
@@ -227,7 +236,8 @@ def store_review(cur, job: dict, result: PackReviewResult) -> dict[str, Any]:
     """Record the review against the manifest hash it read."""
     payload = job["input"] or {}
     r = result.review
-    reviewer = f"ac-research worker (pack-review job {job['id']})"
+    reviewer = (f"{result.reviewer.strip()} (pack-review job {job['id']})" if (result.reviewer or "").strip()
+                else f"ac-research worker (pack-review job {job['id']})")
     cur.execute(
         "INSERT INTO pack_reviews (pack_id, revision, manifest_sha256, job_id, reviewer, "
         "recommendation, summary, findings, checked, unchecked) VALUES "

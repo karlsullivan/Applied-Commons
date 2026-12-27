@@ -3619,6 +3619,45 @@ def test_a_pack_review_is_queued_once_per_manifest_and_stored(client):
     assert stored[0]["reviewer"].startswith("ac-research worker (pack-review job")
 
 
+def test_a_pack_review_queued_for_a_named_worker_is_claimed_only_by_it(client):
+    """The daily Mistral review window (2026-12-27): the draft run queues a stage
+    review for 'mistral-review'; AC's worker does not take it; a failed attempt
+    hands it back to AC's worker."""
+    MISTRAL = "mistral-review"
+    r = client.post("/packs/reviews/requests", json=pack_request(worker=MISTRAL))
+    assert r.status_code == 200 and r.json()["job"]["worker"] == MISTRAL, r.text
+    jid = r.json()["job"]["id"]
+    assert claim(client, APOLLO, ["pack-review"]).json()["job"] is None
+    job = client.post("/jobs/claim", json={"worker": MISTRAL, "job_types": ["pack-review"],
+                                           "job_id": jid}).json()["job"]
+    assert job["id"] == jid and job["input"]["focus"] == ["the tipping calculation"]
+    client.post(f"/jobs/{jid}/fail", json={"worker": MISTRAL, "error": "no answer"})
+    assert claim(client, APOLLO, ["pack-review"]).json()["job"]["id"] == jid
+    client.post(f"/jobs/{jid}/fail", json={"worker": APOLLO, "error": "x"})
+    job = client.post("/jobs/claim", json={"worker": MISTRAL, "job_types": ["pack-review"],
+                                           "job_id": jid}).json()["job"]
+    out = pack_review_out("approve")
+    out["reviewer"] = "Mistral 5 Nano (mistral5-nano, reasoning effort low), a different model"
+    done = client.post(f"/jobs/{jid}/complete", json={"worker": MISTRAL, "output": out})
+    assert done.status_code == 200, done.text
+    [stored] = client.get("/packs/reviews", params={"pack_id": "AC-BP-WB"}).json()
+    assert stored["reviewer"] == f"{out['reviewer']} (pack-review job {jid})"
+    assert client.post("/packs/reviews/requests",
+                       json=pack_request(manifest_sha256="c" * 64, worker="Bad Name")).status_code == 422
+
+
+def test_a_claim_naming_a_job_gets_that_job_or_nothing(client):
+    pid = project(client)
+    first, second = job(client, project_id=pid), job(client, project_id=pid)
+    other = job(client, job_type="candidate-discovery", project_id=pid)
+    named = lambda jid: client.post("/jobs/claim", json={
+        "worker": APOLLO, "job_types": ["literature-collection"], "job_id": jid}).json()["job"]
+    assert named(other) is None
+    assert named(second)["id"] == second
+    assert named(second) is None
+    assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == first
+
+
 def test_a_supplemental_pack_review_checks_named_points_of_an_earlier_one(client):
     """Follow-up audit 2026-12-22: the same manifest is reviewed once, and a
     correction to it is checked by a supplement that names the earlier review
