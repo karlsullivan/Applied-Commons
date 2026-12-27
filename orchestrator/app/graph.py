@@ -39,7 +39,7 @@ import re
 from typing import Any, ClassVar
 
 from psycopg.types.json import Jsonb
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 import acceptance
 import research
@@ -955,10 +955,14 @@ class SecondaryIn(_Clipped):
 
 class RelationIn(_Clipped):
     """``technology`` is composed of, enabled by, an alternative to,
-    manufactured with or maintained with ``related``: two technologies."""
+    manufactured with or maintained with ``related``, a technology.
+    ``technology`` is a technology or, for every kind but alternative-to, a
+    design (manufacturing dependencies, maintainer 2026-12-27). Manufactured-with
+    edges sharing a ``route`` are one way to make it; routes are alternatives."""
     technology: str
     related: str
     kind: str
+    route: str = Field(default="", pattern=r"^[a-z0-9-]{0,40}$")
     note: str = Field(default="", max_length=1000)
     state: str = "INFERRED"
     source: str | None = None
@@ -975,6 +979,12 @@ class RelationIn(_Clipped):
         if value not in RELATION_KINDS:
             raise ValueError(f"kind must be one of {RELATION_KINDS}")
         return value
+
+    @model_validator(mode="after")
+    def _route(self):
+        if self.route and self.kind != "manufactured-with":
+            raise ValueError("only a manufactured-with relation has a route")
+        return self
 
     @field_validator("state", mode="before")
     @classmethod
@@ -1451,12 +1461,15 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
             "safety_critical": critical})
 
     for r in item.relations:
-        what = f"relation {r.technology} {r.kind} {r.related}"
+        what = f"relation {r.technology} {r.kind} {r.related}" + (f" (route {r.route})" if r.route else "")
         ends = [up.lookup("implementations", "code", c) for c in (r.technology, r.related)]
-        bad = [c for c, row in zip((r.technology, r.related), ends)
-               if row is None or row["kind"] != "technology" or row["status"] == "rejected"]
+        bad = [c for n, (c, row) in enumerate(zip((r.technology, r.related), ends))
+               if row is None or row["status"] == "rejected" or not (
+                   row["kind"] == "technology"
+                   or (n == 0 and row["kind"] == "design" and r.kind != "alternative-to"))]
         if bad:
-            up.skip(f"{what}: {', '.join(bad)} is not a live technology")
+            up.skip(f"{what}: {', '.join(bad)} is not a live technology"
+                    + (" or design" if r.kind != "alternative-to" and bad == [r.technology] else ""))
             continue
         if ends[0]["id"] == ends[1]["id"]:
             up.skip(f"{what}: a technology cannot relate to itself")
@@ -1467,10 +1480,11 @@ def apply_update(cur, item: GraphUpdate) -> dict[str, Any]:
         if up.hold(what):
             continue
         state, source_id = up.evidence(r.state, r.source, what)
-        _edge(up, "technology_relations", "technology_id, related_id, kind",
-              ("technology_id", "related_id", "kind"), {
+        _edge(up, "technology_relations", "technology_id, related_id, kind, route",
+              ("technology_id", "related_id", "kind", "route"), {
             "technology_id": ends[0]["id"], "related_id": ends[1]["id"], "kind": r.kind,
-            "note": r.note, "state": state, "source_id": source_id, "locator": r.locator})
+            "route": r.route, "note": r.note, "state": state, "source_id": source_id,
+            "locator": r.locator})
 
     for s in item.secondary:
         what = f"secondary capability {s.technology} -> {s.capability}"
@@ -2038,8 +2052,8 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
                 "WHERE status = 'rejected' AND decision_note LIKE 'Superseded%%' ORDER BY code")
     retired = cur.fetchall()
     impl_ids = [i["id"] for i in impls]
-    cur.execute("SELECT r.id, a.code AS technology, b.code AS related, r.kind, r.note, r.state, "
-                "s.key AS source, r.locator FROM technology_relations r "
+    cur.execute("SELECT r.id, a.code AS technology, b.code AS related, r.kind, r.route, r.note, "
+                "r.state, s.key AS source, r.locator FROM technology_relations r "
                 "JOIN implementations a ON a.id = r.technology_id "
                 "JOIN implementations b ON b.id = r.related_id "
                 "LEFT JOIN graph_sources s ON s.id = r.source_id "

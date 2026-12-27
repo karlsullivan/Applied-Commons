@@ -5084,6 +5084,63 @@ def test_findings_are_verified_one_by_one_against_their_sources(client):
     assert shown[a]["verification"]["status"] == "supported" and "verification" not in shown[b]
 
 
+def test_manufacturing_pathways_from_a_starting_configuration(client):
+    """Manufacturing dependencies (maintainer 2026-12-27): a design is made with
+    technologies by alternative routes; a built design provides its technology;
+    parts never block a build and come from outside when nothing provides them;
+    designs that need each other with no way in are reported as circular."""
+    tech = [("hand-tools", "Hand tools"), ("power-tools", "Power tools"), ("benches", "Workbenches"),
+            ("lathes", "Lathes"), ("mills", "Milling machines"), ("bearings", "Rolling bearings"),
+            ("castings", "Sand casting"), ("electricity", "Mains electricity")]
+    design = [("bench-a", "Bench A", "benches"), ("lathe-a", "Lathe A", "lathes"), ("mill-a", "Mill A", "mills"),
+              ("foundry-a", "Foundry A", "castings"), ("loose-a", "Loose A", "power-tools")]
+    out = post_graph(client, {
+        "origin": "maintainer", "proposed_by": "test", "summary": "a workshop",
+        "capabilities": [{"code": "shop", "name": "Workshop production"}],
+        "implementations": [{"code": c, "kind": "technology", "capability": "shop", "name": n} for c, n in tech]
+        + [{"code": c, "kind": "design", "capability": "shop", "name": n, "technology": t} for c, n, t in design],
+        "relations": [
+            {"technology": "bench-a", "related": "hand-tools", "kind": "manufactured-with", "route": "hand"},
+            {"technology": "bench-a", "related": "power-tools", "kind": "manufactured-with", "route": "power"},
+            {"technology": "lathe-a", "related": "benches", "kind": "manufactured-with"},
+            {"technology": "lathe-a", "related": "castings", "kind": "manufactured-with"},
+            {"technology": "lathe-a", "related": "bearings", "kind": "composed-of"},
+            {"technology": "lathe-a", "related": "electricity", "kind": "enabled-by"},
+            {"technology": "mill-a", "related": "lathes", "kind": "manufactured-with"},
+            {"technology": "castings", "related": "mills", "kind": "manufactured-with"},
+            {"technology": "bench-a", "related": "lathes", "kind": "alternative-to"}]})
+    assert any("bench-a alternative-to lathes" in s for s in map(str, out["skipped"]))
+    r = client.post("/graph/updates", json={"origin": "maintainer", "proposed_by": "test", "summary": "x",
+                                           "relations": [{"technology": "lathe-a", "related": "bearings",
+                                                          "kind": "composed-of", "route": "a"}]})
+    assert r.status_code == 422
+    alone = client.get("/graph/pathways", params={"have": "hand-tools"}).json()
+    assert [[d["code"] for d in s["designs"]] for s in alone["steps"]] == [["bench-a"]]
+    assert alone["steps"][0]["designs"][0]["route"] == "hand"
+    assert {u["code"] for u in alone["unreachable"]} == {"foundry-a", "lathe-a", "mill-a"}
+    assert alone["circular"] == [["foundry-a", "lathe-a", "mill-a"]]
+    assert alone["unrecorded"] == ["loose-a"]
+    seeded = client.get("/graph/pathways", params={"have": "hand-tools,castings"}).json()
+    assert [[d["code"] for d in s["designs"]] for s in seeded["steps"]] == [
+        ["bench-a"], ["lathe-a"], ["mill-a"], ["foundry-a"]]
+    bench, lathe = seeded["steps"][0]["designs"][0], seeded["steps"][1]["designs"][0]
+    assert bench["provides"] == "benches" and bench["enables"] == ["lathe-a"]
+    assert lathe["uses"] == {"benches": "bench-a", "castings": "start"}
+    assert lathe["parts"] == [{"technology": "bearings", "supplied_by": "external"}]
+    assert lathe["operates_with"] == [{"technology": "electricity", "available": False}]
+    assert seeded["external"] == {"bearings": ["lathe-a"]} and seeded["circular"] == []
+    m = client.get("/graph/implementations/bench-a/manufacturing").json()
+    assert m["provides"] == "benches" and m["enables"] == ["lathe-a"]
+    assert m["routes"] == {"hand": [{"technology": "hand-tools", "designs": []}],
+                           "power": [{"technology": "power-tools", "designs": ["loose-a"]}]}
+    assert client.get("/graph/implementations/foundry-a/manufacturing").json()["inherited_routes"] is True
+    starts = {s["key"]: s for s in client.get("/graph/pathways/starts").json()}
+    assert "trac-used-tractor" in starts["agricultural"]["technologies"]
+    assert "ws-hand-measuring-layout" in starts["agricultural"]["technologies"]
+    assert "trac-used-tractor" not in starts["advanced"]["technologies"]
+    assert client.get("/graph/pathways", params={"start": "nowhere"}).status_code == 404
+
+
 def test_a_new_packs_material_findings_go_to_verification(client):
     """When a pack's first stage is queued, the findings of its brief that state
     a quantity or a hazard and are not verified go to verification (maintainer

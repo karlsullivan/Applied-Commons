@@ -12,6 +12,7 @@ import knowledge
 import library
 import modular
 import packs
+import pathways
 import research
 
 import psycopg
@@ -4839,6 +4840,44 @@ def graph_export(candidates: bool = False):
     with db() as conn:
         with conn.cursor() as cur:
             return graph.export(cur, candidates)
+
+
+@app.get("/graph/pathways/starts")
+def graph_pathway_starts():
+    """The generic starting configurations (maintainer 2026-12-27)."""
+    return pathways.starts()
+
+
+@app.get("/graph/pathways")
+def graph_pathways(start: str = "agricultural", have: str | None = None):
+    """Manufacturing pathways (maintainer 2026-12-27, Phase 2): the designs
+    buildable from a starting configuration, or from the technologies listed
+    in ``have`` (comma-separated), step by step, with what each uses,
+    provides and enables; those out of reach and what they miss; groups that
+    need each other with no way in; designs with no manufacturing recorded;
+    and the parts that come from outside."""
+    if have:
+        techs = [t.strip() for t in have.split(",") if t.strip()]
+    else:
+        techs = pathways.start_technologies(start)
+        if techs is None:
+            raise HTTPException(status_code=404, detail=f"no starting configuration {start!r}")
+    with db() as conn:
+        with conn.cursor() as cur:
+            out = pathways.plan(cur, techs)
+    return {"start": None if have else start, **out}
+
+
+@app.get("/graph/implementations/{code}/manufacturing")
+def graph_manufacturing(code: str):
+    """What a technology or design is made with (by route), made of, operated
+    with and maintained with, and what it enables and supplies."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            out = pathways.of_record(cur, code)
+    if out is None:
+        raise HTTPException(status_code=404, detail="no such technology or design")
+    return out
 
 
 @app.get("/graph/implementations/{code}/knowledge")
