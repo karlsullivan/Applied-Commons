@@ -2,4 +2,4 @@
 
 ## Revision A (draft 2026-12-27)
 
-- Drafted by AC build-pack jobs 2372 (basis), 2452 (model), 2604 (model), stage by stage, from the released packs' format. engineering/review.md says which stages have been reviewed. Not built, not independently reviewed, not released.
+- Drafted by AC build-pack jobs 2372 (basis), 2452 (model), 2604 (model), 2680 (basis), stage by stage, from the released packs' format. engineering/review.md says which stages have been reviewed. Not built, not independently reviewed, not released.

@@ -3,7 +3,7 @@
   "id": "AC-BP-TC",
   "revision": "A",
   "title": "Wall-hung tool cabinet",
-  "parameters_sha256_12": "5c11c8469dec",
+  "parameters_sha256_12": "c90f5d90d326",
   "graph": {
     "design": "ac-bp-tc",
     "capabilities": [
@@ -54,7 +54,13 @@
       "model (job 2604): design/parameters.json: cleat.engagement (63.6 mm = 90 x sin 45 deg) is the bevel-face length, not the vertical bearing overlap of two seated cleats; the review (finding 5) requires it removed. The model does not use it - it checks the overlap against the panel thickness - and the basis should either drop the parameter or redefine it as the vertical overlap of the seated pair.",
       "model (job 2604): design-basis.md: must state what the 200 mm envelope depth includes. The model places the carcass body from y = 2t (back inner face) to y = D, with the back at y t to 2t, so the external depth (back outer face to door outer face) is D = 200 mm and the cabinet projects 218 mm from the wall (200 + the 18 mm cleat layer); the basis should say whether its 200 mm is the external carcass depth on this convention and note the 218 mm wall projection (finding 5).",
       "model (job 2604): design-basis.md: the basis gives no mounting height, but the model needs one to place the cabinet in the frame. The model's let puts the cabinet top at z = 1400 mm with a note that this is a pack reference only (no check depends on it); the basis should either adopt a mounting-height reference or confirm the builder sets it on site (finding 5).",
-      "model (job 2604): design/model.json: the 45 degree bevels on the cleats are cutting operations on the top edge (wall cleat) and bottom edge (cabinet cleat); the ac-pack-model/1 box parts cannot draw a bevel, so the bevel is stated in the model notes and the z overlap of the two boxes equals t (the bevel height in 18 mm stock). The drawing/CAD stage must add the bevel cut from this note."
+      "model (job 2604): design/model.json: the 45 degree bevels on the cleats are cutting operations on the top edge (wall cleat) and bottom edge (cabinet cleat); the ac-pack-model/1 box parts cannot draw a bevel, so the bevel is stated in the model notes and the z overlap of the two boxes equals t (the bevel height in 18 mm stock). The drawing/CAD stage must add the bevel cut from this note.",
+      "basis (job 2680): Contents load (20 kg): no tool-weight source was available in the brief; the value is stated as an assumption to check, not a measurement.",
+      "basis (job 2680): Cost constraints: no priced source or budget was given in the design record; the Requirements row states 'not applicable: no cost source in the brief' and no euro figure is asserted.",
+      "basis (job 2680): Dynamic pull-out/tension utilisation (concrete and block): the earlier 672 N figure is withdrawn; a verifiable tension model requires the actual fixing geometry and an explicit bearing/pivot assumption, which is a calculations-stage derivation. Basis files state the capacity limits (SWL 954 N per screw concrete, 378 N block) but no tension utilisation.",
+      "basis (job 2680): Cabinet self-weight 12.37 kg is computed from parts areas x S4 density, not weighed; it must be checked against the final cut list before the calculations stage relies on it.",
+      "basis (job 2680): Dynamic factor 2.0 is an unsourced engineering assumption for door-slam/tool-drop; it is flagged in Assumptions, not derived.",
+      "basis (job 2680): No physical test report exists for this design (E0 concept stage); the proof-load step is specified as an acceptance criterion but has not been performed."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -91,6 +97,18 @@
       "completed_at": "2026-12-25T23:31:45.020358+00:00",
       "files": [
         "design/model.json"
+      ]
+    },
+    {
+      "job": 2680,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T03:52:35.567724+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
       ]
     }
   ],
@@ -176,13 +194,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "0bae570ee34390a067f578fbed3e16efd695dab4c74b44aa6d3f56b3144555bb",
-      "bytes": 2206
+      "sha256": "f3fef770d5ec585d2e3784a3b6aa680832605b7cce381d42891448d96d946dc4",
+      "bytes": 2858
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "74f14add3899409fa3e709f19590ebeac8ee61a8677018d85d87fed97df7fb7e",
-      "bytes": 284
+      "sha256": "a061c2e569d0c63a0773b69b0c5873234ad931f527047db203116f23e4aa3aeb",
+      "bytes": 298
     },
     {
       "path": "LICENSE.md",
@@ -191,8 +209,8 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "730ed03de8087cdac4e15203fbf714ec41caae1ba97ae7ef7986a5e292a1a9ed",
-      "bytes": 12061
+      "sha256": "55a60f8984e113bb2d21d6b4d7ba72a7e56c082df1d7c8cdee87d1e6aae96c16",
+      "bytes": 15652
     },
     {
       "path": "design/cad/model.scad",
@@ -211,7 +229,7 @@
     },
     {
       "path": "design/model-report.md",
-      "sha256": "dc96591b6ebc22d19ed7e6ee8f7d8d78946763e40ad21546a3cd701c60e68d4b",
+      "sha256": "fcf99837c381e6e3b378893bb7c615aee21b0f808f7c57043fa60fc3c3431ebe",
       "bytes": 6250
     },
     {
@@ -221,8 +239,8 @@
     },
     {
       "path": "design/parameters.json",
-      "sha256": "5c11c8469dec7ca53cb037f4f67ec5c8c06d5bbbdc7d059f0374bf1e0d25e781",
-      "bytes": 5751
+      "sha256": "c90f5d90d3262a76ff9110588ff0f70b43e56bd2c2251c3ac35c83b2f8b73600",
+      "bytes": 7832
     },
     {
       "path": "design/parts.csv",
@@ -241,8 +259,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "3bd87b1da3a2508913c4017ef7603e07bc6ee9c5c8af068efcf678866c4c1920",
-      "bytes": 5467
+      "sha256": "fb44c968a2885502fe52aa76636ddb6a15ba5b64f8597e85a66f0f7372edf51c",
+      "bytes": 6641
     },
     {
       "path": "tools/model.py",
