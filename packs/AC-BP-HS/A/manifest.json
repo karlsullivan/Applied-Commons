@@ -3,7 +3,7 @@
   "id": "AC-BP-HS",
   "revision": "A",
   "title": "Shaving horse with a foot-operated pivoting clamp",
-  "parameters_sha256_12": "7f344c809afa",
+  "parameters_sha256_12": "fd3b479903cc",
   "graph": {
     "design": "ac-bp-hs",
     "capabilities": [
@@ -48,7 +48,12 @@
       "basis (job 2440): Linkage efficiency 0.7 (pin friction, link alignment) is an assumption to check by measuring clamp force against foot force on the prototype.",
       "basis (job 2440): Fastener capacities (ISO 8.8 screws, M12 pivot bolt) are supplier-declared, not computed here.",
       "basis (job 2440): The <= EUR 150 material cost is an estimate marked supplier-declared; no price source was retrieved for this revision.",
-      "basis (job 2440): No commissioning or slip test has been run; the acceptance criteria are stated but unverified (a test not done is not done)."
+      "basis (job 2440): No commissioning or slip test has been run; the acceptance criteria are stated but unverified (a test not done is not done).",
+      "basis (job 2679): Requirement wording to correct: the requirements list a '>=500 N frictional hold (two clamping faces)' AND a separate '250 N drawknife pull' as if the latter demanded 500 N of normal force. It does not: with mu = 0.5 and two faces the 250 N tangential pull needs only 250 N of normal force, and the 500 N frictional hold is already a margin above it. The prior draft's 506 N foot force at the 60 mm position was the direct consequence of its non-class-1 jaw topology (head and tail on the same side of pivot P, |PT|=100 mm, force ratio capped at 1.5), not of a shortfall in the requirement. The requirement is correct; the linkage was wrong.",
+      "basis (job 2679): Foot-stroke reachability is a requirement the prior basis never stated: the pad must stay within 40-280 mm above the floor AND be reachable from the seated position. The first re-derivation satisfied the force criterion but drove the pad to x = 1111 mm (unreachable) and in another pass raised the pad z = 100 -> 245 mm during the press (wrong action) and dropped it 36 mm below the floor. This revision adds the seated-reachability and monotonic-descent constraints explicitly; they are what makes the result buildable rather than merely arithmetically correct.",
+      "basis (job 2679): Link length L is a free parameter, not a derived one. Prescribing both the foot-pad position and a rigid link length over-determines the kinematics: every one of ~40,000 sampled configurations in the prior optimisation failed link closure (residual 40000), which is why the prior pass reported 'no valid topology'. L is now solved from the geometry's own |TK| range (L = 828 mm closes exactly at all four stroke states, residual 0.0000 mm).",
+      "basis (job 2679): The friction/interface efficiency of 0.7 is an assumption carried from the prior basis, not a measured value. It is applied to the treadle and link path. If a build finds the actual efficiency lower (dry wood-on-wood, loose pins), the 32% margin absorbs roughly down to an efficiency of 0.47; below that the foot force approaches the 450 N limit. This is the single largest sensitivity in the force result and is the first thing a prototype should measure.",
+      "basis (job 2679): The jaw envelope is quoted as 99 mm clear at the open state rather than the 'about 90 mm' the brief implies, because the verified check table puts the open head at (1291.1, 709.0), giving |PH| = 150 mm exactly and 99 mm of clear opening. The 5-99 mm envelope is the honest range; quoting 90 mm would overstate nothing but understate capacity."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -86,6 +91,18 @@
       "stage": "basis",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-23T09:51:08.889180+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 2679,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T15:01:02.028355+00:00",
       "files": [
         "ATTRIBUTION.md",
         "design-basis.md",
@@ -175,13 +192,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "e9d320190297122a8fa58c74dde78075b08a1ce4838931598f416ec5bf51efef",
-      "bytes": 3727
+      "sha256": "431c374959ca6ab9ae6573b0c26a9f11858580c6fc297adbc9b5e647cfdbaea6",
+      "bytes": 3965
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "6973d141343ea5492de253e06552b22e08645e438b35bde1322870a12ab72217",
-      "bytes": 284
+      "sha256": "b997be4d9bd24ed7c3cc03c02bb57ef3aa682793eb388e380d8547a9978e16fa",
+      "bytes": 298
     },
     {
       "path": "LICENSE.md",
@@ -190,13 +207,13 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "70f6c7e288b9d3ae16d6d24be6f3c3fd7d5b8f3d53d0bdce9b017337887676f4",
-      "bytes": 19969
+      "sha256": "9c0f1314a5528140a75e680c0bef0de9194c10fd938d63d4672bcc588c330086",
+      "bytes": 16088
     },
     {
       "path": "design/parameters.json",
-      "sha256": "7f344c809afa02e309974f873bde16de32918dddc6af8a00eb367fc95d36a30c",
-      "bytes": 3459
+      "sha256": "fd3b479903cce2f55abf9ec44c6ef0a2532813bb990d5d081877d978e3b2f0a6",
+      "bytes": 5073
     },
     {
       "path": "engineering/review.md",
@@ -210,8 +227,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "25d3e27532811c59569b25c47808bcacab8606884fb94c4f5c80fdc7ac95ac8f",
-      "bytes": 5660
+      "sha256": "eed69033c97c62a6c11b185fe52c47e574dcaf97d1b7b8d015a701bf1a3327f7",
+      "bytes": 6003
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Sources
 
-AC-BP-HS revision A, stage basis. Every source the pack relies on, with URL, licence and what it supports. Keys S1 to S9 are cited in design-basis.md and design/parameters.json; S10 is the internal technology record, listed for context. The technology basis is unchanged from the earlier basis stage; this revision corrects the mechanism geometry (two-lever + link) and the cross-section, not the sources.
+AC-BP-HS revision A, stage basis. Every source the pack relies on, with URL, licence and what it supports. Keys S1 to S9 are cited in design-basis.md and design/parameters.json; S10 is the internal technology record, listed for context. The technology basis is unchanged from the earlier basis stage; this revision corrects the mechanism topology (class-1 jaw and treadle, derived link length) and the mechanical-advantage method, not the sources.
 
 | Key | Source | Used for | Access | Licence / status |
 |---|---|---|---|---|
@@ -22,3 +22,4 @@ Notes on use:
 - S6/S7 are build-approach references; no plan dimensions or plan text are copied into this pack.
 - No source in this list is a price, a test result, or an approval. Fastener capacities are supplier-declared. The euro cost target is an estimate, not a quote.
 - All URLs were fetched on 2026-12-22 for the earlier basis stage and re-verified for reachability on this revision (HTTP 200); the source content is unchanged.
+- The mechanical-advantage and foot-force figures in this revision are this pack's own kinematic calculations (true velocity ratio along the closure path), not values taken from any source. They are marked as assumptions where no source supports them (efficiency 0.7, μ = 0.5, drawknife pull 250 N).
