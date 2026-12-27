@@ -1,0 +1,9 @@
+[Unit]
+Description=Applied Commons stage reviews by Mistral in the daily review window
+
+[Service]
+Type=oneshot
+Environment=AC_API_URL=http://127.0.0.1:8100
+Environment=AC_MISTRAL_URL=http://10.50.0.2:30001
+ExecStart=/usr/bin/python3 -I /srv/orchestrator/tenants/applied-commons/workspaces/Applied-Commons/orchestrator/ops/packs/mistral_review.py
+TimeoutStartSec=7h
