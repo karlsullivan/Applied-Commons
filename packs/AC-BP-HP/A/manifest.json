@@ -17,9 +17,9 @@
   },
   "calculations": {},
   "variant": {
-    "length": 1800,
+    "length": 2087.3,
     "width": 1800,
-    "height": 22547
+    "height": 21874.2
   },
   "status": {
     "release": "draft",
@@ -58,7 +58,16 @@
       "model (job 2607): design/model.json: platform_size=1800, platform_thickness=120, platform_fall=20, drain_width=150, drain_depth=20 are PLACEHOLDERS - the basis covers platform/drainage construction but the accepted parameters carry no platform dimensions; values are stated and flagged.",
       "model (job 2607): design/model.json: casing_riser_height=500, casing_riser_diameter=200, stand_base_diameter=250, stand top plate 230x190x10, pivot_arm_l=200, spout_lift=20 are small placeholders/offsets, noted in the model's notes.",
       "model (job 2607): design/model.json: the pump rods are counted (rod_count=6) and checked equal to the rising-main pipe count, but not modelled as individual below-ground parts, because the pump-rod arrangement (option table) is not resolved in the accepted parameters. Condition 1 asks for the rods below ground; this is raised rather than guessed.",
-      "model (job 2607): design/model.json: the checker's floor datum ('ground') is set to the bottom of the modelled below-ground string so the intentionally underground rising main and cylinder are not misreported as floating below an arbitrary floor; the platform surface remains at z=0. This is a modelling-datum choice, noted in the model."
+      "model (job 2607): design/model.json: the checker's floor datum ('ground') is set to the bottom of the modelled below-ground string so the intentionally underground rising main and cylinder are not misreported as floating below an arbitrary floor; the platform surface remains at z=0. This is a modelling-datum choice, noted in the model.",
+      "model (job 2725): design/parameters.json: no numeric setting-depth parameter (working_envelope_depth is the STRING '10-45' m, which the checker cannot use in expressions). The model's 'let' uses setting_depth = 18000 mm, a representative in-envelope depth equal to the counted rising-main reach (riser_count x riser_length), noted in the model. The basis should add a numeric setting_depth (or a depth-selection rule) so the string geometry is tied to a stated site depth.",
+      "model (job 2725): design/parameters.json / design-basis.md: no cylinder length is given anywhere in the brief or basis. The model assumes cylinder_length = 3000 mm (in 'let', noted). The basis should state the cylinder length from the Rev 5-2007 drawing.",
+      "model (job 2725): design/model.json platform and drain: platform 1800 x 1800 x 120, surface fall 20 mm, and drain 150 wide x 20 deep are placeholders (in 'let', noted). The basis should state the platform dimensions and fall.",
+      "model (job 2725): design/model.json stand / pump head / handle / spout: pump-head body (160 x 120 x 150), spout offset x = 60 and axis height z = 850, handle arm lengths (grip 1200, rod 1000), fulcrum pin dia 20 x 160, and the handle-end heights are placeholders. The governing RWSN Afridev Handpump Specification Rev 5-2007 is an image-only PDF (68 MB, no text layer beyond the cover) and has not been read in this revision; the basis should provide these dimensions from the drawings (or from a rendered-page transcription).",
+      "model (job 2725): design/model.json liner: the brass liner outside diameter 42 mm is a placeholder; the effective plunger bore 35.68 mm is derived from stroke_volume (check C10). The basis should state the liner outside diameter and wall.",
+      "model (job 2725): design/model.json rising-main count: riser_count = 6 is tied to setting_depth = 18000 mm. The manual's option table changes only the pipe counts with depth, not the configuration. The basis should state the count rule or the site depth.",
+      "model (job 2725): tools/model.py: the checker detects only bounding-box overlaps and skips rotated and cylindrical parts; the review asked to extend it to solid-solid overlaps. model.py is a tool, not a deliverable file (files_allowed is design/model.json only), so it is not changed here; the collisions are instead removed geometrically (casing riser deleted, rising main routed through the stand bores) and intended contacts are listed in 'joints'.",
+      "model (job 2725): evidence: the Afridev I&M Manual Rev 2-2007 [1] and WHO/SEARO TN1 [4] cited by design-basis.md and parameters.json are local evidence copies with no public URL in the brief; the evidence array lists only the two URL-bearing RWSN sources actually named in the brief.",
+      "model (job 2725): design/parts.csv (later stage): the P08 two-material finding is resolved at model level (one material per part; the PVC-U rising main and the borehole casing are separate parts). The parts.csv split itself belongs to the materials stage and is not written here because files_allowed permits only design/model.json."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -96,6 +105,15 @@
       "stage": "model",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-25T23:04:44.291069+00:00",
+      "files": [
+        "design/model.json"
+      ]
+    },
+    {
+      "job": 2725,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T14:07:39.675506+00:00",
       "files": [
         "design/model.json"
       ]
@@ -188,8 +206,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "ed3d2433a1b0934c8ec6d47f47b635fe255737fe8a12953ef468cebc0097322b",
-      "bytes": 284
+      "sha256": "120efc71fb2cd40b7762c6d6e092957788e0597a6bd27db540f32924cf1a50f2",
+      "bytes": 298
     },
     {
       "path": "LICENSE.md",
@@ -203,28 +221,28 @@
     },
     {
       "path": "design/cad/model.scad",
-      "sha256": "6dead48b62370d80f1c71f75b548735d4be8bb0b65e137bd3487bc9d105f9886",
-      "bytes": 13606
+      "sha256": "8f8ba502955c7c76c01bad0047fdc66b8a8e21a56f58147d40bd2f8483bd99fb",
+      "bytes": 13067
     },
     {
       "path": "design/cad/model.stl",
-      "sha256": "18efa44def7c6d61e14e246de0660583a7ccc36647d3fc2a8d5952767232c02a",
-      "bytes": 81194
+      "sha256": "a43ea25a4a6cfda6a92b587de09ad03ba9b37dcd74d84f4809b00ee8df404291",
+      "bytes": 77572
     },
     {
       "path": "design/drawings/HP-001-general-arrangement.svg",
-      "sha256": "e5dfd19642cc157f7db1bacc6025d0b52749f9dc5bdb644d6662b6c598b14a58",
-      "bytes": 39325
+      "sha256": "130dab9bc8dcabb43cc21abec913f48914ee00fccdd63e20cfc4362f95d8fce7",
+      "bytes": 37931
     },
     {
       "path": "design/model-report.md",
-      "sha256": "81392db689e27b8b0e58ae214189a995e6cbd44baa0f39d3abf5f5826c598821",
-      "bytes": 2144
+      "sha256": "699bfecddf6fcc329ae8d09c50ecfa46deca871be26ff6b0b003be6df1ca12b5",
+      "bytes": 2730
     },
     {
       "path": "design/model.json",
-      "sha256": "18061df2d3f183fddfc31730822c3fd9ff931254fa2fb5f5c7cf69763c66b4a8",
-      "bytes": 16039
+      "sha256": "0ab4f49e2350c8256505ca8e369a93882fa6bd8030b9921fe7ab30f2d501b162",
+      "bytes": 17528
     },
     {
       "path": "design/parameters.json",
@@ -233,8 +251,8 @@
     },
     {
       "path": "design/parts.csv",
-      "sha256": "cad838d12eea6cd3c5cef03312f9b77c63b2e42be98258c17ab9d749aa1e6ce5",
-      "bytes": 2306
+      "sha256": "f94d78467cb0aedc14156d902e673c9b13ba18d19e83ab52454a3a4de2a3fbef",
+      "bytes": 2358
     },
     {
       "path": "engineering/review.md",
