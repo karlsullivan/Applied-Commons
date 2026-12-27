@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the model stage (draft job 2604) was reviewed by AC's worker (pack review 19: revise); the basis stage is being redrafted on its findings.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 2680) is drafted; its review by AC's worker is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
