@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the model stage (draft job 2604) is drafted; its review by AC's worker is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the model stage (draft job 2604) was reviewed by AC's worker (pack review 19: revise); the basis stage is being redrafted on its findings.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -69,6 +69,31 @@ Carried to the calculations:
 Not yet corrected in design-basis.md and design/parameters.json: the 63.6 mm cleat engagement, what the 200 mm depth includes, the mounting height. Check C18 is worded as the overlap of the two cleats; its expression tests the cabinet cleat only.
 
 Not checked in this review: the hinge against a product; the drawing and CAD files the tool derived.
+
+### Model stage, as returned by draft job 2604: pack review 19
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | ac-research worker (pack-review job 2657): a run of AC's worker that is not the drafting run, on the same model; queued by the pipeline |
+| Scope | the model stage's files, read against the stages drafted before it |
+| Date | 2026-12-27 |
+| Recommendation (approve, revise, reject) | revise |
+
+The model stage is geometrically sound and internally consistent, and the cited material and fixing values check out against live sources. However, two figures in design/parameters.json that determine the wall-fixing PASS/FAIL conclusions are not supported by any derivation in the pack: the 672 N dynamic pull-out (no derivation; the drawn 24 mm fixing-row spacing would imply a far larger tension if the moment were taken as a fixing couple) and the fixing load, which excludes the ~12.4 kg cabinet self-weight that the basis review already flagged. Neither is on the redraft's carry-to-calculations list, so the calculations stage could inherit them on trust. Fix or explicitly defer both, and address the check-quality, bevel-direction and moisture-limit points, before proceeding.
+
+1. (major), design/parameters.json fixing_concrete.utilisation_pullout_dynamic / fixing_masonry_block.utilisation_pullout_dynamic (672 N dynamic pull-out): The 672 N dynamic pull-out drives the concrete utilisation (0.70) and the grouted-block FAIL (1.78), but no pack file derives it; design_calc.py is cited yet is not a pack file. The model places the two wall-cleat fixing rows only 24 mm apart (z 1262 and z 1286), so if the dynamic moment (47.1 N m) were resisted as a fixing tension couple the lever is 0.024 m and the pull-out would be ~1960 N, more than double the 954 N tension SWL. 672 N instead corresponds to a ~70 mm lever (the full-thickness cleat zone), i.e. an undocumented pivot/bearing assumption. The redraft review's carry-to-calculations list does not mention this figure. Suggested: In the calculations stage, derive the pull-out from the actual fixing geometry and an explicit bearing/pivot assumption (cleat-face bearing vs fixing couple), or remove the utilisation values until derived. Add 'derive or remove the 672 N pull-out' to the carry-to-calculations list so the next stage does not inherit it on trust.
+
+2. (major), design/parameters.json duty.service_shear_N / duty.dynamic_load_N and fixing_concrete.utilisation_shear_dynamic (load case omits cabinet self-weight): The fixing load cases use only the 20 kg contents (196 N service, 392 N dynamic). The cabinet's own mass is ~12.4 kg (parts.csv areas x 12.2 kg/m2, recomputed: back 2.93, two sides 1.60, top/bottom/shelf 3.39, two doors 2.92, two cleats 1.54 = 12.37 kg), which the basis review (condition 1) already flagged as missing. Including it, the dynamic shear at the fixings is ~635 N against the 801 N shear SWL (utilisation ~0.79, not 0.49) and the pull-out moment rises correspondingly. The redraft review notes the ~11 kg mass but does not carry the self-weight correction to the calculations stage. Suggested: Add the cabinet self-weight to the service and dynamic load cases in parameters.json/design-basis.md, or explicitly defer the load-case correction to the calculations stage with a flag, before the fixing utilisations are relied on.
+
+3. (minor), design/model.json checks C10, C12, C15, C18, C11: Several deterministic checks cannot fail: C10/C12/C15 compare named points to their own defining expressions (tautological), C18 is worded as the overlap of the two cleats but its expression tests only screw-c1 (the cabinet cleat), and C11 samples 6 of the 12 carcass-to-back fixings. A check that compares a value with itself or with a constant proves nothing. Suggested: Make the placement checks independent of the expressions that define the points so they can actually fail; word C18 to test the cabinet-cleat/wall-cleat overlap as stated and have the expression do so; test all 12 fixings, not a sample.
+
+4. (minor), design/model.json cleat bevel orientation (wall cleat top edge): The model gives the cleat placement and the 45 degree bevel but does not state which corner of the 18 mm thickness is removed on the wall cleat's top edge (or equivalently the hand of the bevel). A reversed cut would push the cabinet away from the wall instead of hooking, and the geometry as placed would still 'pass' the overlap check. Suggested: State the bevel direction (which face of the thickness is beveled, and the resulting hook sense) in the model or in the drawing stage so fabrication cannot reverse the cut.
+
+5. (minor), design-basis.md cleat engagement (63.6 mm): The stated 63.6 mm 'engagement' is the bevel-face length (90 x sin 45), not the vertical bearing overlap, which equals the panel thickness (18 mm). The model does not use the 63.6 mm figure. The basis review (condition 2) and the redraft review both already record this as uncorrected. Suggested: Correct the engagement to the 18 mm vertical overlap when the basis text is revised at calculations acceptance.
+
+6. (note), design-basis.md limits of use / environment: The pack does not state a dry-interior limit. Related knowledge (Applied Commons findings 2930/2931 on modular workshop storage) documents moisture and condensation as the dominant durability failure mode for workshop storage; 18 mm birch plywood will swell and delaminate in a damp or unheated shop, degrading the carcass and the cleat bearing. Suggested: Add a dry-interior-only limit to the limits of use, and note that the pack does not cover damp or external locations.
+
+Not checked in this review: Hinge selection against a specific product (prior review also did not check it).; The derived drawing/CAD artifacts (model.stl, SVG, model.scad) - listed in the manifest as later-stage outputs, not present in this revision's text files.; The proof-load commissioning procedure (commissioning/operation stage not drafted).; Actual tool weights - the 20 kg contents load is an unsourced assumption flagged in the basis.; Wall types beyond timber stud, concrete and grouted block (perforated brick, lightweight block, aerated concrete are stated as not covered).; Cost and price claims (costs stage not drafted; no prices stated)..
 
 ## Required before release
 
