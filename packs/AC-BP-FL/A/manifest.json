@@ -1,0 +1,184 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-FL",
+  "revision": "A",
+  "title": "Fixed limit gauges (AC original)",
+  "parameters_sha256_12": "d6efb8a95cf3",
+  "graph": {
+    "design": "ac-bp-fl",
+    "capabilities": [
+      "ws-metrology"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2790): design-basis.md / gap band 0.30-0.35 mm: assumption #1. The capability record (ws-metrology) does not pin an acceptance tolerance, so the band is justified from the acceptance-tolerance clusters in the brief and must be confirmed against the capability's own data before Rev B.",
+      "basis (job 2790): design-basis.md / cost constraints: the 4-6 EUR retail figure for 6 mm ground flat 1.2067 is an assumption derived from a verified 1.2067 flat-bar retail listing (39.20 EUR/m, 560 mm piece) scaled to the ~200 mm offcut; a supplier quote is needed to fix it.",
+      "basis (job 2790): design/parameters.json: carries only the governing parameters with value/unit/source; the full derivations (thermal drift, weak-axis bending, wear buffer) are shown in design-basis.md rather than duplicated here.",
+      "basis (job 2790): Later stages: drawings/step-block geometry and a manufacturing worksheet are not written in this 'basis' stage; the basis fixes dimensions in text for the 'make' stage to turn into drawings."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2790,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T14:48:29.785391+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "12e7a678625d9503516ccb21c04c337eea9e4dfd007f20dd89e5fdd2716b439d",
+      "bytes": 1627
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "df94b7532621634f7acb892f24d15005b867afe39116dd8d68c6d8c6f75fc05a",
+      "bytes": 256
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "b90c33354ed3d7735c1abb9da4338868896c5613b3fb134f96d65478c1321eab",
+      "bytes": 19264
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "d6efb8a95cf3ad2b9ea8a6c49a1cd17f6e5138a07b75be02b35b0e7037d8df15",
+      "bytes": 2776
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "eb61cf37d62e0e844254f0807b2664a5be828c163770f19fb61a3fc01585a602",
+      "bytes": 612
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "51a40ccf0a3e1f22b1482b07c5e233371f445eb6d6af3ac6fa7484bd399a0419",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "66dd3c229949ecf77d62994468ec369b40894345c5e2ca1a752ba785539219eb",
+      "bytes": 5725
+    }
+  ]
+}

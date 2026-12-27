@@ -1,0 +1,71 @@
+{
+  "pack_id": "AC-BP-FL",
+  "revision": "A",
+  "stage": "basis",
+  "capability": "ws-metrology",
+  "technology_code": "ws-fixed-gauges",
+  "technology_id": 560,
+  "hazard_class": "low",
+  "design": {
+    "kind": "hand step gauge",
+    "governing_steps_mm": {
+      "GO": 0.30,
+      "NO-GO": 0.35
+    },
+    "gap_band_mm": {
+      "min": 0.30,
+      "max": 0.35
+    },
+    "step_thickness_tolerance_mm": 0.02,
+    "step_face_flatness_parallelism_mm": 0.01,
+    "bar": {
+      "material_class": "1.2067 / AISI 52100 ground flat bar",
+      "thickness_mm": 6,
+      "width_grip_mm": 25,
+      "length_mm": 200,
+      "condition": "ground, stress-relieved; hardened by maker",
+      "mass_g_nominal": 236
+    },
+    "surface_hardness_HRC": "58-62",
+    "reference_temperature_C": 20,
+    "valid_temperature_range_C": [-10, 30],
+    "thermal_expansion_coefficient_per_K": "11e-6 to 13e-6",
+    "duty": {
+      "hand_pressure_N_max": 10,
+      "expected_bending_stress_MPa": 1.0,
+      "governing_failure": "wear of GO step"
+    },
+    "use_case": "pass/fail flat-surface gap check in a small woodshop (drawer/door/assembly fit)",
+    "not_for": [
+      "thread gauging",
+      "bore/plug gauging",
+      "safety-critical inspection (firearm headspace, lifting, pressure, PPE)",
+      "outdoor or humid use",
+      "measuring a gap size (returns a state, not a dimension)"
+    ]
+  },
+  "acceptance": {
+    "GO_step": "enters a gap of at least 0.30 mm",
+    "NO-GO_step": "does not enter a gap of 0.35 mm or larger",
+    "result": "gap admitted by GO and refused by NO-GO = pass; any other result = fail"
+  },
+  "variants": {
+    "planned": "a second band (e.g. 1.0 mm / 1.1 mm, or a multi-step) for a later revision",
+    "rationale": "the technology record permits multiple bands per gauge; revision A ships one governing band"
+  },
+  "assumptions_to_check": [
+    "gap band 0.30-0.35 mm is the chosen class; not yet verified against a survey of real workshop gaps",
+    "thickness band +/-0.02 mm is half the 0.05 mm gap class; not the ISO/ASME 10% thread-gauge doctrine",
+    "bar bought ground and stress-relieved; supplier condition and bar tolerance to be confirmed at order",
+    "10 N hand pressure is the duty assumption; tighten wear check if users push harder",
+    "wear flag at ~70% of original GO thickness is the inproteq guidance, not a fixed rule; set the site's own limit and record it"
+  ],
+  "sources": "see sources/sources.md; citations are inline numbers [1]..[11] in design-basis.md",
+  "provenance": {
+    "generated_by": "ac-research pack-draft job",
+    "job": "kanban apollo t_51b762ad",
+    "input_attachment": "ac-input-2790.json",
+    "generated_on": "2026-12-27",
+    "basis_files": ["design-basis.md", "sources/sources.md", "ATTRIBUTION.md"]
+  }
+}
