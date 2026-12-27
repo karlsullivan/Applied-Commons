@@ -107,7 +107,7 @@ Choose a magnetic drive when:
 - the liquid stays well below its boiling point through the circulation
   path [@api, p. 127].
 
-Choose a [[centrifugal-pump-sealed|shaft-sealed pump]] when a small leak at
+Choose a [[centrifugal-pump|shaft-sealed pump]] when a small leak at
 the shaft does no harm: packing is used where leakage is not costly
 [@doe, p. 16], and the water lifted for supply, irrigation or a fish tank is
 pumped this way. A liquid carrying sand or grit rules out the magnetic drive.

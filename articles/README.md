@@ -44,7 +44,7 @@ Text:
 - Citations: `[@doe, p. 37]`, or several at once: `[@doe, p. 14; @neh, Priming]`.
   Every statement of fact is cited. A value Applied Commons calculated,
   estimated or assumed says so in words.
-- Links to records: `[[centrifugal-pump-sealed]]` or `[[centrifugal-pump-sealed|shaft-sealed pumps]]`;
+- Links to records: `[[centrifugal-pump-magnetic]]` or `[[centrifugal-pump-magnetic|sealless pumps]]`;
   `[[cap:water-lifting]]`, `[[method:aquaculture.circulation_flow]]`,
   `[[pack:AC-BP-WB]]`, `[[system:aquaponics]]`.
 - Figures: `![alt text](figures/name.svg "Caption.")` on a line of its own;

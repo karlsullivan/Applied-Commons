@@ -98,7 +98,7 @@ no priming, but its shaft bearings are harder to look after
 
 By how the drive reaches the impeller:
 
-- [[centrifugal-pump-sealed]]: the shaft passes through the casing at
+- Shaft-sealed: the shaft passes through the casing at
   packing or a mechanical seal. The usual pump for water.
 - [[centrifugal-pump-magnetic]]: a magnetic coupling turns the impeller
   through a closed shell, with no shaft seal, for liquids that must not leak.

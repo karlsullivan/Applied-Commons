@@ -6,6 +6,7 @@ import time
 from datetime import datetime
 from typing import Any
 
+import articles
 import audit
 import graph
 import knowledge
@@ -1001,10 +1002,13 @@ def _discover_candidates(cur, budget: int) -> list:
     technologies; need briefs are history)."""
     period = int(time.time() // (research.DISCOVERY_PERIOD_DAYS * 86400))
     created = []
+    locked = _locked(cur)
     for gap in _capability_gaps(cur):
         if len(created) >= budget:
             break
         cap = gap["capability"]
+        if locked and not _capability_technologies(cur, cap["id"]):
+            continue  # all a scan could add, the admission lock holds (maintainer 2026-12-27)
         key = f"{research.DISCOVERY}:capability:{cap['id']}:{period}"
         if _unit_exists(cur, key):
             continue
@@ -1620,6 +1624,59 @@ def _rank_next(cur, stream: str, cap: dict) -> dict | None:
     return None
 
 
+def _locked(cur) -> bool:
+    """Whether the technology admission lock stands now (maintainer 2026-12-27: what the lock
+    would hold is not researched for; that capacity goes to the article pilot)."""
+    lock = graph.admission_lock(cur)
+    return bool(lock and lock["live"])
+
+
+def _article_question_waiting(cur, tech) -> bool:
+    """The article question on the technology was asked and its literature job has not ended."""
+    text = research.RANK_QUESTIONS["article"].format(name=tech["name"], technology="")
+    cur.execute("SELECT 1 FROM questions q JOIN jobs j ON j.unit_key = %s || q.id "
+                "WHERE q.question = %s AND j.status IN ('queued', 'running') LIMIT 1",
+                (f"{research.LITERATURE}:question:", text))
+    return cur.fetchone() is not None
+
+
+def _queue_articles(cur) -> list:
+    """The article pilot (maintainer 2026-12-27, annex decision 11): each pilot technology with no
+    article job gets one. One with fewer than articles.MIN_SOURCED sourced statements is first
+    asked its article question once, and gets its article from what there is when that has been
+    answered. The pilot list bounds it, so it runs whatever the queue holds. A technology whose
+    article jobs failed articles.ATTEMPTS times waits for the maintainer; one with an article
+    returned gets no other."""
+    created = []
+    for code in articles.PILOT:
+        cur.execute("SELECT t.*, c.code AS capability_code, c.name AS capability_name, "
+                    "c.purpose AS capability_purpose FROM implementations t "
+                    "JOIN capabilities c ON c.id = t.capability_id "
+                    "WHERE t.code = %s AND t.kind = 'technology' AND t.status <> 'rejected'", (code,))
+        tech = cur.fetchone()
+        if tech is None:
+            continue
+        cur.execute("SELECT status FROM jobs WHERE unit_key LIKE %s", (f"{articles.KEY}:{code}:%",))
+        states = [r["status"] for r in cur.fetchall()]
+        if any(s != "failed" for s in states) or len(states) >= articles.ATTEMPTS:
+            continue
+        m = articles.material(cur, tech)
+        cap = {"id": tech["capability_id"], "code": tech["capability_code"], "name": tech["capability_name"]}
+        if not articles.ready(m):
+            job = _rank_question(cur, "articles", cap, "article", tech)
+            if job:
+                created.append({**job, "technology": code, "for": "material"})
+            if job or _article_question_waiting(cur, tech):
+                continue
+        job = _enqueue(cur, unit_key=f"{articles.KEY}:{code}:{len(states) + 1}",
+                       job_type=research.BUILD_PACK, priority=articles.PRIORITY,
+                       payload=json.loads(json.dumps({**articles.job_input(m), "ranked_capability": cap["code"]},
+                                                     default=str)))
+        if job:
+            created.append({**job, "technology": code, "for": "article"})
+    return created
+
+
 def _starved(cur) -> list:
     """Queued jobs a worker may claim that have waited past RANK_STALE_HOURS,
     by type and worker, for the maintainer to see."""
@@ -1656,6 +1713,8 @@ def _rank_discovery(cur, stream, cap):
     designs than technologies: the period's waiting scan is focused, or one is
     queued, with the technologies the designs should realise."""
     techs = _capability_technologies(cur, cap["id"])
+    if not techs and _locked(cur):
+        return None
     short = (stream in research.WORKSTREAM_PREFIXES
              and sum(len(t["designs"]) for t in techs) < len(techs))
     if techs and not short:
@@ -1878,7 +1937,7 @@ def _rank_technology_question(cur, stream, cap):
 
 
 def _rank_capability_question(cur, stream, cap):
-    if _rank_enough(cur, capability_id=cap["id"]):
+    if _locked(cur) or _rank_enough(cur, capability_id=cap["id"]):
         return None
     return _rank_question(cur, stream, cap, "capability", None)
 
@@ -2272,6 +2331,7 @@ def discover_backlog(item: BacklogDiscover):
        queue runs low, the next stage of work on the best-ranked
        capabilities, shared by the maintainer's workstream allocation
        (_advance_capabilities).
+    19. articles (maintainer 2026-12-27): the article pilot (_queue_articles).
 
     Job types in _paused_job_types() are not enqueued (Rev 2.0 focus),
     unless the maintainer focuses them, directly or through the ranking step.
@@ -2303,6 +2363,7 @@ def discover_backlog(item: BacklogDiscover):
             retried = _retry_failed(cur)
             applied = _apply_technology_reviews(cur, item.limit)
             ranked = _advance_capabilities(cur, item.limit)
+            articles_queued = _queue_articles(cur)
             ready = _ready_for_engineering(cur)
             starved = _starved(cur)
         conn.commit()
@@ -2328,6 +2389,7 @@ def discover_backlog(item: BacklogDiscover):
         "retried": retried,
         "technology_reviews": applied,
         "ranked": ranked,
+        "articles": articles_queued,
         "ready_for_engineering": ready,
         "starved": starved,
         "paused": sorted(_paused_job_types()),
@@ -5420,7 +5482,8 @@ STARVE_MAX = 2.0
 #: goes to producing designs): pack drafts and pack reviews go ahead of
 #: every other job. The bonus is more than any other job can reach
 #: (priority 1, focus 1, aging AGING_MAX and STARVE_MAX), so the order among
-#: other jobs, starvation prevention included, is unchanged by it.
+#: other jobs, starvation prevention included, is unchanged by it. An article
+#: (a build-pack job in articles.FORMAT) is not engineering and takes no bonus.
 ENGINEERING = (research.BUILD_PACK, packs.REVIEW)
 ENGINEERING_FIRST = 3.5
 #: One worker position reserved (maintainer 2026-12-27: engineering priority
@@ -5485,7 +5548,8 @@ def claim_job(item: JobClaim):
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 * %s, %s
                         ) + LEAST(GREATEST(
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 - %s, 0) * %s, %s)
-                        + CASE WHEN job_type = ANY(%s) THEN %s ELSE 0 END
+                        + CASE WHEN job_type = ANY(%s) AND COALESCE(input->>'format', '') <> %s
+                               THEN %s ELSE 0 END
                         + CASE WHEN input->'maintainer_focus'->>'reserved' = 'true'
                                     AND NOT EXISTS (
                                         SELECT 1 FROM jobs r WHERE r.status = 'running'
@@ -5538,6 +5602,7 @@ def claim_job(item: JobClaim):
                     STARVE_PER_DAY,
                     STARVE_MAX,
                     list(ENGINEERING),
+                    articles.FORMAT,
                     ENGINEERING_FIRST,
                     RESERVED_FIRST,
                     list(research.SOFTWARE_CATEGORIES),
@@ -5644,9 +5709,13 @@ def complete_job(job_id: int, item: JobComplete):
         # A build-pack job in the Rev 2 format drafts one stage's files; the
         # old section-per-project build pack stores into build_packs.
         drafting = job_type == research.BUILD_PACK and packs.is_draft(row["input"])
+        # An article job (the article pilot) writes one articles/<code>.md, checked here.
+        writing = job_type == research.BUILD_PACK and articles.is_article(row["input"])
         build = (research.validate_build(section, item.output)
-                 if job_type == research.BUILD_PACK and not drafting else None)
+                 if job_type == research.BUILD_PACK and not drafting and not writing else None)
         draft = packs.validate_draft(row["input"], item.output) if drafting else None
+        if writing:
+            draft = articles.validate_article(row["input"], item.output)
         stage2 = (modular.validate(job_type, item.output)
                   if job_type in modular.JOB_TYPES else None)
         relations = (research.RelationsResult(**item.output)

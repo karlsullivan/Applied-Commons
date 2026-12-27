@@ -1060,6 +1060,11 @@ RANK_QUESTIONS = {
                 "(Project Gutenberg, Internet Archive, USDA, Canada Plan Service, Practical "
                 "Action, Runeberg, DIGAR): titles, identifiers, copyright status and what each "
                 "gives." + _FINDINGS),
+    "article": ("{name}: how it works, when to choose it over the alternatives, its performance "
+                "and limits, its hazards and safe use, and how it is used and maintained at "
+                "household or small-workshop scale, from manuals, standards, extension guidance, "
+                "tests and field reports, each value with the page, table or section it is on."
+                + _FINDINGS),
     "economics": ("{name} at small scale in Estonia and the Nordic countries: prices in EUR "
                   "of equipment, materials and services with shop or source and date, running "
                   "costs, and labour time." + _FINDINGS),

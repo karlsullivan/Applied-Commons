@@ -6420,8 +6420,8 @@ def test_sourced_maturity_within_the_reviews_range_is_supported(client):
 def test_a_discovery_adds_no_technology_while_the_admission_lock_stands(client):
     seed_gap()
     sql("UPDATE implementations SET status = 'rejected' WHERE code = 'hand-pump-afridev'")
+    discover(client, limit=1)  # queued before the lock, which stops scans of a capability with no technology
     client.post("/graph/admission-lock", json={"lock": True, "reason": "phase 2 pilot"})
-    discover(client, limit=1)
     found = candidates("Rope Pump Kit", "Mystery Pump")
     found["candidates"][0].update(new_technology="Rope pump", new_technology_summary="A loop of rope.")
     job, r = run_job(client, "candidate-discovery", found)
@@ -6454,3 +6454,197 @@ def test_a_discovery_proposes_technologies_for_a_capability_without_one(client):
         ("Rope Pump Kit", "pumping-rope-pump"), ("Washer Rope Pump", "pumping-rope-pump")]
     assert sql("SELECT origin FROM graph_updates WHERE job_id = %s ORDER BY id", job["id"]) == [
         ("applied-commons",), ("applied-commons",)]
+
+
+# ---------------------------------------------------------------------------
+# Technology articles (maintainer 2026-12-27: Phase 2 article pilot)
+# ---------------------------------------------------------------------------
+
+SOURCEBOOK = "https://www.energy.gov/pump-sourcebook.pdf"
+HANDBOOK = "https://example.org/pump-handbook"
+
+
+def article_text(k1="s1", k2="s2", cap="pumping", code="centrifugal-pump", extra=""):
+    para = ("The impeller throws the liquid outwards and the casing turns its speed into pressure, so "
+            f"the head rises with the square of the speed and efficiency peaks at 70 to 85 % [@{k1}, p. 31].")
+    seal = f"Mechanical seals wear and are replaced every few years, sooner on dirty water [@{k2}]."
+    sections = "".join(f"\n## {t}\n\n{para}\n\n{seal}\n" for t in (
+        "How it works", "When to choose it", "Performance and limits", "Hazards and safe use", "Use",
+        "Maintenance", "Variants"))
+    return (f"---\ntechnology: {code}\nrevision: A\ndate: 2026-12-27\nfacts:\n"
+            f"  use: {{text: \"Moving clean water at high flow.\", cite: \"{k1}, p. 4\"}}\n"
+            f"  capacity: {{text: \"Efficiency peaks at 70 to 85 %.\", cite: \"{k1}, p. 31; {k2}\"}}\n"
+            f"  maintenance: {{text: \"Seals are replaced every few years.\", cite: \"{k2}\"}}\n"
+            "references:\n"
+            f"  {k1}: {{title: \"Improving Pumping System Performance\", url: \"{SOURCEBOOK}\", type: manual}}\n"
+            f"  {k2}: {{title: \"Pump handbook\", url: \"{HANDBOOK}\", type: book}}\n"
+            "---\n"
+            f"A centrifugal pump moves liquid with a spinning impeller; it serves [[cap:{cap}]] [@{k1}, p. 4].\n"
+            f"{sections}{extra}")
+
+
+def article_material():
+    return {"technology": {"code": "centrifugal-pump", "name": "Centrifugal pump"},
+            "sources": {"s1": {"title": "Improving Pumping System Performance", "url": SOURCEBOOK + "/"},
+                        "s2": {"title": "Pump handbook", "url": HANDBOOK}},
+            "claims": [{"text": "Efficiency peaks at 70 to 85 % near the best efficiency point.",
+                        "source": "s1", "locator": "p. 31"}],
+            "research": [{"about": "centrifugal-pump", "sources": ["s2"],
+                          "findings": [{"id": 1, "text": "Mechanical seals are replaced every few years."}]}],
+            "links": {"centrifugal-pump": "Centrifugal pump", "cap:pumping": "Pumping"}}
+
+
+def test_an_article_is_checked_against_the_material_it_was_written_from(client):
+    import articlecheck
+
+    mat = article_material()
+    good = articlecheck.check(article_text(), "centrifugal-pump", mat)
+    assert good == {"errors": [], "warnings": []}
+    # A number its cited sources do not hold, a statement with no citation: warnings, by file line.
+    text = article_text(extra="\nAt 1,450 rpm it lifts 12 m [@s1].\n\n" + "It runs quietly " * 4 + "\n")
+    lines = text.splitlines()
+    warned = articlecheck.check(text, "centrifugal-pump", mat)
+    assert warned["errors"] == []
+    n = lines.index("At 1,450 rpm it lifts 12 m [@s1].") + 1
+    assert warned["warnings"] == [
+        f"line {n}: 12, 1450 not found in what the cited sources back; a value worked out here says so in words",
+        f"line {n + 2}: a statement with no citation"]
+
+    def errors(text, code="centrifugal-pump", material=mat, known=None):
+        return articlecheck.check(text, code, material, known)["errors"]
+
+    invented = article_text().replace(HANDBOOK, "https://invented.example/")
+    assert errors(invented) == ["reference 's2' (https://invented.example/) is not a source in the material"]
+    assert errors(article_text(extra="\nAs measured [@s9, p. 2].\n")) == [
+        f"line {len(article_text().splitlines()) + 2}: citation of unknown reference 's9'"]
+    assert errors(article_text(extra="\nThe record lists three failure modes [@s1].\n"))[0].endswith(
+        "talks about records")
+    assert errors(article_text(), "centrifugal-pump-magnetic")[0].startswith("technology is")
+    assert errors(article_text(extra="\nSee [[centrifugal-pump-sealed]] [@s1].\n"))[0].endswith(
+        "link to 'centrifugal-pump-sealed', which the material does not name")
+    assert errors(article_text(extra="\n![A pump](figures/pump.svg)\n"))[0].endswith("not in this job")
+    assert errors(article_text(cap="lifting"), material=None, known={"centrifugal-pump", "cap:pumping"}) == [
+        "line 13: link to unknown 'cap:lifting'"]
+    assert errors("no header") == ["no YAML header between --- lines"]
+    # The header reader used where PyYAML is missing (the API) reads what an article header holds.
+    head = article_text().split("---\n")[1] + "  s3: {source: doe-pumps}  # a record\n"
+    assert articlecheck._mini_yaml(head) == {
+        "technology": "centrifugal-pump", "revision": "A", "date": "2026-12-27",
+        "facts": {"use": {"text": "Moving clean water at high flow.", "cite": "s1, p. 4"},
+                  "capacity": {"text": "Efficiency peaks at 70 to 85 %.", "cite": "s1, p. 31; s2"},
+                  "maintenance": {"text": "Seals are replaced every few years.", "cite": "s2"}},
+        "references": {"s1": {"title": "Improving Pumping System Performance", "url": SOURCEBOOK,
+                              "type": "manual"},
+                       "s2": {"title": "Pump handbook", "url": HANDBOOK, "type": "book"},
+                       "s3": {"source": "doe-pumps"}}}
+
+
+def pilot(monkeypatch, code="centrifugal-pump"):
+    import articles
+
+    monkeypatch.setattr(articles, "PILOT", (code,))
+    monkeypatch.setattr(articles, "MIN_SOURCED", 2)
+    monkeypatch.setattr(articles, "MIN_SOURCES", 2)
+    return articles
+
+
+def research_read(*sources):
+    """A completed research job that read the sources (url, title)."""
+    from psycopg.types.json import Jsonb
+    [(jid,)] = sql("INSERT INTO jobs (job_type, worker, status, input) VALUES "
+                   "('literature-collection', 'apollo-hermes', 'completed', '{}') RETURNING id")
+    for url, title in sources:
+        sql("INSERT INTO evidence (source_uri, title, metadata) VALUES (%s, %s, %s)", url, title,
+            Jsonb({"job_id": jid}))
+    return jid
+
+
+def test_a_thin_pilot_technology_is_asked_its_article_question_first(client, monkeypatch):
+    articles = pilot(monkeypatch)
+    pump_graph(client)
+    sql("DELETE FROM graph_assessments")
+    [asked] = discover(client)["articles"]
+    assert asked["for"] == "material" and asked["job_type"] == "literature-collection"
+    [(text, subject)] = sql("SELECT q.question, i.code FROM questions q "
+                            "JOIN implementations i ON i.id = q.subject_implementation_id")
+    assert text.startswith("Centrifugal pump: how it works, when to choose it") and subject == "centrifugal-pump"
+    assert discover(client)["articles"] == []  # its question waits for its answer
+    sql("UPDATE jobs SET status = 'completed' WHERE id = %s", asked["id"])
+    [written] = discover(client)["articles"]  # answered: the article is written from what there is
+    assert written["for"] == "article" and written["unit_key"] == f"{articles.KEY}:centrifugal-pump:1"
+
+
+def test_an_article_job_is_queued_once_and_its_result_checked(client, monkeypatch):
+    articles = pilot(monkeypatch)
+    pump_graph(client)
+    jid = research_read((SOURCEBOOK, "Improving Pumping System Performance"), (HANDBOOK, "Pump handbook"))
+    finding_on("centrifugal-pump", "Efficiency peaks at 70 to 85 % near the best efficiency point.", jid)
+    finding_on("centrifugal-pump", "Mechanical seals are replaced every few years.", jid)
+    [queued] = discover(client)["articles"]
+    assert queued["for"] == "article" and queued["job_type"] == "build-pack"
+    assert discover(client)["articles"] == []
+    job = claim(client, APOLLO, ["build-pack"]).json()["job"]
+    assert job["id"] == queued["id"]
+    inp = job["input"]
+    assert inp["format"] == "ac-article/1" and inp["technology"] == "centrifugal-pump"
+    assert inp["maintainer_focus"]["focus"] == "article pilot: centrifugal-pump"
+    assert set(inp["tools"]) == {"check_article.py", "ARTICLE-GUIDE.md"}
+    assert len(inp["instructions"]) <= 8000 and len(inp["output_format"]) <= 4000
+    import articlecheck
+    mat = inp["material"]
+    by_url = {articlecheck._norm_url(s["url"]): k for k, s in mat["sources"].items()}
+    keys = {u: by_url[articlecheck._norm_url(u)] for u in (SOURCEBOOK, HANDBOOK)}
+    [group] = [g for g in mat["research"] if g["about"] == "centrifugal-pump"]
+    assert {keys[SOURCEBOOK], keys[HANDBOOK]} <= set(group["sources"]) and len(group["findings"]) == 2
+    cap = mat["technology"]["capability"]["code"]
+    good = article_text(keys[SOURCEBOOK], keys[HANDBOOK], cap)
+    bad = client.post(f"/jobs/{job['id']}/complete", json={"worker": APOLLO, "output": {
+        "summary": "The pump article.", "article": good.replace(HANDBOOK, "https://invented.example/")}})
+    assert bad.status_code == 422 and "is not a source in the material" in bad.text
+    complete(client, job, {"summary": "The pump article.", "article": good.replace("\n", "\r\n"),
+                           "gaps": ["Curves: no pump curve in the material."]})
+    [(out,)] = sql("SELECT output FROM jobs WHERE id = %s", job["id"])
+    assert out["article"] == good and out["warnings"] == [] and out["gaps"] == ["Curves: no pump curve in the material."]
+    assert sql("SELECT count(*) FROM build_packs") == [(0,)]
+    assert discover(client)["articles"] == []  # one article returned: no other
+    # A technology whose article jobs fail ATTEMPTS times waits for the maintainer.
+    sql("UPDATE jobs SET status = 'failed' WHERE id = %s", job["id"])
+    [again] = discover(client)["articles"]
+    assert again["unit_key"] == f"{articles.KEY}:centrifugal-pump:2"
+    sql("UPDATE jobs SET status = 'failed' WHERE id = %s", again["id"])
+    assert discover(client)["articles"] == []
+
+
+def test_an_article_takes_no_engineering_bonus(client):
+    from psycopg.types.json import Jsonb
+    focus = {"maintainer_focus": {"focus": "x", "pick": False}}
+    sql("INSERT INTO jobs (job_type, worker, priority, input, unit_key) VALUES "
+        "('build-pack', 'unassigned', 0.85, %s, 'build-pack:article:x:1'), "
+        "('literature-collection', 'unassigned', 0.9, %s, 'literature-collection:x')",
+        Jsonb({"format": "ac-article/1", **focus}), Jsonb(focus))
+    order = [claim(client, APOLLO, ["build-pack", "literature-collection"]).json()["job"]["job_type"]
+             for _ in range(2)]
+    assert order == ["literature-collection", "build-pack"]
+
+
+def test_the_admission_lock_stops_research_asking_for_new_technologies(client, monkeypatch):
+    """While the lock stands nothing asks for technologies: no scan of a capability with none, by
+    the gap step or the ranking step, and no capability question (maintainer 2026-12-27). Without
+    the lock the same pass asks both."""
+    monkeypatch.setenv("RANK_TARGET", "1000")
+    monkeypatch.setenv("RANK_LOW", "1000")
+    monkeypatch.setenv("RANK_SHARES", "exploratory=1")
+    seed_gap()
+    for n in range(5):  # enough on the lathe: its capability would be asked about
+        finding_on("gingery-lathe", f"Lathe finding {n}")
+    sql("UPDATE implementations SET status = 'rejected' WHERE code = 'hand-pump-afridev'")
+    client.post("/graph/admission-lock", json={"lock": True, "reason": "phase 2 pilot"})
+    asked = "SELECT count(*) FROM questions WHERE position('the technologies and designs' in question) > 0"
+    scans = "SELECT count(*) FROM jobs WHERE job_type = 'candidate-discovery'"
+    discover(client)
+    discover(client)
+    assert sql(asked) == [(0,)] and sql(scans) == [(0,)]
+    client.post("/graph/admission-lock", json={"lock": False, "reason": "test"})
+    discover(client)
+    discover(client)
+    assert sql(asked) != [(0,)] and sql(scans) != [(0,)]
