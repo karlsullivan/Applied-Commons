@@ -4,11 +4,12 @@ be built from a starting configuration, in what order, and what each enables.
 A design is manufactured with technologies (tools, equipment and processes):
 technology_relations of kind manufactured-with. Edges sharing a route are one
 way to make it; different routes are alternatives. A design that states no
-route takes its technology's. A design that is built provides the technology
-it realises. What a design is composed of (components and materials) never
-blocks a build: what neither the start nor a built design provides is
-supplied from outside. What it is enabled by is what it needs to operate,
-not to be made; what it is maintained with, to keep it working.
+route takes its technology's, and the same for each other kind. A design
+that is built provides the technology it realises; an approved design is
+preferred as the provider. What a design is composed of (components and
+materials) never blocks a build: what neither the start nor a built design
+provides is supplied from outside. What it is enabled by is what it needs to
+operate, not to be made; what it is maintained with, to keep it working.
 """
 from __future__ import annotations
 
@@ -22,8 +23,8 @@ STARTS: dict[str, dict[str, Any]] = {
         "label": "Basic", "extends": None,
         "resources": "Hand tools and readily available materials",
         "technologies": ["ws-hand-measuring-layout", "ws-hand-metalworking", "ws-mechanics-hand-tools",
-                         "ws-wood-joinery-adhesives", "ws-wood-finishing", "ws-green-woodworking",
-                         "ws-edge-tool-sharpening", "ws-saw-sharpening", "ws-threaded-fastening"]},
+                         "ws-wood-joinery-adhesives", "ws-wood-finishing", "ws-edge-tool-sharpening",
+                         "ws-saw-sharpening", "ws-threaded-fastening"]},
     "powered": {
         "label": "Powered", "extends": "basic",
         "resources": "Portable power tools and electricity",
@@ -90,6 +91,15 @@ def _routes(node: dict, nodes: dict, rel: dict) -> tuple[dict[str, set], bool]:
     return of(node["technology_id"]), True
 
 
+def _kind(node: dict, kind: str, rel: dict) -> tuple[list, bool]:
+    """A record's relations of one kind; a design that states none takes its
+    technology's."""
+    own = rel.get(node["id"], {}).get(kind, [])
+    if own or node["kind"] != "design" or not node["technology_id"]:
+        return own, False
+    return rel.get(node["technology_id"], {}).get(kind, []), True
+
+
 def _cycles(graph: dict[str, set]) -> list[list[str]]:
     """Strongly connected groups of more than one, or with a self-loop."""
     index, low, stack, on, out, n = {}, {}, [], set(), [], [0]
@@ -152,13 +162,13 @@ def plan(cur, have: list[str]) -> dict[str, Any]:
             break
         for d, route, need in new:
             built[d["id"]] = {"step": step, "route": route, "uses": {t: available[t] for t in sorted(need)}}
-        for d, _, _ in new:
+        for d, _, _ in sorted(new, key=lambda x: (x[0]["status"] != "approved", x[0]["code"])):
             t = nodes.get(d["technology_id"], {}).get("code")
             if t and t not in available:
                 available[t] = d["code"]
 
     def needs(nid, kind):
-        return [nodes[r["related_id"]]["code"] for r in rel.get(nid, {}).get(kind, [])]
+        return [nodes[r["related_id"]]["code"] for r in _kind(nodes[nid], kind, rel)[0]]
 
     steps: dict[int, list] = {}
     external: dict[str, list[str]] = {}
@@ -221,10 +231,14 @@ def of_record(cur, code: str) -> dict[str, Any] | None:
             realisers.setdefault(n["technology_id"], []).append(n["code"])
     routes, inherited = _routes(node, nodes, rel)
 
+    taken = []
+
     def listed(kind):
+        rows, from_technology = _kind(node, kind, rel)
+        if from_technology and rows:
+            taken.append(kind)
         return [{"technology": nodes[r["related_id"]]["code"], "note": r["note"], "state": r["state"],
-                 "designs": sorted(realisers.get(r["related_id"], []))}
-                for r in rel.get(node["id"], {}).get(kind, [])]
+                 "designs": sorted(realisers.get(r["related_id"], []))} for r in rows]
 
     provides = node["id"] if node["kind"] == "technology" else node["technology_id"]
     enables, supplies = set(), set()
@@ -242,6 +256,6 @@ def of_record(cur, code: str) -> dict[str, Any] | None:
                    for r, need in sorted(routes.items())},
         "inherited_routes": inherited,
         "composed_of": listed("composed-of"), "operates_with": listed("enabled-by"),
-        "maintained_with": listed("maintained-with"),
+        "maintained_with": listed("maintained-with"), "inherited_kinds": taken,
         "enables": sorted(enables - {node["code"]}), "supplies": sorted(supplies - {node["code"]}),
     }

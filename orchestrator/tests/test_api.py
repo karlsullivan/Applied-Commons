@@ -5108,6 +5108,7 @@ def test_manufacturing_pathways_from_a_starting_configuration(client):
             {"technology": "lathe-a", "related": "electricity", "kind": "enabled-by"},
             {"technology": "mill-a", "related": "lathes", "kind": "manufactured-with"},
             {"technology": "castings", "related": "mills", "kind": "manufactured-with"},
+            {"technology": "castings", "related": "electricity", "kind": "enabled-by"},
             {"technology": "bench-a", "related": "lathes", "kind": "alternative-to"}]})
     assert any("bench-a alternative-to lathes" in s for s in map(str, out["skipped"]))
     r = client.post("/graph/updates", json={"origin": "maintainer", "proposed_by": "test", "summary": "x",
@@ -5129,11 +5130,14 @@ def test_manufacturing_pathways_from_a_starting_configuration(client):
     assert lathe["parts"] == [{"technology": "bearings", "supplied_by": "external"}]
     assert lathe["operates_with"] == [{"technology": "electricity", "available": False}]
     assert seeded["external"] == {"bearings": ["lathe-a"]} and seeded["circular"] == []
+    assert seeded["steps"][3]["designs"][0]["operates_with"] == [{"technology": "electricity", "available": False}]
     m = client.get("/graph/implementations/bench-a/manufacturing").json()
     assert m["provides"] == "benches" and m["enables"] == ["lathe-a"]
     assert m["routes"] == {"hand": [{"technology": "hand-tools", "designs": []}],
                            "power": [{"technology": "power-tools", "designs": ["loose-a"]}]}
-    assert client.get("/graph/implementations/foundry-a/manufacturing").json()["inherited_routes"] is True
+    foundry = client.get("/graph/implementations/foundry-a/manufacturing").json()
+    assert foundry["inherited_routes"] is True and foundry["inherited_kinds"] == ["enabled-by"]
+    assert [x["technology"] for x in foundry["operates_with"]] == ["electricity"]
     starts = {s["key"]: s for s in client.get("/graph/pathways/starts").json()}
     assert "trac-used-tractor" in starts["agricultural"]["technologies"]
     assert "ws-hand-measuring-layout" in starts["agricultural"]["technologies"]
