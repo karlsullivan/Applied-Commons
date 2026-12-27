@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis redraft was passed to the model stage on 2026-12-25; the model was reviewed on 2026-12-26 and sent back; a redraft is queued (job 2629).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the model stage (draft job 2607) is drafted; its review by AC's worker is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
