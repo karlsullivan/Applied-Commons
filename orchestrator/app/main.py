@@ -5276,7 +5276,8 @@ def _queue_verifications(cur, finding_ids: list[int], note: str) -> dict:
                 [{"id": f["id"], "finding": f["finding"],
                   "sources_read": sources.get(f["job_id"], [])} for f in part])
             payload["maintainer_focus"] = {"focus": "finding verification", "note": note, "pick": False}
-            queued = _enqueue(cur, unit_key=f"{research.LITERATURE}:verify:{'-'.join(map(str, ids))}",
+            # Keyed as the question's research, so stage 4 (_collect_literature) adds none.
+            queued = _enqueue(cur, unit_key=f"{research.LITERATURE}:question:{qid}",
                               job_type=research.LITERATURE, priority=research.VERIFY_PRIORITY,
                               payload=payload, question_id=qid)
             jobs.append({"job": (queued or {}).get("id"), "question": qid,

@@ -5059,6 +5059,8 @@ def test_findings_are_verified_one_by_one_against_their_sources(client):
     assert again == {"jobs": [], "skipped": [{"finding_id": a, "why": "already queued"}]}
     j = claim(client, APOLLO, ["literature-collection"]).json()["job"]
     assert j["id"] == queued["job"] and [v["id"] for v in j["input"]["verify"]] == [a, b, c]
+    assert sql("SELECT unit_key FROM jobs WHERE id = %s", j["id"]) == [
+        (f"literature-collection:question:{queued['question']}",)]
     assert j["input"]["verify"][0]["sources_read"][0]["uri"] == "https://blog.example/pumps"
     assert '"verifications"' in j["input"]["output_format"]
     doe = "https://www.energy.gov/pump-sourcebook.pdf"
