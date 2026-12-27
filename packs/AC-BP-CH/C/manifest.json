@@ -1,0 +1,187 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-CH",
+  "revision": "C",
+  "title": "Mobile chicken house: floorless, on skids, roll-away nests",
+  "parameters_sha256_12": "d9b69d0d1ff6",
+  "graph": {
+    "design": "ac-bp-ch",
+    "capabilities": [
+      "food-small-livestock"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3286): design-basis.md Loads / design/parameters.json duty: site-specific snow s_k and wind v_b,0 are NA. The governing Estonian national annexes (EVS-EN 1991-1-3:2006+NA, DIGAR item 48323; EVS-EN 1991-1-4:2005+NA:2007 by Ivar Talvik, DIGAR item 48328) are access-restricted to authorised workplaces; the EVS e-shop and riigiteataja consolidated text were not reachable from this environment. Revision B's 2.0 kN/m2 and 23 m/s are carried only as unconfirmed conservative assumptions. The engineering stage must read the annex values and re-run calc.py before any build or hen occupancy.",
+      "basis (job 3286): design-basis.md flock rules: the 8.34 m2 usable-area derivation quoted by review finding 1 lives in engineering-stage files (engineering/calculations/results.md) not supplied to this basis task, so it could not be verified here. Revision C states the Art. 2(d) definition and a deduction list computed from the as-built geometry (9.48 m2, 5.27 hens/m2); the engineering stage must confirm the measured area and the full obstruction-deduction list and record them in results.md.",
+      "basis (job 3286): design-basis.md end-wall racking: Method B (EN 1995-1-1 s9.2.4.3) is declared and SDPWS retired, but the substituted calculation itself belongs to the engineering stage, which must re-run the end-wall check under Method B and record the accepted model and its basis in results.md. A competent person (Eurocode-experienced structural engineer) must sign off before build.",
+      "basis (job 3286): sources/sources.md Estonian regulation nr 59 (riigiteataja.ee/akt/125112021012): the consolidated text was not read here (the portal serves a JavaScript shell to this client); it is cited for context only (350-hen threshold, s10(7)).",
+      "basis (job 3286): design/parameters.json / design-basis.md materials: treated-timber strength grade is assumed C18; the supplier does not state a grade. Flagged, not verified.",
+      "basis (job 3286): Carried to later stages (not basis-stage defects): drawing SVGs, CAD files, tools/ and pack.html are referenced by the pack manifest but are not part of the basis stage; physical behaviour (anchor pull-out, egg-roll reliability, tests T1-T8) is unrun and declared as such; retail prices are not re-quoted at basis stage.",
+      "basis (job 3286): Review findings quoting values the basis-stage files do not hold: the 8.34 m2 area (finding 1) and the SDPWS hold-down figures (finding 3's calc.py line references) are not in the supplied files; per the instruction these are addressed by definition and method declaration here, with the numeric confirmation left to the engineering stage."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3286,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T22:52:36.596670+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "0a14596012e26c3f72f085deacee6289e5739861cd4087fa4ef47b2ff942d1ac",
+      "bytes": 3449
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "a8bea019f9b7b85a0610106bc774066899a98c2bd2df6ecb4c0f2733297a7709",
+      "bytes": 256
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "52f7f2a6ea50f387d9335af9eb6ee36d63b80e09e01156af01e8b14908ff3d6c",
+      "bytes": 12882
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "d9b69d0d1ff62f7ddd11c97a3bdf94a8577b0ac530643846c4a112aeac5ff08c",
+      "bytes": 6160
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "eb61cf37d62e0e844254f0807b2664a5be828c163770f19fb61a3fc01585a602",
+      "bytes": 612
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "95bdf0cb02b2aebc0b54f252a88e2090db9b996175b3c25928b62028cce515c6",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "de1a4f61e2f270e8d7ea0cbd15245ccb332636ca170383bf0adf2d4e691fbf58",
+      "bytes": 5177
+    }
+  ]
+}
