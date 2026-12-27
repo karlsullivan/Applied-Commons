@@ -1,0 +1,192 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-SH",
+  "revision": "C",
+  "title": "Sawhorse pair, screwed trestle with a replaceable beam",
+  "parameters_sha256_12": "5b0969a17047",
+  "graph": {
+    "design": "ac-bp-sh",
+    "capabilities": [
+      "ws-work-holding"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2787): Delivery scope (finding 0, finding 12): the revision B review compared a 60-file manifest against a 28-file attachment; this basis stage delivers only the four files it owns, so the 23/23 check_report, tools/, drawings, CAD exports and manifest cannot be re-derived from it. The later stages (calculations, drawings, documentation) must deliver and list the full set.",
+      "basis (job 2787): CHANGELOG.md (finding 1): the stretcher-screw wording fix ('thread split ~45 mm spreader / ~45 mm stretcher') belongs to the documentation stage. The finding quotes key 'screw_counterbores', which the template's parameters.json does not hold; per the review-15 confirmation rule this is recorded here, not acted on.",
+      "basis (job 2787): Stretcher longitudinal position (finding 2): the stretcher's datum (offset from leg inner faces or beam centreline) is not stated in the template's parameters.json (which holds no geometry.stretcher entry), the brief, or the finding's own quoted keys. It must be added as a controlled parameter and drawing dimension at the drawing stage; this basis stage cannot invent a value.",
+      "basis (job 2787): Drawing metadata (finding 3): the 6 panel-screw and 2 spreader-screw positions for SH-003/SH-004 are drawing-stage content, outside the four basis files.",
+      "basis (job 2787): Calculations results (finding 4, finding 9): the '55 mm' kerf extent vs the 50 mm counterbore centre, and the 2.1 vs 2.16 N/mm2 bearing quote, are in engineering/calculations/results.md, not in the basis files; the keys the finding quotes (cb_1_x_mm) are absent from the template's parameters.json. Carried to the calculations stage.",
+      "basis (job 2787): Materials (finding 5): the bom.csv vs prices.csv one-cent rounding differences are materials-stage files. The basis files carry the requirement 'lowest-cost retail materials that meet these requirements' with the revision B total (112.05 EUR priced lines, 2 unpriced screw lines) unchanged.",
+      "basis (job 2787): Acceptance tests (finding 6): the 1.05 narrative vs 1.10 pass-mark mismatch is in commissioning/acceptance-tests.md and test-record.csv, later-stage files.",
+      "basis (job 2787): Calculations (finding 8): labelling the 1.05 k_sys as a project-chosen factor rather than a tabular EN value belongs to engineering/calculations/calc.py, a later-stage file.",
+      "basis (job 2787): Fastener codes (finding 10): unifying the HBS codes across bom.csv, cut-list.csv and drawing metadata is a later stage; within the four basis files the fasteners are named consistently (HBS 5 x 70 and 5 x 90).",
+      "basis (job 2787): Point-load assumption wording (finding 11): the finding quotes assumption text ('no concentrated load on the web or between supports') and screw positions (65/305 mm) that are not in the template's design-basis.md (its 'Assumptions and limits' section has three unnumbered bullets); per the review-15 rule this is not a finding against the basis files. Its substance is nevertheless made explicit in revision C's assumptions: the point load is checked against the web's panel-screw pattern rather than excluded.",
+      "basis (job 2787): ETA edition comparison (finding 7, residual): the edition check was performed (EOTA entry 21435, version 7, issued 2025-08-20), but the 2025 issue's PDF was not located, so a table-by-table comparison of all 73 pages against the cited 2022 values is outstanding and recorded in sources/sources.md.",
+      "basis (job 2787): Review 15 UNCHECKED items (findings 13-19): the deterministic checks, drawings as delivered artifacts, Keila stock-plan alternative, other supplier prices, the full ETA comparison, the EN 1995-1-1 clause text, and physical buildability were not checked by that review and cannot be checked from the four basis files; they carry to the stages and reviews that own those artifacts."
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2787,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T19:19:31.291370+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "e338bbfa3b5eeba682f55240b68dc0ba0759abb97b021f65b2555743f1e16087",
+      "bytes": 1026
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "a9b096ad92554ed8a494d2a7c2096ace35e9d3aff2cc838d5278849e13a4a660",
+      "bytes": 256
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "5a05e03d837fa9bee55df6e340ca65c4c298cfaa8a7b5819c0c41605d20142ae",
+      "bytes": 11462
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "5b0969a1704748894d002406f2b7cb8995ad0ddc7285a0630e30aaa1dc51d57d",
+      "bytes": 5683
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "eb61cf37d62e0e844254f0807b2664a5be828c163770f19fb61a3fc01585a602",
+      "bytes": 612
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "0da1e6ad860978ed210cef8436d12e1aa7143ba15e11ae0237ce5df66abed616",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "c95502d90215ac14fb9622cc23a7bffd19d26b7e5a104fcdcdca9ec4d3f01093",
+      "bytes": 2714
+    }
+  ]
+}
