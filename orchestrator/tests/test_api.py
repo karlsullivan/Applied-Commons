@@ -594,7 +594,7 @@ def test_portfolio_ranks_projects(client):
 def test_summary_counts_the_pipeline_and_the_queue(client):
     empty = client.get("/summary").json()
     assert empty["pipeline"]["candidates"] == 0
-    assert empty["pipeline"]["need_categories"] == 32
+    assert empty["pipeline"]["need_categories"] == 35
 
     seed_gap()
     discover(client, limit=1)
@@ -1132,7 +1132,7 @@ def test_build_instructions_cover_software_projects():
 
 
 # ---------------------------------------------------------------------------
-# Taxonomy: 18 needs and six technical domains (directive 2026-12-14)
+# Taxonomy: 13 needs and nine technical domains (directive 2026-12-14; three added 2026-12-27)
 # ---------------------------------------------------------------------------
 
 
@@ -1152,9 +1152,9 @@ def domain_candidate(name="Solar Water Pump", category="Energy"):
     return pid
 
 
-def test_the_taxonomy_has_13_needs_and_six_technical_domains(client):
+def test_the_taxonomy_has_13_needs_and_nine_technical_domains(client):
     assert dict(sql("SELECT track, count(*) FROM need_categories GROUP BY 1")) == {
-        "need": 13, "domain": 6, "retired": 13}
+        "need": 13, "domain": 9, "retired": 13}
     # Needs consolidation 2026-12-22 (migration 037): the layers and their needs.
     assert sql("SELECT layer, name FROM need_categories WHERE track = 'need' AND layer <> 2 "
                "ORDER BY layer, name") == [
@@ -1163,9 +1163,10 @@ def test_the_taxonomy_has_13_needs_and_six_technical_domains(client):
         (3, "Communication and social connection"), (4, "Productive autonomy"),
         (5, "Learning, knowledge and creativity")]
     assert sorted(n for (n,) in sql("SELECT name FROM need_categories WHERE track = 'domain'")) == [
-        "Energy", "Information, computing and communications", "Manufacturing and fabrication",
+        "Agriculture and food", "Buildings and construction", "Energy",
+        "Information, computing and communications", "Manufacturing and fabrication",
         "Materials and resource processing", "Measurement, instrumentation and control",
-        "Transport and logistics"]
+        "Transport and logistics", "Water and sanitation"]
     assert sql("SELECT layer, name FROM need_categories WHERE track = 'need' AND layer = 2 "
                "ORDER BY id") == [
         (2, "Physical and mental health"), (2, "Personal safety and protection"),
@@ -2154,14 +2155,14 @@ def test_categories_list_every_category_with_its_brief(client):
     [(cid,)] = sql("SELECT id FROM need_categories WHERE name = 'Water'")
     sql("INSERT INTO need_briefs (category_id, brief) VALUES (%s, %s)", cid, Jsonb(BRIEF))
     cats = client.get("/categories").json()  # retired categories are not listed
-    assert len(cats) == 19 == sql("SELECT count(*) FROM need_categories "
+    assert len(cats) == 22 == sql("SELECT count(*) FROM need_categories "
                                   "WHERE track <> 'retired'")[0][0]
     water = next(c for c in cats if c["name"] == "Water")
     assert water["focus"] and water["brief"]["users"] == BRIEF["users"]
     assert all(c["brief"] is None for c in cats if c["name"] != "Water")
     assert {c["focus"] for c in cats if c["layer"] and c["layer"] > 2} == {False}
     tracks = [c["track"] for c in cats]
-    assert tracks == ["need"] * 13 + ["domain"] * 6  # needs first
+    assert tracks == ["need"] * 13 + ["domain"] * 9  # needs first
     assert not any(c["focus"] for c in cats if c["track"] != "need")
 
 

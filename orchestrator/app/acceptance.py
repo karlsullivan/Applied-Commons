@@ -11,6 +11,11 @@ A level's rule is an expression over capability codes (or node keys):
   {"per": {"set": name, "each": e}}        e holds for every member of the map's set (PER)
 BENEFITS_FROM and FEEDBACK are dependency kinds, never parts of a gate.
 
+Within a PER, a capability counts for a member only where the map's node
+for it covers that member (its scope) and the observation says it covers it:
+a root cellar does not keep meat because someone records that it does
+(Phase 1, 2026-12-27).
+
 A level is satisfied only within a stated operating envelope where every
 required capability has an operating implementation with evidence specific
 to it, every capacity, criterion and reliability value that applies has an
@@ -125,7 +130,8 @@ def level_state(level: dict | None) -> str:
 
 
 def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | None = None,
-                   conditions: dict | None = None) -> tuple[str, list[str]]:
+                   conditions: dict | None = None,
+                   scope: dict | None = None) -> tuple[str, list[str]]:
     """The acceptance state of one level, and the reasons for it.
 
     level: the definition (LEVEL_FIELDS); capacity, criteria and reliability
@@ -139,6 +145,10 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
       "envelope": the operating envelope the observations hold for}
     sets: {name: [members]} for PER; conditions: {condition: bool} for IF
       and for values with a condition.
+    scope: {capability code or node key: {set: [members]}}, the map's node
+      covers: given, a capability serves a PER member only inside its scope,
+      whatever the observation says; a capability with no scope for a set
+      serves none of it. Without it, the observation alone says what each covers.
     """
     sets = sets or {}
     conditions = conditions or {}
@@ -157,6 +167,8 @@ def evaluate_level(level: dict, rule: Any, observed: dict | None, sets: dict | N
             return False            # a design, tool or route alone is not the capability
         if member:
             s, x = member
+            if scope is not None and x not in ((scope.get(code) or {}).get(s) or []):
+                return False        # outside what the map lets this capability serve
             return x in (o.get("covers") or {}).get(s, [])
         return True
 
