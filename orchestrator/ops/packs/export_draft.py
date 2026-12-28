@@ -6,6 +6,18 @@
         [--missing KEY=REASON ...] [--not-applicable KEY=RATIONALE ...] [--api URL]
     python3 -I export_draft.py --register --packs DIR --pack AC-BP-HP --revision A \\
         --design afridev-hand-pump --by "maintainer (...)" [--api URL]
+    python3 -I export_draft.py --carry --packs DIR --pack AC-BP-CH --revision C \\
+        --design ac-bp-ch --carried-from B --carried-stages model materials costs build operation
+
+A new revision of an existing pack redrafts only the stages its review asks
+to change; the other stages are carried unchanged from the revision it
+follows. --carry copies those stages' files into the new revision's folder,
+naming the new revision where a file names its own pack's revision. An export
+of that revision passes the same --carried-from and --carried-stages, so the
+manifest says which stages were carried, takes the carried deliverables from
+the earlier revision's manifest, and lists the stages still to be drafted
+(status.stages_pending), which the site reads to keep showing the earlier
+revision until this one is complete.
 
 DIR is the repository's packs/ folder: a draft is published like any other
 revision, so collaborators can take it further before it is released. Each
@@ -26,8 +38,10 @@ import argparse
 import csv
 import datetime
 import hashlib
+import io
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,6 +82,13 @@ STAGE_OF: dict = {}
 for _s, _paths in STAGES.items():
     for _p in _paths:
         STAGE_OF.setdefault(_p, _s)  # the stage that first writes it
+# A carried file that no stage names goes with the stage whose folder holds it (an earlier
+# revision's drawings, figures or vendored calculation library); the first match decides.
+STAGE_DIRS = (("sources/", "basis"), ("engineering/calculations/", "calculations"), ("design/", "model"),
+              ("materials/", "materials"), ("economics/", "costs"), ("construction/", "build"),
+              ("commissioning/", "build"), ("operation/", "operation"))
+# Written by this script or the reviewer, never carried.
+NOT_CARRIED = ("manifest.json", "CHANGELOG.md", "LICENSE.md", "engineering/review.md", "evidence/README.md")
 LICENCES = {"documentation": "CC-BY-SA-4.0", "hardware": "CERN-OHL-S-2.0", "software": "GPL-3.0-or-later"}
 # Until the release gate: the site reads these to place the revision on its ladder.
 STANDING = ["no independent review recorded (engineering/review.md)",
@@ -94,6 +115,92 @@ def write(folder: str, path: str, text: str) -> None:
 def sha256(folder: str, path: str) -> str:
     with open(os.path.join(folder, path), "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
+
+
+def carry_stage(path: str) -> str | None:
+    """The stage a file of an earlier revision goes with when stages are carried; None for a
+    file that is not carried (the manifest and what this script writes, release outputs such as
+    pack.html and okh.yml, and an old build's tools/)."""
+    if path in NOT_CARRIED:
+        return None
+    if path in STAGE_OF:
+        return STAGE_OF[path]
+    return next((stage for prefix, stage in STAGE_DIRS if path.startswith(prefix)), None)
+
+
+def files_of(folder: str) -> list[str]:
+    out = []
+    for root, _, names in os.walk(folder):
+        for n in names:
+            out.append(os.path.relpath(os.path.join(root, n), folder).replace(os.sep, "/"))
+    return sorted(out)
+
+
+def untested_on(text: str, source: str, revision: str) -> str:
+    """A carried test record: a test with no result recorded against the earlier revision is now
+    one of the new revision's; a recorded pass or fail stays the earlier revision's."""
+    rows = list(csv.reader(io.StringIO(text)))
+    if not rows or "revision" not in rows[0] or "result" not in rows[0]:
+        return text
+    rev, res = rows[0].index("revision"), rows[0].index("result")
+    for row in rows[1:]:
+        if len(row) > max(rev, res) and row[rev] == source and row[res].strip().lower() in ("", "not done"):
+            row[rev] = revision
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows(rows)
+    return out.getvalue()
+
+
+def carry(packs_dir: str, pack: str, source: str, revision: str, stages: list[str]) -> list[str]:
+    """Copy the files of the carried stages from revision ``source`` of a pack into ``revision``.
+    A text file that names its own pack's revision ('AC-BP-CH revision B') names the new one; the
+    calculations' results.json says the new revision. Returns the paths copied."""
+    src = os.path.join(packs_dir, pack, source)
+    dst = os.path.join(packs_dir, pack, revision)
+    if not os.path.isfile(os.path.join(src, "manifest.json")):
+        sys.exit(f"{pack}/{source} is not a pack revision")
+    own = re.compile(r"\b(%s,? revision )%s\b" % (re.escape(pack), re.escape(source)))
+    copied = []
+    for path in files_of(src):
+        if carry_stage(path) not in stages:
+            continue
+        with open(os.path.join(src, path), "rb") as fh:
+            data = fh.read()
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            text = None
+        if text is not None:
+            text = own.sub(r"\g<1>" + revision, text)
+            if path == "engineering/calculations/results.json":
+                text = re.sub(r'("revision":\s*)"%s"' % re.escape(source), r'\g<1>"%s"' % revision, text)
+            if path == "commissioning/test-record.csv":
+                text = untested_on(text, source, revision)
+            data = text.encode("utf-8")
+        target = os.path.join(dst, path)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "wb") as fh:
+            fh.write(data)
+        copied.append(path)
+    return copied
+
+
+def carried_deliverables(d: dict, earlier: dict, folder: str, stages: list[str]) -> dict:
+    """The deliverables still missing that the earlier revision's manifest filled with files of a
+    carried stage, now in this folder, take those files (or its not-applicable rationale for one
+    no stage drafts, such as schematics)."""
+    out = dict(d)
+    for key, value in d.items():
+        if not (isinstance(value, dict) and "missing" in value):
+            continue
+        was = earlier.get(key)
+        if isinstance(was, dict) and was.get("applicable") is False and DELIVERABLES.get(key) is None:
+            out[key] = was
+            continue
+        paths = [was] if isinstance(was, str) else was if isinstance(was, list) else []
+        if paths and all(carry_stage(p) in stages and os.path.exists(os.path.join(folder, p)) for p in paths):
+            out[key] = paths if isinstance(was, list) else was
+    return out
 
 
 def model_files(folder: str, pack: str, revision: str, title: str) -> tuple[dict, dict | None]:
@@ -226,12 +333,25 @@ def main() -> int:
     ap.add_argument("--register", action="store_true")
     ap.add_argument("--by", default="maintainer (export_draft.py)")
     ap.add_argument("--api", default="http://127.0.0.1:8100")
+    ap.add_argument("--carry", action="store_true")
+    ap.add_argument("--carried-from")
+    ap.add_argument("--carried-stages", nargs="*", default=[])
     args = ap.parse_args()
     if args.register:
         return register(args)
+    packs_dir = os.path.abspath(args.packs)
+    carried = [s for s in STAGES if s in args.carried_stages]
+    if set(args.carried_stages) - set(carried) or (carried and not args.carried_from):
+        ap.error("--carried-stages takes stage names, with --carried-from naming the revision")
+    if args.carry:
+        if not carried:
+            ap.error("--carry needs --carried-from and --carried-stages")
+        copied = carry(packs_dir, args.pack, args.carried_from, args.revision, carried)
+        print(f"{args.pack}/{args.revision}: {len(copied)} files of {', '.join(carried)} carried "
+              f"from revision {args.carried_from}")
+        return 0
     if not (args.title and args.jobs):
         ap.error("an export needs --title and --jobs")
-    packs_dir = os.path.abspath(args.packs)
     folder = os.path.join(packs_dir, args.pack, args.revision)
     unit = f"{args.pack}/{args.revision}"
     own = f"{args.pack} revision {args.revision}"
@@ -261,7 +381,10 @@ def main() -> int:
         f"# Change log\n\n## Revision {args.revision} (draft {today})\n\n"
         f"- Drafted by AC build-pack jobs {jobs_text}, stage by stage, from the released packs' "
         "format. engineering/review.md says which stages have been reviewed. Not built, not "
-        "independently reviewed, not released.\n"))
+        "independently reviewed, not released.\n"
+        + (f"- Carried unchanged from revision {args.carried_from}: the {', '.join(carried)} "
+           f"stage{'s' if len(carried) > 1 else ''} (only the revision they name is changed).\n"
+           if carried else "")))
     if not os.path.exists(os.path.join(folder, "evidence/README.md")):
         write(folder, "evidence/README.md", (
             f"# Evidence: {own}\n\nNo physical test evidence yet. Photographs, measurements and "
@@ -269,6 +392,15 @@ def main() -> int:
     params = os.path.join(folder, "design/parameters.json")
     derived, model = model_files(folder, args.pack, args.revision, args.title)
     d, blockers = deliverables(folder, pairs(args.missing), pairs(args.not_applicable), derived)
+    if carried:
+        try:
+            with open(os.path.join(packs_dir, args.pack, args.carried_from, "manifest.json"), encoding="utf-8") as fh:
+                earlier = json.load(fh).get("deliverables") or {}
+        except (OSError, ValueError):
+            earlier = {}
+        d = carried_deliverables(d, earlier, folder, carried)
+        blockers = sorted({v["missing"] for v in d.values() if isinstance(v, dict) and "missing" in v})
+    pending = [s for s in STAGES if s not in carried and s not in {x["stage"] for x in drafted}]
     model_blockers, model_notes = [], []
     if model:
         if model["errors"]:
@@ -293,12 +425,16 @@ def main() -> int:
            if model and model.get("size") else {}),
         "status": {"release": "draft", "build_ready": False,
                    "blockers": STANDING + blockers + model_blockers + unpriced,
-                   "limitations": ["a draft: not built, not independently reviewed, not released"] + gaps
-                   + model_notes,
+                   "limitations": ["a draft: not built, not independently reviewed, not released"]
+                   + ([f"the {', '.join(carried)} stage{'s are' if len(carried) > 1 else ' is'} carried unchanged "
+                       f"from revision {args.carried_from}"] if carried else [])
+                   + gaps + model_notes,
+                   "stages_pending": pending,
                    "package_maturity": {"claimed_by_author": None, "granted": None,
                                         "note": "the author may not grant maturity; the release gate "
                                                 "and an independent review do"}},
         "drafted_by": drafted,
+        **({"carried": {"from": args.carried_from, "stages": carried}} if carried else {}),
         "deliverables": d,
     }
     files = []
