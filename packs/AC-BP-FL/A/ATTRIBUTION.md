@@ -1,8 +1,29 @@
 # Attribution: AC-BP-FL revision A
 
-- Design basis, parameters, acceptance logic and all corrections (F-001…F-008) authored for the AC build pack AC-BP-FL, basis stage, revision A, on 2026-12-28.
-- Every factual claim about go/no-go gauging, feeler gauges, thermal expansion, gauge-block reference temperature, wear practice and the MID scope is carried by a cited source [1]–[9] listed in sources/sources.md; quotes are verbatim from pages cached during this run and were verified mechanically (32 quotes checked, 0 failures).
-- Numerical values computed in this run (bending stress 400 MPa at 10 N and 200 MPa at 5 N on the 0.30 mm tongue; thermal drift 0.036–0.168 µm per 10–40 K; €6.88 blank cost) are derived arithmetic from cited inputs (CTE 11.0–13.0 ×10⁻⁶/K, step thicknesses, listed prices), not copied from any source.
-- Corrections relative to the reviewed revision: F-001 acceptance logic inverted back to the correct gap semantics; F-002/F-004 bending recomputed on the step tongue with the correct section and lever, duty revised to 5 N; F-005/F-006 material and availability stated from the actual supplier pages including the not-available SKU; F-007 gauge-block 20 °C practice quoted; F-008 all evidence quotes verified verbatim against cached page text.
-- The Chrome-steel candidate citation was dropped: no cached page existed for it, and an uncached URL cannot be cited.
-- Superseded material: the reviewed revision's basis text (T4 shim logic, 150 mm³ section, 0.72/2.9 µm drift) is not reused except where explicitly quoted as the correction target.
+- Design basis, parameters, acceptance logic and all corrections authored for the AC build pack
+  AC-BP-FL, basis stage, revision A, on 2026-12-28. This revision responds to the review of the
+  superseded reviewed draft, which was rejected on a blocker: its one-piece stepped bar could not
+  perform the NO-GO test.
+- Every factual claim about go/no-go gauging, feeler gauges, thermal expansion, gauge-block
+  reference temperature, wear practice, micrometer least count, spring-steel composition, shim
+  stock and the Measuring Instruments Directive scope is carried by a cited source [1]–[14] listed
+  in sources/sources.md; quotes are verbatim from pages cached during this run and were verified
+  mechanically against the cached text.
+- Numerical values computed in this run (section inertia 0.05625 mm⁴ and tip deflection 0.48 mm on
+  the old stepped tongue; thermal drift 0.033–0.182 µm per 10–40 K on the blades; the 0.007–0.008 mm
+  wear trigger derived from the 70–80% buffer) are derived arithmetic from cited inputs and the
+  review's recompute, not copied from any source. They are marked `[unverified]` in the basis.
+- The review's suggested fix is implemented as specified: two hardened spring-steel blades of the
+  two limit thicknesses (0.30 mm and 0.35 mm), one at each end of a handle, accepted on
+  micrometer-measured blade thickness. The C75S/C100S class to EN 10132-4 is carried as a
+  review-sourced specification decision; no page for that standard was retrievable in this run, so
+  it is not cited as a claim.
+- Supplier pages registered earlier in the run were pruned from the ledger: their URLs could not be
+  re-verified as live in this run, and an uncached URL cannot be cited. The ledger ids are stable;
+  pruned ids are not reused.
+- Superseded material: the superseded reviewed draft's stepped-bar geometry, soft-annealed material
+  route, and its "below 0.05 mm" deflection claim are not reused except where explicitly quoted as
+  the correction target. That draft named no revision of its own in this pack's files.
+- The gauge is a shop-floor attribute gauge, not a calibrated instrument and not a measuring
+  instrument under Directive 2014/32/EU; any trade-legally or safety-relevant use requires certified
+  gauges and is outside this pack.

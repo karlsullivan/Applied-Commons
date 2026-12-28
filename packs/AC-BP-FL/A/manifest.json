@@ -3,7 +3,7 @@
   "id": "AC-BP-FL",
   "revision": "A",
   "title": "Fixed limit gauges (AC original)",
-  "parameters_sha256_12": "08ca55e1922b",
+  "parameters_sha256_12": "46acd26b259d",
   "graph": {
     "design": "ac-bp-fl",
     "capabilities": [
@@ -46,7 +46,20 @@
       "basis (job 3282): The specific 4.5 x 45 mm / 56 cm product is listed 'z.Zt. nicht verfuegbar' (not available); the basis specifies the purchasable flat-bar route (52x2x1000 mm, 56x4.5x745 mm) instead of that SKU.",
       "basis (job 3282): Supplier prices are as-listed on 2026-12-28 and change; the EUR 6.88 per 250 mm blank cost is derived arithmetic, an order-of-magnitude figure, not a quote.",
       "basis (job 3282): The Chrome-steel designation-equivalence source was dropped because no cache page existed for it; the 1.2067 / 100Cr6 / AISI 52100 / 100C6 equivalence is instead stated from the supplier pages.",
-      "basis (job 3282): Whether 1.2067 flat bar in the exact 25 x 6 mm section is purchasable in the EU was not fully confirmed; suppliers list flat forms and cut-to-size, but the exact section needs a build-stage procurement check."
+      "basis (job 3282): Whether 1.2067 flat bar in the exact 25 x 6 mm section is purchasable in the EU was not fully confirmed; suppliers list flat forms and cut-to-size, but the exact section needs a build-stage procurement check.",
+      "basis (job 3320): Root cause of the second rejection: the earlier correction revised the acceptance logic and re-derived numbers but kept the one-piece stepped-bar concept, whose geometry (full-thickness 6 mm relief between tip and NO-GO tongue) makes the NO-GO test physically impossible; fixing numbers on a concept that cannot perform its own test leaves every downstream finding open. Finding 1 states the concept itself cannot work and prescribes the replacement, so the concept is replaced per that finding.",
+      "basis (job 3320): design-basis.md / sources/sources.md: EN 10132-4 (the C75S/C100S spring-steel strip standard named by the review) could not be retrieved or verified in this run; no page for the standard exists in the evidence cache. The designation is carried as a review-sourced specification decision, not as a cited claim. The materials stage must confirm the designation against the standard or an equivalent before procurement.",
+      "basis (job 3320): design-basis.md: the previous revision's supplier pages (1.2067 stock routes) could not be re-verified as live during this run, so they were pruned from the citation ledger and no supplier price is cited. The under-25-EUR cost constraint is a target; exact prices and the availability of 0.30/0.35 mm hardened spring-steel shim in the EU must be confirmed at the materials stage.",
+      "basis (job 3320): design-basis.md: the 0.30-0.35 mm acceptance band is a design decision, not a measured distribution of real workshop gaps; it has not been verified against a survey. The wear tolerance (+/-0.01 mm) and the 0.007-0.008 mm replacement trigger are adopted from thread-gauge practice by analogy; for a flat blade the wear geometry differs, so the buffer is a starting point, not a validated interval.",
+      "basis (job 3320): design-basis.md: the gauge is accepted against a micrometer reading, not calibrated against gauge blocks; if traceability to a length standard is ever required that is a separate calibration exercise outside this pack."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "materials",
+      "costs",
+      "build",
+      "operation"
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -72,6 +85,18 @@
       "stage": "basis",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-28T05:03:01.224771+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3320,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T14:53:53.266977+00:00",
       "files": [
         "ATTRIBUTION.md",
         "design-basis.md",
@@ -161,13 +186,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "660ede1354360918fd2895f3fa5e8eaa0c935dd462acb06fd9643296e4d44817",
-      "bytes": 1593
+      "sha256": "52b625ec7b6014e6467cacff6a231df3627f62b35d726b0a953b1d20a43c7f0c",
+      "bytes": 2327
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "fa70c094fbd357c6fb4c4e69cfc8710fdb37ce6de3f18087ae706862f6f80641",
-      "bytes": 270
+      "sha256": "4be33ca0962da9b6d1c1487180466e7fd5ba20a625675669a1db67a9c2bde57c",
+      "bytes": 284
     },
     {
       "path": "LICENSE.md",
@@ -176,13 +201,13 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "754ac2ecb7ee2b61e0cac74387f4495b5d5452b0415165b3bbe6abfa8ecc74ce",
-      "bytes": 18507
+      "sha256": "d8a60a4c8cb628edb9c234aa00711dbaae017ed40134815c4c565f1c28065e2a",
+      "bytes": 13857
     },
     {
       "path": "design/parameters.json",
-      "sha256": "08ca55e1922bd812aae4d1869c8521e74f3f52bb6dacbb3568c332b363dbb81f",
-      "bytes": 6357
+      "sha256": "46acd26b259da10d5cf6f1ea551e0ab027f2306c10f467f887e91a064487a6ca",
+      "bytes": 2786
     },
     {
       "path": "engineering/review.md",
@@ -196,8 +221,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "765f0f216960f092b8aeab71ecaff478f81476450291ec5f569df1004318dc62",
-      "bytes": 3365
+      "sha256": "6f23385ba6bd5eefb2dcbb2748282c85d64cf25465b0bdf60521caf65cfada19",
+      "bytes": 3557
     }
   ]
 }
