@@ -80,6 +80,12 @@
       "model: coach-1 touches no other part and does not stand on the floor",
       "model: coach-2 touches no other part and does not stand on the floor"
     ],
+    "stages_pending": [
+      "materials",
+      "costs",
+      "build",
+      "operation"
+    ],
     "package_maturity": {
       "claimed_by_author": null,
       "granted": null,
@@ -309,8 +315,8 @@
     },
     {
       "path": "engineering/review.md",
-      "sha256": "f12bab03bbe733d6cc0eff7534e5bfbdaee5a1c36458a6e7a22949b28d1a574a",
-      "bytes": 43085
+      "sha256": "044f646c86f991c51032bb93b8905d7e87af98d14a1b29809c1b6dbc7e914909",
+      "bytes": 43080
     },
     {
       "path": "engineering/risk-assessment.md",
