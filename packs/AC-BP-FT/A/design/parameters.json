@@ -1,0 +1,158 @@
+{
+ "pack": "AC-BP-FT",
+ "revision": "A",
+ "title": "Steel fixture table, 1200 x 600 mm, welded frame, D16/50 fixture-hole grid",
+ "units": "mm, N, kg",
+ "geometry": {
+  "length": {
+   "value": 1200,
+   "unit": "mm",
+   "source": "pack choice; basis design-basis.md; house metric convention"
+  },
+  "width": {
+   "value": 600,
+   "unit": "mm",
+   "source": "pack choice; basis design-basis.md"
+  },
+  "height": {
+   "value": 850,
+   "unit": "mm",
+   "source": "pack choice; basis design-basis.md; working height for standing work"
+  },
+  "plate_thickness": {
+   "value": 12,
+   "unit": "mm",
+   "source": "pack choice; basis design-basis.md; above the 1/4 in (6.35 mm) guide minimum of AC technology finding 3772"
+  },
+  "frame_section": {
+   "value": "80x80x4",
+   "unit": "mm",
+   "source": "pack choice; basis design-basis.md; square hollow section, European stock"
+  },
+  "lower_rail_top": {
+   "value": 250,
+   "unit": "mm",
+   "source": "pack choice; house convention (AC-BP-WB template lower_rail_top 200-350 mm band)"
+  }
+ },
+ "grid": {
+  "system": {
+   "value": "D16/50",
+   "unit": "-",
+   "source": "AC technology finding 3773 (16 mm hole on 50/100 mm grid is the European system); confirmed against the public D16/50 profile in WEBzaytsev/welding-table-generator (MIT)"
+  },
+  "hole_diameter": {
+   "value": 16,
+   "unit": "mm",
+   "source": "declared grid system D16/50; see grid.system"
+  },
+  "grid_pitch": {
+   "value": 50,
+   "unit": "mm",
+   "source": "declared grid system D16/50; see grid.system"
+  },
+  "grid_edge_offset": {
+   "value": 25,
+   "unit": "mm",
+   "source": "pack choice; basis design-basis.md; half-pitch inset keeps the web symmetric"
+  },
+  "holes_along_length": {
+   "value": 24,
+   "unit": "-",
+   "source": "derived: design-basis.md, calc.py ((1200 - 2*25) / 50 + 1)"
+  },
+  "holes_across_width": {
+   "value": 12,
+   "unit": "-",
+   "source": "derived: design-basis.md, calc.py ((600 - 2*25) / 50 + 1)"
+  },
+  "total_holes": {
+   "value": 288,
+   "unit": "-",
+   "source": "derived: design-basis.md, calc.py (24 * 12)"
+  },
+  "web_between_holes": {
+   "value": 34,
+   "unit": "mm",
+   "source": "derived: design-basis.md, calc.py (50 - 16)"
+  }
+ },
+ "duty": {
+  "distributed_load": {
+   "value": 200,
+   "unit": "kg",
+   "source": "pack duty envelope, assumption to check at calculations stage; anchored by the DIY field report of AC technology finding 3771 (household-scale work)"
+  },
+  "point_load": {
+   "value": 100,
+   "unit": "kg",
+   "source": "pack duty envelope, assumption to check at calculations stage; design-basis.md"
+  },
+  "point_load_patch": {
+   "value": "200x200",
+   "unit": "mm",
+   "source": "pack duty envelope, assumption to check at calculations stage; design-basis.md"
+  },
+  "horizontal_force_length": {
+   "value": 300,
+   "unit": "N",
+   "source": "pack duty envelope, assumption to check at calculations stage; house convention (AC-BP-WB template)"
+  },
+  "horizontal_force_width": {
+   "value": 150,
+   "unit": "N",
+   "source": "pack duty envelope, assumption to check at calculations stage; house convention (AC-BP-WB template)"
+  },
+  "distributed_force": {
+   "value": 1962,
+   "unit": "N",
+   "source": "derived: design-basis.md, calc.py (200 kg * 9.81 m/s2)"
+  },
+  "point_force": {
+   "value": 981,
+   "unit": "N",
+   "source": "derived: design-basis.md, calc.py (100 kg * 9.81 m/s2)"
+  }
+ },
+ "accuracy": {
+  "flatness_reference": {
+   "value": 0.1,
+   "unit": "mm/m2",
+   "source": "AC technology finding 3769 (industry reference standard, local reference area)"
+  },
+  "flatness_limit_whole_top": {
+   "value": 0.07,
+   "unit": "mm",
+   "source": "derived: design-basis.md, calc.py (0.1 mm/m2 * 0.72 m2); acceptance criterion, measured at commissioning"
+  },
+  "flatness_commercial_anchor": {
+   "value": "0.13-0.19",
+   "unit": "mm",
+   "source": "AC technology finding 3768 (+/-0.005 to +/-0.0075 in over the whole table); anchor only, not the declared limit"
+  }
+ },
+ "materials": {
+  "plate_grade": {
+   "value": "S235JR",
+   "unit": "-",
+   "source": "EN 10025-2:2019 hot-rolled non-alloy structural steel (cited, purchase required); min yield 235 MPa at t <= 16 mm, a widely reproduced value; to be confirmed from the mill certificate of the plate bought"
+  },
+  "frame_grade": {
+   "value": "S235JR",
+   "unit": "-",
+   "source": "as plate_grade"
+  },
+  "density": {
+   "value": 7850,
+   "unit": "kg/m3",
+   "source": "standard nominal density of structural steel; used in calc.py for mass estimates only"
+  }
+ },
+ "maintenance": {
+  "rust_preventive_coating_interval": {
+   "value": "2-6",
+   "unit": "months",
+   "source": "AC technology finding 3774 (thin sacrificial film: paste wax, way oil or lanolin-type; thin coats, because thick coats collect grinding dust)"
+  }
+ }
+}
