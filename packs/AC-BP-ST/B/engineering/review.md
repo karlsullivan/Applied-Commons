@@ -29,3 +29,7 @@
 ## Reviews
 
 None yet.
+
+## Changes after review
+
+**2026-12-28, after the independent audit of that date:** `tools/check.py` accepts a build-ready claim only when the latest review recorded above recommends approve, and `tools/test_pack.py` tests that. No design, calculation, drawing, material, instruction or acceptance test changed. The review above covered manifest sha256 3ee8393f6f9fa732331e31418aad7129cc75c9fcb178c8032856798231923349; the files that differ from it are the ones named here, this section and the manifest.

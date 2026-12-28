@@ -77,6 +77,7 @@ TIMBER = list(SEC)
 DENSITY = {"T45x95": 420.0, "T45x145": 420.0, "TT45x95": 380.0, "TT95x95": 380.0, "TT45x195": 380.0}
 PLY_MASS_M2 = 12.2       # kg/m2, 18 mm birch, Metsä Wood data
 SHEET_MASS_M2 = 4.5      # kg/m2, 0.5 mm trapezoidal steel sheet (retailer data for Ruukki T20)
+SHEET_T = 0.5            # mm, as bought (procurement.md); the model draws the sheet 1 mm thick
 STEEL_DENSITY = 7850.0
 SCREW_LEN = {"S5x45": 45, "H5x45": 45, "S5x70": 70, "S6x100": 100, "S6x160": 160}
 SCREW_D = {"S5x45": 5, "H5x45": 5, "S5x70": 5, "S6x100": 6, "S6x160": 6}
@@ -376,7 +377,7 @@ def geometry(raw):
     for k in range(n_rs):
         a0 = bx0 + k * cover
         rs.append(prism("x", a0, min(a0 + cover, bx1), sheet_poly()))
-    part("P33", "Roof sheet", "SHEET", sh_len, cover, 1, rs,
+    part("P33", "Roof sheet", "SHEET", sh_len, cover, SHEET_T, rs,
          "trapezoidal steel, ribs down the slope, anti-condensation backing; last sheet trimmed to %s" % fmt(
              (bx1 - bx0) - (n_rs - 1) * cover))
     # nests ------------------------------------------------------------------
@@ -469,8 +470,8 @@ def geometry(raw):
         xb = min(xa + cover, wx1)
         hw.append(prism("y", W - t, W - t + 1, rect(xa, xb, hs, high_top)))
         lw.append(prism("y", t - 1, t, wall_sheet(xa, xb, low_top, sheet_cut)))
-    part("P34", "Wall sheet, high side", "SHEET", high_top - hs, cover, 1, hw, "ribs vertical, on the rails")
-    part("P35", "Wall sheet, low side", "SHEET", low_top - hs, cover, 1, lw,
+    part("P34", "Wall sheet, high side", "SHEET", high_top - hs, cover, SHEET_T, hw, "ribs vertical, on the rails")
+    part("P35", "Wall sheet, low side", "SHEET", low_top - hs, cover, SHEET_T, lw,
          "ribs vertical; cut out for the nest units (CH-003)")
     # perches --------------------------------------------------------------
     n_p = int(math.ceil(flock * wf["perch_mm_per_hen"] / float(Wi)))

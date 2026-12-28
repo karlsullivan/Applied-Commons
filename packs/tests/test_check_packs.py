@@ -383,6 +383,29 @@ def test_a_missing_test_record_that_is_not_declared_fails():
     os.remove(path(d, "commissioning/test-record.csv", DRAFT_02))
     assert "files.readable" in failing(d, DRAFT_02)
 
+def test_own_checks_run_on_what_the_download_holds():
+    """Independent audit 2026-12-28: a revision's own check and tests run on a copy of
+    its download. A check that reads a file outside the revision passes in the repository
+    and fails there."""
+    import hashlib
+    d = copy()
+    r = G.run(d, only={"AC-BP-DR/B"}, own_only=True)
+    assert {x["check"]: x["pass"] for x in r.results} == {"own.download": True, "own.check": True,
+                                                          "own.tests": True}
+    unit = "AC-BP-DR/B"
+    edit(d, "tools/check.py", lambda s: s.replace('os.path.join(pack, "research", "G-01-adopt-screen.md")',
+                                                  'os.path.join(pack, "..", "research", "G-01-adopt-screen.md")'),
+         unit)
+    with open(path(d, "tools/check.py", unit), "rb") as f:
+        sha = hashlib.sha256(f.read()).hexdigest()
+    edit_json(d, "manifest.json", lambda m: {**m, "files": [
+        {**f, "sha256": sha} if f["path"] == "tools/check.py" else f for f in m["files"]]}, unit)
+    assert os.path.isfile(os.path.join(d, "AC-BP-DR", "research", "G-01-adopt-screen.md"))
+    got = {x["check"]: x for x in G.run(d, only={unit}, own_only=True).results}
+    assert got["own.download"]["pass"] and not got["own.check"]["pass"]
+    assert "research.ac_holdings_first" in got["own.check"]["detail"]
+
+
 if __name__ == "__main__":
     fails = 0
     for n, f in sorted(globals().items()):

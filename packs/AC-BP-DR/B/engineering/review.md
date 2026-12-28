@@ -30,3 +30,7 @@
 ## Reviews
 
 None yet.
+
+## Changes after review
+
+**2026-12-28, after the independent audit of that date:** `tools/check.py` accepts a build-ready claim only when the latest review recorded above recommends approve, and `tools/test_pack.py` tests that; the open-design screen G-01 is now inside the revision (`research/G-01-adopt-screen.md`, unchanged), so the download's check and tests run on their own. No design, calculation, drawing, material, instruction or acceptance test changed. The review above covered manifest sha256 35bbbfea36c4689b744820b5c2bf737ed7282870ad8c3c879eb266037d86fb95; the files that differ from it are the ones named here, this section and the manifest.

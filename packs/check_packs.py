@@ -4,9 +4,12 @@
 the deliverables contract (standard ac-build-pack-docs), a copied calculation library that
 matches calc/, and test records that hold together.
 
-    python3 packs/check_packs.py [--own] [--json] [--api=URL] [PACKS_DIR]
+    python3 packs/check_packs.py [--own | --own-only] [--only=PACK/REV] [--json] [--api=URL] [PACKS_DIR]
 
---own also runs each revision's own tools/check.py. --api=URL also checks that each revision is
+--own also runs each revision's own tools/check.py and tools/test_pack.py, where it has them, on a
+copy holding only what its download holds: the manifest and the files it lists (independent audit
+2026-12-28: a check that reads a file outside the revision fails there, as it would for whoever
+downloads it). --own-only runs those alone. --only=PACK/REV checks that revision alone. --api=URL also checks that each revision is
 registered against its design (design_revisions) with this manifest's SHA-256, and that each
 registered revision is here unless it was superseded or withdrawn. Exit status 0 when every check passes, or fails only as recorded
 in OPEN; 1 otherwise. A recorded issue that no longer fails is an error too, so the record
@@ -19,8 +22,10 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -307,15 +312,57 @@ def check_test_record(unit, pack, man, r):
     r.add(unit, "validation.test_record", not errs, "; ".join(errs))
 
 
+def download_copy(pack, dst):
+    """What the revision's download holds, copied to dst: the manifest and every file it
+    lists. Returns the listed files that are missing or do not match their hashes."""
+    man = json.loads(read(os.path.join(pack, "manifest.json")))
+    os.makedirs(dst)
+    shutil.copyfile(os.path.join(pack, "manifest.json"), os.path.join(dst, "manifest.json"))
+    bad = []
+    for f in man.get("files") or []:
+        rel = str(f.get("path") or "")
+        src = os.path.join(pack, rel)
+        if not rel or not os.path.isfile(src):
+            bad.append(rel or "(no path)")
+            continue
+        with open(src, "rb") as fh:
+            data = fh.read()
+        if hashlib.sha256(data).hexdigest() != f.get("sha256"):
+            bad.append(rel)
+        os.makedirs(os.path.dirname(os.path.join(dst, rel)) or dst, exist_ok=True)
+        with open(os.path.join(dst, rel), "wb") as fh:
+            fh.write(data)
+    return bad
+
+
 def check_own(unit, pack, r):
-    proc = subprocess.run([sys.executable, os.path.join(pack, "tools", "check.py"), pack, "--json"],
-                          capture_output=True, text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
-    try:
-        out = json.loads(proc.stdout)
-        failed = [x["check"] for x in out["results"] if not x["pass"]]
-    except ValueError:
-        failed = ["(no JSON) " + (proc.stdout + proc.stderr)[-200:]]
-    r.add(unit, "own.check", proc.returncode == 0 and not failed, ", ".join(failed))
+    """The revision's own check and tests, where it has them, run on a copy of what its
+    download holds."""
+    if not os.path.isfile(os.path.join(pack, "tools", "check.py")):
+        return
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    with tempfile.TemporaryDirectory(prefix="ac-own-") as d:
+        copy = os.path.join(d, os.path.basename(os.path.dirname(pack)), os.path.basename(pack))
+        bad = download_copy(pack, copy)
+        r.add(unit, "own.download", not bad, "missing or changed: %s" % ", ".join(bad[:5]) if bad else "")
+        proc = subprocess.run([sys.executable, os.path.join(copy, "tools", "check.py"), copy, "--json"],
+                              capture_output=True, text=True, env=env, cwd=copy)
+        try:
+            out = json.loads(proc.stdout)
+            failed = [x["check"] for x in out["results"] if not x["pass"]]
+        except ValueError:
+            failed = ["(no JSON) " + (proc.stdout + proc.stderr)[-200:]]
+        r.add(unit, "own.check", proc.returncode == 0 and not failed, ", ".join(failed))
+        if os.path.isfile(os.path.join(copy, "tools", "test_pack.py")):
+            try:
+                proc = subprocess.run([sys.executable, "-I", os.path.join(copy, "tools", "test_pack.py")],
+                                      capture_output=True, text=True, env=env, cwd=copy, timeout=1200)
+                fails = [x[5:].split(":")[0] for x in proc.stdout.splitlines() if x.startswith("FAIL ")]
+                ok = proc.returncode == 0 and not fails
+                detail = ", ".join(fails) if fails else ("" if ok else (proc.stdout + proc.stderr)[-200:])
+            except subprocess.TimeoutExpired:
+                ok, detail = False, "tests did not finish in 20 minutes"
+            r.add(unit, "own.tests", ok, detail)
 
 
 def manifest_sha256(pack):
@@ -343,9 +390,14 @@ def check_registered(packs_dir, registered, r):
               "registered against design %s, not in the repository" % rows[unit]["design"])
 
 
-def run(packs_dir, own=False, registered=None):
+def run(packs_dir, own=False, registered=None, only=None, own_only=False):
     r = Report()
     for unit, pack in revisions(packs_dir):
+        if only and unit not in only:
+            continue
+        if own_only:
+            check_own(unit, pack, r)
+            continue
         try:
             man = json.loads(read(os.path.join(pack, "manifest.json")))
             check_revision(unit, pack, man, r)
@@ -358,7 +410,7 @@ def run(packs_dir, own=False, registered=None):
             r.add(unit, "files.readable", False, "%s: %s" % (type(e).__name__, e))
         if own:
             check_own(unit, pack, r)
-    if registered is not None:
+    if registered is not None and not only and not own_only:
         check_registered(packs_dir, registered, r)
     seen = {(x["unit"], x["check"]) for x in r.results}
     for key, why in OPEN.items():
@@ -380,7 +432,11 @@ def main():
     if api:
         with urllib.request.urlopen(api.rstrip("/") + "/graph/export?candidates=true", timeout=120) as f:
             registered = json.load(f)["design_revisions"]
-    r = run(packs_dir, own="--own" in sys.argv, registered=registered)
+    only = {u for a in sys.argv[1:] if a.startswith("--only=") for u in a.split("=", 1)[1].split(",") if u}
+    if only - {u for u, _ in revisions(packs_dir)}:
+        sys.exit("no such revision: %s" % ", ".join(sorted(only - {u for u, _ in revisions(packs_dir)})))
+    r = run(packs_dir, own="--own" in sys.argv, registered=registered, only=only or None,
+            own_only="--own-only" in sys.argv)
     ok, bad = outcome(r)
     if "--json" in sys.argv:
         print(json.dumps({"pass": ok, "results": r.results}, indent=2))

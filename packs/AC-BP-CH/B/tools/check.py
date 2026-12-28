@@ -312,19 +312,32 @@ def check_calculations(pack, r, bom_rows):
           "the operating guide and the nameplate must state the anchor proof load %s" % t)
 
 
+def latest_recommendation(review):
+    """What the last review recorded under "## Reviews" recommends, in lower case ("" when
+    none says): a build-ready claim needs approve (independent audit 2026-12-28)."""
+    m = re.search(r"^## Reviews[ \t]*$", review, re.M)
+    recs = re.findall(r"^\|\s*Recommendation[^|\n]*\|\s*([^|\n]*?)\s*\|", review[m.end():], re.M) if m else []
+    return recs[-1].lower() if recs else ""
+
+
 def check_status(pack, r, man):
     st = (man or {}).get("status", {})
     review = read(pack, "engineering/review.md")
     reviewed = bool(re.search(r"^## Reviews\s+(?!None yet)\S", review, re.M))
+    latest = latest_recommendation(review)
     errs = []
     if st.get("build_ready") or st.get("release") in ("build-ready", "released"):
         if not reviewed:
             errs.append("build-ready claimed without an independent review record")
+        elif not latest.startswith("approve"):
+            errs.append("build-ready claimed but the latest review recommends %s" % (latest or "nothing"))
         if st.get("blockers"):
             errs.append("build-ready claimed with open blockers")
     granted = (st.get("package_maturity") or {}).get("granted")
     if granted is not None and not reviewed:
         errs.append("maturity granted without a review record")
+    elif granted is not None and not latest.startswith("approve"):
+        errs.append("maturity granted but the latest review recommends %s" % (latest or "nothing"))
     if granted is not None and granted >= 5 and not has_evidence(pack):
         errs.append("physical maturity claimed without evidence files")
     tr = rows(pack, "commissioning/test-record.csv")

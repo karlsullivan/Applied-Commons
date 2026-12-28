@@ -31,9 +31,9 @@ P29,Pop-hole door,PLY18,1,570,570,18,,slides up in the guides; cord to a cleat
 P30,Pop-hole guide spacer,PLY18,2,1160,40,18,,
 P31,Pop-hole guide cover,PLY18,2,1160,80,18,,
 P32,Batten,T45x95,8,4690,95,45,4690,"flat on the rafters, 150 mm past the end rafters"
-P33,Roof sheet,SHEET,5,3175,1090,1,,"trapezoidal steel, ribs down the slope, anti-condensation backing; last sheet trimmed to 330"
-P34,"Wall sheet, high side",SHEET,5,1805,1090,1,,"ribs vertical, on the rails"
-P35,"Wall sheet, low side",SHEET,5,1295,1090,1,,ribs vertical; cut out for the nest units (CH-003)
+P33,Roof sheet,SHEET,5,3175,1090,0.5,,"trapezoidal steel, ribs down the slope, anti-condensation backing; last sheet trimmed to 330"
+P34,"Wall sheet, high side",SHEET,5,1805,1090,0.5,,"ribs vertical, on the rails"
+P35,"Wall sheet, low side",SHEET,5,1295,1090,0.5,,ribs vertical; cut out for the nest units (CH-003)
 P36,Perch ledger,T45x95,2,1777,95,45,1777,on the inner face of the posts
 P37,Perch,T45x95,5,2030,95,45,2030,"on edge, top edges rounded to 10 mm radius; all at one height"
 P38,"Nest back, lower",PLY18,4,654,155,18,,screwed to the bottom rail

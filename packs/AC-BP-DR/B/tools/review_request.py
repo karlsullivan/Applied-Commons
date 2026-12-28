@@ -29,7 +29,7 @@ FILES = [
     "commissioning/acceptance-tests.md", "commissioning/test-record.csv",
     "operation/operating-guide.md", "operation/maintenance.md",
     "economics/productive-economics.md", "sources/sources.md", "sources/selection.md",
-    "design/cad/drying-rack.scad", "okh.yml", "../research/G-01-adopt-screen.md",
+    "design/cad/drying-rack.scad", "okh.yml", "research/G-01-adopt-screen.md",
 ]
 FOCUS = [
     "the duty: green density, and the snow and wind values, which are assumed until read from the Estonian national annexes",

@@ -70,11 +70,11 @@
       "sha256": "fdc4805043f0f9bdfb84cf7a73140d785ebf29f4b57fec2a1dcd5ed2c2e282d6"
     },
     {
-      "bytes": 753,
+      "bytes": 750,
       "licence": "CC-BY-SA-4.0",
       "path": "LICENSE.md",
       "role": "source",
-      "sha256": "af7d904587a9c98e25a69a7bba138e4cee4c2aeb5d1f78347d796dd744c1940d"
+      "sha256": "d95864ccb8cfb588c46c606d823edc7cc881c4cd2573109afc975c6fa2a45385"
     },
     {
       "bytes": 3317,
@@ -238,11 +238,11 @@
       "sha256": "aed5d1252a25f1f8b0cbc5fb802b19aece15a5f20425d02ebacdae69c6f41100"
     },
     {
-      "bytes": 1531,
+      "bytes": 2189,
       "licence": "CC-BY-SA-4.0",
       "path": "engineering/review.md",
       "role": "source",
-      "sha256": "eae3ec8569384d49ad330fa021861f4fa590f62fed160613e93b9a23c69d8bd1"
+      "sha256": "bd4da658ee3e60b2f5eec4f3004760a2a6aab626b9d715fc6b9e4098fc452485"
     },
     {
       "bytes": 2365,
@@ -322,18 +322,25 @@
       "sha256": "1855b253a12357b4227a8f8b237d30e2262c5b408b5ebeb33842b35685cc859b"
     },
     {
-      "bytes": 556114,
+      "bytes": 556826,
       "licence": "CC-BY-SA-4.0",
       "path": "pack.html",
       "role": "derived",
-      "sha256": "0d34d98ffead115e3af8ff5ae81e9903cfb720c439e243266eea03836754b59d"
+      "sha256": "3cdf74e68e6fe1a18b95ff8312c76bfd3b21423bebd438acf8c8187a613f3bcf"
     },
     {
-      "bytes": 900,
+      "bytes": 7188,
+      "licence": "CC-BY-SA-4.0",
+      "path": "research/G-01-adopt-screen.md",
+      "role": "source",
+      "sha256": "b0cf910ec085d85f99af88225261ee932e8dd58b57b271cbad25234e3fd594c4"
+    },
+    {
+      "bytes": 897,
       "licence": "CC-BY-SA-4.0",
       "path": "sources/selection.md",
       "role": "source",
-      "sha256": "cdec2d4d313417cf0e10bea18d8f1f3296625f7bb7ff36f4ab89a41ce602968f"
+      "sha256": "6215e71cc65c9e383fee5ac059be9c2bf6e6e43ffd3d8033c2dd753340952c8d"
     },
     {
       "bytes": 4021,
@@ -343,25 +350,25 @@
       "sha256": "3b10f85b251e3d648216437c66b1cb72008b6f36ae08d542dcf68375fc2119a9"
     },
     {
-      "bytes": 94823,
+      "bytes": 94860,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "dcb8ebc23708292c598f72d93dfefebe5d472cbe0db0b07a6a7f4aba8933369c"
+      "sha256": "eea7df540c50ec82f5cd4374fa41bc544878e845ad0895f8ed687bc983451bc2"
     },
     {
-      "bytes": 21892,
+      "bytes": 22548,
       "licence": "GPL-3.0-or-later",
       "path": "tools/check.py",
       "role": "source",
-      "sha256": "00c0f227926225c6de591e416c82226a644c83b0b758dd5c3639325270056fac"
+      "sha256": "0e36ac764688b3ccbdf7701fcd2fcb9c04c320761e3c4fa620c9ac762eec74e8"
     },
     {
-      "bytes": 4054,
+      "bytes": 4051,
       "licence": "GPL-3.0-or-later",
       "path": "tools/review_request.py",
       "role": "source",
-      "sha256": "676406e87539f6e7af825668d29b155f2879187174ce501c8262efb237b0bf8d"
+      "sha256": "11183f7538d0e8f2746fb2a2728852dd06453390a3c0e6d775bf0831dd47504e"
     },
     {
       "bytes": 3497,
@@ -399,11 +406,11 @@
       "sha256": "732c12cec5dd83d5708db4320b52f2722721db10001d89f2e7e5371b1e3da3da"
     },
     {
-      "bytes": 9248,
+      "bytes": 9934,
       "licence": "GPL-3.0-or-later",
       "path": "tools/test_pack.py",
       "role": "source",
-      "sha256": "a234efc8eb1ff5dc7fdbf834f834eda1da9bb6181938d011aaf74d8985734da2"
+      "sha256": "d9c761b5cf65ba61d59f65d06528b35b5a63f7fbd6af0cf587cc2b3289a45644"
     }
   ],
   "graph": {

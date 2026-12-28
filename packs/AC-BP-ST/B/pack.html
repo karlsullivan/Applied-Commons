@@ -2034,7 +2034,9 @@
 <h3>Record format</h3>
 <table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Reviewer identity and type</td><td></td></tr><tr><td>Scope</td><td></td></tr><tr><td>Revision and manifest sha256</td><td></td></tr><tr><td>Date</td><td></td></tr><tr><td>Findings and exceptions</td><td></td></tr><tr><td>Blockers</td><td></td></tr><tr><td>Recommendation (approve, revise, reject)</td><td></td></tr></tbody></table>
 <h3>Reviews</h3>
-<p>None yet.</p></section>
+<p>None yet.</p>
+<h3>Changes after review</h3>
+<p><strong>2026-12-28, after the independent audit of that date:</strong> <code>tools/check.py</code> accepts a build-ready claim only when the latest review recorded above recommends approve, and <code>tools/test_pack.py</code> tests that. No design, calculation, drawing, material, instruction or acceptance test changed. The review above covered manifest sha256 3ee8393f6f9fa732331e31418aad7129cc75c9fcb178c8032856798231923349; the files that differ from it are the ones named here, this section and the manifest.</p></section>
 <section id="commissioning"><h1>Commissioning</h1><h2>Commissioning and acceptance tests: AC-BP-ST revision B</h2>
 <p>Run these tests after building and before first use. Record each result in <code>test-record.csv</code> with the date, the tester, the revision and any as-built changes. Then file the record and photographs under <code>evidence/</code> through AC's evidence ingestion. A test passes only on a measured result: a test that was not done is recorded as not done, never as a pass.</p>
 <p>Equipment: a tape measure, a plumb line, a spirit level of at least 1 m, a steel rule with a fixed reference, known weights (for example 25 kg sandbags; 150 kg per bay for T4), a hanging scale reading to at least 500 N, one plywood sheet 1525 x 1525 x 18, and a helper.</p>

@@ -132,16 +132,30 @@ def test_wrong_line_total_fails():
     assert "bom.arithmetic_and_unknowns" in failed(p)
 
 
+def claim_build_ready(s):
+    d = json.loads(s)
+    d["status"]["build_ready"] = True
+    d["status"]["release"] = "build-ready"
+    return json.dumps(d, indent=2) + "\n"
+
+
 def test_build_ready_claim_without_review_fails():
     p = copy()
-
-    def fn(s):
-        d = json.loads(s)
-        d["status"]["build_ready"] = True
-        d["status"]["release"] = "build-ready"
-        return json.dumps(d, indent=2) + "\n"
-    edit(p, "manifest.json", fn)
+    edit(p, "manifest.json", claim_build_ready)
+    edit(p, "engineering/review.md",
+         lambda s: re.sub(r"^## Reviews[ \t]*$.*", "## Reviews\n\nNone yet.\n", s, flags=re.M | re.S))
     assert "status.no_unearned_claims" in failed(p)
+
+
+def test_build_ready_claim_needs_an_approving_latest_review():
+    # independent audit 2026-12-28: a review recorded as revise or reject earns no claim
+    for rec in ("revise", "reject"):
+        p = copy()
+        edit(p, "manifest.json", claim_build_ready)
+        edit(p, "engineering/review.md", lambda s: s.rstrip("\n") + (
+            "\n\n### A later review\n\n| Field | Value |\n|---|---|\n"
+            "| Recommendation (approve, revise, reject) | %s |\n" % rec))
+        assert "status.no_unearned_claims" in failed(p), rec
 
 
 def test_test_pass_without_evidence_fails():
