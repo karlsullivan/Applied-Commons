@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage (draft job 3320) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 3320) was reviewed by Mistral (pack review 32: revise); the basis stage is being redrafted on its findings (third rejection: the requirements and assumptions are reassessed).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -57,6 +57,27 @@ Stage review by Claude Opus 5.5: verdict reject, 6 findings (1 critical, 4 major
 6. (minor), design-basis.md design-basis.md: Test T3 checks step faces 'perpendicular to the bar axis', contradicting the corrected geometry. Evidence: design-basis.md Acceptance T3. Suggested: Drop it with the stepped bar.
 
 Not checked in this review: sources, standards clauses and prices: this review had no web access; standard part sizes are quoted from the reviewer's knowledge and are to be confirmed against a supplier listing; calculations: re-done by hand from the files, not run.
+
+### Basis stage, as returned by draft job 3320: pack review 32
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Mistral 5 Nano (mistral5-nano, reasoning effort low; one request with the pack's files, no web access): a different model from the drafting run, in the daily review window (pack-review job 3331); queued by the pipeline |
+| Scope | the basis stage's files, read against the stages drafted before it |
+| Date | 2026-12-28 |
+| Recommendation (approve, revise, reject) | revise |
+
+Stage review by Mistral 5 Nano: verdict revise, 4 findings (0 critical, 4 major, 0 minor). Must change: The acceptance scheme does not enforce the required fixed 0.30–0.35 mm band. It permits each blade to vary by ±0.01 mm and then makes the measured actual thicknesses the acceptance limits, so the implemented band can shift or narrow. acceptance.go_blade_limit and acceptance.nogo_blade_limit are ambiguous and incomplete: they provide only 0.31 and 0.36 mm, without lower bounds or a clear meaning, and therefore disagree with the basis acceptance ranges. The wear acceptance check requires detecting a 0.008 mm thickness movement with the stated micrometer whose least count is 0.01 mm, so the stated check cannot reliably detect the replacement trigger.
+
+1. (major), design-basis.md design-basis.md: The acceptance scheme does not enforce the required fixed 0.30–0.35 mm band. It permits each blade to vary by ±0.01 mm and then makes the measured actual thicknesses the acceptance limits, so the implemented band can shift or narrow. Evidence: The Requirements row requires sorting against 0.30–0.35 mm, but Acceptance criteria 1–2 permit GO thickness 0.29–0.31 mm and NO-GO thickness 0.34–0.36 mm. For example, GO=0.31 mm and NO-GO=0.34 mm pass criteria 1–2 and the 0.32 mm functional test, yet a 0.305 mm gap refuses GO and a 0.345 mm gap admits NO-GO; both gaps are inside the required band. The permitted actual band ranges from 0.03 mm to 0.07 mm wide rather than the required 0.05 mm. Suggested: Replace actuals-as-limits with an acceptance scheme that enforces the stated band, using tightened or guard-banded limit members and functional tests at both band edges. Alternatively, explicitly revise the requirement to an actual-thickness band with an ambiguity zone. Align design/parameters.json with the chosen scheme.
+
+2. (major), design/parameters.json design/parameters.json: acceptance.go_blade_limit and acceptance.nogo_blade_limit are ambiguous and incomplete: they provide only 0.31 and 0.36 mm, without lower bounds or a clear meaning, and therefore disagree with the basis acceptance ranges. Evidence: The basis Acceptance criteria 1–2 imply GO range [0.29, 0.31] mm and NO-GO range [0.34, 0.36] mm, whereas the JSON supplies only go_blade_limit=0.31 and nogo_blade_limit=0.36. If those JSON values are used as actual limits, they define a 0.31–0.36 mm band, not 0.30–0.35 mm. Suggested: Replace these scalars with explicit lower and upper acceptance ranges for each blade, plus recorded-actual fields if that is the intended method. Make them consistent with the corrected fixed-band acceptance scheme.
+
+3. (major), design-basis.md design-basis.md: The wear acceptance check requires detecting a 0.008 mm thickness movement with the stated micrometer whose least count is 0.01 mm, so the stated check cannot reliably detect the replacement trigger. Evidence: The Metrology section states a least count of 0.01 mm. Acceptance criterion 5 and parameters.duty.wear_replacement_trigger_mm use 0.008 mm, which is below that resolution; quantized readings can therefore show no movement for an actual change at the trigger. Suggested: Specify a 0.001 mm-resolution instrument for acceptance and wear checks, as the basis already notes for vernier micrometers, or set and justify a replacement trigger at or above the instrument resolution. Align design/parameters.json.
+
+4. (major), design-basis.md design-basis.md: No permanent GO/NO-GO identification is specified for the blades or handle ends. The blades differ by only 0.05 mm, and the stated use is without instruments, so the user cannot reliably select the correct blade contrary to the no-interpretation requirement. Evidence: The Structure section specifies only that the blades are fixed in the handle. Acceptance criteria 1–6 contain no identification check, and design/parameters.json contains no blade-identification parameter; the 0.30/0.35 mm difference is not distinguishable without measurement. Suggested: Add permanent GO/NO-GO marking or asymmetric handle-end identification to the configuration, include it in the acceptance criteria, and align the controlled parameters and subsequent handle geometry.
+
+Not checked in this review: sources, standards clauses and prices: this review had no web access; calculations: re-done by hand from the files, not run.
 
 ## Required before release
 
