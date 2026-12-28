@@ -1,0 +1,500 @@
+{
+  "calculations": {
+    "stability_basis": "dried stack, design wind across, roof anchored to the ground; factors 1.5 / 0.9",
+    "stability_pass": true,
+    "strength_and_stiffness_pass": true
+  },
+  "cost": {
+    "complete": true,
+    "currency": "EUR",
+    "known_total_eur": 1031.29,
+    "price_date": "2026-12-28",
+    "region": "Estonia and Finland, retail",
+    "unknown_items": []
+  },
+  "deliverables": {
+    "bom": "materials/bom.csv",
+    "cad": [
+      "design/cad/drying-rack.scad",
+      "design/cad/drying-rack.stl"
+    ],
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md"
+    ],
+    "commissioning": [
+      "commissioning/acceptance-tests.md",
+      "commissioning/test-record.csv"
+    ],
+    "cut_list": "materials/cut-list.csv",
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/DR-001-general-arrangement.svg",
+      "design/drawings/DR-002-parts.svg",
+      "design/drawings/DR-003-foundation-and-roof.svg",
+      "design/drawings/DR-004-cutting-plans.svg"
+    ],
+    "economics": "economics/productive-economics.md",
+    "instructions": "construction/instructions.md",
+    "nameplate": "design/drawings/nameplate.svg",
+    "offline": "pack.html",
+    "okh": "okh.yml",
+    "operation": [
+      "operation/operating-guide.md",
+      "operation/maintenance.md"
+    ],
+    "procurement": "materials/procurement.md",
+    "review": "engineering/review.md",
+    "risk_assessment": "engineering/risk-assessment.md",
+    "schematics": {
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
+    },
+    "stock_plan": "materials/stock-plan.csv",
+    "tooling": "materials/tools.csv"
+  },
+  "dependencies": [],
+  "files": [
+    {
+      "bytes": 977,
+      "licence": "CC-BY-SA-4.0",
+      "path": "ATTRIBUTION.md",
+      "role": "source",
+      "sha256": "ac4b755d500e9bc81b24760389a5387b50855925e4fa8dd1b6d0cf88986af9df"
+    },
+    {
+      "bytes": 5193,
+      "licence": "CC-BY-SA-4.0",
+      "path": "CHANGELOG.md",
+      "role": "source",
+      "sha256": "83b5b1967a18cb569c04eac8d07dd3848845616dcb5e58e5ed080c6905c58e8e"
+    },
+    {
+      "bytes": 750,
+      "licence": "CC-BY-SA-4.0",
+      "path": "LICENSE.md",
+      "role": "source",
+      "sha256": "d95864ccb8cfb588c46c606d823edc7cc881c4cd2573109afc975c6fa2a45385"
+    },
+    {
+      "bytes": 3398,
+      "licence": "CC-BY-SA-4.0",
+      "path": "README.md",
+      "role": "derived",
+      "sha256": "19aa0a9b44d5e1f5afb3c2ebf9dfd59faf3eb169affb32c086141fef64f56dbd"
+    },
+    {
+      "bytes": 2310,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/acceptance-tests.md",
+      "role": "derived",
+      "sha256": "d41b0b821312de3e3b77cd8be97f105f6b4746cec3316a09197f458475d8fd8a"
+    },
+    {
+      "bytes": 588,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/test-record.csv",
+      "role": "derived",
+      "sha256": "58d9b1991c80349f68b2d28bd5875e22120f5dc774182a0a3e2c2428a4328794"
+    },
+    {
+      "bytes": 10147,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-1.svg",
+      "role": "derived",
+      "sha256": "405bc7c6894719dfa70a34de18ad2752abb800f022ba900f22d5d78a85a973e4"
+    },
+    {
+      "bytes": 16662,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-2.svg",
+      "role": "derived",
+      "sha256": "af926f3acde1d7d6b9cf7d0bc649af53b917d0b95998aa912c10b3b729357b0b"
+    },
+    {
+      "bytes": 19149,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-3.svg",
+      "role": "derived",
+      "sha256": "a5ce345af7a45c81183105450d5082c10305e5979f3bab2a02e1c5a4ac8a1d7d"
+    },
+    {
+      "bytes": 73589,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-4.svg",
+      "role": "derived",
+      "sha256": "16ba2121bffff42881de584d33722f746ef9983f8fc58a8f112121292e1541a4"
+    },
+    {
+      "bytes": 80381,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-5.svg",
+      "role": "derived",
+      "sha256": "e7d916541664966efd702151692f7ac07e7ecd8047fe6ae0ca285fbafbb252d6"
+    },
+    {
+      "bytes": 81601,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-6.svg",
+      "role": "derived",
+      "sha256": "ee8b8190b68b7a799ad1b3b91df2b9a461f60158870e19cdc151c363087abeb1"
+    },
+    {
+      "bytes": 9261,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/instructions.md",
+      "role": "derived",
+      "sha256": "2861d1a071280d6c4e797ab862f710855b70cd8782550683ecfedd557e4e2795"
+    },
+    {
+      "bytes": 11331,
+      "licence": "CC-BY-SA-4.0",
+      "path": "design-basis.md",
+      "role": "derived",
+      "sha256": "e85079bf072dcd8fd282b03b9b106d38edbd7424e8909645c4ba1ccf5c01f2a4"
+    },
+    {
+      "bytes": 25310,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/drying-rack.scad",
+      "role": "derived",
+      "sha256": "c5e8f1a1ce2ca47b1c60349fec194105f438e963571d79e91b156bdce21f5d69"
+    },
+    {
+      "bytes": 402253,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/drying-rack.stl",
+      "role": "derived",
+      "sha256": "d7f955ff8663f6619729b42a01112d3763f9a261e4a890ad2ba689d1f643e5c8"
+    },
+    {
+      "bytes": 143020,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/DR-001-general-arrangement.svg",
+      "role": "derived",
+      "sha256": "7c7adac45dbba87cca6067a2975185cc1ac4c417a23572cdaefa0c2bbe00e800"
+    },
+    {
+      "bytes": 17017,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/DR-002-parts.svg",
+      "role": "derived",
+      "sha256": "4e109a14f9f62409b0f505cfdbe514d4dace64baf247c10ec996a97a0d04f0db"
+    },
+    {
+      "bytes": 23752,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/DR-003-foundation-and-roof.svg",
+      "role": "derived",
+      "sha256": "b6c82b1aaf206db4dd9931cef0711c1552ea6ae47804ab0818e7f75473f436cf"
+    },
+    {
+      "bytes": 8424,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/DR-004-cutting-plans.svg",
+      "role": "derived",
+      "sha256": "717ab03fcf8bd80cb2a53e55b3781975aea7829400dc51ec1853e51b62336bb8"
+    },
+    {
+      "bytes": 2466,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/nameplate.svg",
+      "role": "derived",
+      "sha256": "b08f2416854b78f85edf6fc4a8a7d6abdc0cd460bd2ca71d8330c6030aed9fd1"
+    },
+    {
+      "bytes": 2863,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/parameters.json",
+      "role": "source",
+      "sha256": "5feab2ea7a1ff4b6c78a07d64909ffffddc592f381c2045f5ec2a08d67b26d3f"
+    },
+    {
+      "bytes": 1474,
+      "licence": "CC-BY-SA-4.0",
+      "path": "economics/productive-economics.md",
+      "role": "source",
+      "sha256": "4fb088d274b9cc06594d3f10581d54e906ddc493d1042b870b8d2e1a3623ed32"
+    },
+    {
+      "bytes": 26112,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/calc.py",
+      "role": "source",
+      "sha256": "b2db45d1190d956bb2cbb4cb87e97ff2a66ca881794a6989de7deb7d64d14b7e"
+    },
+    {
+      "bytes": 18027,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.json",
+      "role": "derived",
+      "sha256": "851210d8a6e8c4b5cc3ffd34c58272b5ba976f9c24b6d884d7830aef75d1c29b"
+    },
+    {
+      "bytes": 18120,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.md",
+      "role": "derived",
+      "sha256": "677fec12eb7aedddaf2d22fdedc12aae0c49785e5b980cb40f1b0579e1138995"
+    },
+    {
+      "bytes": 1943,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/review.md",
+      "role": "source",
+      "sha256": "12afb3bb6f28d4bb6288f759351838d9caba0806757851c01146e47f23c7d395"
+    },
+    {
+      "bytes": 2874,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/risk-assessment.md",
+      "role": "source",
+      "sha256": "164c0f507a8bb4559614099e439bda20fa0daba2ffc857fd4a307172b5661479"
+    },
+    {
+      "bytes": 437,
+      "licence": "CC-BY-SA-4.0",
+      "path": "evidence/README.md",
+      "role": "source",
+      "sha256": "faca2766d59bb7d9c2786f421888a6b5e64c1cc7a4b95ffeac0b86d27b07d8b7"
+    },
+    {
+      "bytes": 4857,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/bom.csv",
+      "role": "derived",
+      "sha256": "7aec9b6cfcf1431116e1192c2d9c7e9b09956ffd35ed6ed47f85b958b8e7aa7b"
+    },
+    {
+      "bytes": 668,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/cut-list.csv",
+      "role": "derived",
+      "sha256": "d5322f30b0adc3b1d09ca7d8f81a0fcc69d517f6c8afa8d62dde89f398071628"
+    },
+    {
+      "bytes": 4973,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/prices.csv",
+      "role": "source",
+      "sha256": "a91517266ccb6cde3cbc7c649e9118cd73ee07841f14171787522595ea92dd34"
+    },
+    {
+      "bytes": 3434,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/procurement.md",
+      "role": "source",
+      "sha256": "70f12fb4c8c20e6e9c746e8f75c4e19485c02ba716988ed1c00bd0f204626157"
+    },
+    {
+      "bytes": 1609,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/stock-plan.csv",
+      "role": "derived",
+      "sha256": "936e1d4bf6c213268925ee968c37622f52f05b507cf8aae0ce4b0ea27ecd8290"
+    },
+    {
+      "bytes": 1551,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/tools.csv",
+      "role": "source",
+      "sha256": "688157c762251a868220cf2d895fab266940734b34bab0e67d08797dcf51c6f1"
+    },
+    {
+      "bytes": 745,
+      "licence": "CC-BY-SA-4.0",
+      "path": "okh.yml",
+      "role": "derived",
+      "sha256": "41f558604fa9a65f93358d288adcb3c37defe5480c6104dc0b08772609d24ec4"
+    },
+    {
+      "bytes": 1774,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/maintenance.md",
+      "role": "source",
+      "sha256": "58e46d9d573beda28ca8d0edf8bea82540039d5114be098621908376043cfa75"
+    },
+    {
+      "bytes": 4497,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/operating-guide.md",
+      "role": "derived",
+      "sha256": "2084bb52f284505f4fb62c52afadb28e63d4eb376b60439d208781013b30bad4"
+    },
+    {
+      "bytes": 576743,
+      "licence": "CC-BY-SA-4.0",
+      "path": "pack.html",
+      "role": "derived",
+      "sha256": "f7f06be400895786a9acc8f7968bd3da14b2993a9b065070d5ec60699a293ff0"
+    },
+    {
+      "bytes": 7188,
+      "licence": "CC-BY-SA-4.0",
+      "path": "research/G-01-adopt-screen.md",
+      "role": "source",
+      "sha256": "b0cf910ec085d85f99af88225261ee932e8dd58b57b271cbad25234e3fd594c4"
+    },
+    {
+      "bytes": 897,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/selection.md",
+      "role": "source",
+      "sha256": "6215e71cc65c9e383fee5ac059be9c2bf6e6e43ffd3d8033c2dd753340952c8d"
+    },
+    {
+      "bytes": 6043,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/sources.md",
+      "role": "source",
+      "sha256": "8f2dd765ac8c69f2d1300d1d9cc00e424558dd80d2700f844c4ce6f9c8407f68"
+    },
+    {
+      "bytes": 100581,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/build.py",
+      "role": "source",
+      "sha256": "768215dec8b1299165940fd44e4516ad44b4e3f7bddef046d599ee9ecc95b1e6"
+    },
+    {
+      "bytes": 22573,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/check.py",
+      "role": "source",
+      "sha256": "43f92eed75acae334853c837cecde322c9d4af82f88bbec0633091e62a30830d"
+    },
+    {
+      "bytes": 4263,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/review_request.py",
+      "role": "source",
+      "sha256": "39cb81b78f1d6a5f7ccc910341aac2b3850e9d31848bc6b9a052aa1482097fd3"
+    },
+    {
+      "bytes": 3578,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/README.md.in",
+      "role": "source",
+      "sha256": "8713b96b88a2ad09cbdd8f21d9b9686557e425d39fd5e5ef72a30d2b813e2068"
+    },
+    {
+      "bytes": 2393,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/acceptance-tests.md.in",
+      "role": "source",
+      "sha256": "84e18efa2986689552d9229bcfc16519b9cf6ed33833b2b021b130f70dcfb1c9"
+    },
+    {
+      "bytes": 11984,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/design-basis.md.in",
+      "role": "source",
+      "sha256": "e1029b62791ff868dc518274a4c32f64121cd6d07c06b7b5d3ce592b68949d2f"
+    },
+    {
+      "bytes": 8991,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/instructions.md.in",
+      "role": "source",
+      "sha256": "a4c76fd51df6af79a7f23fb7e5d8ac9516a085cb4f84cd1f040c5d7603de842a"
+    },
+    {
+      "bytes": 4693,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/operating-guide.md.in",
+      "role": "source",
+      "sha256": "732c12cec5dd83d5708db4320b52f2722721db10001d89f2e7e5371b1e3da3da"
+    },
+    {
+      "bytes": 9934,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/test_pack.py",
+      "role": "source",
+      "sha256": "d9c761b5cf65ba61d59f65d06528b35b5a63f7fbd6af0cf587cc2b3289a45644"
+    }
+  ],
+  "graph": {
+    "capabilities": [
+      "ws-woodworking"
+    ],
+    "design": "ac-bp-dr",
+    "implementation": "proposed: air-drying locally sawn boards at the proving ground (stage: Workshop)",
+    "need": "local-make-and-repair",
+    "related_library_records": [
+      "CAP04",
+      "PROC08",
+      "MAT11",
+      "MAT12",
+      "X001",
+      "X002",
+      "W030",
+      "ENT07",
+      "LEAD06"
+    ]
+  },
+  "id": "AC-BP-DR",
+  "library_items": [
+    "PROC08"
+  ],
+  "library_items_note": "implements the conditioning (air-drying) step of PROC08 only, giving MAT12 from MAT11; sawing is X001. No AC item is an air-drying stack: X002 is a kiln (not implemented), K009 a grain rack. Uses W030 for moisture checks.",
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "parameters_sha256_12": "5feab2ea7a1f",
+  "revision": "C",
+  "safety_constraints": [
+    "not a shelter, store for people or climbing frame",
+    "roof straps and anchors on whenever the roof is on; clear deep snow (operating-guide.md)",
+    "TT95 for P01 and P03 only with a certificate stating C18 or better and use class 3 treatment",
+    "load and unload from the top course down; never pull boards from low in the stack",
+    "AI-generated calculations; no AI certification of safety"
+  ],
+  "schema": "ac-pack-manifest/0.1",
+  "selected_source": {
+    "basis": "open-design screen G-01 (research/G-01-adopt-screen.md); practice values from USDA FPL-GTR-117 (public domain)",
+    "route": "invent",
+    "see": "sources/selection.md",
+    "upstream_revision": null
+  },
+  "standards": [
+    "ac-build-pack-docs"
+  ],
+  "status": {
+    "blockers": [
+      "no physical test evidence (evidence/README.md)",
+      "no independent review of this revision (engineering/review.md)"
+    ],
+    "build_ready": false,
+    "package_maturity": {
+      "claimed_by_author": 3,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    },
+    "release": "draft"
+  },
+  "title": "Timber drying rack, outdoor air-drying stack with an anchored roof",
+  "variant": {
+    "anchor_depth": 650,
+    "anchor_offset": 200,
+    "beam_section": 95,
+    "bearer_end_projection": 50,
+    "board_thickness_max": 50,
+    "board_thickness_typical": 25,
+    "height": 1818,
+    "length": 4400,
+    "pier_blocks": 2,
+    "pier_inset": 250,
+    "quantity": 1,
+    "roof_side_overhang": 250,
+    "stack_height": 1100,
+    "stack_length": 3600,
+    "stack_width": 1400,
+    "sticker_lines": 7,
+    "sticker_thickness": 21.5,
+    "timber_depth": 95,
+    "timber_thickness": 45,
+    "width": 1900
+  }
+}
