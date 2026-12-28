@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the model stage (draft job 3285) was reviewed by AC's worker (pack review 29: revise); the model stage is being redrafted on its findings (third rejection: the reference design and its assumptions are reassessed).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the model stage (draft job 3322) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
