@@ -3860,7 +3860,7 @@ def test_the_model_stage_is_checked_by_the_model_tool(client):
     assert r.status_code == 200, r.text
     job, done = run_job(client, "build-pack", draft_out(**{"design/model.json": packmodel.example()}))
     assert done.status_code == 200, done.text
-    assert set(job["input"]["tools"]) == {"model.py", "MODEL-GUIDE.md"}
+    assert set(job["input"]["tools"]) == {"model.py", "MODEL-GUIDE.md", "stagecheck.py"}
     assert "python3 model.py" in job["input"]["instructions"]
     assert job["input"]["files_allowed"] == ["design/model.json"]
     out = sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0]
@@ -3876,8 +3876,8 @@ def test_the_model_stage_is_checked_by_the_model_tool(client):
     failing["checks"].append({"id": "C9", "what": "never true", "expr": "=1 > 2"})
     kept = packs.validate_draft(job["input"], draft_out(**{"design/model.json": json.dumps(failing)}))
     assert kept["model"]["failing"] == ["C9: never true"]
-    # Other stages carry no tools.
-    assert "tools" not in packs.draft_input(packs.DraftRequest(**draft_request()))
+    # Other stages carry the stage checks only.
+    assert set(packs.draft_input(packs.DraftRequest(**draft_request()))["tools"]) == {"stagecheck.py"}
 
 
 def test_pack_drafts_do_not_complete_a_project(client):

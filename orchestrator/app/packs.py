@@ -284,6 +284,8 @@ STAGES = {
 }
 #: The model tool's own text: the worker of a model stage runs it on its draft.
 _MODEL_TOOL = Path(packmodel.__file__).read_text(encoding="utf-8")
+#: The stage checks (stagecheck.py): every stage's worker runs them on its files before returning.
+_STAGE_TOOL = Path(__file__).with_name("stagecheck.py").read_text(encoding="utf-8")
 MAX_DRAFT_INPUT_CHARS = 150_000
 MAX_DRAFT_FILE_CHARS = 60_000
 MAX_DRAFT_OUTPUT_CHARS = 180_000
@@ -303,7 +305,12 @@ _STAGE_TASKS = {
         "limits of use. design/parameters.json: one JSON object of the governing parameters, "
         "each {\"value\", \"unit\", \"source\"}. sources/sources.md: every source the pack relies "
         "on, with URL, licence and what it supports. ATTRIBUTION.md: the upstream design, its "
-        "authors and licence, and what this pack adds or changes."),
+        "authors and licence, and what this pack adds or changes. The basis fixes what the design "
+        "must do and what it is; it does not check strength, stiffness or stability (the calculations "
+        "stage does that in code) but states the loads, limits and material values those checks will "
+        "use. Before writing it, confirm from the dimensions that the configuration works: each part "
+        "that moves, bears, clamps or must reach something is placed where it can, nothing blocks it, "
+        "and every load has a path to the ground."),
     "model": (
         "design/model.json: the whole design placed in space as one parametric model, format "
         "ac-pack-model/1. 'tools' holds MODEL-GUIDE.md (the format, with a worked example: read it "
@@ -455,18 +462,26 @@ def draft_input(req: DraftRequest) -> dict[str, Any]:
             "different design: follow their structure, headings, tables, CSV columns and level "
             "of detail, not their content. 'brief' holds what Applied Commons knows about this "
             "design (its record, the technology it realises, research findings, the safety "
-            "review, earlier draft sections and the sources); read the primary documents it "
-            "names with web search and page extraction. 'earlier' holds this revision's files "
+            "review, earlier draft sections and the sources); read a primary document it names "
+            "(web search and page extraction) where a value or a decision in these files rests on it, "
+            "and only the part that does. 'earlier' holds this revision's files "
             "from stages already accepted: stay consistent with them (names, parameters, "
             "numbers) and do not rewrite them. " + _STAGE_TASKS[req.stage] + " Rules: state "
             f"'{own}' near the top of every Markdown file; give every number its source, the "
-            "calculation in this pack it comes from, or mark it an assumption to check; never "
+            "calculation in this pack it comes from, or mark it an assumption to check; work out "
+            "every number you derive (areas, moments, stresses, deflections, quantities, totals, "
+            "conversions) with python3 and copy the printed value, never by hand or in prose; never "
             "invent sources, measurements, prices, test results or approvals (a test not done "
             "is not done); copy only what a source's licence allows, and mark non-commercial "
             "material; name the competent person a safety-critical step needs. A file you "
             "cannot write properly from the sources, leave out and say why in 'gaps'."
-            + redraft + focus + " Write each file to disk first, then build the result object "
-            "with a short script (json.dump), so the file text is escaped correctly."),
+            + redraft + focus + " Write each file to disk as soon as its content is settled, and work "
+            "from your files rather than re-reading the brief. Before returning, save your files and "
+            "the 'earlier' files in one folder at their paths, save stagecheck.py (in 'tools') beside it and "
+            f"run 'python3 stagecheck.py <folder> {req.pack_id} {req.revision} {req.stage}' until it "
+            "reports no FAIL: fix the files, never the check; what a NOTE line names goes in 'gaps'. "
+            "Then build the result object with a short script (json.dump), so the file text is "
+            "escaped correctly."),
         "output_format": (
             '{"summary": "<what you drafted, what you could not, and how each finding was '
             'addressed>", "files": {"<path>": "<the full file text>"}, "gaps": ["<file or '
@@ -474,8 +489,8 @@ def draft_input(req: DraftRequest) -> dict[str, Any]:
             '"", "source_type": ""}]}'),
         "brief": req.brief, "template": req.template, "earlier": req.earlier,
         "previous": req.previous, "findings": req.findings,
-        **({"tools": {"model.py": _MODEL_TOOL, "MODEL-GUIDE.md": packmodel.GUIDE}}
-           if req.stage == "model" else {}),
+        "tools": {"stagecheck.py": _STAGE_TOOL,
+                  **({"model.py": _MODEL_TOOL, "MODEL-GUIDE.md": packmodel.GUIDE} if req.stage == "model" else {})},
     }
 
 

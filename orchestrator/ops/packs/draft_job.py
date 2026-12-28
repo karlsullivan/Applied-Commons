@@ -163,7 +163,9 @@ def _record(x: dict | None) -> dict | None:
     return x
 
 
-KNOWLEDGE_CHARS = 15_000  # each knowledge block (a capability can hold far more)
+KNOWLEDGE_CHARS = 8_000  # each knowledge block (a capability can hold far more)
+SOURCES_KEPT = 2  # of the pages a finding's research read, those a brief keeps (the rest are counted)
+DESCRIPTION_CHARS = 300  # of a related design's description
 
 
 def _trimmed(block, limit: int = KNOWLEDGE_CHARS):
@@ -172,7 +174,8 @@ def _trimmed(block, limit: int = KNOWLEDGE_CHARS):
     if not isinstance(block, dict) or len(json.dumps(block)) <= limit:
         return block
     out, used = {}, 0
-    for k, v in block.items():
+    # Failure modes first: they are what the design must answer, and the findings fill the rest.
+    for k, v in sorted(block.items(), key=lambda kv: kv[0] != "failure_modes"):
         if not isinstance(v, list):
             out[k] = v
             used += len(json.dumps(v))
@@ -222,7 +225,7 @@ def _selected(block, about: set, stage: str, strict: bool):
         if strict and not bears and not HAZARD.search(str(f.get("finding") or "")):
             unrelated += 1
             continue
-        kept.append((strict and not bears, -len(words & terms), n, f))
+        kept.append((strict and not bears, -len(words & terms), n, _lean(f)))
     out = {**block, "findings": [f for *_, f in sorted(kept, key=lambda k: k[:3])]}
     if unrelated:
         out["findings_not_about_this_design"] = (
@@ -231,6 +234,16 @@ def _selected(block, about: set, stage: str, strict: bool):
     if failed:
         out["findings_disputed_or_unsupported"] = (
             f"{failed} findings disputed, or found not supported or contradicted, are left out")
+    return out
+
+
+def _lean(f: dict) -> dict:
+    """A finding as a brief carries it: without its research job's id, and with the first
+    SOURCES_KEPT of the pages that research read (a draft cites the source it uses)."""
+    out = {k: v for k, v in f.items() if k != "job_id"}
+    read = f.get("sources_read")
+    if isinstance(read, list) and len(read) > SOURCES_KEPT:
+        out["sources_read"] = read[:SOURCES_KEPT] + [f"and {len(read) - SOURCES_KEPT} more"]
     return out
 
 
@@ -285,7 +298,8 @@ def brief(api: str, project: int | None, design: str, stage: str) -> dict:
         "technology": _record(tech),
         "technology_knowledge": _trimmed(_selected((knowledge or {}).get("own"), about, stage, False)),
         "capability_knowledge": _trimmed(_selected((cap_knowledge or {}).get("own"), about, stage, True)),
-        "related_designs": [{k: x.get(k) for k in ("code", "name", "status", "licence_class", "description")}
+        "related_designs": [{**{k: x.get(k) for k in ("code", "name", "status", "licence_class")},
+                             "description": str(x.get("description") or "")[:DESCRIPTION_CHARS]}
                             for x in export["implementations"]
                             if x.get("kind") == "design" and x["code"] != design and tech
                             and x.get("technology") == d.get("technology")],
