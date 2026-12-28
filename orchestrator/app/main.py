@@ -5538,20 +5538,22 @@ AGING_MAX = 0.15
 STARVE_AFTER_DAYS = 3
 STARVE_PER_DAY = 0.3
 STARVE_MAX = 2.0
-#: Engineering first (maintainer 2026-12-27: most of the Spark's AC work
-#: goes to producing designs): pack drafts and pack reviews go ahead of
-#: every other job. The bonus is more than any other job can reach
-#: (priority 1, focus 1, aging AGING_MAX and STARVE_MAX), so the order among
-#: other jobs, starvation prevention included, is unchanged by it. An article
-#: (a build-pack job in articles.FORMAT) is not engineering and takes no bonus.
+#: Jobs are claimed in tiers, highest first; within a tier by priority,
+#: focus, aging and starvation, as before.
+#: - RESERVED: one worker position is kept (maintainer 2026-12-27:
+#:   engineering priority must not starve the reviews that close Phase 1).
+#:   While no job whose maintainer_focus is marked "reserved" runs, the next
+#:   one goes ahead of all other work; once one runs, the rest wait in their
+#:   own tier. The reservation ends by itself when none is left waiting.
+#: - ENGINEERING: pack drafts and pack reviews (maintainer 2026-12-27: most
+#:   of the Spark's AC work goes to producing designs).
+#: - ARTICLE: a build-pack job in articles.FORMAT, ahead of ordinary research
+#:   (maintainer 2026-12-28). Focus did not do it: nearly all queued research
+#:   carries a maintainer_focus, so its bonus no longer tells articles apart,
+#:   and starvation lifts old research above any fresh job.
+#: - everything else.
 ENGINEERING = (research.BUILD_PACK, packs.REVIEW)
-ENGINEERING_FIRST = 3.5
-#: One worker position reserved (maintainer 2026-12-27: engineering priority
-#: must not starve the reviews that close Phase 1). While no job whose
-#: maintainer_focus is marked "reserved" runs, the next one goes ahead of all
-#: other work, engineering included; once one runs, the rest wait in the
-#: ordinary order. The reservation ends by itself when none is left waiting.
-RESERVED_FIRST = 10.0
+TIER_RESERVED, TIER_ENGINEERING, TIER_ARTICLE, TIER_OTHER = 3, 2, 1, 0
 
 
 @app.post("/jobs/claim")
@@ -5604,18 +5606,19 @@ def claim_job(item: JobClaim):
                             )
                           )
                     ORDER BY
+                        CASE WHEN input->'maintainer_focus'->>'reserved' = 'true'
+                                  AND NOT EXISTS (
+                                      SELECT 1 FROM jobs r WHERE r.status = 'running'
+                                        AND r.lease_until >= NOW()
+                                        AND r.input->'maintainer_focus'->>'reserved' = 'true')
+                             THEN %s
+                             WHEN job_type = ANY(%s) AND COALESCE(input->>'format', '') <> %s THEN %s
+                             WHEN job_type = %s AND input->>'format' = %s THEN %s
+                             ELSE %s END DESC,
                         priority + LEAST(
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 * %s, %s
                         ) + LEAST(GREATEST(
                             EXTRACT(EPOCH FROM NOW() - created_at) / 86400 - %s, 0) * %s, %s)
-                        + CASE WHEN job_type = ANY(%s) AND COALESCE(input->>'format', '') <> %s
-                               THEN %s ELSE 0 END
-                        + CASE WHEN input->'maintainer_focus'->>'reserved' = 'true'
-                                    AND NOT EXISTS (
-                                        SELECT 1 FROM jobs r WHERE r.status = 'running'
-                                          AND r.lease_until >= NOW()
-                                          AND r.input->'maintainer_focus'->>'reserved' = 'true')
-                                 THEN %s ELSE 0 END
                         + CASE WHEN input ? 'maintainer_focus'
                                    OR project_id IN (SELECT id FROM projects WHERE priority)
                                  THEN 1 ELSE 0 END
@@ -5656,15 +5659,19 @@ def claim_job(item: JobClaim):
                     list(SINGLE_FLIGHT),
                     item.worker,
                     sorted(_paused_job_types()),
+                    TIER_RESERVED,
+                    list(ENGINEERING),
+                    articles.FORMAT,
+                    TIER_ENGINEERING,
+                    research.BUILD_PACK,
+                    articles.FORMAT,
+                    TIER_ARTICLE,
+                    TIER_OTHER,
                     AGING_PER_DAY,
                     AGING_MAX,
                     STARVE_AFTER_DAYS,
                     STARVE_PER_DAY,
                     STARVE_MAX,
-                    list(ENGINEERING),
-                    articles.FORMAT,
-                    ENGINEERING_FIRST,
-                    RESERVED_FIRST,
                     list(research.SOFTWARE_CATEGORIES),
                     research.FORMER_PRIMARY,
                     list(research.SOFTWARE_CATEGORIES),

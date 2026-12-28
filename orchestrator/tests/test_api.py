@@ -2315,8 +2315,23 @@ def test_waiting_jobs_gain_priority_with_age(client):
                       "VALUES ('pack-review', 'unassigned', 0.9, '{}') RETURNING id")
     assert claim(client, APOLLO, ["literature-collection", "pack-review"]).json()["job"]["id"] == review
     assert claim(client, APOLLO, ["literature-collection", "pack-review"]).json()["job"]["id"] == old
-    assert main.ENGINEERING_FIRST > 1 + 1 + main.AGING_MAX + main.STARVE_MAX - min(
-        packs.REVIEW_PRIORITY, packs.DRAFT_PRIORITY)
+    assert main.TIER_ENGINEERING > main.TIER_ARTICLE > main.TIER_OTHER
+
+
+def test_articles_go_ahead_of_research_and_behind_engineering(client):
+    """Maintainer 2026-12-28: an article is claimed before any research job, however
+    old, focused or urgent, and after any pack draft or pack review."""
+    from psycopg.types.json import Jsonb
+    pid = project(client)
+    old = job(client, project_id=pid)
+    sql("UPDATE jobs SET priority = 1.0, input = input || %s, created_at = NOW() - INTERVAL '90 days' "
+        "WHERE id = %s", Jsonb({"maintainer_focus": {"focus": "long ago"}}), old)
+    [(article,), (draft,)] = sql(
+        "INSERT INTO jobs (job_type, worker, priority, input) VALUES "
+        "('build-pack', 'unassigned', 0.5, '{\"format\": \"ac-article/1\", \"maintainer_focus\": {\"focus\": \"article pilot: x\"}}'), "
+        "('build-pack', 'unassigned', 0.5, '{\"format\": \"ac-pack-draft/1\", \"maintainer_focus\": {\"focus\": \"pack draft x\"}}') RETURNING id")
+    take = lambda: claim(client, APOLLO, ["literature-collection", "build-pack"]).json()["job"]["id"]
+    assert [take(), take(), take()] == [draft, article, old]
 
 
 def test_one_position_is_kept_for_reserved_jobs(client):
@@ -2339,7 +2354,7 @@ def test_one_position_is_kept_for_reserved_jobs(client):
     sql("UPDATE jobs SET status = 'completed' WHERE id = %s", first)
     assert take() == second  # free again
     assert take() in reviews
-    assert main.RESERVED_FIRST > main.ENGINEERING_FIRST + 1 + 1 + main.AGING_MAX + main.STARVE_MAX
+    assert main.TIER_RESERVED > main.TIER_ENGINEERING
 
 
 def test_progress_levels_are_capped_by_the_records(client):
@@ -6617,7 +6632,8 @@ def test_an_article_job_is_queued_once_and_its_result_checked(client, monkeypatc
     assert discover(client)["articles"] == []
 
 
-def test_an_article_takes_no_engineering_bonus(client):
+def test_an_article_goes_ahead_of_a_more_urgent_research_job(client):
+    # maintainer 2026-12-28: articles ahead of ordinary research (on 2026-12-27 they ranked with it)
     from psycopg.types.json import Jsonb
     focus = {"maintainer_focus": {"focus": "x", "pick": False}}
     sql("INSERT INTO jobs (job_type, worker, priority, input, unit_key) VALUES "
@@ -6626,7 +6642,7 @@ def test_an_article_takes_no_engineering_bonus(client):
         Jsonb({"format": "ac-article/1", **focus}), Jsonb(focus))
     order = [claim(client, APOLLO, ["build-pack", "literature-collection"]).json()["job"]["job_type"]
              for _ in range(2)]
-    assert order == ["literature-collection", "build-pack"]
+    assert order == ["build-pack", "literature-collection"]
 
 
 def test_the_admission_lock_stops_research_asking_for_new_technologies(client, monkeypatch):
