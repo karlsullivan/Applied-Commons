@@ -116,7 +116,7 @@ def _node(cur, cache: dict, nid: int) -> dict | None:
 
 def _relations(cur, nid: int) -> list[dict]:
     cur.execute(
-        "SELECT r.id, r.kind, r.related_id, r.state, r.locator, r.note, s.key AS source, "
+        "SELECT r.id, r.kind, r.route, r.related_id, r.state, r.locator, r.note, s.key AS source, "
         "s.title AS source_title, s.uri AS source_uri FROM technology_relations r "
         "LEFT JOIN graph_sources s ON s.id = r.source_id "
         "WHERE r.technology_id = %s AND r.status = 'active' AND r.kind = ANY(%s) "
@@ -166,7 +166,8 @@ def lineage(cur, start: dict) -> list[dict]:
         for r in _relations(cur, node["id"]):
             push(r["related_id"], {**here, "via": r["kind"], "state": r["state"],
                                    "source": r["source"], "locator": r["locator"],
-                                   "relation_id": r["id"]},
+                                   "relation_id": r["id"],
+                                   **({"route": r["route"]} if r["route"] else {})},
                  path, r["kind"] in ONE_HOP)
     return out
 
@@ -175,6 +176,10 @@ def _applies(path: list[dict], names: dict[str, str]) -> str:
     hop = path[-1]
     text = APPLIES[hop["via"]].format(prev=names.get(hop["from"], hop["from"]),
                                       to=names.get(hop["to"], hop["to"]))
+    routed = [h for h in path if h.get("route")]
+    if routed:
+        text += "; only on the " + ", ".join(
+            f"{h['route']} route of {names.get(h['from'], h['from'])}" for h in routed)
     inferred = [h for h in path if h["state"] not in ("record", "SUPPORTED")]
     if inferred:
         text += "; the relation " + ", ".join(
@@ -183,7 +188,11 @@ def _applies(path: list[dict], names: dict[str, str]) -> str:
 
 
 def path_text(path: list[dict]) -> str:
-    return " ".join([path[0]["from"]] + [f"-{h['via']}-> {h['to']}" for h in path])
+    return " ".join([path[0]["from"]] + [f"-{h['via']}{_route(h)}-> {h['to']}" for h in path])
+
+
+def _route(hop: dict) -> str:
+    return f"[{hop['route']}]" if hop.get("route") else ""
 
 
 def _finding_sources(cur, job_ids: list[int], per_job: int = 4) -> dict[int, list[dict]]:

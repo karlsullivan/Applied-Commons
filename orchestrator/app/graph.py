@@ -957,12 +957,18 @@ class SecondaryIn(_Clipped):
         return _code(value)
 
 
+#: Relation kinds that may name a route.
+ROUTED = ("manufactured-with", "composed-of")
+
+
 class RelationIn(_Clipped):
     """``technology`` is composed of, enabled by, an alternative to,
     manufactured with or maintained with ``related``, a technology.
     ``technology`` is a technology or, for every kind but alternative-to, a
     design (manufacturing dependencies, maintainer 2026-12-27). Manufactured-with
-    edges sharing a ``route`` are one way to make it; routes are alternatives."""
+    edges sharing a ``route`` are one way to make it; routes are alternatives.
+    A composed-of edge with a route is a part only on that route (a generator's
+    engine is not in its tractor-driven form; maintainer 2026-12-28)."""
     technology: str
     related: str
     kind: str
@@ -986,8 +992,8 @@ class RelationIn(_Clipped):
 
     @model_validator(mode="after")
     def _route(self):
-        if self.route and self.kind != "manufactured-with":
-            raise ValueError("only a manufactured-with relation has a route")
+        if self.route and self.kind not in ROUTED:
+            raise ValueError("only a manufactured-with or composed-of relation has a route")
         return self
 
     @field_validator("state", mode="before")

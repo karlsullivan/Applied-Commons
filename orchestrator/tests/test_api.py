@@ -5184,8 +5184,8 @@ def test_manufacturing_pathways_from_a_starting_configuration(client):
             {"technology": "bench-a", "related": "lathes", "kind": "alternative-to"}]})
     assert any("bench-a alternative-to lathes" in s for s in map(str, out["skipped"]))
     r = client.post("/graph/updates", json={"origin": "maintainer", "proposed_by": "test", "summary": "x",
-                                           "relations": [{"technology": "lathe-a", "related": "bearings",
-                                                          "kind": "composed-of", "route": "a"}]})
+                                           "relations": [{"technology": "lathe-a", "related": "electricity",
+                                                          "kind": "enabled-by", "route": "a"}]})
     assert r.status_code == 422
     alone = client.get("/graph/pathways", params={"have": "hand-tools"}).json()
     assert [[d["code"] for d in s["designs"]] for s in alone["steps"]] == [["bench-a"]]
@@ -5419,6 +5419,37 @@ def test_two_hop_inheritance_through_a_component(client):
     assert "copper-winding" not in {r["from"]["code"] for r in k["inherited"]}
     motor = client.get("/graph/implementations/electric-motor/knowledge").json()
     assert "copper-winding" in {r["from"]["code"] for r in motor["inherited"]}
+
+
+def test_a_routed_component_passes_its_knowledge_on_with_its_route(client):
+    """A part on one route only (maintainer 2026-12-28): a generator's engine
+    is not in its tractor-driven form. The knowledge still applies, and says
+    on which route; an unrouted part says nothing of routes."""
+    pump_knowledge(client)
+    post_graph(client, {**MAINTAINER, "implementations": [
+        tech("pump-set", "Pump set"), tech("diesel-engine", "Diesel engine")],
+        "relations": [
+            {"technology": "pump-set", "related": "centrifugal-pump-sealed", "kind": "composed-of"},
+            {"technology": "pump-set", "related": "diesel-engine", "kind": "composed-of",
+             "route": "engine-driven"},
+            {"technology": "pump-set", "related": "electric-motor", "kind": "composed-of",
+             "route": "mains"}]})
+    finding_on("diesel-engine", "Engines need their exhaust led outside")
+    k = client.get("/graph/implementations/pump-set/knowledge").json()
+    got = {r["from"]["code"]: r for r in k["inherited"]}
+    engine = got["diesel-engine"]
+    assert engine["path_text"] == "pump-set -composed-of[engine-driven]-> diesel-engine"
+    assert engine["path"][-1]["route"] == "engine-driven"
+    assert engine["applies"].endswith("only on the engine-driven route of Pump set; "
+                                      "the relation pump-set composed-of diesel-engine is not sourced")
+    assert "route" not in got["centrifugal-pump-sealed"]["applies"]
+    assert "route" not in got["centrifugal-pump-sealed"]["path"][-1]
+    # Each routed part says its own route.
+    assert "only on the mains route of Pump set" in got["electric-motor"]["applies"]
+    rels = {(r["related"], r["route"]) for r in client.get("/graph/export", params={"candidates": True}).json()["relations"]
+            if r["technology"] == "pump-set"}
+    assert rels == {("centrifugal-pump-sealed", ""), ("diesel-engine", "engine-driven"),
+                    ("electric-motor", "mains")}
 
 
 def test_research_jobs_know_what_their_subject_inherits(client):

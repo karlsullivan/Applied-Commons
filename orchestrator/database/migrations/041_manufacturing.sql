@@ -2,15 +2,17 @@
 -- a technology, can be manufactured with, composed of, enabled by (to
 -- operate) and maintained with technologies. Manufactured-with edges sharing a
 -- route are one way to make it; different routes are alternatives ('' = its
--- only route). The related end is always a technology; alternative-to stays
--- between technologies.
+-- only route). A composed-of edge may name a route too: the part is in the
+-- technology only on that route (maintainer 2026-12-28; changed here, not in a
+-- later file, because every deploy runs each migration again in order). The
+-- related end is always a technology; alternative-to stays between technologies.
 ALTER TABLE technology_relations ADD COLUMN IF NOT EXISTS route TEXT NOT NULL DEFAULT '';
 ALTER TABLE technology_relations DROP CONSTRAINT IF EXISTS technology_relations_technology_id_related_id_kind_key;
 CREATE UNIQUE INDEX IF NOT EXISTS technology_relations_edge
     ON technology_relations (technology_id, related_id, kind, route);
 ALTER TABLE technology_relations DROP CONSTRAINT IF EXISTS technology_relations_route_check;
 ALTER TABLE technology_relations ADD CONSTRAINT technology_relations_route_check
-    CHECK (route ~ '^[a-z0-9-]{0,40}$' AND (route = '' OR kind = 'manufactured-with'));
+    CHECK (route ~ '^[a-z0-9-]{0,40}$' AND (route = '' OR kind IN ('manufactured-with', 'composed-of')));
 
 CREATE OR REPLACE FUNCTION technology_relations_rules() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
