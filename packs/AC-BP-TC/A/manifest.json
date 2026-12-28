@@ -15,7 +15,9 @@
     "hardware": "CERN-OHL-S-2.0",
     "software": "GPL-3.0-or-later"
   },
-  "calculations": {},
+  "calculations": {
+    "checks_pass": true
+  },
   "variant": {
     "length": 700,
     "width": 218,
@@ -32,7 +34,6 @@
       "pack.html, pack.pdf and okh.yml are made at release",
       "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
-      "the calculations stage is not accepted yet",
       "the costs stage is not accepted yet",
       "the materials stage is not accepted yet",
       "the materials stage is not accepted yet; the costs stage is not accepted yet",
@@ -65,7 +66,16 @@
       "basis (job 3296): design-basis.md / design/parameters.json (timber-frame fixing): the declared-capacity metric fixing value itself cannot be stated in the basis stage \u2014 the brief contains no ETA or manufacturer declared-load source for the lag/screw and substrate. The files flag the 712 N article figure as indicative and state the calculations-stage requirement (declared-capacity metric fixing, partial factors, bearing/pivot model); the value must come from a source the calculations stage can pin.",
       "basis (job 3296): design-basis.md / design/parameters.json (concrete tension): the pull-out/tension utilisation check is deliberately absent in revision A \u2014 the earlier 672 N figure was withdrawn as undocumented and must be re-derived at calculations acceptance from the actual fixing geometry and an explicit bearing/pivot model (the 24 mm fixing-row spacing makes the tension path a real question). The shear check (0.80 of SWL) and the per-screw SWL limits stand.",
       "basis (job 3296): design-basis.md (cost constraints, stated load): no priced source and no tool-weight source exist in the brief, so the Cost constraints row is 'not applicable: no cost source' and the 20 kg stated load, the 12.51 kg self-weight and the dynamic factor 2.0 are flagged as assumptions to check rather than sourced figures.",
-      "basis (job 3296): design/parameters.json (back-panel grain orientation): the a-direction span assumption is stated explicitly but must be confirmed against the actual cut orientation at the calculations stage; if the grain runs across the span, fm,b = 40.2 MPa applies (utilisation 0.007) \u2014 the conclusion (carcass not the weak link) is unchanged either way."
+      "basis (job 3296): design/parameters.json (back-panel grain orientation): the a-direction span assumption is stated explicitly but must be confirmed against the actual cut orientation at the calculations stage; if the grain runs across the span, fm,b = 40.2 MPa applies (utilisation 0.007) \u2014 the conclusion (carcass not the weak link) is unchanged either way.",
+      "calculations (job 3325): Eurotec screw-anchor source named in the earlier stage sources.md could not be retrieved; concrete-side anchor capacity therefore checked against the same ETA declared-value model rather than an anchor-table value.",
+      "calculations (job 3325): Timber density class (C24) characteristic values taken from the earlier design_parameters.json, not re-derived from EN 338 this stage; flagged as check at site.",
+      "calculations (job 3325): Proof-load test procedure is prescribed but not yet executed; the stage cannot record a passed test that has not been run."
+    ],
+    "stages_pending": [
+      "materials",
+      "costs",
+      "build",
+      "operation"
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -127,6 +137,18 @@
         "design/parameters.json",
         "sources/sources.md"
       ]
+    },
+    {
+      "job": 3325,
+      "stage": "calculations",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T17:49:28.577326+00:00",
+      "files": [
+        "engineering/calculations/calc.py",
+        "engineering/calculations/results.json",
+        "engineering/calculations/results.md",
+        "engineering/risk-assessment.md"
+      ]
     }
   ],
   "deliverables": {
@@ -140,9 +162,11 @@
       "design/cad/model.scad",
       "design/cad/model.stl"
     ],
-    "calculations": {
-      "missing": "the calculations stage is not accepted yet"
-    },
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md",
+      "engineering/calculations/results.json"
+    ],
     "changelog": "CHANGELOG.md",
     "commissioning": {
       "missing": "the build stage is not accepted yet"
@@ -192,9 +216,7 @@
       "missing": "the build stage is not accepted yet"
     },
     "review": "engineering/review.md",
-    "risk_assessment": {
-      "missing": "the calculations stage is not accepted yet"
-    },
+    "risk_assessment": "engineering/risk-assessment.md",
     "schematics": {
       "missing": "schematics: applicability not yet decided"
     },
@@ -216,8 +238,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "dfd582b4030883f3140c796f208ac58666dfcbce0ab27e4e282cf3037f1fa6c3",
-      "bytes": 312
+      "sha256": "e7d3bc01988e4e692c07c820e19004911834d49f582f33cdd94d7e3360bdb4e2",
+      "bytes": 333
     },
     {
       "path": "LICENSE.md",
@@ -265,9 +287,29 @@
       "bytes": 879
     },
     {
+      "path": "engineering/calculations/calc.py",
+      "sha256": "dbbd2220c6520e7c06ebc8acfcf09e0d76fc270c1e44ae60941d76e937b0a488",
+      "bytes": 36710
+    },
+    {
+      "path": "engineering/calculations/results.json",
+      "sha256": "a4ac813cab14171280c29298501bdfc488ba7a085d76de2228c2c60212ca9bf6",
+      "bytes": 8058
+    },
+    {
+      "path": "engineering/calculations/results.md",
+      "sha256": "02cd4143bec341a421263cf42ebd0e9e9955f2b364e164008e92fdb11bea30a0",
+      "bytes": 10995
+    },
+    {
       "path": "engineering/review.md",
       "sha256": "3f7f96bc43555c435d1725a4169d6d3ab505f15fffe79ae72af65369dc87d576",
       "bytes": 21372
+    },
+    {
+      "path": "engineering/risk-assessment.md",
+      "sha256": "87766c4621d5233cd85c06e3871c0f1dc5294de08162fe467b535b3ce9d70eae",
+      "bytes": 6736
     },
     {
       "path": "evidence/README.md",

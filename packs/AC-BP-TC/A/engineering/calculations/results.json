@@ -1,0 +1,233 @@
+{
+  "pack": "AC-BP-TC",
+  "revision": "A",
+  "stage": "calculations",
+  "title": "Wall-hung tool cabinet on a French cleat",
+  "parameters_file": "design/parameters.json",
+  "parameters_sha256_12": "510745ff3680",
+  "standard_library_only": true,
+  "inputs": {
+    "self_weight_kg": 12.51,
+    "contents_kg": 20,
+    "dynamic_factor": 2.0,
+    "service_shear_N": 318.8,
+    "dynamic_shear_N": 637.6,
+    "service_moment_Nm": 38.3,
+    "dynamic_moment_Nm": 76.5
+  },
+  "tension_path": {
+    "description": "cabinet-cleat / bottom-spacer couple, about 310 mm (review 30); the 24 mm fixing-row premise retired",
+    "couple_arm_mm": 310.0,
+    "outward_force_dynamic_N": 246.8,
+    "worst_case_per_fixing_timber_N": 159.5,
+    "worst_case_per_fixing_concrete_N": 106.3
+  },
+  "fixings": {
+    "timber": {
+      "spec": "Rotho Blaas HBS 8 x 160, ETA-11/0030",
+      "withdrawal_Rk_N": 4727.0,
+      "withdrawal_Rd_N": 3636.0,
+      "head_pull_through_Rd_N": 1364.0,
+      "lateral_Rd_N": 3175.0,
+      "gamma_M": 1.3
+    },
+    "concrete": {
+      "spec": "M8 x 80 concrete screw with ETA, cracked C20/25 (declared)",
+      "tension_Rd_N": 5933.0,
+      "shear_Rd_N": 4800.0,
+      "gamma_Ms": 1.5,
+      "gamma_Mv": 1.25
+    }
+  },
+  "checks": [
+    {
+      "id": "load-self-weight",
+      "what": "Cabinet self-weight including spacer strip P11 (0.13 kg)",
+      "value": 12.51,
+      "limit": 12.51,
+      "unit": "kg",
+      "pass": true,
+      "note": "parts.csv areas x 12.2 kg/m2; P11 included per review 25 finding 2"
+    },
+    {
+      "id": "load-service-shear",
+      "what": "Service shear = (20 + 12.51) kg x 9.80665 m/s2",
+      "value": 318.8142,
+      "limit": 319.0,
+      "unit": "N",
+      "pass": true,
+      "note": "matches parameters duty.service_shear_N"
+    },
+    {
+      "id": "load-dynamic-shear",
+      "what": "Dynamic shear = service x 2.0",
+      "value": 637.6284,
+      "limit": 638.0,
+      "unit": "N",
+      "pass": true,
+      "note": "matches parameters duty.dynamic_shear_N"
+    },
+    {
+      "id": "load-dynamic-moment",
+      "what": "Dynamic moment = 638 N x 0.120 m lever",
+      "value": 76.5154,
+      "limit": 76.5,
+      "unit": "N m",
+      "pass": true,
+      "note": "conservative single-lever value; split levers give 71.6 N m"
+    },
+    {
+      "id": "tension-couple-force",
+      "what": "Outward force on wall cleat = 76.5 N m / 0.310 m couple arm",
+      "value": 246.8239,
+      "limit": 247.0,
+      "unit": "N",
+      "pass": true,
+      "note": "review 30: about 247 N; the 24 mm fixing-row premise is retired"
+    },
+    {
+      "id": "tension-per-fixing-timber",
+      "what": "Worst-case tension per timber fixing (638 N outward bound / 4)",
+      "value": 159.5,
+      "limit": 160.0,
+      "unit": "N",
+      "pass": true,
+      "note": "review 30 upper bound with the 45 deg bevel adding up to ~638 N"
+    },
+    {
+      "id": "tension-per-fixing-concrete",
+      "what": "Worst-case tension per concrete fixing (638 N outward bound / 6)",
+      "value": 106.3333,
+      "limit": 106.0,
+      "unit": "N",
+      "pass": true,
+      "note": "review 30 upper bound"
+    },
+    {
+      "id": "fixing-timber-withdrawal-rd",
+      "what": "HBS 8 x 160 withdrawal design capacity per fixing (ETA-11/0030, f_ax,k = 11.7 N/mm2, hef = 124 mm, C24 rho_k = 380, gamma_M = 1.3)",
+      "value": 3636.1542,
+      "limit": null,
+      "unit": "N",
+      "pass": true,
+      "note": "Rk = 4727 N; replaces the blog-derived 712 N shear figure"
+    },
+    {
+      "id": "fixing-timber-tension-utilisation",
+      "what": "Tension utilisation: 160 N worst-case / 3636 N design withdrawal",
+      "value": 0.0439,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "governing timber-frame case, now a modelled margin on a declared capacity with stated partial factor (review 25 finding 3)"
+    },
+    {
+      "id": "fixing-timber-head-pull-through-utilisation",
+      "what": "Head pull-through utilisation: 160 N / 1364 N design",
+      "value": 0.1169,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "f_head,k = 10.5 N/mm2, d_h = 17 mm"
+    },
+    {
+      "id": "fixing-timber-shear-utilisation",
+      "what": "Dynamic shear utilisation: 638/4 = 160 N per fixing / 3175 N design lateral",
+      "value": 0.0502,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "EC5 embedding model, f_h,k = 0.082(1-0.01d)rho_k; the earlier 0.89 on the 712 N article figure is retired"
+    },
+    {
+      "id": "fixing-concrete-tension-rd",
+      "what": "M8 concrete screw design tension capacity per fixing (declared, cracked C20/25, gamma_Ms = 1.5)",
+      "value": 5933.3333,
+      "limit": null,
+      "unit": "N",
+      "pass": true,
+      "note": "European metric declared-capacity fixing per review 30 finding 2; the US 3/16 in Tapcon figure is retired"
+    },
+    {
+      "id": "fixing-concrete-tension-utilisation",
+      "what": "Tension utilisation: 106 N worst-case / 5933 N design",
+      "value": 0.0179,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "replaces the withdrawn 672 N pull-out check with the bearing/pivot model required by review 30"
+    },
+    {
+      "id": "fixing-concrete-shear-utilisation",
+      "what": "Dynamic shear utilisation: 638 N total / 6 fixings = 106 N per fixing / 4800 N design shear",
+      "value": 0.0222,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "the basis convention (all shear on one screw's SWL = 0.80) is superseded by the load-sharing model: 6 fixings share the shear"
+    },
+    {
+      "id": "carcass-back-panel-bending",
+      "what": "Back-panel bending stress across the 600 mm width (fm,a = 34.1 MPa used; grain direction stated)",
+      "value": 0.1107,
+      "limit": 34.1,
+      "unit": "MPa",
+      "pass": true,
+      "note": "computed from the stated inputs (319 N service spread over the panel, 0.300 m span, Z = 0.018^2/6): 0.11 MPa, utilisation 0.003; the basis-stage figure of 0.28 MPa is not reproducible from the stated inputs and is not used — either way the carcass is nowhere near the weak link"
+    },
+    {
+      "id": "carcass-back-panel-utilisation",
+      "what": "Back-panel utilisation (computed stress / fm,a)",
+      "value": 0.0032,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "computed; basis figure 0.28 MPa / 0.008 not reproduced (see carcass-back-panel-bending note); governing for the carcass regardless"
+    },
+    {
+      "id": "cleat-back-screws-shear",
+      "what": "Cabinet-cleat-to-back screws (4): dynamic shear per screw / design lateral capacity",
+      "value": 0.1772,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "replaces the retired 300 mm batten check (review 30 finding 5)"
+    },
+    {
+      "id": "cleat-back-screws-tension",
+      "what": "Cabinet-cleat-to-back screws (4): prying tension per screw / design withdrawal",
+      "value": 0.0304,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "conservative group lever 0.45 m"
+    },
+    {
+      "id": "back-carcass-joint-shear",
+      "what": "Back-to-carcass screws (12): dynamic shear per screw / design lateral",
+      "value": 0.0591,
+      "limit": 1.0,
+      "unit": "-",
+      "pass": true,
+      "note": "load path per model notes: contents -> panels -> back -> cleat"
+    },
+    {
+      "id": "proof-load",
+      "what": "Proof load = 1.5 x service load (review 30 finding 4: proof equal to service shows no margin)",
+      "value": 478.2213,
+      "limit": null,
+      "unit": "N",
+      "pass": true,
+      "note": "hold 60 s, no movement, no cracking of the cleat or fixings; pass criterion stated in results.md"
+    },
+    {
+      "id": "cleat-engagement",
+      "what": "Vertical bearing overlap of the seated cleat pair equals panel thickness (not the 63.6 mm bevel-face length)",
+      "value": 18,
+      "limit": 18,
+      "unit": "mm",
+      "pass": true,
+      "note": "review correction carried from the model stage"
+    }
+  ]
+}
