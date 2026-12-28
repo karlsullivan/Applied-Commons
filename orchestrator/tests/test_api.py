@@ -5203,9 +5203,10 @@ def test_manufacturing_pathways_from_a_starting_configuration(client):
 
 
 def test_a_new_packs_material_findings_go_to_verification(client):
-    """When a pack's first stage is queued, the findings of its brief that state
-    a quantity or a hazard and are not verified go to verification (maintainer
-    2026-12-27); later stages and the rest of the brief do not."""
+    """When a pack's stage is queued, the findings of its brief that state a
+    quantity or a hazard and are not verified go to verification (maintainer
+    2026-12-27); the rest of the brief does not, and a later stage queues none
+    that is still waiting."""
     pump_graph(client)
     q = finding_on("centrifugal-pump", "Head falls to 3 m at half speed.")
     h = finding_on("centrifugal-pump", "Exposed couplings entangle clothing.")
@@ -5220,7 +5221,8 @@ def test_a_new_packs_material_findings_go_to_verification(client):
     r = client.post("/packs/drafts/requests", json=draft_request(brief=brief)).json()
     assert r["queued"] and [j["findings"] for j in r["verification"]["jobs"]] == [[q, h]]
     later = client.post("/packs/drafts/requests", json=draft_request(brief=brief, stage="calculations")).json()
-    assert later["queued"] and "verification" not in later
+    assert later["queued"] and later["verification"]["jobs"] == []
+    assert {s["why"] for s in later["verification"]["skipped"]} == {"already queued"}
 
 
 def test_a_failed_verification_sends_what_rests_on_the_finding_back_for_review(client):
@@ -6648,3 +6650,111 @@ def test_the_admission_lock_stops_research_asking_for_new_technologies(client, m
     discover(client)
     discover(client)
     assert sql(asked) != [(0,)] and sql(scans) != [(0,)]
+
+
+# ---------------------------------------------------------------------------
+# Evidence corrections (independent audit 2026-12-28)
+# ---------------------------------------------------------------------------
+
+
+def test_material_verification_keeps_its_overflow_and_puts_hazards_first(client):
+    """24 quantitative findings and a hazard: the hazard goes in the first
+    dispatch of 24, the 25th finding is queued behind them at the overflow
+    priority, not dropped. A later stage queues none that is waiting; one whose
+    verification job failed is queued again."""
+    pump_graph(client)
+    texts = [f"Head is {n} m at {n * 10} l/min." for n in range(1, 25)]
+    qs = [finding_on("centrifugal-pump", t) for t in texts]
+    h = finding_on("centrifugal-pump", "An open coupling entangles clothing.")
+    brief = {"design": {"code": "afridev-hand-pump"}, "technology_knowledge": {"findings": [
+        {"id": i, "finding": t, "quantitative": True} for i, t in zip(qs, texts)] + [
+        {"id": h, "finding": "An open coupling entangles clothing.", "quantitative": False}]}}
+    jobs = client.post("/packs/drafts/requests", json=draft_request(brief=brief)).json()["verification"]["jobs"]
+    priority = dict(sql("SELECT id, priority FROM jobs WHERE id = ANY(%s)", [j["job"] for j in jobs]))
+    assert [priority[j["job"]] for j in jobs] == [0.85, 0.85, 0.85, 0.6]
+    assert h in [f for j in jobs[:3] for f in j["findings"]] and jobs[3]["findings"] == [qs[23]]
+    later = client.post("/packs/drafts/requests", json=draft_request(brief=brief, stage="model")).json()
+    assert later["verification"]["jobs"] == [] and len(later["verification"]["skipped"]) == 25
+    sql("UPDATE jobs SET status = 'failed' WHERE id = %s", jobs[3]["job"])
+    again = client.post("/packs/drafts/requests", json=draft_request(brief=brief, stage="materials")).json()
+    assert [j["findings"] for j in again["verification"]["jobs"]] == [[qs[23]]]
+
+
+def test_project_research_reaches_a_brief_only_through_the_evidence_rule(client):
+    """A project's research findings reach a draft brief with their ids and
+    verification, under the rule every knowledge block uses: disputed ones and
+    ones a verification found not supported are left out, counted. Its
+    unverified figures go to verification with the rest of the brief."""
+    import importlib.util
+    from psycopg.types.json import Jsonb
+    import main
+    spec = importlib.util.spec_from_file_location("draft_job", ROOT / "ops" / "packs" / "draft_job.py")
+    dj = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(dj)
+    pid = admitted_project(client)
+    [(qid,)] = sql("SELECT id FROM questions WHERE project_id = %s ORDER BY id LIMIT 1", pid)
+
+    def found(text, status="active", verification=None):
+        [(fid,)] = sql("INSERT INTO findings (project_id, question_id, finding, confidence, status, "
+                       "verification) VALUES (%s, %s, %s, 0.6, %s, %s) RETURNING id", pid, qid, text, status,
+                       Jsonb(verification) if verification else None)
+        return fid
+    ok = found("The filter sustains 0.2 m/h.", verification={"status": "supported", "locator": "p. 4",
+                                                             "source_url": "https://example.org/ssf"})
+    figure = found("The sand bed is 1 m deep.")
+    found("Filters never clog.", status="disputed")
+    found("The filter removes 99.9 % of viruses.", verification={"status": "not-supported"})
+    record = client.get(f"/projects/{pid}/record").json()
+    [q] = [q for q in dj._research(record["questions"]) if q["findings"] or q.get("findings_disputed_or_unsupported")]
+    assert [f["id"] for f in q["findings"]] == [ok, figure]
+    assert q["findings"][0]["verification"]["status"] == "supported"
+    assert q["findings_disputed_or_unsupported"].startswith("2 findings")
+    assert main._material_findings({"research": [q]}) == [figure]
+
+
+def test_a_pack_recheck_is_asked_again_after_a_failed_review_and_none_is_dropped(client):
+    """Findings put to a pack review that failed or was cancelled are put to the
+    next; past the six a review takes, one point names the rest."""
+    from psycopg.types.json import Jsonb
+    pump_graph(client)
+    ids = [finding_on("centrifugal-pump", f"Claim {n}.") for n in range(9)]
+    for i in ids:
+        sql("UPDATE findings SET verification = %s WHERE id = %s",
+            Jsonb({"status": "not-supported", "job_id": 1, "packs": ["AC-BP-WB"]}), i)
+    first = client.post("/packs/reviews/requests", json=pack_request()).json()["job"]
+    [(inp,)] = sql("SELECT input FROM jobs WHERE id = %s", first["id"])
+    assert inp["recheck_findings"] == ids
+    assert sum(f.startswith("finding ") for f in inp["focus"]) == 5
+    assert any(f.startswith("4 more findings") and str(ids[-1]) in f for f in inp["focus"])
+    sql("UPDATE jobs SET status = 'cancelled' WHERE id = %s", first["id"])
+    second = client.post("/packs/reviews/requests", json=pack_request(manifest_sha256="b" * 64)).json()["job"]
+    [(inp2,)] = sql("SELECT input FROM jobs WHERE id = %s", second["id"])
+    assert inp2["recheck_findings"] == ids
+
+
+def test_a_verification_keeps_the_ones_before_it_and_support_must_quote_a_figure(client):
+    """A later verification keeps the earlier one in its history. "Supported"
+    with a quoted passage that holds none of the finding's figures is recorded
+    as partly supported, saying why."""
+    pump_graph(client)
+    a = finding_on("centrifugal-pump", "Efficiency peaks near 70 % at 1,450 rpm.")
+    b = finding_on("centrifugal-pump", "Head is 12 m at 2,000 l/h.")
+    doe = "https://www.energy.gov/pump-sourcebook.pdf"
+
+    def verify(entries):
+        client.post("/findings/verification-requests", json={"finding_ids": [a, b]})
+        j = claim(client, APOLLO, ["literature-collection"]).json()["job"]
+        complete(client, j, {"summary": "checked", "findings": [], "verifications": entries, "evidence": [
+            {"source_uri": doe, "title": "Pump sourcebook", "source_type": "government"}]})
+        return dict(sql("SELECT id, verification FROM findings WHERE id IN (%s, %s)", a, b))
+    v = verify([{"finding_id": a, "status": "supported", "source_url": doe, "locator": "p. 12",
+                 "excerpt": "efficiency is highest near the best efficiency point"},
+                {"finding_id": b, "status": "supported", "source_url": doe, "locator": "p. 14",
+                 "excerpt": "a head of 12 m at 2000 l/h"}])
+    assert v[a]["status"] == "partly-supported" and "none of the finding's figures" in v[a]["limitations"]
+    assert v[b]["status"] == "supported" and "history" not in v[b]
+    v = verify([{"finding_id": a, "status": "supported", "source_url": doe, "locator": "p. 12",
+                 "excerpt": "a peak efficiency of 70 % at 1450 rpm"},
+                {"finding_id": b, "status": "source-unavailable", "limitations": "the address failed"}])
+    assert v[a]["status"] == "supported" and [x["status"] for x in v[a]["history"]] == ["partly-supported"]
+    assert v[b]["status"] == "source-unavailable" and v[b]["history"][0]["locator"] == "p. 14"

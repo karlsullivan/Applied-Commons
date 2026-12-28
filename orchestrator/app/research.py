@@ -930,6 +930,9 @@ def served_layer(serves: list[str], layers: dict[str, int]) -> int | None:
 VERIFY_STATES = ("supported", "partly-supported", "not-supported", "contradicted",
                  "source-unavailable")
 VERIFY_PRIORITY = 0.85
+#: A pack's material findings past the first main.MATERIAL_VERIFY wait at this
+#: priority: queued, so they are verified in turn (independent audit 2026-12-28).
+VERIFY_OVERFLOW_PRIORITY = 0.6
 VERIFY_BATCH = 8
 VERIFY_QUESTION = "Verify {n} findings about {name} against the sources they rest on (findings {ids})"
 

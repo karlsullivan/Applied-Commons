@@ -214,7 +214,7 @@ def _selected(block, about: set, stage: str, strict: bool):
     for n, f in enumerate(block["findings"]):
         if not isinstance(f, dict):
             continue
-        if f.get("status") == "disputed" or (f.get("verification") or {}).get("status") in FAILED_VERIFICATION:
+        if not admissible(f):
             failed += 1
             continue
         words = _words(f.get("finding"))
@@ -231,6 +231,32 @@ def _selected(block, about: set, stage: str, strict: bool):
     if failed:
         out["findings_disputed_or_unsupported"] = (
             f"{failed} findings disputed, or found not supported or contradicted, are left out")
+    return out
+
+
+def admissible(f: dict) -> bool:
+    """A finding engineering may use: not disputed, and not found not supported or
+    contradicted by a verification. The one rule for every knowledge block and the
+    project's research (independent audit 2026-12-28)."""
+    return not (f.get("status") == "disputed"
+                or (f.get("verification") or {}).get("status") in FAILED_VERIFICATION)
+
+
+def _research(questions: list) -> list:
+    """The project's research questions with their admissible findings, each
+    with its id and verification; those left out are counted."""
+    out = []
+    for q in questions:
+        found = [f for f in q.get("findings") or [] if isinstance(f, dict)]
+        kept = [{"id": f.get("id"), "finding": f.get("finding"), "confidence": f.get("confidence"),
+                 **({"verification": f["verification"]} if f.get("verification") else {})}
+                for f in found if admissible(f)]
+        entry = {"question": q.get("question"), "status": q.get("status"), "findings": kept}
+        if len(kept) < len(found):
+            entry["findings_disputed_or_unsupported"] = (
+                f"{len(found) - len(kept)} findings disputed, or found not supported or contradicted, "
+                "are left out")
+        out.append(entry)
     return out
 
 
@@ -265,10 +291,7 @@ def brief(api: str, project: int | None, design: str, stage: str) -> dict:
                             and x.get("technology") == d.get("technology")],
         "project": {k: p.get(k) for k in ("id", "code", "name", "summary", "source_uris")} if p else None,
         "assessment_fit": (record.get("reviews") or [{}])[-1].get("fit"),
-        "research": [{"question": q["question"], "status": q["status"],
-                      "findings": [{"finding": f["finding"], "confidence": f["confidence"]}
-                                   for f in q.get("findings") or []]}
-                     for q in record.get("questions") or []],
+        "research": _research(record.get("questions") or []),
         "safety_review": record.get("safety"),
         "earlier_build_sections": {k: (record.get("build") or {}).get(k)
                                    for k in OLD_SECTIONS[stage] if (record.get("build") or {}).get(k)},
