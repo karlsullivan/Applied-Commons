@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage (draft job 2790) was reviewed by Mistral (pack review 21: revise); the basis stage is being redrafted on its findings.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 3282) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
