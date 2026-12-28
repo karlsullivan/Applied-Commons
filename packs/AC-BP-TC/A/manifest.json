@@ -3,7 +3,7 @@
   "id": "AC-BP-TC",
   "revision": "A",
   "title": "Wall-hung tool cabinet",
-  "parameters_sha256_12": "c90f5d90d326",
+  "parameters_sha256_12": "510745ff3680",
   "graph": {
     "design": "ac-bp-tc",
     "capabilities": [
@@ -60,7 +60,12 @@
       "basis (job 2680): Dynamic pull-out/tension utilisation (concrete and block): the earlier 672 N figure is withdrawn; a verifiable tension model requires the actual fixing geometry and an explicit bearing/pivot assumption, which is a calculations-stage derivation. Basis files state the capacity limits (SWL 954 N per screw concrete, 378 N block) but no tension utilisation.",
       "basis (job 2680): Cabinet self-weight 12.37 kg is computed from parts areas x S4 density, not weighed; it must be checked against the final cut list before the calculations stage relies on it.",
       "basis (job 2680): Dynamic factor 2.0 is an unsourced engineering assumption for door-slam/tool-drop; it is flagged in Assumptions, not derived.",
-      "basis (job 2680): No physical test report exists for this design (E0 concept stage); the proof-load step is specified as an acceptance criterion but has not been performed."
+      "basis (job 2680): No physical test report exists for this design (E0 concept stage); the proof-load step is specified as an acceptance criterion but has not been performed.",
+      "basis (job 3296): ROOT CAUSE (required first): the earlier correction treated the major finding as a LABEL dispute and settled it by arguing which name to put on one hard-coded strength value (it kept 40.2 and renamed the field). But EN 789 (the table S4 reproduces) reports bending strength PER DIRECTION: fm,a = 34.1 and fm,b = 40.2 N/mm2 for the 18 mm standard lay-up. A single characteristic value cannot be 'correct' for a panel whose span direction the pack never fixed, so any value the earlier correction picked was still wrong for the direction it did not name \u2014 that is why the same finding came back. New approach (not an adjustment of the same one): the pack now states the back-panel grain/span direction explicitly, carries both directional values with their table ordering, and governs the carcass utili",
+      "basis (job 3296): design-basis.md / design/parameters.json (timber-frame fixing): the declared-capacity metric fixing value itself cannot be stated in the basis stage \u2014 the brief contains no ETA or manufacturer declared-load source for the lag/screw and substrate. The files flag the 712 N article figure as indicative and state the calculations-stage requirement (declared-capacity metric fixing, partial factors, bearing/pivot model); the value must come from a source the calculations stage can pin.",
+      "basis (job 3296): design-basis.md / design/parameters.json (concrete tension): the pull-out/tension utilisation check is deliberately absent in revision A \u2014 the earlier 672 N figure was withdrawn as undocumented and must be re-derived at calculations acceptance from the actual fixing geometry and an explicit bearing/pivot model (the 24 mm fixing-row spacing makes the tension path a real question). The shear check (0.80 of SWL) and the per-screw SWL limits stand.",
+      "basis (job 3296): design-basis.md (cost constraints, stated load): no priced source and no tool-weight source exist in the brief, so the Cost constraints row is 'not applicable: no cost source' and the 20 kg stated load, the 12.51 kg self-weight and the dynamic factor 2.0 are flagged as assumptions to check rather than sourced figures.",
+      "basis (job 3296): design/parameters.json (back-panel grain orientation): the a-direction span assumption is stated explicitly but must be confirmed against the actual cut orientation at the calculations stage; if the grain runs across the span, fm,b = 40.2 MPa applies (utilisation 0.007) \u2014 the conclusion (carcass not the weak link) is unchanged either way."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -104,6 +109,18 @@
       "stage": "basis",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-27T03:52:35.567724+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3296,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T02:55:22.717845+00:00",
       "files": [
         "ATTRIBUTION.md",
         "design-basis.md",
@@ -194,13 +211,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "f3fef770d5ec585d2e3784a3b6aa680832605b7cce381d42891448d96d946dc4",
-      "bytes": 2858
+      "sha256": "a478dafb022074179a46100fea4dff4a148e970a9ae36193034a22176ca652e0",
+      "bytes": 3673
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "a061c2e569d0c63a0773b69b0c5873234ad931f527047db203116f23e4aa3aeb",
-      "bytes": 298
+      "sha256": "dfd582b4030883f3140c796f208ac58666dfcbce0ab27e4e282cf3037f1fa6c3",
+      "bytes": 312
     },
     {
       "path": "LICENSE.md",
@@ -209,8 +226,8 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "55a60f8984e113bb2d21d6b4d7ba72a7e56c082df1d7c8cdee87d1e6aae96c16",
-      "bytes": 15652
+      "sha256": "968facbaef05bb20c419df570392b28a71f43427f931679594f161a01769cf88",
+      "bytes": 18184
     },
     {
       "path": "design/cad/model.scad",
@@ -229,7 +246,7 @@
     },
     {
       "path": "design/model-report.md",
-      "sha256": "fcf99837c381e6e3b378893bb7c615aee21b0f808f7c57043fa60fc3c3431ebe",
+      "sha256": "4cac56ee565575a01c3de21a84b9d4deb937b941db62b36f7f0abebdf49e05e6",
       "bytes": 6250
     },
     {
@@ -239,8 +256,8 @@
     },
     {
       "path": "design/parameters.json",
-      "sha256": "c90f5d90d3262a76ff9110588ff0f70b43e56bd2c2251c3ac35c83b2f8b73600",
-      "bytes": 7832
+      "sha256": "510745ff3680e30725ac718358cad66da914608ce6bcea6cda3a927ee91ba225",
+      "bytes": 9581
     },
     {
       "path": "design/parts.csv",
@@ -259,8 +276,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "fb44c968a2885502fe52aa76636ddb6a15ba5b64f8597e85a66f0f7372edf51c",
-      "bytes": 6641
+      "sha256": "90249cb39fe9f91799c1836fe34006d16f4000102ed5941abe115d7220c1234b",
+      "bytes": 7684
     },
     {
       "path": "tools/model.py",

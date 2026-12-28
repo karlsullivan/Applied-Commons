@@ -19,21 +19,22 @@
   },
   "duty": {
     "stated_contents_load_doors_open": {"value": 20, "unit": "kg", "source": "ASSUMPTION to check: no tool-weight source in the brief; builder must weigh actual contents"},
-    "cabinet_self_weight": {"value": 12.37, "unit": "kg", "source": "computed from parts.csv areas x 12.2 kg/m2 (S4): back 2.93, two sides 1.60, top/bottom/shelf 3.39, two doors 2.92, two cleats 1.54; review finding correction (earlier load cases omitted self-weight); assumption to check against the final cut list"},
+    "cabinet_self_weight": {"value": 12.51, "unit": "kg", "source": "computed from parts.csv areas x 12.2 kg/m2 (S4): back 2.93, two sides 1.60, top/bottom/shelf 3.39, two doors 2.92, two cleats 1.54, spacer strip P11 0.13; review finding correction (earlier figures omitted self-weight, then omitted P11); assumption to check against the final cut list"},
     "dynamic_factor": {"value": 2.0, "unit": "-", "source": "ASSUMPTION for door-slam/tool-drop; not sourced; applied to the total load (contents + self-weight)"},
     "loaded_cg_outboard": {"value": 120, "unit": "mm", "source": "ASSUMPTION; depends on shelf arrangement; carcass self-weight CG (half-depth, 100 mm) conservatively taken at the same lever"},
-    "service_shear_N": {"value": 317, "unit": "N", "source": "computed: (20 kg contents + 12.37 kg self-weight) x 9.80665 m/s2, calc_rev_a.py"},
-    "dynamic_shear_N": {"value": 635, "unit": "N", "source": "computed: 317 N x 2.0 dynamic factor, calc_rev_a.py"},
-    "service_moment_Nm": {"value": 38.1, "unit": "N m", "source": "computed: 317 N x 0.120 m lever, calc_rev_a.py (split levers: 35.7 N m; conservative single-lever value used)"},
-    "dynamic_moment_Nm": {"value": 76.2, "unit": "N m", "source": "computed: 635 N x 0.120 m lever, calc_rev_a.py (split levers: 71.3 N m; conservative single-lever value used)"},
+    "service_shear_N": {"value": 319, "unit": "N", "source": "computed: (20 kg contents + 12.51 kg self-weight) x 9.80665 m/s2, calc_rev_a.py"},
+    "dynamic_shear_N": {"value": 638, "unit": "N", "source": "computed: 319 N x 2.0 dynamic factor, calc_rev_a.py"},
+    "service_moment_Nm": {"value": 38.3, "unit": "N m", "source": "computed: 319 N x 0.120 m lever, calc_rev_a.py (split levers: 35.8 N m; conservative single-lever value used)"},
+    "dynamic_moment_Nm": {"value": 76.5, "unit": "N m", "source": "computed: 638 N x 0.120 m lever, calc_rev_a.py (split levers: 71.6 N m; conservative single-lever value used)"},
     "not_a_platform": {"value": true, "unit": "-", "source": "use limit: cabinet is not a step, seat or grab point (design intent)"}
   },
   "fixing_timber_frame": {
     "method": {"value": "lag/heavy structural screws into >=2 studs", "unit": "-", "source": "S5: plywood cleat fastened into two studs; S6: screws must hit stud centre"},
-    "cleat_shear_capacity_lower_bound_N": {"value": 712, "unit": "N", "source": "computed from S5 lower bound: 160 lb x 0.453592 kg/lb x 9.80665 m/s2 = 712 N, calc_rev_a.py; real-world article value, not a standard"},
-    "utilisation_service": {"value": 0.45, "unit": "-", "source": "computed: 317 N / 712 N, calc_rev_a.py — corrected from 0.28 (self-weight added)"},
-    "utilisation_dynamic": {"value": 0.89, "unit": "-", "source": "computed: 635 N / 712 N, calc_rev_a.py — corrected from 0.55 (self-weight added); thin margin, flagged for the calculations stage"},
-    "lag_per_stud_lb": {"value": [80, 100], "unit": "lb", "source": "S5 verbatim: 'each lag into a wood stud at around 80-100 lb'"}
+    "cleat_shear_capacity_lower_bound_N": {"value": 712, "unit": "N", "source": "computed from S5 lower bound: 160 lb x 0.453592 kg/lb x 9.80665 m/s2 = 712 N, calc_rev_a.py; real-world article value, NOT a declared-capacity fixing — the calculations stage must replace it with a declared-capacity metric fixing (C24/ISO, ETA or manufacturer declared load) appropriate to the actual lag/screw and substrate"},
+    "utilisation_service": {"value": 0.45, "unit": "-", "source": "computed: 319 N / 712 N, calc_rev_a.py — indicative only, rests on the article-derived capacity"},
+    "utilisation_dynamic": {"value": 0.9, "unit": "-", "source": "computed: 638 N / 712 N, calc_rev_a.py — indicative only; thin margin on an article figure, not a standard value. The calculations stage must turn this into a modelled margin against a declared-capacity fixing with stated partial factors (see fixings_verification_required)"},
+    "lag_per_stud_lb": {"value": [80, 100], "unit": "lb", "source": "S5 verbatim: 'each lag into a wood stud at around 80-100 lb'"},
+    "fixings_verification_required": {"value": true, "unit": "-", "source": "REVIEW FINDING (minor): the governing timber-frame case is arithmetic on a single lower-bound figure quoted from a public US DIY article, not a declared-capacity fixing. At the calculations stage the 712 N must be replaced by a declared-capacity metric stock fixing appropriate to the actual lag/screw and substrate (C24/ISO, European Technical Assessment or manufacturer declared load), the partial factors stated, and the bearing/pivot fixing model built (the same re-derivation already required for the withdrawn 672 N pull-out) so the 0.89/0.90 becomes a modelled margin rather than a number"}
   },
   "fixing_concrete": {
     "screw": {"value": "3/16 in concrete screw, hef 1-1/4 in", "unit": "-", "source": "S2 Tapcon performance tables row"},
@@ -42,7 +43,7 @@
     "swl_rule": {"value": "SWL <= 25% of ultimate (static, single installation)", "unit": "-", "source": "S2 verbatim: 'Safe working loads for single installation under static loading should not exceed 25% of the ultimate load capacity.'"},
     "tension_swl_N": {"value": 954, "unit": "N", "source": "computed: 3817 N x 0.25, calc_rev_a.py (per screw); capacity limit — tension utilisation NOT stated in this revision (see withdrawal)"},
     "shear_swl_N": {"value": 801, "unit": "N", "source": "computed: 3203 N x 0.25, calc_rev_a.py (per screw)"},
-    "utilisation_shear_dynamic": {"value": 0.79, "unit": "-", "source": "computed: 635 N dynamic shear (self-weight included) / 801 N SWL shear, calc_rev_a.py — corrected from 0.49; total load against one screw's SWL is the conservative convention carried from the earlier figures"},
+    "utilisation_shear_dynamic": {"value": 0.8, "unit": "-", "source": "computed: 638 N dynamic shear / 801 N SWL shear, calc_rev_a.py — total load against one screw's SWL is the conservative convention carried from the earlier figures"},
     "utilisation_pullout_dynamic": {"value": null, "unit": "-", "source": "WITHDRAWN: the earlier 672 N figure was not derived by any pack file and implied an undocumented ~70 mm pivot lever between fixing rows only 24 mm apart (review finding, major). Removed per review; to be re-derived at calculations acceptance from the actual fixing geometry and an explicit bearing/pivot model (cleat-face bearing vs fixing tension couple)"},
     "governing_reference": {"value": "manufacturer literature governs post-installed anchors", "unit": "-", "source": "S3 NCMA TEK 12-3C verbatim: post-installed anchors 'should be in accordance with the anchor manufacturer's literature and is beyond the scope of this TEK'"}
   },
@@ -54,9 +55,10 @@
     "note": {"value": "requires grouted cell, structural element fixing, or load reduction; competent-person assessment", "unit": "-", "source": "S2/S3 values; S3 defers to manufacturer literature"}
   },
   "carcass_check": {
-    "back_panel_bending_MPa": {"value": 0.28, "unit": "MPa", "source": "computed: uniform 317 N service load (self-weight included) over 0.24 m2, 300 mm span, Z = 1.0 x 0.018^2/6, calc_rev_a.py — corrected from 0.17"},
-    "back_panel_characteristic_fm_a_MPa": {"value": 40.2, "unit": "MPa", "source": "Metsa Wood 18 mm standard lay-up fm a-direction (S4)"},
-    "back_panel_utilisation": {"value": 0.007, "unit": "-", "source": "computed: 0.28 / 40.2, calc_rev_a.py — carcass is not the weak link"},
+    "back_panel_grain_span_direction": {"value": "span across the 300 mm batten supports, i.e. the 600 mm width of the back panel; panel grain/span orientation relative to the carcass must be stated at the calculations stage", "unit": "-", "source": "REVIEW FINDING (major): the back-panel grain/span direction is an unstated assumption. A 600 x 400 back panel bent over 300 mm batten supports has its span direction set by the carcass layout; the characteristic strength used must match that actual direction"},
+    "back_panel_bending_MPa": {"value": 0.28, "unit": "MPa", "source": "computed: uniform 319 N service load (self-weight incl. P11) over 0.24 m2, 300 mm span, Z = 1.0 x 0.018^2/6, calc_rev_a.py"},
+    "back_panel_characteristic_fm_a_MPa": {"value": 34.1, "unit": "MPa", "source": "Metsa Wood 18 mm standard lay-up fm,a = 34.1 N/mm2 (a-direction, panel lengthwise; S4 table, EN 789 values, MC 12%). REVIEW FINDING (major) correction: the earlier 40.2 was the fm,b (cross-grain) value, not fm,a. The carcass is still not the weak link (utilisation 0.008 << 1)"},
+    "back_panel_utilisation": {"value": 0.008, "unit": "-", "source": "computed: 0.28 MPa / 34.1 MPa (fm,a), calc_rev_a.py — carcass is not the weak link"},
     "batten_spacing_assumed": {"value": 300, "unit": "mm", "source": "ASSUMPTION (pack decision)"}
   }
 }
