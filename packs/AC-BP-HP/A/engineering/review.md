@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the model stage (draft job 3285) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the model stage (draft job 3285) was reviewed by AC's worker (pack review 29: revise); the model stage is being redrafted on its findings (third rejection: the reference design and its assumptions are reassessed).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -134,6 +134,29 @@ Stage review by Mistral 5 Nano: verdict revise, 7 findings (2 critical, 5 major,
 7. (major), design/model.json design/model.json: The model labels drawing dimensions as sourced although the basis says the Rev 5-2007 drawings have not been read. The 580 mm spout is also not reconciled with the selected head A short spout of 30 cm. Evidence: design-basis.md Scope/Outstanding work states that the Rev 5-2007 drawings have not been read, and Configuration selected specifies head A as 'short spout (30 cm)'. model.json notes.spout instead says 'Sourced spout diameter 48.4 and length 580 (drawing C2010)'; notes.stand_column likewise calls C2051 sourced. Suggested: Until the governing drawings are transcribed into the basis, mark these dimensions as placeholders and remove the sourced claims; reconcile the spout with selected head A. If the drawing is transcribed, update the basis and model together.
 
 Not checked in this review: sources, standards clauses and prices: this review had no web access; calculations: re-done by hand from the files, not run.
+
+### Model stage, as returned by draft job 3285: pack review 29
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude Opus 5.5 (claude-opus-5-5) in the maintainer's Claude Code session, 2026-12-28, at the maintainer's request: a different model from the drafting run; the same brief and files as the Mistral review; no web access (pack-review job 3301); queued by the pipeline |
+| Scope | the model stage's files, read against the stages drafted before it |
+| Date | 2026-12-28 |
+| Recommendation (approve, revise, reject) | revise |
+
+Stage review by Claude Opus 5.5: verdict revise, 5 findings (1 critical, 3 major, 1 minor). Must change: rod_connection and the pump rod top are at the pivot (0, 0, pivot_z), on the borehole axis. A rod attached at the fulcrum has no stroke. stroke_length 0.442 m is wrong. A 50 mm bore has an area of 1963.5 mm2, so 0.442 L per stroke needs a 225 mm stroke. Check C13 compares litres with metres and is true by construction. The handle angle theta = asin(442/700) = 39.1 degrees should be asin(225/700) = 18.7 degrees. This repeats review 2681's finding. The cylinder is drawn inside the rising main (both start at riser_bot_z).
+
+1. (blocker), design/model.json design/model.json: rod_connection and the pump rod top are at the pivot (0, 0, pivot_z), on the borehole axis. A rod attached at the fulcrum has no stroke. Evidence: model.json points rod_connection and pivot; parameters rod_arm 350. Suggested: Offset the pivot rod_arm (350 mm) from the borehole axis, with the pump rod hanging from the short arm over the borehole, and check the rod top travels the stroke.
+
+2. (major), design-basis.md design-basis.md: stroke_length 0.442 m is wrong. A 50 mm bore has an area of 1963.5 mm2, so 0.442 L per stroke needs a 225 mm stroke. Check C13 compares litres with metres and is true by construction. The handle angle theta = asin(442/700) = 39.1 degrees should be asin(225/700) = 18.7 degrees. This repeats review 2681's finding. Evidence: design-basis.md stroke arithmetic; parameters stroke_length; model.json C13. Suggested: Correct design-basis.md and parameters.json, and make C13 check volume = area x stroke.
+
+3. (major), design/model.json design/model.json: The cylinder is drawn inside the rising main (both start at riser_bot_z). Evidence: model.json parts cylinder and rising-main at riser_bot_z. Suggested: Place the cylinder below the rising main, joined to it.
+
+4. (major), design/model.json design/model.json: Materials contradict the basis: pump rod galvanised steel 25 mm where the basis chooses FRP (option D); head and spout gunmetal casting where the basis says local galvanised steel; cylinder gunmetal where the basis says PVC with a brass liner. Evidence: model.json part materials against design-basis.md material choices. Suggested: Take materials from the basis.
+
+5. (minor), design/model.json design/model.json: Checks C1, C2, C5, C9, C10, C11, C13, C14 and C15 are true by construction (compare a value with itself or with a constant); the drain parts are 60 mm long placeholders with 10 mm walls below the slab. Evidence: model.json checks and drain parts. Suggested: Rewrite the checks to measure placed geometry; size the drain from the basis.
+
+Not checked in this review: sources, standards clauses and prices: this review had no web access; standard part sizes are quoted from the reviewer's knowledge and are to be confirmed against a supplier listing; calculations: re-done by hand from the files, not run.
 
 ## Required before release
 
