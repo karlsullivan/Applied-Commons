@@ -273,6 +273,73 @@ EXPLAINED = {
         equations=["m = 0.17 F to 0.20 F"],
         call=dict(feed=0.15), key=1, result=0.03,
         working="150 g of feed a day: 0.17 x 150 = 26 g to 0.20 x 150 = 30 g of sodium bicarbonate a day."),
+    # ---- workshop (version 3)
+    "workshop.support_height": dict(
+        title="Height of a support beyond a saw table",
+        equations=["h = h_table - drop"],
+        call=dict(table=900, drop=2.0), result=898.0,
+        working="A saw table measured at 900 mm above the floor, the support set 2 mm below it: 898 mm."),
+    "workshop.runner": dict(
+        title="Runner for a mitre slot",
+        equations=["b = b_slot - c", "t = d_slot - c_bottom"],
+        call=dict(slot_width=19.05, slot_depth=9.5, clearance=0.15, bottom=1.0), key="width", result=18.9,
+        working="A 3/4 x 3/8 in slot (19.05 x 9.5 mm), 0.15 mm side clearance and 1 mm under the runner: "
+                "18.90 x 8.5 mm."),
+    "workshop.five_cut": dict(
+        title="Fence error from the five-cut test",
+        equations=["e = (w_end - w_start) / (4 L)", "move = e a"],
+        call=dict(start=100.0, end=100.4, length=500, arm=600), key="move_mm", result=0.12,
+        working="The fifth offcut is 100.0 mm wide where the cut began and 100.4 mm where it ended, measured "
+                "500 mm apart: e = 0.4 / (4 x 500) = 0.0002, 0.2 mm per metre (0.011 degrees). With 600 mm "
+                "between the pivot screw and the adjusting screw, move the fence 0.0002 x 600 = 0.12 mm there."),
+    "workshop.roller_tube": dict(
+        title="Steel tube roller under a board's weight",
+        equations=["I = pi (D^4 - d^4) / 64", "W = 2 I / D", "M = F L / 4", "sigma = M / W",
+                   "w = F L^3 / (48 E I)"],
+        call=dict(D=50, t=1.5, span=400, load=500), key="stress", result=18.5832,
+        working="A 50 x 1.5 mm steel tube between bearings 400 mm apart, 500 N at midspan: d = 47 mm, "
+                "I = pi (50^4 - 47^4) / 64 = 67 265 mm4, W = 2 690.6 mm3, M = 500 x 400 / 4 = 50 000 Nmm, "
+                "sigma = 18.58 N/mm2 (S235: utilisation 0.08), deflection 0.047 mm."),
+    "workshop.clamp_friction": dict(
+        title="Friction clamp tightened by one bolt",
+        equations=["F_p = T / (K d)", "F_s = mu n F_p"],
+        call=dict(torque=4, d=8, mu=0.3, faces=2, k=0.2), key="resistance", result=1500.0,
+        working="An M8 knob tightened by hand to 4 N m: F_p = 4 000 / (0.2 x 8) = 2 500 N. Timber on timber "
+                "(mu 0.3) on two faces: the clamp holds 0.3 x 2 x 2 500 = 1 500 N before it slips."),
+    "workshop.tip_ratio": dict(
+        title="Margin against tipping",
+        equations=["M_r = W a_W + max(V a_V, 0)", "M_o = H h + max(-V a_V, 0)", "ratio = M_r / M_o"],
+        call=dict(weight=100, weight_arm=250, vertical=200, vertical_arm=100, horizontal=40, height=900),
+        result=1.25,
+        working="A 100 N stand with its centre of mass 250 mm inside the tipping edge, 200 N of board 100 mm "
+                "inside it and a 40 N drag at 900 mm: M_r = 25 000 + 20 000 = 45 000 Nmm, M_o = 36 000 Nmm, "
+                "ratio 1.25."),
+    # ---- stock (version 3)
+    "stock.cut_lengths": dict(
+        title="Cutting plan for timber lengths",
+        equations=["first-fit decreasing: each piece, longest first, into the first length with room for it "
+                   "and a kerf"],
+        call=dict(pieces=[("A", 1500), ("A", 1500), ("B", 900), ("B", 900), ("C", 600)], stock_length=3600,
+                  kerf=3.0, end_trim=10.0), key="count", result=2,
+        working="3600 mm lengths with 10 mm off each end: 3580 mm usable. Length 1: 1500 + 1500 (3006 with "
+                "kerfs); the 900s and the 600 do not fit after them. Length 2: 900 + 900 + 600 (2409). Two "
+                "lengths, a quarter of the timber bought left as offcuts."),
+    "stock.sheet_layout": dict(
+        title="Cutting plan for sheets",
+        equations=["guillotine shelves: panels tallest first, left to right in rows across the sheet"],
+        call=dict(panels=[("top", 1200, 800, False), ("shelf", 1000, 600, False)], sheet=(1525, 1525), kerf=3.0,
+                  trim=5.0), key="count", result=1,
+        working="A 1525 x 1525 sheet with 5 mm off each edge: 1515 mm each way. The 1200 x 800 top makes the "
+                "first row; the 1000 x 600 shelf does not fit beside it (1203 + 1000 > 1515), so it starts a "
+                "second row at 803 mm (803 + 600 = 1403). One sheet, 67 percent of it used."),
+    "stock.priced": dict(
+        title="Cost of the bill of materials",
+        equations=["n = ceil(q / pack)", "total = sum(n p) over the lines with a price"],
+        call=dict(lines=[{"item": "T45x95", "qty": 5}, {"item": "S5x90", "qty": 64, "pack": 50},
+                         {"item": "GLUE", "qty": 1}], prices={"T45x95": 7.5, "S5x90": 14.9, "GLUE": None}),
+        key="known_total", result=67.3,
+        working="Five lengths at 7.50 = 37.50; 64 screws in boxes of 50: two boxes at 14.90 = 29.80; the glue "
+                "has no price. Known total 67.30, and the glue is reported as unknown."),
 }
 
 for _name, _x in EXPLAINED.items():

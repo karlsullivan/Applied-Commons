@@ -11,6 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..")))
 from accalc import OutOfScope, aquaculture as A, fasteners as F, report as R, statics as S, timber as T, wind as W  # noqa: E402
+from accalc import stock as ST, workshop as K  # noqa: E402
 
 
 def near(a, b, rel=1e-6):
@@ -259,6 +260,83 @@ def test_heat_loss():
 def test_bicarbonate_dose():
     near(A.bicarbonate_dose(0.15)[0], 0.0255)
     near(A.bicarbonate_dose(10)[1], 2.0)   # published: 10 lb of feed a day, about 2 lb of bicarbonate
+
+
+# ---- workshop (version 3)
+
+def test_support_height():
+    near(K.support_height(900, 2.0), 898.0)
+    raises(K.support_height, 900, 8.0)
+
+
+def test_runner():
+    r = K.runner(19.05, 9.5, 0.15, 1.0)
+    near(r["width"], 18.9)
+    near(r["thickness"], 8.5)
+    raises(K.runner, 19.05, 9.5, 0.0)
+
+
+def test_five_cut():
+    r = K.five_cut(100.0, 100.4, 500, 600)
+    near(r["mm_per_m"], 0.2)
+    near(r["move_mm"], 0.12)
+    near(r["deg"], math.degrees(math.atan(0.0002)))
+    assert K.five_cut(100.4, 100.0, 500, 600)["move_mm"] < 0
+    raises(K.five_cut, 100.0, 100.1, 150, 600)
+
+
+def test_roller_tube():
+    r = K.roller_tube(50, 1.5, 400, 500)
+    I = math.pi * (50 ** 4 - 47 ** 4) / 64
+    near(r["I"], I)
+    near(r["stress"], 500 * 400 / 4 / (I / 25))
+    near(r["deflection"], 500 * 400 ** 3 / (48 * 210000 * I))
+    raises(K.roller_tube, 100, 1.0, 400, 500)
+
+
+def test_clamp_friction():
+    r = K.clamp_friction(4, 8, 0.3)
+    near(r["preload"], 2500.0)
+    near(r["resistance"], 1500.0)
+
+
+def test_tip_ratio():
+    near(K.tip_ratio(100, 250, 200, 100, 40, 900), 1.25)
+    near(K.tip_ratio(100, 250, 200, -50, 40, 900), 25000 / (36000 + 10000))
+    assert K.tip_ratio(100, 250, 0, 0, 0, 900) == float("inf")
+
+
+# ---- stock (version 3)
+
+def test_cut_lengths():
+    r = ST.cut_lengths([("A", 1500), ("A", 1500), ("B", 900), ("B", 900), ("C", 600)], 3600, 3.0, 10.0)
+    assert r["count"] == 2
+    assert [p for p, _ in r["boards"][0]["pieces"]] == ["A", "A"]
+    near(r["boards"][1]["offcut"], 3580 - 2409)
+    near(r["waste"], 0.25)
+    try:
+        ST.cut_lengths([("X", 3590)], 3600)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("a piece longer than the usable length was accepted")
+
+
+def test_sheet_layout():
+    r = ST.sheet_layout([("top", 1200, 800, False), ("shelf", 1000, 600, False)], (1525, 1525), 3.0, 5.0)
+    assert r["count"] == 1
+    assert r["sheets"][0] == [("top", 5.0, 5.0, 1200, 800), ("shelf", 5.0, 808.0, 1000, 600)]
+    near(r["yield"], (1200 * 800 + 1000 * 600) / 1525 ** 2)
+    assert ST.sheet_layout([("a", 1400, 1400, False)] * 2, (1525, 1525))["count"] == 2
+    assert ST.sheet_layout([("g", 400, 1500, False)], (1525, 1525))["sheets"][0][0][3:] == (1500, 400)
+
+
+def test_priced():
+    r = ST.priced([{"item": "T45x95", "qty": 5}, {"item": "S5x90", "qty": 64, "pack": 50},
+                   {"item": "GLUE", "qty": 1}], {"T45x95": 7.5, "S5x90": 14.9, "GLUE": None})
+    near(r["known_total"], 67.3)
+    assert r["unknown"] == ["GLUE"] and r["rows"][1]["purchase_qty"] == 2 and r["rows"][2]["total"] is None
+
 
 if __name__ == "__main__":
     fails = 0
