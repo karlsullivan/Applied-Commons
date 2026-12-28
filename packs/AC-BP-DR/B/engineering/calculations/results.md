@@ -62,9 +62,11 @@ The roof is anchored to the ground, so its uplift does not lift the stack. Held 
 
 The checks above use C18 (EN 338). With C24 values the largest utilisation is 0.86 (check ROOF-SLIDE). Ungraded timber has no strength class and is not covered by either.
 
-## Screw set-out (EN 1995-1-1 Table 8.2, predrilled)
+## Screw set-out (EN 1995-1-1 8.7.1 with Table 8.2, predrilled; axial: Table 8.6)
 
-Every fastener in every member it passes, for the directions of force it carries. tools/build.py refuses to build if any distance is short.
+Every fastener in every member it passes, for the directions of lateral force it carries. Laterally loaded screws of d <= 6 mm take the nail values of Table 8.2 (8.7.1). tools/build.py refuses to build if any distance is short.
+
+Under uplift the purlin, seat and bearer screws (PURLIN-SCREWS) are also in withdrawal. Their end distances (12d) and edge distances (47.5 mm, 7.9d) meet EN 1995-1-1 Table 8.6 (8.7.2: 10d and 4d), but Table 8.6 holds only for members at least 12d (72 mm) thick, and in a 45 mm block two screws sit 5d (30 mm) apart against its 7d. Open for release: the blocks' axial set-out is outside Table 8.6.
 
 | Joint | Member | d (mm) | Force | Distance | Actual (mm) | Required (mm) | Result |
 |---|---|---:|---|---|---:|---:|---|

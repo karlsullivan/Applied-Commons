@@ -1964,7 +1964,7 @@ def make_manifest(pack, geo, res, bsum):
                          "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor %s; frames braced across the depth (RACK checks); anchors stop tipping" % geo["duty"]["tipping_safety_factor"]},
         "cost": bsum,
         "safety_constraints": [
-            "anchor the top rail to the wall studs before loading (2 screws 5 x 90 through the rail at every stud clear of the frames, at least 2 studs): the anchors stop the rack tipping",
+            "anchor the top rail to the wall studs before loading (2 screws 5 x 90 through the rail at every stud clear of the frames; studs at no more than %s mm centres, at least %d clear of the frames): the anchors stop the rack tipping" % (fmt(geo["stud"]["spacing"]), geo["stud"]["n_anchor_min"]),
             "hang Gridfinity shelves on any cleat row but the lowest; rated load per shelf on ST-005 and in operating-guide.md",
             "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
             "not a ladder: do not climb",

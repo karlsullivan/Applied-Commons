@@ -137,7 +137,8 @@ def volume(pr):
 
 
 def geo_block():
-    """Length and pilot-hole positions of P04 from EN 1995-1-1 Table 8.2 (predrilled, d = 6):
+    """Length and pilot-hole positions of P04 from EN 1995-1-1 8.7.1, which gives laterally loaded
+    screws of d <= 6 mm the nail values of Table 8.2 (predrilled, d = 6):
     the first hole at the loaded-end distance a3,t for alpha = 0, holes a1 apart, and a3,t
     again to the far end, because the forces on a seat reverse. Rounded up to 5 mm."""
     d = SCREWS_D["S6x100"]
@@ -328,7 +329,7 @@ def geometry(raw):
     }
 
 
-# ------------------------------------------------- screw set-out (Table 8.2)
+# ----------------------- screw set-out (EN 1995-1-1 8.7.1: Table 8.2 for lateral force)
 
 def t82(d, alpha):
     """EN 1995-1-1 Table 8.2, predrilled holes: minimum spacings and distances (mm) for a
@@ -945,7 +946,7 @@ def drawing_parts(geo, meta):
     svg.text(x - 2, y + 25, "marked end", 2.4, "end")
     svg.text(x + blen * s2 + 14, y + 1, "%d pilot holes %s mm, through, on the centreline, measured from the marked end." % (
         len(holes), fmt(fx["pilot_hole_6mm_screw"])), 2.4, "start")
-    svg.text(x + blen * s2 + 14, y + 5.5, "Spacings from EN 1995-1-1 Table 8.2: hole 1 is the loaded-end distance 12d,", 2.4, "start")
+    svg.text(x + blen * s2 + 14, y + 5.5, "Spacings from EN 1995-1-1 8.7.1 (Table 8.2): hole 1 is the loaded-end distance 12d,", 2.4, "start")
     svg.text(x + blen * s2 + 14, y + 10, "holes are 5d apart, and the far end is 12d again. Mark the end with a pencil cross.", 2.4, "start")
     svg.text(x + blen * s2 + 14, y + 14.5, "Stop: holes 1 and 2. Lower seat: hole 1. Upper seat: hole 2. Purlin screw: through", 2.4, "start")
     svg.text(x + blen * s2 + 14, y + 19, "the purlin into hole 2 (middle seat) or hole 3 (high seats).", 2.4, "start")
@@ -1060,7 +1061,7 @@ def drawing_details(geo, meta):
         "H  Sheets on the purlins, ribs down the slope, side laps one rib. %d roofing screws per sheet per purlin through rib tops, at these distances from the sheet's edge nearer the roof's first end: %s." % (
             fx["roof_screws_per_sheet_per_purlin"], rs_txt),
         "J  Hold-down: a strap at each end of each bearer, round the bearer end (under the sheet) to a ground anchor %s mm outside it. Re-tension monthly." % fmt(p["anchor_offset"]),
-        "Screw spacings and distances meet EN 1995-1-1 Table 8.2 for the force directions in results.md. Screw counts: 6 x 100: %d; roofing screws: %d (see materials/bom.csv)." % (
+        "Screw spacings and distances meet EN 1995-1-1 8.7.1 (Table 8.2) for the lateral force directions in results.md. Screw counts: 6 x 100: %d; roofing screws: %d (see materials/bom.csv)." % (
             screw_total(geo, "S6x100"), screw_total(geo, ROOF_SCREW)),
     ]
     yy = ny0
@@ -1304,9 +1305,11 @@ def results_md(geo, res):
     lines += ["", "## Timber grade", "",
               "The checks above use %s (EN 338). With %s values the largest utilisation is %.2f (check %s). Ungraded timber has no strength class and is not covered by either." % (
                   res["grade"], res["sensitivity"]["grade"], res["sensitivity"]["max_util"], res["sensitivity"]["governing"])]
-    lines += ["", "## Screw set-out (EN 1995-1-1 Table 8.2, predrilled)", "",
-              "Every fastener in every member it passes, for the directions of force it carries. "
+    lines += ["", "## Screw set-out (EN 1995-1-1 8.7.1 with Table 8.2, predrilled; axial: Table 8.6)", "",
+              "Every fastener in every member it passes, for the directions of lateral force it carries. "
+              "Laterally loaded screws of d <= 6 mm take the nail values of Table 8.2 (8.7.1). "
               "tools/build.py refuses to build if any distance is short.", "",
+              "Under uplift the purlin, seat and bearer screws (PURLIN-SCREWS) are also in withdrawal. Their end distances (12d) and edge distances (47.5 mm, 7.9d) meet EN 1995-1-1 Table 8.6 (8.7.2: 10d and 4d), but Table 8.6 holds only for members at least 12d (72 mm) thick, and in a 45 mm block two screws sit 5d (30 mm) apart against its 7d. Open for release: the blocks' axial set-out is outside Table 8.6.", "",
               "| Joint | Member | d (mm) | Force | Distance | Actual (mm) | Required (mm) | Result |",
               "|---|---|---:|---|---|---:|---:|---|"]
     for r in geo["setout"]:
@@ -1641,6 +1644,7 @@ def make_manifest(pack, geo, res, bsum):
         "safety_constraints": [
             "not a shelter, store for people or climbing frame",
             "roof straps and anchors on whenever the roof is on; clear deep snow (operating-guide.md)",
+            "TT95 for P01 and P03 only with a certificate stating C18 or better and use class 3 treatment",
             "load and unload from the top course down; never pull boards from low in the stack",
             "AI-generated calculations; no AI certification of safety",
         ],

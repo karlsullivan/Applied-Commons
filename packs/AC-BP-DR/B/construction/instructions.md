@@ -11,6 +11,7 @@ Time: an estimate, not a measured figure, is one day for one competent person to
 - Site: the ground here is black loamy topsoil over clay. The piers stand on gravel pads on the clay, never on topsoil, and must not sit in water. The design assumes firm clay that carries about 100 kPa; if a pier hole shows soft clay, peat or fill, stop and get the bearing checked.
 - Site: high, well-drained ground, open to the wind, away from buildings and standing water (FPL-GTR-117). Long side of the stack facing the prevailing summer wind (in Estonia usually from the south-west to west; check at the site). Leave at least 600 mm between racks and 1 m for access.
 - All dimensions are in millimetres.
+- Timber gate: before cutting any TT95 (P01 foundation beams, P03 roof bearers), read the certificate or delivery note. It must state strength class C18 or better (EN 338, CE marked to EN 14081-1) and treatment for use class 3 or better (EN 335; NTR AB in the Nordic system). Without both, do not cut it for P01 or P03: they bend over the piers and under roof uplift.
 
 ## Parts
 

@@ -22,6 +22,11 @@
 - EN 1995-1-1:2004+A2:2014, Eurocode 5: service class 3, kmod, kdef, screw withdrawal, corrosion protection (Table 4.1).
 - EN 335:2013, use classes. EN 12195-2, web lashings (strap LC).
 
+## Roof sheet
+
+- Blachotrapez, *T-20 PLUS trapezoidal metal sheet, product data sheet*, load tables (roof side, S250GD; to PN-EN 1993-1-3, material factor 1.0), retrieved 2026-12-28 from a reseller's copy: https://lemezker.hu/products/t20-trapezlemez/t20_muszaki_adatlap.pdf . 0.50 mm, span 0.75 m: single span 7.67 kN/m2 (ULS) and 4.15 kN/m2 (SLS, L/300); two spans 5.67 kN/m2 (ULS). Another maker's profile than the priced Ruukki sheet.
+- Rautaruukki, *Installation instructions, profiled sheets* (2009), https://www.specifiedby.com/ruukki-uk/profile-sheet-t20-premium-for-roofs/ruukki-uk_Profile-sheet-T20-Premium-for-roofs_Operations_Installation-instructions.pdf : lists T20-30W-1090 (0.45 to 0.8 mm), batten sizes by batten spacing, and a 40 to 45 mm sheet overhang beyond the eave board; no load or span table. The Ruukki T20 product page (https://www.ruukki.com/roofing/products/roofing-sheets/roofing-sheets-detail/profiled-sheet-t20-29w-1095) gives no load table either.
+
 ## References consulted, all rights reserved (nothing copied)
 
 - University of Missouri Extension, G5550, "Air-Drying Lumber": https://extension.missouri.edu/g5550 (roof overhang, air gap under the roof, weights on the roof).
