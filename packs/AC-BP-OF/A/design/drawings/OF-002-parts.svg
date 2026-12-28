@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>OF-002 Parts</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01A.length&quot;: &quot;534&quot;, &quot;P01A.width&quot;: &quot;1000&quot;, &quot;P01B.length&quot;: &quot;268&quot;, &quot;P01B.width&quot;: &quot;1000&quot;, &quot;P01C.length&quot;: &quot;684&quot;, &quot;P01C.width&quot;: &quot;1000&quot;, &quot;P02.length&quot;: &quot;1450&quot;, &quot;P02.mid_notch_from_front&quot;: &quot;362.5&quot;, &quot;P02.mid_notch_y&quot;: &quot;90&quot;, &quot;P02.notch_x&quot;: &quot;140&quot;, &quot;P02.notch_y&quot;: &quot;135&quot;, &quot;P02.width&quot;: &quot;950&quot;, &quot;P03.length&quot;: &quot;860&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.length&quot;: &quot;1360&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.length&quot;: &quot;950&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.angle&quot;: &quot;73.9&quot;, &quot;P06.length&quot;: &quot;1509&quot;, &quot;P06.width&quot;: &quot;95&quot;, &quot;P07.angle&quot;: &quot;66.5&quot;, &quot;P07.length&quot;: &quot;1036&quot;, &quot;P07.width&quot;: &quot;95&quot;, &quot;top.gap_centre_1&quot;: &quot;550&quot;, &quot;top.gap_centre_2&quot;: &quot;850&quot;, &quot;top.width&quot;: &quot;1000&quot;}, &quot;pack&quot;: &quot;AC-BP-OF&quot;, &quot;parameters_sha256_12&quot;: &quot;ef3033a5447a&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;OF-002&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.brace{fill:#f4d9b8;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">OF-002  Parts</text>
+<text x="233.00" y="262.00" font-size="2.8" text-anchor="start" class="t">AC-BP-OF revision A: Table-saw outfeed and assembly bench</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10 (timber), 1:12.5 (panels) on A3. Do not scale from a screen. Sheet 2 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters ef3033a5447a. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="37.00" font-size="3.0" text-anchor="start" class="t b">P03 Leg lamina: qty 12, C24 45 x 95, length 860</text>
+<rect x="30.00" y="40.00" width="86.00" height="9.50" class="timber"/>
+<line x1="30.00" y1="49.50" x2="30.00" y2="57.00" class="thin"/>
+<line x1="116.00" y1="49.50" x2="116.00" y2="57.00" class="thin"/>
+<line x1="30.00" y1="55.50" x2="116.00" y2="55.50" class="dim"/>
+<line x1="29.00" y1="56.50" x2="31.00" y2="54.50" class="dim"/>
+<line x1="115.00" y1="56.50" x2="117.00" y2="54.50" class="dim"/>
+<text x="73.00" y="54.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P03.length" data-value="860">860</text>
+<line x1="116.00" y1="40.00" x2="122.50" y2="40.00" class="thin"/>
+<line x1="116.00" y1="49.50" x2="122.50" y2="49.50" class="thin"/>
+<line x1="121.00" y1="40.00" x2="121.00" y2="49.50" class="dim"/>
+<line x1="120.00" y1="41.00" x2="122.00" y2="39.00" class="dim"/>
+<line x1="120.00" y1="50.50" x2="122.00" y2="48.50" class="dim"/>
+<text x="120.00" y="44.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 120.00 44.75)" data-dim="P03.width" data-value="95">95</text>
+<text x="30.00" y="60.50" font-size="2.3" text-anchor="start" class="t">No holes before laminating (OF-003 E). Twelve laminae make six legs: four corner legs, two middle legs.</text>
+<text x="30.00" y="67.00" font-size="3.0" text-anchor="start" class="t b">P04 Long rail: qty 5, C24 45 x 95, length 1360</text>
+<rect x="30.00" y="70.00" width="136.00" height="9.50" class="timber"/>
+<circle cx="36.00" cy="73.50" r="0.50" class="hole"/>
+<circle cx="36.00" cy="76.00" r="0.50" class="hole"/>
+<circle cx="160.00" cy="73.50" r="0.50" class="hole"/>
+<circle cx="160.00" cy="76.00" r="0.50" class="hole"/>
+<line x1="30.00" y1="79.50" x2="30.00" y2="87.00" class="thin"/>
+<line x1="166.00" y1="79.50" x2="166.00" y2="87.00" class="thin"/>
+<line x1="30.00" y1="85.50" x2="166.00" y2="85.50" class="dim"/>
+<line x1="29.00" y1="86.50" x2="31.00" y2="84.50" class="dim"/>
+<line x1="165.00" y1="86.50" x2="167.00" y2="84.50" class="dim"/>
+<text x="98.00" y="84.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.length" data-value="1360">1360</text>
+<line x1="166.00" y1="70.00" x2="172.50" y2="70.00" class="thin"/>
+<line x1="166.00" y1="79.50" x2="172.50" y2="79.50" class="thin"/>
+<line x1="171.00" y1="70.00" x2="171.00" y2="79.50" class="dim"/>
+<line x1="170.00" y1="71.00" x2="172.00" y2="69.00" class="dim"/>
+<line x1="170.00" y1="80.50" x2="172.00" y2="78.50" class="dim"/>
+<text x="170.00" y="74.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 170.00 74.75)" data-dim="P04.width" data-value="95">95</text>
+<text x="30.00" y="90.50" font-size="2.3" text-anchor="start" class="t">Outer face: 2 holes at each end, 60 mm from the end, 35 and 60 mm below the top edge. The middle rail: the same, from its back face.</text>
+<text x="30.00" y="97.00" font-size="3.0" text-anchor="start" class="t b">P05 Short rail: qty 4, C24 45 x 95, length 950</text>
+<rect x="30.00" y="100.00" width="95.00" height="9.50" class="timber"/>
+<circle cx="38.00" cy="103.50" r="0.50" class="hole"/>
+<circle cx="38.00" cy="106.00" r="0.50" class="hole"/>
+<circle cx="69.75" cy="103.50" r="0.50" class="hole"/>
+<circle cx="69.75" cy="106.00" r="0.50" class="hole"/>
+<circle cx="117.00" cy="103.50" r="0.50" class="hole"/>
+<circle cx="117.00" cy="106.00" r="0.50" class="hole"/>
+<line x1="30.00" y1="109.50" x2="30.00" y2="117.00" class="thin"/>
+<line x1="125.00" y1="109.50" x2="125.00" y2="117.00" class="thin"/>
+<line x1="30.00" y1="115.50" x2="125.00" y2="115.50" class="dim"/>
+<line x1="29.00" y1="116.50" x2="31.00" y2="114.50" class="dim"/>
+<line x1="124.00" y1="116.50" x2="126.00" y2="114.50" class="dim"/>
+<text x="77.50" y="114.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P05.length" data-value="950">950</text>
+<line x1="125.00" y1="100.00" x2="131.50" y2="100.00" class="thin"/>
+<line x1="125.00" y1="109.50" x2="131.50" y2="109.50" class="thin"/>
+<line x1="130.00" y1="100.00" x2="130.00" y2="109.50" class="dim"/>
+<line x1="129.00" y1="101.00" x2="131.00" y2="99.00" class="dim"/>
+<line x1="129.00" y1="110.50" x2="131.00" y2="108.50" class="dim"/>
+<text x="129.00" y="104.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 129.00 104.75)" data-dim="P05.width" data-value="95">95</text>
+<text x="30.00" y="120.50" font-size="2.3" text-anchor="start" class="t">Outer face: 2 holes at each end, 80 mm from the end, and 2 at 397.5 mm from the front end (middle leg); 35 and 60 mm below the top edge.</text>
+<text x="225.00" y="37.00" font-size="2.8" text-anchor="start" class="t b">P06 Back brace: qty 1, C24 45 x 95; ends parallel, 73.9 deg to the long edges</text>
+<polygon points="225.00,49.50 375.91,49.50 378.65,40.00 227.74,40.00" class="brace"/>
+<circle cx="236.00" cy="43.25" r="0.50" class="hole"/>
+<circle cx="236.00" cy="46.25" r="0.50" class="hole"/>
+<circle cx="367.65" cy="43.25" r="0.50" class="hole"/>
+<circle cx="367.65" cy="46.25" r="0.50" class="hole"/>
+<line x1="225.00" y1="49.50" x2="225.00" y2="56.00" class="thin"/>
+<line x1="375.91" y1="49.50" x2="375.91" y2="56.00" class="thin"/>
+<line x1="225.00" y1="54.50" x2="375.91" y2="54.50" class="dim"/>
+<line x1="224.00" y1="55.50" x2="226.00" y2="53.50" class="dim"/>
+<line x1="374.91" y1="55.50" x2="376.91" y2="53.50" class="dim"/>
+<text x="300.45" y="53.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P06.length" data-value="1509">1509</text>
+<text x="225.00" y="59.50" font-size="2.3" text-anchor="start" class="t">Length on each long edge. Stock 1538 mm. 2 holes at each end, 15 mm either side of the</text>
+<text x="225.00" y="63.50" font-size="2.3" text-anchor="start" class="t">centreline, 96 mm along it from the end cut. Seen from outside the bench, it rises to the left.</text>
+<text x="225.00" y="71.00" font-size="2.8" text-anchor="start" class="t b">P07 End brace: qty 2, C24 45 x 95; ends parallel, 66.5 deg to the long edges</text>
+<polygon points="225.00,83.50 328.60,83.50 332.74,74.00 229.13,74.00" class="brace"/>
+<circle cx="236.88" cy="77.25" r="0.50" class="hole"/>
+<circle cx="236.88" cy="80.25" r="0.50" class="hole"/>
+<circle cx="320.86" cy="77.25" r="0.50" class="hole"/>
+<circle cx="320.86" cy="80.25" r="0.50" class="hole"/>
+<line x1="225.00" y1="83.50" x2="225.00" y2="90.00" class="thin"/>
+<line x1="328.60" y1="83.50" x2="328.60" y2="90.00" class="thin"/>
+<line x1="225.00" y1="88.50" x2="328.60" y2="88.50" class="dim"/>
+<line x1="224.00" y1="89.50" x2="226.00" y2="87.50" class="dim"/>
+<line x1="327.60" y1="89.50" x2="329.60" y2="87.50" class="dim"/>
+<text x="276.80" y="87.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P07.length" data-value="1036">1036</text>
+<text x="225.00" y="93.50" font-size="2.3" text-anchor="start" class="t">Length on each long edge. Stock 1079 mm. 2 holes at each end, 15 mm either side of the</text>
+<text x="225.00" y="97.50" font-size="2.3" text-anchor="start" class="t">centreline, 98 mm along it from the end cut. Seen from outside the bench, it rises to the left.</text>
+<text x="30.00" y="126.00" font-size="3.0" text-anchor="start" class="t b">P01A-P01C Top panels: birch plywood 18, 1000 long (across the feed); saw side at the top.</text>
+<rect x="30.00" y="140.00" width="42.72" height="80.00" class="ply"/>
+<text x="51.36" y="164.00" font-size="2.6" text-anchor="middle" class="t">P01A</text>
+<line x1="30.00" y1="220.00" x2="30.00" y2="227.50" class="thin"/>
+<line x1="72.72" y1="220.00" x2="72.72" y2="227.50" class="thin"/>
+<line x1="30.00" y1="226.00" x2="72.72" y2="226.00" class="dim"/>
+<line x1="29.00" y1="227.00" x2="31.00" y2="225.00" class="dim"/>
+<line x1="71.72" y1="227.00" x2="73.72" y2="225.00" class="dim"/>
+<text x="51.36" y="225.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01A.length" data-value="534">534</text>
+<rect x="75.28" y="140.00" width="21.44" height="80.00" class="ply"/>
+<text x="86.00" y="164.00" font-size="2.6" text-anchor="middle" class="t">P01B</text>
+<line x1="75.28" y1="220.00" x2="75.28" y2="227.50" class="thin"/>
+<line x1="96.72" y1="220.00" x2="96.72" y2="227.50" class="thin"/>
+<line x1="75.28" y1="226.00" x2="96.72" y2="226.00" class="dim"/>
+<line x1="74.28" y1="227.00" x2="76.28" y2="225.00" class="dim"/>
+<line x1="95.72" y1="227.00" x2="97.72" y2="225.00" class="dim"/>
+<text x="86.00" y="225.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01B.length" data-value="268">268</text>
+<rect x="99.28" y="140.00" width="54.72" height="80.00" class="ply"/>
+<text x="126.64" y="164.00" font-size="2.6" text-anchor="middle" class="t">P01C</text>
+<line x1="99.28" y1="220.00" x2="99.28" y2="227.50" class="thin"/>
+<line x1="154.00" y1="220.00" x2="154.00" y2="227.50" class="thin"/>
+<line x1="99.28" y1="226.00" x2="154.00" y2="226.00" class="dim"/>
+<line x1="98.28" y1="227.00" x2="100.28" y2="225.00" class="dim"/>
+<line x1="153.00" y1="227.00" x2="155.00" y2="225.00" class="dim"/>
+<text x="126.64" y="225.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01C.length" data-value="684">684</text>
+<circle cx="40.00" cy="216.20" r="0.50" class="hole"/>
+<circle cx="50.11" cy="216.20" r="0.50" class="hole"/>
+<circle cx="60.21" cy="216.20" r="0.50" class="hole"/>
+<circle cx="70.32" cy="216.20" r="0.50" class="hole"/>
+<circle cx="40.00" cy="180.00" r="0.50" class="hole"/>
+<circle cx="50.11" cy="180.00" r="0.50" class="hole"/>
+<circle cx="60.21" cy="180.00" r="0.50" class="hole"/>
+<circle cx="70.32" cy="180.00" r="0.50" class="hole"/>
+<circle cx="40.00" cy="143.80" r="0.50" class="hole"/>
+<circle cx="50.11" cy="143.80" r="0.50" class="hole"/>
+<circle cx="60.21" cy="143.80" r="0.50" class="hole"/>
+<circle cx="70.32" cy="143.80" r="0.50" class="hole"/>
+<circle cx="35.80" cy="215.60" r="0.50" class="hole"/>
+<circle cx="35.80" cy="205.43" r="0.50" class="hole"/>
+<circle cx="35.80" cy="195.26" r="0.50" class="hole"/>
+<circle cx="35.80" cy="185.00" r="0.50" class="hole"/>
+<circle cx="35.80" cy="174.91" r="0.50" class="hole"/>
+<circle cx="35.80" cy="164.74" r="0.50" class="hole"/>
+<circle cx="35.80" cy="154.57" r="0.50" class="hole"/>
+<circle cx="35.80" cy="144.40" r="0.50" class="hole"/>
+<circle cx="77.68" cy="216.20" r="0.50" class="hole"/>
+<circle cx="86.00" cy="216.20" r="0.50" class="hole"/>
+<circle cx="94.32" cy="216.20" r="0.50" class="hole"/>
+<circle cx="77.68" cy="180.00" r="0.50" class="hole"/>
+<circle cx="86.00" cy="180.00" r="0.50" class="hole"/>
+<circle cx="94.32" cy="180.00" r="0.50" class="hole"/>
+<circle cx="77.68" cy="143.80" r="0.50" class="hole"/>
+<circle cx="86.00" cy="143.80" r="0.50" class="hole"/>
+<circle cx="94.32" cy="143.80" r="0.50" class="hole"/>
+<circle cx="101.68" cy="216.20" r="0.50" class="hole"/>
+<circle cx="112.26" cy="216.20" r="0.50" class="hole"/>
+<circle cx="122.84" cy="216.20" r="0.50" class="hole"/>
+<circle cx="133.42" cy="216.20" r="0.50" class="hole"/>
+<circle cx="144.00" cy="216.20" r="0.50" class="hole"/>
+<circle cx="101.68" cy="180.00" r="0.50" class="hole"/>
+<circle cx="112.26" cy="180.00" r="0.50" class="hole"/>
+<circle cx="122.84" cy="180.00" r="0.50" class="hole"/>
+<circle cx="133.42" cy="180.00" r="0.50" class="hole"/>
+<circle cx="144.00" cy="180.00" r="0.50" class="hole"/>
+<circle cx="101.68" cy="143.80" r="0.50" class="hole"/>
+<circle cx="112.26" cy="143.80" r="0.50" class="hole"/>
+<circle cx="122.84" cy="143.80" r="0.50" class="hole"/>
+<circle cx="133.42" cy="143.80" r="0.50" class="hole"/>
+<circle cx="144.00" cy="143.80" r="0.50" class="hole"/>
+<circle cx="148.20" cy="215.60" r="0.50" class="hole"/>
+<circle cx="148.20" cy="205.43" r="0.50" class="hole"/>
+<circle cx="148.20" cy="195.26" r="0.50" class="hole"/>
+<circle cx="148.20" cy="185.00" r="0.50" class="hole"/>
+<circle cx="148.20" cy="174.91" r="0.50" class="hole"/>
+<circle cx="148.20" cy="164.74" r="0.50" class="hole"/>
+<circle cx="148.20" cy="154.57" r="0.50" class="hole"/>
+<circle cx="148.20" cy="144.40" r="0.50" class="hole"/>
+<line x1="154.00" y1="140.00" x2="160.50" y2="140.00" class="thin"/>
+<line x1="154.00" y1="220.00" x2="160.50" y2="220.00" class="thin"/>
+<line x1="159.00" y1="140.00" x2="159.00" y2="220.00" class="dim"/>
+<line x1="158.00" y1="141.00" x2="160.00" y2="139.00" class="dim"/>
+<line x1="158.00" y1="221.00" x2="160.00" y2="219.00" class="dim"/>
+<text x="158.00" y="180.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 158.00 180.00)" data-dim="top.width" data-value="1000">1000</text>
+<line x1="30.00" y1="140.00" x2="30.00" y2="133.50" class="thin"/>
+<line x1="74.00" y1="140.00" x2="74.00" y2="133.50" class="thin"/>
+<line x1="30.00" y1="135.00" x2="74.00" y2="135.00" class="dim"/>
+<line x1="29.00" y1="136.00" x2="31.00" y2="134.00" class="dim"/>
+<line x1="73.00" y1="136.00" x2="75.00" y2="134.00" class="dim"/>
+<text x="52.00" y="134.00" font-size="2.5" text-anchor="middle" class="t" data-dim="top.gap_centre_1" data-value="550">550</text>
+<line x1="30.00" y1="140.00" x2="30.00" y2="128.50" class="thin"/>
+<line x1="98.00" y1="140.00" x2="98.00" y2="128.50" class="thin"/>
+<line x1="30.00" y1="130.00" x2="98.00" y2="130.00" class="dim"/>
+<line x1="29.00" y1="131.00" x2="31.00" y2="129.00" class="dim"/>
+<line x1="97.00" y1="131.00" x2="99.00" y2="129.00" class="dim"/>
+<text x="64.00" y="129.00" font-size="2.5" text-anchor="middle" class="t" data-dim="top.gap_centre_2" data-value="850">850</text>
+<text x="30.00" y="233.00" font-size="2.3" text-anchor="start" class="t">52 holes, 5 mm screws countersunk, on the rail centrelines (front, middle, back; the end</text>
+<text x="30.00" y="237.00" font-size="2.3" text-anchor="start" class="t">panels also on the short rails), 30 mm in from every panel edge. Chamfer the gap edges and the saw-side edge 2 mm.</text>
+<text x="176.00" y="126.00" font-size="3.0" text-anchor="start" class="t b">P02 Shelf: qty 1, birch plywood 18</text>
+<polygon points="187.20,216.00 280.80,216.00 280.80,205.20 292.00,205.20 292.00,187.00 280.80,187.00 280.80,179.80 292.00,179.80 292.00,150.80 280.80,150.80 280.80,140.00 187.20,140.00 187.20,150.80 176.00,150.80 176.00,179.80 187.20,179.80 187.20,187.00 176.00,187.00 176.00,205.20 187.20,205.20" class="ply"/>
+<circle cx="189.60" cy="214.20" r="0.50" class="hole"/>
+<circle cx="200.70" cy="214.20" r="0.50" class="hole"/>
+<circle cx="211.80" cy="214.20" r="0.50" class="hole"/>
+<circle cx="222.90" cy="214.20" r="0.50" class="hole"/>
+<circle cx="234.00" cy="214.20" r="0.50" class="hole"/>
+<circle cx="245.10" cy="214.20" r="0.50" class="hole"/>
+<circle cx="256.20" cy="214.20" r="0.50" class="hole"/>
+<circle cx="267.30" cy="214.20" r="0.50" class="hole"/>
+<circle cx="278.40" cy="214.20" r="0.50" class="hole"/>
+<circle cx="189.60" cy="141.80" r="0.50" class="hole"/>
+<circle cx="200.70" cy="141.80" r="0.50" class="hole"/>
+<circle cx="211.80" cy="141.80" r="0.50" class="hole"/>
+<circle cx="222.90" cy="141.80" r="0.50" class="hole"/>
+<circle cx="234.00" cy="141.80" r="0.50" class="hole"/>
+<circle cx="245.10" cy="141.80" r="0.50" class="hole"/>
+<circle cx="256.20" cy="141.80" r="0.50" class="hole"/>
+<circle cx="267.30" cy="141.80" r="0.50" class="hole"/>
+<circle cx="278.40" cy="141.80" r="0.50" class="hole"/>
+<circle cx="177.80" cy="202.80" r="0.50" class="hole"/>
+<circle cx="177.80" cy="196.10" r="0.50" class="hole"/>
+<circle cx="177.80" cy="189.40" r="0.50" class="hole"/>
+<circle cx="177.80" cy="177.40" r="0.50" class="hole"/>
+<circle cx="177.80" cy="169.33" r="0.50" class="hole"/>
+<circle cx="177.80" cy="161.27" r="0.50" class="hole"/>
+<circle cx="177.80" cy="153.20" r="0.50" class="hole"/>
+<circle cx="290.20" cy="202.80" r="0.50" class="hole"/>
+<circle cx="290.20" cy="196.10" r="0.50" class="hole"/>
+<circle cx="290.20" cy="189.40" r="0.50" class="hole"/>
+<circle cx="290.20" cy="177.40" r="0.50" class="hole"/>
+<circle cx="290.20" cy="169.33" r="0.50" class="hole"/>
+<circle cx="290.20" cy="161.27" r="0.50" class="hole"/>
+<circle cx="290.20" cy="153.20" r="0.50" class="hole"/>
+<line x1="176.00" y1="216.00" x2="176.00" y2="223.50" class="thin"/>
+<line x1="292.00" y1="216.00" x2="292.00" y2="223.50" class="thin"/>
+<line x1="176.00" y1="222.00" x2="292.00" y2="222.00" class="dim"/>
+<line x1="175.00" y1="223.00" x2="177.00" y2="221.00" class="dim"/>
+<line x1="291.00" y1="223.00" x2="293.00" y2="221.00" class="dim"/>
+<text x="234.00" y="221.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.length" data-value="1450">1450</text>
+<line x1="292.00" y1="140.00" x2="298.50" y2="140.00" class="thin"/>
+<line x1="292.00" y1="216.00" x2="298.50" y2="216.00" class="thin"/>
+<line x1="297.00" y1="140.00" x2="297.00" y2="216.00" class="dim"/>
+<line x1="296.00" y1="141.00" x2="298.00" y2="139.00" class="dim"/>
+<line x1="296.00" y1="217.00" x2="298.00" y2="215.00" class="dim"/>
+<text x="296.00" y="178.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 296.00 178.00)" data-dim="P02.width" data-value="950">950</text>
+<line x1="176.00" y1="216.00" x2="176.00" y2="231.50" class="thin"/>
+<line x1="187.20" y1="216.00" x2="187.20" y2="231.50" class="thin"/>
+<line x1="176.00" y1="230.00" x2="187.20" y2="230.00" class="dim"/>
+<line x1="175.00" y1="231.00" x2="177.00" y2="229.00" class="dim"/>
+<line x1="186.20" y1="231.00" x2="188.20" y2="229.00" class="dim"/>
+<text x="181.60" y="229.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.notch_x" data-value="140">140</text>
+<line x1="176.00" y1="205.20" x2="170.50" y2="205.20" class="thin"/>
+<line x1="176.00" y1="216.00" x2="170.50" y2="216.00" class="thin"/>
+<line x1="172.00" y1="205.20" x2="172.00" y2="216.00" class="dim"/>
+<line x1="171.00" y1="206.20" x2="173.00" y2="204.20" class="dim"/>
+<line x1="171.00" y1="217.00" x2="173.00" y2="215.00" class="dim"/>
+<text x="171.00" y="210.60" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 171.00 210.60)" data-dim="P02.notch_y" data-value="135">135</text>
+<line x1="176.00" y1="187.00" x2="164.50" y2="187.00" class="thin"/>
+<line x1="176.00" y1="216.00" x2="164.50" y2="216.00" class="thin"/>
+<line x1="166.00" y1="187.00" x2="166.00" y2="216.00" class="dim"/>
+<line x1="165.00" y1="188.00" x2="167.00" y2="186.00" class="dim"/>
+<line x1="165.00" y1="217.00" x2="167.00" y2="215.00" class="dim"/>
+<text x="165.00" y="201.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 165.00 201.50)" data-dim="P02.mid_notch_from_front" data-value="362.5">362.5</text>
+<line x1="176.00" y1="179.80" x2="170.50" y2="179.80" class="thin"/>
+<line x1="176.00" y1="187.00" x2="170.50" y2="187.00" class="thin"/>
+<line x1="172.00" y1="179.80" x2="172.00" y2="187.00" class="dim"/>
+<line x1="171.00" y1="180.80" x2="173.00" y2="178.80" class="dim"/>
+<line x1="171.00" y1="188.00" x2="173.00" y2="186.00" class="dim"/>
+<text x="171.00" y="183.40" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 171.00 183.40)" data-dim="P02.mid_notch_y" data-value="90">90</text>
+<text x="234.00" y="178.00" font-size="2.6" text-anchor="middle" class="t">32 holes</text>
+<text x="176.00" y="238.00" font-size="2.3" text-anchor="start" class="t">Corner notches and, at each end, a notch for the middle leg (front edge at the bottom).</text>
+<text x="30.00" y="270.00" font-size="2.6" text-anchor="start" class="t">Hole coordinates for marking or CNC: design/cad/panels.dxf. Face grain of the panels across the bench (along the feed).</text>
+</svg>

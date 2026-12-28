@@ -1,0 +1,600 @@
+{
+  "calculations": {
+    "governing_utilisation": 0.916,
+    "library": {
+      "name": "accalc",
+      "path": "engineering/calculations/accalc",
+      "version": "1"
+    },
+    "stability_basis": "EN 527-2:2016 4.3, test method EN 1730:2012 7.2",
+    "stability_pass": true,
+    "strength_and_stiffness_pass": true
+  },
+  "cost": {
+    "complete": false,
+    "currency": "EUR",
+    "known_total_eur": 245.4,
+    "price_date": "2026-12-10",
+    "region": "Estonia, retail",
+    "unknown_items": [
+      "S5x90",
+      "GLUE-D3",
+      "FOOT-M10",
+      "TNUT-M10"
+    ]
+  },
+  "deliverables": {
+    "assembly_views": [
+      "construction/figures/step-1.svg",
+      "construction/figures/step-2.svg",
+      "construction/figures/step-3.svg",
+      "construction/figures/step-4.svg",
+      "construction/figures/step-5.svg",
+      "construction/figures/step-6.svg",
+      "construction/figures/step-7.svg",
+      "construction/figures/step-8.svg"
+    ],
+    "bom": "materials/bom.csv",
+    "cad": [
+      "design/cad/outfeed.scad",
+      "design/cad/outfeed.stl",
+      "design/cad/panels.dxf"
+    ],
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md",
+      "engineering/calculations/accalc"
+    ],
+    "changelog": "CHANGELOG.md",
+    "commissioning": [
+      "commissioning/acceptance-tests.md",
+      "commissioning/test-record.csv"
+    ],
+    "competencies": "construction/instructions.md",
+    "costs": [
+      "materials/bom.csv",
+      "materials/prices.csv"
+    ],
+    "cut_list": "materials/cut-list.csv",
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/OF-001-general-arrangement.svg",
+      "design/drawings/OF-002-parts.svg",
+      "design/drawings/OF-003-joints.svg",
+      "design/drawings/OF-004-cutting-plans.svg"
+    ],
+    "economics": "economics/productive-economics.md",
+    "instructions": "construction/instructions.md",
+    "licence": "LICENSE.md",
+    "maintenance": "operation/maintenance.md",
+    "nameplate": "design/drawings/nameplate.svg",
+    "offline": "pack.html",
+    "okh": "okh.yml",
+    "operation": "operation/operating-guide.md",
+    "printable_pdf": {
+      "missing": "no printable PDF yet: it is printed from pack.html at release"
+    },
+    "procurement": "materials/procurement.md",
+    "quality_control": "construction/instructions.md",
+    "review": "engineering/review.md",
+    "risk_assessment": "engineering/risk-assessment.md",
+    "schematics": {
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
+    },
+    "stock_plan": "materials/stock-plan.csv",
+    "tooling": "materials/tools.csv",
+    "validation": [
+      "commissioning/test-record.csv",
+      "evidence/README.md"
+    ]
+  },
+  "dependencies": [
+    "a table saw whose table height, mitre-slot positions and spindle-to-rear-edge distance are measured and set in design/parameters.json",
+    "D3 PVA glue (any brand meeting EN 204 D3)",
+    "structural screws 5 x 90 with an ETA (Rotho Blaas HBS or equal)",
+    "M10 levelling feet rated at least 300 kg static each"
+  ],
+  "files": [
+    {
+      "bytes": 766,
+      "licence": "CC-BY-SA-4.0",
+      "path": "ATTRIBUTION.md",
+      "role": "source",
+      "sha256": "edf9b75c654167da42ecf6c248e5d781af4a7dd4e461d0c43442677c6ed9b4cc"
+    },
+    {
+      "bytes": 1356,
+      "licence": "CC-BY-SA-4.0",
+      "path": "CHANGELOG.md",
+      "role": "source",
+      "sha256": "58bf3d7bea02180ff86b77231dd09e43005418cf9a1f5e910e4f92054f3d117f"
+    },
+    {
+      "bytes": 652,
+      "licence": "CC-BY-SA-4.0",
+      "path": "LICENSE.md",
+      "role": "source",
+      "sha256": "ca4e6074240f0a792194e8a56f6c233acc69da0354c3ebd6e3830322f997b263"
+    },
+    {
+      "bytes": 4370,
+      "licence": "CC-BY-SA-4.0",
+      "path": "README.md",
+      "role": "derived",
+      "sha256": "ecb641afa615247861ac46c13f77b8ed0b9933d90162a339bd89d37cc6e22d8b"
+    },
+    {
+      "bytes": 3983,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/acceptance-tests.md",
+      "role": "derived",
+      "sha256": "77235b403467645a1c1b837531c038dd2dd6fd9c81988bcc4960a10d1362bc85"
+    },
+    {
+      "bytes": 369,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/test-record.csv",
+      "role": "derived",
+      "sha256": "3e9de28f4b50a1707c18e075942dfedacf93d9fca833bdcc8d47ec58145c972b"
+    },
+    {
+      "bytes": 6948,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-1.svg",
+      "role": "derived",
+      "sha256": "a35e564f04b3fd16e1675c7cbce011687b961d1444090cd29444187c23ecaeab"
+    },
+    {
+      "bytes": 3859,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-2.svg",
+      "role": "derived",
+      "sha256": "8e2a335856cd75f4bdb446003d7670e253ee90f45dffb356dc6baf254d057291"
+    },
+    {
+      "bytes": 3752,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-3.svg",
+      "role": "derived",
+      "sha256": "4a4cbbeac0c34107b13471f596dd6802c2dce5853583ec6caf3f6b1e36560d5d"
+    },
+    {
+      "bytes": 7910,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-4.svg",
+      "role": "derived",
+      "sha256": "a0a1086dde033e0a9db2f10c01b1f7b531fb60be91f4b67e181b40f95a9a40a4"
+    },
+    {
+      "bytes": 11007,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-5.svg",
+      "role": "derived",
+      "sha256": "4c0fa3aa8a92a9eeafd95a2dced90960be6c0ab45a71bfa24232f6933c908388"
+    },
+    {
+      "bytes": 11243,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-6.svg",
+      "role": "derived",
+      "sha256": "6c8e0822414e3e3b3159d90169cc87e7763c886818d73fd70508e95fa8964e51"
+    },
+    {
+      "bytes": 12199,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-7.svg",
+      "role": "derived",
+      "sha256": "ac23b9df7063b671c8bdf08c66e5bd9b71d22c1693b6040d48a10b4bf0f95249"
+    },
+    {
+      "bytes": 13128,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-8.svg",
+      "role": "derived",
+      "sha256": "94b05ec09e1d87f846ff3b05c00d7a6faf39ccd178414c426592313b8e0e6ad4"
+    },
+    {
+      "bytes": 11615,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/instructions.md",
+      "role": "derived",
+      "sha256": "9ecbfaed9e6680b46d11de20ed367da5d379a02ff28366881219c7c7c5b3ae1a"
+    },
+    {
+      "bytes": 9649,
+      "licence": "CC-BY-SA-4.0",
+      "path": "design-basis.md",
+      "role": "derived",
+      "sha256": "bb86b2c0bba2e317563a4dee9aec1656f17469a00a0f728e70fa1d20a50f5b93"
+    },
+    {
+      "bytes": 3082,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/outfeed.scad",
+      "role": "derived",
+      "sha256": "c2f6abe7c34cf6b6a8c5cc50c2cec84e305b783b8523824ee5e91f1a1571ff59"
+    },
+    {
+      "bytes": 62173,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/outfeed.stl",
+      "role": "derived",
+      "sha256": "efc8a4227f9469665295548882008aadf011381f57029ce9fc84de5e71845d28"
+    },
+    {
+      "bytes": 7241,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/panels.dxf",
+      "role": "derived",
+      "sha256": "978ed43788d15da3c8a4883f3b47636c8a82babab16dd6ba76fa821050aff33f"
+    },
+    {
+      "bytes": 33033,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/OF-001-general-arrangement.svg",
+      "role": "derived",
+      "sha256": "0958c371c1c351a45771c0f7a9c8f68c24b7062b9114c5e5adadc25a41149a34"
+    },
+    {
+      "bytes": 22751,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/OF-002-parts.svg",
+      "role": "derived",
+      "sha256": "da379acd3f2c2724285d6e975d8537dbab0a8c9af52bd80059a1bc018a1200d2"
+    },
+    {
+      "bytes": 14624,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/OF-003-joints.svg",
+      "role": "derived",
+      "sha256": "c78caed97d8211bf364d0b5b346d18a23f23e6fbca57c1d345e6fd176c6dff86"
+    },
+    {
+      "bytes": 9070,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/OF-004-cutting-plans.svg",
+      "role": "derived",
+      "sha256": "ed5f542caf84b17a2dfe345149c642fd59c6e1890f27039a84b27158d1a0084d"
+    },
+    {
+      "bytes": 2315,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/nameplate.svg",
+      "role": "derived",
+      "sha256": "66bd6970b07cce0af41b60d104f02e02b87cda5867e66e48992c12266d38b5ba"
+    },
+    {
+      "bytes": 2065,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/parameters.json",
+      "role": "source",
+      "sha256": "ef3033a5447a64be5dc8616cac37ec69640cd7ec1ac50cf0be55e7cad860f723"
+    },
+    {
+      "bytes": 1180,
+      "licence": "CC-BY-SA-4.0",
+      "path": "economics/productive-economics.md",
+      "role": "source",
+      "sha256": "09b273823951863d72c44612b85765f28d74e422b19fbfe0d31b6e9f5dba0c28"
+    },
+    {
+      "bytes": 312,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/__init__.py",
+      "role": "vendored",
+      "sha256": "eb04e113bb1db227bccccb9f0d786b72e5c87300533074b75f7806a39ccb9cb9"
+    },
+    {
+      "bytes": 10108,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/fasteners.py",
+      "role": "vendored",
+      "sha256": "eac191d03abb0d272217e64ab389f693c041456776fdcd483ec7a68fd1fa4a3d"
+    },
+    {
+      "bytes": 1398,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/method.py",
+      "role": "vendored",
+      "sha256": "5594e1c9a56030de81ba6c2f3d8c8350b8a20215112eb3c38f56fbb9cbe2ce04"
+    },
+    {
+      "bytes": 904,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/report.py",
+      "role": "vendored",
+      "sha256": "9a8b135c588bc5db083fbc2d9c52c4a0f567778feba800265856f161eb459f06"
+    },
+    {
+      "bytes": 1307,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/statics.py",
+      "role": "vendored",
+      "sha256": "88410812b53bb671b5e85210c1cfd04c454cbce149d7dc4a15662df8c410ac4c"
+    },
+    {
+      "bytes": 6286,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/timber.py",
+      "role": "vendored",
+      "sha256": "fb11a8ba0c7917d5f0cca89f4d59191c9ebcc3f67a8c0dad115f61e3556c39c8"
+    },
+    {
+      "bytes": 4007,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/accalc/wind.py",
+      "role": "vendored",
+      "sha256": "7f3b079bb4277df711a143d2026363ad2a45d9e8196669436b50b09d67b0032f"
+    },
+    {
+      "bytes": 18463,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/calc.py",
+      "role": "source",
+      "sha256": "a8ce507910e23c89f944228fe8f56e742980566d7f08648dcc1e602b6588ca8b"
+    },
+    {
+      "bytes": 16775,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.json",
+      "role": "derived",
+      "sha256": "9276f563b754e2d6cbf2c3ac78ddf23b2a1a4c340b09b0bde2a59b7e6bc4eba2"
+    },
+    {
+      "bytes": 13079,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.md",
+      "role": "derived",
+      "sha256": "0a8881610c7eb99264d8f345dc0c674f5f155c00d3d08a9d0d305d0fb2031f8d"
+    },
+    {
+      "bytes": 1730,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/review.md",
+      "role": "source",
+      "sha256": "ff7b8c08daf29224ec3c69277826483e7616046b001c27709104949c94983de1"
+    },
+    {
+      "bytes": 4346,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/risk-assessment.md",
+      "role": "source",
+      "sha256": "16b6597c72b2820678279efc6745ff9f339296e453e8e5c1d5e48f4566681c5a"
+    },
+    {
+      "bytes": 420,
+      "licence": "CC-BY-SA-4.0",
+      "path": "evidence/README.md",
+      "role": "source",
+      "sha256": "286b4186ca8c181fd3a75469d9b7a0e2dbd7818406319088d331f0bc20abe7c3"
+    },
+    {
+      "bytes": 2603,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/bom.csv",
+      "role": "derived",
+      "sha256": "b20d0e7b7e0d08f16b557aee1b4cc803db668fc137cff0305f8af03287a0805c"
+    },
+    {
+      "bytes": 984,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/cut-list.csv",
+      "role": "derived",
+      "sha256": "5e43f55008752df264c9d38c52f76640890308cae61212b88ad4cd08d4cd045c"
+    },
+    {
+      "bytes": 2131,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/prices.csv",
+      "role": "source",
+      "sha256": "858e52f6c075c6ff4ddb556a720ebbb084ede1c2170155fb3c21f628b0f8e4e6"
+    },
+    {
+      "bytes": 3200,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/procurement.md",
+      "role": "source",
+      "sha256": "2be5cb9118efb8a3763f0d99319be448f2a9f66c9f38c0d117ac5c3c040537f4"
+    },
+    {
+      "bytes": 578,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/stock-plan.csv",
+      "role": "derived",
+      "sha256": "4f1faf2a9fff53e8818ce525dc1ba3fca8b55fa0831c8fb7dad7de9af20c6a38"
+    },
+    {
+      "bytes": 1248,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/tools.csv",
+      "role": "source",
+      "sha256": "1eda3172b27d649de630297460584a66c10414650480a58a07628921858c8002"
+    },
+    {
+      "bytes": 1244,
+      "licence": "CC-BY-SA-4.0",
+      "path": "okh.yml",
+      "role": "derived",
+      "sha256": "8adeba394024b4b269479f69a5442545e7e91a522231083b1ea56c31bbeb9df8"
+    },
+    {
+      "bytes": 2345,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/maintenance.md",
+      "role": "source",
+      "sha256": "ba010c1d93d7b1268c4c7ed148508f80e7137fca2010a0d32632edb6e5fe5846"
+    },
+    {
+      "bytes": 1980,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/operating-guide.md",
+      "role": "derived",
+      "sha256": "529bfe5eeec60989c1e7edf4f08aec887265c8290cf0b38525631cefeae98f8e"
+    },
+    {
+      "bytes": 237887,
+      "licence": "CC-BY-SA-4.0",
+      "path": "pack.html",
+      "role": "derived",
+      "sha256": "25f17340529dfc957a2f0d1705f6b2a5f9bad3f1aaa8621850dfd53f5cc86dd0"
+    },
+    {
+      "bytes": 1542,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/selection.md",
+      "role": "source",
+      "sha256": "7b1e0c52662eb5eae961da12522c2295e18382c69ec6da29c56584696e9bbaf1"
+    },
+    {
+      "bytes": 3120,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/sources.md",
+      "role": "source",
+      "sha256": "edc51e77e72744c40e974c246880004aecc70d5ef88b0042083e0234ff07b5ee"
+    },
+    {
+      "bytes": 107796,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/build.py",
+      "role": "source",
+      "sha256": "1cd9781c4094711d98e2800a230e838b2330ab18fda4b10dfa47b85aea3e28c9"
+    },
+    {
+      "bytes": 17598,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/check.py",
+      "role": "source",
+      "sha256": "704f510617c6177348845de81f1ffc97cd52519ed8216bcd482dd6bd0139bbc4"
+    },
+    {
+      "bytes": 4378,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/review_request.py",
+      "role": "source",
+      "sha256": "23676afeedd9b55157ec9c23b6903ced1d44cdfda4f3dcdc925c05b8e29181a8"
+    },
+    {
+      "bytes": 4284,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/README.md.in",
+      "role": "source",
+      "sha256": "0880ccaf128b566235186184b95a12dbb971e95b86304d92cb81e6bfc2099180"
+    },
+    {
+      "bytes": 4124,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/acceptance-tests.md.in",
+      "role": "source",
+      "sha256": "4b8acd9da48d5bc04e33a66142f663b8ac517b0273f0f986d88182a553718bf0"
+    },
+    {
+      "bytes": 9862,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/design-basis.md.in",
+      "role": "source",
+      "sha256": "9b31231c3f3d97f22b7b63140dd18da5d1f9f5d6533bf2c1385819781811f3be"
+    },
+    {
+      "bytes": 11173,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/instructions.md.in",
+      "role": "source",
+      "sha256": "a5d899ac88a3e11b00d2f9f37f78538eaae95c6cc40ff891b4a5034f28db222d"
+    },
+    {
+      "bytes": 2103,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/operating-guide.md.in",
+      "role": "source",
+      "sha256": "106ad85c4250c97937773e60d28ae3d0dc819aa90486f3934236dfdc276b22fd"
+    },
+    {
+      "bytes": 10501,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/test_pack.py",
+      "role": "source",
+      "sha256": "366f10fe84737ce51567d217dbbfc308b1688a2bc2b04132980ec1b7cb148e83"
+    }
+  ],
+  "graph": {
+    "capabilities": [
+      "ws-work-holding",
+      "ws-woodworking"
+    ],
+    "design": "ac-bp-of",
+    "implementation": "proposed: outfeed and assembly bench behind a table saw (woodshop, stage 5)",
+    "need": "local-make-and-repair",
+    "technology": "ws-timber-workbenches"
+  },
+  "id": "AC-BP-OF",
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "mass_kg": 77.7,
+  "parameters_sha256_12": "ef3033a5447a",
+  "revision": "A",
+  "safety_constraints": [
+    "the saw keeps its guard and riving knife; the bench only supports work leaving the saw",
+    "top 2 mm below the saw table at every point, never above it; recheck after moving either (operating-guide.md)",
+    "push or pull at the top within the limits in operating-guide.md and on the nameplate",
+    "not a step, ladder or seat",
+    "AI-generated calculations; no AI certification of safety"
+  ],
+  "schema": "ac-pack-manifest/0.2",
+  "selected_source": {
+    "basis": "AC original; take-off reach from HSE's circular saw bench guidance; frame, joints and stock of AC-BP-WB revision C",
+    "route": "invent",
+    "see": "sources/selection.md",
+    "upstream_revision": "AC-BP-WB revision C"
+  },
+  "standards": [
+    "ac-build-pack-docs",
+    "ac-transport-dimensions"
+  ],
+  "status": {
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no printable PDF yet: it is printed from pack.html at release",
+      "prices unknown for: S5x90, GLUE-D3, FOOT-M10, TNUT-M10"
+    ],
+    "build_ready": false,
+    "package_maturity": {
+      "claimed_by_author": 3,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    },
+    "release": "draft"
+  },
+  "title": "Table-saw outfeed and assembly bench",
+  "transport": {
+    "assembled": "1550 x 1000 x 898 mm, about 78 kg: a two-person lift (ac-transport-dimensions, over 25 kg)",
+    "packed": "flat as cut parts: 3600 x 300 x 200 mm bundle and the plywood, about 78 kg"
+  },
+  "variant": {
+    "blade_x": 700,
+    "foot_height": 20,
+    "gap_width": 32,
+    "height": 898,
+    "length": 1550,
+    "lower_rail_top": 250,
+    "overhang_end": 50,
+    "overhang_side": 25,
+    "runner_depth": 10,
+    "saw_gap": 10,
+    "saw_table_height": 900,
+    "slot_offsets": [
+      -150,
+      150
+    ],
+    "spindle_to_saw_rear": 300,
+    "timber_depth": 95,
+    "timber_thickness": 45,
+    "top_below_saw": 2,
+    "top_thickness": 18,
+    "width": 1000
+  }
+}

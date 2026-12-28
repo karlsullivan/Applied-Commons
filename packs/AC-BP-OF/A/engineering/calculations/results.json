@@ -1,0 +1,416 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Loads are variable actions with gamma_Q = 1.5; the distributed load is medium-term, the point load and horizontal forces short-term. RACK-LEG and RACK-JOINT add the full vertical and horizontal duties together, which errs high.",
+    "Service class 2 (sheltered, unheated building, not outdoors); plywood must then be EN 636-2 or EN 636-3.",
+    "Plywood is checked in its weaker (crosswise) direction, so face-grain orientation does not matter for the check.",
+    "The top is separate panels, each continuous over the front, middle and back rails. Each span is checked as a simply supported plate strip between rail centrelines: the moment over the middle rail of a two-span strip has the same value, q s^2/8, and the deflection is overestimated. The distributed load is spread over the panels' area only (the gaps carry none).",
+    "A point load beside a gap acts on an effective width of patch + span/4, at most the narrowest panel's width: the panel's free edge spreads it one way only (a simplified plate assumption, checked physically by test T4 at a gap edge).",
+    "The middle rail carries 1.25 q s per unit length of the two-span top; the long and middle rails are all checked for that share of the distributed load and, separately, the whole point load at midspan, simply supported between leg centrelines. Each short rail is checked for the whole point load at midspan between the corner legs, ignoring the middle leg.",
+    "One leg is checked for half the distributed load plus the whole point load, pinned at both ends over its full length; a middle leg carries less (half the middle rail's share).",
+    "Rail joints and braces use Rotho Blaas HBS 5 x 90 structural screws (ETA-11/0030 (Rotho Blaas HBS), issued 2022-01-18): lateral capacity by EN 1995-1-1 8.2.2 (Johansen, beta = 1, no rope effect) with d = 5.0 mm and the ETA's M_y,k = 5.4 Nm, predrilled, 45 mm through the rail or brace and 45 mm into the leg. Every joint is taken as a pin: no screw group resists a moment.",
+    "The two laminae of a leg, glued and screwed, act as one 95 x 90 mm section, also for screw edge distances across the glue line.",
+    "Racking: the panels are screwed to every upper rail they cross. Along the length, the back frame's brace takes the whole force; the front frame is open and unbraced. The gaps split the top, so it is no diaphragm across them: a push along the length on one panel reaches the back rail through that panel's own screws. The end panels also bear on the short rails, so a push at the front edge twists them into the end frames, which resist as a couple. A middle panel touches no short rail: its twist goes into the front and back rails as equal and opposite sideways forces, each rail bending flat between the end frames (RACK-SPLIT). Across the width the end frames take the force; with it at one end of the top, the nearer end frame takes F (Lf - t/2 + overhang) / (Lf - t).",
+    "Braces carry axial force only. The leg at a brace's foot carries the force to the floor in bending, bounded by the whole force at the foot times the height of the brace screws; a rail joint carries at most the whole force of its frame along the rail.",
+    "Top screws are generic 5 mm wood screws without an ETA: effective diameter 3.3 mm (two thirds of d, as AC-BP-WB revision A took for its 6 mm screws), f_u 500 N/mm2, plywood embedment taken as C24's.",
+    "Feet: bought to a static rating of at least the parameters' value per foot. FOOT-LOAD compares the unfactored load on one leg (half the distributed load, the whole point load and a quarter of the self-weight) with that rating. FOOT-BEND takes the whole design horizontal force of one frame through one foot's stud as a cantilever of the foot height: plastic modulus of the thread's core diameter, f_y from the parameters (240 N/mm2, property class 4.6, the lowest common), gamma_M0 1.0 (EN 1993-1-1 6.1). In use the bench slides on its feet before that force is reached unless it is loaded.",
+    "Stability: the bench stands on six levelling feet on a level floor and tips about the feet's centrelines (the feet swivel), which lie half a leg inside the legs' outer faces; self-weight and centre of mass from the parts at mean densities (C24 420 kg/m3, plywood 12.2 kg/m2).",
+    "Stability requirement: EN 527-2:2016, 4.3 (test method EN 1730:2012, 7.2): a vertical force on the edge must not overturn the empty table. It is applied here at the very edge of the top, on the side nearer the centre of mass, which is harder than any point inside it.",
+    "The horizontal working forces are used for the strength and racking checks. Pushing at the top is a stated limit of use (tipping force divided by the safety factor), not a pass or fail check.",
+    "Take-off reach: HSE's guidance for a circular saw bench asks for at least 1200 mm from the blade spindle to the take-off table's rear edge. The reach here is the saw's spindle-to-rear-edge distance (measured by the builder and set in the parameters) plus the gap between the saw and the bench plus the bench's width.",
+    "Mitre-gauge bars and sled runners pass over the bench in the gaps. A runner clears the rails under the gaps when its depth below the saw table plus 3 mm is no more than the top's thickness plus its drop below the saw table."
+  ],
+  "calc_library": "1",
+  "checks": [
+    {
+      "action": 1.04,
+      "id": "TOP-UDL",
+      "notes": "",
+      "pass": true,
+      "resistance": 22.733,
+      "title": "Top: bending under the distributed duty load",
+      "unit": "N/mm2",
+      "utilisation": 0.046
+    },
+    {
+      "action": 0.232,
+      "id": "TOP-UDL-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.263,
+      "title": "Top: deflection under the distributed duty load (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.103
+    },
+    {
+      "action": 12.745,
+      "id": "TOP-POINT",
+      "notes": "effective width 268 mm",
+      "pass": true,
+      "resistance": 25.575,
+      "title": "Top: bending under the point duty load beside a gap, mid-span",
+      "unit": "N/mm2",
+      "utilisation": 0.498
+    },
+    {
+      "action": 0.241,
+      "id": "TOP-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.755,
+      "title": "Top: rolling (planar) shear under the point load beside a gap",
+      "unit": "N/mm2",
+      "utilisation": 0.137
+    },
+    {
+      "action": 2.275,
+      "id": "TOP-POINT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 3.017,
+      "title": "Top: deflection under the point duty load beside a gap (limit span/150)",
+      "unit": "mm",
+      "utilisation": 0.754
+    },
+    {
+      "action": 6.875,
+      "id": "RAIL-LONG",
+      "notes": "middle rail's share 1158 N",
+      "pass": true,
+      "resistance": 18.205,
+      "title": "Long and middle rails: bending, worse of the middle rail's share of the distributed load and the point load",
+      "unit": "N/mm2",
+      "utilisation": 0.378
+    },
+    {
+      "action": 1.17,
+      "id": "RAIL-LONG-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 4.217,
+      "title": "Long and middle rails: deflection under the point load (limit span/300)",
+      "unit": "mm",
+      "utilisation": 0.277
+    },
+    {
+      "action": 4.185,
+      "id": "RAIL-SHORT",
+      "notes": "",
+      "pass": true,
+      "resistance": 18.205,
+      "title": "Short rail: bending under the point load at midspan",
+      "unit": "N/mm2",
+      "utilisation": 0.23
+    },
+    {
+      "action": 0.264,
+      "id": "RAIL-SHORT-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.567,
+      "title": "Short rail: deflection under the point load (limit span/300)",
+      "unit": "mm",
+      "utilisation": 0.103
+    },
+    {
+      "action": 0.344,
+      "id": "LEG",
+      "notes": "k_c 0.93",
+      "pass": true,
+      "resistance": 13.537,
+      "title": "Leg: compression with buckling (EN 1995-1-1 6.3.2)",
+      "unit": "N/mm2",
+      "utilisation": 0.025
+    },
+    {
+      "action": 735.75,
+      "id": "JOINT-VERT",
+      "notes": "",
+      "pass": true,
+      "resistance": 966.043,
+      "title": "Rail-leg joint: point load next to one joint, on 2 screws HBS 5 x 90",
+      "unit": "N per screw",
+      "utilisation": 0.762
+    },
+    {
+      "action": 234.168,
+      "id": "RACK-BRACE-BACK",
+      "notes": "",
+      "pass": true,
+      "resistance": 966.043,
+      "title": "Back brace: axial force 468 N on the 2 screws HBS 5 x 90 at one end",
+      "unit": "N per screw",
+      "utilisation": 0.242
+    },
+    {
+      "action": 0.11,
+      "id": "RACK-BRACE-BUCKLE",
+      "notes": "k_c 0.30",
+      "pass": true,
+      "resistance": 4.33,
+      "title": "Back brace in compression, buckling out of the frame (1317 mm between its screws)",
+      "unit": "N/mm2",
+      "utilisation": 0.025
+    },
+    {
+      "action": 166.352,
+      "id": "RACK-BRACE-END",
+      "notes": "",
+      "pass": true,
+      "resistance": 966.043,
+      "title": "End brace: axial force 333 N on the 2 screws HBS 5 x 90 at one end",
+      "unit": "N per screw",
+      "utilisation": 0.172
+    },
+    {
+      "action": 0.088,
+      "id": "RACK-LEG",
+      "notes": "EN 1995-1-1 eq. (6.23)",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Leg at a brace's foot: compression with bending from the whole horizontal force at the foot",
+      "unit": "-",
+      "utilisation": 0.088
+    },
+    {
+      "action": 769.385,
+      "id": "RACK-JOINT",
+      "notes": "",
+      "pass": true,
+      "resistance": 966.043,
+      "title": "Rail-leg joint at a braced leg: the frame's horizontal force with the point load, per screw",
+      "unit": "N per screw",
+      "utilisation": 0.796
+    },
+    {
+      "action": 5.189,
+      "id": "RACK-SPLIT",
+      "notes": "span 1405 mm between the end frames",
+      "pass": true,
+      "resistance": 21.139,
+      "title": "Middle panel pushed along the length: a long rail bending flat under the twist's sideways force 474 N",
+      "unit": "N/mm2",
+      "utilisation": 0.245
+    },
+    {
+      "action": 217.77,
+      "id": "RACK-TOP-SCREWS",
+      "notes": "8 screws on a short rail; 3 on the back rail under the panel with fewest",
+      "pass": true,
+      "resistance": 510.337,
+      "title": "Top panels to rails: the racking force on the screws along one rail",
+      "unit": "N per screw",
+      "utilisation": 0.427
+    },
+    {
+      "action": 219.424,
+      "id": "FOOT-LOAD",
+      "notes": "",
+      "pass": true,
+      "resistance": 300,
+      "title": "Levelling foot: unfactored load on one leg against the foot's static rating",
+      "unit": "kg",
+      "utilisation": 0.731
+    },
+    {
+      "action": 9000.0,
+      "id": "FOOT-BEND",
+      "notes": "foot height 20 mm",
+      "pass": true,
+      "resistance": 21733.54,
+      "title": "Levelling foot: the M10 stud bent by a frame's whole horizontal force over the foot height",
+      "unit": "Nmm",
+      "utilisation": 0.414
+    },
+    {
+      "action": 1200,
+      "id": "OUTFEED-REACH",
+      "notes": "300 spindle to saw rear + 10 gap + 1000 bench",
+      "pass": true,
+      "resistance": 1310,
+      "title": "Take-off reach from the blade spindle to the bench's far edge (HSE: at least 1200 mm)",
+      "unit": "mm",
+      "utilisation": 0.916
+    },
+    {
+      "action": 13.0,
+      "id": "RUNNER-CLEAR",
+      "notes": "runner depth 10 mm below the saw table",
+      "pass": true,
+      "resistance": 20,
+      "title": "A mitre-gauge bar or sled runner in a gap clears the rails below",
+      "unit": "mm",
+      "utilisation": 0.65
+    },
+    {
+      "action": 750,
+      "id": "TIP-EDGE",
+      "notes": "",
+      "pass": true,
+      "resistance": 2480.937,
+      "title": "Stability: vertical force on the edge of the top, empty bench (EN 527-2:2016, 4.3)",
+      "unit": "N",
+      "utilisation": 0.302
+    }
+  ],
+  "mass_kg": 77.7,
+  "pack": "AC-BP-OF",
+  "parameters_sha256_12": "ef3033a5447a",
+  "predictions": {
+    "long_rail_point_deflection_mm": 1.17,
+    "short_rail_point_deflection_mm": 0.264,
+    "split_rail_deflection_mm": 2.299,
+    "sway_length_mm": 0.264,
+    "top_point_deflection_mm": 2.275,
+    "top_udl_deflection_mm": 0.232
+  },
+  "racking": {
+    "back_frame_N": 450.0,
+    "end_frame_N": 305.1
+  },
+  "revision": "A",
+  "screw": {
+    "FvRd": 966.04,
+    "FvRk": 1395.4,
+    "My": 5400.0,
+    "d": 5.0,
+    "fh": 27.27,
+    "mode": "f"
+  },
+  "setout": [
+    {
+      "basis": "a3t at 0 deg: loaded end: the along-bench force runs along the rail",
+      "distance": "long rail joints: from the rail's end",
+      "minimum_mm": 60.0,
+      "value_mm": 60.0
+    },
+    {
+      "basis": "a4t at 90 deg: loaded edge: a horizontal force across the leg's grain",
+      "distance": "long rail joints: from the leg's inner edge",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end: the across-bench force runs along the rail",
+      "distance": "short rail joints: from the rail's end",
+      "minimum_mm": 60.0,
+      "value_mm": 80.0
+    },
+    {
+      "basis": "a4t at 90 deg: loaded edge: a horizontal force across the leg's grain",
+      "distance": "short rail joints: from the leg's front and back edges",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a4t at 90 deg: loaded edge: the vertical load, either edge",
+      "distance": "rail joints: from the rail's top and bottom edges",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a1 at 0 deg: along the leg's grain: the vertical load",
+      "distance": "rail joints: spacing down the leg",
+      "minimum_mm": 25.0,
+      "value_mm": 25.0
+    },
+    {
+      "basis": "a2 at 90 deg: across the rail's grain",
+      "distance": "rail joints: spacing across the rail",
+      "minimum_mm": 20.0,
+      "value_mm": 25.0
+    },
+    {
+      "basis": "a3t at 90 deg: horizontal forces cross the leg's grain; the vertical load acts downward (a3,c, same value)",
+      "distance": "upper rail joints: from the leg's top",
+      "minimum_mm": 35.0,
+      "value_mm": 35.0
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end: the brace works in tension and compression",
+      "distance": "back brace screws: from the brace's end cut, along the grain",
+      "minimum_mm": 60.0,
+      "value_mm": 91.9
+    },
+    {
+      "basis": "a4t at 0 deg: force along the brace's grain",
+      "distance": "back brace screws: from the brace's edges",
+      "minimum_mm": 15.0,
+      "value_mm": 32.5
+    },
+    {
+      "basis": "a2 at 0 deg: across the brace's grain",
+      "distance": "back brace screws: spacing across the brace",
+      "minimum_mm": 15.0,
+      "value_mm": 30.0
+    },
+    {
+      "basis": "a4t at 74 deg: loaded edge, force at the brace angle to the leg's grain, either way",
+      "distance": "back brace screws: from the leg's edges",
+      "minimum_mm": 34.2,
+      "value_mm": 43.3
+    },
+    {
+      "basis": "a1 at 74 deg: along the leg's grain",
+      "distance": "back brace screws: spacing along the leg",
+      "minimum_mm": 21.4,
+      "value_mm": 28.8
+    },
+    {
+      "basis": "a3t at 74 deg: loaded end",
+      "distance": "back brace screws: from the leg's top",
+      "minimum_mm": 41.9,
+      "value_mm": 156.7
+    },
+    {
+      "basis": "a3t at 0 deg: loaded end: the brace works in tension and compression",
+      "distance": "end brace screws: from the brace's end cut, along the grain",
+      "minimum_mm": 60.0,
+      "value_mm": 91.6
+    },
+    {
+      "basis": "a4t at 0 deg: force along the brace's grain",
+      "distance": "end brace screws: from the brace's edges",
+      "minimum_mm": 15.0,
+      "value_mm": 32.5
+    },
+    {
+      "basis": "a2 at 0 deg: across the brace's grain",
+      "distance": "end brace screws: spacing across the brace",
+      "minimum_mm": 15.0,
+      "value_mm": 30.0
+    },
+    {
+      "basis": "a4t at 66 deg: loaded edge, force at the brace angle to the leg's grain, either way",
+      "distance": "end brace screws: from the leg's edges",
+      "minimum_mm": 33.3,
+      "value_mm": 39.0
+    },
+    {
+      "basis": "a1 at 66 deg: along the leg's grain",
+      "distance": "end brace screws: spacing along the leg",
+      "minimum_mm": 22.0,
+      "value_mm": 27.5
+    },
+    {
+      "basis": "a3t at 66 deg: loaded end",
+      "distance": "end brace screws: from the leg's top",
+      "minimum_mm": 45.0,
+      "value_mm": 172.2
+    }
+  ],
+  "stability": {
+    "edge_point_N": 2480.9,
+    "length": {
+      "duty_N": 300,
+      "operating_limit_N": 357.5,
+      "tipping_force_N": 536.2
+    },
+    "width": {
+      "duty_N": 150,
+      "operating_limit_N": 211.8,
+      "tipping_force_N": 317.7
+    }
+  },
+  "strength_pass": true
+}
