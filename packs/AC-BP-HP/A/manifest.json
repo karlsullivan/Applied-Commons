@@ -17,9 +17,9 @@
   },
   "calculations": {},
   "variant": {
-    "length": 1862.1,
+    "length": 3402.1,
     "width": 1800,
-    "height": 13650
+    "height": 16650
   },
   "status": {
     "release": "draft",
@@ -72,7 +72,19 @@
       "model (job 3285): design/parameters.json lacks every geometric value the model needs beyond stroke_length (442 mm) and stroke_volume (1.4 L): setting depth, stand height, platform size, drain channel dimensions, riser count/length, cheek and pin sizes. The basis must either supply these from the Rev 5-2007 drawings or accept the model's let placeholders as governing.",
       "model (job 3285): Rev 5-2007 drawings have not been read, so all drawing-only dimensions (setting depth 12000 mm, stand height 1500 mm, platform 1500 mm square, channel section, riser stack 6 x 2000 mm, clevis/pin sizes) are placeholders in the model's let. They must be replaced when the drawings are transcribed into the design basis.",
       "model (job 3285): The ac-pack-model/1 format has no void or cut geometry, so the riser passing through the platform and stand cannot be modelled as a hole; the intended contacts are declared in joints and the notes state plainly that the collisions are not geometrically removed. A format extension (cut/void primitives) would be needed to settle finding F4 fully.",
-      "model (job 3285): The checker's overlap scan covers box-to-box pairs only; cylinder-to-box interference (riser vs stand column) is invisible to it, so the riser routing claim rests on the joints declaration and notes, not on a passing check."
+      "model (job 3285): The checker's overlap scan covers box-to-box pairs only; cylinder-to-box interference (riser vs stand column) is invisible to it, so the riser routing claim rests on the joints declaration and notes, not on a passing check.",
+      "model (job 3322): design/model.json let rod_arm (350 mm): the pivot offset the geometry needs is not in the accepted design/parameters.json; it is carried as a model 'let' with a note. The basis/parameters should name it (or the fulcrum offset rule) so the drawing and CAD stay driven from parameters.json.",
+      "model (job 3322): design/model.json let drain_w / drain_depth / drain_wall (200 / 120 / 40 mm): the RWSN platform and drainage drawing is image-only and unread (design-basis.md lists it as outstanding work), so the channel section is standard-practice sizing flagged in the model notes; it must be checked against that drawing before release.",
+      "model (job 3322): design/model.json let setting_mm (12000 mm): the setting depth is site-specific survey data; the model carries a within-envelope example (10-45 m per the basis) and the installation stage must replace it with the measured value.",
+      "model (job 3322): design-basis.md: the pump-rope specification is withdrawn (the manual prints only the 10 mm rod hole); the basis still lists rope as an assumption to check. The model does not carry a rope part because no sourced dimension exists.",
+      "model (job 3322): design-basis.md: fabrication tolerances for the galvanised-steel parts come from the Rev 5-2007 specification drawings, which are image-only and unread; no tolerance is invented in the model."
+    ],
+    "stages_pending": [
+      "calculations",
+      "materials",
+      "costs",
+      "build",
+      "operation"
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -128,6 +140,15 @@
       "stage": "model",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-28T01:48:07.630642+00:00",
+      "files": [
+        "design/model.json"
+      ]
+    },
+    {
+      "job": 3322,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T19:05:53.177540+00:00",
       "files": [
         "design/model.json"
       ]
@@ -220,8 +241,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "16c0d12ddb469ac6dc06cd9618d1e484ea6a88dbb3bf986d015df5837c1c558d",
-      "bytes": 312
+      "sha256": "4914208d7a27f5fdc412a8fa0c69055a210cbc6d907a7d5f0c3ded4126779cdc",
+      "bytes": 326
     },
     {
       "path": "LICENSE.md",
@@ -235,28 +256,28 @@
     },
     {
       "path": "design/cad/model.scad",
-      "sha256": "329e4f5ec74d0341854c8571bd879c059fa97a0647fb863c4a716a59e56b3262",
-      "bytes": 8652
+      "sha256": "cf62eee76ee444aafb96f530a5357b7b08576f8fb10eb7e8d74576082b3a0995",
+      "bytes": 8788
     },
     {
       "path": "design/cad/model.stl",
-      "sha256": "116c8e5016304fc372f6beee5996c540e16a04ff15a1f12f20dbddc1b04f01ae",
-      "bytes": 48768
+      "sha256": "b3bd94e19c3195f6ec7204ac9388a42f0ff3ecc4009d42452cf21ae7cb922644",
+      "bytes": 49286
     },
     {
       "path": "design/drawings/HP-001-general-arrangement.svg",
-      "sha256": "9e6a2e1efa2e2edceba90d31d502fa6bb3b30fc8200b38b44e6b9a55866088f6",
-      "bytes": 30595
+      "sha256": "f81aea108de11dc014a6c89f7ed071966bfd26d6c4bf7bea41689a0d7909f282",
+      "bytes": 30940
     },
     {
       "path": "design/model-report.md",
-      "sha256": "7a3b4c54ac6e97b337432cca5f78374973322fadc4340c8b238b51b824131aee",
-      "bytes": 3065
+      "sha256": "cc93b97e8b38417972e45de9abe6ad7e0d05905b6f74136efef7da3f5bf8ec72",
+      "bytes": 3589
     },
     {
       "path": "design/model.json",
-      "sha256": "02041e53609e454f802485b5c18971a70cad5a10e474238364adaab0592a0b99",
-      "bytes": 11030
+      "sha256": "7781272ddb53c5662fb53a0f67be1686d4d1041e4270679ccbda7726af056317",
+      "bytes": 9492
     },
     {
       "path": "design/parameters.json",
@@ -265,8 +286,8 @@
     },
     {
       "path": "design/parts.csv",
-      "sha256": "5522a6f4e51800ba0bebe27ca8793d7d98de2a24b8656e42edd9c1d573e6e65d",
-      "bytes": 1492
+      "sha256": "7561943202dc3cf3e87f3c5e30798222cdcd2ed47cbad8b0b51f593e0ee73d3d",
+      "bytes": 1455
     },
     {
       "path": "engineering/review.md",
