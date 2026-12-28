@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the model stage (draft job 2725) was reviewed by Mistral (pack review 23: revise); the model stage is being redrafted on its findings (second rejection: the root cause and another approach).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the model stage (draft job 3285) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
