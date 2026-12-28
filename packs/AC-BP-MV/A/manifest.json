@@ -3,7 +3,7 @@
   "id": "AC-BP-MV",
   "revision": "A",
   "title": "Moxon vise",
-  "parameters_sha256_12": "db56789e5e7d",
+  "parameters_sha256_12": "99b79ddd415c",
   "graph": {
     "design": "ac-bp-mv",
     "capabilities": [
@@ -20,7 +20,7 @@
   },
   "variant": {
     "length": 1200,
-    "width": 185,
+    "width": 285,
     "height": 849
   },
   "status": {
@@ -38,8 +38,11 @@
       "the materials stage is not accepted yet",
       "the materials stage is not accepted yet; the costs stage is not accepted yet",
       "the operation stage is not accepted yet",
+      "model check C3: Finding C4 check 2: the screw holes in the front jaw are wider than the screw (clearance 22 > 20, skew slot 24 > 20) (check C3: '=parameters.front_carrier_hole_diameter > parameters.screw_diameter and parameters.front_jaw_skew_slot_width > parameters.screw_diameter': 'parameters.front_jaw_skew_slot_width' is not in design/parameters.json or 'let')",
+      "model check C5: Finding C4 check 4: the screw axis is at mid-height of the jaws (75 = 150 / 2)",
       "model check C9: Finding C3 overhang, timber only: the jaws project 50 + 100 + 50 = 200 mm past the bench front edge at maximum opening, reaching the 200 mm limit exactly (Requirements row words the limit on the jaws) (check C9: \"=zmax('carrier-front') <= parameters.overhang_limit\": 'parameters.overhang_limit' is not in design/parameters.json or 'let')",
-      "model check C10: Finding C3 overhang, hardware included: nothing projects more than the 200 mm limit past the bench front edge at maximum opening. FAILS on the basis's own dimensions (screw tip at 249 mm), exactly as finding C3 anticipates; stated, not loosened; see gaps (check C10: \"=zmax('screw-1') <= parameters.overhang_limit\": 'parameters.overhang_limit' is not in design/parameters.json or 'let')"
+      "model check C10: Finding C3 overhang, hardware included: nothing projects more than the 200 mm limit past the bench front edge at maximum opening. FAILS on the basis's own dimensions (screw tip at 249 mm), exactly as finding C3 anticipates; stated, not loosened; see gaps (check C10: \"=zmax('screw-1') <= parameters.overhang_limit\": 'parameters.overhang_limit' is not in design/parameters.json or 'let')",
+      "model check C11: Finding C1 fixing: two coach screws through each end of the rear carrier, driven horizontally into the bench front rail; head bears on the carrier front face, shank inside the rail face"
     ],
     "limitations": [
       "a draft: not built, not independently reviewed, not released",
@@ -68,7 +71,14 @@
       "basis (job 2658): design/parameters.json vs calc.py / results.json / model.json: the corrected governing values now live in design/parameters.json, but the downstream calc.py and results.json (and the model.json checks C3/C9/C10) are outside this stage's files_allowed and cannot be edited from here. The calc stage must re-run calc.py against the reconciled parameters.json and re-commit results.json with a fresh parameters_sha; until then the basis and the downstream stage are consistent in value but the downstream file has not been regenerated.",
       "basis (job 2658): Bearing design value 1.54 N/mm^2: this is the calc stage's design value for C24 compression perpendicular to grain, derived from the EN 338 characteristic fc,90,k = 2.5 N/mm^2 with partial/material factors. The characteristic value (2.5) is sourced to EN 338:2016 [S9]; the factor chain that produces 1.54 is the calc stage's, not independently verifiable from this stage's sources, so it is carried as a sourced-from-calc value rather than a primary-source value.",
       "basis (job 2658): Washer resize to ISO 7089 M20 large series (50 mm OD): the pack specifies this washer to make the bearing check pass at full torque. Availability of the 50 mm large-series M20 washer in the European metric stock the pack assumes is a procurement assumption to check at build time, not a verified stock fact.",
-      "basis (job 2658): Acceptance-criteria tests 1-7 are written as procedures to be performed, not as results. No test has been run; per the rules a test not done is not done, so no pass/fail outcome is claimed anywhere in the pack."
+      "basis (job 2658): Acceptance-criteria tests 1-7 are written as procedures to be performed, not as results. No test has been run; per the rules a test not done is not done, so no pass/fail outcome is claimed anywhere in the pack.",
+      "basis (job 3291): design/parameters.json vs template size: the house template is a slim ~2 KB object; this revision carries ~26 KB because the findings require the model's governing values to be carried here (finding 6) and every correction recorded with its source. If the pack-checker enforces a size budget rather than schema, the per-parameter 'source' annotations are the first thing to compress.",
+      "basis (job 3291): parts.csv, results.json, model.json and calc.py are downstream pack-export artefacts, not basis-stage files: the washer quantity (2 -> 4), the regenerated model against the corrected parameters.json, and the recomputed parameters_sha256_12 (settling the pack-check hash mismatch) are recorded in design-basis.md and parameters.json as downstream actions but cannot be executed from these four files.",
+      "basis (job 3291): sources.md S7: the two commercial clamp articles are referenced from the previous round's cached manifest (pinned sha256), not re-fetched this run; their URLs are recorded as 'pinned from shared cache' rather than asserted as live links, per the never-invent-sources rule.",
+      "basis (job 3291): EN 1995-1-1 clause bodies, ISO 898-1 tables and the wood-database density page were not fetched this run; S10-S12 are entered with their verification status stated (calculated estimate) and the open standard-check action is recorded downstream, as the finding itself allows when a figure is marked as an estimate.",
+      "model: carrier-front touches no other part and does not stand on the floor",
+      "model: coach-1 touches no other part and does not stand on the floor",
+      "model: coach-2 touches no other part and does not stand on the floor"
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -127,6 +137,18 @@
       "stage": "basis",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-27T05:13:29.962411+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3291,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T01:39:35.822805+00:00",
       "files": [
         "ATTRIBUTION.md",
         "design-basis.md",
@@ -217,13 +239,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "6cff5369927468c24ab5621bd853ac18b63c174232648fae6c3383cd594ccf0d",
-      "bytes": 5273
+      "sha256": "62a3c7bb91b22e1c46e9422e3c49f00f3aa852e1aeba5308294b912f433c3c4a",
+      "bytes": 6212
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "04579d4205145eec1753fdde2660ec577eb5868271bf43782cbba3dc170a9750",
-      "bytes": 319
+      "sha256": "382e31372cbc786b4c0a100684b45c6c0d9ec9b55914c4ad4d4aa88b223f2b83",
+      "bytes": 333
     },
     {
       "path": "LICENSE.md",
@@ -232,28 +254,28 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "93eec20e2b79a613954d1f1524bbc2bebc60f00a735542b3ce3532d257a9cace",
-      "bytes": 25995
+      "sha256": "788e492cb683276daf593d97215e8f8193f26fcea8617b9d966a0cae6ab181d6",
+      "bytes": 39131
     },
     {
       "path": "design/cad/model.scad",
-      "sha256": "64f7c8337118007baf5f34362b8c17575069932b7ad294db49b74831f4452c80",
-      "bytes": 9677
+      "sha256": "1ad6514a57099432ea81b3b94c10dfce320f050ec933c1f0fcb5db27c220c397",
+      "bytes": 9437
     },
     {
       "path": "design/cad/model.stl",
-      "sha256": "d6a9c74e23aab6cee23136c561fbc59f81c31e682ea604d211d68d6dd2857059",
-      "bytes": 57003
+      "sha256": "8b5e8f13b141d7fc7ef5a1d3434537b938aa0afb96542714f5906b99ae47f6d1",
+      "bytes": 55683
     },
     {
       "path": "design/drawings/MV-001-general-arrangement.svg",
-      "sha256": "59aa43b4ba40ee6b6fedfac50f1666d038470f7e2dc31186d02c420bda3c0a4d",
-      "bytes": 26849
+      "sha256": "f2a6fb5d3c9b7b20287156d5a073e09d2bc9645588b463a2b38471eba59ff9ca",
+      "bytes": 26920
     },
     {
       "path": "design/model-report.md",
-      "sha256": "326208c2cb12271e3f710c07ff551dec8188b03f8c268163a19839484db6d3df",
-      "bytes": 5114
+      "sha256": "9c6f010264e8e937f3757c56ca5c0a9e7d9044028aff4d85ba4a39cf35a1f42f",
+      "bytes": 5422
     },
     {
       "path": "design/model.json",
@@ -262,8 +284,8 @@
     },
     {
       "path": "design/parameters.json",
-      "sha256": "db56789e5e7d0709b3e0549d201f41f50d5c49a618751d8a3f5d823175112cf1",
-      "bytes": 13149
+      "sha256": "99b79ddd415cafdd5b804239a545928d85918c6e88c4b99398b89348f628ed6d",
+      "bytes": 23041
     },
     {
       "path": "design/parts.csv",
@@ -302,8 +324,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "a132d76d0f17c38d945ce424a7b1431963e35657a230d130c496920510ee0790",
-      "bytes": 5667
+      "sha256": "53e28cd6e4c0ae7562c60e7e03438ca12bd33562af0eb499f92a391485930942",
+      "bytes": 8974
     },
     {
       "path": "tools/model.py",
