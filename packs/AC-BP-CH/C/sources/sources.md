@@ -1,5 +1,7 @@
 # Sources
 
+AC-BP-CH revision C.
+
 Every parameter in `design-basis.md` and `design/parameters.json` traces to a
 source listed here. Each source states what it is, where it was read, what was
 actually taken from it, and what could NOT be verified. Verification notes are
@@ -26,7 +28,7 @@ cross-referenced in `ATTRIBUTION.md`.
     usable areas**. This is the definition the stocking-density basis must use.
   - Art. 4(1)(c): at least **one nest per 7 hens**; group nests ≥ 1 m² per 120
     hens. Art. 4(1)(d): perches ≥ **15 cm per hen**, ≥ **30 cm** between perches,
-    ≥ **20 cm** perch-to-wall. Art. 4(3)(b)(i): pop-holes ≥ **35 cm high × 40 cm
+    ≥ **20 cm** perch-to-wall. Art. 4(1) point 3(b)(i): pop-holes ≥ **35 cm high × 40 cm
     wide**, total opening **2 m per 1000 hens**. Art. 4(4): stocking density must
     not exceed **9 hens per m² usable area**.
   - Art. 1(2): the Directive does not apply to establishments with **fewer than
@@ -37,14 +39,19 @@ cross-referenced in `ATTRIBUTION.md`.
   panels (§9.2.4.3.1(3)); each panel sized by Eq. 9.26. Cited for the
   Eurocode-pure alternative to the SDPWS end-wall model (finding 3). Standard is
   cited, not reproduced.
-- **EVS-EN 1991-1-3:2006+NA** (Eurocode 1 Part 1-3, snow loads, Estonian
-  national annex) and **EVS-EN 1991-1-4:2005+NA** (Eurocode 1 Part 1-4, wind
-  loads, Estonian national annex). Both exist and are catalogued by the National
-  Library of Estonia DIGAR (items **48323** and **48328**), but the DIGAR copies
-  are **access-restricted to authorised workplaces** and the EVS e-shop is not
-  reachable from this environment. **Values NOT seen** — the site-specific snow
-  load s_k and basic wind velocity v_b,0 are carried as `NA` in
-  `design/parameters.json`.
+- **EVS-EN 1991-1-3:2006/NA:2016** (Eurocode 1 Part 1-3, snow loads, Estonian
+  national annex) and **EVS-EN 1991-1-4:2005+NA:2007** (Eurocode 1 Part 1-4, wind
+  loads, Estonian national annex, by Ivar Talvik). Both exist and are catalogued
+  by the National Library of Estonia DIGAR (items **48323** and **48328**); the
+  DIGAR copies are access-restricted to authorised workplaces and the EVS
+  e-shop is not reachable from this environment. The indicative characteristic
+  values — ground snow load **1.25-1.75 kN/m2** and basic wind velocity
+  **v_b,0 21 m/s** — are taken as quoted in the **Kliimaministeerium LIFE IP
+  BuildEST 2025 guide** (reviewer citation); the annexes were not read directly
+  here. Revision C carries **s_k 2.0 kN/m2** and **v_b,0 23 m/s** as conservative
+  envelopes above those indicative values in `design/parameters.json`; the
+  engineering stage re-runs calc.py on them and replaces the envelopes with the
+  annex values where it can read them.
 - **Põllumajandusministri määrus nr 59** (Estonian ministerial regulation on the
   keeping of hens and the space/building provided for them), consolidated,
   riigiteataja.ee/akt/125112021012. Implements the welfare duties; §10(7)
@@ -61,19 +68,26 @@ cross-referenced in `ATTRIBUTION.md`.
   method treats a wall with openings as one unified shearwall with one hold-down
   at each end, versus the EN 1995-1-1 §9.2.4 Method B segmented approach with a
   hold-down at each end of every full-height segment. These are the two options
-  recorded in `design-basis.md` section 4.
+  recorded in `design-basis.md`, End-wall racking method.
 
 ## What could NOT be verified (flagged, not asserted)
 
-- **Estonian snow and wind loads** (finding 2): s_k and v_b,0 are `NA`. The
-  governing national annexes are access-restricted. Do not build or stock hens
-  on placeholder loads.
-- **The 8.34 m² usable-area derivation** (finding 1): lives in engineering-stage
-  files not supplied to this basis task. The *definition* of usable area is fixed
-  here (Directive 1999/74/EC Art. 2(d)); the *measured area and deduction list*
-  must be supplied by the engineering stage.
-- **Treated-timber strength grade**: assumed C18; the supplier does not state a
-  grade. Flagged so it is not silently assumed.
+- **Estonian snow and wind loads**: the governing national annexes are
+  access-restricted, so the site values come from the BuildEST guide citation
+  (1.25-1.75 kN/m2; v_b,0 21 m/s), not from the annexes themselves. Revision C
+  carries the conservative envelopes s_k 2.0 kN/m2 and v_b,0 23 m/s; the
+  engineering stage must read the annex values and re-run calc.py before any
+  build or hen occupancy. Do not treat the envelopes as annex values.
+- **The 8.34 m² usable-area figure of the reviewed draft**: its derivation is not
+  in this stage's files. Revision C recomputes from the as-built geometry (inner
+  4110 x 2210 mm less 0.84 m2 of nests = 8.24 m2 usable, 48 hens at 5.82 hens/m2).
+  The *definition* of usable area is fixed here (Directive 1999/74/EC Art. 2(d));
+  the *measured area and deduction list* must be confirmed by the engineering
+  stage.
+- **Treated-timber strength grade**: a purchase gate now requires a C18 (or
+  better) strength-class stamp or certificate at delivery (as AC-BP-DR does),
+  with the fallback of re-running the checks at C14. Until that gate is met the
+  grade is an assumption, not a purchase condition.
 
 ## Practice and products (reference only)
 
