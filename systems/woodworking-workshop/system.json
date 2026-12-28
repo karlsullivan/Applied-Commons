@@ -1,8 +1,8 @@
 {
  "format": "ac-productive-system/1",
  "code": "woodworking-workshop",
- "revision": "A",
- "date": "2026-12-22",
+ "revision": "B",
+ "date": "2026-12-28",
  "title": "Woodworking workshop: from sawn stock to finished products",
  "aliases": ["woodshop", "wood shop", "carpentry workshop", "joinery workshop"],
  "status": "Draft: composed from the engineering packs and Applied Commons research; nothing in it has been measured",
@@ -20,6 +20,7 @@
   {"key": "offcuts", "name": "Offcuts", "kind": "coproduct"},
   {"key": "dust", "name": "Sawdust and shavings", "kind": "coproduct"},
   {"key": "collected-dust", "name": "Collected dust", "kind": "coproduct"},
+  {"key": "shop-equipment", "name": "The workshop's own sawhorses, bench and rack", "kind": "main"},
   {"key": "sharp-tools", "name": "Sharp tools", "kind": "coproduct"}
  ],
  "balance": {
@@ -35,6 +36,31 @@
   ]
  },
  "processes": [
+  {
+   "key": "equip",
+   "name": "Equipping the workshop: what to build first",
+   "capabilities": ["ws-work-holding", "mat-collection-storage"],
+   "inputs": ["stock", "fixings", "tools"],
+   "outputs": ["shop-equipment"],
+   "coproducts": ["offcuts", "dust"],
+   "technologies": ["ws-timber-workbenches", "ws-modular-storage", "wood-hand-and-power-tools"],
+   "packs": [
+    {"pack": "AC-BP-SH", "revision": "B", "role": "first: a pair of sawhorses, made on the floor with the starting tools; every later part is cut on them"},
+    {"pack": "AC-BP-WB", "revision": "B", "role": "second: the workbench, cut on the sawhorses; marking out and assembly happen on it from then on"},
+    {"pack": "AC-BP-ST", "revision": "B", "role": "third: the storage rack, from parts cut at the bench; stock is then kept flat, dry and off the floor"}
+   ],
+   "equipment": ["Tape measure (5 m), combination or speed square, sliding bevel, pencil and marking knife", "Circular saw with a fine timber blade and a straightedge guide (or a track saw); a mitre saw speeds the rack", "Jigsaw", "Drill/driver with Torx bits T20, T25 and T30, and a compact or right-angle driver for the rack", "Drill bits 2.5, 3 and 4 mm with a countersink; flat or Forstner bits 10 and 12 mm with a depth stop", "Four clamps of 300 mm or more", "Spirit level (1 m), plumb line and stud finder, for the rack's wall anchors", "Sanding block or random-orbit sander", "Eye and hearing protection and FFP2 dust masks", "Stop blocks and 10 mm spacers made from offcuts", "A 3D printer (FDM, 256 mm bed) only for the rack's printed baseplates; they can be bought or left out"],
+   "material": "About 148 m of 45 x 95 C24 construction timber in 3600 mm lengths and five sheets of 18 mm birch plywood for the three, with their structural screws and D3 glue (stock plans of AC-BP-SH, WB and ST revision B).",
+   "labour": {"state": "estimated", "value": "21 to 25 hours for the three: sawhorses 7 to 8, bench 5 to 8, rack 9 with two people for the assembly", "basis": "The three packs' productive economics: drafting estimates, not measurements."},
+   "energy": {"state": "n/a"},
+   "capacity": {"state": "n/a"},
+   "yield": {"state": "n/a"},
+   "quality": "Each item's acceptance tests are run before it is relied on: the sawhorses' and the bench's load and stability tests, the rack's anchor check (commissioning/acceptance-tests.md of each pack).",
+   "economics": {"state": "calculated", "value": "834.01 EUR, plus 7 lines not yet priced", "unit": "materials for the three", "basis": "Bills of materials of AC-BP-SH, WB and ST revision B at their dated prices: 112.05, 143.35 and 578.61 EUR; the structural screws and the glue have no price yet."},
+   "alternatives": ["Bought sawhorses and a bought bench, where time matters more than cost", "Trestles and a solid door blank as a first bench", "Next, as each is published: the Moxon vise, the shaving horse and the wall-hung tool cabinet; with a table saw, the outfeed and assembly bench, roller stands and crosscut sled"],
+   "safety": "Eye and hearing protection and an FFP2 mask from the first cut: wood dust is a carcinogen (IARC 62) and dust limits apply to every saw (TRGS 553). Cut on the sawhorses, never on a knee or the floor, and load-test each item before use.",
+   "sources": ["iarc-62", "trgs-553"]
+  },
   {
    "key": "storage",
    "name": "Receiving and storing stock",
