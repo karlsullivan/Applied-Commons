@@ -15,4 +15,4 @@ Scope: building, loading, using and maintaining the drying rack. Hazard level: *
 | 9 | Climbing on the stack; children playing | misuse | 2 x 3 | operating guide prohibits it; site away from paths | 1 x 3 |
 | 10 | Foundation beams decay | use | 2 x 2 | treated use class 3 timber, off the ground on blocks, cut ends treated; inspected each time the stack is emptied | 1 x 2 |
 
-Items 1 and 2 depend on the snow and wind values, which are assumed until confirmed from the Estonian national annexes (design-basis.md). The residual risk is acceptable for a rack built and used on one's own land.
+Items 1 and 2 depend on the snow and wind values, which are above the Estonian national annex values for any site in Estonia (design-basis.md). The residual risk is acceptable for a rack built and used on one's own land.

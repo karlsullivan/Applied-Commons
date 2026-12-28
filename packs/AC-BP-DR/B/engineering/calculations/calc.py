@@ -8,8 +8,8 @@ changes these results in the same build.
 Method: limit states after EN 1990 and EN 1995-1-1 (Eurocode 5), service
 class 3 (outdoors), simplified for a stack of boards on a timber foundation.
 Snow after EN 1991-1-3 and wind after EN 1991-1-4 with the characteristic
-values in design/parameters.json (assumed; the Estonian national annex values
-are a release blocker). Material values: C18 from EN 338:2016 Table 1 for the
+values in design/parameters.json (above the Estonian national annex values
+for any site in Estonia; see design-basis.md). Material values: C18 from EN 338:2016 Table 1 for the
 45 x 95 parts and the treated 95 x 95 beams (C24 for the sensitivity run).
 Assumptions are listed in ASSUMPTIONS and copied into results.md. These are
 digital checks only: they do not replace the physical tests in

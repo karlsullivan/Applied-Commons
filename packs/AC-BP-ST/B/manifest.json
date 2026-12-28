@@ -91,11 +91,11 @@
       "sha256": "26f67334c6c61f158c2d67f38bc971ab6bd321157366be4d81ce22eda34137f7"
     },
     {
-      "bytes": 3834,
+      "bytes": 3926,
       "licence": "CC-BY-SA-4.0",
       "path": "README.md",
       "role": "derived",
-      "sha256": "864330c43241f39e2110c186e418be613fb729be24cba35b788fa450cb2d38a1"
+      "sha256": "29b532f1162625168a7995fb551a871b3c81cd6f2d3950b6c61b27fb1ae1c7eb"
     },
     {
       "bytes": 3103,
@@ -432,11 +432,11 @@
       "sha256": "d325785e0a96f3a7f626d80ace6cd09817b35a3bf6526c8947d6136ebab89730"
     },
     {
-      "bytes": 2011,
+      "bytes": 5987,
       "licence": "CC-BY-SA-4.0",
       "path": "engineering/review.md",
       "role": "source",
-      "sha256": "a51b04e7a057d7fa2ca6497046c6be6166ec8003d1012f808909cad9d0d50c97"
+      "sha256": "f40806d46307b2f0cb599ec58101e20197d5aeb26ebcc1a9c7b2a6f811ce4815"
     },
     {
       "bytes": 3583,
@@ -516,11 +516,11 @@
       "sha256": "a24fdce276c836e031cd7a191baef8c0dbd804b21cb30ecd7b3479388e22ed66"
     },
     {
-      "bytes": 292473,
+      "bytes": 296922,
       "licence": "CC-BY-SA-4.0",
       "path": "pack.html",
       "role": "derived",
-      "sha256": "6dcde3ac5c7b4700bef27593162c9186663c054c563588a90f53efc5cd11a261"
+      "sha256": "754b883509ea1d5e7fb745aded419c924008837d0e26ed1b226ed6a03ce62757"
     },
     {
       "bytes": 1275,
@@ -537,11 +537,11 @@
       "sha256": "e3263f63feec50baa004e593ea1ae866c439d316c039f59d3d8888414f668753"
     },
     {
-      "bytes": 119786,
+      "bytes": 119712,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "939267848d746df674aa3efee9b979b209edd87b9ffc761f00bc9da061ac4eb1"
+      "sha256": "de2ef708c6a0a8ea7d3d5a5ecec746f53c8952c3f8e14674aea46922737daf64"
     },
     {
       "bytes": 21504,
@@ -558,11 +558,11 @@
       "sha256": "103ff271a5638a7b4d5a013098be7a664cd871b6ea8bee79b7062fa69f2b0a79"
     },
     {
-      "bytes": 3930,
+      "bytes": 4022,
       "licence": "CC-BY-SA-4.0",
       "path": "tools/templates/README.md.in",
       "role": "source",
-      "sha256": "d1f0ce7808c1b591e023e43cf0698734c7963e951149edc348c7d42f087095b9"
+      "sha256": "e2ffb5c8bbccfcf7bd5537aa7461c4825ba85f8a83c2e8b9974f165a5b478096"
     },
     {
       "bytes": 3213,
@@ -641,7 +641,6 @@
   ],
   "status": {
     "blockers": [
-      "no independent review recorded (engineering/review.md)",
       "no physical test evidence (evidence/README.md)",
       "prices unknown for: S5x45, S5x70, S5x90"
     ],

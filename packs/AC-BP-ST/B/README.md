@@ -1,6 +1,6 @@
 # AC-BP-ST revision B: Workshop storage rack for timber, sheets and parts
 
-**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. An independent review (pack-review job 1731, 2026-12-15) recommends approve; release is the maintainer's decision. It has no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
 
 One freestanding rack that holds the workshop's three kinds of stock: timber lengths on two low levels, plywood sheets on edge in a slot at the back, and tools on three slatted shelves; small parts go in Gridfinity bins on shelves that hang on a French cleat wall beside it. The rack stands on the floor, braced across the depth in every frame, and is anchored to the wall at its top rail against tipping. It is the third item in the proving ground's workshop stage (organised production), after the workbench (AC-BP-WB) and the sawhorses (AC-BP-SH), and is built from the same timber, plywood and screws.
 

@@ -1,6 +1,6 @@
 # AC-BP-DR revision B: Timber drying rack, outdoor air-drying stack with an anchored roof
 
-**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. It has no independent review, no physical test results and no AC maturity granted. The snow and wind values are assumed, not read from the Estonian national annexes. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. An independent review (pack-review job 1730, 2026-12-15) recommends approve; release is the maintainer's decision. It has no physical test results and no AC maturity granted. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
 
 An outdoor rack for air-drying boards sawn from local spruce, pine and birch. The boards are stacked on stickers on a raised foundation of treated beams on concrete piers. A sloped steel roof is strapped down to ground anchors. It is roadmap item 4 of the proving ground's workshop stage: processing locally harvested timber.
 

@@ -17,8 +17,8 @@
 ## Standards (cited, not redistributed)
 
 - EN 1990:2002, basis of structural design: partial factors and combinations.
-- EN 1991-1-3:2003, snow loads: roof shape coefficient. Estonian national annex EVS-EN 1991-1-3:2006/NA:2006, not read: https://evs.ee/en/evs-en-1991-1-3-2006-na-2006-consolidated
-- EN 1991-1-4:2005, wind actions: peak velocity pressure, canopy roof pressure coefficients (Table 7.6), force coefficients. Estonian national annex EVS-EN 1991-1-4:2005/NA:2007, not read: https://evs.ee/en/evs-en-1991-1-4-2005-na-2007-consolidated
+- EN 1991-1-3:2003, snow loads: roof shape coefficient. Estonian national annex EVS-EN 1991-1-3:2006/NA:2006, not read: https://evs.ee/en/evs-en-1991-1-3-2006-na-2006-consolidated . Its ground snow loads, 1.25 to 1.75 kN/m2 across Estonia under EVS-EN 1991-1-3:2006/NA:2016, as quoted by the Ministry of Climate, *Hooned ja kliimariskid* (LIFE IP BuildEST, 2025): https://kliimaministeerium.ee/sites/default/files/documents/2025-06/Hoonete%20renoveerimise%20kliimakindluse%20n%C3%B5ustik.pdf
+- EN 1991-1-4:2005, wind actions: peak velocity pressure, canopy roof pressure coefficients (Table 7.6), force coefficients. Estonian national annex EVS-EN 1991-1-4:2005/NA:2007, not read: https://evs.ee/en/evs-en-1991-1-4-2005-na-2007-consolidated . Its basic wind velocity, v_b,0 = 21 m/s with c_dir = c_season = 1.0, as used in Estonian design calculations, e.g. M. Reinhold, *Aespa laululava puitkonstruktsioonide põhiprojekt* (thesis), annex 4: https://media.voog.com/0000/0009/4426/files/Aespa%20laululava%20puitkonstruktsioonide%20p%C3%B5hiprojekt.pdf
 - EN 1995-1-1:2004+A2:2014, Eurocode 5: service class 3, kmod, kdef, screw withdrawal, corrosion protection (Table 4.1).
 - EN 335:2013, use classes. EN 12195-2, web lashings (strap LC).
 

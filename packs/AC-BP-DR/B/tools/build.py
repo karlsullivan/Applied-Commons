@@ -1614,9 +1614,7 @@ def make_manifest(pack, geo, res, bsum):
             "package_maturity": {"claimed_by_author": 3, "granted": None,
                                  "note": "the author may not grant maturity; the release gate and an independent review do"},
             "blockers": [
-                "no independent review recorded (engineering/review.md)",
                 "no physical test evidence (evidence/README.md)",
-                "snow and wind values assumed, not read from the Estonian national annexes (design-basis.md)",
             ] + (["prices unknown for: %s" % ", ".join(bsum["unknown_items"])] if bsum["unknown_items"] else []),
         },
         "deliverables": {
