@@ -1,0 +1,15 @@
+line,item,parts,description,qty_required,unit_required,purchase_qty,purchase_unit,unit_price_eur,line_total_eur,vat,price_date,supplier,make_buy_reuse,notes
+1,T45x95,P01-P04,"Planed spruce C24 (EN 338), 45 x 95 mm, kiln dried",2.80,m,3.00,m,2.68,8.04,incl. 24%,2026-12-10,Keila Ehituspood,buy,one length of 3000 mm or more; see stock-plan.csv
+2,PLY18,P05 P06,"Birch plywood 18 mm, 1525 x 1525 mm",0.25,m2,1,sheet,73.11,73.11,incl. 24%,2026-12-10,Bregvald,buy or reuse,"the companion bench's sheet leaves a strip about 1525 x 365 after its top and shelf (AC-BP-WB revision B, stock-plan.csv): it holds the base and both handwheels, and this line is then 0.00"
+3,ROD16,P08,"Threaded rod M16 x 1000 mm, DIN 976-1, class 4.8, zinc-plated",0.68,m,1,piece,7.00,7.00,not shown,2026-12-28,Puumarket,buy,two 340 mm screws from one rod
+4,NUT16,P10 P11 P12,"Hex nut M16, DIN 934, zinc-plated",6,pcs,1,pack of 10,3.40,3.40,not shown,2026-12-28,Puumarket,buy,plain zinc-plated: not hot-dip galvanised
+5,SQW16,P07,"Square washer M16, DIN 436, 50 x 50 x 5, hole 18",2,pcs,1,pack of 2,2.50,2.50,not shown,2026-12-28,Espak,buy,
+6,WSH16,P15,"Washer M16, DIN 9021 (ISO 7093-1), 17 x 50 x 3",2,pcs,1,pack of 6,2.61,2.61,not shown,2026-12-28,Espak,buy,
+7,ACN16,P13,"Acorn nut M16, DIN 1587, zinc-plated",2,pcs,1,pack of 4,4.30,4.30,not shown,2026-12-28,Espak,buy,
+8,BLT10,P09,"Carriage bolt M10 x 60, DIN 603, class 4.8",2,pcs,1,pack of 6,3.60,3.60,not shown,2026-12-28,Espak,buy,suits a bench top 14 to 28 mm thick (model checks C21 and C22)
+9,WSH10,P14,"Washer M10, DIN 9021 (ISO 7093-1), 10.5 x 30 x 2.5",2,pcs,1,pack of 10,1.40,1.40,not shown,2026-12-28,Espak,buy,
+10,WNG10,fixing (not drawn),"Wing nut M10, DIN 315, zinc-plated",2,pcs,1,pack of 4,3.50,3.50,not shown,2026-12-28,Espak,buy,
+11,S5x70E,rear chop to base,"Structural wood screw 5 x 70, partly threaded, with an ETA",10,pcs,1,box of 100,unknown,unknown,unknown,unknown,unknown,buy,"not a plain wood screw: the base joint's check (S15) uses its assessed values; see procurement.md"
+12,S5x70,chop lamination,"Wood screw, countersunk, Torx, 5.0 x 70 mm, yellow zinc",16,pcs,1,box of 200,12.00,12.00,not shown,2026-12-10,Nordfix,buy or reuse,left over from AC-BP-WB revision B if built with it
+13,GLUE-D3,chop lamination and base joint,"PVA wood glue, EN 204 class D3",0.1,l,1,bottle,unknown,unknown,unknown,unknown,unknown,buy or reuse,workshop stock if the companion bench was built
+14,EPOXY,P06 P12,"Two-part epoxy adhesive, 25 g",1,tube,1,tube,6.40,6.40,not shown,2026-12-28,Espak,buy,sets the handwheel nuts in their recesses
