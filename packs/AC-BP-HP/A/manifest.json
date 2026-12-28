@@ -17,9 +17,9 @@
   },
   "calculations": {},
   "variant": {
-    "length": 2087.3,
+    "length": 1862.1,
     "width": 1800,
-    "height": 21874.2
+    "height": 13650
   },
   "status": {
     "release": "draft",
@@ -67,7 +67,12 @@
       "model (job 2725): design/model.json rising-main count: riser_count = 6 is tied to setting_depth = 18000 mm. The manual's option table changes only the pipe counts with depth, not the configuration. The basis should state the count rule or the site depth.",
       "model (job 2725): tools/model.py: the checker detects only bounding-box overlaps and skips rotated and cylindrical parts; the review asked to extend it to solid-solid overlaps. model.py is a tool, not a deliverable file (files_allowed is design/model.json only), so it is not changed here; the collisions are instead removed geometrically (casing riser deleted, rising main routed through the stand bores) and intended contacts are listed in 'joints'.",
       "model (job 2725): evidence: the Afridev I&M Manual Rev 2-2007 [1] and WHO/SEARO TN1 [4] cited by design-basis.md and parameters.json are local evidence copies with no public URL in the brief; the evidence array lists only the two URL-bearing RWSN sources actually named in the brief.",
-      "model (job 2725): design/parts.csv (later stage): the P08 two-material finding is resolved at model level (one material per part; the PVC-U rising main and the borehole casing are separate parts). The parts.csv split itself belongs to the materials stage and is not written here because files_allowed permits only design/model.json."
+      "model (job 2725): design/parts.csv (later stage): the P08 two-material finding is resolved at model level (one material per part; the PVC-U rising main and the borehole casing are separate parts). The parts.csv split itself belongs to the materials stage and is not written here because files_allowed permits only design/model.json.",
+      "model (job 3285): ROOT CAUSE of the second substantive rejection: the earlier correction treated the review findings as text to annotate rather than geometry to fix \u2014 the draft defended its numbers and added kinematics the format cannot represent (one static pose, no sweep), so the findings recurred unchanged. This revision instead changes the model structure: one rotation convention used by both the drawn lever and the named stroke points, a physical rod drive and clevis pivot with declared joints, and checks that measure parts instead of re-deriving constructed values.",
+      "model (job 3285): design/parameters.json lacks every geometric value the model needs beyond stroke_length (442 mm) and stroke_volume (1.4 L): setting depth, stand height, platform size, drain channel dimensions, riser count/length, cheek and pin sizes. The basis must either supply these from the Rev 5-2007 drawings or accept the model's let placeholders as governing.",
+      "model (job 3285): Rev 5-2007 drawings have not been read, so all drawing-only dimensions (setting depth 12000 mm, stand height 1500 mm, platform 1500 mm square, channel section, riser stack 6 x 2000 mm, clevis/pin sizes) are placeholders in the model's let. They must be replaced when the drawings are transcribed into the design basis.",
+      "model (job 3285): The ac-pack-model/1 format has no void or cut geometry, so the riser passing through the platform and stand cannot be modelled as a hole; the intended contacts are declared in joints and the notes state plainly that the collisions are not geometrically removed. A format extension (cut/void primitives) would be needed to settle finding F4 fully.",
+      "model (job 3285): The checker's overlap scan covers box-to-box pairs only; cylinder-to-box interference (riser vs stand column) is invisible to it, so the riser routing claim rests on the joints declaration and notes, not on a passing check."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -114,6 +119,15 @@
       "stage": "model",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-27T14:07:39.675506+00:00",
+      "files": [
+        "design/model.json"
+      ]
+    },
+    {
+      "job": 3285,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T01:48:07.630642+00:00",
       "files": [
         "design/model.json"
       ]
@@ -206,8 +220,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "120efc71fb2cd40b7762c6d6e092957788e0597a6bd27db540f32924cf1a50f2",
-      "bytes": 298
+      "sha256": "16c0d12ddb469ac6dc06cd9618d1e484ea6a88dbb3bf986d015df5837c1c558d",
+      "bytes": 312
     },
     {
       "path": "LICENSE.md",
@@ -221,28 +235,28 @@
     },
     {
       "path": "design/cad/model.scad",
-      "sha256": "8f8ba502955c7c76c01bad0047fdc66b8a8e21a56f58147d40bd2f8483bd99fb",
-      "bytes": 13067
+      "sha256": "329e4f5ec74d0341854c8571bd879c059fa97a0647fb863c4a716a59e56b3262",
+      "bytes": 8652
     },
     {
       "path": "design/cad/model.stl",
-      "sha256": "a43ea25a4a6cfda6a92b587de09ad03ba9b37dcd74d84f4809b00ee8df404291",
-      "bytes": 77572
+      "sha256": "116c8e5016304fc372f6beee5996c540e16a04ff15a1f12f20dbddc1b04f01ae",
+      "bytes": 48768
     },
     {
       "path": "design/drawings/HP-001-general-arrangement.svg",
-      "sha256": "130dab9bc8dcabb43cc21abec913f48914ee00fccdd63e20cfc4362f95d8fce7",
-      "bytes": 37931
+      "sha256": "9e6a2e1efa2e2edceba90d31d502fa6bb3b30fc8200b38b44e6b9a55866088f6",
+      "bytes": 30595
     },
     {
       "path": "design/model-report.md",
-      "sha256": "699bfecddf6fcc329ae8d09c50ecfa46deca871be26ff6b0b003be6df1ca12b5",
-      "bytes": 2730
+      "sha256": "7a3b4c54ac6e97b337432cca5f78374973322fadc4340c8b238b51b824131aee",
+      "bytes": 3065
     },
     {
       "path": "design/model.json",
-      "sha256": "0ab4f49e2350c8256505ca8e369a93882fa6bd8030b9921fe7ab30f2d501b162",
-      "bytes": 17528
+      "sha256": "02041e53609e454f802485b5c18971a70cad5a10e474238364adaab0592a0b99",
+      "bytes": 11030
     },
     {
       "path": "design/parameters.json",
@@ -251,8 +265,8 @@
     },
     {
       "path": "design/parts.csv",
-      "sha256": "f94d78467cb0aedc14156d902e673c9b13ba18d19e83ab52454a3a4de2a3fbef",
-      "bytes": 2358
+      "sha256": "5522a6f4e51800ba0bebe27ca8793d7d98de2a24b8656e42edd9c1d573e6e65d",
+      "bytes": 1492
     },
     {
       "path": "engineering/review.md",

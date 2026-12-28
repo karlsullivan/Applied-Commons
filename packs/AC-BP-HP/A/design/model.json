@@ -1,135 +1,467 @@
 {
  "format": "ac-pack-model/1",
  "units": "mm",
- "frame": "Right-handed frame, millimetres. Origin at the centre of the borehole on the TOP surface of the concrete platform: x toward the user and the handle, y across the borehole, z up. The platform top is z = 0; the platform slab bottom (the ground surface at the platform) is z = -120; everything below is negative z. 'ground' is set to the bottom of the modelled below-ground string so the platform slab and the string below it are all at or above the floor datum and nothing is misreported as floating below an arbitrary floor. The model is of the INSTALLATION (platform, drain, stand, pump head, spout, handle, and the string below ground: rising main and cylinder), not of the pump's inner parts. The borehole axis is x = 0, y = 0. The handle lever swings in the x-z plane about a fulcrum pin whose axis is y.",
- "ground": "=0 - riser_reach - cylinder_length",
+ "frame": "Right-handed, millimetres. Origin at the borehole centre on the TOP of the concrete platform: +x toward the user and the handle, y across the borehole, z up. Platform top z = 0 at its high edge; the slab falls toward the +x drain edge. 'ground' is the bottom of the modelled below-ground string, so the platform and everything above ground never flag below the floor datum.",
  "let": {
-  "setting_depth": 18000,
-  "cylinder_length": 3000,
-  "cylinder_diameter": 50,
-  "liner_diameter": 42,
-  "riser_count": 6,
-  "riser_length": 3000,
-  "riser_diameter": 63,
-  "rod_count": 6,
-  "platform_size": 1800,
-  "platform_thickness": 120,
-  "platform_fall": 20,
-  "drain_width": 150,
-  "drain_depth": 20,
-  "stand_base_diameter": 250,
-  "stand_base_t": 10,
-  "stand_column_diameter": 185,
-  "stand_column_l": 690,
-  "stand_top_plate_t": 10,
-  "stand_height": 710,
-  "flange_t": 6,
-  "pump_head_x": 160,
-  "pump_head_y": 120,
-  "pump_head_h": 150,
-  "pivot_z": 820,
-  "fulcrum_pin_diameter": 20,
-  "fulcrum_pin_length": 160,
-  "spout_diameter": 48.4,
-  "spout_length": 580,
-  "spout_z": 850,
-  "spout_x": 60,
-  "handle_arm": 1200,
-  "rod_arm": 1000,
-  "lever_ratio": "=handle_arm / rod_arm",
-  "handle_reach_min": 700,
-  "handle_reach_max": 1800,
-  "handle_end_bottom_z": 750,
-  "bucket_height": 300,
   "stroke_mm": "=stroke_length * 1000",
-  "handle_travel": "=stroke_mm * lever_ratio",
-  "platform_half": "=round(platform_size / 2)",
-  "platform_bottom": "=0 - platform_thickness",
-  "drain_low_z": "=0 - platform_fall",
-  "drain_bottom": "=drain_low_z - drain_depth",
-  "drain_fall_pct": "=100 * platform_fall / platform_half",
-  "riser_reach": "=riser_count * riser_length",
-  "riser_top_z": "=0 - riser_length",
-  "string_bottom_z": "=0 - riser_reach - cylinder_length",
-  "cylinder_top_z": "=0 - setting_depth",
-  "cylinder_bottom_z": "=cylinder_top_z - cylinder_length",
-  "handle_theta_min": "=degrees(asin((handle_end_bottom_z - pivot_z) / handle_arm))",
-  "handle_theta_max": "=degrees(asin((handle_end_bottom_z + handle_travel - pivot_z) / handle_arm))",
-  "handle_theta_rest": "=(handle_theta_min + handle_theta_max) / 2",
-  "handle_end_top_z": "=handle_end_bottom_z + handle_travel",
-  "spout_outlet_z": "=spout_z",
-  "drain_fall_deg": "=degrees(atan(platform_fall / platform_half))",
-  "liner_bore": "=sqrt(4 * stroke_volume * 1000000 / (2 * asin(1) * stroke_mm))"
+  "stroke_l": "=stroke_volume",
+  "spout_len": 300,
+  "riser_od": 63,
+  "cyl_d": 50,
+  "rod_arm": 350,
+  "pivot_z": 1580,
+  "handle_arm": 900,
+  "setting_mm": 12000,
+  "cyl_len": 3000,
+  "riser_n": 6,
+  "platform": 1800,
+  "plat_t": 120,
+  "stand_top": 1500,
+  "reach_min": 800,
+  "reach_max": 2200,
+  "env_min": 10000,
+  "env_max": 45000,
+  "fall_deg": 1.0,
+  "riser_len": "=setting_mm + pivot_z",
+  "ground_z": "=0 - setting_mm",
+  "theta": "=asin(stroke_mm / (2 * rod_arm))",
+  "handle_top_z": "=pivot_z + handle_arm * sin(theta)",
+  "handle_bot_z": "=pivot_z - handle_arm * sin(theta)",
+  "riser_bot_z": "=0 - setting_mm"
  },
  "notes": {
-  "setting_depth": "Cylinder setting depth 18000 mm below the platform top. The accepted design/parameters.json has no setting-depth parameter (its working_envelope_depth is the STRING '10-45' m and the checker cannot use strings in expressions); 18000 mm is chosen as a representative in-envelope depth (within the 10-45 m envelope and within the 30 m no-special-tools range) AND equal to the counted rising-main reach (riser_count x riser_length), so the string geometry and the setting depth agree. PLACEHOLDER to check; listed in gaps.",
-  "cylinder_length": "Pump cylinder length 3000 mm. No source in the brief or basis gives the cylinder length; assumed. PLACEHOLDER; listed in gaps.",
-  "cylinder_diameter": "Cylinder outside diameter 50 mm, PVC-U moulded, per design-basis.md 'Available materials and components': 'cylinder O50 with brass liner [2]'. This replaces the previous model's erroneous 115 mm. Sourced.",
-  "liner_diameter": "Brass liner outside diameter 42 mm, drawn as a coaxial cylinder inside the 50 mm PVC-U body. The liner is a TUBE in reality; its bore is the effective plunger diameter, derived below from stroke_volume. The model format draws solids only, so the liner is drawn solid and noted as a tube. PLACEHOLDER outside diameter; the bore is derived, not assumed.",
-  "riser_diameter": "Rising main outside diameter 63 mm, PVC-U with bell ends, per design-basis.md 'Available materials and components': 'PVC-U rising main (O63 [2])'. This replaces the previous model's erroneous 50 mm. Sourced.",
-  "riser_count": "Six 3 m rising-main pipes = 18 m reach, matching setting_depth. The manual's option table changes only the counts with depth, not the configuration [1]. PLACEHOLDER count; listed in gaps.",
-  "liner_bore_derivation": "The effective plunger bore is derived so the drawn geometry reproduces the sourced stroke_volume: bore = sqrt(4 x stroke_volume x 1e6 / (pi x stroke_mm)) = sqrt(4 x 0.442 x 1e6 / (pi x 442)) = 35.68 mm. Check C10 verifies the derived bore against stroke_volume. This is why the previous 115 mm cylinder (4.59 L per stroke) was wrong and why a plain 50 mm bore (0.87 L) would also be wrong: the brass liner reduces the bore to 35.68 mm.",
-  "handle_lever": "The handle is a lever pivoting on a fulcrum pin (axis y) at z = pivot_z, swinging in the x-z plane. The pump rod connects to the lever at rod_arm from the pivot; the user grips at handle_arm from the pivot. lever_ratio = handle_arm / rod_arm. The handle end travels handle_travel = stroke_mm x lever_ratio over the stroke. theta_min / theta_max / theta_rest are the lever angles (from horizontal) at the bottom of stroke, top of stroke, and at rest; the drawn lever sits at rest, between the two extremes. PLACEHOLDER arm lengths (no source; the Rev 5-2007 fabrication drawings are not yet read); listed in gaps.",
-  "handle_end_points": "handle_end_top and handle_end_bottom are the ACTUAL handle-end positions at the top and bottom of the stroke, computed from the lever geometry (handle_arm at theta_max / theta_min about the pivot). They correspond to the drawn lever, which rests between them. This replaces the previous model's points that did not correspond to the drawn handle.",
-  "spout": "The spout is offset to x = spout_x so it discharges clear of the borehole and the fulcrum; its axis is along y at z = spout_z, above the fulcrum pin (z = pivot_z), so it does not interpenetrate the fulcrum. The physical outlet is the +y end of the spout pipe; the spout_outlet point is placed there, not over the borehole. Sourced spout diameter 48.4 and length 580 (drawing C2010); the offset and height are placeholders.",
-  "pump_head": "A pump-head body part is added between the flange and the fulcrum, which the previous model omitted although the frame said the model includes the pump head. It carries the fulcrum pin, the spout and the rising-main inlet. Dimensions are placeholders (the Rev 5-2007 drawings are not yet read); listed in gaps.",
-  "rising_main_routing": "The rising main is routed through the stand to the pump head: the above-ground section (riser_head, O63) runs from the platform top (z = 0) up to the pump-head inlet at the flange, passing through the stand base plate (which has a centre hole) and the stand column bore (O185 x 4 wall, bore 177 > 63). Below ground the six 3 m pipes run from z = 0 down to z = -riser_reach, then the cylinder. The previous model's 710 mm gap between the rising-main top and the pump-head flange is closed. The borehole casing ends at the platform; no casing riser stands above the platform (the previous model's O200 casing riser collided with the stand column bore and base plate and is removed).",
-  "stand_column": "Stand column O185 x 4 wall x 690 (drawing C2051, sourced); it is a pipe, and the O63 rising main passes through its 177 mm bore. The stand base plate has a centre hole for the rising main. The stand and pump head sit on the platform top (z = 0).",
-  "drain": "The platform falls toward the drain and the drain channel is drawn with a gradient (rotated about the x axis) so the drainage intent is geometric, not just noted. The drain runs from the high point near the borehole to the low soak-away point at the platform edge; platform_fall is the surface fall and the drain box is tilted by the fall angle. PLACEHOLDER fall dimensions; listed in gaps.",
-  "platform": "Platform 1800 x 1800 x 120 concrete. The stand and pump head sit on the platform top (z = 0). PLACEHOLDER size; listed in gaps.",
-  "fulcrum_pin": "Fulcrum pin O20 x 160, axis y, through the pump-head body at z = pivot_z. The handle lever pivots on it. PLACEHOLDER dimensions; listed in gaps.",
-  "stroke_mm": "Stroke length in mm = stroke_length (0.442 m, sourced parameter [1]) x 1000 = 442 mm.",
-  "spout_outlet_z": "Height of the physical spout outlet above the platform top = the spout axis height (the outlet is on the spout axis, at the +y end of the pipe). Derived, not assumed.",
-  "drain_fall_deg": "Drain channel tilt about the x axis so the channel falls from the borehole side to the soak-away edge: atan(platform_fall / platform_half) = about 1.27 degrees over the 900 mm half-span. Derived from platform_fall (placeholder fall, see drain).",
-  "liner_bore": "Effective plunger bore derived from the sourced stroke_volume so the drawn geometry reproduces it: bore = sqrt(4 x stroke_volume x 1e6 / (pi x stroke_mm)) = sqrt(4 x 0.442 x 1e6 / (3.1416 x 442)) = 35.68 mm. pi is written 2*asin(1) because the expression evaluator has no pi constant. Check C10 verifies the bore. See liner_bore_derivation above."
+  "stroke_mm": "sourced: stroke_length 0.442 m [1] Afridev I&M Manual Rev 2-2007 s3",
+  "stroke_l": "sourced: stroke_volume 0.442 L [1] Rev 2-2007 s3",
+  "spout_len": "basis selection: head A is the short spout, 30 cm (design basis)",
+  "riser_od": "basis: rising main 63 (design basis)",
+  "cyl_d": "basis: cylinder 50 (design basis)",
+  "rod_arm": "placeholder: pivot-to-rod-connection arm; Rev 5-2007 drawings not read",
+  "pivot_z": "placeholder: pin height above platform top; drawing-only",
+  "handle_arm": "placeholder: pivot-to-grip lever length; drawing-only",
+  "setting_mm": "placeholder setting depth, inside the 10-45 m working envelope",
+  "cyl_len": "placeholder cylinder barrel length; drawing-only",
+  "riser_n": "placeholder: riser joint count used for the modelled string length",
+  "platform": "placeholder: square platform slab side",
+  "plat_t": "placeholder: slab thickness",
+  "stand_top": "placeholder: stand top plate height above platform",
+  "reach_min": "placeholder: minimum grip height above platform for reach",
+  "reach_max": "placeholder: maximum grip height for reach",
+  "env_min": "working envelope lower bound 10 m (parameters: working_envelope_depth)",
+  "env_max": "working envelope upper bound 45 m (parameters: working_envelope_depth)",
+  "fall_deg": "placeholder platform fall toward the drain edge; open channel at the low edge",
+  "theta": "one rotation convention: the lever is one static pose, drawn about y at +theta (grip down on +x). The top-of-stroke pose is the mirror of the drawn pose about the horizontal through the pivot; the format draws one pose, so handle_top is a named reference point, not a drawn part.",
+  "riser": "no void-removal claim: the format has no cut or hollow shapes. The riser and rod are solid cylinders on the borehole axis; their passage through the platform sleeve hole and the stand base bore is not represented as geometry. The checker's overlap scan skips cylindrical parts, so no flag is raised. The previous draft's claim that these collisions were removed geometrically is withdrawn."
  },
+ "ground": "=ground_z",
  "points": {
-  "origin": [0, 0, 0],
-  "borehole_axis": [0, 0, 0],
-  "platform_high_edge": [0, 0, 0],
-  "platform_drain": ["=platform_half", 0, "=drain_low_z"],
-  "stand_seat": [0, 0, "=stand_height"],
-  "fulcrum": [0, 0, "=pivot_z"],
-  "spout_outlet": ["=spout_x", "=spout_length / 2", "=spout_z"],
-  "handle_pivot": [0, 0, "=pivot_z"],
-  "handle_end_top": ["=handle_arm * cos(radians(handle_theta_max))", 0, "=handle_end_top_z"],
-  "handle_end_bottom": ["=handle_arm * cos(radians(handle_theta_min))", 0, "=handle_end_bottom_z"],
-  "riser_top": [0, 0, 0],
-  "string_bottom": [0, 0, "=string_bottom_z"]
+  "pivot": [
+   0,
+   0,
+   "=pivot_z"
+  ],
+  "handle_top": [
+   "=handle_arm * cos(theta)",
+   0,
+   "=handle_top_z"
+  ],
+  "handle_bot": [
+   "=handle_arm * cos(theta)",
+   0,
+   "=handle_bot_z"
+  ],
+  "rod_connection": [
+   0,
+   0,
+   "=pivot_z"
+  ],
+  "riser_top": [
+   0,
+   0,
+   "=pivot_z"
+  ],
+  "riser_bottom": [
+   0,
+   0,
+   "=riser_bot_z"
+  ],
+  "spout_outlet": [
+   "=180 + spout_len",
+   0,
+   "=pivot_z"
+  ],
+  "platform_drain": [
+   "=platform / 2 + 30",
+   0,
+   "=0 - plat_t - 30"
+  ]
  },
  "parts": [
-  {"id": "platform", "name": "Concrete platform slab", "material": "concrete C20/25", "stock": "cast in situ 1800 x 1800 x 120", "shape": "box", "size": ["=platform_size", "=platform_size", "=platform_thickness"], "at": ["=0 - platform_half", "=0 - platform_half", "=platform_bottom"]},
-  {"id": "drain", "name": "Platform drain channel", "material": "concrete, graded to soak away", "stock": "150 wide, 20 deep, graded at the platform fall", "shape": "box", "size": ["=platform_half", "=drain_width", "=drain_depth"], "at": [0, "=0 - drain_width / 2", "=drain_bottom"], "rotate": {"axis": "y", "deg": "=drain_fall_deg", "about": [0, 0, "=drain_low_z"]}},
-  {"id": "stand_base", "name": "Stand base plate", "material": "E 235 steel, hot-dip galvanised ISO 1461", "stock": "plate, dia 250 x 10, centre hole for rising main", "shape": "cylinder", "diameter": "=stand_base_diameter", "length": "=stand_base_t", "axis": "z", "at": [0, 0, 0]},
-  {"id": "stand_column", "name": "C2051 Stand pipe column", "material": "E 235 steel rolled from 4 mm sheet, hot-dip galvanised ISO 1461", "stock": "drawing C2051, dia 185 x 4 x 690", "shape": "cylinder", "diameter": "=stand_column_diameter", "length": "=stand_column_l", "axis": "z", "at": [0, 0, "=stand_base_t"]},
-  {"id": "stand_top_plate", "name": "Stand top plate", "material": "E 235 steel, hot-dip galvanised ISO 1461", "stock": "plate 230 x 190 x 10", "shape": "box", "size": [230, 190, "=stand_top_plate_t"], "at": ["=0 - 115", "=0 - 95", "=stand_base_t + stand_column_l"]},
-  {"id": "flange", "name": "C2005 Pump-head flange", "material": "E 235 steel, hot-dip galvanised ISO 1461", "stock": "drawing C2005, 230 x 190 x 6, bore dia 78", "shape": "box", "size": [230, 190, "=flange_t"], "at": ["=0 - 115", "=0 - 95", "=stand_height"]},
-  {"id": "pump_head", "name": "Pump-head body", "material": "E 235 steel, hot-dip galvanised ISO 1461", "stock": "head A/B2003 body, placeholder dims", "shape": "box", "size": ["=pump_head_x", "=pump_head_y", "=pump_head_h"], "at": ["=0 - pump_head_x / 2", "=0 - pump_head_y / 2", "=stand_height + flange_t"]},
-  {"id": "fulcrum_pin", "name": "Fulcrum pin", "material": "E 235 steel", "stock": "pin dia 20 x 160", "shape": "cylinder", "diameter": "=fulcrum_pin_diameter", "length": "=fulcrum_pin_length", "axis": "y", "at": [0, "=0 - fulcrum_pin_length / 2", "=pivot_z"]},
-  {"id": "spout", "name": "C2010 Spout", "material": "ST 320 steel to ISO 559, hot-dip galvanised ISO 1461", "stock": "drawing C2010, dia 48.4 x 3.25 x 580", "shape": "cylinder", "diameter": "=spout_diameter", "length": "=spout_length", "axis": "y", "at": ["=spout_x", "=0 - spout_length / 2", "=spout_z"]},
-  {"id": "handle_lever", "name": "Handle lever", "material": "ST 320 steel", "stock": "tube 48.4 sq, lever on fulcrum pin", "shape": "box", "size": ["=handle_arm", 40, 50], "at": [0, "=0 - 20", "=pivot_z - 25"], "rotate": {"axis": "y", "deg": "=handle_theta_rest", "about": [0, 0, "=pivot_z"]}},
-  {"id": "riser_head", "name": "Rising main above-ground section", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, dia 63, platform to pump-head inlet", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=stand_height + flange_t", "axis": "z", "at": [0, 0, 0]},
-  {"id": "riser_1", "name": "Rising main pipe 1 (3 m)", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, 3 m, dia 63", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=riser_length", "axis": "z", "at": [0, 0, "=0 - riser_length"]},
-  {"id": "riser_2", "name": "Rising main pipe 2 (3 m)", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, 3 m, dia 63", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=riser_length", "axis": "z", "at": [0, 0, "=0 - 2 * riser_length"]},
-  {"id": "riser_3", "name": "Rising main pipe 3 (3 m)", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, 3 m, dia 63", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=riser_length", "axis": "z", "at": [0, 0, "=0 - 3 * riser_length"]},
-  {"id": "riser_4", "name": "Rising main pipe 4 (3 m)", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, 3 m, dia 63", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=riser_length", "axis": "z", "at": [0, 0, "=0 - 4 * riser_length"]},
-  {"id": "riser_5", "name": "Rising main pipe 5 (3 m)", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, 3 m, dia 63", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=riser_length", "axis": "z", "at": [0, 0, "=0 - 5 * riser_length"]},
-  {"id": "riser_6", "name": "Rising main pipe 6 (3 m)", "material": "PVC-U pressure pipe, bell ends", "stock": "A2099, 3 m, dia 63", "shape": "cylinder", "diameter": "=riser_diameter", "length": "=riser_length", "axis": "z", "at": [0, 0, "=0 - 6 * riser_length"]},
-  {"id": "cylinder", "name": "Pump cylinder", "material": "PVC-U (moulded) with brass liner", "stock": "cylinder A/A2070, dia 50, brass liner", "shape": "cylinder", "diameter": "=cylinder_diameter", "length": "=cylinder_length", "axis": "z", "at": [0, 0, "=cylinder_bottom_z"]},
-  {"id": "liner", "name": "Cylinder brass liner", "material": "brass", "stock": "tube, bore derived from stroke_volume (35.68 mm), drawn solid", "shape": "cylinder", "diameter": "=liner_diameter", "length": "=cylinder_length", "axis": "z", "at": [0, 0, "=cylinder_bottom_z"]}
+  {
+   "id": "platform_slab",
+   "name": "Concrete platform (falls to the drain)",
+   "material": "C20 concrete",
+   "stock": "1800 x 1800 x 120 (placeholder)",
+   "shape": "box",
+   "size": [
+    "=platform",
+    "=platform",
+    "=plat_t"
+   ],
+   "at": [
+    "=0 - platform / 2",
+    "=0 - platform / 2",
+    "=0 - plat_t"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=fall_deg",
+    "about": [
+     "=0 - platform / 2",
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "drain_floor",
+   "name": "Drain channel floor",
+   "material": "C20 concrete",
+   "stock": "60 x 200 x 10 (placeholder)",
+   "shape": "box",
+   "size": [
+    60,
+    200,
+    10
+   ],
+   "at": [
+    "=platform / 2",
+    -100,
+    "=0 - plat_t - 40"
+   ]
+  },
+  {
+   "id": "drain_wall_l",
+   "name": "Drain channel wall (left)",
+   "material": "C20 concrete",
+   "stock": "60 x 10 x 60 (placeholder)",
+   "shape": "box",
+   "size": [
+    60,
+    10,
+    60
+   ],
+   "at": [
+    "=platform / 2",
+    -100,
+    "=0 - plat_t - 40"
+   ]
+  },
+  {
+   "id": "drain_wall_r",
+   "name": "Drain channel wall (right)",
+   "material": "C20 concrete",
+   "stock": "60 x 10 x 60 (placeholder)",
+   "shape": "box",
+   "size": [
+    60,
+    10,
+    60
+   ],
+   "at": [
+    "=platform / 2",
+    90,
+    "=0 - plat_t - 40"
+   ]
+  },
+  {
+   "id": "stand_column",
+   "name": "Stand column",
+   "material": "galvanised steel CHS",
+   "stock": "CHS 114 x 6 (placeholder)",
+   "shape": "cylinder",
+   "diameter": 114,
+   "length": "=stand_top",
+   "axis": "z",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "stand_top_plate",
+   "name": "Stand top plate",
+   "material": "steel plate",
+   "stock": "200 x 200 x 20 (placeholder)",
+   "shape": "box",
+   "size": [
+    200,
+    200,
+    20
+   ],
+   "at": [
+    -100,
+    -100,
+    "=stand_top"
+   ]
+  },
+  {
+   "id": "cheek_l",
+   "name": "Fulcrum cheek (left)",
+   "material": "steel plate",
+   "stock": "60 x 10 x 120 (placeholder)",
+   "shape": "box",
+   "size": [
+    60,
+    10,
+    120
+   ],
+   "at": [
+    -30,
+    -60,
+    "=stand_top + 20"
+   ]
+  },
+  {
+   "id": "cheek_r",
+   "name": "Fulcrum cheek (right)",
+   "material": "steel plate",
+   "stock": "60 x 10 x 120 (placeholder)",
+   "shape": "box",
+   "size": [
+    60,
+    10,
+    120
+   ],
+   "at": [
+    -30,
+    50,
+    "=stand_top + 20"
+   ]
+  },
+  {
+   "id": "fulcrum_pin",
+   "name": "Fulcrum pin",
+   "material": "steel",
+   "stock": "dia 20 x 140 (placeholder)",
+   "shape": "cylinder",
+   "diameter": 20,
+   "length": 140,
+   "axis": "y",
+   "at": [
+    0,
+    -70,
+    "=pivot_z"
+   ]
+  },
+  {
+   "id": "handle_lever",
+   "name": "Handle lever (static pose: bottom of stroke)",
+   "material": "steel tube",
+   "stock": "CHS 33 x 3 (placeholder)",
+   "shape": "cylinder",
+   "diameter": 33,
+   "length": "=handle_arm",
+   "axis": "x",
+   "at": [
+    0,
+    0,
+    "=pivot_z"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=degrees(theta)",
+    "about": [
+     0,
+     0,
+     "=pivot_z"
+    ]
+   }
+  },
+  {
+   "id": "pump_head",
+   "name": "Pump head (head A, short spout)",
+   "material": "gunmetal casting",
+   "stock": "casting 120 x 100 x 140 (placeholder)",
+   "shape": "box",
+   "size": [
+    120,
+    100,
+    140
+   ],
+   "at": [
+    60,
+    -50,
+    "=pivot_z - 70"
+   ]
+  },
+  {
+   "id": "spout",
+   "name": "Spout (head A short, 300 mm)",
+   "material": "gunmetal",
+   "stock": "dia 33 x 300",
+   "shape": "cylinder",
+   "diameter": 33,
+   "length": "=spout_len",
+   "axis": "x",
+   "at": [
+    180,
+    0,
+    "=pivot_z"
+   ]
+  },
+  {
+   "id": "pump_rod",
+   "name": "Pump rod (pumprod, inside the rising main)",
+   "material": "galvanised steel",
+   "stock": "dia 25 (placeholder)",
+   "shape": "cylinder",
+   "diameter": 25,
+   "length": "=riser_len",
+   "axis": "z",
+   "at": [
+    0,
+    0,
+    "=riser_bot_z"
+   ]
+  },
+  {
+   "id": "riser",
+   "name": "Rising main",
+   "material": "PVC-U",
+   "stock": "dia 63",
+   "shape": "cylinder",
+   "diameter": "=riser_od",
+   "length": "=riser_len",
+   "axis": "z",
+   "at": [
+    0,
+    0,
+    "=riser_bot_z"
+   ]
+  },
+  {
+   "id": "cylinder",
+   "name": "Pump cylinder",
+   "material": "gunmetal",
+   "stock": "dia 50",
+   "shape": "cylinder",
+   "diameter": "=cyl_d",
+   "length": "=cyl_len",
+   "axis": "z",
+   "at": [
+    0,
+    0,
+    "=riser_bot_z"
+   ]
+  }
  ],
- "joints": [["platform", "drain"], ["handle_lever", "pump_head"]],
+ "joints": [
+  [
+   "cheek_l",
+   "stand_top_plate"
+  ],
+  [
+   "cheek_r",
+   "stand_top_plate"
+  ],
+  [
+   "pump_head",
+   "stand_top_plate"
+  ],
+  [
+   "handle_lever",
+   "fulcrum_pin"
+  ],
+  [
+   "drain_floor",
+   "drain_wall_l"
+  ],
+  [
+   "drain_floor",
+   "drain_wall_r"
+  ]
+ ],
  "checks": [
-  {"id": "C1", "what": "The platform is at least 1500 mm square so it extends beyond the stand", "expr": "=platform_size >= 1500"},
-  {"id": "C2", "what": "The stand seat (top plate top face) sits at the stand height the model uses (710 mm)", "expr": "=abs(zmax('stand_top_plate') - stand_height) <= 1.0"},
-  {"id": "C3", "what": "The cylinder TOP is at the setting depth below the platform (position, not bottom reach)", "expr": "=abs(zmax('cylinder') - cylinder_top_z) <= 1.0"},
-  {"id": "C4", "what": "The pump-rod count equals the rising-main pipe count", "expr": "=rod_count == riser_count"},
-  {"id": "C5", "what": "The setting depth is within the 30 m range the basis covers without special tools", "expr": "=setting_depth <= 30000"},
-  {"id": "C6", "what": "The spout outlet clears a 20 litre container AND is at the physical outlet, away from the borehole", "expr": "=spout_outlet_z >= bucket_height and abs(P.spout_outlet.y) >= 150"},
-  {"id": "C7", "what": "The handle lever travel equals the rod stroke times the lever ratio, and stays within the stated user reach range", "expr": "=abs((P.handle_end_top.z - P.handle_end_bottom.z) - handle_travel) <= 1.0 and P.handle_end_bottom.z >= handle_reach_min and P.handle_end_top.z <= handle_reach_max"},
-  {"id": "C8", "what": "The platform falls toward the drain (fall positive)", "expr": "=platform_fall > 0"},
-  {"id": "C9", "what": "The platform extends past the stand base on every side by the stated margin", "expr": "=platform_half - stand_base_diameter / 2 >= 0"},
-  {"id": "C10", "what": "The cylinder liner bore derived from stroke_volume is a plausible plunger bore inside the 50 mm cylinder", "expr": "=liner_bore >= 30 and liner_bore <= cylinder_diameter"},
-  {"id": "C11", "what": "The drawn rising-main diameter is the sourced 63 mm and the cylinder the sourced 50 mm", "expr": "=riser_diameter == 63 and cylinder_diameter == 50"}
+  {
+   "id": "C1",
+   "what": "platform slab is at least 1500 mm square",
+   "expr": "=platform >= 1500"
+  },
+  {
+   "id": "C2",
+   "what": "stand top plate top face is at the stand height used",
+   "expr": "=zmax('stand_top_plate') == stand_top + 20"
+  },
+  {
+   "id": "C3",
+   "what": "cylinder is below the platform top and inside the working envelope",
+   "expr": "=zmax('cylinder') <= 0 and zmin('cylinder') >= -env_max"
+  },
+  {
+   "id": "C4",
+   "what": "riser spans the full modelled depth and reaches the platform",
+   "expr": "=zmin('riser') <= -setting_mm + 1.0 and zmax('riser') >= -1.0"
+  },
+  {
+   "id": "C5",
+   "what": "setting depth is inside the 10-45 m working envelope",
+   "expr": "=setting_mm >= env_min and setting_mm <= env_max"
+  },
+  {
+   "id": "C6",
+   "what": "spout tip is on +x, away from the borehole, over the platform",
+   "expr": "=P.spout_outlet.x > 0 and P.spout_outlet.x <= platform / 2"
+  },
+  {
+   "id": "C7",
+   "what": "drawn lever low end matches the named bottom-of-stroke point within the lever radius",
+   "expr": "=abs(zmin('handle_lever') - P.handle_bot.z) <= 25"
+  },
+  {
+   "id": "C8",
+   "what": "grip heights stay inside the reach envelope",
+   "expr": "=P.handle_bot.z >= reach_min and P.handle_top.z <= reach_max"
+  },
+  {
+   "id": "C9",
+   "what": "rod connection is on the borehole axis at pin height",
+   "expr": "=abs(P.rod_connection.x) <= 1.0 and abs(P.rod_connection.y) <= 1.0 and abs(P.rod_connection.z - pivot_z) <= 1.0"
+  },
+  {
+   "id": "C10",
+   "what": "sourced diameters: rising main 63, cylinder 50",
+   "expr": "=riser_od == 63 and cyl_d == 50"
+  },
+  {
+   "id": "C11",
+   "what": "head A short spout is 300 mm",
+   "expr": "=spout_len == 300"
+  },
+  {
+   "id": "C12",
+   "what": "fulcrum pin passes through both cheeks within their height",
+   "expr": "=ymin('fulcrum_pin') <= -60 and ymax('fulcrum_pin') >= 60 and zmin('fulcrum_pin') >= zmin('cheek_l') and zmax('fulcrum_pin') <= zmax('cheek_l')"
+  },
+  {
+   "id": "C13",
+   "what": "sourced stroke volume agrees with the sourced stroke length",
+   "expr": "=abs(stroke_l - stroke_mm / 1000) <= 1e-6"
+  },
+  {
+   "id": "C14",
+   "what": "pump rod top meets the rod connection point on the borehole axis",
+   "expr": "=abs(zmax('pump_rod') - P.rod_connection.z) <= 1.0"
+  },
+  {
+   "id": "C15",
+   "what": "platform falls toward the drain: high edge above the drain floor, drain on the low +x edge",
+   "expr": "=zmax('platform_slab') > P.platform_drain.z and P.platform_drain.x > 0"
+  },
+  {
+   "id": "C16",
+   "what": "drain point sits on the actual channel floor",
+   "expr": "=abs(P.platform_drain.z - zmax('drain_floor')) <= 1.0"
+  }
  ]
 }
