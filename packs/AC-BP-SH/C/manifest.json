@@ -26,16 +26,15 @@
       "no drawing or CAD model yet: the model stage is not accepted",
       "no nameplate yet: made at release",
       "pack.html, pack.pdf and okh.yml are made at release",
-      "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
       "the calculations stage is not accepted yet",
       "the costs stage is not accepted yet",
       "the materials stage is not accepted yet",
-      "the materials stage is not accepted yet; the costs stage is not accepted yet",
-      "the operation stage is not accepted yet"
+      "the materials stage is not accepted yet; the costs stage is not accepted yet"
     ],
     "limitations": [
       "a draft: not built, not independently reviewed, not released",
+      "the operation stage is carried unchanged from revision B",
       "basis (job 2787): Delivery scope (finding 0, finding 12): the revision B review compared a 60-file manifest against a 28-file attachment; this basis stage delivers only the four files it owns, so the 23/23 check_report, tools/, drawings, CAD exports and manifest cannot be re-derived from it. The later stages (calculations, drawings, documentation) must deliver and list the full set.",
       "basis (job 2787): CHANGELOG.md (finding 1): the stretcher-screw wording fix ('thread split ~45 mm spreader / ~45 mm stretcher') belongs to the documentation stage. The finding quotes key 'screw_counterbores', which the template's parameters.json does not hold; per the review-15 confirmation rule this is recorded here, not acted on.",
       "basis (job 2787): Stretcher longitudinal position (finding 2): the stretcher's datum (offset from leg inner faces or beam centreline) is not stated in the template's parameters.json (which holds no geometry.stretcher entry), the brief, or the finding's own quoted keys. It must be added as a controlled parameter and drawing dimension at the drawing stage; this basis stage cannot invent a value.",
@@ -48,6 +47,13 @@
       "basis (job 2787): Point-load assumption wording (finding 11): the finding quotes assumption text ('no concentrated load on the web or between supports') and screw positions (65/305 mm) that are not in the template's design-basis.md (its 'Assumptions and limits' section has three unnumbered bullets); per the review-15 rule this is not a finding against the basis files. Its substance is nevertheless made explicit in revision C's assumptions: the point load is checked against the web's panel-screw pattern rather than excluded.",
       "basis (job 2787): ETA edition comparison (finding 7, residual): the edition check was performed (EOTA entry 21435, version 7, issued 2025-08-20), but the 2025 issue's PDF was not located, so a table-by-table comparison of all 73 pages against the cited 2022 values is outstanding and recorded in sources/sources.md.",
       "basis (job 2787): Review 15 UNCHECKED items (findings 13-19): the deterministic checks, drawings as delivered artifacts, Keila stock-plan alternative, other supplier prices, the full ETA comparison, the EN 1995-1-1 clause text, and physical buildability were not checked by that review and cannot be checked from the four basis files; they carry to the stages and reviews that own those artifacts."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "materials",
+      "costs",
+      "build"
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -69,6 +75,12 @@
       ]
     }
   ],
+  "carried": {
+    "from": "B",
+    "stages": [
+      "operation"
+    ]
+  },
   "deliverables": {
     "assembly_views": {
       "missing": "no assembly views yet: they follow the model and the build stage"
@@ -106,9 +118,7 @@
       "missing": "the build stage is not accepted yet"
     },
     "licence": "LICENSE.md",
-    "maintenance": {
-      "missing": "the operation stage is not accepted yet"
-    },
+    "maintenance": "operation/maintenance.md",
     "nameplate": {
       "missing": "no nameplate yet: made at release"
     },
@@ -118,9 +128,7 @@
     "okh": {
       "missing": "pack.html, pack.pdf and okh.yml are made at release"
     },
-    "operation": {
-      "missing": "the operation stage is not accepted yet"
-    },
+    "operation": "operation/operating-guide.md",
     "printable_pdf": {
       "missing": "pack.html, pack.pdf and okh.yml are made at release"
     },
@@ -135,7 +143,8 @@
       "missing": "the calculations stage is not accepted yet"
     },
     "schematics": {
-      "missing": "schematics: applicability not yet decided"
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
     },
     "stock_plan": {
       "missing": "the materials stage is not accepted yet"
@@ -155,13 +164,18 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "60297f396b8d93f3cc3dd9294f3235782d8b02bd8e0a11a9df65e9951d6532f2",
-      "bytes": 256
+      "sha256": "7b01b55a3620aa3d765fe01b7dea3fb36cf14568d1efd9e321eb06c2f71b3b62",
+      "bytes": 355
     },
     {
       "path": "LICENSE.md",
       "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
       "bytes": 455
+    },
+    {
+      "path": "README.md",
+      "sha256": "26028688ace0f6aeb672f0992d47aa7b15752f338ecde59feb60ebc52ea2d523",
+      "bytes": 3420
     },
     {
       "path": "design-basis.md",
@@ -175,13 +189,23 @@
     },
     {
       "path": "engineering/review.md",
-      "sha256": "d335afa7ed04a9d1b58d5717e6114329bfcd5cf55d2a8e3cac24d5dc08a2ee96",
-      "bytes": 3425
+      "sha256": "d9967364bf96d25d63da1f04caf2d5e1e5c8b35e49d57e2d906586646cd3425f",
+      "bytes": 3399
     },
     {
       "path": "evidence/README.md",
       "sha256": "0da1e6ad860978ed210cef8436d12e1aa7143ba15e11ae0237ce5df66abed616",
       "bytes": 185
+    },
+    {
+      "path": "operation/maintenance.md",
+      "sha256": "7243fabbd98a7bf51fe8630e04852f4edc148579edda48513884da85215726c9",
+      "bytes": 1227
+    },
+    {
+      "path": "operation/operating-guide.md",
+      "sha256": "59337c75db537a3cee3112ad1b3fa3d07ee05e1a55b7cc978384ff63e72d2adc",
+      "bytes": 1205
     },
     {
       "path": "sources/sources.md",
