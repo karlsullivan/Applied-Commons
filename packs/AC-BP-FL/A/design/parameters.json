@@ -1,71 +1,108 @@
 {
-  "pack_id": "AC-BP-FL",
+  "id": "AC-BP-FL",
   "revision": "A",
-  "stage": "basis",
-  "capability": "ws-metrology",
-  "technology_code": "ws-fixed-gauges",
-  "technology_id": 560,
-  "hazard_class": "low",
-  "design": {
-    "kind": "hand step gauge",
-    "governing_steps_mm": {
-      "GO": 0.30,
-      "NO-GO": 0.35
+  "title": "Step-gap acceptance limit gauge (GO/NO-GO), basis stage — review response",
+  "units": "mm unless stated",
+  "stock": {
+    "grade": "1.2067 / 100Cr6 / 52100 / AISI 52100",
+    "designation_sources": [
+      "hsm-stahl 1.2067 tool steel data page",
+      "eurotechni 100C6/52100/1.2067 flats",
+      "nordisches-handwerk 1.2067 flat bar"
+    ],
+    "delivery_condition": "soft-annealed (weichgeglueht); bought finished, no maker heat treatment",
+    "hardness_reachable_after_HT": "ca. 60 HRC (820-860 C austenitize, oil quench, temper 2x1h at 200 C) — per supplier data; the maker does NOT heat-treat, the bar is bought in the delivered condition",
+    "flat_bar_route": {
+      "note": "the 4.5 x 45 mm SKU is listed 'z.Zt. nicht verfuegbar' (not available); the purchasable flat-bar route is specified instead",
+      "options": [
+        "52 x 2 x 1000 mm at 13.00 EUR (eurotechni)",
+        "56 x 4.5 x 745 mm at 20.50 EUR (eurotechni)"
+      ],
+      "blank_for_250mm_gauge": "56 x 4.5 x 745 mm bar cut to 250 mm: 20.50 EUR x 250/745 = 6.88 EUR per blank (derived, order-of-magnitude)"
     },
-    "gap_band_mm": {
-      "min": 0.30,
-      "max": 0.35
-    },
-    "step_thickness_tolerance_mm": 0.02,
-    "step_face_flatness_parallelism_mm": 0.01,
-    "bar": {
-      "material_class": "1.2067 / AISI 52100 ground flat bar",
-      "thickness_mm": 6,
-      "width_grip_mm": 25,
-      "length_mm": 200,
-      "condition": "ground, stress-relieved; hardened by maker",
-      "mass_g_nominal": 236
-    },
-    "surface_hardness_HRC": "58-62",
-    "reference_temperature_C": 20,
-    "valid_temperature_range_C": [-10, 30],
-    "thermal_expansion_coefficient_per_K": "11e-6 to 13e-6",
-    "duty": {
-      "hand_pressure_N_max": 10,
-      "expected_bending_stress_MPa": 1.0,
-      "governing_failure": "wear of GO step"
-    },
-    "use_case": "pass/fail flat-surface gap check in a small woodshop (drawer/door/assembly fit)",
-    "not_for": [
-      "thread gauging",
-      "bore/plug gauging",
-      "safety-critical inspection (firearm headspace, lifting, pressure, PPE)",
-      "outdoor or humid use",
-      "measuring a gap size (returns a state, not a dimension)"
-    ]
+    "not_available_sku": "nordisches-handwerk 'Stahl - 1.2067 - ca. 4,5 x 45 mm / 56 cm lang', 21.95 EUR (39.20 EUR/m), 'z.Zt. nicht verfuegbar' — listed but not purchasable; NOT the specified stock route",
+    "cut_to_size_supplier": "hsm-stahl lists 1.2067 in flat and round forms, cut to size/custom made"
+  },
+  "geometry": {
+    "bar_length": 200,
+    "bar_thickness": 6,
+    "bar_width": 25,
+    "tongue_width": 25,
+    "go_tongue_thickness_nominal": 0.30,
+    "nogo_tongue_thickness_nominal": 0.35,
+    "go_tongue_length": 15,
+    "nogo_tongue_length": 15,
+    "step_spacing": 60,
+    "edge_break": 0.2,
+    "measuring_face_orientation": "the broad flat faces of the bar carry the steps; the measuring faces are parallel to the datum face and perpendicular to the insertion direction",
+    "datum": "the broad face opposite the steps is the datum face, flat against the workpiece"
   },
   "acceptance": {
-    "GO_step": "enters a gap of at least 0.30 mm",
-    "NO-GO_step": "does not enter a gap of 0.35 mm or larger",
-    "result": "gap admitted by GO and refused by NO-GO = pass; any other result = fail"
+    "band_lower_limit": 0.30,
+    "band_upper_limit": 0.35,
+    "go_step": {
+      "thickness_nominal": 0.30,
+      "tolerance": 0.02,
+      "role": "lower-limit member; a gap PASSES the lower limit by admitting the GO step",
+      "accepts_gaps_of": ">= the measured GO step thickness",
+      "wears_first": true
+    },
+    "nogo_step": {
+      "thickness_nominal": 0.35,
+      "tolerance": 0.02,
+      "role": "upper-limit member; a gap PASSES the upper limit by refusing the NO-GO step",
+      "accepts_gaps_of": "> the measured NO-GO step thickness",
+      "tighter_functional_band": "the NO-GO step sits at the acceptability boundary and is manufactured/checked to the tighter functional tolerance"
+    },
+    "pass_rule": "PASS = gap admits the GO step AND refuses the NO-GO step. FAIL = gap refuses GO (below band) OR admits NO-GO (above band).",
+    "acceptance_uses_measured_actuals": true,
+    "guard_band_note": "acceptance limits are taken from the MEASURED step thicknesses, not the nominal values, so the +/-0.02 mm machining tolerance cannot invalidate the 0.05 mm band (F-003)"
   },
-  "variants": {
-    "planned": "a second band (e.g. 1.0 mm / 1.1 mm, or a multi-step) for a later revision",
-    "rationale": "the technology record permits multiple bands per gauge; revision A ships one governing band"
+  "forces": {
+    "duty_force_N": 5,
+    "lever_mm": 15,
+    "no_levering": true,
+    "bending_check": {
+      "tongue_section": "b = 25 mm, t = 0.30 mm (GO tongue, thinnest load-bearing section)",
+      "section_modulus_mm3": 0.375,
+      "stress_5N_15mm_MPa": 200,
+      "stress_10N_15mm_MPa": 400,
+      "stress_10N_60mm_MPa": 1600,
+      "verdict": "10 N at 60 mm lever (1600 MPa) fails — exceeds yield of hardened 1.2067 and would bend the tongue; duty revised to 5 N at <=15 mm lever (200 MPa), which is within the elastic range"
+    }
   },
-  "assumptions_to_check": [
-    "gap band 0.30-0.35 mm is the chosen class; not yet verified against a survey of real workshop gaps",
-    "thickness band +/-0.02 mm is half the 0.05 mm gap class; not the ISO/ASME 10% thread-gauge doctrine",
-    "bar bought ground and stress-relieved; supplier condition and bar tolerance to be confirmed at order",
-    "10 N hand pressure is the duty assumption; tighten wear check if users push harder",
-    "wear flag at ~70% of original GO thickness is the inproteq guidance, not a fixed rule; set the site's own limit and record it"
-  ],
-  "sources": "see sources/sources.md; citations are inline numbers [1]..[11] in design-basis.md",
-  "provenance": {
-    "generated_by": "ac-research pack-draft job",
-    "job": "kanban apollo t_51b762ad",
-    "input_attachment": "ac-input-2790.json",
-    "generated_on": "2026-12-27",
-    "basis_files": ["design-basis.md", "sources/sources.md", "ATTRIBUTION.md"]
-  }
+  "temperature": {
+    "reference_temperature_C": 20,
+    "cte_per_K": "11.0-13.0 x 10^-6 /K (steel)",
+    "drift_per_10K_um": "0.036-0.042",
+    "drift_per_40K_um": "0.144-0.168",
+    "valid_range": "indoor unheated workshop, about -10 C to +30 C; drift is negligible against the 0.05 mm band",
+    "note": "drift computed from the STEP thickness (0.30/0.35 mm), not the 6 mm bar thickness — the earlier revision used 6 mm and got 0.72/2.9 um (F-008)"
+  },
+  "wear": {
+    "governing_failure": "wear, not breakage",
+    "go_wears_faster": true,
+    "reject_threshold": "flag the gauge for closer monitoring or planned replacement once it has consumed roughly 70-80% of its allotted wear tolerance (thread-gauge practice adopted by analogy; the GO-wears-faster split is an assumption)",
+    "check_interval": "every 50 checks of use or every 6 months, whichever comes first, and when any visible sign of wear appears",
+    "check_member": "the GO step is the member that wears first and is checked at every interval"
+  },
+  "metrology": {
+    "regulated_instrument": false,
+    "mid_scope": "outside MID: Directive 2014/32/EU applies to instruments in Annexes III-XII; a hand-held gap gauge is not within them; Member-State prescription is optional and none is assumed for shop-floor gap checking",
+    "if_trade_relevant": "if ever used for a safety-relevant or trade-legally relevant measurement, that use is outside this pack and requires certified gauges"
+  },
+  "duty": {
+    "handheld": true,
+    "occasional": true,
+    "force_N": 5,
+    "force_note": "gentle hand pressure, about 5 N; not a pry bar, not a drift, not a punch",
+    "revised_from": "rev A used 10 N; the bending check on the thin tongue showed 10 N is not acceptable (400 MPa at 15 mm, 1600 MPa at 60 mm)"
+  },
+  "assumptions": [
+    "The 0.30-0.35 mm gap band and the 0.30/0.35 mm step pair are the pack's chosen class, chosen against close-fit limits near the low end of the feeler range; not yet verified against a survey of real workshop gaps.",
+    "The bar is bought in a ground, stress-relieved condition; a hardened bar changes the finishing method (grinding only, no filing).",
+    "The 5 N hand pressure is the pack's duty assumption; if users push harder, the duty changes and the wear check must tighten.",
+    "The wear check interval (every 50 checks or 6 months) is the pack's chosen interval, scaled from the 70-80% wear-buffer practice for thread gauges; it is not a validated interval.",
+    "The GO-wears-faster split between the two steps is an assumption scaled from thread-gauge practice; for a gap gauge the difference may be smaller."
+  ]
 }

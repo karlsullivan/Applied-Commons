@@ -3,7 +3,7 @@
   "id": "AC-BP-FL",
   "revision": "A",
   "title": "Fixed limit gauges (AC original)",
-  "parameters_sha256_12": "d6efb8a95cf3",
+  "parameters_sha256_12": "08ca55e1922b",
   "graph": {
     "design": "ac-bp-fl",
     "capabilities": [
@@ -39,7 +39,14 @@
       "basis (job 2790): design-basis.md / gap band 0.30-0.35 mm: assumption #1. The capability record (ws-metrology) does not pin an acceptance tolerance, so the band is justified from the acceptance-tolerance clusters in the brief and must be confirmed against the capability's own data before Rev B.",
       "basis (job 2790): design-basis.md / cost constraints: the 4-6 EUR retail figure for 6 mm ground flat 1.2067 is an assumption derived from a verified 1.2067 flat-bar retail listing (39.20 EUR/m, 560 mm piece) scaled to the ~200 mm offcut; a supplier quote is needed to fix it.",
       "basis (job 2790): design/parameters.json: carries only the governing parameters with value/unit/source; the full derivations (thermal drift, weak-axis bending, wear buffer) are shown in design-basis.md rather than duplicated here.",
-      "basis (job 2790): Later stages: drawings/step-block geometry and a manufacturing worksheet are not written in this 'basis' stage; the basis fixes dimensions in text for the 'make' stage to turn into drawings."
+      "basis (job 2790): Later stages: drawings/step-block geometry and a manufacturing worksheet are not written in this 'basis' stage; the basis fixes dimensions in text for the 'make' stage to turn into drawings.",
+      "basis (job 3282): The 0.30-0.35 mm gap band is the pack's chosen class, selected against close-fit limits near the low end of the feeler range; it is not yet validated against a survey of real workshop gaps.",
+      "basis (job 3282): The wear-check interval (every 50 checks or 6 months) is scaled by analogy from the 70-80% thread-gauge wear-buffer practice; it is a chosen interval, not a validated one for this gauge.",
+      "basis (job 3282): The 5 N hand-pressure duty is an assumption (gentle hand pressure, no levering); heavier use changes both the bending stress and the wear rate, and the checks would need to tighten.",
+      "basis (job 3282): The specific 4.5 x 45 mm / 56 cm product is listed 'z.Zt. nicht verfuegbar' (not available); the basis specifies the purchasable flat-bar route (52x2x1000 mm, 56x4.5x745 mm) instead of that SKU.",
+      "basis (job 3282): Supplier prices are as-listed on 2026-12-28 and change; the EUR 6.88 per 250 mm blank cost is derived arithmetic, an order-of-magnitude figure, not a quote.",
+      "basis (job 3282): The Chrome-steel designation-equivalence source was dropped because no cache page existed for it; the 1.2067 / 100Cr6 / AISI 52100 / 100C6 equivalence is instead stated from the supplier pages.",
+      "basis (job 3282): Whether 1.2067 flat bar in the exact 25 x 6 mm section is purchasable in the EU was not fully confirmed; suppliers list flat forms and cut-to-size, but the exact section needs a build-stage procurement check."
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -53,6 +60,18 @@
       "stage": "basis",
       "worker": "apollo-hermes",
       "completed_at": "2026-12-27T14:48:29.785391+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3282,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T05:03:01.224771+00:00",
       "files": [
         "ATTRIBUTION.md",
         "design-basis.md",
@@ -142,13 +161,13 @@
   "files": [
     {
       "path": "ATTRIBUTION.md",
-      "sha256": "12e7a678625d9503516ccb21c04c337eea9e4dfd007f20dd89e5fdd2716b439d",
-      "bytes": 1627
+      "sha256": "660ede1354360918fd2895f3fa5e8eaa0c935dd462acb06fd9643296e4d44817",
+      "bytes": 1593
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "df94b7532621634f7acb892f24d15005b867afe39116dd8d68c6d8c6f75fc05a",
-      "bytes": 256
+      "sha256": "fa70c094fbd357c6fb4c4e69cfc8710fdb37ce6de3f18087ae706862f6f80641",
+      "bytes": 270
     },
     {
       "path": "LICENSE.md",
@@ -157,13 +176,13 @@
     },
     {
       "path": "design-basis.md",
-      "sha256": "b90c33354ed3d7735c1abb9da4338868896c5613b3fb134f96d65478c1321eab",
-      "bytes": 19264
+      "sha256": "754ac2ecb7ee2b61e0cac74387f4495b5d5452b0415165b3bbe6abfa8ecc74ce",
+      "bytes": 18507
     },
     {
       "path": "design/parameters.json",
-      "sha256": "d6efb8a95cf3ad2b9ea8a6c49a1cd17f6e5138a07b75be02b35b0e7037d8df15",
-      "bytes": 2776
+      "sha256": "08ca55e1922bd812aae4d1869c8521e74f3f52bb6dacbb3568c332b363dbb81f",
+      "bytes": 6357
     },
     {
       "path": "engineering/review.md",
@@ -177,8 +196,8 @@
     },
     {
       "path": "sources/sources.md",
-      "sha256": "66dd3c229949ecf77d62994468ec369b40894345c5e2ca1a752ba785539219eb",
-      "bytes": 5725
+      "sha256": "765f0f216960f092b8aeab71ecaff478f81476450291ec5f569df1004318dc62",
+      "bytes": 3365
     }
   ]
 }

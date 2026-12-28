@@ -1,25 +1,8 @@
-# Attribution
+# Attribution: AC-BP-FL revision A
 
-- Design, calculations, and documents: Applied Commons. Revision A of this pack
-  (AC-BP-FL, fixed limit gauges) was drafted by an AI engineering run (the
-  ac-research profile on Hermes Agent) for independent review. It is not
-  certified by any person or body.
-- The technology and capability knowledge this basis draws on (fixed limit
-  gauges; workshop metrology; the go/no-go pass-fail principle; the wear,
-  temperature, and safety-critical-misapplication failure modes) comes from the
-  Applied Commons knowledge base as supplied in the task input attachment
-  (`ac-input-2790.json`): technology record id 560 (ws-fixed-gauges, approved,
-  E4 established engineering) and the capability findings on go/no-go gauging,
-  feeler gauges, gauge blocks, and material-measure regulation. These are cited,
-  not copied.
-- Source values: the material-class identity and composition of 1.2067 /
-  100Cr6 / AISI 52100 ground flat bar; the 20 °C dimensional reference; the
-  steel thermal-expansion coefficient; the MID scope and optionality clauses;
-  and the retail price point. All are cited, not copied; see
-  `sources/sources.md`. Every load-bearing claim carries a verbatim evidence
-  quote attached to the citation ledger (evidence mode).
-- The gap band (0.30–0.35 mm), the ±0.02 mm thickness band, the 10 N duty
-  assumption, and the ~6 EUR cost are the pack's own chosen values, flagged as
-  assumptions to check in `design-basis.md`. They are not taken from any source
-  and are not yet verified against a primary measurement.
-- No personal data, credentials, or connection strings appear in this pack.
+- Design basis, parameters, acceptance logic and all corrections (F-001…F-008) authored for the AC build pack AC-BP-FL, basis stage, revision A, on 2026-12-28.
+- Every factual claim about go/no-go gauging, feeler gauges, thermal expansion, gauge-block reference temperature, wear practice and the MID scope is carried by a cited source [1]–[9] listed in sources/sources.md; quotes are verbatim from pages cached during this run and were verified mechanically (32 quotes checked, 0 failures).
+- Numerical values computed in this run (bending stress 400 MPa at 10 N and 200 MPa at 5 N on the 0.30 mm tongue; thermal drift 0.036–0.168 µm per 10–40 K; €6.88 blank cost) are derived arithmetic from cited inputs (CTE 11.0–13.0 ×10⁻⁶/K, step thicknesses, listed prices), not copied from any source.
+- Corrections relative to the reviewed revision: F-001 acceptance logic inverted back to the correct gap semantics; F-002/F-004 bending recomputed on the step tongue with the correct section and lever, duty revised to 5 N; F-005/F-006 material and availability stated from the actual supplier pages including the not-available SKU; F-007 gauge-block 20 °C practice quoted; F-008 all evidence quotes verified verbatim against cached page text.
+- The Chrome-steel candidate citation was dropped: no cached page existed for it, and an uncached URL cannot be cited.
+- Superseded material: the reviewed revision's basis text (T4 shim logic, 150 mm³ section, 0.72/2.9 µm drift) is not reused except where explicitly quoted as the correction target.
