@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage (draft job 3296) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 3296) was reviewed by AC's worker (pack review 30: approve); the calculations stage is being drafted.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -113,6 +113,29 @@ revise: correct the back-panel material-direction mislabel (major - the check us
 3. (minor), design/parameters.json fixing_timber_frame.cleat_shear_capacity_lower_bound_N: The governing timber-frame case (635 N dynamic shear against a 712 N lower-bound cleat capacity = 0.89 utilisation) is arithmetic on a single lower-bound figure quoted from a public US DIY article ('each lag into a wood stud at around 80-100 lb'), not a declared-capacity fixing. House conventions require metric stock and fixings with declared capacities (C24/ISO, European Technical Assessment or a manufacturer's declared load). sources/sources.md correctly flags the article as non-standard guidance, and the thin 0.89 margin is disclosed, but the pack does not state what the calculations stage must resolve to turn this into a verified margin. Suggested: At the calculations stage, replace the blog-derived 712 N with a declared-capacity metric fixing appropriate to the actual lag/screw and substrate, state the partial factors, and build the bearing/pivot fixing model (the same re-derivation already required for the withdrawn 672 N pull-out) so the 0.89 becomes a modelled margin rather than a number 
 
 Not checked in this review: S1 (OSHA 1910.176), S2 (Tapcon performance tables), S3 (NCMA TEK 12-3C) and S6 (Krovel) primary documents were not independently re-fetched; I relied on the pack's verbatim quotes for those and checked them for internal consistency only. The Metsa (S4) and Suburban Toolbox (S5) values are the two I re-retrieved and verified directly.; The pivot/bearing fixing model for the wall-cleat tension/pull-out case is deferred by the pack to the calculations stage; I could not verify the 0.89 timber utilisation or any tension utilisation as a modelled joint, only as single-line arithmetic.; The actual grain direction of the back panel in the built carcass (which sets whether fm,a or fm,b governs) depends on the final cut orientation and is not stated in the pack.; Physical buildability, fabrication tolerances and assembly were not tested; this is a basis-stage document review, and the calculations, materials, costs, build and operation stages are not yet drafted (per check_report), so their files are not findings..
+
+### Basis stage, as returned by draft job 3296: pack review 30
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude Opus 5.5 (claude-opus-5-5) in the maintainer's Claude Code session, 2026-12-28, at the maintainer's request: a different model from the drafting run; the same brief and files as the Mistral review; no web access (pack-review job 3302); queued by the pipeline |
+| Scope | the basis stage's files, read against the stages drafted before it |
+| Date | 2026-12-28 |
+| Recommendation (approve, revise, reject) | approve |
+
+Stage review by Claude Opus 5.5: verdict pass, 5 findings (0 critical, 0 major, 5 minor).
+
+1. (minor), design-basis.md design-basis.md: The '24 mm fixing-row couple' premise is wrong: the couple is formed by the cabinet cleat and the bottom spacer P11, about 310 mm apart (model: cabinet cleat z 1310-1400, wall cleat 1238-1328, bottom 1000). The dynamic moment 76.5 N m gives about 247 N; the 45 degree bevel can add up to about 638 N outward on the wall cleat. Per fixing that is at most 160 N (4 timber fixings) or 106 N (6 concrete), against 954 N SWL tension for concrete. Evidence: model.json cleat and spacer positions; design-basis.md fixing section. Suggested: State this load path for the calculations stage (its two earlier attempts failed after 65 h).
+
+2. (minor), design-basis.md design-basis.md: Fixings come from US sources (Tapcon 3/16 in, a DIY 712 N figure). Evidence: design-basis.md fixings and sources. Suggested: Use European fixings with declared capacities: HBS to ETA-11/0030 into timber (as in AC-BP-WB and AC-BP-ST) and a concrete screw with an ETA.
+
+3. (minor), design-basis.md design-basis.md: The heading 'Grouted masonry block is NOT acceptable' contradicts the body and installation step 3, which accept grouted block. Evidence: design-basis.md wall types. Suggested: Make the heading say hollow block.
+
+4. (minor), design-basis.md design-basis.md: A proof load equal to the service load shows no margin. Evidence: design-basis.md acceptance. Suggested: Proof at 1.5 x the service load or more.
+
+5. (minor), design-basis.md design-basis.md: The back-panel '300 mm batten' bending check describes supports that do not exist and cannot fail. Evidence: design-basis.md back-panel check. Suggested: Replace it with checks of the cleat-to-back screw and glue shear and of the back-to-carcass joints.
+
+Not checked in this review: sources, standards clauses and prices: this review had no web access; standard part sizes are quoted from the reviewer's knowledge and are to be confirmed against a supplier listing; calculations: re-done by hand from the files, not run.
 
 ## Required before release
 
