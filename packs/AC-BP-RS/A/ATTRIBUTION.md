@@ -1,0 +1,7 @@
+# Attribution
+
+- Design, calculations, drawings and documents: Applied Commons. Revision A of this pack was drafted by an AI engineering run (the ac-research worker, in a maintainer's session) for independent review. It is not certified by any person or body.
+- The design is an original Applied Commons design: a folding, pin-indexed roller stand for supporting long stock. No external design file was copied into it. The duty figures are scaled from the Applied Commons worked example bench, AC-BP-WB revision A, which is itself an Applied Commons design.
+- Material and method values: EN 338:2016 (C24), EN 1995-1-1 and EN 1990 are cited, not copied; see `sources/sources.md`.
+- Knowledge findings used (support spacing, absence of a certified timber capacity scheme, retail cost context) come from the Applied Commons knowledge base as quoted in the job brief; two of the recorded findings name vendor pages (BORA Tool, TrueSquare Workshop) and a retail listing (K-Rauta EE, finding id 4086) behind them. The two vendor URLs were retrieved live on 2026-12-28 and matched their recorded titles; the K-Rauta product pages were not re-fetched. See `sources/sources.md` for how each is cited.
+- Licence: documents in this pack are shared under CC-BY-SA-4.0 and any hardware design files under CERN-OHL-S-2.0, per the Applied Commons licence texts at the pinned repository state (see `Licence.md`, `Licence-Docs.md`, `Licence-Hardware.md`).

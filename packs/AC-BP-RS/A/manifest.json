@@ -1,0 +1,192 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-RS",
+  "revision": "A",
+  "title": "Adjustable roller stand (AC original)",
+  "parameters_sha256_12": "173ca7e67438",
+  "graph": {
+    "design": "ac-bp-rs",
+    "capabilities": [
+      "ws-work-holding"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the costs stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3323): sources/sources.md S8: the K-Rauta EE retail product pages (Okko 103207, Yato YT-79925, knowledge finding 4086) could not be re-fetched; the 33-64 EUR cost band is carried from the knowledge base record only, with no price asserted in the basis.",
+      "basis (job 3323): design-basis.md: the EN 338 / EN 1995-1-1 / EN 1990 values are cited from the standards as used by AC-BP-WB revision A; the standards themselves were not consulted for this pack (purchase required).",
+      "basis (job 3323): design/parameters.json: roller_span and head_beam_length/width are derived from the splay geometry by script (geometry.py); the derived values are marked 'assumption to check' for the calculations stage.",
+      "basis (job 3323): design-basis.md: the tip-stability ratios quoted in the duty table come from the geometry script and are marginal at the worst case; the mitigation (deploy both stands, level feet, no leaning) is stated, but the margin is re-checked in the calculations stage."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "materials",
+      "costs",
+      "build",
+      "operation"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3323,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T23:28:35.029122+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the costs stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the build stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "bc4c1b7e18874b79f7f35e88fad4dd7604cc3a974fd212223731f09fe58d40df",
+      "bytes": 1440
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "7339a4e26c68563dda17424fd6483e5fe64f839ca00fe8e66c876bfaf752fce7",
+      "bytes": 256
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "3f5ffa8c0de0cc2bb10e5c59d45147874f9457007bd8c0db296e7312a81229b6",
+      "bytes": 13798
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "173ca7e674382f2e4787b37c70eb1630f689864396bd10a3a5b949fe5f84ea8b",
+      "bytes": 8016
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "eb61cf37d62e0e844254f0807b2664a5be828c163770f19fb61a3fc01585a602",
+      "bytes": 612
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "d41e41cc9a84a837b8bae0d41a5e68deda36b470036251a8a9311eba70808153",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "d037d282457021732ef062672aaaa78a23f87806cd0ae7902b96af9a958db341",
+      "bytes": 3620
+    }
+  ]
+}
