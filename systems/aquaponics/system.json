@@ -1,8 +1,8 @@
 {
   "format": "ac-productive-system/1",
   "code": "aquaponics",
-  "revision": "B",
-  "date": "2026-12-18",
+  "revision": "C",
+  "date": "2026-12-28",
   "title": "Aquaponics: fish and vegetables from one recirculating water loop",
   "status": "Draft: composed from sources and AC research findings; nothing in it has been measured, and Applied Commons has no aquaponics pack yet",
   "map": "food-production-year-round",
@@ -34,6 +34,69 @@
       {"stage": "Ammonia-nitrogen excreted, nitrified for the plants", "percent": 3, "material": "nutrient-water"}
     ]
   },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Seedlings and water testing",
+      "equipment": ["Propagation bench under cover", "Water test kit for pH, ammonia, nitrite and nitrate; thermometer"],
+      "technologies": ["food-propagation-benches"],
+      "packs": [{"pack": "AC-BP-PB", "revision": "B", "role": "raises the seedlings the beds are planted with (released)"}],
+      "cost": [
+        {"state": "calculated", "value": "190.14 EUR, plus 2 lines not yet priced", "unit": "materials for one propagation bench", "basis": "AC-BP-PB B bill of materials at its dated prices."},
+        {"state": "unknown", "basis": "The test kit is not priced."}
+      ],
+      "enables": "Seedlings to plant into the beds, which do not raise their own, and the daily record of pH and temperature practised before fish depend on it.",
+      "sources": ["srac-5007"]
+    },
+    {
+      "stage": 2,
+      "name": "Media-bed unit with backed-up aeration, warm season",
+      "equipment": ["Fish tank of 1,000 L (an IBC tank)", "Gravel media bed of 3 m2: 2 m3 of gravel per m3 of tank for flood-and-drain beds", "Submersible pump, 2,000 L/h at 1.5 m head", "Air pump with at least two air stones, 5 to 8 L/min of air per m3 of water", "800 Wh battery for the air pump, with automatic changeover and a phone alarm when mains is lost", "Residual-current protection for every pump and cable by the water", "Float valve and water meter for the top-up; net, test kit and thermometer"],
+      "technologies": ["food-aquaponics", "food-aquaponics-media-bed", "centrifugal-pump", "elec-battery-system"],
+      "packs": [],
+      "coming": ["An Applied Commons pack for the unit and its stand: not started"],
+      "cost": [
+        {"state": "evidenced", "value": "USD 700", "unit": "capital for the reference unit (2013 Israeli prices)", "basis": "TP589 Table A7.1.", "source": "fao-tp589"},
+        {"state": "calculated", "value": "about USD 318 a year", "unit": "to run it (2013 Israeli prices)", "basis": "Feed, USD 135, is 42.5 percent of TP589 Table A7.2's running costs: 135 / 0.425. Of the rest, fingerlings 60, seedlings 42 and electricity 30 are recorded here; the other items are not in the findings read.", "source": "fao-tp589"},
+        {"state": "unknown", "basis": "The battery backup and alarms are not priced."}
+      ],
+      "enables": "Fish and vegetables in the warm months: about 30 kg of fish, 360 lettuce heads and 54 kg of tomatoes a year with water at 23 to 26 C (TP589). Fish are stocked only once the air pump has its backup: a 5 W pump runs 72 hours on the battery, and aeration must be back within 20 minutes of a failure (SRAC 453).",
+      "sources": ["fao-tp589", "srac-453", "srac-454"]
+    },
+    {
+      "stage": 3,
+      "name": "Winter operation under cover",
+      "equipment": ["Tank cover and insulation", "A heated enclosure: a polytunnel or an insulated greenhouse", "A water heater sized from the heat loss", "Light for winter vegetables (not assessed)"],
+      "technologies": ["grow-high-tunnel", "grow-passive-solar-greenhouse"],
+      "packs": [],
+      "cost": [
+        {"state": "estimated", "value": "about 9 kWh a day", "unit": "of heat for an insulated 1,000 L tank at 24 C in 4 C air, against 0.8 to 1.3 kWh for the pumps", "basis": "aquaculture.heat_loss with an assumed envelope, 1 percent of the water evaporating a day; not measured."},
+        {"state": "unknown", "basis": "The enclosure, insulation and heater are not priced."}
+      ],
+      "enables": "The unit through winter: warm-water fish need 22 to 32 C; cool-water species need 10 to 20 C, and the sources read give no yields for them (SRAC 5007).",
+      "sources": ["srac-5007"]
+    },
+    {
+      "stage": 4,
+      "name": "Separate solids removal and raft beds",
+      "equipment": ["Settling tank of 15 to 30 minutes' retention: 95 to 380 L at 6.3 to 12.6 L/min", "Separate biofilter: 14 to 28 L of moving-bed media for 150 g of feed a day", "Raft (DWC) beds of 1.5 to 2.5 m2 for 150 g of feed a day, or NFT channels"],
+      "technologies": ["food-fish-ras", "food-aquaponics-dwc", "food-aquaponics-nft", "food-aquaponics-decoupled"],
+      "packs": [],
+      "cost": {"state": "unknown", "basis": "Not priced."},
+      "enables": "More plants per gram of feed: rafts take 60 to 100 g of feed per m2 a day, gravel and NFT a quarter of that (SRAC 454); the sludge leaves as its own stream for soil beds (Connections, below).",
+      "sources": ["srac-453", "srac-454"]
+    },
+    {
+      "stage": 5,
+      "name": "Less bought feed",
+      "equipment": ["Duckweed or Azolla tanks", "Insect larvae rearing"],
+      "technologies": ["feed-insect-larvae-duckweed"],
+      "packs": [],
+      "cost": {"state": "unknown", "basis": "Not priced."},
+      "enables": "Bought feed is the largest running cost, 42.5 percent (TP589); duckweed, Azolla and insect larvae supplement the pellets and do not replace them.",
+      "sources": ["fao-tp589"]
+    }
+  ],
   "processes": [
     {
       "key": "rear",
@@ -197,6 +260,7 @@
     "Feeding-rate ratio for media beds: TP589 uses 50 g/m2/day, SRAC 454 15 to 25 g/m2/day. Which holds for a given crop and climate is untested.",
     "Food safety: no measured pathogen reduction under TP589's hygiene practice.",
     "No Applied Commons aquaponics pack: designs, BOM and acceptance tests come when one is written.",
+    "Of the stage costs only the reference unit's 2013 capital and running costs are sourced; the backup, enclosure, heating and larger-unit parts are not priced.",
     "The graph has no technology records yet for aeration, solids separation or biological filtration: they are filed under aquaculture and recirculating aquaculture until it has."
   ],
   "sources": [

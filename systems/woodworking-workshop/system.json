@@ -1,7 +1,7 @@
 {
  "format": "ac-productive-system/1",
  "code": "woodworking-workshop",
- "revision": "B",
+ "revision": "C",
  "date": "2026-12-28",
  "title": "Woodworking workshop: from sawn stock to finished products",
  "aliases": ["woodshop", "wood shop", "carpentry workshop", "joinery workshop"],
@@ -35,6 +35,100 @@
    {"stage": "Offcuts and kerf", "percent": 11, "material": "offcuts"}
   ]
  },
+ "stages": [
+  {
+   "stage": 1,
+   "name": "Basic portable-tool workspace",
+   "equipment": ["Tape measure (5 m), combination or speed square, sliding bevel, pencil and marking knife", "Circular saw with a fine timber blade and a straightedge guide", "Jigsaw", "Drill/driver with Torx bits T20, T25 and T30; drill bits 2.5, 3 and 4 mm with a countersink; flat or Forstner bits 10 and 12 mm", "Four clamps of 300 mm or more", "Spirit level (1 m)", "Sanding block or random-orbit sander", "Eye and hearing protection and FFP2 dust masks", "A dry floor or yard to cut on, with power"],
+   "technologies": ["wood-hand-and-power-tools", "ws-hand-measuring-layout"],
+   "packs": [],
+   "cost": {"state": "estimated", "value": "about 600 EUR", "unit": "for the starting tools", "basis": "Bosch DIY Estonia recommended prices with VAT, 28 Dec 2026: EasyDrill 18V-40 drill/driver kit with two batteries 122.21, PKS 55 A circular saw 130.68, PST 700 E jigsaw 87.99; PEX 220 A sander 60.49 (Latvian retail). The clamps, hand tools, bits and protection are assumed at about 200 together, not priced item by item.", "source": ["bosch-diy-ee", "aio-pex220a"]},
+   "enables": "Cutting stock to length and breaking down sheet on the floor: enough to make the sawhorses of stage 2.",
+   "sources": ["bosch-diy-ee", "aio-pex220a"]
+  },
+  {
+   "stage": 2,
+   "name": "Workbench and sawhorses",
+   "equipment": ["The starting tools"],
+   "technologies": ["ws-timber-workbenches", "ws-green-woodworking"],
+   "packs": [
+    {"pack": "AC-BP-SH", "revision": "B", "role": "first, made on the floor; every later part is cut on them"},
+    {"pack": "AC-BP-WB", "revision": "B", "role": "second, cut on the sawhorses"},
+    {"pack": "AC-BP-MV", "revision": "B", "role": "optional: clamped to the bench for sawing joints at a comfortable height"}
+   ],
+   "coming": ["A shaving horse for green wood (AC-BP-HS), being drafted"],
+   "cost": [
+    {"state": "calculated", "value": "255.40 EUR, plus 4 lines not yet priced", "unit": "materials for the sawhorse pair and the bench", "basis": "Bills of materials of AC-BP-SH B (112.05 EUR) and AC-BP-WB B (143.35 EUR) at their dated prices; the structural screws and the glue have no price yet."},
+    {"state": "calculated", "value": "127.86 EUR, plus 2 lines not yet priced", "unit": "materials for the Moxon vise", "basis": "AC-BP-MV B bill of materials; 54.75 EUR with the bench's plywood offcut."}
+   ],
+   "enables": "Every later part is cut on the sawhorses and marked out, held and assembled on the bench. Labour about 12 to 16 hours for the pair and the bench (the packs' estimates).",
+   "sources": []
+  },
+  {
+   "stage": 3,
+   "name": "Material and tool storage",
+   "equipment": ["The starting tools, with a compact or right-angle driver", "Plumb line and stud finder for the rack's wall anchors", "A 3D printer only for the rack's printed baseplates; they can be bought or left out"],
+   "technologies": ["ws-modular-storage", "store-rated-racking"],
+   "packs": [{"pack": "AC-BP-ST", "revision": "B", "role": "storage rack for timber, sheets and parts, anchored to the wall studs"}],
+   "coming": ["A wall-hung tool cabinet on a French cleat (AC-BP-TC), being drafted"],
+   "cost": {"state": "calculated", "value": "578.61 EUR, plus 3 lines not yet priced", "unit": "materials for the rack", "basis": "AC-BP-ST B bill of materials at its dated prices."},
+   "enables": "Stock kept flat, dry and off the floor, sorted by size, so it stays straight until it is used: two timber levels of 200 kg, 300 kg of sheet on edge, shelves of 150 kg a bay. Labour about 9 hours, two people for the assembly.",
+   "sources": []
+  },
+  {
+   "stage": 4,
+   "name": "Timber drying and preparation",
+   "equipment": ["Spade, hammer drill with a 14 mm masonry bit, hacksaw or grinder and two 19 mm spanners for the anchors; a load cell for their proof test", "Moisture meter, sample boards and a scale", "A hand plane; a planer-thicknesser for quantity"],
+   "technologies": ["timber-air-drying", "ws-timber-moisture-metering", "timber-visual-strength-grading", "ws-planing-machines"],
+   "packs": [{"pack": "AC-BP-DR", "revision": "C", "role": "outdoor drying rack: a stickered stack on raised beams under a roof strapped to buried anchors"}],
+   "cost": {"state": "calculated", "value": "1,031.29 EUR", "unit": "materials for the drying rack", "basis": "AC-BP-DR C bill of materials, every line priced (28 Dec 2026). The moisture meter, the load cell and a planer are not priced."},
+   "enables": "Local boards from the timber conversion system dried for use: about 3.0 m3 of 25 mm boards a batch, to 20% moisture in about 60 days if stacked in early summer. Dried local boards serve non-structural parts; a part that carries load needs graded timber. Labour about two and a half days.",
+   "sources": []
+  },
+  {
+   "stage": 5,
+   "name": "Repeatable cutting and assembly",
+   "equipment": ["A table saw with its guard, riving knife and push sticks (or a mitre saw for crosscuts only)", "A dust extractor of class M at the saw", "Stop blocks, jigs and gauges"],
+   "technologies": ["ws-stationary-sawing", "ws-fixture-tables", "ws-fixed-gauges", "ws-dust-extraction"],
+   "packs": [],
+   "coming": ["Table-saw outfeed and assembly bench (AC-BP-OF) and crosscut sled with stops (AC-BP-CS): planned", "Roller stand (AC-BP-RS), fixture tables (AC-BP-FT) and fixed limit gauges (AC-BP-FL): being drafted"],
+   "cost": [
+    {"state": "estimated", "value": "377.99 EUR", "unit": "for a site table saw", "basis": "Bosch AdvancedTableCut 52, Bosch DIY Estonia recommended price with VAT, 28 Dec 2026.", "source": "bosch-diy-ee"},
+    {"state": "unknown", "basis": "The extractor is not priced, and the stands, sled and jigs have no pack yet."}
+   ],
+   "enables": "Batches of identical parts: square, repeatable crosscuts and rips to stops, long stock supported in and out of the saw, parts checked against fixed gauges instead of measured each time.",
+   "sources": ["bosch-diy-ee", "trgs-553"]
+  },
+  {
+   "stage": 6,
+   "name": "Production of equipment for other systems",
+   "equipment": ["The workshop of stages 1 to 5"],
+   "technologies": [],
+   "packs": [
+    {"pack": "AC-BP-PB", "revision": "B", "role": "propagation benches for sowing and transplanting (released)"},
+    {"pack": "AC-BP-CH", "revision": "B", "role": "a mobile chicken house for small livestock"},
+    {"pack": "AC-BP-DR", "revision": "C", "role": "drying racks for the timber conversion system"}
+   ],
+   "coming": ["Stands and bed frames for aquaponics: no pack yet"],
+   "cost": [
+    {"state": "calculated", "value": "190.14 EUR, plus 2 lines not yet priced", "unit": "materials for one propagation bench", "basis": "AC-BP-PB B bill of materials at its dated prices."},
+    {"state": "calculated", "value": "1,418.52 EUR, plus 21 lines not yet priced", "unit": "materials for one chicken house", "basis": "AC-BP-CH B bill of materials at its dated prices."}
+   ],
+   "enables": "The workshop starts making for other systems: growing, small livestock and timber drying so far (Connections, below).",
+   "sources": []
+  },
+  {
+   "stage": 7,
+   "name": "Mechanised and digital fabrication",
+   "equipment": ["A CNC router for full sheets", "A 3D printer (FDM) for jigs and small parts", "A laser cutter for templates and thin sheet", "Parametric CAD"],
+   "technologies": ["ws-cnc-routing", "ws-fdm-printing", "ws-laser-cutting", "ws-parametric-cad"],
+   "packs": [],
+   "coming": ["No Applied Commons design yet; the digital fabrication system comes after the timber and machine-shop systems"],
+   "cost": {"state": "unknown", "basis": "No machine chosen or priced."},
+   "enables": "Parts cut from the packs' drawings: sheet parts nested on a full sheet, repeat parts for other systems, and the jigs of stage 5 printed or routed.",
+   "sources": []
+  }
+ ],
  "processes": [
   {
    "key": "equip",
@@ -203,8 +297,8 @@
    "from": ["products"],
    "use": "Drying rack for the timber conversion system",
    "capability": "timber-drying",
-   "packs": [{"pack": "AC-BP-DR", "revision": "B"}],
-   "support": {"state": "calculated", "value": "0.589 m3 of sawn timber, 0.173 m3 of it pressure-treated", "basis": "AC-BP-DR B stock plan."},
+   "packs": [{"pack": "AC-BP-DR", "revision": "C"}],
+   "support": {"state": "calculated", "value": "0.589 m3 of sawn timber, 0.173 m3 of it pressure-treated", "basis": "AC-BP-DR C stock plan (the same as B's)."},
    "conditions": ["A draft: not yet reviewed or released.", "Graded and pressure-treated timber is bought: the timber conversion system does not supply it yet."]
   },
   {
@@ -247,7 +341,8 @@
   "Nothing measured: labour by step, energy, dust captured and the real offcut share are unknown until a build is recorded against a pack's test record.",
   "No floor plan, floor area or electrical supply is stated for the workshop.",
   "Stationary machines (table saw, planer-thicknesser, bandsaw) and traditional joinery are not composed; the extraction figures given are for stationary machines only.",
-  "The Moxon vise, the shaving horse and the wall-hung tool cabinet are being drafted and join this system when a revision of each is published.",
+  "The shaving horse, the wall-hung tool cabinet, the roller stand, the fixture tables and the fixed limit gauges are being drafted, and the outfeed bench and crosscut sled are planned; each joins its stage when a revision is published.",
+  "Stage costs are materials and bought tools only, at dated retail prices; nothing is costed from a build.",
   "How much of each product local timber can supply: it reaches a strength class only through visual grading, and this system does not treat wood."
  ],
  "sources": [
@@ -255,6 +350,8 @@
   {"key": "iarc-62", "title": "IARC Monographs Volume 62: Wood dust and formaldehyde", "publisher": "IARC", "year": "1995", "url": "https://inchem.org/documents/iarc/vol62/wood.html", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "wood dust is a carcinogen"},
   {"key": "osha-dust", "title": "Combustible dust: an explosion hazard", "publisher": "OSHA", "url": "https://www.osha.gov/combustible-dust", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "settled dust as a fire and explosion hazard"},
   {"key": "niosh-hc10", "title": "Hazard control HC10: Control of wood dust from table saws", "publisher": "NIOSH", "url": "https://www.cdc.gov/niosh/docs/hazardcontrol/hc10.html", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "extraction at the machine reduces exposure"},
-  {"key": "osha-1910-215", "title": "29 CFR 1910.215 Abrasive wheel machinery", "publisher": "OSHA", "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "ring test, speed check and guards for abrasive wheels"}
+  {"key": "osha-1910-215", "title": "29 CFR 1910.215 Abrasive wheel machinery", "publisher": "OSHA", "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "ring test, speed check and guards for abrasive wheels"},
+  {"key": "bosch-diy-ee", "title": "Bosch DIY Estonia: EasyDrill 18V-40, PKS 55 A, PST 700 E and AdvancedTableCut 52", "publisher": "Robert Bosch", "year": "2026", "url": "https://www.bosch-diy.com/ee/et/elektritoeoeriistad/saed", "read": "28 Dec 2026", "used_for": "recommended retail prices with VAT for the starting tools and a table saw"},
+  {"key": "aio-pex220a", "title": "Bosch PEX 220 A random-orbit sander", "publisher": "AIO.lv", "year": "2026", "url": "https://aio.lv/en/product--bosch-0603378000--1438678", "read": "28 Dec 2026", "used_for": "a sander's retail price"}
  ]
 }

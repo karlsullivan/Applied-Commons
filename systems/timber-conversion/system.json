@@ -1,8 +1,8 @@
 {
  "format": "ac-productive-system/1",
  "code": "timber-conversion",
- "revision": "A",
- "date": "2026-12-17",
+ "revision": "B",
+ "date": "2026-12-28",
  "title": "Timber conversion: from standing tree to finished product",
  "status": "Draft: composed from sources and pack calculations; nothing in it has been measured",
  "map": "local-timber-conversion",
@@ -83,7 +83,7 @@
    "technologies": ["timber-chainsaw-frame-milling", "timber-mechanised-sawmilling"],
    "packs": [],
    "equipment": ["Chainsaw with a milling frame or guide rail", "Portable, mobile or static band or circular sawmill", "Or a regional sawing service"],
-   "material": "Green boards hold their full green moisture: pine sapwood up to about 134%, spruce sapwood 113%, birch 89% of oven-dry mass (FPL-GTR-117 Table 1, nearest North American species, as used by AC-BP-DR B).",
+   "material": "Green boards hold their full green moisture: pine sapwood up to about 134%, spruce sapwood 113%, birch 89% of oven-dry mass (FPL-GTR-117 Table 1, nearest North American species, as used by AC-BP-DR C).",
    "labour": {"state": "unknown", "basis": "Output per day not sourced for either technology."},
    "energy": {"state": "unknown", "basis": "Fuel or electricity per m3 sawn not sourced."},
    "capacity": {"state": "unknown"},
@@ -103,20 +103,20 @@
    "outputs": ["air-dried-boards"],
    "coproducts": [],
    "technologies": ["timber-air-drying"],
-   "packs": [{"pack": "AC-BP-DR", "revision": "B", "role": "drying rack: a stickered stack on raised beams under a strapped-down roof"}],
+   "packs": [{"pack": "AC-BP-DR", "revision": "C", "role": "drying rack: a stickered stack on raised beams under a roof strapped to buried anchors"}],
    "equipment": ["AC-BP-DR drying rack", "Moisture meter, sample boards and a scale (AC-BP-DR operating guide)"],
    "material": "Air drying stops near the moisture of the outdoor air, about 20%: enough to stop stain and decay fungi and for unheated buildings and outdoor work. Heated interiors need further drying (FPL-GTR-117).",
-   "labour": {"state": "estimated", "value": "2 days to build one rack", "basis": "AC-BP-DR B productive economics: a drafting estimate, not a measurement. Stacking and weighing not estimated."},
+   "labour": {"state": "estimated", "value": "2.5 days to build one rack", "basis": "AC-BP-DR C productive economics: a drafting estimate, not a measurement. Stacking and weighing not estimated."},
    "energy": {"state": "evidenced", "value": 0, "unit": "fuel or electricity", "basis": "Air drying uses only the outdoor air.", "source": "fpl-gtr-117"},
    "capacity": [
-    {"state": "calculated", "value": 3.0, "unit": "m3 of 25 mm boards per rack batch", "basis": "AC-BP-DR B: stack 3600 x 1400 x 1100 mm, 23 courses on 21.5 mm stickers."},
+    {"state": "calculated", "value": 3.0, "unit": "m3 of 25 mm boards per rack batch", "basis": "AC-BP-DR C: stack 3600 x 1400 x 1100 mm, 23 courses on 21.5 mm stickers."},
     {"state": "evidenced", "value": "about 60 days stacked in early summer; 120 days or more stacked in autumn", "unit": "25 mm boards to 20% moisture", "basis": "Southern Wisconsin. Time rises with thickness to the power 1.5; colder climates are slower. Times where a rack stands are to be measured.", "source": "fpl-gtr-117"}
    ],
    "yield": {"state": "evidenced", "value": 96.3, "unit": "% of green sawn volume", "basis": "Shrinkage of 2 parts in 54 (FAO 1990 Table 1). Degrade (stain, checks, warp) comes on top and is not known until a batch is recorded.", "source": "fao-1990"},
    "quality": "Dry when the wettest sample board reads 20% or less, or its mass stops falling for a month. Boards above 20% are not piled solid (AC-BP-DR operating guide; FPL-GTR-117).",
    "economics": {"state": "unknown", "basis": "Saving per m3 = price of bought air- or kiln-dried boards less sawing cost and degrade (AC-BP-DR productive economics); none measured."},
    "alternatives": ["Kiln drying (AC library item X002), needed for heated interiors", "Buy air-dried or kiln-dried stock"],
-   "safety": "A full stack of green 50 mm boards weighs up to about 3.9 t. The roof is strapped down whenever it is on; it is too light to stay on by its weight (AC-BP-DR B).",
+   "safety": "A full stack of green 50 mm boards weighs up to about 3.9 t. The roof is strapped down to its anchors whenever it is on; it is too light to stay on by its weight. The anchor holes are dug before the pads and covered while open (AC-BP-DR C).",
    "sources": ["fpl-gtr-117", "fao-1990"]
   },
   {
@@ -153,7 +153,7 @@
    "material": "Stock is kept dry, straight and off the floor (AC-BP-ST B).",
    "labour": {"state": "estimated", "value": "9 hours, two people for the assembly, to build the rack", "basis": "AC-BP-ST B productive economics: a drafting estimate, not a measurement."},
    "energy": {"state": "n/a"},
-   "capacity": {"state": "calculated", "value": 0.89, "unit": "m3 of dry timber on the rack's two timber levels", "basis": "2 x 200 kg (AC-BP-ST B) at 450 kg/m3, the lightest dry density AC-BP-DR B uses; plus 300 kg of sheets on edge."},
+   "capacity": {"state": "calculated", "value": 0.89, "unit": "m3 of dry timber on the rack's two timber levels", "basis": "2 x 200 kg (AC-BP-ST B) at 450 kg/m3, the lightest dry density AC-BP-DR C uses; plus 300 kg of sheets on edge."},
    "yield": {"state": "unknown", "basis": "Storage losses not measured; FAO 1990 excludes them."},
    "quality": "Boards above 20% moisture are not piled solid (FPL-GTR-117).",
    "economics": {"state": "unknown"},
@@ -205,7 +205,7 @@
   }
  ],
  "products": [
-  {"pack": "AC-BP-DR", "revision": "B", "product": "Timber drying rack", "grade": "C18; beams and bearers pressure-treated", "sawn_m3": 0.589, "treated_m3": 0.173, "used_fraction": 0.796, "log_m3": 1.472},
+  {"pack": "AC-BP-DR", "revision": "C", "product": "Timber drying rack", "grade": "C18; beams and bearers pressure-treated", "sawn_m3": 0.589, "treated_m3": 0.173, "used_fraction": 0.796, "log_m3": 1.472},
   {"pack": "AC-BP-ST", "revision": "B", "product": "Workshop storage rack", "grade": "C24", "sawn_m3": 0.508, "treated_m3": 0.0, "used_fraction": 0.928, "log_m3": 1.27},
   {"pack": "AC-BP-WB", "revision": "B", "product": "Workbench", "grade": "C24", "sawn_m3": 0.077, "treated_m3": 0.0, "used_fraction": 0.893, "log_m3": 0.193},
   {"pack": "AC-BP-SH", "revision": "B", "product": "Sawhorses, pair", "grade": "C24", "sawn_m3": 0.046, "treated_m3": 0.0, "used_fraction": 0.97, "log_m3": 0.115},

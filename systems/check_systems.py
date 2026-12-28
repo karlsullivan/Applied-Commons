@@ -11,6 +11,8 @@ retained section 10. Checks: the fields are there; every process carries the
 ten section 10 headings; every quantity has a value state from the graph's
 scale and the basis or source that state needs; material, source and pack
 references resolve; each product's timber figures match its pack's stock plan;
+an establishment sequence's stages are numbered in order, each with its
+equipment, a costed quantity and what it enables;
 with a graph, every capability and technology code is a live record.
 Exit status 1 when anything fails."""
 import argparse
@@ -130,6 +132,31 @@ def check(system: dict, root: Path = ROOT, graph: dict | None = None) -> list[st
             if not (root / "packs" / d["pack"] / d["revision"] / "manifest.json").is_file():
                 out.append(f"{where}: pack {d['pack']} revision {d['revision']} not found")
         for s in _list(p.get("sources")):
+            if s not in sources:
+                out.append(f"{where}: source {s!r} is not in sources")
+
+    # The establishment sequence, where a system has one: stages in order,
+    # each with its equipment, designs, cost and what it newly enables.
+    stages = system.get("stages")
+    if stages is not None and not isinstance(stages, list):
+        out.append("stages: a list of stages")
+        stages = []
+    for i, st in enumerate(stages or [], 1):
+        where = f"stage {st.get('stage')}"
+        if st.get("stage") != i:
+            out.append(f"{where}: stages are numbered 1, 2, 3 ... in order (expected {i})")
+        for field in ("name", "equipment", "enables"):
+            if not st.get(field):
+                out.append(f"{where}: needs {field}")
+        if "cost" not in st:
+            out.append(f"{where}: needs cost")
+        else:
+            out += _quantity(f"{where} cost", st["cost"], sources)
+        techs.update(st.get("technologies") or [])
+        for d in st.get("packs") or []:
+            if not (root / "packs" / d["pack"] / d["revision"] / "manifest.json").is_file():
+                out.append(f"{where}: pack {d['pack']} revision {d['revision']} not found")
+        for s in _list(st.get("sources")):
             if s not in sources:
                 out.append(f"{where}: source {s!r} is not in sources")
 

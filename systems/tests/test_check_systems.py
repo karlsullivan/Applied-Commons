@@ -25,6 +25,8 @@ def graph_for(system):
         techs.update(p["technologies"])
     for c in system["connections"]:
         caps.update(C._list(c.get("capability")))
+    for st in system.get("stages") or []:
+        techs.update(st.get("technologies") or [])
     return {"needs": [{"code": system["map"]}],
             "capabilities": [{"code": c, "status": "approved"} for c in caps],
             "implementations": [{"code": t, "status": "candidate", "technology": None} for t in techs]}
@@ -132,6 +134,45 @@ def test_a_design_named_as_a_technology_fails():
                                  "technology": "poultry-mobile-housing"})
     fn(s)
     assert any("poultry-farmhack-mobile-coop" in p for p in C.check(s, graph=g))
+
+
+WOOD = SYSTEMS["woodworking-workshop"]
+
+
+def stage_problems(fn):
+    s = copy.deepcopy(WOOD)
+    fn(s)
+    return C.check(s, graph=graph_for(WOOD))
+
+
+def stage_has(fn, text):
+    found = stage_problems(fn)
+    assert any(text in p for p in found), found
+
+
+def test_the_woodshop_sequence_passes_against_its_stand_in_graph():
+    assert WOOD["stages"] and stage_problems(lambda s: None) == []
+
+
+def test_stages_out_of_order_fail():
+    stage_has(lambda s: s["stages"].insert(0, s["stages"].pop(1)), "numbered 1, 2, 3")
+
+
+def test_a_stage_without_cost_or_what_it_enables_fails():
+    stage_has(lambda s: s["stages"][0].pop("cost"), "stage 1: needs cost")
+    stage_has(lambda s: s["stages"][0].pop("enables"), "stage 1: needs enables")
+
+
+def test_a_stage_cost_is_checked_as_a_quantity():
+    stage_has(lambda s: s["stages"][1]["cost"][0].pop("basis"), "stage 2 cost [1]: a calculated value needs its basis")
+
+
+def test_a_stage_pack_that_does_not_exist_fails():
+    stage_has(lambda s: s["stages"][1]["packs"][0].update(revision="Z"), "stage 2: pack AC-BP-SH revision Z not found")
+
+
+def test_a_stage_technology_is_checked_against_the_graph():
+    stage_has(lambda s: s["stages"][6]["technologies"].append("ws-magic"), "technology 'ws-magic' is not a live")
 
 
 def test_graph_codes_are_not_checked_without_a_graph():

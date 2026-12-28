@@ -10,6 +10,7 @@ A system has:
 - `products`: what the chain makes, with figures taken from the packs;
 - `connections`: co-products and outputs used by other capabilities, each with the conditions it holds under;
 - `dependencies`: what the system depends on and how each can be met (local, recovered, repaired, substituted, regional, purchased, reduced);
+- `stages`, optional: the establishment sequence, in the order a builder sets the system up. Each stage has its equipment, the technologies and AC packs it uses, designs still to come, its cost (a quantity) and what it newly enables;
 - `monitoring`, where the system needs it: what to measure, the range to keep, the alarm, how often to check and what to do, each with its source;
 - `aliases`, optional: the everyday words the site's search finds the system by ("woodshop");
 - `open` and `sources`.
