@@ -537,11 +537,11 @@
       "sha256": "e3263f63feec50baa004e593ea1ae866c439d316c039f59d3d8888414f668753"
     },
     {
-      "bytes": 119825,
+      "bytes": 119854,
       "licence": "GPL-3.0-or-later",
       "path": "tools/build.py",
       "role": "source",
-      "sha256": "b2d7a065af12e6a17e044c2fa002779e3afe7357df4a12d4d272b7f79b35395f"
+      "sha256": "6e1d23fa63765e8283668619bd33e948b2355ac879c64d04dbd5865445af3776"
     },
     {
       "bytes": 21504,
@@ -605,6 +605,7 @@
       "ws-woodworking",
       "ws-hand-tools-fastening"
     ],
+    "design": "ac-bp-st",
     "implementation": "proposed: storage for timber, sheets and parts in the proving ground's workshop (stage: Workshop, roadmap item 3)",
     "library_capability": "CAP32",
     "library_items": [

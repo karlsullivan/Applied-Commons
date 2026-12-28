@@ -1920,7 +1920,7 @@ def make_manifest(pack, geo, res, bsum):
         "variant": dict(sorted(dict(geo["p"], quantity=raw["quantity"], width=mm(geo["D"]), height_to_top_rungs=geo["p"]["height"],
                                     height=geo["top_z"]).items())),
         "parameters_sha256_12": geo["param_hash"],
-        "graph": {"need": "local-make-and-repair", "capabilities": ["ws-woodworking", "ws-hand-tools-fastening"],
+        "graph": {"design": raw["id"].lower(), "need": "local-make-and-repair", "capabilities": ["ws-woodworking", "ws-hand-tools-fastening"],
                   "library_items": ["X142"], "library_capability": "CAP32",
                   "note": "AC library finding 299 proposes a capability 'Workshop handling and storage'; undecided, so the workshop capabilities of AC-BP-WB are used",
                   "implementation": "proposed: storage for timber, sheets and parts in the proving ground's workshop (stage: Workshop, roadmap item 3)"},

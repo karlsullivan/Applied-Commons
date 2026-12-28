@@ -1605,7 +1605,7 @@ def make_manifest(pack, geo, res, bsum):
         "library_items_note": "implements the conditioning (air-drying) step of PROC08 only, giving MAT12 from MAT11; "
                               "sawing is X001. No AC item is an air-drying stack: X002 is a kiln (not implemented), "
                               "K009 a grain rack. Uses W030 for moisture checks.",
-        "graph": {"need": "local-make-and-repair", "capabilities": ["ws-woodworking"],
+        "graph": {"design": raw["id"].lower(), "need": "local-make-and-repair", "capabilities": ["ws-woodworking"],
                   "implementation": "proposed: air-drying locally sawn boards at the proving ground (stage: Workshop)",
                   "related_library_records": ["CAP04", "PROC08", "MAT11", "MAT12", "X001", "X002", "W030", "ENT07", "LEAD06"]},
         "selected_source": {"route": "invent", "basis": "open-design screen G-01 (research/G-01-adopt-screen.md); "
