@@ -1,6 +1,6 @@
 # Review record
 
-**Status: the basis stage (draft job 3282) is drafted; its review by Mistral in the daily review window is queued.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: the basis stage (draft job 3282) was reviewed by AC's worker (pack review 28: reject); the basis stage is being redrafted on its findings (second rejection: the root cause and another approach).** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
@@ -32,6 +32,31 @@ Stage review by Mistral 5 Nano: verdict revise, 8 findings (1 critical, 6 major,
 8. (minor), design-basis.md design-basis.md: The thermal-drift arithmetic uses the 6 mm bar thickness instead of the 0.30/0.35 mm step thickness that determines the measured gap. Evidence: Temperature calculates 6 mm x 12 x 10^-6 x 10 K = 0.72 µm and 6 mm x 12 x 10^-6 x 40 K = 2.88 µm. The governing step dimensions are 0.30 and 0.35 mm in Structure and parameters.json. Suggested: Recalculate drift from the actual step thickness and reassess the stated temperature range. For alpha = 12 x 10^-6/K, the drift is 0.036–0.042 µm per 10 K and 0.144–0.168 µm over 40 K, not 0.72 and 2.9 µm.
 
 Not checked in this review: sources, standards clauses and prices: this review had no web access; calculations: re-done by hand from the files, not run.
+
+### Basis stage, as returned by draft job 3282: pack review 28
+
+| Field | Value |
+|---|---|
+| Reviewer identity and type | Claude Opus 5.5 (claude-opus-5-5) in the maintainer's Claude Code session, 2026-12-28, at the maintainer's request: a different model from the drafting run; the same brief and files as the Mistral review; no web access (pack-review job 3303); queued by the pipeline |
+| Scope | the basis stage's files, read against the stages drafted before it |
+| Date | 2026-12-28 |
+| Recommendation (approve, revise, reject) | reject |
+
+Stage review by Claude Opus 5.5: verdict reject, 6 findings (1 critical, 4 major, 1 minor). Must change: The NO-GO tongue (45-60 mm) sits behind the full-thickness 6 mm relief at 15-45 mm, so it can never enter a 0.30-0.35 mm gap: the gauge cannot perform its NO-GO test. The specified stock (56 x 4.5 and 52 x 2) is thinner than the 6 mm part it is cut from. The tip deflection 'below 0.05 mm' is wrong: I = 25 x 0.3^3 / 12 = 0.05625 mm4, so a 5 N tip load at 15 mm gives 5 x 15^3 / (3 x 210000 x 0.05625) = 0.48 mm.
+
+1. (blocker), design-basis.md design-basis.md: The NO-GO tongue (45-60 mm) sits behind the full-thickness 6 mm relief at 15-45 mm, so it can never enter a 0.30-0.35 mm gap: the gauge cannot perform its NO-GO test. Evidence: design-basis.md geometry: relief 15-45 mm at 6 mm; tongue 45-60 mm. Suggested: Replace the single-bar stepped design with two hardened spring-steel blades of the two limit thicknesses (shim stock to EN 10132-4, C75S or C100S, 0.30 and 0.35 mm, or two blades from a feeler set), one at each end of a handle; accept on micrometer-measured blade thickness.
+
+2. (major), design/parameters.json design/parameters.json: The specified stock (56 x 4.5 and 52 x 2) is thinner than the 6 mm part it is cut from. Evidence: parameters stock entries against the 6 mm part thickness. Suggested: Follows from the replacement design: specify the blade stock and the handle stock separately.
+
+3. (major), design-basis.md design-basis.md: The tip deflection 'below 0.05 mm' is wrong: I = 25 x 0.3^3 / 12 = 0.05625 mm4, so a 5 N tip load at 15 mm gives 5 x 15^3 / (3 x 210000 x 0.05625) = 0.48 mm. Evidence: design-basis.md deflection check. Suggested: Recompute; with a blade gauge the deflection does not change the gap reading, so state the use load instead.
+
+4. (major), design-basis.md design-basis.md: A caliper (+/-0.02-0.03 mm) cannot set or check limits for a 0.05 mm band; the material stays soft-annealed while the bending check cites the hardened condition, Assumption 2 calls it stress-relieved, and soft steel wears out of tolerance quickly. Evidence: design-basis.md Acceptance, Assumptions 2, materials. Suggested: Specify a micrometer for acceptance, hardened spring steel as bought, and one material condition throughout.
+
+5. (major), design-basis.md design-basis.md: Pack check FAIL contract.requirements: the 'Intended application' and 'Required performance' rows are missing. Evidence: PACK CHECK line in the request. Suggested: Add both rows, naming the woodshop use the 0.30-0.35 mm band serves.
+
+6. (minor), design-basis.md design-basis.md: Test T3 checks step faces 'perpendicular to the bar axis', contradicting the corrected geometry. Evidence: design-basis.md Acceptance T3. Suggested: Drop it with the stepped bar.
+
+Not checked in this review: sources, standards clauses and prices: this review had no web access; standard part sizes are quoted from the reviewer's knowledge and are to be confirmed against a supplier listing; calculations: re-done by hand from the files, not run.
 
 ## Required before release
 
