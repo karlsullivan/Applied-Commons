@@ -1,0 +1,1418 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "ground": "=BOTTOM",
+ "frame": "x along the box, y from front to back, z up from the ground",
+ "let": {
+  "LONG": "=controlled.in_length + 2 * controlled.board_t",
+  "WIDE": "=controlled.in_width + 2 * controlled.board_t",
+  "HIGH": "=controlled.courses * controlled.board_h",
+  "RIM": "=controlled.courses_above * controlled.board_h",
+  "BOTTOM": "=RIM - HIGH",
+  "MID": "=LONG / 2",
+  "SLATGAP": "=(controlled.in_width - 4 * controlled.board_h) / 5",
+  "SLATTOP": "=BOTTOM + controlled.batten + controlled.board_t",
+  "CLEAR": "=controlled.in_length / 2 - controlled.batten - controlled.board_t / 2 - controlled.crate_length",
+  "PLUG": "=controlled.in_length / 2 - controlled.board_t - 20"
+ },
+ "notes": {
+  "RIM": "top of the walls above the ground",
+  "BOTTOM": "foot of the walls",
+  "SLATTOP": "top of the slats",
+  "CLEAR": "spare length for a crate",
+  "PLUG": "length of a lid's insulation",
+  "left out": "Gravel, mesh, vent holes, cord, stakes, bank, cover and tarpaulins are not in the model. The insulation is modelled as whole pieces; it is cut from sheets of 585 x 1185 mm."
+ },
+ "points": {},
+ "joints": [],
+ "parts": [
+  {
+   "id": "long-f1",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=BOTTOM + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-b1",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t + controlled.in_width",
+    "=BOTTOM + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-l1",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t",
+    "=BOTTOM + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-r1",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length",
+    "=controlled.board_t",
+    "=BOTTOM + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-f2",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=BOTTOM + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-b2",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t + controlled.in_width",
+    "=BOTTOM + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-l2",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t",
+    "=BOTTOM + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-r2",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length",
+    "=controlled.board_t",
+    "=BOTTOM + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-f3",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=BOTTOM + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-b3",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t + controlled.in_width",
+    "=BOTTOM + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-l3",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t",
+    "=BOTTOM + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-r3",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length",
+    "=controlled.board_t",
+    "=BOTTOM + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-f4",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=BOTTOM + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-b4",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t + controlled.in_width",
+    "=BOTTOM + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-l4",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t",
+    "=BOTTOM + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-r4",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length",
+    "=controlled.board_t",
+    "=BOTTOM + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-f5",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=BOTTOM + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "long-b5",
+   "name": "Long board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=LONG",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t + controlled.in_width",
+    "=BOTTOM + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-l5",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    0,
+    "=controlled.board_t",
+    "=BOTTOM + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "short-r5",
+   "name": "Short board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length",
+    "=controlled.board_t",
+    "=BOTTOM + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "corner-lf",
+   "name": "Corner post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.corner_post"
+   ],
+   "at": [
+    "=controlled.board_t",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "corner-lb",
+   "name": "Corner post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.corner_post"
+   ],
+   "at": [
+    "=controlled.board_t",
+    "=controlled.board_t + controlled.in_width - controlled.batten",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "corner-rf",
+   "name": "Corner post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.corner_post"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length - controlled.batten",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "corner-rb",
+   "name": "Corner post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.corner_post"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length - controlled.batten",
+    "=controlled.board_t + controlled.in_width - controlled.batten",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "mid-f",
+   "name": "Middle post",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.board_h",
+    "=controlled.mid_post"
+   ],
+   "at": [
+    "=MID - controlled.board_t / 2",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "mid-b",
+   "name": "Middle post",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.board_h",
+    "=controlled.mid_post"
+   ],
+   "at": [
+    "=MID - controlled.board_t / 2",
+    "=controlled.board_t + controlled.in_width - controlled.board_h",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "bearer-1",
+   "name": "Bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.in_width",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "bearer-2",
+   "name": "Bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.in_width",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID - controlled.board_t / 2 - controlled.batten",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "bearer-3",
+   "name": "Bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.in_width",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "bearer-4",
+   "name": "Bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.in_width",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.in_length - 2 * controlled.batten",
+    "=controlled.board_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "slat-l1",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten",
+    "=controlled.board_t + SLATGAP + 0 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-l2",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten",
+    "=controlled.board_t + SLATGAP + 1 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-l3",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten",
+    "=controlled.board_t + SLATGAP + 2 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-l4",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten",
+    "=controlled.board_t + SLATGAP + 3 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-r1",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2",
+    "=controlled.board_t + SLATGAP + 0 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-r2",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2",
+    "=controlled.board_t + SLATGAP + 1 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-r3",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2",
+    "=controlled.board_t + SLATGAP + 2 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "slat-r4",
+   "name": "Slat",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.slat_length",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2",
+    "=controlled.board_t + SLATGAP + 3 * (controlled.board_h + SLATGAP)",
+    "=BOTTOM + controlled.batten"
+   ]
+  },
+  {
+   "id": "beam-1",
+   "name": "Beam",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=MID - controlled.board_t + 0 * controlled.board_t",
+    "=controlled.board_t",
+    "=RIM - controlled.board_h"
+   ]
+  },
+  {
+   "id": "beam-2",
+   "name": "Beam",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.in_width",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=MID - controlled.board_t + 1 * controlled.board_t",
+    "=controlled.board_t",
+    "=RIM - controlled.board_h"
+   ]
+  },
+  {
+   "id": "xwall-f",
+   "name": "Wall insulation",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=LONG + 2 * controlled.xps_t",
+    "=controlled.xps_t",
+    "=HIGH"
+   ],
+   "at": [
+    "=-controlled.xps_t",
+    "=-controlled.xps_t",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "xwall-b",
+   "name": "Wall insulation",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=LONG + 2 * controlled.xps_t",
+    "=controlled.xps_t",
+    "=HIGH"
+   ],
+   "at": [
+    "=-controlled.xps_t",
+    "=WIDE",
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "xwall-l",
+   "name": "Wall insulation",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    "=WIDE",
+    "=HIGH"
+   ],
+   "at": [
+    "=-controlled.xps_t",
+    0,
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "xwall-r",
+   "name": "Wall insulation",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    "=WIDE",
+    "=HIGH"
+   ],
+   "at": [
+    "=LONG",
+    0,
+    "=BOTTOM"
+   ]
+  },
+  {
+   "id": "deck-l1",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 0 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-l2",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 1 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-l3",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 2 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-l4",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 3 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-l5",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 4 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-l6",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 5 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-l7",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID - controlled.lid_gap / 2 - controlled.lid_board",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 6 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "lbat-l1",
+   "name": "Lid batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + 10 + 0 * (PLUG - controlled.batten) / 2",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "lbat-l2",
+   "name": "Lid batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + 10 + 1 * (PLUG - controlled.batten) / 2",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "lbat-l3",
+   "name": "Lid batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + 10 + 2 * (PLUG - controlled.batten) / 2",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "xlid-l1",
+   "name": "Lid insulation, upper",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=(PLUG - 3 * controlled.batten) / 2",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + 10 + controlled.batten + 0 * (PLUG + controlled.batten) / 2 - 0 * controlled.batten",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "xlid-l2",
+   "name": "Lid insulation, upper",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=(PLUG - 3 * controlled.batten) / 2",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.board_t + 10 + controlled.batten + 1 * (PLUG + controlled.batten) / 2 - 1 * controlled.batten",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "xlow-l",
+   "name": "Lid insulation, lower",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=PLUG",
+    "=controlled.lid_batten",
+    "=controlled.xps_t"
+   ],
+   "at": [
+    "=controlled.board_t + 10",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten - controlled.xps_t"
+   ]
+  },
+  {
+   "id": "deck-r1",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 0 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-r2",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 1 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-r3",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 2 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-r4",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 3 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-r5",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 4 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-r6",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 5 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "deck-r7",
+   "name": "Lid board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_board",
+    "=controlled.board_h",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=MID + controlled.lid_gap / 2",
+    "=WIDE / 2 - controlled.lid_boards * controlled.board_h / 2 + 6 * controlled.board_h",
+    "=RIM"
+   ]
+  },
+  {
+   "id": "lbat-r1",
+   "name": "Lid batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID + controlled.board_t + 10 + 0 * (PLUG - controlled.batten) / 2",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "lbat-r2",
+   "name": "Lid batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID + controlled.board_t + 10 + 1 * (PLUG - controlled.batten) / 2",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "lbat-r3",
+   "name": "Lid batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID + controlled.board_t + 10 + 2 * (PLUG - controlled.batten) / 2",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "xlid-r1",
+   "name": "Lid insulation, upper",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=(PLUG - 3 * controlled.batten) / 2",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID + controlled.board_t + 10 + controlled.batten + 0 * (PLUG + controlled.batten) / 2 - 0 * controlled.batten",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "xlid-r2",
+   "name": "Lid insulation, upper",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=(PLUG - 3 * controlled.batten) / 2",
+    "=controlled.lid_batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=MID + controlled.board_t + 10 + controlled.batten + 1 * (PLUG + controlled.batten) / 2 - 1 * controlled.batten",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten"
+   ]
+  },
+  {
+   "id": "xlow-r",
+   "name": "Lid insulation, lower",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=PLUG",
+    "=controlled.lid_batten",
+    "=controlled.xps_t"
+   ],
+   "at": [
+    "=MID + controlled.board_t + 10",
+    "=WIDE / 2 - controlled.lid_batten / 2",
+    "=RIM - controlled.batten - controlled.xps_t"
+   ]
+  },
+  {
+   "id": "crate-l11",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten + CLEAR / 2",
+    "=controlled.board_t + 10 + 0 * (controlled.crate_width + 10)",
+    "=SLATTOP + 0 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-l12",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten + CLEAR / 2",
+    "=controlled.board_t + 10 + 0 * (controlled.crate_width + 10)",
+    "=SLATTOP + 1 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-l21",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten + CLEAR / 2",
+    "=controlled.board_t + 10 + 1 * (controlled.crate_width + 10)",
+    "=SLATTOP + 0 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-l22",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=controlled.board_t + controlled.batten + CLEAR / 2",
+    "=controlled.board_t + 10 + 1 * (controlled.crate_width + 10)",
+    "=SLATTOP + 1 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-r11",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2 + CLEAR / 2",
+    "=controlled.board_t + 10 + 0 * (controlled.crate_width + 10)",
+    "=SLATTOP + 0 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-r12",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2 + CLEAR / 2",
+    "=controlled.board_t + 10 + 0 * (controlled.crate_width + 10)",
+    "=SLATTOP + 1 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-r21",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2 + CLEAR / 2",
+    "=controlled.board_t + 10 + 1 * (controlled.crate_width + 10)",
+    "=SLATTOP + 0 * controlled.crate_height"
+   ]
+  },
+  {
+   "id": "crate-r22",
+   "name": "Crate",
+   "material": "polypropylene",
+   "stock": "600 x 400 x 220",
+   "shape": "box",
+   "size": [
+    "=controlled.crate_length",
+    "=controlled.crate_width",
+    "=controlled.crate_height"
+   ],
+   "at": [
+    "=MID + controlled.board_t / 2 + CLEAR / 2",
+    "=controlled.board_t + 10 + 1 * (controlled.crate_width + 10)",
+    "=SLATTOP + 1 * controlled.crate_height"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "three long boards come out of one 4500 mm board, five short, six lid boards, seven slats",
+   "expr": "=3 * LONG + 9 <= 4480 and 5 * controlled.in_width + 15 <= 4480 and 6 * controlled.lid_board + 18 <= 4480 and 7 * controlled.slat_length + 21 <= 4480"
+  },
+  {
+   "id": "C2",
+   "what": "three lid battens and a corner post come out of one 3000 mm batten, and three bearers",
+   "expr": "=3 * controlled.lid_batten + controlled.corner_post + 12 <= 2980 and 3 * controlled.in_width + 9 <= 2980"
+  },
+  {
+   "id": "C3",
+   "what": "a crate fits between corner posts and middle post with 5 mm or more to spare",
+   "expr": "=CLEAR >= 5"
+  },
+  {
+   "id": "C4",
+   "what": "a crate lifts out past the beam with 5 mm or more to spare",
+   "expr": "=MID - controlled.board_t - controlled.board_t - controlled.batten - controlled.crate_length >= 5"
+  },
+  {
+   "id": "C5",
+   "what": "two crates fit side by side with 20 mm or more to spare",
+   "expr": "=controlled.in_width - 2 * controlled.crate_width >= 20"
+  },
+  {
+   "id": "C6",
+   "what": "the crates stay 50 mm or more below beam and lid",
+   "expr": "=min(RIM - controlled.board_h, RIM - controlled.batten - controlled.xps_t) - SLATTOP - controlled.crate_layers * controlled.crate_height >= 50"
+  },
+  {
+   "id": "C7",
+   "what": "corner posts end with the fourth board, below the lid's insulation",
+   "expr": "=BOTTOM + controlled.corner_post <= RIM - controlled.batten - controlled.xps_t"
+  },
+  {
+   "id": "C8",
+   "what": "the beam stands on the middle posts",
+   "expr": "=abs(BOTTOM + controlled.mid_post - (RIM - controlled.board_h)) < 1"
+  },
+  {
+   "id": "C9",
+   "what": "the lid's insulation clears the opening by 8 mm or more on every side",
+   "expr": "=controlled.in_length / 2 - controlled.board_t - PLUG >= 16 and controlled.in_width - controlled.lid_batten >= 16"
+  },
+  {
+   "id": "C10",
+   "what": "each lid lies 20 mm or more on the beam",
+   "expr": "=controlled.board_t - controlled.lid_gap / 2 >= 20"
+  },
+  {
+   "id": "C11",
+   "what": "the lids cover the wall insulation",
+   "expr": "=controlled.lid_boards * controlled.board_h / 2 - WIDE / 2 >= controlled.xps_t"
+  },
+  {
+   "id": "C12",
+   "what": "the hole is 700 mm deep or less, gravel included",
+   "expr": "=-BOTTOM + 50 <= 700"
+  }
+ ]
+}
