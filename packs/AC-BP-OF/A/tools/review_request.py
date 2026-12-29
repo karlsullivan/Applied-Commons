@@ -31,7 +31,8 @@ FILES = [
     "economics/productive-economics.md", "sources/sources.md", "sources/selection.md",
     "design/cad/outfeed.scad", "okh.yml", "CHANGELOG.md",
     "engineering/calculations/accalc/fasteners.py", "engineering/calculations/accalc/timber.py",
-    "engineering/calculations/accalc/statics.py",
+    "engineering/calculations/accalc/statics.py", "engineering/calculations/accalc/method.py",
+    "LICENSE.md", "ATTRIBUTION.md",
 ]
 FOCUS = [
     "the split top: the point load beside a gap (effective width patch + span/4, capped at the narrowest panel), "
@@ -69,6 +70,9 @@ def main():
     files["design/drawings/dimensions-and-notes.json"] = json.dumps(dims, indent=1)
     check = subprocess.run([sys.executable, os.path.join(HERE, "check.py"), PACK],
                            capture_output=True, text=True)
+    left = sorted({f["path"] for f in man["files"]} - set(files))
+    FOCUS.append("declared in the manifest and in the pack, but left out of this request for size: " + ", ".join(left))
+    FOCUS.append("design/drawings/dimensions-and-notes.json is made for this request from the drawings; it is not a pack file")
     body = {
         "pack_id": man["id"], "revision": man["revision"], "title": man["title"],
         "manifest_sha256": manifest_sha, "commit": sys.argv[2] if len(sys.argv) > 2 else "",

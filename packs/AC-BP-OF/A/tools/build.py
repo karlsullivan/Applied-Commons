@@ -83,7 +83,7 @@ STATUS_TEXT = {
                "RELEASED %s after independent review; not yet physically tested: run the acceptance "
                "tests on the first build and record them. "),
     "readme": ("**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each "
-               "other. It has no independent review, no physical test results and no AC maturity granted "
+               "other. Its one independent review asked for corrections, made but not reviewed; it has no physical test results and no AC maturity granted "
                "yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under "
                "`status.blockers`.",
                "**Status: RELEASED %s after independent review; not yet physically tested.** The design is "
@@ -1434,7 +1434,7 @@ def results_md(geo, res):
               "Pushed at the top, the empty bench tips at %.0f N across its width and %.0f N along its length. The limits of use are %.0f N across and %.0f N along (tipping force divided by %s)." % (
                   st["width"]["tipping_force_N"], st["length"]["tipping_force_N"],
                   st["width"]["operating_limit_N"], st["length"]["operating_limit_N"], geo["duty"]["tipping_safety_factor"]),
-              "Self-weight %.1f kg. The centre of mass of the modelled parts lies %.0f mm inside the tipping edge across the width and %.0f mm along the length; the edge load acts %.0f mm outside the edge." % (
+              "Self-weight %.1f kg: the parts as cut, the shelf's six notches taken off, C24 at 420 kg/m3 and plywood at 12.2 kg/m2; screws, glue and feet not counted. The centre of mass of the modelled parts lies %.0f mm inside the tipping edge across the width and %.0f mm along the length; the edge load acts %.0f mm outside the edge." % (
                   geo["mass_kg"], geo["tip_arm_width"], geo["tip_arm_length"], geo["edge_arm"]),
               "", "## Predictions to check in commissioning", "",
               "- Top, centre of the distributed load: %.2f mm" % res["predictions"]["top_udl_deflection_mm"],
@@ -1828,7 +1828,7 @@ def release_status(man):
         ("no physical test evidence yet: run the acceptance tests on the first build and record "
          "them (commissioning/test-record.csv, evidence/)") if b.startswith("no physical test evidence") else b
         for b in st["blockers"]
-        if b not in ("no independent review recorded (engineering/review.md)", PDF_BLOCKER)]
+        if b not in ("no independent review of the corrections recorded (engineering/review.md)", PDF_BLOCKER)]
     st["blockers"] = [PDF_BLOCKER] if pdf_missing else []
     st["release"] = "draft" if pdf_missing else "released"
     st["build_ready"] = not pdf_missing
@@ -1848,7 +1848,7 @@ def make_manifest(pack, geo, res, bsum):
                 else "release" if rel in pdf else "source")
         files.append({"path": rel, "sha256": sha256(data), "bytes": len(data), "role": role, "licence": licence_for(rel)})
     blockers = [
-        "no independent review recorded (engineering/review.md)",
+        "no independent review of the corrections recorded (engineering/review.md)",
         "no physical test evidence (evidence/README.md)",
         PDF_BLOCKER,
     ] + (["prices unknown for: %s" % ", ".join(bsum["unknown_items"])] if bsum["unknown_items"] else [])

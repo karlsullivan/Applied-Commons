@@ -41,6 +41,8 @@ HBS590 = {"code": "HBS590", "d": 5.0, "length": 90.0, "My": 5400.0, "b": 45.0}
 # Generic 5 mm wood screws without an ETA (top and shelf): two thirds of d as the effective diameter,
 # the ratio AC-BP-WB revision A took for its 6 mm screws (4.0 mm).
 PANEL_D_EF = 3.3
+# The feet's M10 drive-in T-nuts: the least flange and the largest hole procurement.md allows, mm.
+TNUT_FLANGE, TNUT_HOLE = 25.0, 13.0
 
 ASSUMPTIONS = [
     "Loads are variable actions with gamma_Q = 1.5; the distributed load is medium-term, the point load and horizontal forces short-term. RACK-LEG and RACK-JOINT add the full vertical and horizontal duties together, which errs high.",
@@ -55,7 +57,7 @@ ASSUMPTIONS = [
     "Racking: the panels are screwed to every upper rail they cross. Along the length, the back frame's brace takes the whole force; the front frame is open and unbraced. The gaps split the top, so it is no diaphragm across them: a push along the length on one panel reaches the back rail through that panel's own screws. The end panels also bear on the short rails, so a push at the front edge twists them into the end frames, which resist as a couple. A middle panel touches no short rail: its twist goes into the front and back rails as equal and opposite sideways forces, each rail bending flat between the end frames (RACK-SPLIT). Across the width the end frames take the force; with it at one end of the top, the nearer end frame takes F (Lf - t/2 + overhang) / (Lf - t).",
     "Braces carry axial force only. The leg at a brace's foot carries the force to the floor in bending, bounded by the whole force at the foot times the height of the brace screws; a rail joint carries at most the whole force of its frame along the rail.",
     "Top screws are generic 5 mm wood screws without an ETA: effective diameter %.1f mm (two thirds of d, as AC-BP-WB revision A took for its 6 mm screws), f_u %.0f N/mm2, plywood embedment taken as C24's." % (PANEL_D_EF, FU_SCREW),
-    "Feet: bought to a static rating of at least the parameters' value per foot. FOOT-LOAD compares the unfactored load on one leg (half the distributed load, the whole point load and a quarter of the self-weight) with that rating. FOOT-BEND takes the whole design horizontal force of one frame through one foot's stud as a cantilever of the foot height: plastic modulus of the thread's core diameter, f_y from the parameters (240 N/mm2, property class 4.6, the lowest common), gamma_M0 1.0 (EN 1993-1-1 6.1). In use the bench slides on its feet before that force is reached unless it is loaded.",
+    "Feet: bought to a static rating of at least the parameters' value per foot. FOOT-LOAD compares the unfactored load on one leg (half the distributed load, the whole point load and a quarter of the self-weight) with that rating. FOOT-BEND takes the whole design horizontal force of one frame through one foot's stud as a cantilever of the foot height: plastic modulus of the thread's core diameter, f_y from the parameters (240 N/mm2, property class 4.6, the lowest common), gamma_M0 1.0 (EN 1993-1-1 6.1). In use the bench slides on its feet before that force is reached unless it is loaded. FOOT-TNUT checks the T-nut the other way from a withdrawal check: the bench's weight and load push its flange into the leg's end grain. Nothing in use pulls it out; when the bench is lifted it carries only the foot's own weight, and the bench is lifted, not dragged (operating guide).",
     "Stability: the bench stands on six levelling feet on a level floor and tips about the feet's centrelines (the feet swivel), which lie half a leg inside the legs' outer faces; self-weight and centre of mass from the parts at mean densities (C24 420 kg/m3, plywood 12.2 kg/m2).",
     "Stability requirement: EN 527-2:2016, 4.3 (test method EN 1730:2012, 7.2): a vertical force on the edge must not overturn the empty table. It is applied here at the very edge of the top, on the side nearer the centre of mass, which is harder than any point inside it.",
     "The horizontal working forces are used for the strength and racking checks. Pushing at the top is a stated limit of use (tipping force divided by the safety factor), not a pass or fail check.",
@@ -211,6 +213,17 @@ def run(geo):
     m_rd = dc ** 3 / 6.0 * ft["stud_yield_N_mm2"] / GAMMA_M0
     C.append(check("FOOT-BEND", "Levelling foot: the %s stud bent by a frame's whole horizontal force over the foot height" % ft["thread"],
                    m_ed, m_rd, "Nmm", "foot height %s mm" % geo["foot"]))
+
+    # the T-nut in the leg's end grain: the foot pushes its flange up into the wood (EN 1995-1-1 6.2.4)
+    n_d = G * GAMMA_Q * (d["distributed_load_kg"] / 2 + d["point_load_kg"]) + 1.35 * W / 4
+    a_fl = math.pi / 4 * (TNUT_FLANGE ** 2 - TNUT_HOLE ** 2)
+    w_fl = math.pi / 32 * (TNUT_FLANGE ** 4 - TNUT_HOLE ** 4) / TNUT_FLANGE
+    fc0d_s = km_s * C24["fc0k"] / GAMMA_M["timber"]
+    u_tn = (n_d / a_fl / fc0d_s) ** 2 + m_ed / w_fl / (km_s * C24["fmk"] / GAMMA_M["timber"])
+    C.append(check("FOOT-TNUT", "T-nut flange pressing on the leg's end grain: one leg's load, and a frame's whole horizontal force at that foot",
+                   u_tn, 1.0, "-", "%.0f N on a %g mm flange over a %g mm hole = %.1f N/mm2 against %.1f; the horizontal force shifts the load %.1f mm, inside the %.1f mm at which one side of the flange would lift" % (
+                       n_d, TNUT_FLANGE, TNUT_HOLE, n_d / a_fl, fc0d_s, m_ed / n_d,
+                       (TNUT_FLANGE ** 2 + TNUT_HOLE ** 2) / (8 * TNUT_FLANGE))))
 
     # ---- use at the saw
     C.append(check("OUTFEED-REACH", "Take-off reach from the blade spindle to the bench's far edge (HSE: at least %s mm)" % d["take_off_reach_min"],

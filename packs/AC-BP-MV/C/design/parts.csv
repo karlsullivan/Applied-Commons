@@ -1,0 +1,16 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,1,"Front chop, jaw lamina",C24 softwood,45 x 95,box,700,95,45,front-jaw
+P02,1,"Front chop, outer lamina",C24 softwood,45 x 95,box,700,95,45,front-outer
+P03,1,"Rear chop, back lamina",C24 softwood,45 x 95,box,700,95,45,rear-back
+P04,1,"Rear chop, jaw lamina",C24 softwood,45 x 95,box,700,95,45,rear-jaw
+P05,1,Base,birch plywood,18 mm plywood,box,700,250,18,base
+P06,2,Handwheel,birch plywood,"18 mm plywood, octagon 150 across flats",box,150,150,18,wheel wheel-m
+P07,2,Anchor plate (square washer),"steel 100 HV, zinc-plated","square washer DIN 436 M16 (50 x 50 x 5, hole 18)",box,50,50,5,plate plate-m
+P08,2,Fixing bolt,"steel class 4.8, zinc-plated",carriage bolt DIN 603 M10 x 60,cylinder,60,10,,bolt bolt-m
+P09,2,"Anchor nut, inner","steel class 6 or 8, zinc-plated","hex nut DIN 934 M16 (24 across flats, 13 high)",cylinder,13,24,,nut-inner nut-inner-m
+P10,2,"Anchor nut, outer","steel class 6 or 8, zinc-plated","hex nut DIN 934 M16 (24 across flats, 13 high)",cylinder,13,24,,nut-outer nut-outer-m
+P11,2,Handwheel nut,"steel class 6 or 8, zinc-plated","hex nut DIN 934 M16 (24 across flats, 13 high)",cylinder,13,24,,wheel-nut wheel-nut-m
+P12,2,"Screw, threaded rod M16","steel class 8.8, zinc-plated",M16 threaded rod DIN 976-1,cylinder,340,16,,rod rod-m
+P13,2,Acorn nut (stop),"steel, zinc-plated",acorn nut DIN 1587 M16,cylinder,29,24,,acorn acorn-m
+P14,2,"Fixing washer, under the bench top","steel, zinc-plated",washer ISO 7093-1 M10 (10.5 x 30 x 2.5),cylinder,2.5,30,,bolt-washer bolt-washer-m
+P15,2,Washer,"steel, zinc-plated",washer ISO 7093-1 M16 (17 x 50 x 3),cylinder,3,50,,washer washer-m

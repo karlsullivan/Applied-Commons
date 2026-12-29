@@ -29,7 +29,7 @@ Users are adults working a table saw. Building it needs a competent amateur with
 | Maintenance requirements | Recheck the height against the saw whenever either moves; check and re-tighten the screws monthly in regular use; replace a worn panel (operation/maintenance.md). |
 | Safety requirements | Never above the saw table; {{edge_force_N}} N down on the edge does not tip the empty bench (EN 527-2:2016, 4.3); push limits in the operating guide and on the nameplate; gap and saw-side edges chamfered; not a step or a seat. |
 | Cost constraints | Lowest-cost retail materials that meet these requirements: {{cost_line}} |
-| Acceptance criteria | The section "Acceptance criteria" below, and tests T1 to T7 in commissioning/acceptance-tests.md. |
+| Acceptance criteria | The section "Acceptance criteria" below, and tests T1 to T8 in commissioning/acceptance-tests.md. |
 
 ## Duty
 
@@ -60,7 +60,7 @@ The frame is the AC-BP-WB revision C frame, widened: four laminated corner legs 
 - Structural screws (rail joints and braces): Rotho Blaas HBS 5 x 90 or an equal screw with an ETA and the same or better values; the calculations use the ETA's values.
 - Other screws (lamination, top and shelf): zinc-plated countersunk Torx wood screws 5 x 70 and 5 x 45.
 - Glue: PVA wood glue, EN 204 class D3.
-- Feet: {{foot_thread}} levelling feet, steel stud at least {{foot_stud_min}} mm, pad at least {{foot_pad_min}} mm, swivel, static rating at least {{foot_rating}} kg each; {{foot_thread}} drive-in T-nuts.
+- Feet: {{foot_thread}} levelling feet, steel stud at least {{foot_stud_min}} mm, pad at least {{foot_pad_min}} mm, swivel, static rating at least {{foot_rating}} kg each; {{foot_thread}} drive-in T-nuts with a flange of at least 25 mm. The flange bears on the leg's end grain, so the load presses the T-nut in (results.md, FOOT-TNUT).
 
 ## Assumptions and limits
 

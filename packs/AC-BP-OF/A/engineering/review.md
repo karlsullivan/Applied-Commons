@@ -1,6 +1,6 @@
 # Review record
 
-**Status: revision A is a draft, not yet reviewed.** It was written by Claude; the review must come from another reviewer.
+**Status: reviewed once (review 3328, recommendation revise); its findings are settled and the corrections are not yet reviewed.** Written by Claude; each review must come from another reviewer.
 
 ## Required before release (Rev 2, section 8)
 
@@ -29,4 +29,20 @@
 
 ## Reviews
 
-None yet.
+| Field | Value |
+|---|---|
+| Reviewer identity and type | independent AI reviewer (AC pack-review job 3328) |
+| Scope | the whole pack, from 29 of its files; the drawings and the build and check scripts were not sent |
+| Revision and manifest sha256 | A, 5f8da3b7c5b6… |
+| Date | 2026-12-28 |
+| Findings and exceptions | below |
+| Blockers | none named; two major findings |
+| Recommendation (approve, revise, reject) | revise |
+
+| Finding | Severity | Settled by |
+|---|---|---|
+| No check of the T-nut in the legs' end grain | major | FOOT-TNUT added. It is a pressing-in check, not withdrawal: nothing in use pulls the T-nut out. |
+| 33 declared files missing, one undeclared, a stray calc_out.txt | major | A fault of the request, not the pack: every declared file is in the pack. The request left out scripts and drawings to fit its size limit without saying so, and added the drawings' dimensions as a file. calc_out.txt is not in the pack. The request now names what it leaves out. |
+| The acceptance criteria say tests T1 to T7 | minor | T1 to T8. |
+| 77.7 kg against 78.93 kg from the parts table | minor | The parts table gives the shelf as a rectangle. Its six notches (0.1008 m2) weigh 1.23 kg, the whole difference. results.md now says so. |
+| Bregvald's page offers other thicknesses; the sheet was out of stock | minor | Said in procurement.md. |
