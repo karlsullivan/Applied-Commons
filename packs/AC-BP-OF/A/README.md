@@ -1,6 +1,6 @@
 # AC-BP-OF revision A: Table-saw outfeed and assembly bench
 
-**Status: DRAFT, NOT BUILD-READY.** The design is engineered and its files agree with each other. Its one independent review asked for corrections, made but not reviewed; it has no physical test results and no AC maturity granted yet. Do not build it as a finished design. The blockers are listed in `manifest.json` under `status.blockers`.
+**Status: RELEASED 2026-12-29 after independent review; not yet physically tested.** The design is engineered, its files agree with each other, and an independent review recommended release; the maintainer released it. No physical test results are recorded yet: run the acceptance tests on the first build and record them in `commissioning/test-record.csv`. Limitations are listed in `manifest.json` under `status.limitations`.
 
 A bench that stands behind a table saw and takes the work as it leaves the blade, then serves as the assembly table. Its top sits 2 mm below the saw table, set with six levelling feet, and is split into 3 plywood panels so that the mitre gauge's bar and sled runners pass through 2 gaps in line with the saw's mitre slots. It reaches 1310 mm from the blade spindle, past the 1200 mm HSE asks of a take-off table. Frame, joints and stock are those of the workbench AC-BP-WB revision C: planed C24 spruce 45 x 95 mm, 18 mm birch plywood, structural screws and wood glue; a middle leg in each end frame carries a centre rail under the top. Building it needs a circular saw, a jigsaw, a drill/driver and clamps.
 

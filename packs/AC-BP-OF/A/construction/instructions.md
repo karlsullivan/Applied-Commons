@@ -1,6 +1,6 @@
 # Construction instructions: AC-BP-OF revision A
 
-**DRAFT, NOT BUILD-READY.** These steps have not been checked by an independent reviewer or by a physical build.
+**RELEASED 2026-12-29.** An independent reviewer has checked these steps; no physical build has been recorded yet.
 
 Time: an estimate, not a measured figure, is 8 to 12 hours for one competent person, plus glue curing. Two people are needed for steps 5, 6, 8 and 9 (the bench weighs about 78 kg with the top).
 

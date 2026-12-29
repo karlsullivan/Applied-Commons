@@ -72,7 +72,7 @@ PACK_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
 STANDARDS = ["ac-build-pack-docs", "ac-transport-dimensions"]
 PDF_BLOCKER = "no printable PDF yet: it is printed from pack.html at release"
 #: The maintainer's release decision; None while the revision is a draft.
-RELEASE = None   # revision A is a draft until it is reviewed and released
+RELEASE = {"date": "2026-12-29", "by": "maintainer", "review": "pack review job 3439, approve"}
 PDF = "pack.pdf"
 STATUS_TEXT = {
     "drawing": ("DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.",
@@ -1609,7 +1609,7 @@ def okh(geo, bsum):
         "name: %s" % q(raw["title"]),
         "repo: %s" % q("https://github.com/karlsullivan/Applied-Commons/tree/main/packs/%s/%s" % (raw["id"], raw["revision"])),
         "version: %s" % q(raw["revision"]),
-        "development-stage: %s" % q("draft, not build-ready"),
+        "development-stage: %s" % q("released %s, not yet physically tested" % RELEASE["date"] if RELEASE else "draft, not build-ready"),
         "license:",
         "  hardware: %s" % q("CERN-OHL-S-2.0"),
         "  documentation: %s" % q("CC-BY-SA-4.0"),

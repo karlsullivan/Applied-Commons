@@ -1,5 +1,10 @@
 # Change log
 
+## Revision A released (2026-12-29)
+
+- Released by the maintainer after independent pack review job 3439, which recommended approve. Not yet physically tested: the acceptance tests are run on the first build and recorded.
+- After the review only text changed: the status lines, this log, the review record, and one line in sources/selection.md that called AC-BP-WB revision C released (revision B is). A printable PDF (pack.pdf) is added. No design, calculation, material or test changed.
+
 ## Corrections to revision A (2026-12-29)
 
 Settles the independent review of revision A (review 3328, engineering/review.md). No part or dimension changes.
@@ -17,4 +22,4 @@ Settles the independent review of revision A (review 3328, engineering/review.md
 - New checks: point load beside a gap (a free edge), the middle rail's share of the distributed load, a middle panel's push carried by the long rails bending flat (RACK-SPLIT), the panel screws on the back rail, the feet's rating and studs, the take-off reach against HSE's 1200 mm, and runner clearance in the gaps. Stability tips about the feet's centrelines.
 - Commissioning adds T8 at the saw: height at nine points, the mitre gauge through each gap, and a rip and a cross-cut.
 - Every derived file is generated from `design/parameters.json` by `tools/build.py` and checked by `tools/check.py`.
-- Open: review of the corrections; physical build and tests; prices for the structural screws, glue, feet and T-nuts; systematic screening of existing open designs (sources/selection.md).
+- Open: physical build and tests; prices for the structural screws, glue, feet and T-nuts; systematic screening of existing open designs (sources/selection.md).
