@@ -1,7 +1,7 @@
 {
  "format": "ac-productive-system/1",
  "code": "timber-conversion",
- "revision": "C",
+ "revision": "D",
  "date": "2026-12-29",
  "title": "Timber conversion: from standing tree to finished product",
  "status": "Draft: composed from sources and pack calculations; nothing in it has been measured",
@@ -216,28 +216,26 @@
    "stage": 5,
    "name": "Drying for heated rooms",
    "equipment": [
-    "Solar kiln: an insulated chamber with a sloped clear roof, fans and vents",
-    "Moisture meter and sample boards from stage 2"
+    "Solar kiln: an insulated chamber with a sloped clear roof, fans on a solar panel and vents",
+    "Moisture meter and sample boards from stage 2",
+    "Someone there to read the sample boards and set the vents"
    ],
-   "technologies": [
-    "timber-solar-kiln",
-    "ws-timber-moisture-metering"
-   ],
-   "packs": [],
-   "coming": [
-    "No Applied Commons kiln design yet; Virginia Tech publishes a plan (420-030)"
+   "technologies": ["timber-solar-kiln", "ws-timber-moisture-metering"],
+   "packs": [
+    {
+     "pack": "AC-BP-SK",
+     "revision": "A",
+     "role": "solar kiln for 0.77 m3 of 25 mm boards up to 2.4 m long, air dried first"
+    }
    ],
    "cost": {
-    "state": "evidenced",
-    "value": "about USD 1,866",
-    "unit": "materials for the Virginia Tech kiln at 2005 prices",
-    "basis": "The plan's own materials list, as cited in Applied Commons' article on the solar kiln. Not priced for today or for Europe.",
-    "source": "vt-420-030"
+    "state": "calculated",
+    "value": "1,221.38 EUR, plus 7 lines not yet priced",
+    "unit": "materials for one kiln",
+    "basis": "AC-BP-SK A bill of materials at its dated prices."
    },
-   "enables": "Boards dry enough for furniture and indoor joinery (about 6 to 8%), which air drying alone does not reach. The kiln holds about 1,000 board feet (2.4 m3) and takes about a month in moderately sunny weather; cool, dark winters slow it badly.",
-   "sources": [
-    "vt-420-030"
-   ]
+   "enables": "Boards dry enough for furniture and indoor joinery (about 6 to 8%), which air drying alone does not reach. One rack batch (3 m3) is four kiln loads. Calculated from five years of hourly weather, a load goes from 20% to 8% in 8 to 14 days in June to August, 12 to 30 in April and May and 36 to 58 from March; from October it is not dry before winter. Plan on half as many days again until a load has been timed.",
+   "sources": ["pack-sk", "vt-420-030"]
   },
   {
    "stage": 6,
@@ -329,22 +327,77 @@
    "inputs": ["green-boards"],
    "outputs": ["air-dried-boards"],
    "coproducts": [],
-   "technologies": ["timber-air-drying"],
-   "packs": [{"pack": "AC-BP-DR", "revision": "D", "role": "drying rack: a stickered stack on raised beams under a roof strapped to buried anchors"}],
-   "equipment": ["AC-BP-DR drying rack", "Moisture meter, sample boards and a scale (AC-BP-DR operating guide)"],
-   "material": "Air drying stops near the moisture of the outdoor air, about 20%: enough to stop stain and decay fungi and for unheated buildings and outdoor work. Heated interiors need further drying (FPL-GTR-117).",
-   "labour": {"state": "estimated", "value": "2.5 days to build one rack", "basis": "AC-BP-DR D productive economics: a drafting estimate, not a measurement. Stacking and weighing not estimated."},
-   "energy": {"state": "evidenced", "value": 0, "unit": "fuel or electricity", "basis": "Air drying uses only the outdoor air.", "source": "fpl-gtr-117"},
-   "capacity": [
-    {"state": "calculated", "value": 3.0, "unit": "m3 of 25 mm boards per rack batch", "basis": "AC-BP-DR D: stack 3600 x 1400 x 1100 mm, 23 courses on 21.5 mm stickers."},
-    {"state": "evidenced", "value": "about 60 days stacked in early summer; 120 days or more stacked in autumn", "unit": "25 mm boards to 20% moisture", "basis": "Southern Wisconsin. Time rises with thickness to the power 1.5; colder climates are slower. Times where a rack stands are to be measured.", "source": "fpl-gtr-117"}
+   "technologies": ["timber-air-drying", "timber-solar-kiln"],
+   "packs": [
+    {
+     "pack": "AC-BP-DR",
+     "revision": "D",
+     "role": "drying rack: a stickered stack on raised beams under a roof strapped to buried anchors"
+    },
+    {
+     "pack": "AC-BP-SK",
+     "revision": "A",
+     "role": "solar kiln: takes air-dried boards down to 8% for heated rooms"
+    }
    ],
-   "yield": {"state": "evidenced", "value": 96.3, "unit": "% of green sawn volume", "basis": "Shrinkage of 2 parts in 54 (FAO 1990 Table 1). Degrade (stain, checks, warp) comes on top and is not known until a batch is recorded.", "source": "fao-1990"},
-   "quality": "Dry when the wettest sample board reads 20% or less, or its mass stops falling for a month. Boards above 20% are not piled solid (AC-BP-DR operating guide; FPL-GTR-117).",
-   "economics": {"state": "unknown", "basis": "Saving per m3 = price of bought air- or kiln-dried boards less sawing cost and degrade (AC-BP-DR productive economics); none measured."},
-   "alternatives": ["Kiln drying (AC library item X002), needed for heated interiors", "Buy air-dried or kiln-dried stock"],
-   "safety": "A full stack of green 50 mm boards weighs up to about 3.9 t. The roof is strapped down to its anchors whenever it is on; it is too light to stay on by its weight. The anchor holes are dug before the pads and covered while open (AC-BP-DR D).",
-   "sources": ["fpl-gtr-117", "fao-1990"]
+   "equipment": [
+    "AC-BP-DR drying rack",
+    "AC-BP-SK solar kiln, for heated rooms only",
+    "Moisture meter, sample boards and a scale (AC-BP-DR operating guide)"
+   ],
+   "material": "Air drying stops near the moisture of the outdoor air, about 20%: enough to stop stain and decay fungi and for unheated buildings and outdoor work. Heated interiors need further drying (FPL-GTR-117): the solar kiln AC-BP-SK.",
+   "labour": {
+    "state": "estimated",
+    "value": "2.5 days to build one rack",
+    "basis": "AC-BP-DR D productive economics: a drafting estimate, not a measurement. Stacking and weighing not estimated."
+   },
+   "energy": {
+    "state": "evidenced",
+    "value": 0,
+    "unit": "fuel or electricity",
+    "basis": "Air drying uses only the outdoor air; the solar kiln's fans run straight from their own panel.",
+    "source": "fpl-gtr-117"
+   },
+   "capacity": [
+    {
+     "state": "calculated",
+     "value": 3.0,
+     "unit": "m3 of 25 mm boards per rack batch",
+     "basis": "AC-BP-DR D: stack 3600 x 1400 x 1100 mm, 23 courses on 21.5 mm stickers."
+    },
+    {
+     "state": "evidenced",
+     "value": "about 60 days stacked in early summer; 120 days or more stacked in autumn",
+     "unit": "25 mm boards to 20% moisture",
+     "basis": "Southern Wisconsin. Time rises with thickness to the power 1.5; colder climates are slower. Times where a rack stands are to be measured.",
+     "source": "fpl-gtr-117"
+    },
+    {
+     "state": "calculated",
+     "value": "0.77 m3 a load; 8 to 14 days in June to August, 12 to 30 in April and May",
+     "unit": "25 mm boards from 20% to 8% in the solar kiln",
+     "basis": "AC-BP-SK A drying model. Against published drying times it ran up to a third too fast in summer; not measured.",
+     "source": "pack-sk"
+    }
+   ],
+   "yield": {
+    "state": "evidenced",
+    "value": 96.3,
+    "unit": "% of green sawn volume",
+    "basis": "Shrinkage of 2 parts in 54 (FAO 1990 Table 1). Degrade (stain, checks, warp) comes on top and is not known until a batch is recorded.",
+    "source": "fao-1990"
+   },
+   "quality": "Dry when the wettest sample board reads 20% or less, or its mass stops falling for a month. Boards above 20% are not piled solid (AC-BP-DR operating guide; FPL-GTR-117). For heated rooms the kiln load comes out at 8% (AC-BP-SK operating guide).",
+   "economics": {
+    "state": "unknown",
+    "basis": "Saving per m3 = price of bought air- or kiln-dried boards less sawing cost and degrade (AC-BP-DR productive economics); none measured."
+   },
+   "alternatives": [
+    "A bought kiln-drying service for heated interiors, instead of AC-BP-SK",
+    "Buy air-dried or kiln-dried stock"
+   ],
+   "safety": "A full stack of green 50 mm boards weighs up to about 3.9 t. The roof is strapped down to its anchors whenever it is on; it is too light to stay on by its weight. The anchor holes are dug before the pads and covered while open (AC-BP-DR D). The kiln gets hot enough inside to kill: look in before shutting its doors, and never lock them (cords open them from inside). With the vents shut and the fans stopped it also gets hotter than its fans and insulation stand, so it is not left empty with everything shut (AC-BP-SK A).",
+   "sources": ["fpl-gtr-117", "fao-1990", "pack-sk"]
   },
   {
    "key": "grading",
@@ -514,6 +567,14 @@
   {"key": "epa-burnwise", "title": "Best wood-burning practices (Burn Wise; programme ended 2025, kept as a historic record)", "publisher": "US Environmental Protection Agency", "year": "n.d.", "url": "https://www.epa.gov/burnwise/best-wood-burning-practices", "read": "2026-12-17", "used_for": "Burn below 20% moisture; season at least six months; treated, coated, glued wood and plywood release toxic chemicals"},
   {"key": "espak-ee", "title": "Espak online shop, Estonia: tool prices with VAT", "publisher": "Espak AS", "url": "https://espak.ee/epood/", "read": "2026-12-29", "used_for": "Prices of the tools named in the establishment sequence"},
   {"key": "neureiter-at", "title": "Chainsaw mills and accessories: Logosol F2 4.0 m", "publisher": "Neureiter Maschinen, Austria", "url": "https://neureiter-shop.at/en/produkte/holzbearbeitung/maschinen/sagewerke/kettensagewerke-und-passendes-zubehor/", "read": "2026-12-29", "used_for": "Price and log size of a chainsaw mill"},
-  {"key": "vt-420-030", "title": "Design and Operation of a Solar-Heated Dry Kiln (publication 420-030)", "publisher": "B. Bond, Virginia Cooperative Extension", "url": "https://vtechworks.lib.vt.edu/bitstream/handle/10919/48091/420-030_pdf.pdf", "read": "by Applied Commons research for the article on the solar kiln; not read again for this system", "used_for": "Kiln capacity, drying time, winter limit, materials cost in 2005"}
+  {"key": "vt-420-030", "title": "Design and Operation of a Solar-Heated Dry Kiln (publication 420-030)", "publisher": "B. Bond, Virginia Cooperative Extension", "url": "https://vtechworks.lib.vt.edu/bitstream/handle/10919/48091/420-030_pdf.pdf", "read": "by Applied Commons research for the article on the solar kiln; not read again for this system", "used_for": "Final moisture, winter limit"},
+  {
+   "key": "pack-sk",
+   "title": "AC-BP-SK revision A: solar kiln",
+   "publisher": "Applied Commons",
+   "held": "packs/AC-BP-SK/A",
+   "read": "2026-12-29",
+   "used_for": "Kiln load, drying time, cost"
+  }
  ]
 }
