@@ -1,0 +1,48 @@
+---
+technology: harvest-root-washer
+revision: A
+date: 2026-12-29
+facts:
+  use: {text: "A rotating mesh or slatted drum with a spray bar washes root crops, turned by hand, pedal or motor; pedal-built units run once-through water that drains through the stave gaps", cite: "s4, water and drive design; s16, tool page design description"}
+  capacity: {text: "Commercial barrel washers have been sold worldwide at up to 100 tonnes per hour with fresh-water spray-bar rinse, sludge removal and variable-speed drive; pedal-built batches are about 30 lb in about 5 minutes", cite: "s2, product page Our story and features sections; s16, tool page field notes"}
+  limits: {text: "Measured bruising in continuous drum washers reached 8.41% for carrots at 20-25 rpm and 400 kg/h feed, and bruising falls as drum speed and feed rate are reduced", cite: "s34, performance evaluation results"}
+  dependencies: {text: "Wash water that directly contacts produce must have no detectable generic E. coli in 100 mL, and any treatment must deliver that criterion consistently and be monitored", cite: "s5, 21 CFR 112.44(a); s6, 21 CFR 112.46"}
+  maintenance: {text: "Food-contact surfaces must be of cleanable design with smoothly bonded seams, cleaned and sanitized as often as necessary; harvest-equipment guidance specifies about 200 ppm available chlorine with at least 2 minutes contact time", cite: "s12, 21 CFR 112.123 subsections (a) (c) and (d)(1); s13, Appendix S sanitation steps"}
+references:
+  s1: {title: "USDA/NAL archive item CAT31065314074 — 'No. 16038 - Potato washer on flat boat as used in California'", url: "https://archive.org/details/CAT31065314074", type: web}
+  s2: {title: "Haith Vegetable Barrel Washer (potato & carrot)", url: "https://www.haith.co.uk/products/vegetable-barrel-washer/", type: web}
+  s3: {title: "FAO Small-Scale Postharvest Handling Practices, Ch3", url: "https://www.fao.org/4/ae075e/ae075e07.htm", type: manual}
+  s4: {title: "FarmHack: pedalpower rootwasher", url: "https://farmhack.org/wiki/pedalpower-rootwasher", type: web}
+  s5: {title: "21 CFR 112.44 — What requirements apply to agricultural water (no-detectable generic E. coli/100 mL criterion)", url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-112/subpart-E/section-112.44", type: standard}
+  s6: {title: "21 CFR 112.46 — What requirements apply to treating agricultural water", url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-112/subpart-E/section-112.46", type: standard}
+  s8: {title: "UMN Extension — Produce wash water sanitizers (recirculation spreads pathogens; use sanitizer + test strips)", url: "https://extension.umn.edu/agriculture/farm-operations-and-systems/on-farm-food-safety/produce-wash-water-sanitizers", type: web}
+  s12: {title: "21 CFR §112.123 — What general requirements apply regarding equipment and tools subject to this subpart?", url: "https://www.ecfr.gov/current/title-21/section-112.123", type: standard}
+  s13: {title: "Western Growers Science Appendix S r4 — Harvest Equipment Cleaning and Sanitation (May 2025)", url: "https://www.wga.com/wp-content/uploads/2025/07/WG_Science_Appendix-S_r4.pdf", type: manual}
+  s14: {title: "Leaman et al. 2023 — Fresh Produce Harvesting Equipment: A Review of Cleaning and Sanitizing Practices and Related Science. Food Protection Trends 43(2):126–143", url: "https://www.foodprotection.org/members/fpt-archive-articles/2023-03-fresh-produce-harvesting-equipment-a-review-of-cleaning-and-sanitizing-practices-and-related/", type: paper}
+  s16: {title: "FarmHack: Low cost pedalpower root washer (Lu / asterix, 2012)", url: "https://farmhack.org/tools/low-cost-pedalpower-rootwasher", type: web}
+  s17: {title: "FDA Food Code 2022, Chapter 4: Equipment, Utensils, and Linens (§4-101.17 Wood, Use Limitation)", url: "https://www.c-uphd.org/documents/eh/2022-FDA-Food-Code-Chapter-4-Equipment-Utensils-and-Linens.pdf", type: standard}
+  s20: {title: "Cornell Cooperative Extension doc_832 — root barrel washer cleaning slides (Hadad)", url: "https://rvpadmin.cce.cornell.edu/uploads/doc_832.pdf", type: web}
+  s25: {title: "UMass Amherst 2011-2012 Storage Carrot Trials (washed vs unwashed rot 35% vs 14%)", url: "https://www.umass.edu/agriculture-food-environment/pt/vegetable/special-topics/winter-production-storage/storage/2011-2012-storage-carrot-trials", type: web}
+  s26: {title: "Lockhart & Delbridge 1972, Control of Storage Diseases of Carrots by Washing, Grading, and Postharvest Fungicide Treatments (Can. Plant Dis. Surv. 52(4))", url: "https://phytopath.ca/wp-content/uploads/cpds-archive/vol52/CPDS_Vol_52_No_4_(140-142)1972.pdf", type: paper}
+  s29: {title: "UC Davis Postharvest Research & Extension Center - Carrot Factsheet (storage life, RH, free moisture promotes decay)", url: "https://postharvest.ucdavis.edu/produce-facts-sheets/carrot", type: web}
+  s32: {title: "USDA ARS (P.W. Simon) - Carrot Seed Production: 'air dry until no surface moisture remains' before cold storage", url: "https://www.ars.usda.gov/midwest-area/madison-wi/vegetable-crops-research/docs/simon-seed-production/", type: web}
+  s34: {title: "Kumar V, Azad AR. Performance evaluation of continuous types carrot washer for different root crops. J Pharmacognosy Phytochem 2020;9(3):706-710", url: "https://www.phytojournal.com/archives/2020/vol9issue3/PartK/9-3-33-794.pdf", type: paper}
+---
+
+A barrel root washer is a rotating mesh or slatted drum with a spray bar that washes root crops, turned by hand, pedal or motor [@s2, product page features; @s3, Chapter 3 'Washing and cleaning']. Mechanical potato washing was documented in US agricultural practice by 1949 [@s1, archive.org metadata for CAT31065314074], and commercial barrel washers for potatoes, carrots and other roots have been a product class since the 1970s [@s2, product page Our story and features sections].
+
+## How it works
+
+The drum is turned while a spray bar wets the crop. In the pedal-built machines the wash water is once-through: it enters from a hose, is sprayed onto the produce, and exits through the gaps between the drum staves, so used water is not re-applied to the crop within a batch [@s4, water and drive design; @s16, tool page design description]. The [[wash-farmhack-pedal-root-washer|Farm Hack pedal-powered root washer]] is a typical pedal-built, once-through design, within [[cap:food-post-harvest-handling|clean, sort, condition and pack harvested crops]]. FAO describes the same family at small scale: steel drums set in washing stands with drain holes, and galvanised wash tanks with a perforated-pipe spray bar and baffle [@s3, Chapter 3 'Washing and cleaning'].
+
+## Choosing and performance
+
+Commercial units are built for high throughput: barrel washers have been sold worldwide at up to 100 tonnes per hour, with fresh-water spray-bar rinse, sludge removal and variable-speed drives [@s2, product page Our story and features sections]. Pedal-built machines are far smaller — field reports describe batches of about 30 lb in about 5 minutes [@s16, tool page field notes]. Tumbling contact abrades crop skins, and measured bruising in continuous drum washers reached 8.41% for carrots at 20–25 rpm with a 400 kg/h feed; bruising falls as drum speed and feed rate are reduced, so short dwell at low speed is the low-damage operating point [@s34, performance evaluation results].
+
+## Hazards and limits
+
+Wash water is a vehicle for pathogens. Water used during or after harvest in a manner that directly contacts produce — including washing — must have no detectable generic E. coli in 100 mL, and any treatment applied must deliver that criterion consistently and be monitored with an adequate method and frequency [@s5, 21 CFR 112.44(a); @s6, 21 CFR 112.46]. Recirculated wash water spreads disease between batches, so a washer without water treatment, or one that recirculates, is a food-safety hazard [@s8, produce wash water sanitizers]. Equipment food-contact surfaces must be of adequate design and workmanship to be cleaned, with smoothly bonded seams, and inspected, cleaned and sanitized as frequently as necessary [@s12, 21 CFR 112.123 subsections (a) (c) and (d)(1)]; harvest-equipment sanitation guidance specifies chlorine at about 200 ppm available chlorine with at least 2 minutes contact time at pH 6.0–7.5, and surfaces must be cleaned before sanitizing because soil shields pathogens [@s13, Appendix S sanitation steps; @s14, cleaning and sanitizing review]. Wooden stave drums are a persistent cleaning problem: crud accumulates in the cracks between staves, the wash water keeps the wood wet, and thorough cleaning takes several hours [@s20, root barrel washer cleaning slides]; food codes restrict wood as a food-contact surface to enumerated uses such as wooden containers for whole, uncut produce [@s17, FDA Food Code §4-101.17].
+
+## Use and maintenance
+
+After washing, roots must be dried until no surface moisture remains before storage, because free moisture from the washing process promotes decay [@s32, carrot seed production guidance; @s29, carrot factsheet]. Storage trials show the penalty is real but manageable: in one 2011–12 trial washed carrots were more than twice as likely to show signs of rot as unwashed carrots (35% versus 14%), while washing combined with grading reduced decay by removing soil and cracked or infected roots [@s25, storage carrot trials; @s26, Table 2 results]. Between batches, the drum, brushes and hoses need dry removal of gross soil, a pre-rinse, a detergent dwell and scrub, a rinse, and a sanitizer application with verified concentration [@s13, Appendix S sanitation steps].
