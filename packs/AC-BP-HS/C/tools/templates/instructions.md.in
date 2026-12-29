@@ -1,0 +1,68 @@
+# Build instructions: {{id}} revision {{revision}}
+
+Drawings: HS-001 general arrangement, HS-002 parts, HS-003 joints and clamp (its letters are used below), HS-004 cutting plan. One person, about a day (an estimate). Read it all first.
+
+## Before you start
+
+- Tools: `materials/tools.csv`. Eye and hearing protection for sawing and drilling. Clamp small pieces; never hold them by hand at a saw.
+- Every 6 x 80 screw gets a {{pilot}} mm pilot hole, 80 mm deep. Countersink where the text says so.
+- Keep knots out of the arms' holes and notches, and out of the crossbar.
+
+## 1. Cut the parts
+
+{{cut_table}}
+
+1. Cross-cut to `stock_mm` following HS-004.
+2. Rip P06 and P09 ({{strip_width}} wide), P07 to {{plank_width}}, P13 and P14. Rip a strip for P11 and plane it to 45 x 45.
+3. Legs P03: cut both ends at {{leg_splay}} degrees, parallel, to {{leg_long}} mm between the long points. All four alike.
+4. Posts P04 and P05: cut the tops at {{table_slope}} degrees; {{P04.length}} and {{P05.length}} are the long edges.
+5. Arms P08: clamp the two together and drill the three {{hole12}} mm holes through both. Saw and chisel the notches, a push fit on P09.
+6. Crossbar P11: drill {{hole12}} mm end to end, half way from each end. Round its four long edges to about 5 mm.
+7. Posts P04: on the outer face, bore the recess ({{recess_d}} mm wide, {{recess_depth}} mm deep) first, then the {{hole10}} mm hole in its centre. One post is the mirror of the other. Drill the {{hole12}} mm pivot holes with the two posts clamped together.
+8. Rods: M12, two of {{rod12_cut}} mm. M10, one of {{rod10_near}}, one of {{rod10_main}} and four of {{rod10_leg}} mm. File the ends so a nut starts.
+
+Check: a {{hole12}} mm drill bit passes straight through both arms at all three holes.
+
+## 2. Beam and trestles
+
+[figure step-1]
+
+1. Screw the beam halves P01 ({{P01.length}} mm) together (C). Drill the two {{hole10}} mm holes through both.
+2. Bolt two legs P03 to the outer face of each crosspiece P02 ({{P02.length}} mm), tops level with its top edge, feet outwards. Drive the two screws of the standard joint (B) in each.
+3. Turn the beam upside down. Screw the inner cleats P12 ({{P12.length}} mm) to it, their outer edges {{x_in}} mm from the rear end and, at the front, {{xf}} mm from it.
+4. Stand each crosspiece against its cleat, legs on the outside. Two screws through the crosspiece into the cleat's edge. Then P13 ({{P13.length}} x 60 mm) at the rear and P14 ({{P14.length}} x 48 mm) at the front, tight against the crosspieces, between the legs; two screws each.
+5. Turn it over on a flat floor.
+
+Check: rock 3 mm or less. Pare the long leg; do not pack the short one.
+
+## 3. Posts and table
+
+[figure step-2]
+
+1. Posts: P05 at {{xn}} mm and P04 at {{pivot_x}} mm from the rear, one each side of the beam, long edges towards the seat. Put in the M10 rods ({{rod10_near}} mm in P05, {{rod10_main}} mm in P04, its nuts in the recesses). Lay a straightedge along the tops: the four slopes must lie in one plane. Tighten; drive the joint screws, countersunk on P04.
+2. Bearers P06 ({{P06.length}} mm) between the posts, top edges level with the post tops, near ends {{bearer_set}} mm short of the table's near end. Two screws from each post, countersunk flush.
+3. Planks P07 ({{P07.length}} mm) on the posts and bearers. Three screws up through each bearer. No screw may show on top.
+
+Check: nothing on the main posts' outer faces stands proud. A 45 x 95 offcut slides over them.
+
+## 4. Seat
+
+[figure step-3]
+
+1. Seat boards P10 ({{P10.length}} mm) across the beam from its rear end, two screws each, 22 mm either side of the seam, heads 3 mm deep. Round the outer edges well.
+
+## 5. Clamp
+
+[figure step-4]
+
+1. Pivot: slide an M12 rod through arm P08, washer, both posts, washer, the other arm; notches towards the seat, longer end down. Washer and two nuts at each end. Turn the first nut to just touch, back it off a quarter turn and lock the second against it.
+2. Crossbar P11 ({{P11.length}} mm) between the arms in the lower holes, a washer at each end, fastened the same way.
+3. Push the foot bar P09 ({{P09.length}} mm) into the notches, equal both sides. One screw through it into each arm. Round its edges.
+4. File the rod ends smooth and cap or tape them: they pass beside the user's shins and hands.
+5. Grease the pivot rod lightly. Leave the table and crossbar bare: oil or varnish there loses grip.
+
+Check: arms {{P08.length}} mm long swing freely and fall open by themselves.
+
+## 6. Finish
+
+Oil the seat, beam and legs if you like. Fix the nameplate (`design/drawings/nameplate.svg`) on the beam's side. Do the tests in `commissioning/acceptance-tests.md`.

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>HS-003 Joints and clamp</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;joint.dx&quot;: &quot;29&quot;, &quot;joint.dz&quot;: &quot;28&quot;, &quot;pivot_height&quot;: &quot;470&quot;, &quot;post_spacing&quot;: &quot;170&quot;, &quot;screw_count.S6x80&quot;: &quot;62&quot;}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;424d0cedeb51&quot;, &quot;revision&quot;: &quot;C&quot;, &quot;sheet&quot;: &quot;HS-003&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">HS-003  Joints and clamp</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-HS revision C: shaving horse with a foot-operated swinging clamp</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:5 (B 1:2.5) on A3. Do not scale from a screen. Sheet 3 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 424d0cedeb51. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="32.00" font-size="3.0" text-anchor="start" class="t b">A  Clamp from the side, near arm removed; crossbar at the four ends of its range</text>
+<polygon points="67.50,143.00 86.50,143.00 86.50,87.91 67.50,82.82" class="timber"/>
+<polygon points="33.50,143.00 52.50,143.00 52.50,78.80 33.50,73.71" class="timber"/>
+<polygon points="33.88,83.34 91.83,98.86 94.22,89.98 36.26,74.45" class="timber"/>
+<polygon points="31.67,73.22 132.13,100.14 134.46,91.44 34.00,64.53" class="timber"/>
+<rect x="30.00" y="117.00" width="112.00" height="19.00" class="timber"/>
+<line x1="30.00" y1="198.00" x2="142.00" y2="198.00" class="ground"/>
+<line x1="77.00" y1="104.00" x2="52.62" y2="63.82" class="strap"/>
+<line x1="77.00" y1="104.00" x2="121.62" y2="177.52" class="strap"/>
+<polygon points="47.10,67.00 55.80,69.33 58.13,60.64 49.43,58.31" class="hid"/>
+<polygon points="111.25,178.55 118.94,173.88 114.27,166.19 106.58,170.86" class="hid"/>
+<line x1="77.00" y1="104.00" x2="64.45" y2="58.71" class="strap"/>
+<line x1="77.00" y1="104.00" x2="99.97" y2="186.88" class="strap"/>
+<polygon points="58.93,61.89 67.63,64.22 69.96,55.53 61.26,53.20" class="hid"/>
+<polygon points="89.71,185.05 98.38,182.65 95.98,173.97 87.31,176.38" class="hid"/>
+<line x1="77.00" y1="104.00" x2="46.04" y2="53.78" class="strap"/>
+<line x1="77.00" y1="104.00" x2="122.13" y2="177.21" class="strap"/>
+<polygon points="40.53,56.96 49.22,59.29 51.55,50.59 42.86,48.26" class="hid"/>
+<polygon points="111.76,178.31 119.43,173.59 114.70,165.93 107.04,170.65" class="hid"/>
+<line x1="77.00" y1="104.00" x2="60.60" y2="47.32" class="strap"/>
+<line x1="77.00" y1="104.00" x2="100.90" y2="186.61" class="strap"/>
+<polygon points="55.09,50.51 63.78,52.84 66.11,44.14 57.42,41.81" class="hid"/>
+<polygon points="90.62,184.90 99.27,182.40 96.77,173.75 88.12,176.26" class="hid"/>
+<circle cx="77.00" cy="104.00" r="1.30" class="hole"/>
+<circle cx="77.00" cy="126.50" r="1.10" class="hole"/>
+<circle cx="43.00" cy="126.50" r="1.10" class="hole"/>
+<circle cx="71.20" cy="132.10" r="0.60" class="hole"/>
+<circle cx="82.80" cy="120.90" r="0.60" class="hole"/>
+<circle cx="37.20" cy="132.10" r="0.60" class="hole"/>
+<circle cx="48.80" cy="120.90" r="0.60" class="hole"/>
+<line x1="142.00" y1="104.00" x2="148.50" y2="104.00" class="thin"/>
+<line x1="142.00" y1="198.00" x2="148.50" y2="198.00" class="thin"/>
+<line x1="147.00" y1="104.00" x2="147.00" y2="198.00" class="dim"/>
+<line x1="146.00" y1="105.00" x2="148.00" y2="103.00" class="dim"/>
+<line x1="146.00" y1="199.00" x2="148.00" y2="197.00" class="dim"/>
+<text x="146.00" y="151.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 146.00 151.00)" data-dim="pivot_height" data-value="470">470</text>
+<line x1="43.00" y1="198.00" x2="43.00" y2="207.50" class="thin"/>
+<line x1="77.00" y1="198.00" x2="77.00" y2="207.50" class="thin"/>
+<line x1="43.00" y1="206.00" x2="77.00" y2="206.00" class="dim"/>
+<line x1="42.00" y1="207.00" x2="44.00" y2="205.00" class="dim"/>
+<line x1="76.00" y1="207.00" x2="78.00" y2="205.00" class="dim"/>
+<text x="60.00" y="205.00" font-size="2.5" text-anchor="middle" class="t" data-dim="post_spacing" data-value="170">170</text>
+<text x="30.00" y="218.00" font-size="2.6" text-anchor="start" class="t b">Closed on work of (mm)</text>
+<text x="30.00" y="223.00" font-size="2.6" text-anchor="start" class="t">crossbar hole</text>
+<text x="98.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">lower</text>
+<text x="114.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">lower</text>
+<text x="130.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">upper</text>
+<text x="146.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">upper</text>
+<text x="30.00" y="228.00" font-size="2.6" text-anchor="start" class="t">arm leans back (deg)</text>
+<text x="98.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">31.3</text>
+<text x="114.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">15.5</text>
+<text x="130.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">31.7</text>
+<text x="146.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">16.1</text>
+<text x="30.00" y="233.00" font-size="2.6" text-anchor="start" class="t">foot bar above floor</text>
+<text x="98.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">128</text>
+<text x="114.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">92</text>
+<text x="130.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">129</text>
+<text x="146.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">93</text>
+<text x="30.00" y="238.00" font-size="2.6" text-anchor="start" class="t">foot bar from the seat&#x27;s rear</text>
+<text x="98.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">893</text>
+<text x="114.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">794</text>
+<text x="130.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">896</text>
+<text x="146.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">798</text>
+<text x="30.00" y="243.00" font-size="2.6" text-anchor="start" class="t">grip for each 100 N of foot push (N)</text>
+<text x="98.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">156</text>
+<text x="114.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">209</text>
+<text x="130.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">123</text>
+<text x="146.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">164</text>
+<text x="98.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">5</text>
+<text x="114.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">45</text>
+<text x="130.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">45</text>
+<text x="146.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">95</text>
+<text x="215.00" y="38.00" font-size="3.0" text-anchor="start" class="t b">B  Standard joint, seen from outside</text>
+<rect x="215.00" y="50.00" width="38.00" height="38.00" class="timber"/>
+<circle cx="234.00" cy="69.00" r="2.20" class="hole"/>
+<circle cx="222.40" cy="80.20" r="1.20" class="hole"/>
+<circle cx="245.60" cy="57.80" r="1.20" class="hole"/>
+<line x1="234.00" y1="88.00" x2="234.00" y2="93.50" class="thin"/>
+<line x1="245.60" y1="88.00" x2="245.60" y2="93.50" class="thin"/>
+<line x1="234.00" y1="92.00" x2="245.60" y2="92.00" class="dim"/>
+<line x1="233.00" y1="93.00" x2="235.00" y2="91.00" class="dim"/>
+<line x1="244.60" y1="93.00" x2="246.60" y2="91.00" class="dim"/>
+<text x="239.80" y="91.00" font-size="2.5" text-anchor="middle" class="t" data-dim="joint.dx" data-value="29">29</text>
+<line x1="253.00" y1="57.80" x2="258.50" y2="57.80" class="thin"/>
+<line x1="253.00" y1="69.00" x2="258.50" y2="69.00" class="thin"/>
+<line x1="257.00" y1="57.80" x2="257.00" y2="69.00" class="dim"/>
+<line x1="256.00" y1="58.80" x2="258.00" y2="56.80" class="dim"/>
+<line x1="256.00" y1="70.00" x2="258.00" y2="68.00" class="dim"/>
+<text x="256.00" y="63.40" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 256.00 63.40)" data-dim="joint.dz" data-value="28">28</text>
+<text x="269.00" y="54.00" font-size="2.5" text-anchor="start" class="t">M10 rod through the middle of the lap,</text>
+<text x="269.00" y="59.00" font-size="2.5" text-anchor="start" class="t">washer and nut each side;</text>
+<text x="269.00" y="64.00" font-size="2.5" text-anchor="start" class="t">two 6 x 80 screws beside it, one high on the</text>
+<text x="269.00" y="69.00" font-size="2.5" text-anchor="start" class="t">right, one low on the left, stop it turning.</text>
+<text x="269.00" y="74.00" font-size="2.5" text-anchor="start" class="t">Posts P04 and P05 to the beam;</text>
+<text x="269.00" y="79.00" font-size="2.5" text-anchor="start" class="t">legs P03 to the crosspieces P02.</text>
+<text x="215.00" y="104.00" font-size="2.4" text-anchor="start" class="t">C  Beam: halves P01 face to face, 4 screws 6 x 80 from each side at 190, 380, 850 and 1050 from the rear, alternately</text>
+<text x="215.00" y="107.50" font-size="2.4" text-anchor="start" class="t">   30 and 65 above the underside; on the other side 65 and 30, so that they miss each other.</text>
+<text x="215.00" y="112.60" font-size="2.4" text-anchor="start" class="t">D  Trestles: crosspiece P02 on edge under the beam, square to it, rear one 60 from the rear end, front one 1177. Legs</text>
+<text x="215.00" y="116.10" font-size="2.4" text-anchor="start" class="t">   P03 on its outer face (standard joint), splayed outwards. Cleats flat under the beam on both sides of it: P12</text>
+<text x="215.00" y="119.60" font-size="2.4" text-anchor="start" class="t">   inside, 2 screws through the crosspiece into its edge and 2 up into the beam; P13 (rear) and P14 (front) outside,</text>
+<text x="215.00" y="123.10" font-size="2.4" text-anchor="start" class="t">   tight against it, 2 screws up.</text>
+<text x="215.00" y="128.20" font-size="2.4" text-anchor="start" class="t">E  Posts P04 and P05, one of each on both sides of the beam, long edge towards the seat, bottoms 35 below the beam</text>
+<text x="215.00" y="131.70" font-size="2.4" text-anchor="start" class="t">   (standard joint, one M10 rod through both posts and the beam). The nuts and washers on P04 sit in recesses, flush:</text>
+<text x="215.00" y="135.20" font-size="2.4" text-anchor="start" class="t">   the arms pass over them.</text>
+<text x="215.00" y="140.30" font-size="2.4" text-anchor="start" class="t">F  Bearers P06 between the posts, their top edges level with the post tops, near end 24 mm short of the table&#x27;s near</text>
+<text x="215.00" y="143.80" font-size="2.4" text-anchor="start" class="t">   end; 2 screws from each post, countersunk. Planks P07 on posts and bearers; 3 screws up through each bearer. No</text>
+<text x="215.00" y="147.30" font-size="2.4" text-anchor="start" class="t">   metal in the table&#x27;s top.</text>
+<text x="215.00" y="152.40" font-size="2.4" text-anchor="start" class="t">G  Pivot: M12 rod through arm, washer, post, post, washer, arm; washer and two nuts locked together outside each arm,</text>
+<text x="215.00" y="155.90" font-size="2.4" text-anchor="start" class="t">   not tight on it: the arms swing under their own weight.</text>
+<text x="215.00" y="161.00" font-size="2.4" text-anchor="start" class="t">H  Crossbar P11 turns on its M12 rod between the arms, a washer at each end; washers and locked nuts outside.</text>
+<text x="215.00" y="166.10" font-size="2.4" text-anchor="start" class="t">J  Foot bar P09 in the notches in the arms&#x27; rear edges (towards the seat), centre 45 from their lower ends, 1 screw</text>
+<text x="215.00" y="169.60" font-size="2.4" text-anchor="start" class="t">   into each arm.</text>
+<text x="215.00" y="174.70" font-size="2.4" text-anchor="start" class="t">K  Seat boards P10 across the beam from its rear end, 2 screws each, countersunk 3 mm, 22 either side of the seam.</text>
+<text x="215.00" y="179.80" font-size="2.4" text-anchor="start" class="t">Screws 6 x 80: 62 (materials/bom.csv).</text>
+</svg>

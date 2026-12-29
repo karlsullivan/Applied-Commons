@@ -1,0 +1,16 @@
+# Acceptance tests: {{id}} revision {{revision}}
+
+Do them in order and fill in `test-record.csv`. A failed test stops use until the cause is found, corrected and the test repeated. Photograph the set-up and any damage.
+
+T4 and T5 prove different things. T4 is the grip at the working foot push of {{design_foot_force}} N. T5 is the strength at {{max_foot_force}} N, the hardest shove the strength checks assume; the factor of 1.5 on top of it is calculated, not tested.
+
+| Test | How | Pass |
+|---|---|---|
+| T1 Clamp swings | Pull the foot bar back by hand, let go; ten times in each pair of holes | swings freely and falls open; gap over the table more than {{work_change}} mm (lower), {{work_max}} mm (upper) |
+| T2 Stands | On a flat floor: feeler or shim under each leg, tape to the seat | rock 3 mm or less; seat {{seat_height}} mm, within 5 mm |
+| T3 Seat load | {{user_mass}} kg of bagged material on the seat for 5 min, then the same at one side of the seat | nothing cracks or loosens; the horse does not tip |
+| T4 Hold | Clamp the work and hook a luggage or crane scale to its end nearest the seat. Put a second scale in a line that pulls the foot bar forwards, in place of the feet. Raise the bar pull to {{design_foot_force}} N, then pull the work along the table towards the seat to {{drawknife_pull}} N. Planed dry pine and freshly peeled green wood; {{work_min}} to 10 mm, 40 to {{work_change}} mm in the lower holes, {{work_change}} mm in the upper holes, and 80 to {{work_max}} mm thick. | the work slips 2 mm or less at {{drawknife_pull}} N. Record the pull at which it slips. |
+| T5 Strength | As T4 with {{work_change}} mm hardwood, lower holes. Bar pull to {{max_foot_force}} N for 1 min, three times. Stand clear, in line with neither rope. | no crack, no bent rod; crossbar and posts back within 1 mm |
+| T6 Clearance | Crossbar on the bare table in the upper holes, then open | arms clear the front trestle by 10 mm and the floor by 25 mm |
+
+Then shave with it for an hour and tighten every nut and screw.
