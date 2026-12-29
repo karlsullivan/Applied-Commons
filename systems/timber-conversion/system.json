@@ -1,13 +1,13 @@
 {
  "format": "ac-productive-system/1",
  "code": "timber-conversion",
- "revision": "D",
+ "revision": "E",
  "date": "2026-12-29",
  "title": "Timber conversion: from standing tree to finished product",
  "status": "Draft: composed from sources and pack calculations; nothing in it has been measured",
  "map": "local-timber-conversion",
  "summary": "Logs are sawn, air dried, graded, stored and made into the workshop's products; residues go to fuel and poultry litter where they are clean. The chain supplies non-structural stock from local logs. Every Applied Commons pack needs graded and, where wet, pressure-treated timber, which this chain cannot yet supply, so those stay bought.",
- "boundary": "From standing timber with felling rights to finished products and their residues. Forestry management, felling and sawmilling are named here, not designed: they are hazardous work for trained operators. A particular site's woodland, volumes and economics are implementation work outside Applied Commons.",
+ "boundary": "From standing timber with felling rights to finished products and their residues. Forestry management and felling are named here, not designed. Felling and sawing logs are hazardous work for trained operators. A particular site's woodland, volumes and economics are implementation work outside Applied Commons.",
  "materials": [
   {"key": "standing-timber", "name": "Standing timber", "kind": "input"},
   {"key": "logs", "name": "Logs", "kind": "main"},
@@ -32,7 +32,7 @@
   "kind": "Volume balance",
   "title": "Volume balance of conventional sawmilling, per 100 m3 of log without bark",
   "state": "evidenced",
-  "basis": "FAO's approximate proportions for conventional sawmills. The table notes that yields in developing countries tend to be lower; small logs give less (recovery about halves when log diameter halves, logs of 30 to 70 cm; Enters 2001). No figure was found for chainsaw milling.",
+  "basis": "FAO's approximate proportions for conventional sawmills. The table notes that yields in developing countries tend to be lower; small logs give less (recovery about halves when log diameter halves, logs of 30 to 70 cm; Enters 2001). For chainsaw milling see the open points.",
   "source": ["fao-1990", "fao-2001"],
   "locator": "FAO 1990, Appendix VI, Table 1",
   "finished": "bought-stock",
@@ -249,15 +249,24 @@
     "timber-chainsaw-frame-milling",
     "timber-mechanised-sawmilling"
    ],
-   "packs": [],
-   "coming": [
-    "None planned: Applied Commons does not design felling or sawmilling equipment"
+   "packs": [
+    {
+     "pack": "AC-BP-CM",
+     "revision": "A",
+     "role": "chainsaw mill for logs up to 450 mm thick and 4 m long, clamped to your own saw; safety-critical"
+    }
    ],
    "cost": [
     {
+     "state": "calculated",
+     "value": "154.30 EUR",
+     "unit": "materials for one mill with its ladder and bearers, without the saw",
+     "basis": "AC-BP-CM A bill of materials at its dated prices."
+    },
+    {
      "state": "evidenced",
      "value": "1,999 EUR",
-     "unit": "for a chainsaw mill, without the saw",
+     "unit": "for a bought chainsaw mill on its own rail, without the saw",
      "basis": "Logosol F2, 4 m, for logs up to 60 cm: an Austrian dealer's offer with 20% VAT, 29 Dec 2026 (list price 2,219 EUR).",
      "source": "neureiter-at"
     },
@@ -266,8 +275,9 @@
      "basis": "The chainsaw, protective equipment, training and a portable band sawmill are not priced."
     }
    ],
-   "enables": "Boards in the sizes you need, without waiting for a sawing service, and slabs, edgings and sawdust to use. It comes last because it costs the most and is the most dangerous step; a sawing service supplies every earlier stage. Sawmills turn about 54% of the log into green boards; no figure was found for a chainsaw mill, which loses more to its wide cut.",
+   "enables": "Boards in the sizes you need, without waiting for a sawing service, and slabs, edgings and sawdust to use. It comes last because it is the most dangerous step and needs a trained chainsaw operator; a sawing service supplies every earlier stage. By calculation the mill takes 15 minutes for a cut 450 mm wide and 4 m long. Sawmills turn about 54% of the log into green boards; a chainsaw mill gives less, because its cut is 8 mm wide. It suits thick slabs and beams better than thin boards.",
    "sources": [
+    "pack-cm",
     "neureiter-at",
     "fao-1990",
     "hdra-r8510"
@@ -306,17 +316,17 @@
    "outputs": ["green-boards"],
    "coproducts": ["bark", "slabs-edgings", "sawdust"],
    "technologies": ["timber-chainsaw-frame-milling", "timber-mechanised-sawmilling"],
-   "packs": [],
+   "packs": [{"pack": "AC-BP-CM", "revision": "A", "role": "chainsaw mill: logs into boards and beams"}],
    "equipment": ["Chainsaw with a milling frame or guide rail", "Portable, mobile or static band or circular sawmill", "Or a regional sawing service"],
    "material": "Green boards hold their full green moisture: pine sapwood up to about 134%, spruce sapwood 113%, birch 89% of oven-dry mass (FPL-GTR-117 Table 1, nearest North American species, as used by AC-BP-DR D).",
    "labour": {"state": "unknown", "basis": "Output per day not sourced for either technology."},
    "energy": {"state": "unknown", "basis": "Fuel or electricity per m3 sawn not sourced."},
    "capacity": {"state": "unknown"},
-   "yield": {"state": "evidenced", "value": 54, "unit": "% of log volume as green sawn boards", "basis": "100 less 34 slabs, edgings and trimmings and 12 sawdust (FAO 1990 Table 1); studies in numerous countries give 42 to 60%, average 50.8 (Enters 2001). Small logs give less. Chainsaw milling loses more to its wider kerf; a milling frame raises recovery, output and quality over freehand sawing (HDRA): no figure was found for either.", "source": ["fao-1990", "fao-2001", "hdra-r8510"]},
+   "yield": {"state": "evidenced", "value": 54, "unit": "% of log volume as green sawn boards", "basis": "100 less 34 slabs, edgings and trimmings and 12 sawdust (FAO 1990 Table 1); studies in numerous countries give 42 to 60%, average 50.8 (Enters 2001). Small logs give less. Chainsaw milling loses more to its wider kerf; a milling frame raises recovery, output and quality over freehand sawing (HDRA): see the open points.", "source": ["fao-1990", "fao-2001", "hdra-r8510"]},
    "quality": "Even thickness along each board and within each course, so the stack bears evenly on its stickers (FPL-GTR-117).",
    "economics": {"state": "unknown", "basis": "Sawing-service and equipment costs not priced."},
    "alternatives": ["Regional sawmill or mobile sawing service (timber map external dependency)", "Buy rough-sawn green or air-dried boards"],
-   "safety": "Sawmilling is hazardous machinery work for trained operators. Freehand chainsaw milling is \"the most dangerous possible way of milling timber\"; a frame makes it safer (HDRA). Applied Commons does not design it.",
+   "safety": "Sawmilling is hazardous machinery work for trained operators. Freehand chainsaw milling is \"the most dangerous possible way of milling timber\"; a frame makes it safer (HDRA). The chain of AC-BP-CM is open between saw and log.",
    "sources": ["fpl-gtr-117", "fao-1990", "fao-2001", "hdra-r8510"]
   },
   {
@@ -535,7 +545,7 @@
   {"item": "Pressure-treated timber", "kind": "manufactured component", "routes": ["purchased"], "note": "This chain does not treat wood."},
   {"item": "Birch plywood", "kind": "manufactured component", "routes": ["purchased"]},
   {"item": "Screws, roof sheet, ground anchors", "kind": "manufactured component", "routes": ["purchased"]},
-  {"item": "Chainsaw and milling frame, or a sawmill", "kind": "equipment", "routes": ["purchased", "regional"], "note": "Regional: a sawing service."},
+  {"item": "Chainsaw, or a sawmill", "kind": "equipment", "routes": ["purchased", "regional"], "note": "The milling frame can be made: AC-BP-CM. Regional: a sawing service."},
   {"item": "Moisture meter", "kind": "equipment", "routes": ["purchased"]},
   {"item": "Woodworking hand and power tools", "kind": "equipment", "routes": ["purchased", "repaired"]},
   {"item": "Petrol and chain oil; electricity for power tools", "kind": "energy", "routes": ["purchased"]},
@@ -549,7 +559,7 @@
  ],
  "open": [
   "Nothing measured: log-to-stock yield, drying time where a rack stands, degrade, labour and energy are unknown until the timber map's validation plan runs (one tracked drying batch; yield from actual logs to accepted stock).",
-  "Recovery for frame chainsaw milling and portable bandsaw mills: no figure found. ETFRN News 52 (Tropenbos, 2010) could not be read.",
+  "Recovery for frame chainsaw milling: one figure, 30% of the log in a Kenyan study (2019), is held as a draft finding (2252) and not yet reviewed. Portable bandsaw mills: no figure found. ETFRN News 52 (Tropenbos, 2010) could not be read.",
   "Litter depth and replacement interval: not in the sources read.",
   "Used litter and manure to compost for cultivation: not assessed.",
   "INSTA 142 not read (sold by standards bodies); cited from its catalogue entry.",
@@ -575,6 +585,14 @@
    "held": "packs/AC-BP-SK/A",
    "read": "2026-12-29",
    "used_for": "Kiln load, drying time, cost"
+  },
+  {
+   "key": "pack-cm",
+   "title": "AC-BP-CM revision A: chainsaw mill",
+   "publisher": "Applied Commons",
+   "held": "packs/AC-BP-CM/A",
+   "read": "2026-12-29",
+   "used_for": "Log size, sawing time, kerf, cost"
   }
  ]
 }
