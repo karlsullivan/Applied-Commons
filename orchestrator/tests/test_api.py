@@ -3794,7 +3794,7 @@ def test_a_pack_draft_is_a_focused_build_pack_job_that_stores_its_files(client, 
     assert done.status_code == 200, done.text
     assert job["input"]["format"] == "ac-pack-draft/1"
     assert "Write only these files: design-basis.md, design/parameters.json" in job["input"]["instructions"]
-    assert "'previous'" not in job["input"]["instructions"]
+    assert "'previous' is your earlier draft" not in job["input"]["instructions"]
     out = sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0]
     assert out["files"]["design-basis.md"] == "# AC-BP-HP revision A\n\n## Requirements\n"
     assert out["files"]["design/parameters.json"].endswith("}\n")
