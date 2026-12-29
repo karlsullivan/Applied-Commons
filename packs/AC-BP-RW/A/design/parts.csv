@@ -1,0 +1,8 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,4,Drip line,PE100 water pipe 20 x 2.0,20 x 2.0,box,2000,20,20,line-1 line-2 line-3 line-4
+P02,1,"Supply pipe, along",PE100 water pipe 20 x 2.0,20 x 2.0,box,1440,20,20,supply-run
+P03,1,Header,PE100 water pipe 20 x 2.0,20 x 2.0,box,830,20,20,header
+P04,1,"Supply pipe, down",PE100 water pipe 20 x 2.0,20 x 2.0,box,445,20,20,supply-drop
+P05,18,Block,"lightweight aggregate concrete block, 5 MPa",480 x 200 x 185,box,480,200,185,wall-1-1-1 wall-1-1-2 wall-1-2-2 wall-1-2-3 wall-1-3-1 wall-1-3-2 wall-2-1-1 wall-2-1-2 wall-2-2-2 wall-2-2-3 wall-2-3-1 wall-2-3-2 wall-3-1-1 wall-3-1-2 wall-3-2-2 wall-3-2-3 wall-3-3-1 wall-3-3-2
+P06,9,Half block,"lightweight aggregate concrete block, 5 MPa",480 x 200 x 185,box,240,200,185,wall-1-1-3 wall-1-2-1 wall-1-3-3 wall-2-1-3 wall-2-2-1 wall-2-3-3 wall-3-1-3 wall-3-2-1 wall-3-3-3
+P07,1,"IBC tank, 1000 l, on its pallet",plastic tank in a steel cage,IBC,box,1200,1160,1000,tank

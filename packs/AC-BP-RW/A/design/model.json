@@ -1,0 +1,699 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x from the tank's far end towards the bed, y across, z up from the top of the gravel, taken level with the ground at the bed",
+ "let": {
+  "STAND": "=controlled.courses * controlled.block_h",
+  "OUTLET": "=STAND + controlled.outlet_above_pallet",
+  "LINE": "=controlled.bed_soil",
+  "YM": "=controlled.tank_w / 2",
+  "YB": "=YM + 1.5 * controlled.line_pitch",
+  "BX": "=controlled.tank_l + controlled.tank_gap",
+  "XH": "=BX + 60"
+ },
+ "notes": {
+  "STAND": "height of the stand",
+  "OUTLET": "axis of the tank's valve",
+  "LINE": "soil surface in the bed, where the lines lie",
+  "BX": "near end of the bed",
+  "YB": "middle of the bed's width: the first line is in line with the valve",
+  "XH": "header"
+ },
+ "points": {
+  "outlet": [
+   "=controlled.tank_l",
+   "=YM",
+   "=OUTLET"
+  ],
+  "overflow": [
+   "=controlled.tank_l",
+   "=controlled.tank_w / 4",
+   "=STAND + controlled.tank_h - controlled.overflow_below_top"
+  ],
+  "bed-near-corner": [
+   "=BX",
+   "=YB - controlled.bed_width / 2",
+   "=controlled.bed_soil"
+  ],
+  "bed-far-corner": [
+   "=BX + controlled.bed_length",
+   "=YB + controlled.bed_width / 2",
+   "=controlled.bed_soil"
+  ]
+ },
+ "joints": [],
+ "parts": [
+  {
+   "id": "wall-1-1-1",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=0 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-1-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l",
+    "=0 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-1-3",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l + controlled.block_l",
+    "=0 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-2-1",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=0 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-2-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l / 2",
+    "=0 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-2-3",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l / 2 + controlled.block_l",
+    "=0 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-3-1",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=0 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-3-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l",
+    "=0 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-1-3-3",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l + controlled.block_l",
+    "=0 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-1-1",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=1 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-1-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l",
+    "=1 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-1-3",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l + controlled.block_l",
+    "=1 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-2-1",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=1 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-2-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l / 2",
+    "=1 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-2-3",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l / 2 + controlled.block_l",
+    "=1 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-3-1",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=1 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-3-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l",
+    "=1 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-2-3-3",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l + controlled.block_l",
+    "=1 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-1-1",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=2 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-1-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l",
+    "=2 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-1-3",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l + controlled.block_l",
+    "=2 * controlled.wall_pitch",
+    "=0 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-2-1",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=2 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-2-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l / 2",
+    "=2 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-2-3",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l / 2 + controlled.block_l",
+    "=2 * controlled.wall_pitch",
+    "=1 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-3-1",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0",
+    "=2 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-3-2",
+   "name": "Block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l",
+    "=2 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "wall-3-3-3",
+   "name": "Half block",
+   "material": "lightweight aggregate concrete block, 5 MPa",
+   "stock": "480 x 200 x 185",
+   "shape": "box",
+   "size": [
+    "=controlled.block_l / 2",
+    "=controlled.block_t",
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=0 + controlled.block_l + controlled.block_l",
+    "=2 * controlled.wall_pitch",
+    "=2 * controlled.block_h"
+   ]
+  },
+  {
+   "id": "tank",
+   "name": "IBC tank, 1000 l, on its pallet",
+   "material": "plastic tank in a steel cage",
+   "stock": "IBC",
+   "shape": "box",
+   "size": [
+    "=controlled.tank_l",
+    "=controlled.tank_w",
+    "=controlled.tank_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=STAND"
+   ]
+  },
+  {
+   "id": "supply-drop",
+   "name": "Supply pipe, down",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=controlled.pipe_od",
+    "=controlled.pipe_od",
+    "=OUTLET - LINE"
+   ],
+   "at": [
+    "=controlled.tank_l + 100",
+    "=YM - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  },
+  {
+   "id": "supply-run",
+   "name": "Supply pipe, along",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=XH - controlled.tank_l - 100 - controlled.pipe_od",
+    "=controlled.pipe_od",
+    "=controlled.pipe_od"
+   ],
+   "at": [
+    "=controlled.tank_l + 100 + controlled.pipe_od",
+    "=YM - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  },
+  {
+   "id": "header",
+   "name": "Header",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=controlled.pipe_od",
+    "=3 * controlled.line_pitch + controlled.pipe_od",
+    "=controlled.pipe_od"
+   ],
+   "at": [
+    "=XH",
+    "=YM - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  },
+  {
+   "id": "line-1",
+   "name": "Drip line",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=controlled.line_length",
+    "=controlled.pipe_od",
+    "=controlled.pipe_od"
+   ],
+   "at": [
+    "=XH + controlled.pipe_od",
+    "=YM + 0 * controlled.line_pitch - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  },
+  {
+   "id": "line-2",
+   "name": "Drip line",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=controlled.line_length",
+    "=controlled.pipe_od",
+    "=controlled.pipe_od"
+   ],
+   "at": [
+    "=XH + controlled.pipe_od",
+    "=YM + 1 * controlled.line_pitch - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  },
+  {
+   "id": "line-3",
+   "name": "Drip line",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=controlled.line_length",
+    "=controlled.pipe_od",
+    "=controlled.pipe_od"
+   ],
+   "at": [
+    "=XH + controlled.pipe_od",
+    "=YM + 2 * controlled.line_pitch - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  },
+  {
+   "id": "line-4",
+   "name": "Drip line",
+   "material": "PE100 water pipe 20 x 2.0",
+   "stock": "20 x 2.0",
+   "shape": "box",
+   "size": [
+    "=controlled.line_length",
+    "=controlled.pipe_od",
+    "=controlled.pipe_od"
+   ],
+   "at": [
+    "=XH + controlled.pipe_od",
+    "=YM + 3 * controlled.line_pitch - controlled.pipe_od / 2",
+    "=LINE"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "two and a half blocks make one wall",
+   "expr": "=abs(2.5 * controlled.block_l - controlled.wall_length) < 0.01"
+  },
+  {
+   "id": "C2",
+   "what": "the walls carry the whole pallet: outer faces flush with it, ends flush with it",
+   "expr": "=abs(2 * controlled.wall_pitch + controlled.block_t - controlled.tank_w) < 0.01 and abs(controlled.wall_length - controlled.tank_l) < 0.01"
+  },
+  {
+   "id": "C3",
+   "what": "block joints are staggered by half a block or more from course to course",
+   "expr": "=min(abs(xmax('wall-1-1-1') - xmax('wall-1-2-1')), abs(xmax('wall-1-1-2') - xmax('wall-1-2-1')), abs(xmax('wall-1-1-1') - xmax('wall-1-2-2')), abs(xmax('wall-1-1-2') - xmax('wall-1-2-2'))) >= controlled.block_l / 2 - 0.01"
+  },
+  {
+   "id": "C4",
+   "what": "the stand is no higher than 0.6 of its width, and lifts the valve 400 mm or more",
+   "expr": "=STAND <= 0.6 * controlled.tank_w and STAND >= 400"
+  },
+  {
+   "id": "C5",
+   "what": "the outlet stands 400 mm or more above the drip lines",
+   "expr": "=OUTLET - LINE >= 400"
+  },
+  {
+   "id": "C6",
+   "what": "the lines lie inside the bed with 50 mm or more to its boards at the far end and 100 mm at the sides",
+   "expr": "=xmax('line-1') <= BX + controlled.bed_length - 28 - 50 and ymin('line-1') >= YB - controlled.bed_width / 2 + 28 + 100 and ymax('line-4') <= YB + controlled.bed_width / 2 - 28 - 100"
+  },
+  {
+   "id": "C7",
+   "what": "the holes end 100 mm or more before the line's end",
+   "expr": "=controlled.hole_first + (controlled.holes_per_line - 1) * controlled.hole_pitch <= controlled.line_length - 100"
+  },
+  {
+   "id": "C8",
+   "what": "the header leaves 100 mm or more between tees",
+   "expr": "=controlled.line_pitch - controlled.pipe_od >= 100"
+  },
+  {
+   "id": "C9",
+   "what": "the sleeve covers the hole by 20 mm or more to each side and is wider inside than the pipe",
+   "expr": "=controlled.sleeve_length / 2 - controlled.hole_d >= 20 and controlled.sleeve_id > controlled.pipe_od"
+  },
+  {
+   "id": "C10",
+   "what": "the overflow stands below the tank's top and more than 800 mm above the outlet",
+   "expr": "=controlled.overflow_below_top >= 100 and STAND + controlled.tank_h - controlled.overflow_below_top - OUTLET >= 800"
+  },
+  {
+   "id": "C11",
+   "what": "the notch in the bed's end board takes the pipe at the soil's level",
+   "expr": "=controlled.notch_width >= controlled.pipe_od + 2 and controlled.bed_height - controlled.notch_depth <= LINE and controlled.notch_depth >= controlled.pipe_od"
+  }
+ ]
+}

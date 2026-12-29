@@ -1,0 +1,354 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-RW",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "A",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Rainwater tank with gravity drip: 1000 l on a block stand",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg, l",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "controlled": {
+  "block_l": {
+   "value": 480,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "block_h": {
+   "value": 185,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "block_t": {
+   "value": 200,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "courses": {
+   "value": 3,
+   "unit": "count",
+   "source": "design choice (design-basis.md)"
+  },
+  "walls": {
+   "value": 3,
+   "unit": "count",
+   "source": "design choice (design-basis.md): one under each row of pallet feet"
+  },
+  "wall_length": {
+   "value": 1200,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): two and a half blocks"
+  },
+  "wall_pitch": {
+   "value": 400,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): outer faces flush with the pallet"
+  },
+  "tank_l": {
+   "value": 1200,
+   "unit": "mm",
+   "source": "assumption A3: measure the tank bought"
+  },
+  "tank_w": {
+   "value": 1000,
+   "unit": "mm",
+   "source": "assumption A3: measure the tank bought"
+  },
+  "tank_h": {
+   "value": 1160,
+   "unit": "mm",
+   "source": "assumption A3: measure the tank bought"
+  },
+  "outlet_above_pallet": {
+   "value": 150,
+   "unit": "mm",
+   "source": "assumption A3: measure the tank bought"
+  },
+  "overflow_below_top": {
+   "value": 130,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "tank_gap": {
+   "value": 1500,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): tank to bed in the drawing; up to 10 m of supply pipe"
+  },
+  "bed_length": {
+   "value": 2230,
+   "unit": "mm",
+   "source": "AC-BP-RB revision A"
+  },
+  "bed_width": {
+   "value": 1171,
+   "unit": "mm",
+   "source": "AC-BP-RB revision A"
+  },
+  "bed_soil": {
+   "value": 260,
+   "unit": "mm",
+   "source": "AC-BP-RB revision A"
+  },
+  "bed_area": {
+   "value": 2.4,
+   "unit": "m2",
+   "source": "AC-BP-RB revision A"
+  },
+  "lines": {
+   "value": 4,
+   "unit": "count",
+   "source": "design choice (design-basis.md)"
+  },
+  "line_pitch": {
+   "value": 270,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "line_length": {
+   "value": 2000,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "holes_per_line": {
+   "value": 7,
+   "unit": "count",
+   "source": "design choice (design-basis.md)"
+  },
+  "hole_pitch": {
+   "value": 290,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "hole_first": {
+   "value": 130,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): from the header"
+  },
+  "hole_d": {
+   "value": 1.0,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "pipe_od": {
+   "value": 20,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "pipe_wall": {
+   "value": 2.0,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "sleeve_id": {
+   "value": 20.4,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv): pipe 25 x 2.3"
+  },
+  "sleeve_length": {
+   "value": 50,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "notch_depth": {
+   "value": 30,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): in the bed's end board, for the pipe"
+  },
+  "notch_width": {
+   "value": 22,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bed_height": {
+   "value": 290,
+   "unit": "mm",
+   "source": "AC-BP-RB revision A"
+  },
+  "supply_length": {
+   "value": 10,
+   "unit": "m",
+   "source": "design choice (design-basis.md): longest supply pipe"
+  }
+ },
+ "duty": {
+  "tank_empty_kg": {
+   "value": 60,
+   "unit": "kg",
+   "source": "assumption A3: measure the tank bought"
+  },
+  "water_kg": {
+   "value": 1000,
+   "unit": "kg",
+   "source": "full tank"
+  },
+  "usable_l": {
+   "value": 850,
+   "unit": "l",
+   "source": "design choice (design-basis.md): overflow level less the last 100 l"
+  },
+  "keep_l": {
+   "value": 100,
+   "unit": "l",
+   "source": "design choice (design-basis.md): stays in the tank as ballast"
+  },
+  "beds": {
+   "value": 4,
+   "unit": "count",
+   "source": "design choice (design-basis.md): beds watered from one tank"
+  },
+  "need": {
+   "value": 4,
+   "unit": "mm/day",
+   "source": "assumption A4: a dry June day"
+  },
+  "wind_q": {
+   "value": 460,
+   "unit": "N/m2",
+   "source": "assumption A2: open country, basic wind 21 m/s, 2 m high"
+  },
+  "wind_cf": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "EN 1991-1-4, box"
+  },
+  "lean": {
+   "value": 500,
+   "unit": "N",
+   "source": "design choice (design-basis.md): a person leaning on the tank"
+  },
+  "roof_area": {
+   "value": 40,
+   "unit": "m2",
+   "source": "design choice (design-basis.md): largest roof on one diverter"
+  },
+  "rain_peak": {
+   "value": 0.03,
+   "unit": "l/s m2",
+   "source": "assumption A5: cloudburst, 108 mm/h"
+  },
+  "runoff": {
+   "value": 0.8,
+   "unit": "-",
+   "source": "assumption A5"
+  },
+  "first_flush": {
+   "value": 0.4,
+   "unit": "l/m2",
+   "source": "sources/sources.md S2: 10 US gallons for 1000 square feet"
+  },
+  "flush_pipe_id": {
+   "value": 103,
+   "unit": "mm",
+   "source": "110 mm drain pipe"
+  },
+  "flush_length": {
+   "value": 1950,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "overflow_id": {
+   "value": 46,
+   "unit": "mm",
+   "source": "50 mm drain pipe"
+  },
+  "gamma_G": {
+   "value": 1.35,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "gamma_G_low": {
+   "value": 0.9,
+   "unit": "-",
+   "source": "EN 1990, load that holds"
+  },
+  "gamma_Q": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1990"
+  }
+ },
+ "materials": {
+  "block_kg": {
+   "value": 16,
+   "unit": "kg",
+   "source": "assumption A1"
+  },
+  "block_f": {
+   "value": 5,
+   "unit": "N/mm2",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "gamma_M": {
+   "value": 3.0,
+   "unit": "-",
+   "source": "EN 1996-1-1, unmortared: highest value"
+  },
+  "friction": {
+   "value": 0.5,
+   "unit": "-",
+   "source": "assumption A2"
+  },
+  "foot": {
+   "value": 5000,
+   "unit": "mm2",
+   "source": "assumption A1: smallest contact of one pallet foot, 100 x 50"
+  },
+  "ground": {
+   "value": 50,
+   "unit": "kN/m2",
+   "source": "assumption A1: firm garden soil, topsoil removed"
+  },
+  "gravel": {
+   "value": 150,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  }
+ },
+ "hydraulics": {
+  "cd": {
+   "value": 0.75,
+   "unit": "-",
+   "source": "assumption A6: 1 mm hole through a 2 mm wall"
+  },
+  "minor_k": {
+   "value": 8,
+   "unit": "-",
+   "source": "assumption A6: fittings from tank to header"
+  },
+  "filter_loss": {
+   "value": 0.1,
+   "unit": "m",
+   "source": "assumption A6: at 0.1 l/s, clean 150-mesh filter"
+  },
+  "uneven": {
+   "value": 30,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): height difference between holes in one bed"
+  },
+  "hole_spread": {
+   "value": 0.04,
+   "unit": "mm",
+   "source": "assumption A6: widest less narrowest hole"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: both must pass before anything is built.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}
