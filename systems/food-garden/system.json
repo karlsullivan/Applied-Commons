@@ -1,7 +1,7 @@
 {
  "format": "ac-productive-system/1",
  "code": "food-garden",
- "revision": "B",
+ "revision": "C",
  "date": "2026-12-29",
  "title": "Food garden: from bare ground to harvest under cover",
  "status": "Draft: composed from Applied Commons packs and the sources they cite; no garden has been built to it and nothing in it has been measured",
@@ -13,7 +13,7 @@
   "growing food",
   "smallholding garden"
  ],
- "summary": "Ground is tested and opened as beds; crop waste and kitchen waste become compost that goes back on them; roof rain waters them by gravity; covers, then a polytunnel, lengthen the season; the harvest is stored and seed is kept for the next year. Each part works without the next one, and most have a cheaper way in that is named beside the pack. One of each pack costs about 1610 EUR in priced materials, with a quarter of a roll of film; a first bed in good ground costs work and seed.",
+ "summary": "Ground is tested and opened as beds; crop waste and kitchen waste become compost that goes back on them; roof rain waters them by gravity; covers, then a polytunnel, lengthen the season; the harvest is stored and seed is kept for the next year. Each part works without the next one, and most have a cheaper way in that is named beside the pack. One of each pack costs about 1980 EUR in priced materials, with a quarter of a roll of film; a first bed in good ground costs work and seed.",
  "boundary": "From a piece of open ground, seed, organic waste and roof rain to harvested vegetables and saved seed. Field crops, livestock, orchards and heated greenhouses are separate. Drying, jars and grain storage belong to food storage. Which crops suit a site, and what it yields, are not settled here.",
  "materials": [
   {
@@ -318,7 +318,8 @@
    "stage": 6,
    "name": "Keep the harvest and the seed",
    "equipment": [
-    "A cool, dark, damp store for roots and cabbage",
+    "A cool, dark, damp store for roots and cabbage: a cold cellar, a heap under straw and soil, or a sunken store where the ground is dry to 0.85 m",
+    "4 m3 of dry leaves or straw for the sunken store each winter",
     "Paper bags, labels and a dry cool place for seed",
     "A bed plan for each year"
    ],
@@ -327,16 +328,35 @@
     "food-seed-saving",
     "soil-rotation-planning"
    ],
-   "packs": [],
-   "coming": [
-    "An Applied Commons root cellar pack: not started"
+   "packs": [
+    {
+     "pack": "AC-BP-RC",
+     "revision": "A",
+     "role": "120 kg in eight crates, sunk in dry ground. For 20 to 50 kg a heap under straw and soil does, or a cold cellar"
+    }
    ],
-   "cost": {
-    "state": "unknown",
-    "basis": "Not priced."
-   },
-   "enables": "Roots and cabbage eaten after the season, and next year's seed from this year's open-pollinated crops. A rotation keeps soil diseases from building up, above all in the tunnel.",
-   "sources": []
+   "cost": [
+    {
+     "state": "n/a",
+     "basis": "A heap under straw and soil, or crates in a cold cellar: no materials to speak of."
+    },
+    {
+     "state": "calculated",
+     "value": "268.80 EUR, plus 5 lines not yet priced",
+     "unit": "materials for the store without crates; 97.28 EUR more for eight new crates",
+     "basis": "AC-BP-RC A bill of materials at its dated prices.",
+     "source": "pack-rc"
+    },
+    {
+     "state": "unknown",
+     "basis": "Seed bags and labels are not priced."
+    }
+   ],
+   "enables": "Roots and cabbage eaten through the winter, and next year's seed from this year's open-pollinated crops. A rotation keeps soil diseases from building up, above all in the tunnel.",
+   "sources": [
+    "pack-rc",
+    "purdue-ho125"
+   ]
   }
  ],
  "processes": [
@@ -701,7 +721,13 @@
     "store-root-cellar-practice",
     "food-seed-saving"
    ],
-   "packs": [],
+   "packs": [
+    {
+     "pack": "AC-BP-RC",
+     "revision": "A",
+     "role": "root store for eight crates"
+    }
+   ],
    "inputs": [
     "produce"
    ],
@@ -724,11 +750,13 @@
    },
    "energy": {
     "state": "n/a",
-    "basis": "A root cellar needs none."
+    "basis": "None; warm water on the coldest days of a hard winter."
    },
    "capacity": {
-    "state": "unknown",
-    "basis": "Store not sized: depends on the crop plan."
+    "state": "calculated",
+    "value": "120 kg",
+    "basis": "AC-BP-RC A.",
+    "source": "pack-rc"
    },
    "yield": {
     "state": "unknown",
@@ -736,15 +764,20 @@
    },
    "quality": "Only sound crops stored; the store looked through every week or two.",
    "economics": {
-    "state": "unknown",
-    "basis": "No pack, no price."
+    "state": "calculated",
+    "value": "268.80 EUR without crates",
+    "basis": "AC-BP-RC A bill of materials; 5 lines unpriced.",
+    "source": "pack-rc"
    },
    "alternatives": [
     "Drying, fermenting and jars (food storage)",
     "Eating in season"
    ],
-   "safety": "Wash produce in drinking water, not tank water. Never eat potatoes that have gone green.",
-   "sources": []
+   "safety": "Wash produce in drinking water, not tank water. Never eat potatoes that have gone green. Look inside the store before the lids go on: a child could be in it.",
+   "sources": [
+    "pack-rc",
+    "purdue-ho125"
+   ]
   }
  ],
  "products": [],
@@ -799,10 +832,18 @@
    ],
    "use": "Stored roots, cabbage and onions through winter",
    "capability": "store-root-cellar",
-   "packs": [],
+   "packs": [
+    {
+     "pack": "AC-BP-RC",
+     "revision": "A",
+     "role": "holds 120 kg"
+    }
+   ],
    "support": {
-    "state": "unknown",
-    "basis": "Quantity not measured."
+    "state": "calculated",
+    "value": "120 kg in one store",
+    "basis": "AC-BP-RC A: eight crates of 15 kg. The harvest is not measured.",
+    "source": "pack-rc"
    },
    "conditions": [
     "Sound, unwashed, undamaged crops.",
@@ -862,6 +903,14 @@
     "purchased"
    ],
    "note": "One sheet makes both cold frame lids. Film on the same frame is a makeshift."
+  },
+  {
+   "item": "Dry leaves or straw",
+   "kind": "consumable",
+   "routes": [
+    "local"
+   ],
+   "note": "4 m3 over the root store each winter; compost browns in spring."
   },
   {
    "item": "Greenhouse film",
@@ -960,6 +1009,16 @@
    ]
   },
   {
+   "measure": "Temperature in the root store",
+   "keep": "0 to 4 C from December to March",
+   "alarm": "Under 1 C",
+   "check": "Every week; daily in hard frost",
+   "response": "Cover whole and dry; warm water bottles; lids shut",
+   "source": [
+    "pack-rc"
+   ]
+  },
+  {
    "measure": "Water left in the tank",
    "keep": "100 l or more while it stands on its stand",
    "alarm": "100 l",
@@ -982,9 +1041,9 @@
  ],
  "open": [
   "No yield, labour or saving is given: nothing has been built or measured.",
-  "The six packs have not been built together. Only their sizes were compared: beds in the tunnel, drip lines and cold frames on the bed, compost for the beds. Drip lines under the cold frames were not checked.",
-  "All six packs are drafts, not released. The compost bays carry a health risk from germs and mould and need the maintainer's release.",
-  "The root cellar has no pack and no price.",
+  "The seven packs have not been built together. Only their sizes were compared: beds in the tunnel, drip lines and cold frames on the bed, compost for the beds. Drip lines under the cold frames were not checked.",
+  "All seven packs are drafts, not released. The compost bays carry a health risk from germs and mould and need the maintainer's release.",
+  "The temperature in the root store is calculated, not measured: just above freezing in a normal winter, and only with warm bottles in a hard one.",
   "Water need of a tunnel bed in summer is not calculated; the tank's 22 days are for 4 mm a day.",
   "The tunnel's snow and wind values are second-hand; see AC-BP-PT, sources.",
   "North Dakota's 3 to 4 weeks come from an AC research finding and were not re-read here. No weeks gained were measured in Estonia."
@@ -1043,6 +1102,23 @@
    "held": "packs/AC-BP-CF/A",
    "read": "2026-12-29",
    "used_for": "Size, limits, cost"
+  },
+  {
+   "key": "pack-rc",
+   "title": "AC-BP-RC revision A: root store",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-RC/A",
+   "read": "2026-12-29",
+   "used_for": "Size, temperature, limits, cost"
+  },
+  {
+   "key": "purdue-ho125",
+   "title": "Storing Vegetables and Fruits at Home, HO-125",
+   "publisher": "Purdue University Extension",
+   "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-125-w.html",
+   "read": "2026-12-29",
+   "used_for": "Storage conditions of each crop"
   },
   {
    "key": "epa-compost",
