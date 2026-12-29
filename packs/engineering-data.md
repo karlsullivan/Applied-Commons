@@ -17,10 +17,12 @@ that a solo build is safe.
 
 ### Assembly instructions
 
-New build stages use `ac-assembly/1`. The API supplies the template in place
+New build stages use `ac-assembly/2`. The API supplies the template in place
 of a prior design's instructions. The worker and API check each submission.
 The draft exporter sets `assembly_format` for newly authored instructions.
-Carried stages retain their source format.
+Carried stages retain their source format, including `ac-assembly/1`.
+The exporter copies the time and assistance statements into the manifest.
+State when these are unknown. Do not infer that a solo build is safe.
 
 ```md
 # Assembly
@@ -31,31 +33,46 @@ Describe the skills needed.
 
 ## Before you start
 
-State preparation, tools, assistance, time basis and relevant precautions.
+Time: Estimated 20 minutes for one person
+Assistance: One person with a clamped workpiece
+Preparation: Clamp the stock and wear eye protection.
 
 ## Steps
 
 1. **Cut the rail.** Clamp the stock and follow the cutting plan.
+   Tools: Saw and square
    Details: P01 | Rail | 500 mm
    Drawing: Highlight the rail on the cutting bench
    Check: Compare the finished length to the drawing tolerance before assembly.
+   If outside limits: Replace an undersized rail before assembly.
 ```
 
 Use one consecutive numbered list with no blank lines between steps.
 Write the action and instructions on one line. Indent each of the next
-three lines by three spaces. Separate short details with vertical bars.
+five lines by three spaces. Reference tools from the tooling list.
+Separate short details with vertical bars.
 Include part codes, dimensions, tolerances and fasteners where applicable.
 State the check, acceptance limit and corrective action. Source all values
 from this revision. Never invent missing values or mark unperformed tests as passed.
 
-The drawing line describes the view for the illustrator. A draft can lack
-artwork. For release, provide `construction/figures/step-N.svg` for every
+The drawing line describes the view for the illustrator. The site shows a
+pending caption when draft artwork is missing. Every supplied step drawing
+must contain graphical elements. For release, provide `construction/figures/step-N.svg` for every
 step with an SVG title beginning `Step N: `. Use the same viewpoint and
 scale where practical, highlight additions in orange and label hidden fixings
 in detail views. The reviewer checks geometry, colour, visible numbering and
 technical content. Automated checks cover step structure, file presence and
 SVG title numbering. Existing revisions keep their original drawings and
 instructions. The site adapts their presentation without rewriting pack files.
+
+### Check step coverage
+
+Run `python -m orchestrator.ac_handbook` with `AC_PACKS_DIR` pointing to the
+packs directory. The CSV lists every revision and the step numbers missing
+a drawing, tool reference, detail summary or check. A commissioning link
+counts as the reference for a testing step. Blank gap columns indicate
+coverage only when the step count is positive. This checks presentation
+only. Physical validation and release readiness require separate review.
 
 ### Tables
 

@@ -95,7 +95,35 @@ Clamp stock.
    Drawing: Rail on bench
    Check: Measure before drilling.
 """
+    assert not p.assembly_steps(source, p.PREVIOUS_ASSEMBLY)[1]
+    assert p.assembly_steps(source)[1]
+    source = """## Skills needed
+Sawing square ends.
+## Before you start
+Time: Estimated 20 minutes for one person
+Assistance: One person with a clamped workpiece
+Preparation: Clamp stock and wear eye protection.
+## Steps
+1. **Cut.** Saw the rail.
+   Tools: Saw and square
+   Details: P01 | 500 mm
+   Drawing: Rail on bench
+   Check: Compare length with the drawing tolerance.
+   If outside limits: Replace an undersized rail.
+"""
     rows, errors = p.assembly_steps(source)
     assert not errors and rows[0]["caption"] == "Rail on bench"
     for bad in (source.replace("1.", "2."), source.replace("Check:", "Note:"), p.BUILD_TEMPLATE):
         assert p.assembly_steps(bad)[1]
+    assert rows[0]["tools"] == "Saw and square"
+    assert rows[0]["correction"].startswith("Replace")
+    for label in ("Time", "Assistance", "Preparation", "Tools", "Details", "Drawing", "Check", "If outside limits"):
+        assert p.assembly_steps(source.replace(label + ":", "Omitted:"))[1]
+    req = packs.DraftRequest(project_id=None, pack_id="AC-BP-HP", revision="A", stage="build",
+                             title="Pump", requested_by="maintainer (test)", brief={"design": {"code": "pump"}},
+                             template={p.BUILD: "legacy instructions"})
+    payload = packs.draft_input(req)
+    assert payload["template"][p.BUILD] == p.BUILD_TEMPLATE
+    with pytest.raises(ValueError, match="Tools"):
+        packs.validate_draft(payload, {"files": {p.BUILD: source.replace("Tools:", "Other:")}, "summary": "invalid build example"})
+    assert packs.validate_draft(payload, {"files": {p.BUILD: source}, "summary": "valid build"})["files"][p.BUILD] == source

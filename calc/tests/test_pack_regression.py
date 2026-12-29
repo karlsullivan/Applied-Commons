@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The library reproduces every helper in every pack revision's calc.py.
+"""Compare shared calculation methods and replay pack-specific numerical checks.
 
     python3 calc/tests/test_pack_regression.py     (or: python3 -m pytest calc/tests)
 
 Each pack revision keeps its own calc.py: a released revision is never edited. These tests load
-each one and compare its helpers with the library over a grid of inputs. A revision that imports the
-library must define no calculation helper of its own. Where the library differs
+each one and compare its helpers with the library over a grid of inputs. Standalone load models are also compared
+with the numerical records saved with their own revision. Where the library differs
 on purpose, the test states the direction of the difference.
 """
+import json
+from pathlib import Path
 import glob
 import importlib.util
 import itertools
@@ -38,7 +40,96 @@ def packs():
 
 PACKS = packs()
 # Revisions that import the library (CALC_LIBRARY) have no methods of their own to compare.
-LEGACY = [(n, m) for n, m in PACKS if not hasattr(m, "CALC_LIBRARY")]
+# Only these historical implementations supply the common timber helper interface.
+TIMBER = {"DR/B", "DR/C", "DR/D", "SH/A", "ST/B", "WB/A"}
+LEGACY = [(n, m) for n, m in PACKS if n[6:] in TIMBER]
+
+# Pack-specific load models are covered by replay, alongside the helper grids.
+MODELS = {
+    "CB/A": {"beam"}, "CF/A": set(), "CS/B": {"masses"}, "FS/A": set(),
+    "MV/B": {"_num", "markdown", "masses"}, "MV/C": {"_num", "markdown", "masses"},
+    "PT/A": {"frame", "solve"}, "RB/A": {"band"}, "RC/A": set(),
+    "RW/A": {"drip", "pipe_loss"}, "SK/A": set(),
+    "TC/B": {"_n", "markdown", "panels", "lateral_gap"},
+}
+SPECIAL = {
+    "MV/A": {"C", "add", "g", "load"},
+    "TC/A": {"build_checks", "head_pull_through_rk", "lateral_rk", "load_model",
+             "load_parameters", "sha256_12", "tension_path", "val", "withdrawal_rk",
+             "write_results_json", "write_results_md"},
+    "HS/B": {"bolt_rd", "embed", "grain_angle", "johansen", "withdrawal_rd"},
+    "DR/C": {"fmt_"}, "DR/D": {"fmt_", "wide_head_capacity"},
+}
+
+
+def test_calculation_interfaces_are_accounted_for():
+    # A new independent calculation needs either helper comparisons or a replay.
+    names = {name[6:] for name, _ in PACKS}
+    assert set(MODELS) | set(SPECIAL) | TIMBER <= names
+    for name, mod in PACKS:
+        key = name[6:]
+        if key in TIMBER:
+            assert {"_kh", "johansen_single_shear", "check"} <= helpers(mod), name
+        elif key not in MODELS and key not in SPECIAL:
+            assert hasattr(mod, "CALC_LIBRARY"), name
+
+
+def test_saved_pack_checks_replay():
+    for name, mod in PACKS:
+        key = name[6:]
+        if key not in MODELS and key not in ("MV/A", "TC/A"):
+            continue
+        folder = Path(mod.__file__).parent
+        saved = json.loads((folder / "results.json").read_text())
+        if key == "MV/A":
+            assert mod.out == saved
+            continue
+        if key == "TC/A":
+            params = mod.load_parameters()
+            loads = mod.load_model(params)
+            checks = mod.build_checks(params, loads, mod.tension_path(params, loads))
+        else:
+            params, sha = mod.load(str(folder.parents[1]))
+            assert sha == saved["parameters_sha256_12"], name
+            args = [params]
+            if key in ("RC/A", "SK/A"):
+                heat = json.loads((folder / ("thermal.json" if key == "RC/A" else "drying.json")).read_text())
+                assert heat["parameters_sha256_12"] == sha
+                args.append(heat)
+            checks, _ = mod.run(*args)
+        assert checks and checks == saved["checks"], name
+
+
+def test_specialised_connections():
+    modules = dict(PACKS)
+    hs = modules["AC-BP-HS/B"]
+    for g, ang in itertools.product((hs.C18, hs.C24), (0, 30, 90)):
+        a = math.radians(ang)
+        assert close(hs.grain_angle((math.cos(a), math.sin(a)), (1, 0)), a)
+        fh = F.embedding_bolt(9, g["rho_k"], ang)
+        assert close(hs.embed(9, g, a), fh)
+        other = F.embedding_bolt(9, g["rho_k"], 90)
+        my = F.yield_moment(9, 800)
+        rk, _ = F.johansen_timber(45, 95, 9, fh, my, beta=other / fh)
+        assert close(hs.johansen(45, 95, 9, fh, other, my), rk)
+        assert close(hs.bolt_rd(10, 45, 95, g, 800, a), F.design(rk, hs.KMOD))
+        axial = F.screw_withdrawal(6, 50, g["rho_k"])["FaxRk"]
+        assert close(hs.withdrawal_rd(50, g), F.design(axial, hs.KMOD))
+    tc = modules["AC-BP-TC/B"]
+    for gap in (0, 6, 15):
+        assert close(tc.lateral_gap(100, 18, 120, 45, 5400, gap),
+                     F.lateral_gap(25, 18, 30, 45, 4, 5400, gap))
+    dr = modules["AC-BP-DR/D"]
+    ws = dict(rho_ref=350, f_ax_k=10, f_head_k=8, head_d=15, f_tens_k=9000)
+    for grade in (dr.C18, dr.C24):
+        rho = grade["rho_k"]
+        got = dr.wide_head_capacity(ws, 50, grade)
+        ref = F.screw_axial_eta(6, 50, 50, rho, 10, 350, 9000, 0.7,
+                                dk=15, fhead_k=8, head_rho_k=rho)
+        assert close(got["FaxRd"], ref["FaxRd_thread"])
+        assert close(got["FtRd"], ref["FtensRd"])
+        assert close(got["FheadRd"], F.design(ref["FheadRk"], 0.7))
+
 
 
 def close(a, b, rel=1e-12):
@@ -74,7 +165,12 @@ def test_every_pack_helper_has_a_library_equivalent():
                "screw_capacity", "screw_shear", "withdrawal", "screw_steel_thin", "thin_plate_shear", "group_force",
                "peak_pressure", "qp_at", "cpe", "wall_cpe", "purlin_reactions", "bolt_timber", "bolt_steel", "_d_my"}
     for name, mod in PACKS:
-        missing = helpers(mod) - covered - NOT_METHODS
+        key = name[6:]
+        own = SPECIAL.get(key, set())
+        if key in MODELS:
+            own = MODELS[key] | {"load"}
+        assert own <= helpers(mod), name
+        missing = helpers(mod) - covered - NOT_METHODS - own - {"main"}
         assert not missing, "%s: no library method for %s" % (name, sorted(missing))
 
 
@@ -84,7 +180,7 @@ def test_material_values_match():
             for k, v in getattr(mod, attr, {}).items():
                 if k != "name" or attr != "PLY":
                     assert lib[k] == v, "%s %s.%s %s, library %s" % (name, attr, k, v, lib[k])
-        for k, v in (("KCR", T.KCR), ("SCREW_FU", F.FU_SCREW), ("GAMMA_Q", T.GAMMA_Q), ("G", 9.81)):
+        for k, v in (("KCR", T.KCR), ("SCREW_FU", F.FU_SCREW), ("GAMMA_Q", T.GAMMA_Q), ("G", 9.80665 if name == "AC-BP-TC/A" else 9.81)):
             if hasattr(mod, k):
                 assert getattr(mod, k) == v, (name, k)
 
@@ -92,13 +188,22 @@ def test_material_values_match():
 def test_kmod_kdef_and_partial_factors_match():
     alias = {"instant": "instantaneous"}
     for name, mod in PACKS:
+        if name[6:] in (set(MODELS) - {"TC/B"}) | {"CS/A", "MV/A", "TC/A"}:
+            assert not any(hasattr(mod, attr) for attr in ("KMOD", "KDEF", "GAMMA_M")), name
+            continue
         km = mod.KMOD
+        if name == "AC-BP-HS/B":
+            assert km == T.KMOD[2]["short"] and mod.GAMMA_M == T.GAMMA_M["timber"]
+            continue
         tables = km.values() if all(isinstance(k, int) for k in km) else [km]
         for table in tables:
             assert any(all(T.KMOD[sc][alias.get(k, k)] == v for k, v in table.items()) for sc in (1, 2, 3)), (name, table)
         kd = mod.KDEF if hasattr(mod, "KDEF") else {}
         for v in (kd.values() if isinstance(kd, dict) else [kd]):
             assert v in T.KDEF.values(), (name, v)
+        if name == "AC-BP-TC/B":
+            assert not hasattr(mod, "GAMMA_M")
+            continue
         gm = mod.GAMMA_M
         for k, v in (gm.items() if isinstance(gm, dict) else [("timber", gm)]):
             assert T.GAMMA_M[k] == v, (name, k)
@@ -122,6 +227,9 @@ def test_johansen_matches():
 
 def test_check_record_matches():
     for name, mod in PACKS:
+        if name[6:] in ("MV/A", "MV/B", "MV/C", "TC/A", "TC/B"):
+            assert not hasattr(mod, "check")
+            continue
         for action, resistance in ((1.0, 2.0), (3.0, 2.0), (1.0, 0.0)):
             assert mod.check("X", "t", action, resistance, "N", "n") == R.check("X", "t", action, resistance, "N", "n")
 
@@ -142,7 +250,7 @@ def test_kc_and_bending_strength_match():
                 continue
             if name.startswith("AC-BP-CH"):
                 pairs = [(mod.fmd(mod.C24, k, h), T.fm_d(T.C24, mod.KMOD[k], h)) for k in mod.KMOD]
-            elif name == "AC-BP-DR/B":
+            elif name.startswith("AC-BP-DR/"):
                 pairs = [(mod.fmd(0.7, h, g), T.fm_d(g, 0.7, h, 1.3)) for g in (mod.C24, mod.C18)]
             else:
                 pairs = [(mod.fmd(0.9, h), T.fm_d(T.C24, 0.9, h))]
@@ -158,7 +266,7 @@ def test_screw_lateral_capacity_matches():
                     p = mod.screw_shear(item, t1, t2, k, rho)
                     rk, mode, rd = lateral(mod.SCREW_D_EF[item], t1, t2, rho or T.C24["rho_k"], mod.KMOD[k])
                     assert close(p["FvRk"], rk) and close(p["FvRd"], rd) and p["mode"] == mode, (name, item)
-            elif name == "AC-BP-DR/B":
+            elif name.startswith("AC-BP-DR/"):
                 for g in (mod.C24, mod.C18):
                     p = mod.shear_capacity(t1, t2, g)
                     rk, mode, rd = lateral(4.0, t1, t2, g["rho_k"], 0.7)
@@ -199,8 +307,8 @@ def test_screw_withdrawal_matches():
                     p = mod.withdrawal(item, lef, "short", 320.0)
                     rk, rd = en_withdrawal(mod.SCREW_D[item], lef, 320.0, mod.KMOD["short"])
                     assert close(p["FaxRk"], rk) and close(p["FaxRd"], rd), (name, item)
-            elif name == "AC-BP-DR/B":
-                p = mod.withdrawal_capacity(lef, mod.C18)
+            elif name.startswith("AC-BP-DR/"):
+                p = mod.withdrawal_capacity(6.0, lef, mod.C18) if name.endswith("/D") else mod.withdrawal_capacity(lef, mod.C18)
                 rk, rd = en_withdrawal(6.0, lef, 320.0, 0.7)
                 assert close(p["FaxRk"], rk) and close(p["FaxRd"], rd), name
             elif name.startswith("AC-BP-SH"):
@@ -266,9 +374,12 @@ def test_group_force_matches():
 
 
 def test_wind_matches_within_the_pack_range():
-    for name, mod in LEGACY:
+    for name, mod in PACKS:
         if hasattr(mod, "peak_pressure"):
-            assert mod.TERRAIN == W.TERRAIN and mod.RHO_AIR == W.RHO_AIR, name
+            if "peak_pressure" in helpers(mod):
+                assert mod.TERRAIN == W.TERRAIN and mod.RHO_AIR == W.RHO_AIR, name
+            else:
+                assert mod.peak_pressure.__module__ == "accalc.wind", name
             for vb, cat, z in itertools.product((20.0, 21.0, 25.0), W.TERRAIN, (0.5, 2.0, 4.0, 10.0)):
                 a, b = mod.peak_pressure(vb, cat, z), W.peak_pressure(vb, cat, z)
                 assert close(a[0], b[0]) and a[1] == b[1], (name, vb, cat, z)
@@ -286,7 +397,11 @@ def test_wind_matches_within_the_pack_range():
                 assert close(a[0], b[0]) and close(a[1], b[1]), (name, h, d)
             for h, d in ((2.0, 1.5), (3.0, 1.0)):
                 a, b = mod.wall_cpe(h, d), W.wall_cpe(h, d)
-                assert close(a[0], b[0]) and b[1] < a[1], (name, h, d)   # pack stops at h/d = 1: less suction
+                if "wall_cpe" in helpers(mod):
+                    # Historic implementation stops at h/d = 1, giving less suction.
+                    assert close(a[0], b[0]) and b[1] < a[1], (name, h, d)
+                else:
+                    assert mod.wall_cpe.__module__ == "accalc.wind" and a == b, name
 
 
 def test_load_sharing_matches():

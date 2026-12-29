@@ -453,10 +453,12 @@ def main() -> int:
         write(folder, path, text)
     library = calculation_tool(folder, packs_dir, args.pack, args.revision)
     d, blockers = deliverables(folder, pairs(args.missing), pairs(args.not_applicable), derived)
+    parent = {}
     if carried:
         try:
             with open(os.path.join(packs_dir, args.pack, args.carried_from, "manifest.json"), encoding="utf-8") as fh:
-                earlier = json.load(fh).get("deliverables") or {}
+                parent = json.load(fh)
+                earlier = parent.get("deliverables") or {}
         except (OSError, ValueError):
             earlier = {}
         d = carried_deliverables(d, earlier, folder, carried)
@@ -508,8 +510,15 @@ def main() -> int:
                 files.append({"path": rel, "sha256": sha256(folder, rel),
                               "bytes": os.path.getsize(os.path.join(folder, rel))})
     man["files"] = sorted(files, key=lambda f: f["path"])
-    if "build" not in carried and any(f["path"] == packdata.BUILD for f in files):
-        man["assembly_format"] = packdata.ASSEMBLY
+    if any(f["path"] == packdata.BUILD for f in files):
+        version = parent.get("assembly_format") if "build" in carried else packdata.ASSEMBLY
+        if version:
+            man["assembly_format"] = version
+        if version == packdata.ASSEMBLY:
+            with open(os.path.join(folder, packdata.BUILD), encoding="utf-8") as fh:
+                plan = packdata.planning(fh.read())
+            man["build_time"] = plan.get("Time", "")
+            man["assistance"] = plan.get("Assistance", "")
     require_data(packs_dir, unit, folder, man)
     write(folder, "manifest.json", json.dumps(man, indent=2) + "\n")
     print(f"{folder}: {len(files)} files; blockers {len(blockers)}")

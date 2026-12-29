@@ -12,45 +12,78 @@ from pathlib import Path
 
 VERSION = "ac-engineering-data/1"
 BUILD = "construction/instructions.md"
-ASSEMBLY = "ac-assembly/1"
+PREVIOUS_ASSEMBLY = "ac-assembly/1"
+ASSEMBLY = "ac-assembly/2"
 BUILD_TEMPLATE = """# Assembly
 
 ## Skills needed
 
+List the demonstrated skills and qualifications needed.
+
 ## Before you start
+
+Time: Estimate or measurement, crew size and waiting time
+Assistance: Steps and tasks needing help
+Preparation: Workspace, hazards and controls
 
 ## Steps
 
-1. **Action** Instructions, tools and precautions.
+1. **Action** Instructions and precautions.
+   Tools: Equipment and setup for this step
    Details: Part | Dimensions and tolerances | Fasteners
    Drawing: Describe the added parts and viewing direction
-   Check: What to measure, limit and corrective action
+   Check: What to measure and the acceptance limit
+   If outside limits: Corrective action before continuing
 """
 
 
-def assembly_steps(text):
+def planning(text):
+    section = text.replace("\r", "").partition("## Before you start\n")[2].split("\n## ", 1)[0]
+    return dict(re.findall(r"^(Time|Assistance|Preparation):[ \t]+(.+)$", section, re.M))
+
+
+def assembly_steps(text, version=ASSEMBLY):
     """Read the build stage without guessing figures or engineering values."""
     headings = re.findall(r"^## (.+)$", text.replace("\r", ""), re.M)
     required = ["Skills needed", "Before you start", "Steps"]
     if [h for h in headings if h in required] != required:
         return [], ["Expected ## Skills needed, ## Before you start and ## Steps in order"]
-    body = re.split(r"(?m)^## ", text.replace("\r", "").split("## Steps\n", 1)[-1])[0].strip()
+    text = text.replace("\r", "")
+    fields = ["Details", "Drawing", "Check"]
+    rows, errors = [], []
+    if version == ASSEMBLY:
+        fields = ["Tools", *fields, "If outside limits"]
+        skills = text.partition("## Skills needed\n")[2].split("\n## ", 1)[0].strip()
+        if not skills or skills in BUILD_TEMPLATE.splitlines() or skills.lower() in {"tbd", "todo", "-"}:
+            errors.append("Specify the skills needed for this design")
+        plan = planning(text)
+        for key in ("Time", "Assistance", "Preparation"):
+            value = plan.get(key, "").strip()
+            if (not value or f"{key}: {value}" in BUILD_TEMPLATE.splitlines()
+                    or value.lower() in {"tbd", "todo", "-"}):
+                errors.append(f"Before you start needs design-specific {key}")
+    elif version != PREVIOUS_ASSEMBLY:
+        return [], [f"Unsupported assembly format {version}"]
+    body = re.split(r"(?m)^## ", text.split("## Steps\n", 1)[-1])[0].strip()
     groups = re.split(r"(?m)^(\d+)\. ", body)
     if groups[0] or len(groups) < 3 or "\n\n" in body:
         return [], ["Use one consecutive numbered list under ## Steps"]
-    rows, errors = [], []
     for n, (number, block) in enumerate(zip(groups[1::2], groups[2::2]), 1):
         lines = block.rstrip().splitlines()
-        if number != str(n) or len(lines) != 4 or not re.fullmatch(r"\*\*[^*]+\*\* .+", lines[0]):
-            errors.append(f"Step {n} needs a bold action, instructions and three indented fields")
+        if (number != str(n) or len(lines) != len(fields)+1 or not re.fullmatch(
+                r"\*\*[^*]+\*\* .+", lines[0]) or lines[0].startswith("**Action** Instructions and precautions.")):
+            errors.append(f"Step {n} needs a bold action, instructions and these indented fields in order: "
+                          + ", ".join(fields))
             continue
         row = {}
-        for label, line in zip(("Details", "Drawing", "Check"), lines[1:]):
+        for label, line in zip(fields, lines[1:]):
             prefix = "   " + label + ": "
             value = line[len(prefix):].strip()
-            if not line.startswith(prefix) or not value or line in BUILD_TEMPLATE.splitlines():
+            if (not line.startswith(prefix) or not value or line.rstrip() in BUILD_TEMPLATE.splitlines()
+                    or (version == ASSEMBLY and (value.lower() in {"tbd", "todo", "unknown", "n/a", "-"}
+                        or (label == "Details" and any(not item.strip() for item in value.split("|")))))):
                 errors.append(f"Step {n} needs {label} with design-specific content")
-            row[{"Drawing": "caption"}.get(label, label.lower())] = value
+            row[{"Drawing": "caption", "If outside limits": "correction"}.get(label, label.lower())] = value
         rows.append(row)
     return rows, errors
 BOM = "materials/bom.csv"
@@ -84,7 +117,10 @@ def instructions(paths):
     if BUILD in paths:
         return ("Use the assembly template verbatim for headings, indentation and field order. "
                 "Replace all examples. Give skills, time basis, assistance and preparation. "
-                "Write one action per step with three indented lines. Keep steps consecutive with "
+                "State when time or help is unknown. Never infer a safe solo build. "
+                "Write one action per step with five indented lines. Name tools from materials/tools.csv, "
+                "part codes, applicable dimensions, tolerances and fixings, an observable check and "
+                "what to do if it fails. Keep steps consecutive with "
                 "no blank lines. Drawing specifies the view and added parts for the illustrator. "
                 "Use consistent viewpoints and orange highlights. Do not claim artwork exists.\n")
     tables = [p for p in paths if p in FIELDS]
@@ -298,18 +334,25 @@ def revision_errors(unit, manifest, files, legacy):
         return [f"{unit}: engineering_data must be {VERSION}"]
     errors = dimensions(variant) + validate(files, revision=unit.split("/")[-1])
     if "assembly_format" in manifest:
-        if manifest["assembly_format"] != ASSEMBLY:
-            errors.append(f"Expected {ASSEMBLY}")
-        rows, problems = assembly_steps(files.get(BUILD, ""))
+        rows, problems = assembly_steps(files.get(BUILD, ""), manifest["assembly_format"])
         errors.extend(problems)
-        if manifest.get("status", {}).get("build_ready"):
+        released = manifest.get("status", {}).get("build_ready")
+        if released or manifest["assembly_format"] == ASSEMBLY:
             from xml.etree import ElementTree
             for n in range(1, len(rows) + 1):
+                if not released and f"construction/figures/step-{n}.svg" not in files:
+                    continue
                 try:
                     svg = ElementTree.fromstring(files[f"construction/figures/step-{n}.svg"])
                     title = svg.findtext("{http://www.w3.org/2000/svg}title") or ""
-                    if not title.startswith(f"Step {n}: "):
+                    if not title.startswith(f"Step {n}: ") or not title.partition(":")[2].strip():
                         errors.append(f"Step {n} drawing title does not match")
+                    if manifest["assembly_format"] == ASSEMBLY and (
+                            svg.tag != "{http://www.w3.org/2000/svg}svg" or not any(
+                                node.tag.rsplit("}", 1)[-1] in {"path", "rect", "line", "polyline", "polygon",
+                                                              "circle", "ellipse", "use", "image"}
+                                for node in svg.iter())):
+                        errors.append(f"Step {n} needs an SVG with drawing elements")
                 except (KeyError, ElementTree.ParseError, ValueError):
                     errors.append(f"Step {n} drawing missing or invalid")
     for path, key in ((BOM, "bom"), (TOOLS, "tooling"), (CUT, "cut_list"), (STOCK, "stock_plan"),
