@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>DR-003 Foundation, roof and hold-down</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;anchor_depth&quot;: &quot;650&quot;, &quot;anchor_rod_length&quot;: &quot;710&quot;, &quot;anchor_spacing&quot;: &quot;1900&quot;, &quot;foundation_height&quot;: &quot;475&quot;, &quot;frame_length&quot;: &quot;2200&quot;, &quot;overall_height&quot;: &quot;1818&quot;, &quot;overall_width&quot;: &quot;1900&quot;, &quot;pier_centres&quot;: &quot;900&quot;, &quot;pier_height&quot;: &quot;380&quot;, &quot;roof_side_overhang&quot;: &quot;250&quot;, &quot;screw_count.S6x100&quot;: &quot;40&quot;, &quot;screw_count.SROOF&quot;: &quot;48&quot;, &quot;screw_count.W6x120&quot;: &quot;4&quot;, &quot;screw_count.W6x160&quot;: &quot;4&quot;, &quot;screw_count.W6x220&quot;: &quot;4&quot;, &quot;stack_drawn&quot;: &quot;1070&quot;, &quot;strap_count&quot;: &quot;8&quot;}, &quot;pack&quot;: &quot;AC-BP-DR&quot;, &quot;parameters_sha256_12&quot;: &quot;60107f682e8c&quot;, &quot;revision&quot;: &quot;D&quot;, &quot;sheet&quot;: &quot;DR-003&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">DR-003  Foundation, roof and hold-down</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-DR revision D: timber drying rack</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:20 (B 1:25) on A3. Do not scale from a screen. Sheet 3 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 60107f682e8c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">A  Section at a roof bearer (end sticker line), seen from the end</text>
+<polygon points="73.45,115.91 143.45,115.91 143.45,114.84 73.45,114.84" class="timber"/>
+<polygon points="73.45,81.04 143.45,81.04 143.45,79.96 73.45,79.96" class="timber"/>
+<polygon points="73.45,78.71 143.45,78.71 143.45,77.64 73.45,77.64" class="timber"/>
+<polygon points="73.45,76.39 143.45,76.39 143.45,75.31 73.45,75.31" class="timber"/>
+<polygon points="73.45,74.06 143.45,74.06 143.45,72.99 73.45,72.99" class="timber"/>
+<polygon points="73.45,71.74 143.45,71.74 143.45,70.66 73.45,70.66" class="timber"/>
+<polygon points="73.45,111.26 143.45,111.26 143.45,110.19 73.45,110.19" class="timber"/>
+<polygon points="73.45,69.41 143.45,69.41 143.45,68.34 73.45,68.34" class="timber"/>
+<polygon points="73.45,67.09 143.45,67.09 143.45,66.01 73.45,66.01" class="timber"/>
+<polygon points="73.45,64.76 143.45,64.76 143.45,63.69 73.45,63.69" class="timber"/>
+<polygon points="73.45,108.94 143.45,108.94 143.45,107.86 73.45,107.86" class="timber"/>
+<polygon points="73.45,106.61 143.45,106.61 143.45,105.54 73.45,105.54" class="timber"/>
+<polygon points="73.45,104.29 143.45,104.29 143.45,103.21 73.45,103.21" class="timber"/>
+<polygon points="73.45,101.96 143.45,101.96 143.45,100.89 73.45,100.89" class="timber"/>
+<polygon points="73.45,99.64 143.45,99.64 143.45,98.56 73.45,98.56" class="timber"/>
+<polygon points="73.45,97.31 143.45,97.31 143.45,96.24 73.45,96.24" class="timber"/>
+<polygon points="73.45,94.99 143.45,94.99 143.45,93.91 73.45,93.91" class="timber"/>
+<polygon points="73.45,113.59 143.45,113.59 143.45,112.51 73.45,112.51" class="timber"/>
+<polygon points="73.45,92.66 143.45,92.66 143.45,91.59 73.45,91.59" class="timber"/>
+<polygon points="73.45,90.34 143.45,90.34 143.45,89.26 73.45,89.26" class="timber"/>
+<polygon points="73.45,88.01 143.45,88.01 143.45,86.94 73.45,86.94" class="timber"/>
+<polygon points="73.45,85.69 143.45,85.69 143.45,84.61 73.45,84.61" class="timber"/>
+<polygon points="73.45,83.36 143.45,83.36 143.45,82.29 73.45,82.29" class="timber"/>
+<polygon points="70.95,63.69 145.95,63.69 145.95,58.94 70.95,58.94" class="treated"/>
+<polygon points="103.20,58.94 113.70,58.94 113.70,56.69 103.20,56.69" class="timber"/>
+<polygon points="134.32,58.94 144.82,58.94 144.82,56.69 134.32,56.69" class="timber"/>
+<polygon points="134.32,56.69 144.82,56.69 144.82,54.44 134.32,54.44" class="timber"/>
+<polygon points="73.45,121.91 143.45,121.91 143.45,117.16 73.45,117.16" class="treated"/>
+<polygon points="110.55,124.16 121.05,124.16 121.05,121.91 110.55,121.91" class="timber"/>
+<polygon points="95.85,124.16 106.35,124.16 106.35,121.91 95.85,121.91" class="timber"/>
+<polygon points="121.20,140.91 140.70,140.91 140.70,131.41 121.20,131.41" class="block"/>
+<polygon points="121.20,131.41 140.70,131.41 140.70,121.91 121.20,121.91" class="block"/>
+<polygon points="76.20,140.91 95.70,140.91 95.70,131.41 76.20,131.41" class="block"/>
+<polygon points="76.20,131.41 95.70,131.41 95.70,121.91 76.20,121.91" class="block"/>
+<polygon points="60.95,57.55 155.95,51.00 155.95,50.00 60.95,56.55" class="sheet"/>
+<polygon points="73.45,58.94 78.20,58.94 78.20,56.69 73.45,56.69" class="timber"/>
+<polygon points="106.07,56.69 110.82,56.69 110.82,54.44 106.07,54.44" class="timber"/>
+<polygon points="138.70,54.44 143.45,54.44 143.45,52.19 138.70,52.19" class="timber"/>
+<polygon points="73.45,117.16 143.45,117.16 143.45,115.91 73.45,115.91" class="load"/>
+<polygon points="73.45,114.84 143.45,114.84 143.45,113.59 73.45,113.59" class="load"/>
+<polygon points="73.45,93.91 143.45,93.91 143.45,92.66 73.45,92.66" class="load"/>
+<polygon points="73.45,91.59 143.45,91.59 143.45,90.34 73.45,90.34" class="load"/>
+<polygon points="73.45,89.26 143.45,89.26 143.45,88.01 73.45,88.01" class="load"/>
+<polygon points="73.45,86.94 143.45,86.94 143.45,85.69 73.45,85.69" class="load"/>
+<polygon points="73.45,84.61 143.45,84.61 143.45,83.36 73.45,83.36" class="load"/>
+<polygon points="73.45,82.29 143.45,82.29 143.45,81.04 73.45,81.04" class="load"/>
+<polygon points="73.45,79.96 143.45,79.96 143.45,78.71 73.45,78.71" class="load"/>
+<polygon points="73.45,77.64 143.45,77.64 143.45,76.39 73.45,76.39" class="load"/>
+<polygon points="73.45,75.31 143.45,75.31 143.45,74.06 73.45,74.06" class="load"/>
+<polygon points="73.45,72.99 143.45,72.99 143.45,71.74 73.45,71.74" class="load"/>
+<polygon points="73.45,112.51 143.45,112.51 143.45,111.26 73.45,111.26" class="load"/>
+<polygon points="73.45,70.66 143.45,70.66 143.45,69.41 73.45,69.41" class="load"/>
+<polygon points="73.45,68.34 143.45,68.34 143.45,67.09 73.45,67.09" class="load"/>
+<polygon points="73.45,66.01 143.45,66.01 143.45,64.76 73.45,64.76" class="load"/>
+<polygon points="73.45,110.19 143.45,110.19 143.45,108.94 73.45,108.94" class="load"/>
+<polygon points="73.45,107.86 143.45,107.86 143.45,106.61 73.45,106.61" class="load"/>
+<polygon points="73.45,105.54 143.45,105.54 143.45,104.29 73.45,104.29" class="load"/>
+<polygon points="73.45,103.21 143.45,103.21 143.45,101.96 73.45,101.96" class="load"/>
+<polygon points="73.45,100.89 143.45,100.89 143.45,99.64 73.45,99.64" class="load"/>
+<polygon points="73.45,98.56 143.45,98.56 143.45,97.31 73.45,97.31" class="load"/>
+<polygon points="73.45,96.24 143.45,96.24 143.45,94.99 73.45,94.99" class="load"/>
+<rect x="74.70" y="140.91" width="22.50" height="10.00" class="hid"/>
+<rect x="119.70" y="140.91" width="22.50" height="10.00" class="hid"/>
+<line x1="72.20" y1="61.31" x2="60.95" y2="140.91" class="strap"/>
+<circle cx="60.95" cy="140.91" r="0.90" class="hole"/>
+<polygon points="71.00,143.41 41.00,143.41 41.00,173.79 71.00,178.03" class="hid"/>
+<polygon points="68.38,177.66 43.62,174.17 43.97,171.69 68.73,175.19" class="block"/>
+<line x1="60.95" y1="140.91" x2="56.00" y2="175.91" class="strap"/>
+<line x1="144.70" y1="61.31" x2="155.95" y2="140.91" class="strap"/>
+<circle cx="155.95" cy="140.91" r="0.90" class="hole"/>
+<polygon points="145.89,143.41 175.89,143.41 175.89,173.79 145.89,178.03" class="hid"/>
+<polygon points="148.52,177.66 173.27,174.17 172.92,171.69 148.17,175.19" class="block"/>
+<line x1="155.95" y1="140.91" x2="160.89" y2="175.91" class="strap"/>
+<line x1="39.00" y1="143.41" x2="177.89" y2="143.41" class="ground"/>
+<text x="160.89" y="169.91" font-size="2.6" text-anchor="middle" class="t b">K</text>
+<line x1="177.89" y1="143.41" x2="183.39" y2="143.41" class="thin"/>
+<line x1="177.89" y1="175.91" x2="183.39" y2="175.91" class="thin"/>
+<line x1="181.89" y1="143.41" x2="181.89" y2="175.91" class="dim"/>
+<line x1="180.89" y1="144.41" x2="182.89" y2="142.41" class="dim"/>
+<line x1="180.89" y1="176.91" x2="182.89" y2="174.91" class="dim"/>
+<text x="180.89" y="159.66" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 180.89 159.66)" data-dim="anchor_depth" data-value="650">650</text>
+<line x1="60.95" y1="117.16" x2="55.45" y2="117.16" class="thin"/>
+<line x1="60.95" y1="140.91" x2="55.45" y2="140.91" class="thin"/>
+<line x1="56.95" y1="117.16" x2="56.95" y2="140.91" class="dim"/>
+<line x1="55.95" y1="118.16" x2="57.95" y2="116.16" class="dim"/>
+<line x1="55.95" y1="141.91" x2="57.95" y2="139.91" class="dim"/>
+<text x="55.95" y="129.04" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 55.95 129.04)" data-dim="foundation_height" data-value="475">475</text>
+<line x1="63.95" y1="121.91" x2="62.45" y2="121.91" class="thin"/>
+<line x1="63.95" y1="140.91" x2="62.45" y2="140.91" class="thin"/>
+<line x1="63.95" y1="121.91" x2="63.95" y2="140.91" class="dim"/>
+<line x1="62.95" y1="122.91" x2="64.95" y2="120.91" class="dim"/>
+<line x1="62.95" y1="141.91" x2="64.95" y2="139.91" class="dim"/>
+<text x="62.95" y="131.41" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 62.95 131.41)" data-dim="pier_height" data-value="380">380</text>
+<line x1="156.45" y1="63.69" x2="163.95" y2="63.69" class="thin"/>
+<line x1="156.45" y1="117.16" x2="163.95" y2="117.16" class="thin"/>
+<line x1="162.45" y1="63.69" x2="162.45" y2="117.16" class="dim"/>
+<line x1="161.45" y1="64.69" x2="163.45" y2="62.69" class="dim"/>
+<line x1="161.45" y1="118.16" x2="163.45" y2="116.16" class="dim"/>
+<text x="161.45" y="90.43" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 161.45 90.43)" data-dim="stack_drawn" data-value="1070">1070</text>
+<line x1="156.45" y1="50.00" x2="170.95" y2="50.00" class="thin"/>
+<line x1="156.45" y1="140.91" x2="170.95" y2="140.91" class="thin"/>
+<line x1="169.45" y1="50.00" x2="169.45" y2="140.91" class="dim"/>
+<line x1="168.45" y1="51.00" x2="170.45" y2="49.00" class="dim"/>
+<line x1="168.45" y1="141.91" x2="170.45" y2="139.91" class="dim"/>
+<text x="168.45" y="95.46" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 168.45 95.46)" data-dim="overall_height" data-value="1818">1818</text>
+<line x1="85.95" y1="140.91" x2="85.95" y2="184.91" class="thin"/>
+<line x1="130.95" y1="140.91" x2="130.95" y2="184.91" class="thin"/>
+<line x1="85.95" y1="183.41" x2="130.95" y2="183.41" class="dim"/>
+<line x1="84.95" y1="184.41" x2="86.95" y2="182.41" class="dim"/>
+<line x1="129.95" y1="184.41" x2="131.95" y2="182.41" class="dim"/>
+<text x="108.45" y="182.41" font-size="2.5" text-anchor="middle" class="t" data-dim="pier_centres" data-value="900">900</text>
+<line x1="60.95" y1="140.91" x2="60.95" y2="190.91" class="thin"/>
+<line x1="155.95" y1="140.91" x2="155.95" y2="190.91" class="thin"/>
+<line x1="60.95" y1="189.41" x2="155.95" y2="189.41" class="dim"/>
+<line x1="59.95" y1="190.41" x2="61.95" y2="188.41" class="dim"/>
+<line x1="154.95" y1="190.41" x2="156.95" y2="188.41" class="dim"/>
+<text x="108.45" y="188.41" font-size="2.5" text-anchor="middle" class="t" data-dim="anchor_spacing" data-value="1900">1900</text>
+<line x1="143.45" y1="50.00" x2="143.45" y2="45.50" class="thin"/>
+<line x1="155.95" y1="50.00" x2="155.95" y2="45.50" class="thin"/>
+<line x1="143.45" y1="47.00" x2="155.95" y2="47.00" class="dim"/>
+<line x1="142.45" y1="48.00" x2="144.45" y2="46.00" class="dim"/>
+<line x1="154.95" y1="48.00" x2="156.95" y2="46.00" class="dim"/>
+<text x="149.70" y="46.00" font-size="2.5" text-anchor="middle" class="t" data-dim="roof_side_overhang" data-value="250">250</text>
+<line x1="60.95" y1="50.00" x2="60.95" y2="39.50" class="thin"/>
+<line x1="155.95" y1="50.00" x2="155.95" y2="39.50" class="thin"/>
+<line x1="60.95" y1="41.00" x2="155.95" y2="41.00" class="dim"/>
+<line x1="59.95" y1="42.00" x2="61.95" y2="40.00" class="dim"/>
+<line x1="154.95" y1="42.00" x2="156.95" y2="40.00" class="dim"/>
+<text x="108.45" y="40.00" font-size="2.5" text-anchor="middle" class="t" data-dim="overall_width" data-value="1900">1900</text>
+<text x="60.95" y="53.00" font-size="2.4" text-anchor="start" class="t">slope 3.9 deg; seats 45 and 2 x 45</text>
+<text x="205.00" y="44.00" font-size="3.0" text-anchor="start" class="t b">B  Roof frame, plan (sheets removed); one of two, the other mirrored</text>
+<rect x="220.00" y="60.00" width="3.80" height="60.00" class="treated"/>
+<rect x="267.40" y="60.00" width="3.80" height="60.00" class="treated"/>
+<rect x="220.00" y="85.80" width="3.80" height="8.40" class="timber"/>
+<rect x="220.00" y="60.90" width="3.80" height="8.40" class="timber"/>
+<rect x="267.40" y="85.80" width="3.80" height="8.40" class="timber"/>
+<rect x="267.40" y="60.90" width="3.80" height="8.40" class="timber"/>
+<rect x="205.00" y="114.20" width="88.00" height="3.80" class="timber"/>
+<rect x="220.00" y="60.90" width="3.80" height="8.40" class="timber"/>
+<rect x="267.40" y="60.90" width="3.80" height="8.40" class="timber"/>
+<rect x="205.00" y="88.10" width="88.00" height="3.80" class="timber"/>
+<rect x="205.00" y="62.00" width="88.00" height="3.80" class="timber"/>
+<circle cx="221.90" cy="116.10" r="1.00" class="hole"/>
+<circle cx="221.90" cy="116.10" r="0.40" class="hole"/>
+<circle cx="221.90" cy="90.00" r="1.00" class="hole"/>
+<circle cx="221.90" cy="90.00" r="0.40" class="hole"/>
+<circle cx="221.90" cy="63.90" r="1.00" class="hole"/>
+<circle cx="221.90" cy="63.90" r="0.40" class="hole"/>
+<circle cx="221.90" cy="91.20" r="0.55" class="hole"/>
+<circle cx="221.90" cy="66.30" r="0.55" class="hole"/>
+<circle cx="221.90" cy="65.10" r="0.55" class="hole"/>
+<circle cx="269.30" cy="116.10" r="1.00" class="hole"/>
+<circle cx="269.30" cy="116.10" r="0.40" class="hole"/>
+<circle cx="269.30" cy="90.00" r="1.00" class="hole"/>
+<circle cx="269.30" cy="90.00" r="0.40" class="hole"/>
+<circle cx="269.30" cy="63.90" r="1.00" class="hole"/>
+<circle cx="269.30" cy="63.90" r="0.40" class="hole"/>
+<circle cx="269.30" cy="91.20" r="0.55" class="hole"/>
+<circle cx="269.30" cy="66.30" r="0.55" class="hole"/>
+<circle cx="269.30" cy="65.10" r="0.55" class="hole"/>
+<line x1="212.75" y1="115.60" x2="213.75" y2="116.60" class="hole"/>
+<line x1="212.75" y1="116.60" x2="213.75" y2="115.60" class="hole"/>
+<line x1="212.75" y1="89.50" x2="213.75" y2="90.50" class="hole"/>
+<line x1="212.75" y1="90.50" x2="213.75" y2="89.50" class="hole"/>
+<line x1="212.75" y1="63.40" x2="213.75" y2="64.40" class="hole"/>
+<line x1="212.75" y1="64.40" x2="213.75" y2="63.40" class="hole"/>
+<line x1="223.75" y1="115.60" x2="224.75" y2="116.60" class="hole"/>
+<line x1="223.75" y1="116.60" x2="224.75" y2="115.60" class="hole"/>
+<line x1="223.75" y1="89.50" x2="224.75" y2="90.50" class="hole"/>
+<line x1="223.75" y1="90.50" x2="224.75" y2="89.50" class="hole"/>
+<line x1="223.75" y1="63.40" x2="224.75" y2="64.40" class="hole"/>
+<line x1="223.75" y1="64.40" x2="224.75" y2="63.40" class="hole"/>
+<line x1="234.75" y1="115.60" x2="235.75" y2="116.60" class="hole"/>
+<line x1="234.75" y1="116.60" x2="235.75" y2="115.60" class="hole"/>
+<line x1="234.75" y1="89.50" x2="235.75" y2="90.50" class="hole"/>
+<line x1="234.75" y1="90.50" x2="235.75" y2="89.50" class="hole"/>
+<line x1="234.75" y1="63.40" x2="235.75" y2="64.40" class="hole"/>
+<line x1="234.75" y1="64.40" x2="235.75" y2="63.40" class="hole"/>
+<line x1="245.75" y1="115.60" x2="246.75" y2="116.60" class="hole"/>
+<line x1="245.75" y1="116.60" x2="246.75" y2="115.60" class="hole"/>
+<line x1="245.75" y1="89.50" x2="246.75" y2="90.50" class="hole"/>
+<line x1="245.75" y1="90.50" x2="246.75" y2="89.50" class="hole"/>
+<line x1="245.75" y1="63.40" x2="246.75" y2="64.40" class="hole"/>
+<line x1="245.75" y1="64.40" x2="246.75" y2="63.40" class="hole"/>
+<line x1="256.75" y1="115.60" x2="257.75" y2="116.60" class="hole"/>
+<line x1="256.75" y1="116.60" x2="257.75" y2="115.60" class="hole"/>
+<line x1="256.75" y1="89.50" x2="257.75" y2="90.50" class="hole"/>
+<line x1="256.75" y1="90.50" x2="257.75" y2="89.50" class="hole"/>
+<line x1="256.75" y1="63.40" x2="257.75" y2="64.40" class="hole"/>
+<line x1="256.75" y1="64.40" x2="257.75" y2="63.40" class="hole"/>
+<line x1="273.25" y1="115.60" x2="274.25" y2="116.60" class="hole"/>
+<line x1="273.25" y1="116.60" x2="274.25" y2="115.60" class="hole"/>
+<line x1="273.25" y1="89.50" x2="274.25" y2="90.50" class="hole"/>
+<line x1="273.25" y1="90.50" x2="274.25" y2="89.50" class="hole"/>
+<line x1="273.25" y1="63.40" x2="274.25" y2="64.40" class="hole"/>
+<line x1="273.25" y1="64.40" x2="274.25" y2="63.40" class="hole"/>
+<line x1="278.75" y1="115.60" x2="279.75" y2="116.60" class="hole"/>
+<line x1="278.75" y1="116.60" x2="279.75" y2="115.60" class="hole"/>
+<line x1="278.75" y1="89.50" x2="279.75" y2="90.50" class="hole"/>
+<line x1="278.75" y1="90.50" x2="279.75" y2="89.50" class="hole"/>
+<line x1="278.75" y1="63.40" x2="279.75" y2="64.40" class="hole"/>
+<line x1="278.75" y1="64.40" x2="279.75" y2="63.40" class="hole"/>
+<line x1="289.75" y1="115.60" x2="290.75" y2="116.60" class="hole"/>
+<line x1="289.75" y1="116.60" x2="290.75" y2="115.60" class="hole"/>
+<line x1="289.75" y1="89.50" x2="290.75" y2="90.50" class="hole"/>
+<line x1="289.75" y1="90.50" x2="290.75" y2="89.50" class="hole"/>
+<line x1="289.75" y1="63.40" x2="290.75" y2="64.40" class="hole"/>
+<line x1="289.75" y1="64.40" x2="290.75" y2="63.40" class="hole"/>
+<rect x="205.00" y="52.00" width="88.00" height="76.00" class="hid"/>
+<line x1="205.00" y1="128.00" x2="205.00" y2="134.50" class="thin"/>
+<line x1="293.00" y1="128.00" x2="293.00" y2="134.50" class="thin"/>
+<line x1="205.00" y1="133.00" x2="293.00" y2="133.00" class="dim"/>
+<line x1="204.00" y1="134.00" x2="206.00" y2="132.00" class="dim"/>
+<line x1="292.00" y1="134.00" x2="294.00" y2="132.00" class="dim"/>
+<text x="249.00" y="132.00" font-size="2.5" text-anchor="middle" class="t" data-dim="frame_length" data-value="2200">2200</text>
+<text x="296.00" y="54.00" font-size="2.4" text-anchor="start" class="t">high side</text>
+<text x="296.00" y="59.00" font-size="2.4" text-anchor="start" class="t">dashed: sheet</text>
+<text x="296.00" y="64.00" font-size="2.4" text-anchor="start" class="t">double o: wide-head screw</text>
+<text x="296.00" y="69.00" font-size="2.4" text-anchor="start" class="t">o: 6 x 100 screw</text>
+<text x="296.00" y="74.00" font-size="2.4" text-anchor="start" class="t">x: roofing screw</text>
+<text x="296.00" y="126.00" font-size="2.4" text-anchor="start" class="t">low side</text>
+<text x="205.00" y="140.00" font-size="2.4" text-anchor="start" class="t">C  Piers: 2 hollow concrete blocks 390 x 190 x 190, cores vertical, long side across the stack, on a compacted free-draining</text>
+<text x="205.00" y="143.40" font-size="2.4" text-anchor="start" class="t">   gravel pad 450 x 450 x 200 laid on the clay where the topsoil is stripped, its top above the surrounding ground. All 14 pier</text>
+<text x="205.00" y="146.80" font-size="2.4" text-anchor="start" class="t">   tops in one plane within 3 mm (T1). No timber touches the ground.</text>
+<text x="205.00" y="151.80" font-size="2.4" text-anchor="start" class="t">D  Foundation beams P01 rest on the piers, unfixed. A stop (P04) under each beam, marked end towards the pier block and 3 mm</text>
+<text x="205.00" y="155.20" font-size="2.4" text-anchor="start" class="t">   clear of it, 2 screws 6 x 100 up through holes 1 and 2 into the beam. The pier pushes only on the stop&#x27;s end face: no screw</text>
+<text x="205.00" y="158.60" font-size="2.4" text-anchor="start" class="t">   or timber end takes the sliding force.</text>
+<text x="205.00" y="163.60" font-size="2.4" text-anchor="start" class="t">E  Boards lie directly on the beams; every sticker layer exactly over the beams (FPL: stickers aligned with the crossbeams).</text>
+<text x="205.00" y="168.60" font-size="2.4" text-anchor="start" class="t">F  Roof bearers P03 (treated 95 x 95) lie on the top sticker layer at sticker lines 1, 3, 5, 7. Seats P04, marked end towards</text>
+<text x="205.00" y="172.00" font-size="2.4" text-anchor="start" class="t">   the low side: middle seat and lower high seat 1 screw 6 x 100 through hole 1 into the bearer; upper high seat 1 screw through</text>
+<text x="205.00" y="175.40" font-size="2.4" text-anchor="start" class="t">   hole 2.</text>
+<text x="205.00" y="180.40" font-size="2.4" text-anchor="start" class="t">G  Purlins P05 flat on the bearer and seats, 1 wide-head screw at each crossing on the purlin and bearer centrelines, its head</text>
+<text x="205.00" y="183.80" font-size="2.4" text-anchor="start" class="t">   in a 17 x 3 recess, always into the bearer: 6 x 120 low; 6 x 160 middle, through hole 2; 6 x 220 high, through hole 3 of both</text>
+<text x="205.00" y="187.20" font-size="2.4" text-anchor="start" class="t">   seats (DR-002). 3.5 mm pilots. Frames meet over the middle sticker line.</text>
+<text x="205.00" y="192.20" font-size="2.4" text-anchor="start" class="t">H  Sheets on the purlins, ribs down the slope, side laps one rib. 4 roofing screws per sheet per purlin, in the valleys (where</text>
+<text x="205.00" y="195.60" font-size="2.4" text-anchor="start" class="t">   the sheet lies on the purlin), never the rib tops, at these distances from the sheet&#x27;s edge nearer the roof&#x27;s first end:</text>
+<text x="205.00" y="199.00" font-size="2.4" text-anchor="start" class="t">   sheet 1: 206.2, 481.2, 756.2, 1031.2; sheet 2: 206.2, 618.8, 756.2, 1031.2; sheet 3: 206.2, 481.2, 756.2, 1031.2; sheet 4:</text>
+<text x="205.00" y="202.40" font-size="2.4" text-anchor="start" class="t">   206.2, 481.2, 756.2, 1031.2.</text>
+<text x="205.00" y="207.40" font-size="2.4" text-anchor="start" class="t">J  Hold-down: a strap round each bearer end (under the sheet) to the eye of an anchor 200 mm outside it, 8.0 deg from vertical.</text>
+<text x="205.00" y="210.80" font-size="2.4" text-anchor="start" class="t">   Re-tension monthly.</text>
+<text x="205.00" y="215.80" font-size="2.4" text-anchor="start" class="t">K  Anchor (step 2, before the pads): hole 600 x 600, 74 mm clear of the pad; flag 500 x 500 x 50, underside 650 below ground at</text>
+<text x="205.00" y="219.20" font-size="2.4" text-anchor="start" class="t">   its centre, falling 71 towards the stack so the rod lies on the strap line. Washer and nut under the flag, nut on it; rod 710</text>
+<text x="205.00" y="222.60" font-size="2.4" text-anchor="start" class="t">   long. Backfill rammed in 150 mm layers; lock nut and eye nut on top.</text>
+<text x="205.00" y="227.60" font-size="2.4" text-anchor="start" class="t">Screw set-out: EN 1995-1-1 Tables 8.2 and 8.6 (results.md). Screw counts: 6 x 100: 40; wide-head: 12; roofing: 48</text>
+<text x="205.00" y="231.00" font-size="2.4" text-anchor="start" class="t">   (materials/bom.csv).</text>
+</svg>
