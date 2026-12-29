@@ -644,6 +644,8 @@ def validate_draft(payload: dict, output: dict) -> dict[str, Any]:
     if not files:
         raise ValueError("files must not be empty")
     issues = _table_errors(files, earlier, stage, payload.get("revision"), numbers)
+    if stage == "build" and packdata.BUILD in files:
+        issues.extend(packdata.assembly_steps(files[packdata.BUILD])[1])
     derived = {}
     if numbers and not issues:
         derived, issues = packfill.derive(files, earlier, payload.get("pack_id") or "", payload.get("revision") or "")

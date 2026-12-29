@@ -508,6 +508,8 @@ def main() -> int:
                 files.append({"path": rel, "sha256": sha256(folder, rel),
                               "bytes": os.path.getsize(os.path.join(folder, rel))})
     man["files"] = sorted(files, key=lambda f: f["path"])
+    if "build" not in carried and any(f["path"] == packdata.BUILD for f in files):
+        man["assembly_format"] = packdata.ASSEMBLY
     require_data(packs_dir, unit, folder, man)
     write(folder, "manifest.json", json.dumps(man, indent=2) + "\n")
     print(f"{folder}: {len(files)} files; blockers {len(blockers)}")

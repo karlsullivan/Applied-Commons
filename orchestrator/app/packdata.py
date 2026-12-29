@@ -11,6 +11,48 @@ from decimal import Decimal
 from pathlib import Path
 
 VERSION = "ac-engineering-data/1"
+BUILD = "construction/instructions.md"
+ASSEMBLY = "ac-assembly/1"
+BUILD_TEMPLATE = """# Assembly
+
+## Skills needed
+
+## Before you start
+
+## Steps
+
+1. **Action** Instructions, tools and precautions.
+   Details: Part | Dimensions and tolerances | Fasteners
+   Drawing: Describe the added parts and viewing direction
+   Check: What to measure, limit and corrective action
+"""
+
+
+def assembly_steps(text):
+    """Read the build stage without guessing figures or engineering values."""
+    headings = re.findall(r"^## (.+)$", text.replace("\r", ""), re.M)
+    required = ["Skills needed", "Before you start", "Steps"]
+    if [h for h in headings if h in required] != required:
+        return [], ["Expected ## Skills needed, ## Before you start and ## Steps in order"]
+    body = re.split(r"(?m)^## ", text.replace("\r", "").split("## Steps\n", 1)[-1])[0].strip()
+    groups = re.split(r"(?m)^(\d+)\. ", body)
+    if groups[0] or len(groups) < 3 or "\n\n" in body:
+        return [], ["Use one consecutive numbered list under ## Steps"]
+    rows, errors = [], []
+    for n, (number, block) in enumerate(zip(groups[1::2], groups[2::2]), 1):
+        lines = block.rstrip().splitlines()
+        if number != str(n) or len(lines) != 4 or not re.fullmatch(r"\*\*[^*]+\*\* .+", lines[0]):
+            errors.append(f"Step {n} needs a bold action, instructions and three indented fields")
+            continue
+        row = {}
+        for label, line in zip(("Details", "Drawing", "Check"), lines[1:]):
+            prefix = "   " + label + ": "
+            value = line[len(prefix):].strip()
+            if not line.startswith(prefix) or not value or line in BUILD_TEMPLATE.splitlines():
+                errors.append(f"Step {n} needs {label} with design-specific content")
+            row[{"Drawing": "caption"}.get(label, label.lower())] = value
+        rows.append(row)
+    return rows, errors
 BOM = "materials/bom.csv"
 PRICES = "materials/prices.csv"
 CUT = "materials/cut-list.csv"
@@ -39,6 +81,12 @@ NONNEGATIVE = {"unit_price_eur", "line_total_eur", "used_mm", "end_trim_mm", "of
 
 
 def instructions(paths):
+    if BUILD in paths:
+        return ("Use the assembly template verbatim for headings, indentation and field order. "
+                "Replace all examples. Give skills, time basis, assistance and preparation. "
+                "Write one action per step with three indented lines. Keep steps consecutive with "
+                "no blank lines. Drawing specifies the view and added parts for the illustrator. "
+                "Use consistent viewpoints and orange highlights. Do not claim artwork exists.\n")
     tables = [p for p in paths if p in FIELDS]
     if not tables:
         return ""
@@ -62,7 +110,8 @@ def instructions(paths):
 
 
 def templates(paths):
-    return {p: ",".join(HEADERS[p]) + "\n" for p in paths if p in HEADERS}
+    return {p: BUILD_TEMPLATE if p == BUILD else ",".join(HEADERS[p]) + "\n"
+            for p in paths if p in HEADERS or p == BUILD}
 
 
 def cell_error(key, value):
@@ -232,6 +281,10 @@ def folder_errors(root, unit, folder, manifest):
     legacy = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     files = {k: (Path(folder) / k).read_text(encoding="utf-8") for k in (*HEADERS, PARAMS)
              if (Path(folder) / k).is_file()}
+    if "assembly_format" in manifest:
+        for path in [Path(folder) / BUILD, *(Path(folder) / "construction/figures").glob("step-*.svg")]:
+            if path.is_file():
+                files[path.relative_to(folder).as_posix()] = path.read_text(encoding="utf-8")
     return revision_errors(unit, manifest, files, legacy)
 
 
@@ -244,6 +297,21 @@ def revision_errors(unit, manifest, files, legacy):
     if version != VERSION:
         return [f"{unit}: engineering_data must be {VERSION}"]
     errors = dimensions(variant) + validate(files, revision=unit.split("/")[-1])
+    if "assembly_format" in manifest:
+        if manifest["assembly_format"] != ASSEMBLY:
+            errors.append(f"Expected {ASSEMBLY}")
+        rows, problems = assembly_steps(files.get(BUILD, ""))
+        errors.extend(problems)
+        if manifest.get("status", {}).get("build_ready"):
+            from xml.etree import ElementTree
+            for n in range(1, len(rows) + 1):
+                try:
+                    svg = ElementTree.fromstring(files[f"construction/figures/step-{n}.svg"])
+                    title = svg.findtext("{http://www.w3.org/2000/svg}title") or ""
+                    if not title.startswith(f"Step {n}: "):
+                        errors.append(f"Step {n} drawing title does not match")
+                except (KeyError, ElementTree.ParseError, ValueError):
+                    errors.append(f"Step {n} drawing missing or invalid")
     for path, key in ((BOM, "bom"), (TOOLS, "tooling"), (CUT, "cut_list"), (STOCK, "stock_plan"),
                       (PRICES, "costs"), (TESTS, "commissioning")):
         declaration = manifest.get("deliverables", {}).get(key)

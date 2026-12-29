@@ -4,6 +4,61 @@ A new revision declares `"engineering_data": "ac-engineering-data/1"` alongside 
 
 ## Authoring
 
+### Workshop planning
+
+When known, include two optional top-level manifest strings for each revision.
+Use `build_time` to distinguish measured time from an estimate, state the crew
+size and separate active hours from waiting time. Use `assistance` to identify
+the steps requiring another person and the task they help with. Keep both
+consistent with the instructions and safety assessment. Omit unknown values.
+The site also recognises the older “Time: an estimate, not a measured figure”
+wording in assembly instructions. Missing assistance information never implies
+that a solo build is safe.
+
+### Assembly instructions
+
+New build stages use `ac-assembly/1`. The API supplies the template in place
+of a prior design's instructions. The worker and API check each submission.
+The draft exporter sets `assembly_format` for newly authored instructions.
+Carried stages retain their source format.
+
+```md
+# Assembly
+
+## Skills needed
+
+Describe the skills needed.
+
+## Before you start
+
+State preparation, tools, assistance, time basis and relevant precautions.
+
+## Steps
+
+1. **Cut the rail.** Clamp the stock and follow the cutting plan.
+   Details: P01 | Rail | 500 mm
+   Drawing: Highlight the rail on the cutting bench
+   Check: Compare the finished length to the drawing tolerance before assembly.
+```
+
+Use one consecutive numbered list with no blank lines between steps.
+Write the action and instructions on one line. Indent each of the next
+three lines by three spaces. Separate short details with vertical bars.
+Include part codes, dimensions, tolerances and fasteners where applicable.
+State the check, acceptance limit and corrective action. Source all values
+from this revision. Never invent missing values or mark unperformed tests as passed.
+
+The drawing line describes the view for the illustrator. A draft can lack
+artwork. For release, provide `construction/figures/step-N.svg` for every
+step with an SVG title beginning `Step N: `. Use the same viewpoint and
+scale where practical, highlight additions in orange and label hidden fixings
+in detail views. The reviewer checks geometry, colour, visible numbering and
+technical content. Automated checks cover step structure, file presence and
+SVG title numbering. Existing revisions keep their original drawings and
+instructions. The site adapts their presentation without rewriting pack files.
+
+### Tables
+
 Use the headers under **Tables** in order. Save UTF-8 CSV with a comma delimiter, decimal points and one record per row. Quote a cell that contains a comma, line break or double quote. Include every column. A nullable cell can be empty. A blank means the fact is unknown or not applicable. Zero means a known zero. Use the notes field for the reason. Never invent a unit, a price, a successful test or an observed measurement.
 
 - In the materials stage, supply the BOM, tools, cut list and stock plan. A design with no cut parts can use a header alone for the last two tables. Each BOM row has a unique item code. A purchase needs the quantity to buy and its unit. Keep those separate from the amount the design consumes. Leave prices empty.

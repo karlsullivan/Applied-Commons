@@ -81,3 +81,21 @@ def test_legacy_exception_cannot_be_reused(tmp_path):
     (tmp_path / p.BOM).write_text(bad[p.BOM].replace("P01", "P02"))
     with pytest.raises(SystemExit, match="engineering.data"):
         export_draft.require_data(tmp_path, unit, tmp_path, {})
+
+
+def test_build_template_and_step_fields():
+    assert p.templates([p.BUILD])[p.BUILD] == p.BUILD_TEMPLATE
+    source = """## Skills needed
+Sawing
+## Before you start
+Clamp stock.
+## Steps
+1. **Cut.** Saw the rail.
+   Details: P01 | 500 mm
+   Drawing: Rail on bench
+   Check: Measure before drilling.
+"""
+    rows, errors = p.assembly_steps(source)
+    assert not errors and rows[0]["caption"] == "Rail on bench"
+    for bad in (source.replace("1.", "2."), source.replace("Check:", "Note:"), p.BUILD_TEMPLATE):
+        assert p.assembly_steps(bad)[1]

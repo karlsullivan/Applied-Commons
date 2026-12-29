@@ -262,6 +262,7 @@ def run(folder, pack, revision, stage):
         check_costs(folder, r)
     elif stage == "build":
         check_steps(folder, r)
+        r.check("build.assembly", packdata.assembly_steps(data.get(packdata.BUILD, ""))[1])
     elif stage == "tests":
         check_build(folder, revision, r)
     if not r.failed:
