@@ -1,0 +1,1064 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "ground": 0,
+ "frame": "x along the bed, y from the front wall to the back, z up from the soil",
+ "let": {
+  "SIDE": "=controlled.box_depth - 2 * controlled.board_t",
+  "FRONT": "=controlled.front_boards * controlled.board_h",
+  "BACK": "=controlled.back_boards * controlled.board_h",
+  "CROSS": "=(controlled.lid_width - 3 * controlled.batten) / 2",
+  "RAIL0": "=controlled.board_t + (controlled.box_depth - controlled.board_t) / 0.986019 - controlled.rail_length"
+ },
+ "notes": {
+  "SIDE": "side board, between front and back",
+  "FRONT": "height of the front wall",
+  "BACK": "height of the back wall",
+  "CROSS": "lid cross piece",
+  "RAIL0": "front end of the lid rails before the lid is tilted",
+  "left out": "The two wedges on each box, hinges, hooks, props, cords and stakes are not in the model. construction/figures shows the wedges. The lid's tilt is written as a number: change it with board height or depth."
+ },
+ "points": {},
+ "joints": [],
+ "parts": [
+  {
+   "id": "front-11",
+   "name": "Front board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    0,
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-12",
+   "name": "Front board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    0,
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-11",
+   "name": "Back board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    "=controlled.box_depth - controlled.board_t",
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-12",
+   "name": "Back board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    "=controlled.box_depth - controlled.board_t",
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-13",
+   "name": "Back board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    "=controlled.box_depth - controlled.board_t",
+    "=2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-1l1",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    "=controlled.board_t",
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-1l2",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0",
+    "=controlled.board_t",
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "fpost-1l",
+   "name": "Front post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.front_post"
+   ],
+   "at": [
+    "=0 + controlled.board_t",
+    "=controlled.board_t",
+    0
+   ]
+  },
+  {
+   "id": "bpost-1l",
+   "name": "Back post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.back_post"
+   ],
+   "at": [
+    "=0 + controlled.board_t",
+    "=controlled.box_depth - controlled.board_t - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "batten-1l",
+   "name": "Side batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.side_batten"
+   ],
+   "at": [
+    "=0 + controlled.board_t",
+    "=controlled.box_depth / 2 - controlled.batten / 2",
+    0
+   ]
+  },
+  {
+   "id": "side-1r1",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0 + controlled.box_length - controlled.board_t",
+    "=controlled.board_t",
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-1r2",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=0 + controlled.box_length - controlled.board_t",
+    "=controlled.board_t",
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "fpost-1r",
+   "name": "Front post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.front_post"
+   ],
+   "at": [
+    "=0 + controlled.box_length - controlled.board_t - controlled.batten",
+    "=controlled.board_t",
+    0
+   ]
+  },
+  {
+   "id": "bpost-1r",
+   "name": "Back post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.back_post"
+   ],
+   "at": [
+    "=0 + controlled.box_length - controlled.board_t - controlled.batten",
+    "=controlled.box_depth - controlled.board_t - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "batten-1r",
+   "name": "Side batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.side_batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length - controlled.board_t - controlled.batten",
+    "=controlled.box_depth / 2 - controlled.batten / 2",
+    0
+   ]
+  },
+  {
+   "id": "rail-11",
+   "name": "Lid rail",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.rail_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + 0 * (controlled.lid_width - controlled.batten) / 2",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "rail-12",
+   "name": "Lid rail",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.rail_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + 1 * (controlled.lid_width - controlled.batten) / 2",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "rail-13",
+   "name": "Lid rail",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.rail_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + 2 * (controlled.lid_width - controlled.batten) / 2",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-1f1",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 0 * (CROSS + controlled.batten)",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-1f2",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 1 * (CROSS + controlled.batten)",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-1b1",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 0 * (CROSS + controlled.batten)",
+    "=RAIL0 + controlled.rail_length - controlled.batten",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-1b2",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 1 * (CROSS + controlled.batten)",
+    "=RAIL0 + controlled.rail_length - controlled.batten",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "sheet-1",
+   "name": "Lid sheet",
+   "material": "twin-wall polycarbonate",
+   "stock": "10 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_width",
+    "=controlled.sheet_length",
+    "=controlled.sheet_t"
+   ],
+   "at": [
+    "=0 + controlled.box_length / 2 - controlled.lid_width / 2",
+    "=RAIL0 + controlled.rail_length - controlled.sheet_length",
+    "=FRONT + controlled.batten"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "front-21",
+   "name": "Front board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    0,
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-22",
+   "name": "Front board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    0,
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-21",
+   "name": "Back board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    "=controlled.box_depth - controlled.board_t",
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-22",
+   "name": "Back board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    "=controlled.box_depth - controlled.board_t",
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-23",
+   "name": "Back board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.box_length",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    "=controlled.box_depth - controlled.board_t",
+    "=2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-2l1",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    "=controlled.board_t",
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-2l2",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten)",
+    "=controlled.board_t",
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "fpost-2l",
+   "name": "Front post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.front_post"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.board_t",
+    "=controlled.board_t",
+    0
+   ]
+  },
+  {
+   "id": "bpost-2l",
+   "name": "Back post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.back_post"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.board_t",
+    "=controlled.box_depth - controlled.board_t - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "batten-2l",
+   "name": "Side batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.side_batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.board_t",
+    "=controlled.box_depth / 2 - controlled.batten / 2",
+    0
+   ]
+  },
+  {
+   "id": "side-2r1",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length - controlled.board_t",
+    "=controlled.board_t",
+    "=0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-2r2",
+   "name": "Side board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=SIDE",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length - controlled.board_t",
+    "=controlled.board_t",
+    "=1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "fpost-2r",
+   "name": "Front post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.front_post"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length - controlled.board_t - controlled.batten",
+    "=controlled.board_t",
+    0
+   ]
+  },
+  {
+   "id": "bpost-2r",
+   "name": "Back post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.back_post"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length - controlled.board_t - controlled.batten",
+    "=controlled.box_depth - controlled.board_t - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "batten-2r",
+   "name": "Side batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.side_batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length - controlled.board_t - controlled.batten",
+    "=controlled.box_depth / 2 - controlled.batten / 2",
+    0
+   ]
+  },
+  {
+   "id": "rail-21",
+   "name": "Lid rail",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.rail_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + 0 * (controlled.lid_width - controlled.batten) / 2",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "rail-22",
+   "name": "Lid rail",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.rail_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + 1 * (controlled.lid_width - controlled.batten) / 2",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "rail-23",
+   "name": "Lid rail",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.rail_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + 2 * (controlled.lid_width - controlled.batten) / 2",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-2f1",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 0 * (CROSS + controlled.batten)",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-2f2",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 1 * (CROSS + controlled.batten)",
+    "=RAIL0",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-2b1",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 0 * (CROSS + controlled.batten)",
+    "=RAIL0 + controlled.rail_length - controlled.batten",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "cross-2b2",
+   "name": "Lid cross piece",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=CROSS",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2 + controlled.batten + 1 * (CROSS + controlled.batten)",
+    "=RAIL0 + controlled.rail_length - controlled.batten",
+    "=FRONT"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "sheet-2",
+   "name": "Lid sheet",
+   "material": "twin-wall polycarbonate",
+   "stock": "10 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.lid_width",
+    "=controlled.sheet_length",
+    "=controlled.sheet_t"
+   ],
+   "at": [
+    "=(controlled.box_length + controlled.batten) + controlled.box_length / 2 - controlled.lid_width / 2",
+    "=RAIL0 + controlled.rail_length - controlled.sheet_length",
+    "=FRONT + controlled.batten"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 9.5922,
+    "about": [
+     0,
+     "=controlled.board_t",
+     "=FRONT"
+    ]
+   }
+  },
+  {
+   "id": "bar-1",
+   "name": "Bar",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.bar_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=0 * (controlled.box_length + controlled.batten) - controlled.batten",
+    "=controlled.box_depth / 2 - controlled.bar_length / 2",
+    "=bed.rim"
+   ]
+  },
+  {
+   "id": "bar-2",
+   "name": "Bar",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.bar_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=1 * (controlled.box_length + controlled.batten) - controlled.batten",
+    "=controlled.box_depth / 2 - controlled.bar_length / 2",
+    "=bed.rim"
+   ]
+  },
+  {
+   "id": "bar-3",
+   "name": "Bar",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.bar_length",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=2 * (controlled.box_length + controlled.batten) - controlled.batten",
+    "=controlled.box_depth / 2 - controlled.bar_length / 2",
+    "=bed.rim"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "two front or back boards and two side boards come out of one 4500 mm board",
+   "expr": "=2 * controlled.box_length + 2 * SIDE + 12 <= 4480"
+  },
+  {
+   "id": "C2",
+   "what": "both lids come out of one sheet of 1050 x 2000",
+   "expr": "=2 * controlled.sheet_length + 6 <= 2000 and controlled.lid_width <= 1050"
+  },
+  {
+   "id": "C3",
+   "what": "three lid rails come out of one 3000 mm batten",
+   "expr": "=3 * controlled.rail_length + 9 <= 2980"
+  },
+  {
+   "id": "C4",
+   "what": "two frames and three bars fit the raised bed AC-BP-RB lengthwise",
+   "expr": "=2 * controlled.box_length + controlled.batten <= bed.inner_length and 2 * controlled.box_length + 3 * controlled.batten <= bed.outer_length"
+  },
+  {
+   "id": "C5",
+   "what": "a frame fits between the raised bed's inside posts",
+   "expr": "=controlled.box_depth <= bed.clear_depth"
+  },
+  {
+   "id": "C6",
+   "what": "the back wall is within reach from the front: 914 mm",
+   "expr": "=controlled.box_depth <= 914"
+  },
+  {
+   "id": "C7",
+   "what": "the front is 250 mm or more high, the back 400 mm or more",
+   "expr": "=FRONT >= 250 and BACK >= 400"
+  },
+  {
+   "id": "C8",
+   "what": "the lid falls 1 in 12 or more, so that water runs off",
+   "expr": "=(BACK - FRONT) / SIDE >= 1 / 12"
+  },
+  {
+   "id": "C9",
+   "what": "posts and side battens end below the lid",
+   "expr": "=controlled.front_post <= FRONT and controlled.back_post <= FRONT + (SIDE - controlled.batten) * (BACK - FRONT) / SIDE and controlled.side_batten <= FRONT + (controlled.box_depth / 2 - controlled.batten / 2 - controlled.board_t) * (BACK - FRONT) / SIDE"
+  },
+  {
+   "id": "C10",
+   "what": "the lids clear each other by 20 mm or more",
+   "expr": "=controlled.batten - (controlled.lid_width - controlled.box_length) >= 20"
+  },
+  {
+   "id": "C11",
+   "what": "the outer lid rails bear on the side walls over their whole thickness",
+   "expr": "=(controlled.lid_width - controlled.box_length) / 2 >= 0 and controlled.batten - (controlled.lid_width - controlled.box_length) / 2 >= controlled.board_t"
+  },
+  {
+   "id": "C12",
+   "what": "the sheet reaches past the rails in front, and the lid past the wall by 20 mm or more",
+   "expr": "=controlled.sheet_length - controlled.rail_length >= 15 and -RAIL0 >= 20"
+  }
+ ]
+}

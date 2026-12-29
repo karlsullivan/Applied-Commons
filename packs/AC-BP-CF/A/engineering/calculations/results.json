@@ -1,0 +1,128 @@
+{
+ "pack": "AC-BP-CF",
+ "revision": "A",
+ "parameters_sha256_12": "95089123876c",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the lid's middle rail does not break under full snow",
+   "action": 8.82288948053136,
+   "resistance": 10.178077092315137,
+   "unit": "N/mm2",
+   "utilisation": 0.8668522944469542,
+   "pass": true,
+   "notes": "1.37 N/mm over 886 mm; a quarter more for the sheet running on over it"
+  },
+  {
+   "id": "S2",
+   "title": "the middle rail sags little",
+   "action": 3.871508751386532,
+   "resistance": 8.86,
+   "unit": "mm",
+   "utilisation": 0.43696487035965376,
+   "pass": true,
+   "notes": "half as much again for creep; limit 1 in 100, own choice"
+  },
+  {
+   "id": "S3",
+   "title": "the sheet carries the snow between the rails",
+   "action": 1.4000000000000001,
+   "resistance": 1.8728537728806474,
+   "unit": "kN/m2",
+   "utilisation": 0.7475223214285716,
+   "pass": true,
+   "notes": "a maker's table gives 0.8 kN/m2 at 700 mm width; taken up with the square of the width to 458 mm"
+  },
+  {
+   "id": "S4",
+   "title": "the upper front board does not break when leaned on",
+   "action": 7.508081896551724,
+   "resistance": 11.2,
+   "unit": "N/mm2",
+   "utilisation": 0.6703644550492611,
+   "pass": true,
+   "notes": "300 N outward at its middle, times 1.5, on one board"
+  },
+  {
+   "id": "S5",
+   "title": "the screws of that board hold",
+   "action": 112.5,
+   "resistance": 523.3846153846154,
+   "unit": "N",
+   "utilisation": 0.21494708994708997,
+   "pass": true,
+   "notes": "two at each end, pulled out of the post"
+  },
+  {
+   "id": "S6",
+   "title": "hinges and hooks hold the shut lid in a storm",
+   "action": 153.82666459086462,
+   "resistance": 200,
+   "unit": "N",
+   "utilisation": 0.7691333229543231,
+   "pass": true,
+   "notes": "two hinges and two hooks"
+  },
+  {
+   "id": "S7",
+   "title": "the screws between box and bars hold the box down",
+   "action": 114.35410824036464,
+   "resistance": 633.7243491351179,
+   "unit": "N",
+   "utilisation": 0.18044771105360025,
+   "pass": true,
+   "notes": "on the raised bed; two screws on each side"
+  },
+  {
+   "id": "S8",
+   "title": "the bars stay on the raised bed",
+   "action": 152.4721443204862,
+   "resistance": 747.6923076923076,
+   "unit": "N",
+   "utilisation": 0.20392364981134986,
+   "pass": true,
+   "notes": "six screws 4.5 x 75 into the edges of the bed's boards"
+  },
+  {
+   "id": "S9",
+   "title": "four stakes hold a box on open ground",
+   "action": 114.35410824036464,
+   "resistance": 157.37142857142857,
+   "unit": "N",
+   "utilisation": 0.726651014599267,
+   "pass": true,
+   "notes": "600 mm in the soil; safety 1.4 on the grip"
+  },
+  {
+   "id": "S10",
+   "title": "one hand opens the lid",
+   "action": 28.229035274999998,
+   "resistance": 60,
+   "unit": "N",
+   "utilisation": 0.47048392124999994,
+   "pass": true,
+   "notes": "at the front edge; limit is this pack's choice"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.867,
+ "governing_check": "S1",
+ "notes": {
+  "snow_lid": 1.4,
+  "qp_N_m2": 392,
+  "box_kg": 23.6,
+  "lid_kg": 5.8,
+  "lid_up": 615,
+  "box_up": 457,
+  "stake_test": 120,
+  "inside_m2": 0.84
+ },
+ "assumptions": [
+  "A1: snow lies on the lid in full: shape factor 0.8. Nothing slides off at this slope.",
+  "A2: a shut lid is lifted by a net pressure factor of 1.1, inside pressure included, over its whole area. An open or propped lid is not calculated.",
+  "A3: battens and boards are as strong as C16; they are not graded. A deck screw 4.5 mm has a 3.0 mm core, steel of 600 N/mm2 and holds 8 N/mm2 on its thread. These are low values, not the maker's.",
+  "A4: a hinge and a hook each hold 200 N. Not taken from a maker: test T4 pulls them.",
+  "A5: moist garden soil of 17 kN/m3 grips a stake with 0.4 of its own pressure. Loose or dry soil grips less: test T5 pulls the stakes."
+ ]
+}
