@@ -1,0 +1,8 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Tie rod,ROD10,1,1200,,,1200,1,file both ends smooth
+P02,"Side board, lower course",DECK28x145,2,2230,145,28,2230,2,"11 mm hole in the middle of its length, 105 above the lower edge"
+P03,"Side board, upper course",DECK28x145,2,2230,145,28,2230,2,
+P04,"End board, lower course",DECK28x145,2,1115,145,28,1115,4,
+P05,"End board, upper course",DECK28x145,2,1115,145,28,1115,4,
+P06,Corner post,POST70,4,285,70,70,285,10,
+P07,Middle post,POST70,2,285,70,70,285,10,"11 mm hole through the middle, 105 above the lower end"

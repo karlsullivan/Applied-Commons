@@ -1,0 +1,244 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x along the bed from its middle, y across from its middle, z up from the top of the gravel strip",
+ "let": {
+  "L2": "=controlled.side_length / 2",
+  "W2": "=controlled.end_length / 2 + controlled.board_thickness"
+ },
+ "notes": {
+  "L2": "half the outer length",
+  "W2": "half the outer width",
+  "screws": "Screws are not drawn. Their heights are checked in C12 to C14.",
+  "membrane": "The dimpled membrane hangs on the inside of boards and posts, between timber and soil. It is not a modelled part.",
+  "gravel": "The boards and posts stand on a gravel strip whose top is z = 0."
+ },
+ "points": {
+  "soil-surface": [
+   0,
+   0,
+   "=controlled.soil_depth"
+  ]
+ },
+ "joints": [],
+ "parts": [
+  {
+   "id": "side-lower",
+   "name": "Side board, lower course",
+   "material": "treated softwood deck board, use class 3",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.side_length",
+    "=controlled.board_thickness",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=-L2",
+    "=W2 - controlled.board_thickness",
+    "=0"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "side-upper",
+   "name": "Side board, upper course",
+   "material": "treated softwood deck board, use class 3",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.side_length",
+    "=controlled.board_thickness",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=-L2",
+    "=W2 - controlled.board_thickness",
+    "=controlled.board_height"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "end-lower",
+   "name": "End board, lower course",
+   "material": "treated softwood deck board, use class 3",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_thickness",
+    "=controlled.end_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=L2 - controlled.board_thickness",
+    "=-controlled.end_length / 2",
+    "=0"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "end-upper",
+   "name": "End board, upper course",
+   "material": "treated softwood deck board, use class 3",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.board_thickness",
+    "=controlled.end_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=L2 - controlled.board_thickness",
+    "=-controlled.end_length / 2",
+    "=controlled.board_height"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "corner-post-a",
+   "name": "Corner post",
+   "material": "treated softwood post",
+   "stock": "70 x 70",
+   "shape": "box",
+   "size": [
+    "=controlled.post_size",
+    "=controlled.post_size",
+    "=controlled.post_length"
+   ],
+   "at": [
+    "=-L2 + controlled.board_thickness",
+    "=W2 - controlled.board_thickness - controlled.post_size",
+    0
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "corner-post-b",
+   "name": "Corner post",
+   "material": "treated softwood post",
+   "stock": "70 x 70",
+   "shape": "box",
+   "size": [
+    "=controlled.post_size",
+    "=controlled.post_size",
+    "=controlled.post_length"
+   ],
+   "at": [
+    "=L2 - controlled.board_thickness - controlled.post_size",
+    "=W2 - controlled.board_thickness - controlled.post_size",
+    0
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "middle-post",
+   "name": "Middle post",
+   "material": "treated softwood post",
+   "stock": "70 x 70",
+   "shape": "box",
+   "size": [
+    "=controlled.post_size",
+    "=controlled.post_size",
+    "=controlled.post_length"
+   ],
+   "at": [
+    "=-controlled.post_size / 2",
+    "=W2 - controlled.board_thickness - controlled.post_size",
+    0
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "tie-rod",
+   "name": "Tie rod M10",
+   "material": "steel 8.8, hot-dip galvanised",
+   "stock": "threaded rod M10",
+   "shape": "cylinder",
+   "diameter": "=hardware.rod_d",
+   "length": "=hardware.rod_length",
+   "axis": "y",
+   "at": [
+    0,
+    "=-hardware.rod_length / 2",
+    "=controlled.rod_z"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "two side boards, and four end boards, each come out of one 4500 mm board with 3 mm cuts and 10 mm trimmed off each end",
+   "expr": "=2 * controlled.side_length + 2 * 3 <= 4480 and 4 * controlled.end_length + 4 * 3 <= 4480"
+  },
+  {
+   "id": "C2",
+   "what": "the bed is reached to its middle from either long side",
+   "expr": "=ymax('side-lower') <= controlled.reach_max"
+  },
+  {
+   "id": "C3",
+   "what": "the ends stand between the sides and meet them",
+   "expr": "=abs(ymax('end-lower') - ymin('side-lower')) < 0.01 and abs(xmax('end-lower') - xmax('side-lower')) < 0.01"
+  },
+  {
+   "id": "C4",
+   "what": "the corner posts bear on both a side and an end",
+   "expr": "=abs(ymax('corner-post-b') - ymin('side-lower')) < 0.01 and abs(xmax('corner-post-b') - xmin('end-lower')) < 0.01"
+  },
+  {
+   "id": "C5",
+   "what": "the upper course stands on the lower, and the wall is as high as its courses",
+   "expr": "=abs(zmin('side-upper') - zmax('side-lower')) < 0.01 and abs(zmax('end-upper') - controlled.courses * controlled.board_height) < 0.01"
+  },
+  {
+   "id": "C6",
+   "what": "the posts end below the wall's top and reach both courses",
+   "expr": "=zmax('corner-post-a') < zmax('side-upper') and zmax('corner-post-a') - zmin('side-upper') >= 100"
+  },
+  {
+   "id": "C7",
+   "what": "the soil stays 25 mm or more below the wall's top",
+   "expr": "=zmax('side-upper') - controlled.soil_depth >= 25"
+  },
+  {
+   "id": "C8",
+   "what": "the bed's soil and the loosened soil under it give 400 mm or more for roots",
+   "expr": "=controlled.soil_depth + controlled.loosened_depth >= 400"
+  },
+  {
+   "id": "C9",
+   "what": "the tie rod passes both walls with a washer, a nut and 2 mm of thread at each end, and sticks out 20 mm or less",
+   "expr": "=hardware.rod_length / 2 >= ymax('side-lower') + hardware.washer_thickness + hardware.nut_height + 2 and hardware.rod_length / 2 - ymax('side-lower') <= 20"
+  },
+  {
+   "id": "C10",
+   "what": "the rod's washer lies wholly on the lower board, and the hole keeps 3 d or more to the board's edges",
+   "expr": "=controlled.rod_z + hardware.washer_outer / 2 <= zmax('side-lower') and controlled.board_height - controlled.rod_z >= 3 * hardware.rod_d and controlled.rod_z >= 3 * hardware.rod_d"
+  },
+  {
+   "id": "C11",
+   "what": "the rod lies 120 mm or more below the soil's surface",
+   "expr": "=controlled.soil_depth - zmax('tie-rod') >= 120"
+  },
+  {
+   "id": "C12",
+   "what": "at a corner the screws from the side pass those from the end with 15 mm or more between their axes",
+   "expr": "=min(abs(hardware.side_screw_1 - hardware.end_screw_1), abs(hardware.side_screw_2 - hardware.end_screw_1), abs(hardware.side_screw_2 - hardware.end_screw_2)) >= 15"
+  },
+  {
+   "id": "C13",
+   "what": "every screw is 7 d or more from the post's ends",
+   "expr": "=hardware.side_screw_1 >= 7 * hardware.screw_d and controlled.post_length - (controlled.board_height + hardware.end_screw_2) >= 7 * hardware.screw_d"
+  },
+  {
+   "id": "C14",
+   "what": "the screws hold 40 mm or more in the posts and do not come through",
+   "expr": "=hardware.screw_length - controlled.board_thickness >= 40 and hardware.screw_length <= controlled.board_thickness + controlled.post_size - 10"
+  },
+  {
+   "id": "C15",
+   "what": "six posts come out of one 3000 mm length",
+   "expr": "=6 * controlled.post_length + 6 * 3 <= 2980"
+  }
+ ]
+}

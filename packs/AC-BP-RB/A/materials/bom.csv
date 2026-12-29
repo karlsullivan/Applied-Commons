@@ -1,0 +1,12 @@
+line,item,parts,description,qty_required,unit_required,purchase_qty,purchase_unit,unit_price_eur,line_total_eur,vat,price_date,supplier,make_buy_reuse,notes
+1,DECK28x145,P02 P03 P04 P05,"Deck board, pressure-treated softwood, brown, 28 x 145 x 4500 mm",13.38,m,3,board,11.50,34.50,not shown,2026-12-29,Espak,buy,"treated for use class 3, above ground; class 4 timber lasts longer in contact with soil: see procurement.md"
+2,POST70,P06 P07,"Planed timber 70 x 70 x 3000 mm, softwood",1.71,m,1,piece,11.80,11.80,not shown,2026-12-29,Espak,buy,"ask for treated, use class 4; untreated posts are the first part to rot"
+3,S4.5x75,joints,"Deck screw 4.5 x 75, coated C4, TX20",42,pcs,2,pack of 25,3.50,7.00,not shown,2026-12-29,Espak,buy,"32 at the corners, 10 at the middle posts"
+4,ROD10,P01,"Threaded rod M10 x 2000 mm, class 8.8, hot-dip galvanised, DIN 975",1.20,m,1,piece,8.50,8.50,not shown,2026-12-29,Espak,buy,1200 mm is needed; the 1000 mm rod is too short
+5,N10,,"Nut M10, DIN 934, hot-dip galvanised",2,pcs,1,pack of 10,1.90,1.90,not shown,2026-12-29,Espak,buy,only hot-dip nuts run on a hot-dip rod
+6,W10,,"Washer M10, large series, DIN 9021, 30 x 2.5 mm, hot-dip galvanised",2,pcs,1,pack of 10,2.70,2.70,not shown,2026-12-29,Espak,buy,
+7,MEMBRANE,,"Dimpled foundation membrane, HDPE, cut 270 mm wide",7.0,m,1,roll,,,,,,buy,one 0.5 x 20 m roll does two beds; an offcut from a foundation does
+8,GRAVEL,,"Gravel or crushed stone, 8 to 16 mm",0.04,m3,70,kg,,,,,,buy,or reuse clean gravel from the site
+9,STAPLE,,"Staples 16 mm, galvanised, type 53",40,pcs,1,pack of 800,3.70,3.70,not shown,2026-12-29,Espak,buy,hold the membrane until the soil does
+10,ENDSEAL,,Preservative for the cut ends of treated timber,0.1,l,1,tin,,,,,,buy,brush on two coats; let it dry as the tin says
+11,FILL,,Garden soil in bags of 60 l,0.72,m3,12,bag,5.55,66.60,not shown,2026-12-29,Espak,buy,or topsoil from the paths and compost: see procurement.md. This line is then 0.00
