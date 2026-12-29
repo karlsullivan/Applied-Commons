@@ -108,13 +108,21 @@ def test_the_missing_deliverables_a_carried_stage_fills_are_taken_from_the_earli
 
 
 def test_an_export_records_the_carried_stages_and_the_stages_still_to_draft(tmp_path, monkeypatch):
-    make(tmp_path, OLD)
+    make(tmp_path, {**OLD,
+        "materials/bom.csv": "line,item,parts,description,qty_required,unit_required,purchase_qty,"
+                             "purchase_unit,unit_price_eur,line_total_eur,vat,price_date,supplier,make_buy_reuse,notes\n"
+                             "1,T1,P1,Board,2,m,2,m,5,10,yes,2026-01-02,Seller,buy,\n",
+        "materials/prices.csv": "item,description,purchase_unit,unit_price_eur,vat,price_date,supplier,"
+                                "source,stock_at_check,region,match,note\n"
+                                "T1,Board,m,5,yes,2026-01-02,Seller,https://example.org,,EU,specified,\n",
+        "commissioning/test-record.csv": "test,date,tester,revision,as_built_changes,measured,"
+                                         "predicted_or_limit,result,notes\nT1,,,B,,,5 mm,,\n"})
     stages = ["model", "materials", "costs", "build", "operation"]
     ed.carry(str(tmp_path), PACK, "B", "C", stages)
     job = {"id": 3286, "status": "completed", "worker": "apollo-hermes", "completed_at": "2026-12-27T22:52:36",
            "input": {"format": "ac-pack-draft/1", "pack_id": PACK, "revision": "C", "stage": "basis"},
            "output": {"files": {"design-basis.md": "# Design basis: AC-BP-QQ revision C\n",
-                                "design/parameters.json": "{\"span\": 2}\n"}, "gaps": []}}
+                                "design/parameters.json": "{\"span\": {\"value\": 2, \"unit\": \"mm\", \"source\": \"plan\"}}\n"}, "gaps": []}}
     graph = {"implementations": [{"code": "ac-bp-qq", "kind": "design", "primary_capability": "food-x"}]}
     monkeypatch.setattr(ed, "get", lambda api, path: job if path.startswith("/jobs/") else graph)
     monkeypatch.setattr(ed, "check", lambda *a: [])

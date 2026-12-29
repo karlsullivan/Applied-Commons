@@ -34,7 +34,7 @@ def test_the_checks_are_the_pipelines():
 
 
 def test_a_basis_passes_with_every_requirement_and_its_revision_stated(tmp_path):
-    folder = put(tmp_path, {"design-basis.md": BASIS, "design/parameters.json": '{"height": {"value": 900}}',
+    folder = put(tmp_path, {"design-basis.md": BASIS, "design/parameters.json": '{"height": {"value": 900, "unit": "mm", "source": "drawing"}}',
                             "sources/sources.md": "# Sources\n", "ATTRIBUTION.md": "# Attribution\n"})
     r = S.run(folder, PACK, REV, "basis")
     assert not r.failed, r.lines
@@ -104,7 +104,9 @@ def test_every_stage_carries_the_checks_and_the_basis_leaves_strength_to_the_cal
                                   brief={"design": {"code": "afridev-hand-pump"}},
                                   template={packs.STAGES[stage][0]: "x"}, **kw)
     basis = packs.draft_input(request("basis"))
-    assert basis["tools"] == {"stagecheck.py": pathlib.Path(S.__file__).read_text(encoding="utf-8")}
+    assert set(basis["tools"]) == {"stagecheck.py"}
+    assert "from packdata import" not in basis["tools"]["stagecheck.py"]
+    compile(basis["tools"]["stagecheck.py"], "stagecheck.py", "exec")
     assert "python3 stagecheck.py <folder> AC-BP-HP A basis" in basis["instructions"]
     assert "does not check strength, stiffness or stability" in basis["instructions"]
     assert "with python3 and copy the printed value" in basis["instructions"]

@@ -44,8 +44,10 @@ STATED = ("README.md", "design-basis.md", "construction/instructions.md", "commi
 STATED_GLOBS = ("design/drawings/*.svg", "construction/figures/*.svg", "design/cad/*.scad")
 BINARY = (".stl", ".dxf", ".step", ".stp", ".png", ".jpg", ".jpeg", ".pdf", ".pyc")
 
-TEST_RECORD_COLUMNS = ["test", "date", "tester", "revision", "as_built_changes", "measured",
-                       "predicted_or_limit", "result", "notes"]
+sys.path.insert(0, os.path.join(HERE, "..", "orchestrator", "app"))
+import packdata  # noqa: E402
+
+TEST_RECORD_COLUMNS = packdata.HEADERS[packdata.TESTS]
 RESULTS = {"", "pass", "fail", "not done"}
 
 # The deliverables contract, by manifest schema. Values: a path or list of paths in the pack,
@@ -278,6 +280,11 @@ def check_library(unit, pack, man, packs_dir, r):
     r.add(unit, "calculations.library", not errs, "; ".join(errs))
 
 
+def check_data(unit, pack, man, r):
+    issues = packdata.folder_errors(HERE, unit, pack, man)
+    r.add(unit, "engineering.data", not issues, "; ".join(issues))
+
+
 def check_test_record(unit, pack, man, r):
     rev = man.get("revision")
     record = os.path.join(pack, "commissioning/test-record.csv")
@@ -405,6 +412,7 @@ def run(packs_dir, own=False, registered=None, only=None, own_only=False):
             check_contract(unit, pack, man, r)
             check_model(unit, pack, man, r)
             check_library(unit, pack, man, packs_dir, r)
+            check_data(unit, pack, man, r)
             check_test_record(unit, pack, man, r)
         except (OSError, KeyError, ValueError, AttributeError) as e:
             r.add(unit, "files.readable", False, "%s: %s" % (type(e).__name__, e))

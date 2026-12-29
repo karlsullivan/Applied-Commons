@@ -19,6 +19,8 @@ import re
 import subprocess
 import sys
 
+from packdata import HEADERS, TESTS, validate
+
 # As orchestrator/app/packs.py STAGES (a test keeps them the same).
 STAGES = {
     "basis": ("design-basis.md", "design/parameters.json", "sources/sources.md", "ATTRIBUTION.md"),
@@ -39,8 +41,7 @@ REQUIREMENTS = ("Intended application", "Required performance", "Capacity and wo
                 "Operating environment", "Duty cycle", "Accuracy and tolerances",
                 "Available materials and components", "Manufacturing constraints", "Maintenance requirements",
                 "Safety requirements", "Cost constraints", "Acceptance criteria")
-TEST_RECORD_COLUMNS = ["test", "date", "tester", "revision", "as_built_changes", "measured",
-                       "predicted_or_limit", "result", "notes"]
+TEST_RECORD_COLUMNS = HEADERS[TESTS]
 MATCH = {"", "specified", "substitute", "unconfirmed"}
 CALC_SECONDS = 120
 
@@ -220,6 +221,8 @@ def check_build(folder, revision, r):
 def run(folder, pack, revision, stage):
     r = Report()
     check_files(folder, stage, r)
+    data = {p: read(folder, p) for p in STAGES[stage] if has(folder, p)}
+    r.check("engineering.data", validate(data, stage=stage, revision=revision))
     check_statements(folder, pack, revision, stage, r)
     if stage == "basis":
         check_basis(folder, r)

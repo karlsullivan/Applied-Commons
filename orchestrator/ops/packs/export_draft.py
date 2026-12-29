@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_job import STAGES, call, get  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+import packdata  # noqa: E402
 import packmodel  # noqa: E402
 
 SCHEMA = "ac-pack-manifest/0.2"
@@ -276,7 +277,7 @@ def cost(folder: str) -> tuple[dict, list]:
         except (TypeError, ValueError):
             unknown.append(r.get("item") or r.get("line") or "?")
     dates = sorted(r["price_date"] for r in rows if (r.get("price_date") or "").strip())
-    out = {"complete": not unknown, "currency": "EUR", "known_total_eur": round(known, 2),
+    out = {"complete": not unknown, "currency": "EUR", "known_total_eur": round(known, 2) if len(unknown) < len(rows) else None,
            "unknown_items": unknown}
     # A price for something other than the part specified is said apart (prices.csv 'match').
     prices = os.path.join(folder, "materials/prices.csv")
@@ -293,10 +294,21 @@ def cost(folder: str) -> tuple[dict, list]:
     return out, ([f"prices unknown for: {', '.join(unknown)}"] if unknown else [])
 
 
+def require_data(packs_dir, unit, folder, man):
+    # The automatic exporter may commit other failed checks once it sees
+    # "files; blockers". Reject invalid tables before that hand-off.
+    issues = packdata.folder_errors(packs_dir, unit, folder, man)
+    if issues:
+        sys.exit("engineering.data: " + "; ".join(issues))
+
+
 def register(args) -> int:
     rel = f"packs/{args.pack}/{args.revision}/manifest.json"
     with open(os.path.join(args.packs, args.pack, args.revision, "manifest.json"), "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
+    folder = os.path.join(args.packs, args.pack, args.revision)
+    with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as fh:
+        require_data(args.packs, f"{args.pack}/{args.revision}", folder, json.load(fh))
     status, body = call(args.api, "/graph/updates", {
         "origin": "maintainer", "proposed_by": args.by,
         "summary": f"pack {args.pack} revision {args.revision}: draft registered against {args.design}",
@@ -313,7 +325,7 @@ def check(packs_dir: str, unit: str, folder: str, man: dict) -> list:
     import check_packs as cp
     r = cp.Report()
     for fn, extra in ((cp.check_revision, ()), (cp.check_citations, (packs_dir,)),
-                      (cp.check_contract, ()), (cp.check_model, ()), (cp.check_test_record, ())):
+                      (cp.check_contract, ()), (cp.check_model, ()), (cp.check_data, ()), (cp.check_test_record, ())):
         args = (unit, folder, man) + extra + (r,)
         try:
             fn(*args)
@@ -413,7 +425,7 @@ def main() -> int:
     if design.get("kind") != "design":
         sys.exit(f"{args.design} is not a design in the graph")
     man = {
-        "schema": SCHEMA, "id": args.pack, "revision": args.revision, "title": args.title,
+        "schema": SCHEMA, "engineering_data": packdata.VERSION, "id": args.pack, "revision": args.revision, "title": args.title,
         "parameters_sha256_12": sha256(folder, "design/parameters.json")[:12] if os.path.exists(params) else None,
         "graph": {"design": args.design,
                   "capabilities": [c for c in [design.get("primary_capability")] if c]},
@@ -445,6 +457,7 @@ def main() -> int:
                 files.append({"path": rel, "sha256": sha256(folder, rel),
                               "bytes": os.path.getsize(os.path.join(folder, rel))})
     man["files"] = sorted(files, key=lambda f: f["path"])
+    require_data(packs_dir, unit, folder, man)
     write(folder, "manifest.json", json.dumps(man, indent=2) + "\n")
     print(f"{folder}: {len(files)} files; blockers {len(blockers)}")
     results = check(packs_dir, unit, folder, man)

@@ -20,6 +20,7 @@ from typing import Any
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 import packmodel
+import packdata
 from modular import _Clipped
 
 REVIEW = "pack-review"
@@ -285,7 +286,9 @@ STAGES = {
 #: The model tool's own text: the worker of a model stage runs it on its draft.
 _MODEL_TOOL = Path(packmodel.__file__).read_text(encoding="utf-8")
 #: The stage checks (stagecheck.py): every stage's worker runs them on its files before returning.
-_STAGE_TOOL = Path(__file__).with_name("stagecheck.py").read_text(encoding="utf-8")
+_STAGE_TOOL = Path(__file__).with_name("stagecheck.py").read_text(encoding="utf-8").replace(
+    "from packdata import HEADERS, TESTS, validate",
+    Path(packdata.__file__).read_text(encoding="utf-8"))
 MAX_DRAFT_INPUT_CHARS = 150_000
 MAX_DRAFT_FILE_CHARS = 60_000
 MAX_DRAFT_OUTPUT_CHARS = 180_000
@@ -294,7 +297,7 @@ REQUIREMENT_ROWS = ("Intended application", "Required performance", "Capacity an
                     "Available materials and components", "Manufacturing constraints",
                     "Maintenance requirements", "Safety requirements", "Cost constraints",
                     "Acceptance criteria")
-TEST_RECORD_HEADER = "test,date,tester,revision,as_built_changes,measured,predicted_or_limit,result,notes"
+TEST_RECORD_HEADER = ",".join(packdata.HEADERS[packdata.TESTS])
 
 _STAGE_TASKS = {
     "basis": (
@@ -343,7 +346,7 @@ _STAGE_TASKS = {
         "to buy each item, lead times, the substitutes allowed and what must not be "
         "substituted. tools.csv: the tools and gauges each step needs. cut-list.csv and "
         "stock-plan.csv: parts cut from stock and the stock to buy (with no cut parts, a header "
-        "and one row saying so). Where 'earlier' holds design/parts.csv (generated from the "
+        "only). Where 'earlier' holds design/parts.csv (generated from the "
         "model), take every cut part, its size and its quantity from it. Leave the BOM's price "
         "columns blank: the next stage fills them."),
     "costs": (
@@ -459,14 +462,15 @@ def draft_input(req: DraftRequest) -> dict[str, Any]:
             "suitably skilled builder makes, installs, commissions, operates and maintains this "
             "design without further design work. Write only these files: " + ", ".join(files)
             + ". 'template' holds the same files from a released Applied Commons pack for a "
-            "different design: follow their structure, headings, tables, CSV columns and level "
+            "different design. CSV templates are replaced by the current headers. Follow the structure and level "
             "of detail, not their content. 'brief' holds what Applied Commons knows about this "
             "design (its record, the technology it realises, research findings, the safety "
             "review, earlier draft sections and the sources); read a primary document it names "
             "(web search and page extraction) where a value or a decision in these files rests on it, "
             "and only the part that does. 'earlier' holds this revision's files "
             "from stages already accepted: stay consistent with them (names, parameters, "
-            "numbers) and do not rewrite them. " + _STAGE_TASKS[req.stage] + " Rules: state "
+            "numbers) and do not rewrite them. " + _STAGE_TASKS[req.stage] + " "
+            + packdata.instructions(files) + " Rules: state "
             f"'{own}' near the top of every Markdown file; give every number its source, the "
             "calculation in this pack it comes from, or mark it an assumption to check; work out "
             "every number you derive (areas, moments, stresses, deflections, quantities, totals, "
@@ -487,7 +491,7 @@ def draft_input(req: DraftRequest) -> dict[str, Any]:
             'addressed>", "files": {"<path>": "<the full file text>"}, "gaps": ["<file or '
             'topic: what is missing and why>"], "evidence": [{"source_uri": "<url>", "title": '
             '"", "source_type": ""}]}'),
-        "brief": req.brief, "template": req.template, "earlier": req.earlier,
+        "brief": req.brief, "template": {**req.template, **packdata.templates(files)}, "earlier": req.earlier,
         "previous": req.previous, "findings": req.findings,
         "tools": {"stagecheck.py": _STAGE_TOOL,
                   **({"model.py": _MODEL_TOOL, "MODEL-GUIDE.md": packmodel.GUIDE} if req.stage == "model" else {})},
@@ -535,6 +539,10 @@ def validate_draft(payload: dict, output: dict) -> dict[str, Any]:
         files[path] = text if text.endswith("\n") else text + "\n"
     if not files:
         raise ValueError("files must not be empty")
+    issues = packdata.validate(files, stage=payload.get("stage"), earlier=payload.get("earlier"),
+                               revision=payload.get("revision"))
+    if issues:
+        raise ValueError("; ".join(issues))
     extra = {}
     if "design/model.json" in files:
         # The model tool works the file out (arithmetic only: no drafted code runs). A model
