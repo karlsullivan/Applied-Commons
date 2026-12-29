@@ -406,6 +406,17 @@ def test_own_checks_run_on_what_the_download_holds():
     assert "research.ac_holdings_first" in got["own.check"]["detail"]
 
 
+def test_canonical_bom_and_price_summary_pass():
+    d = copy()
+    assert not {"contract.bom", "contract.pricing"} & failing(d)
+
+
+def test_crosscut_sled_bom_shape_and_price_count_are_caught():
+    d = copy()
+    failed = failing(d, "AC-BP-CS/A")
+    assert {"contract.bom", "contract.pricing"} <= failed
+
+
 if __name__ == "__main__":
     fails = 0
     for n, f in sorted(globals().items()):

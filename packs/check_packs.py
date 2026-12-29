@@ -50,6 +50,12 @@ import packdata  # noqa: E402
 TEST_RECORD_COLUMNS = packdata.HEADERS[packdata.TESTS]
 RESULTS = {"", "pass", "fail", "not done"}
 
+# The site renders these canonical BOM fields. A different CSV shape may be
+# readable as data, but it is not a template-compliant published pack.
+BOM_COLUMNS = {"description", "qty_required", "unit_required", "purchase_qty", "purchase_unit",
+               "unit_price_eur", "line_total_eur"}
+BOM_TEXT_COLUMNS = {"description", "qty_required", "unit_required", "purchase_qty", "purchase_unit"}
+
 # The deliverables contract, by manifest schema. Values: a path or list of paths in the pack,
 # {"applicable": false, "rationale": ...}, or (0.2) {"missing": reason} with the same reason in status.blockers.
 CONTRACT = {
@@ -206,6 +212,73 @@ def check_contract(unit, pack, man, r):
         errs = ["no '## Requirements' section in design-basis.md"] if not sec else []
         errs += ["requirement %r not stated" % q for q in REQUIREMENTS if not rows.get(q)]
         r.add(unit, "contract.requirements", not errs, "; ".join(errs))
+
+
+def _csv_data(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        return reader.fieldnames or [], list(reader)
+
+
+def _numeric(value):
+    try:
+        float(value)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def _unpriced_rows(rows, price_rows):
+    by_item = {}
+    for row in price_rows:
+        for key in ("item", "parts", "line"):
+            if row.get(key):
+                by_item[str(row[key])] = row
+    unknown = 0
+    for row in rows:
+        item = next((str(row[k]) for k in ("item", "parts", "line") if row.get(k)), "")
+        price = by_item.get(item, {})
+        if not (_numeric(row.get("unit_price_eur")) or _numeric(price.get("unit_price_eur"))
+                or _numeric(price.get("price"))):
+            unknown += 1
+    return unknown
+
+
+def check_bom(unit, pack, man, r):
+    """The published BOM must have the fields the site renders, and its price
+    summary must describe the rows rather than a prose count."""
+    rel = (man.get("deliverables") or {}).get("bom")
+    if not isinstance(rel, str) or not os.path.isfile(os.path.join(pack, rel)):
+        return
+    fields, rows = _csv_data(os.path.join(pack, rel))
+    errs = []
+    missing = sorted(BOM_COLUMNS - set(fields))
+    if missing:
+        errs.append("BOM columns missing: %s" % ", ".join(missing))
+    if not rows:
+        errs.append("BOM has no material rows")
+    for number, row in enumerate(rows, 2):
+        if None in row:
+            errs.append("BOM row %d has fields beyond the header" % number)
+        blank = sorted(c for c in BOM_TEXT_COLUMNS if c in fields and not (row.get(c) or "").strip())
+        if blank:
+            errs.append("BOM row %d has blank %s" % (number, ", ".join(blank)))
+    r.add(unit, "contract.bom", not errs, "; ".join(errs[:8]))
+
+    price_path = os.path.join(pack, "materials/prices.csv")
+    price_fields, price_rows = _csv_data(price_path) if os.path.isfile(price_path) else ([], [])
+    price_errs = []
+    if os.path.isfile(price_path):
+        missing_price = sorted({"item", "unit_price_eur"} - set(price_fields))
+        if missing_price:
+            price_errs.append("prices.csv columns missing: %s" % ", ".join(missing_price))
+    actual = _unpriced_rows(rows, price_rows)
+    cost = man.get("cost") or {}
+    declared = len(cost.get("unknown_items") or [])
+    if cost and (actual != declared or (cost.get("complete") and actual)):
+        price_errs.append("cost.unknown_items has %d entries; BOM/prices have %d unpriced lines"
+                          % (declared, actual))
+    r.add(unit, "contract.pricing", not price_errs, "; ".join(price_errs))
 
 
 def _model_tool():
@@ -410,6 +483,7 @@ def run(packs_dir, own=False, registered=None, only=None, own_only=False):
             check_revision(unit, pack, man, r)
             check_citations(unit, pack, man, packs_dir, r)
             check_contract(unit, pack, man, r)
+            check_bom(unit, pack, man, r)
             check_model(unit, pack, man, r)
             check_library(unit, pack, man, packs_dir, r)
             check_data(unit, pack, man, r)
