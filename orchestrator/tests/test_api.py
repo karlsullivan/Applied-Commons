@@ -6805,3 +6805,16 @@ def test_a_verification_keeps_the_ones_before_it_and_support_must_quote_a_figure
                 {"finding_id": b, "status": "source-unavailable", "limitations": "the address failed"}])
     assert v[a]["status"] == "supported" and [x["status"] for x in v[a]["history"]] == ["partly-supported"]
     assert v[b]["status"] == "source-unavailable" and v[b]["history"][0]["locator"] == "p. 14"
+
+
+def test_a_queued_job_may_carry_a_record_with_dates(client):
+    """A verified finding's follow-up review holds the finding's times: queuing it failed, and with it the
+    finished verification job's result (jobs 2811 and 2812, 2026-12-29)."""
+    import datetime
+    import main
+    when = datetime.datetime(2026, 12, 29, tzinfo=datetime.timezone.utc)
+    with main.db() as conn, conn.cursor() as cur:
+        made = main._enqueue(cur, unit_key="graph-review:dates", job_type="graph-review", priority=0.5,
+                             payload={"known": [{"verified_at": when}], "maintainer_focus": {"focus": "test"}})
+        conn.commit()
+    assert sql("SELECT input->'known'->0->>'verified_at' FROM jobs WHERE id = %s", made["id"])[0][0].startswith("2026-12-29")

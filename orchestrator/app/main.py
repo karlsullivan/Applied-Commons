@@ -847,7 +847,8 @@ def _enqueue(cur, *, unit_key, job_type, priority, payload,
         RETURNING id, job_type, unit_key, priority, worker;
         """,
         (project_id, question_id, job_type, worker, min(max(priority, 0.0), 1.0),
-         Jsonb(payload), unit_key),
+         # A record in a payload can hold dates, which JSON has no form for (jobs 2811, 2812).
+         Jsonb(json.loads(json.dumps(payload, default=str))), unit_key),
     )
     return cur.fetchone()
 
