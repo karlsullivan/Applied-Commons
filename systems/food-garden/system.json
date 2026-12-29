@@ -1,7 +1,7 @@
 {
  "format": "ac-productive-system/1",
  "code": "food-garden",
- "revision": "A",
+ "revision": "B",
  "date": "2026-12-29",
  "title": "Food garden: from bare ground to harvest under cover",
  "status": "Draft: composed from Applied Commons packs and the sources they cite; no garden has been built to it and nothing in it has been measured",
@@ -13,7 +13,7 @@
   "growing food",
   "smallholding garden"
  ],
- "summary": "Ground is tested and opened as beds; crop waste and kitchen waste become compost that goes back on them; roof rain waters them by gravity; covers, then a polytunnel, lengthen the season; the harvest is stored and seed is kept for the next year. Each part works without the next one, and most have a cheaper way in that is named beside the pack. One of each pack costs about 1440 EUR in priced materials, with a quarter of a roll of film; a first bed in good ground costs work and seed.",
+ "summary": "Ground is tested and opened as beds; crop waste and kitchen waste become compost that goes back on them; roof rain waters them by gravity; covers, then a polytunnel, lengthen the season; the harvest is stored and seed is kept for the next year. Each part works without the next one, and most have a cheaper way in that is named beside the pack. One of each pack costs about 1610 EUR in priced materials, with a quarter of a roll of film; a first bed in good ground costs work and seed.",
  "boundary": "From a piece of open ground, seed, organic waste and roof rain to harvested vegetables and saved seed. Field crops, livestock, orchards and heated greenhouses are separate. Drying, jars and grain storage belong to food storage. Which crops suit a site, and what it yields, are not settled here.",
  "materials": [
   {
@@ -225,24 +225,39 @@
    "name": "Low covers",
    "equipment": [
     "Fleece or film on low hoops over one bed",
-    "A cold frame: a bottomless box with a clear lid",
+    "A pair of cold frames: bottomless boxes with clear, hinged lids, on the raised bed or on open ground",
+    "Someone there on every sunny day to open them",
     "Insect netting on the same hoops"
    ],
    "technologies": [
     "grow-cold-frame",
     "pest-exclusion-netting"
    ],
-   "packs": [],
-   "coming": [
-    "An Applied Commons cold frame pack: not started"
+   "packs": [
+    {
+     "pack": "AC-BP-CF",
+     "revision": "A",
+     "role": "two boxes that fit the raised bed AC-BP-RB if its long side faces south, or stand on open ground. For one or two nights of frost, fleece on hoops does"
+    }
    ],
-   "cost": {
-    "state": "unknown",
-    "basis": "Not priced."
-   },
-   "enables": "An earlier spring, by 3 to 5 weeks for a cold frame (University of Nebraska), and salads later into autumn, on one bed and for little money. A season with covers shows whether a tunnel is worth its cost and daily care.",
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "165.40 EUR, plus 2 lines not yet priced",
+     "unit": "materials for the pair",
+     "basis": "AC-BP-CF A bill of materials at its dated prices.",
+     "source": "pack-cf"
+    },
+    {
+     "state": "unknown",
+     "basis": "Fleece, netting and hoops are not priced."
+    }
+   ],
+   "enables": "An earlier spring, by 2 to 5 weeks for a cold frame (Iowa State University and University of Nebraska), and salads later into autumn, on one bed and for little money. A season with covers shows whether a tunnel is worth its cost and daily care.",
    "sources": [
-    "unl-g2246"
+    "pack-cf",
+    "unl-g2246",
+    "iastate-frames"
    ]
   },
   {
@@ -605,6 +620,11 @@
    ],
    "packs": [
     {
+     "pack": "AC-BP-CF",
+     "revision": "A",
+     "role": "1.7 m2 under two lids"
+    },
+    {
      "pack": "AC-BP-PT",
      "revision": "A",
      "role": "3 x 6 m tunnel"
@@ -624,7 +644,7 @@
    ],
    "equipment": [
     "Low hoops with fleece or netting",
-    "Cold frame",
+    "Cold frames",
     "Polytunnel"
    ],
    "material": "Film, fleece and netting wear out.",
@@ -661,8 +681,9 @@
     "Low tunnel or cold frame over one bed",
     "A bought tunnel"
    ],
-   "safety": "Sweep snow at 150 mm or take the film off in winter. Shut it before a storm and stay out. No flame, heater or engine inside.",
+   "safety": "No one on a cold frame's lid. Tunnel: sweep snow at 150 mm or take the film off in winter. Shut it before a storm and stay out. No flame, heater or engine inside.",
    "sources": [
+    "pack-cf",
     "pack-pt",
     "unl-g2246",
     "ndsu-lowtunnel"
@@ -835,6 +856,14 @@
    "note": "Shop timber is mostly treated for use above ground only; larch or oak heartwood is an alternative."
   },
   {
+   "item": "Twin-wall polycarbonate sheet",
+   "kind": "replacement part",
+   "routes": [
+    "purchased"
+   ],
+   "note": "One sheet makes both cold frame lids. Film on the same frame is a makeshift."
+  },
+  {
    "item": "Greenhouse film",
    "kind": "replacement part",
    "routes": [
@@ -911,6 +940,16 @@
    ]
   },
   {
+   "measure": "Air in the cold frames",
+   "keep": "15 to 20 C while the sun is out",
+   "alarm": "Over 20 C",
+   "check": "Every morning",
+   "response": "Open the lid a notch further; shut it before evening",
+   "source": [
+    "pack-cf"
+   ]
+  },
+  {
    "measure": "Snow on the tunnel",
    "keep": "Less than 150 mm",
    "alarm": "150 mm, or snow lying as high as the hip boards at the sides",
@@ -943,12 +982,12 @@
  ],
  "open": [
   "No yield, labour or saving is given: nothing has been built or measured.",
-  "The five packs have not been built together. Only their sizes were compared: beds in the tunnel, drip lines on the bed, compost for the beds.",
-  "All five packs are drafts, not released. The compost bays carry a health risk from germs and mould and need the maintainer's release.",
-  "Cold frame and root cellar have no pack and no price.",
+  "The six packs have not been built together. Only their sizes were compared: beds in the tunnel, drip lines and cold frames on the bed, compost for the beds. Drip lines under the cold frames were not checked.",
+  "All six packs are drafts, not released. The compost bays carry a health risk from germs and mould and need the maintainer's release.",
+  "The root cellar has no pack and no price.",
   "Water need of a tunnel bed in summer is not calculated; the tank's 22 days are for 4 mm a day.",
   "The tunnel's snow and wind values are second-hand; see AC-BP-PT, sources.",
-  "Nebraska's 3 to 5 weeks and North Dakota's 3 to 4 weeks come from AC research findings and were not re-read here; neither was measured in Estonia."
+  "North Dakota's 3 to 4 weeks come from an AC research finding and were not re-read here. No weeks gained were measured in Estonia."
  ],
  "sources": [
   {
@@ -997,6 +1036,15 @@
    "used_for": "Size, limits, cost"
   },
   {
+   "key": "pack-cf",
+   "title": "AC-BP-CF revision A: cold frames",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-CF/A",
+   "read": "2026-12-29",
+   "used_for": "Size, limits, cost"
+  },
+  {
    "key": "epa-compost",
    "title": "Composting at Home",
    "publisher": "US Environmental Protection Agency",
@@ -1022,10 +1070,18 @@
   },
   {
    "key": "unl-g2246",
-   "title": "UNL NebGuide G2246, on cold frames",
+   "title": "Cold Frames, High Tunnels, and Greenhouses, NebGuide G2246",
    "publisher": "University of Nebraska-Lincoln Extension",
-   "held": "AC research finding 2201",
-   "read": "Not re-read here: from the finding",
+   "url": "https://extensionpubs.unl.edu/publication/g2246/2014/html/view",
+   "read": "2026-12-29",
+   "used_for": "Weeks gained by a cold frame"
+  },
+  {
+   "key": "iastate-frames",
+   "title": "All About Cold Frames",
+   "publisher": "Iowa State University Extension",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-cold-frames",
+   "read": "2026-12-29",
    "used_for": "Weeks gained by a cold frame"
   },
   {
