@@ -7,6 +7,8 @@ Units mm, N, kg throughout (condition 8). EN 338 is cited under its own key
 [C1], EN 1995-1-1 under [C2] (condition 8). Every formula is inline with its
 standard and clause."""
 import json, math, hashlib
+from pathlib import Path
+PACK = Path(__file__).resolve().parents[2]
 
 # Citation keys (condition 8: EN 338 under its own key, not the basis's [S1]).
 # [C1] EN 338:2016 strength class C24. [C2] EN 1995-1-1:2004. [C3] beech
@@ -25,7 +27,7 @@ CIT = {
 def C(k): return CIT[k][1]
 
 def load(p):
-    with open(p) as f: return json.load(f)
+    with (PACK / p).open() as f: return json.load(f)
 root = load("design/parameters.json")
 P = root["parameters"]; M = load("design/model.json")
 def g(n): return P[n]["value"]
@@ -45,7 +47,7 @@ overhang = 250.0          # restated limit, hardware included (condition 2)
 screw_cd = g("screw_centre_distance")     # 360 mm, screws at +/-180
 carrier_t = g("jaw_thickness_carrier")    # 50
 jaw_h = g("jaw_height")                    # 150
-washer_od = g("washer_od")                 # 37
+washer_od = g("washer_od_standard_rejected")  # 37 mm comparison, not the selected 50 mm washer
 d_mm = g("screw_diameter"); d_m = d_mm / 1000.0
 K = g("nut_factor_K")                      # 0.20 (condition 4)
 
@@ -152,7 +154,7 @@ add("TIP-M", "Tipping: overturning vs restoring moment at 250 mm overhang",
 add("SCREW-L", "Screw length worked from the model stack (condition 2)",
     screw_len, overhang, "mm", screw_len <= overhang)
 
-sha = hashlib.sha256(open("design/parameters.json", "rb").read()).hexdigest()[:12]
+sha = hashlib.sha256((PACK / "design/parameters.json").read_bytes()).hexdigest()[:12]
 out = {"pack": root.get("pack_id", "AC-BP-MV"), "revision": root.get("revision", "A"),
        "parameters_sha256_12": sha, "screw_length_mm": screw_len,
        "clamp_force_band_N": [F_lo, F_hi], "clamp_force_limit_torque_Nm": T_lim,

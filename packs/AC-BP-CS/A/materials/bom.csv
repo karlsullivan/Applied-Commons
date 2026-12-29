@@ -1,25 +1,25 @@
-item,qty,name,material,stock,notes,unit_price_eur,line_total_eur
-P01,1,Fence,C24 softwood,45 x 95,400 x 95 x 45,unknown,unknown
-P02,1,Guard 1 reaction block,C24 softwood,"45 x 95 offcut, rip to 45 x 45",60 x 45 x 45,unknown,unknown
-P03,1,Guard 2 reaction block,C24 softwood,"45 x 95 offcut, rip to 45 x 45",60 x 45 x 45,unknown,unknown
-P04,1,Sled base,birch plywood,18 mm plywood,700 x 450 x 18,unknown,unknown
-P05,1,Guard 1 arm cap,birch plywood,18 mm plywood,80 x 60 x 18,unknown,unknown
-P06,1,Guard 2 arm cap,birch plywood,18 mm plywood,80 x 60 x 18,unknown,unknown
-P07,1,Length stop 1 plate,birch plywood,18 mm plywood,70 x 60 x 18,unknown,unknown
-P08,1,Length stop 2 plate,birch plywood,18 mm plywood,70 x 60 x 18,unknown,unknown
-P09,1,Guard 1 hold-down block,birch plywood,18 mm plywood,40 x 60 x 18,unknown,unknown
-P10,1,Guard 2 hold-down block,birch plywood,18 mm plywood,40 x 60 x 18,unknown,unknown
-P11,2,Runner,hardwood or PE-UHMW,fitted to the measured slot,500 x 11 x 9.8 (reference),unknown,unknown
-H01,2,Fence screw,steel with an ETA,structural screw 5 x 60,into the fence's bottom edge from below the base,unknown,unknown
-H02,4,Guard through-bolt,"steel 4.8, zinc-plated",hex bolt M6 x 100,through reaction block and fence,unknown,unknown
-H03,4,Guard through-bolt nut,"steel, zinc-plated",hex nut M6,"behind the fence, with a washer each",unknown,unknown
-H04,4,Guard through-bolt washer,"steel, zinc-plated",washer M6,under the nuts behind the fence,unknown,unknown
-H05,4,Arm cap screw,"steel, zinc-plated",wood screw 5 x 40,arm cap into the reaction block,unknown,unknown
-H06,2,Guard hold-down stud,steel 4.8,threaded rod M8 x 100,through the arm cap,unknown,unknown
-H07,2,Guard star knob,plastic or steel,"star knob M8, 20 mm",on the hold-down stud,unknown,unknown
-H08,2,Guard epoxied nut,steel,hex nut M8,epoxied in the arm cap's hex recess,unknown,unknown
-H09,2,Stop bolt,steel 4.8,carriage bolt M8 x 60,through the stop plate slot into the T-nut,unknown,unknown
-H10,2,Stop T-nut,"steel, zinc-plated",drive-in T-nut M8,driven flush in the fence's front face,unknown,unknown
-H11,2,Stop star knob,plastic or steel,"star knob M8, 20 mm",on the stop bolt,unknown,unknown
-H12,4,Runner screw,"steel, zinc-plated",wood screw 4 x 30,two per runner; washer for PE-UHMW,unknown,unknown
-H13,1,Epoxy,two-part,structural epoxy,for the guard's epoxied nuts,unknown,unknown
+item,qty,name,material,stock,notes,unit_price_eur,line_total_eur,description,qty_required,unit_required,purchase_qty,purchase_unit
+P01,1,Fence,C24 softwood,45 x 95,400 x 95 x 45. Shared stock S1 counted here,unknown,unknown,Fence — 45 x 95,1,piece,1,length
+P02,1,Guard 1 reaction block,C24 softwood,"45 x 95 offcut, rip to 45 x 45",60 x 45 x 45. Cut from S1 counted in P01,unknown,unknown,"Guard 1 reaction block — 45 x 95 offcut, rip to 45 x 45",1,piece,0,length
+P03,1,Guard 2 reaction block,C24 softwood,"45 x 95 offcut, rip to 45 x 45",60 x 45 x 45. Cut from S1 counted in P01,unknown,unknown,"Guard 2 reaction block — 45 x 95 offcut, rip to 45 x 45",1,piece,0,length
+P04,1,Sled base,birch plywood,18 mm plywood,700 x 450 x 18. Shared stock S2 counted here,unknown,unknown,Sled base — 18 mm plywood,1,piece,1,sheet
+P05,1,Guard 1 arm cap,birch plywood,18 mm plywood,80 x 60 x 18. Cut from S2 counted in P04,unknown,unknown,Guard 1 arm cap — 18 mm plywood,1,piece,0,sheet
+P06,1,Guard 2 arm cap,birch plywood,18 mm plywood,80 x 60 x 18. Cut from S2 counted in P04,unknown,unknown,Guard 2 arm cap — 18 mm plywood,1,piece,0,sheet
+P07,1,Length stop 1 plate,birch plywood,18 mm plywood,70 x 60 x 18. Cut from S2 counted in P04,unknown,unknown,Length stop 1 plate — 18 mm plywood,1,piece,0,sheet
+P08,1,Length stop 2 plate,birch plywood,18 mm plywood,70 x 60 x 18. Cut from S2 counted in P04,unknown,unknown,Length stop 2 plate — 18 mm plywood,1,piece,0,sheet
+P09,1,Guard 1 hold-down block,birch plywood,18 mm plywood,40 x 60 x 18. Cut from S2 counted in P04,unknown,unknown,Guard 1 hold-down block — 18 mm plywood,1,piece,0,sheet
+P10,1,Guard 2 hold-down block,birch plywood,18 mm plywood,40 x 60 x 18. Cut from S2 counted in P04,unknown,unknown,Guard 2 hold-down block — 18 mm plywood,1,piece,0,sheet
+P11,2,Runner,hardwood or PE-UHMW,fitted to the measured slot,500 x 11 x 9.8 (reference). Shared stock S3 counted here,unknown,unknown,Runner — fitted to the measured slot,2,piece,1,bar
+H01,2,Fence screw,steel with an ETA,structural screw 5 x 60,into the fence's bottom edge from below the base,unknown,unknown,Fence screw — structural screw 5 x 60,2,piece,2,piece
+H02,4,Guard through-bolt,"steel 4.8, zinc-plated",hex bolt M6 x 100,through reaction block and fence,unknown,unknown,Guard through-bolt — hex bolt M6 x 100,4,piece,4,piece
+H03,4,Guard through-bolt nut,"steel, zinc-plated",hex nut M6,"behind the fence, with a washer each",unknown,unknown,Guard through-bolt nut — hex nut M6,4,piece,4,piece
+H04,4,Guard through-bolt washer,"steel, zinc-plated",washer M6,under the nuts behind the fence,unknown,unknown,Guard through-bolt washer — washer M6,4,piece,4,piece
+H05,4,Arm cap screw,"steel, zinc-plated",wood screw 5 x 40,arm cap into the reaction block,unknown,unknown,Arm cap screw — wood screw 5 x 40,4,piece,4,piece
+H06,2,Guard hold-down stud,steel 4.8,threaded rod M8 x 100,through the arm cap,unknown,unknown,Guard hold-down stud — threaded rod M8 x 100,2,piece,2,piece
+H07,2,Guard star knob,plastic or steel,"star knob M8, 20 mm",on the hold-down stud,unknown,unknown,"Guard star knob — star knob M8, 20 mm",2,piece,2,piece
+H08,2,Guard epoxied nut,steel,hex nut M8,epoxied in the arm cap's hex recess,unknown,unknown,Guard epoxied nut — hex nut M8,2,piece,2,piece
+H09,2,Stop bolt,steel 4.8,carriage bolt M8 x 60,through the stop plate slot into the T-nut,unknown,unknown,Stop bolt — carriage bolt M8 x 60,2,piece,2,piece
+H10,2,Stop T-nut,"steel, zinc-plated",drive-in T-nut M8,driven flush in the fence's front face,unknown,unknown,Stop T-nut — drive-in T-nut M8,2,piece,2,piece
+H11,2,Stop star knob,plastic or steel,"star knob M8, 20 mm",on the stop bolt,unknown,unknown,"Stop star knob — star knob M8, 20 mm",2,piece,2,piece
+H12,4,Runner screw,"steel, zinc-plated",wood screw 4 x 30,two per runner; washer for PE-UHMW,unknown,unknown,Runner screw — wood screw 4 x 30,4,piece,4,piece
+H13,1,Epoxy,two-part,structural epoxy,for the guard's epoxied nuts,unknown,unknown,Epoxy — structural epoxy,1,pack,1,pack

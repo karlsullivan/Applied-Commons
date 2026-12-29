@@ -416,7 +416,11 @@ def test_canonical_bom_and_price_summary_pass():
 
 def test_crosscut_sled_bom_shape_and_price_count_are_caught():
     d = copy()
-    failed = failing(d, "AC-BP-CS/A")
+    unit = "AC-BP-CS/A"
+    assert not {"contract.bom", "contract.pricing"} & failing(d, unit)
+    edit(d, "materials/bom.csv", lambda text: text.replace("description", "old_description", 1), unit)
+    edit_json(d, "manifest.json", lambda m: {**m, "cost": {**m["cost"], "unknown_items": ["all"]}}, unit)
+    failed = failing(d, unit)
     assert {"contract.bom", "contract.pricing"} <= failed
 
 

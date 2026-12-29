@@ -33,7 +33,30 @@
   "price_date": "",
   "region": "Estonia, retail",
   "unknown_items": [
-   "all BOM lines: materials/prices.csv lists every line as unknown"
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P07",
+   "P08",
+   "P09",
+   "P10",
+   "P11",
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09",
+   "H10",
+   "H11",
+   "H12",
+   "H13"
   ],
   "note": "prices to be read at purchase; this draft has no prices"
  },
@@ -443,11 +466,11 @@
    "sha256": "f03340c995b64e0360de5f3b34492d401ea58c159f6bf82909c227ecb5274676"
   },
   {
-   "bytes": 2404,
+   "bytes": 4089,
    "licence": "CERN-OHL-S-2.0",
    "path": "materials/bom.csv",
    "role": "source",
-   "sha256": "8c40a12f662d878b214c50173dc27d35e9a854c3887c4ba36bf72877e8840586"
+   "sha256": "4121cdee3a4f5fdf89f3504235094050977fcc903a1416137d62713f1778609e"
   },
   {
    "bytes": 1193,

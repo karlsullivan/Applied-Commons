@@ -3,7 +3,7 @@
   "id": "AC-BP-SH",
   "revision": "C",
   "title": "Sawhorse pair, screwed trestle with a replaceable beam",
-  "parameters_sha256_12": "5b0969a17047",
+  "parameters_sha256_12": "29bb5175d193",
   "graph": {
     "design": "ac-bp-sh",
     "capabilities": [
@@ -51,7 +51,7 @@
       "basis (job 2787): Point-load assumption wording (finding 11): the finding quotes assumption text ('no concentrated load on the web or between supports') and screw positions (65/305 mm) that are not in the template's design-basis.md (its 'Assumptions and limits' section has three unnumbered bullets); per the review-15 rule this is not a finding against the basis files. Its substance is nevertheless made explicit in revision C's assumptions: the point load is checked against the web's panel-screw pattern rather than excluded.",
       "basis (job 2787): ETA edition comparison (finding 7, residual): the edition check was performed (EOTA entry 21435, version 7, issued 2025-08-20), but the 2025 issue's PDF was not located, so a table-by-table comparison of all 73 pages against the cited 2022 values is outstanding and recorded in sources/sources.md.",
       "basis (job 2787): Review 15 UNCHECKED items (findings 13-19): the deterministic checks, drawings as delivered artifacts, Keila stock-plan alternative, other supplier prices, the full ETA comparison, the EN 1995-1-1 clause text, and physical buildability were not checked by that review and cannot be checked from the four basis files; they carry to the stages and reviews that own those artifacts.",
-      "model (job 3324): design/parameters.json: six source strings name 'AC-BP-SH revision B' (kerf, counterbore_cleat, counterbore_spreader, counterbore_stretcher, steel_free_depth and others), which fails the pack check revision.statements; this stage may write only design/model.json, so the fix - restate each provenance without naming the old revision, e.g. 'carried from the previous revision's parameters (fixing.counterbore_cleat); assumption to check' - belongs to the stage that owns parameters.json.",
+      "model (job 3324): design/parameters.json: six source strings name 'AC-BP-SH/B' (kerf, counterbore_cleat, counterbore_spreader, counterbore_stretcher, steel_free_depth and others), which fails the pack check revision.statements; this stage may write only design/model.json, so the fix - restate each provenance without naming the old revision, e.g. 'carried from the previous revision's parameters (fixing.counterbore_cleat); assumption to check' - belongs to the stage that owns parameters.json.",
       "model (job 3324): design/model.json 'let': pi, gusset_width, web_length, spreader_width and the leg geometry (leg_w, leg_len, foot_y) are not fixed numerically in design/parameters.json or design-basis.md; they are derived from the rev-B CAD (packs/AC-BP-SH/B design/sawhorse.scad) and carried in the model's 'let' with notes, per the task rule. The basis must add them as controlled parameters, or the drawing stage must confirm them against the rev-B drawings.",
       "model (job 3324): design/parameters.json / design-basis.md: basis-review finding 2 - the steel-free-zone check holds for one screw length only and the parameters do not say which screw goes in which joint; the model enforces the 45 mm zone geometrically (C3), but the per-joint screw assignment (cleat-to-beam: HBS 5 x 70 only) and the per-joint arithmetic lines (counterbore + screw length against beam depth - 45) belong to parameters.json and design-basis.md, which this stage may not write.",
       "model (job 3324): sources/sources.md: basis-review finding 3 - the EOTA entry is described as 'Crown-copyright reference data', which is wrong (EOTA is an association under Belgian law, based in Brussels); the correction ('(c) EOTA, cited as reference, not copied') belongs to sources/sources.md, not a file of this stage.",
@@ -219,7 +219,7 @@
     },
     {
       "path": "design/model-report.md",
-      "sha256": "374e4021d5be8d3fb6a2aeaff7cc0f1c8a81309442e3d8aca09b8c0059c4a144",
+      "sha256": "a485e8a6c005312dfc3b5318540245cd7c13d65729f87a2921234da43f750ac6",
       "bytes": 2198
     },
     {
@@ -229,8 +229,8 @@
     },
     {
       "path": "design/parameters.json",
-      "sha256": "5b0969a1704748894d002406f2b7cb8995ad0ddc7285a0630e30aaa1dc51d57d",
-      "bytes": 5683
+      "sha256": "29bb5175d1934f2b60eb1bccb974f77eef2e01357487bc774473b0267a33fad3",
+      "bytes": 5377
     },
     {
       "path": "design/parts.csv",
