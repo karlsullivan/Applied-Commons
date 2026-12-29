@@ -5511,7 +5511,7 @@ def _queue_verifications(cur, finding_ids: list[int], note: str,
                 {"id": qid, "question": text, "subject": subject or None},
                 [{"id": f["id"], "finding": f["finding"],
                   "sources_read": sources.get(f["job_id"], [])} for f in part])
-            payload["maintainer_focus"] = {"focus": "finding verification", "note": note, "pick": False}
+            payload["maintainer_focus"] = {"focus": SOURCE_CHECK, "note": note, "pick": False}
             # Keyed as the question's research, so stage 4 (_collect_literature) adds none.
             queued = _enqueue(cur, unit_key=f"{research.LITERATURE}:question:{qid}",
                               job_type=research.LITERATURE, priority=priority,
@@ -5585,6 +5585,10 @@ def graph_decision(kind: str, item_id: int, item: graph.GraphDecision):
 #: hold a long context for hours, and six at once filled the Spark's KV
 #: cache and stopped all other work (2026-12-12).
 SINGLE_FLIGHT = (modular.VERIFY,)
+#: Source checks (literature jobs queued by _queue_verifications) running at a
+#: time: five to eight at once took half the Spark (maintainer 2026-12-29).
+SOURCE_CHECK = "finding verification"
+SOURCE_CHECKS_MAX = 2
 AGING_PER_DAY = 0.01
 AGING_MAX = 0.15
 STARVE_AFTER_DAYS = 3
@@ -5639,6 +5643,10 @@ def claim_job(item: JobClaim):
                       AND NOT (job_type = ANY(%s) AND EXISTS (
                             SELECT 1 FROM jobs r WHERE r.job_type = jobs.job_type
                               AND r.status = 'running' AND r.lease_until >= NOW()))
+                      AND NOT (COALESCE(input->'maintainer_focus'->>'focus', '') = %s AND (
+                            SELECT count(*) FROM jobs r WHERE r.status = 'running'
+                              AND r.lease_until >= NOW()
+                              AND r.input->'maintainer_focus'->>'focus' = %s) >= %s)
                       AND (
                             (
                                 status = 'queued'
@@ -5709,6 +5717,9 @@ def claim_job(item: JobClaim):
                     item.job_id,
                     item.job_id,
                     list(SINGLE_FLIGHT),
+                    SOURCE_CHECK,
+                    SOURCE_CHECK,
+                    SOURCE_CHECKS_MAX,
                     item.worker,
                     sorted(_paused_job_types()),
                     TIER_RESERVED,

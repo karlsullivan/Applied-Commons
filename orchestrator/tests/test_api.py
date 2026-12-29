@@ -3717,6 +3717,23 @@ def test_a_claim_naming_a_job_gets_that_job_or_nothing(client):
     assert claim(client, APOLLO, ["literature-collection"]).json()["job"]["id"] == first
 
 
+def test_two_source_checks_run_at_a_time(client):
+    """Maintainer 2026-12-29: the third waits; other literature jobs do not."""
+    pid = project(client)
+    checks = [job(client, project_id=pid) for _ in range(4)]
+    sql("UPDATE jobs SET priority = 0.9, input = '{\"maintainer_focus\": {\"focus\": \"finding verification\"}}' "
+        "WHERE id = ANY(%s)", checks)
+    focused, plain = job(client, project_id=pid), job(client, project_id=pid)
+    sql("UPDATE jobs SET input = '{\"maintainer_focus\": {\"focus\": \"aquaponics\"}}' WHERE id = %s", focused)
+    take = lambda: (claim(client, APOLLO, ["literature-collection"]).json()["job"] or {}).get("id")
+    assert [take() for _ in range(5)] == [checks[0], checks[1], focused, plain, None]
+    # One whose lease has run out holds no place, and is taken up again itself.
+    sql("UPDATE jobs SET lease_until = NOW() - INTERVAL '1 second' WHERE id = %s", checks[0])
+    assert [take(), take()] == [checks[0], None]
+    client.post(f"/jobs/{checks[1]}/complete", json={"worker": APOLLO, "output": {}})
+    assert [take(), take()] == [checks[2], None]
+
+
 def test_a_supplemental_pack_review_checks_named_points_of_an_earlier_one(client):
     """Follow-up audit 2026-12-22: the same manifest is reviewed once, and a
     correction to it is checked by a supplement that names the earlier review
