@@ -384,7 +384,7 @@ def check_offline(pack, r):
     page = read(pack, "pack.html")
     bad = re.findall(r'(?:src|srcset)\s*=\s*"(?:https?:)?//[^"]*"|<link[^>]+href="(?:https?:)?//[^"]*"|@import|url\(\s*["\']?(?:https?:)?//', page)
     r.add("offline.no_external_loads", not bad, "external loads: %s" % bad[:3] if bad else "")
-    missing = [s for s in ("Bill of materials", "Cut list", "Assembly", "Commissioning", "ST-001", "NOT BUILD-READY") if s not in page]
+    missing = [s for s in ("Bill of materials", "Cut list", "Assembly", "Commissioning", "ST-001", "RELEASED") if s not in page]
     r.add("offline.complete", not missing, "pack.html lacks: %s" % ", ".join(missing) if missing else "")
 
 
@@ -392,7 +392,7 @@ def check_private(pack, r):
     terms = [t.strip().lower() for t in os.environ.get("AC_PRIVATE_TERMS", "").split(",") if t.strip()]
     hits = []
     for rel in all_files(pack):
-        if rel.endswith((".stl", ".dxf")):
+        if rel.endswith((".stl", ".dxf", ".pdf")):
             continue
         txt = read(pack, rel).lower()
         hits += ["%s in %s" % (t, rel) for t in terms if re.search(r"(?<!\w)%s(?!\w)" % re.escape(t), txt)]

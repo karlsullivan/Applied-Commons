@@ -64,6 +64,10 @@ DERIVED = [
 
 PACK_URL = "https://karlsullivan.github.io/Applied-Commons/pack-%s.html"
 STANDARDS = ["ac-build-pack-docs"]
+#: The maintainer's release decision; None while the revision is a draft.
+RELEASE = {"date": "2026-12-29", "by": "maintainer", "review": "pack review 11 (job 1731), approve"}
+PDF = "pack.pdf"
+PDF_BLOCKER = "no printable PDF yet: it is printed from pack.html at release"
 FIXED_SECTION = (45, 95)      # the screw positions are set out for this section
 SCREWS = {"S5x45": 45, "S5x70": 70, "S4x30": 30, "S4x40": 40, "S5x90": 90}
 WALL_SCREW = "S5x90"           # wood screw into the wall studs (anchors and cleats), no plugs
@@ -795,7 +799,7 @@ def sheet_frame(svg, geo, number, name, scale_txt, sheet_of):
     svg.text(x0 + 3, y0 + 17, "%s revision %s: %s" % (raw["id"], raw["revision"], raw["title"]), 2.6, "start")
     svg.text(x0 + 3, y0 + 27, "Units mm. Scale %s on A3. Do not scale from a screen. Sheet %s." % (scale_txt, sheet_of), 2.6, "start")
     svg.text(x0 + 3, y0 + 37, "Parameters %s. Licence CERN-OHL-S-2.0. Applied Commons." % geo["param_hash"], 2.6, "start")
-    svg.text(20, 20, "DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.", 4, "start", "warn")
+    svg.text(20, 20, "RELEASED %s after independent review. Physical tests not yet recorded." % RELEASE["date"], 4, "start", "warn")
 
 
 def project(pr, view):
@@ -1445,7 +1449,7 @@ def step_figure(geo, meta, i):
     title, only, new = steps(geo)[i]
     svg = Svg(160, 120, "Step %d: %s" % (i + 1, title))
     svg.text(5, 8, "Step %d: %s" % (i + 1, title), 4, "start", "t b")
-    svg.text(5, 115, "New parts shaded orange. %s revision %s, DRAFT." % (geo["raw"]["id"], geo["raw"]["revision"]), 3, "start")
+    svg.text(5, 115, "New parts shaded orange. %s revision %s, released %s." % (geo["raw"]["id"], geo["raw"]["revision"], RELEASE["date"]), 3, "start")
     sc, ox, oy = iso_fit(geo, 10, 14, 140, 92, only if i in (0, 5) else None)
     draw_iso(svg, geo, ox, oy, sc, only=only, new=new)
     return svg.render(dict(meta, figure="step-%d" % (i + 1)))
@@ -1735,7 +1739,7 @@ def pack_html(geo, files, summary):
     return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             "<title>%s revision %s: %s</title><style>%s</style></head><body>\n"
-            "<div class=\"banner\" role=\"alert\">DRAFT, NOT BUILD-READY: independent review and physical tests are outstanding. "
+            "<div class=\"banner\" role=\"alert\">RELEASED " + RELEASE["date"] + " after independent review; not yet physically tested: run the acceptance tests on the first build and record them. "
             "See the review and release status below.</div>\n<nav>%s</nav>\n"
             "<section id=\"summary\">%s</section>\n%s\n"
             "<p>Offline copy: this file needs no network. Editable sources are in the pack folder; file hashes are in manifest.json.</p>"
@@ -1873,7 +1877,7 @@ def okh(geo, ctx):
         "okhv: %s" % q("1.0"),
         "name: %s" % q("%s %s" % (raw["id"], raw["title"])),
         "version: %s" % q(raw["revision"]),
-        "release-status: %s" % q("draft, not build-ready"),
+        "release-status: %s" % q("released %s, not yet physically tested" % RELEASE["date"]),
         "license:",
         "  hardware: CERN-OHL-S-2.0",
         "  documentation: CC-BY-SA-4.0",
@@ -1902,15 +1906,36 @@ def vendored(pack):
     return sorted(out)
 
 
+def release_status(man):
+    """A released revision has no blockers once its PDF is in the pack: what
+    stays open (physical tests, unpriced lines, supplier checks) is listed as
+    limitations."""
+    if not RELEASE:
+        return man
+    st = man["status"]
+    pdf_missing = isinstance(man["deliverables"].get("printable_pdf"), dict)
+    st["limitations"] = [
+        ("no physical test evidence yet: run the acceptance tests on the first build and record "
+         "them (commissioning/test-record.csv, evidence/)") if b.startswith("no physical test evidence") else b
+        for b in st["blockers"]
+        if b not in ("no independent review recorded (engineering/review.md)", PDF_BLOCKER)]
+    st["blockers"] = [PDF_BLOCKER] if pdf_missing else []
+    st["release"] = "draft" if pdf_missing else "released"
+    st["build_ready"] = not pdf_missing
+    st["released"] = dict(RELEASE)
+    return man
+
+
 def make_manifest(pack, geo, res, bsum):
     raw = geo["raw"]
     files = []
     vend = vendored(pack)
-    for rel in sorted(AUTHORED + DERIVED + vend):
+    pdf = [PDF] if os.path.isfile(os.path.join(pack, PDF)) else []
+    for rel in sorted(AUTHORED + DERIVED + vend + pdf):
         with open(os.path.join(pack, rel), "rb") as f:
             data = f.read()
         entry = {"path": rel, "sha256": sha256(data), "bytes": len(data),
-                 "role": "derived" if rel in DERIVED else "vendored" if rel in vend else "source", "licence": licence_for(rel)}
+                 "role": "derived" if rel in DERIVED else "vendored" if rel in vend else "release" if rel in pdf else "source", "licence": licence_for(rel)}
         if rel in vend:
             entry["upstream"] = "%s@%s" % (GF_UPSTREAM, GF_UPSTREAM_REV)
         files.append(entry)
@@ -1958,6 +1983,7 @@ def make_manifest(pack, geo, res, bsum):
             "operation": ["operation/operating-guide.md", "operation/maintenance.md"],
             "economics": "economics/productive-economics.md",
             "offline": "pack.html",
+            "printable_pdf": PDF if pdf else {"missing": PDF_BLOCKER},
         },
         "calculations": {"strength_and_stiffness_pass": res["strength_pass"],
                          "stability_pass": all(c["pass"] for c in res["checks"] if c["id"].startswith("TIP")),
@@ -2045,7 +2071,7 @@ def build(pack):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(files[rel])
-    manifest = make_manifest(pack, geo, res, bsum)
+    manifest = release_status(make_manifest(pack, geo, res, bsum))
     with open(os.path.join(pack, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     return geo, res, bsum

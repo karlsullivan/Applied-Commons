@@ -1,6 +1,6 @@
 # Review record
 
-**Status: this draft was independently reviewed: pack-review job 1731 recommends approve.** Release as build-ready is the maintainer's decision; the physical acceptance tests are not yet recorded.
+**Status: this draft was independently reviewed: pack-review job 1731 recommends approve.** The maintainer released the revision as build-ready on 2026-12-29; the physical acceptance tests are not yet recorded.
 
 ## Required before release
 
@@ -57,3 +57,5 @@ Quoted from the job's output; "checked" stands for the reviewer's stronger word,
 **2026-12-28, the review recorded:** pack-review job 1731's record above was not written into this file when the review was made (2026-12-15); it is now, from the job's output. `manifest.json` no longer lists a missing review among its blockers, and the README says what the review recommends. No design, calculation, drawing, material, instruction or acceptance test changed. Release as build-ready is the maintainer's decision.
 
 **2026-12-28, release corrections:** the stud criterion review 1731 found inconsistent is stated once, as stud spacing (CHANGELOG.md). Text only: every check value is unchanged and `tools/check.py` passes. These corrections are not independently reviewed, and the manifest hash differs from the one reviewed above.
+
+**2026-12-29, released:** the maintainer released revision B as build-ready, knowing that the corrections of 2026-12-28 (text and checking tools) came after the review. The status lines, this record, the manifest and pack.pdf changed; no design, calculation, material or test did.

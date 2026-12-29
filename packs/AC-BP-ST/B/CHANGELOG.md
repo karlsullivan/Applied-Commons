@@ -1,7 +1,8 @@
 # Change log
 
-## Revision B (draft, 2026-12-13)
+## Revision B (released 2026-12-29; draft 2026-12-13)
 
+- Released 2026-12-29 by the maintainer after independent pack review 11 (job 1731), which recommended approve. The text corrections of 2026-12-28 came after that review. Not yet physically tested: the acceptance tests are run on the first build and recorded. A printable PDF (pack.pdf) is added.
 - Release corrections, 2026-12-28 (maintainer decision; written by Claude Code): one stud criterion, answering review 1731's minor finding. The build texts asked for at least 3 studs, the calculation and manifest for at least 2. The criterion is now stud spacing: studs at no more than stud_spacing (600 mm) centres, and so at least n_anchor_min (3) clear of the frames wherever they fall, as build.py already computes for RAIL-BEND. design-basis.md, instruction step 10, results.md and the manifest's safety constraint state it alike. No geometry, quantity or check value changed.
 
 - Structural screws where the frames, top rail, wall anchors and wall cleats carry load: Rotho Blaas HBS 5 x 45, 5 x 70, 5 x 90 and 6 x 100 (ETA-11/0030, issued 2022-01-18). calc.py uses the ETA's yield moments, outer diameter for embedment, f_ax,k 11.7 and f_head,k 10.5 N/mm2 and tensile strengths; RAIL-SCREWS now takes the least of withdrawal, head pull-through and tension, ANCHOR-STUD counts only the 45 mm thread. All checks still pass.
