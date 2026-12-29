@@ -6663,6 +6663,46 @@ def test_an_article_job_is_queued_once_and_its_result_checked(client, monkeypatc
     assert discover(client)["articles"] == []
 
 
+def test_a_reviewed_article_is_corrected_by_a_job_that_keeps_what_it_has(client, monkeypatch):
+    # maintainer 2026-12-29: Mistral checks articles once a day, AC's worker corrects them
+    articles = pilot(monkeypatch)
+    pump_graph(client)
+    jid = research_read((SOURCEBOOK, "Improving Pumping System Performance"))
+    finding_on("centrifugal-pump", "Efficiency peaks at 70 to 85 % near the best efficiency point.", jid)
+    assert client.get("/articles/no-such/material").status_code == 404
+    mat = client.get("/articles/centrifugal-pump/material").json()
+    assert mat["technology"]["code"] == "centrifugal-pump"
+    cap = mat["technology"]["capability"]["code"]
+    # The published article has a source and a figure the material does not.
+    text = article_text(cap=cap, extra="\n![Pump section](figures/pump.svg)\n")
+    ask = {"reviewer": "Mistral, daily review", "article": text, "findings": [
+        {"severity": "major", "location": "Hazards", "defect": "No word on running dry.", "correction": "Add it."}]}
+    url = "/articles/centrifugal-pump/corrections"
+    assert client.post(url, json={**ask, "findings": []}).status_code == 422
+    got = client.post(url, json=ask).json()
+    assert got["queued"] and got["job"]["job_type"] == "build-pack"
+    again = client.post(url, json=ask).json()
+    assert not again["queued"] and again["job"]["id"] == got["job"]["id"]
+    [(inp,)] = sql("SELECT input FROM jobs WHERE id = %s", got["job"]["id"])
+    assert inp["revision"] == "B" and inp["article"] == text and inp["corrects_sha256"] == articles.sha(text)
+    assert inp["review"]["findings"][0]["defect"] == "No word on running dry."
+    assert inp["material"]["figures"] == ["figures/pump.svg"]
+    assert any(s["url"] == HANDBOOK for s in inp["material"]["sources"].values())
+    assert "Finding not accepted" in inp["instructions"] and len(inp["instructions"]) <= 12000
+    good = text.replace("revision: A", "revision: B").replace("date: 2026-12-27", f"date: {inp['date']}")
+    out = articles.validate_article(inp, {"summary": "Corrected.", "article": good, "gaps": []})
+    assert out["article"] == good
+    with pytest.raises(ValueError, match="figure"):
+        articles.validate_article(inp, {"summary": "x" * 20, "article": good + "\n![x](figures/new.svg)\n", "gaps": []})
+    monkeypatch.setattr(articles, "KEEP", 1.5)
+    with pytest.raises(ValueError, match="keep the rest"):
+        articles.validate_article(inp, {"summary": "x" * 20, "article": good, "gaps": []})
+    # Two corrections, then the maintainer.
+    assert client.post(url, json={**ask, "article": good}).json()["queued"]
+    third = client.post(url, json={**ask, "article": good + "\nMore.\n"}).json()
+    assert not third["queued"] and "maintainer" in third["reason"]
+
+
 def test_an_article_goes_ahead_of_a_more_urgent_research_job(client):
     # maintainer 2026-12-28: articles ahead of ordinary research (on 2026-12-27 they ranked with it)
     from psycopg.types.json import Jsonb

@@ -4877,6 +4877,57 @@ def request_pack_review(item: packs.ReviewRequest):
     return {"queued": True, "job": job}
 
 
+def _article_technology(cur, code: str) -> dict:
+    cur.execute("SELECT t.*, c.code AS capability_code, c.name AS capability_name, "
+                "c.purpose AS capability_purpose FROM implementations t "
+                "JOIN capabilities c ON c.id = t.capability_id "
+                "WHERE t.code = %s AND t.kind = 'technology' AND t.status <> 'rejected'", (code,))
+    tech = cur.fetchone()
+    if tech is None:
+        raise HTTPException(status_code=404, detail="no such technology")
+    return tech
+
+
+@app.get("/articles/{code}/material")
+def article_material(code: str):
+    """What Applied Commons holds on a technology for its article: its sourced claims and findings."""
+    with db() as conn:
+        with conn.cursor() as cur:
+            return articles.material(cur, _article_technology(cur, code))
+
+
+@app.post("/articles/{code}/corrections")
+def request_article_correction(code: str, item: articles.QaReview):
+    """Queue the correction of a published article by the findings of its review (maintainer
+    2026-12-29: Qwen writes, Mistral checks once a day). One text is corrected once; an article
+    corrected articles.CORRECTIONS times in articles.CORRECTION_DAYS days waits for the maintainer."""
+    key = articles.correction_key(code, item.article)
+    with db() as conn:
+        with conn.cursor() as cur:
+            tech = _article_technology(cur, code)
+            cur.execute("SELECT id, status FROM jobs WHERE unit_key = %s", (key,))
+            existing = cur.fetchone()
+            if existing:
+                return {"queued": False, "job": existing, "reason": "this text has its correction"}
+            cur.execute("SELECT count(*) AS n FROM jobs WHERE unit_key LIKE %s "
+                        "AND created_at > now() - make_interval(days => %s)",
+                        (f"{articles.KEY}:{code}:qa-%", articles.CORRECTION_DAYS))
+            if cur.fetchone()["n"] >= articles.CORRECTIONS:
+                return {"queued": False, "job": None,
+                        "reason": f"corrected {articles.CORRECTIONS} times already: for the maintainer"}
+            try:
+                payload = articles.correction_input(cur, articles.material(cur, tech), item)
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+            job = _enqueue(cur, unit_key=key, job_type=research.BUILD_PACK, priority=articles.PRIORITY,
+                           payload=json.loads(json.dumps({**payload, "ranked_capability": tech["capability_code"]},
+                                                         default=str)))
+            if job is None:
+                raise HTTPException(status_code=409, detail="build-pack jobs are paused")
+        conn.commit()
+    return {"queued": True, "job": job}
+
+
 @app.post("/packs/drafts/requests", dependencies=MAINTAINER)
 def request_pack_draft(item: packs.DraftRequest):
     """Queue one stage of drafting a pack revision in the Rev 2 format: a

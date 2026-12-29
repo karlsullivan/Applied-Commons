@@ -234,6 +234,7 @@ def draft_jobs(state):
                  "hazard": inp.get("hazard") or "low"}
             if inp.get("format") == ARTICLE_FORMAT:
                 m["article"] = inp.get("technology")
+                m["corrects"] = inp.get("corrects_sha256")
             if j["status"] == "completed":
                 out_ = job.get("output") or {}
                 m["paths"] = sorted(out_.get("files") or {}) if not m.get("article") else []
@@ -379,18 +380,29 @@ def export_articles(state, dry):
     """Each returned article (maintainer 2026-12-27, the article pilot) written to
     articles/<code>.md and committed, once a technology: the API refused any that failed its check
     against the material, and articles/check_articles.py checks it here against the live graph,
-    as the site does. A technology that has an article file already is left alone: a change to a
-    published article is the maintainer's. A check that fails says why in the state and the
-    article is not tried again; one that could not run is tried by the next run."""
+    as the site does. A technology that has an article file already keeps it, except for a
+    correction the daily review asked for (maintainer 2026-12-29), and that only while the file is
+    the text that was reviewed: an article changed since is left alone. A check that fails says why
+    in the state and the article is not tried again; one that could not run is tried by the next run."""
     done = state.setdefault("_articles", {})
     bad = state.setdefault("_article_failed", {})
-    for jid, code in sorted((int(i), m["article"]) for i, m in (state.get("_jobs") or {}).items()
-                            if m.get("article") and m.get("files")):
-        if code in done or str(jid) in bad:
+    for jid, code, corrects, rev in sorted(
+            (int(i), m["article"], m.get("corrects") or "", m.get("revision") or "A")
+            for i, m in (state.get("_jobs") or {}).items() if m.get("article") and m.get("files")):
+        if str(jid) in bad or (code in done and (not corrects or done[code] >= jid)):
             continue
         rel = f"articles/{code}.md"
         path = os.path.join(WT, rel)
-        if os.path.exists(path):
+        before = None
+        if corrects:
+            if os.path.exists(path):
+                with open(path, encoding="utf-8", newline="") as f:
+                    before = f.read()
+            if before is None or hashlib.sha256(before.encode("utf-8")).hexdigest() != corrects:
+                bad[str(jid)] = f"{rel} is not the text that was reviewed"
+                print(f"article {code} (job {jid}): {rel} changed since its review; correction left out")
+                continue
+        elif os.path.exists(path):
             bad[str(jid)] = f"{rel} is there already"
             print(f"article {code} (job {jid}): {rel} is there already; left for the maintainer")
             continue
@@ -406,7 +418,11 @@ def export_articles(state, dry):
         out = run("python3", "-I", os.path.join(WT, "articles", "check_articles.py"), f"--api={API}", path,
                   check=False)
         if out.returncode != 0:
-            os.remove(path)
+            if before is None:
+                os.remove(path)
+            else:
+                with open(path, "w", encoding="utf-8", newline="") as f:
+                    f.write(before)
             errors = [line for line in out.stdout.splitlines() if line.startswith("ERROR ")]
             if errors:
                 bad[str(jid)] = one_line("; ".join(errors), 600)
@@ -414,10 +430,12 @@ def export_articles(state, dry):
             save(state)
             continue
         run("git", "-C", WT, "add", "--", rel)
-        run("git", "-C", WT, *WHO, "commit", "-q", "-m", f"Article {code} revision A (job {jid})", "-m",
-            "Written by AC's worker from the material its job was given, checked against that material "
+        run("git", "-C", WT, *WHO, "commit", "-q", "-m", f"Article {code} revision {rev} (job {jid})", "-m",
+            ("Corrected by AC's worker after the daily review, from" if corrects else
+             "Written by AC's worker from") + " the material its job was given, checked against that material "
             "by the API and against the live graph by articles/check_articles.py; exported by "
-            "draft_autoexport.py. Not yet independently reviewed.", "--", rel)
+            "draft_autoexport.py. " + ("The correction is not yet reviewed." if corrects else
+                                       "Not yet independently reviewed."), "--", rel)
         done[code] = jid
         save(state)
         print(f"article {code}: committed")

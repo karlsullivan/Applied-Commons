@@ -241,7 +241,7 @@ def check(text: str, code: str | None = None, material: dict | None = None,
             elif (known is not None and (":" not in target or target.startswith("cap:"))
                   and target not in known):
                 errors.append(f"line {n}: link to unknown {target!r}")
-        if FIGURE.search(line) and material is not None:
+        if material is not None and set(FIGURE.findall(line)) - set(material.get("figures") or []):
             errors.append(f"line {n}: figures are drawn separately, not in this job")
         plain = CITE.sub("", LINK.sub("", line))
         if RECORD_TALK.search(plain):

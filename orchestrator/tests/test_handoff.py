@@ -1,5 +1,6 @@
 """Tests of the review and hand-off in draft_autoexport.py: python3 -I test_handoff.py (beside the script)."""
 import importlib.util
+import hashlib
 import json
 import os
 import tempfile
@@ -1238,6 +1239,47 @@ class Articles(Base):
         with open(self.path, encoding="utf-8") as f:
             self.assertEqual(f.read(), "MINE\n")
         self.assertIn("there already", state["_article_failed"]["5"])
+        self.assertEqual(self.commits(), [])
+
+    def correction(self, jid, reviewed, rev="B"):
+        self.outputs[jid] = {"article": "BETTER\n"}
+        return {"draft": False, "article": "t-ws", "files": True, "revision": rev,
+                "corrects": hashlib.sha256(reviewed.encode()).hexdigest()}
+
+    def put(self, text):
+        with open(self.path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def text(self):
+        with open(self.path, encoding="utf-8") as f:
+            return f.read()
+
+    def test_a_correction_replaces_the_text_that_was_reviewed(self):
+        self.put("MINE\n")
+        state = {"_articles": {"t-ws": 4}, "_jobs": {"5": self.correction(5, "MINE\n")}}
+        dae.export_articles(state, False)
+        self.assertEqual(self.text(), "BETTER\n")
+        [commit] = self.commits()
+        self.assertIn("Article t-ws revision B (job 5)", commit)
+        self.assertEqual(state["_articles"], {"t-ws": 5})
+        self.calls.clear()
+        dae.export_articles(state, False)
+        self.assertEqual(self.calls, [])
+
+    def test_a_correction_of_an_article_changed_since_is_left_out(self):
+        self.put("EDITED\n")
+        state = {"_jobs": {"5": self.correction(5, "MINE\n")}}
+        dae.export_articles(state, False)
+        self.assertEqual(self.text(), "EDITED\n")
+        self.assertIn("not the text that was reviewed", state["_article_failed"]["5"])
+        self.assertEqual(self.commits(), [])
+
+    def test_a_correction_that_fails_its_check_leaves_the_published_text(self):
+        self.put("MINE\n")
+        self.check = (1, "ERROR t-ws.md: line 3: link to unknown 'x'\n")
+        state = {"_jobs": {"5": self.correction(5, "MINE\n")}}
+        dae.export_articles(state, False)
+        self.assertEqual(self.text(), "MINE\n")
         self.assertEqual(self.commits(), [])
 
     def test_a_dry_run_writes_nothing(self):

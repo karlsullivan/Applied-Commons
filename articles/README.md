@@ -12,6 +12,11 @@ checked against the text it illustrates. Revision letters and git history
 are the revision record; a change is reviewed with the technology in the
 existing graph review.
 
+Mistral checks each article once a text in the daily review window
+(`orchestrator/ops/packs/mistral_review.py`); its findings become a
+correction job, and the draft run publishes the next revision while the file
+is still the text that was reviewed.
+
 ## Format
 
 A YAML header between `---` lines, then the text.

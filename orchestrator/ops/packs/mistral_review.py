@@ -15,11 +15,17 @@ Run every 5 minutes (ac-mistral-review.timer, as orchestrator):
 - While Mistral does not answer, a review queued for more than 30 hours is handed to AC's worker the
   same way, so a missed window holds a pack back by a day at most.
 
+- Once no pack review is waiting, Mistral checks published articles (maintainer 2026-12-29: Qwen writes
+  and reviews its own work, Mistral checks once a day): each text once, against the material AC holds,
+  safety-critical technologies first, ARTICLES_A_DAY at most. Findings that ask for a change go to AC,
+  which queues their correction for its worker. What was found is kept in STATE_DIR/articles.json.
+
     python3 -I mistral_review.py [--dry-run]
 """
 import argparse
 import datetime
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -46,6 +52,15 @@ LAST_START = 6 * 3600 - REQUEST_SECONDS
 REVIEWER = ("Mistral 5 Nano (mistral5-nano, reasoning effort low; one request with the pack's files, no web "
             "access): a different model from the drafting run, in the daily review window")
 BRIEF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mistral_reviewer.md")
+#: The published articles and their review.
+ARTICLES = os.environ.get("AC_ARTICLES_DIR", os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "articles")))
+ARTICLES_A_DAY = 30
+ARTICLE_TOKENS = 32_000
+ARTICLE_TRIES = 2  # windows in which one text may fail to get an answer
+ARTICLE_BRIEF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "mistral_article_reviewer.md")
+ARTICLE_REVIEWER = "Mistral 5 Nano (mistral5-nano, reasoning effort low), in the daily review window"
+ARTICLE_LOCK = threading.Lock()
 LEFT_OUT = ("engineering/review.md",)  # nobody's review is shown to the reviewer
 SCHEMA = {
     "type": "object",
@@ -220,26 +235,9 @@ def review_one(job_id, brief, log):
                 log(f"{job_id}: heartbeat failed: {exc}")
 
     threading.Thread(target=beat, daemon=True).start()
-    t0 = time.time()
     try:
-        body = {"model": MODEL, "max_tokens": MAX_TOKENS, "reasoning_effort": EFFORT,
-                "temperature": 1.0, "top_p": 1.0, "min_p": 0.005,
-                "messages": [{"role": "system", "content": brief},
-                             {"role": "user", "content": request_text(job["input"] or {})}],
-                "response_format": {"type": "json_schema",
-                                    "json_schema": {"name": "review", "schema": SCHEMA, "strict": True}}}
-        try:
-            resp, err = call("POST", MISTRAL + "/v1/chat/completions", body, timeout=REQUEST_SECONDS), None
-        except urllib.error.HTTPError as e:
-            resp, err = {}, f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}"
-        except (OSError, ValueError) as e:
-            resp, err = {}, clip(e, 300)
-        choice = ((resp or {}).get("choices") or [{}])[0]
-        usage = (resp or {}).get("usage") or {}
-        obj = parse((choice.get("message") or {}).get("content") or "")
-        took = f"{time.time() - t0:.0f} s, {usage.get('prompt_tokens')}+{usage.get('completion_tokens')} tokens"
-        if err or not valid(obj):
-            reason = err or f"no usable answer (finish {choice.get('finish_reason')})"
+        obj, reason, took = ask(brief, request_text(job["input"] or {}), MAX_TOKENS)
+        if obj is None:
             fail(job_id, f"mistral-review: {reason}, {took}; handed to AC's worker")
             log(f"{job_id}: {reason} ({took}); handed to AC's worker")
             return "handed_back"
@@ -254,6 +252,112 @@ def review_one(job_id, brief, log):
         return "completed"
     finally:
         stop.set()
+
+
+def ask(system, user, tokens):
+    """One request to Mistral: (answer or None, why not, what it took)."""
+    t0 = time.time()
+    body = {"model": MODEL, "max_tokens": tokens, "reasoning_effort": EFFORT,
+            "temperature": 1.0, "top_p": 1.0, "min_p": 0.005,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "response_format": {"type": "json_schema",
+                                "json_schema": {"name": "review", "schema": SCHEMA, "strict": True}}}
+    try:
+        resp, err = call("POST", MISTRAL + "/v1/chat/completions", body, timeout=REQUEST_SECONDS), None
+    except urllib.error.HTTPError as e:
+        resp, err = {}, f"HTTP {e.code}: {e.read().decode(errors='replace')[:300]}"
+    except (OSError, ValueError) as e:
+        resp, err = {}, clip(e, 300)
+    choice = ((resp or {}).get("choices") or [{}])[0]
+    usage = (resp or {}).get("usage") or {}
+    obj = parse((choice.get("message") or {}).get("content") or "")
+    took = f"{time.time() - t0:.0f} s, {usage.get('prompt_tokens')}+{usage.get('completion_tokens')} tokens"
+    if err or not valid(obj):
+        return None, err or f"no usable answer (finish {choice.get('finish_reason')})", took
+    return obj, None, took
+
+
+# ---- published articles ------------------------------------------------------------------
+
+
+def article_record(change=None):
+    """What the reviews of articles found, by technology code; ``change`` edits it."""
+    path = os.path.join(STATE_DIR, "articles.json")
+    with ARTICLE_LOCK:
+        try:
+            with open(path, encoding="utf-8") as f:
+                rec = json.load(f)
+        except FileNotFoundError:
+            rec = {}
+        if change:
+            change(rec)
+            with open(path + ".new", "w", encoding="utf-8") as f:
+                json.dump(rec, f, indent=1, ensure_ascii=False)
+            os.replace(path + ".new", path)
+        return rec
+
+
+def read_article(code):
+    with open(os.path.join(ARTICLES, code + ".md"), encoding="utf-8", newline="") as f:
+        text = f.read()
+    return text, hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def articles_waiting():
+    """The codes of the articles whose present text has no review, safety-critical ones first."""
+    if not os.path.isdir(ARTICLES):
+        return []
+    rec, out = article_record(), []
+    for name in sorted(os.listdir(ARTICLES)):
+        if not name.endswith(".md") or name == "README.md":
+            continue
+        code = name[:-3]
+        r = rec.get(code) or {}
+        if r.get("sha256") == read_article(code)[1] and (r.get("verdict") or r.get("tries", 0) >= ARTICLE_TRIES):
+            continue
+        out.append(code)
+    if out:
+        critical = {i["code"] for i in (api("GET", "/graph/export?candidates=true") or {}).get("implementations") or []
+                    if i.get("safety_critical")}
+        out.sort(key=lambda c: (c not in critical, c))
+    return out
+
+
+def article_request(code, text, material):
+    return "\n".join([
+        f"Review request: the published article on {code}.", "",
+        f"Answer with one JSON object: {SHAPE}", "", "===== article =====", text.rstrip(), "",
+        "===== material (JSON) =====", json.dumps(material, ensure_ascii=False)])
+
+
+def review_article(code, brief, log):
+    text, sha = read_article(code)
+    obj, err, took = ask(brief, article_request(code, text, api("GET", f"/articles/{code}/material")), ARTICLE_TOKENS)
+    at = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    if obj is None:
+        def failed(rec):
+            r = rec.get(code) or {}
+            tries = r.get("tries", 0) + 1 if r.get("sha256") == sha else 1
+            rec[code] = {"sha256": sha, "tries": tries, "error": clip(err, 300), "at": at}
+        article_record(failed)
+        log(f"article {code}: {err} ({took})")
+        return "article_unanswered"
+    findings = [{"severity": f["severity"], "location": clip(f["location"], 400), "defect": clip(f["defect"], 1500),
+                 "correction": clip(f["correction"], 1500), "evidence": clip(f["evidence"], 1500)}
+                for f in obj["findings"][:40] if len(f["defect"].strip()) >= 5]
+    result = {"sha256": sha, "verdict": obj["verdict"], "findings": findings, "at": at, "reviewer": ARTICLE_REVIEWER}
+    change = findings and obj["verdict"] != "escalate" and (
+        obj["verdict"] != "pass" or any(f["severity"] != "minor" for f in findings))
+    if change:
+        got = api("POST", f"/articles/{code}/corrections",
+                  {"reviewer": ARTICLE_REVIEWER, "article": text, "findings": findings})
+        result["correction"] = (got.get("job") or {}).get("id")
+        if got.get("reason"):
+            result["note"] = got["reason"]
+    article_record(lambda rec: rec.update({code: result}))
+    log(f"article {code}: {obj['verdict']}, {len(findings)} findings ({took})"
+        + (f"; correction {result.get('correction') or result.get('note')}" if change else ""))
+    return "article_reviewed"
 
 
 def load_state():
@@ -283,7 +387,7 @@ def run(dry=False, log=print, brief=None, sleep=time.sleep, clock=time.time):
     jobs = waiting()
     serving = mistral_serves()
     since = seen_serving(state, clock()) if serving else None
-    if not jobs:
+    if not jobs and not serving:
         return {"waiting": 0}
     if not serving:
         late = [j for j in jobs if hours_queued(j, clock()) > HAND_BACK_HOURS]
@@ -294,14 +398,28 @@ def run(dry=False, log=print, brief=None, sleep=time.sleep, clock=time.time):
                 fail(j["id"], f"mistral-review: no Mistral review window in {HAND_BACK_HOURS} hours; "
                               "handed to AC's worker")
         return {"waiting": len(jobs), "handed_back": len(late)}
+    # The articles left of today's: a new window starts the count again.
+    if (state.get("articles") or {}).get("since") != since:
+        state["articles"] = {"since": since, "n": 0}
+    try:
+        texts = articles_waiting()[:max(0, ARTICLES_A_DAY - state["articles"]["n"])]
+    except (OSError, ValueError) as exc:  # articles never hold up the pack reviews
+        texts = []
+        log(f"articles not listed: {exc}")
     if dry:
         for j in jobs:
             log(f"{j['id']}: would be reviewed by Mistral")
-        return {"waiting": len(jobs)}
+        for code in texts:
+            log(f"article {code}: would be reviewed by Mistral")
+        return {"waiting": len(jobs), "articles": len(texts)}
+    if not jobs and not texts:
+        return {"waiting": 0}
     if brief is None:
         with open(BRIEF) as f:
             brief = f.read()
-    started, futures = set(), []
+    with open(ARTICLE_BRIEF) as f:
+        article_brief = f.read()
+    started, futures, begun = set(), [], 0
     with ThreadPoolExecutor(max_workers=PARALLEL) as pool:
         while True:
             running = [f for f in futures if not f.done()]
@@ -315,6 +433,13 @@ def run(dry=False, log=print, brief=None, sleep=time.sleep, clock=time.time):
                         fut = pool.submit(review_one, j["id"], brief, log)
                         futures.append(fut)
                         running.append(fut)
+                while texts and len(running) < PARALLEL:
+                    fut = pool.submit(review_article, texts.pop(0), article_brief, log)
+                    futures.append(fut)
+                    running.append(fut)
+                    begun += 1
+                    state["articles"]["n"] += 1
+                    save_state(state)
             if not running:
                 break
             sleep(POLL_SECONDS)
@@ -326,7 +451,8 @@ def run(dry=False, log=print, brief=None, sleep=time.sleep, clock=time.time):
         if f.exception() is not None:
             log(f"a review stopped: {f.exception()!r}")
     return {"waiting": len(jobs), "started": len(started),
-            **{k: outcomes.count(k) for k in ("completed", "handed_back", "skipped")}}
+            **{k: outcomes.count(k) for k in ("completed", "handed_back", "skipped")},
+            **({"articles": begun, "reviewed": outcomes.count("article_reviewed")} if begun else {})}
 
 
 def main():
@@ -340,7 +466,7 @@ def main():
         except BlockingIOError:
             return  # a run is still reviewing
         report = run(dry=a.dry_run, log=lambda m: print(m, flush=True))
-        if report.get("waiting"):
+        if report.get("waiting") or report.get("articles"):
             print(json.dumps(report), flush=True)
 
 

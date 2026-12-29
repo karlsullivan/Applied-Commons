@@ -32,6 +32,7 @@ class FakeAC:
     def __init__(self, jobs):
         self.jobs = {j["id"]: j for j in jobs}
         self.calls = []
+        self.correction = {"queued": True, "job": {"id": 900, "status": "queued"}}
 
     def __call__(self, method, path, body=None):
         self.calls.append((method, path, body))
@@ -43,6 +44,12 @@ class FakeAC:
                 return {"job": None}
             j.update(status="running", worker=body["worker"])
             return {"job": j}
+        if path.startswith("/graph/export"):
+            return {"implementations": [{"code": "t-saw", "safety_critical": True}, {"code": "t-ws"}]}
+        if path.startswith("/articles/"):
+            if path.endswith("/material"):
+                return {"claims": [{"text": "It cuts.", "source": "s1"}]}
+            return dict(self.correction)
         jid = int(path.split("/")[2])
         if path.endswith("/fail"):
             self.jobs[jid].update(status="queued", worker="unassigned", error=body["error"])
@@ -62,6 +69,7 @@ def job(jid, hours=1.0, worker=mr.WORKER):
 def world(tmp_path, monkeypatch):
     monkeypatch.setattr(mr, "STATE_DIR", str(tmp_path))
     monkeypatch.setattr(mr, "HEARTBEAT_SECONDS", 3600)
+    monkeypatch.setattr(mr, "ARTICLES", str(tmp_path / "articles"))
     answers = []
 
     def setup(jobs, serving=True, answer=ANSWER):
@@ -149,3 +157,78 @@ def test_a_malformed_finding_is_not_a_valid_answer():
                                               "correction": "", "evidence": ""}]}
     assert not mr.valid(bad) and not mr.valid({"verdict": "maybe", "findings": []})
     assert mr.valid(ANSWER)
+
+
+# ---- published articles (maintainer 2026-12-29) ---------------------------------------------
+
+
+@pytest.fixture
+def shelf(tmp_path):
+    d = tmp_path / "articles"
+    d.mkdir()
+    (d / "README.md").write_text("not an article")
+    for code in ("t-saw", "t-ws", "t-ax"):
+        (d / f"{code}.md").write_text(f"# {code}\ntext\n", encoding="utf-8")
+    return d
+
+
+def corrections(ac):
+    return [(p, b) for m, p, b in ac.calls if m == "POST" and p.endswith("/corrections")]
+
+
+def test_articles_are_reviewed_once_a_text_and_their_findings_sent_for_correction(world, shelf):
+    ac = world([])
+    assert mr.articles_waiting() == ["t-saw", "t-ax", "t-ws"]  # safety-critical first
+    report, _ = run()
+    assert report["articles"] == 3 and report["reviewed"] == 3
+    sent = dict(corrections(ac))
+    assert set(sent) == {f"/articles/{c}/corrections" for c in ("t-saw", "t-ws", "t-ax")}
+    body = sent["/articles/t-saw/corrections"]
+    assert body["article"] == "# t-saw\ntext\n" and [x["severity"] for x in body["findings"]] == ["critical", "minor"]
+    assert "calculation" not in body["findings"][0]
+    request = world.answers[0]["messages"][1]["content"]
+    assert "===== article =====" in request and "It cuts." in request
+    rec = mr.article_record()["t-saw"]
+    assert rec["verdict"] == "revise" and rec["correction"] == 900
+    ac.calls.clear()
+    assert run()[0] == {"waiting": 0} and corrections(ac) == []  # each text once
+    (shelf / "t-ws.md").write_text("# t-ws\ncorrected\n", encoding="utf-8")
+    assert mr.articles_waiting() == ["t-ws"]
+
+
+def test_a_passed_article_is_recorded_and_left_alone(world, shelf):
+    minor = dict(ANSWER["findings"][1])
+    ac = world([], answer={"verdict": "pass", "findings": [minor]})
+    run()
+    assert corrections(ac) == [] and mr.article_record()["t-ws"]["verdict"] == "pass"
+
+
+def test_pack_reviews_go_before_articles_and_a_day_has_its_limit(world, shelf, monkeypatch):
+    monkeypatch.setattr(mr, "ARTICLES_A_DAY", 2)
+    monkeypatch.setattr(mr, "PARALLEL", 1)
+    ac = world([job(1)])
+    report, _ = run()
+    assert report["completed"] == 1 and report["articles"] == 2
+    assert world.answers[0]["messages"][1]["content"].startswith("Review request: pack")
+    assert run()[0] == {"waiting": 0}  # the day's articles are done
+    assert len(corrections(ac)) == 2
+
+
+def test_an_unanswered_article_is_tried_in_one_more_window_and_never_fails_the_rest(world, shelf):
+    world([job(1)], answer="nothing")
+    report, _ = run()
+    assert report["handed_back"] == 1 and report["articles"] == 3 and report["reviewed"] == 0
+    assert mr.article_record()["t-ws"]["tries"] == 1 and "t-ws" in mr.articles_waiting()
+    st = mr.load_state()
+    st["articles"]["n"] = 0
+    mr.save_state(st)
+    run()
+    assert mr.articles_waiting() == []
+
+
+def test_articles_wait_for_the_window_and_a_dry_run_sends_nothing(world, shelf):
+    ac = world([], serving=False)
+    assert run()[0] == {"waiting": 0} and world.answers == []
+    ac = world([])
+    assert run(dry=True)[0] == {"waiting": 0, "articles": 3}
+    assert world.answers == [] and not [c for c in ac.calls if c[0] == "POST"]

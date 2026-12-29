@@ -9,14 +9,19 @@ no web research, checks it with ``articlecheck`` and returns the file. The resul
 the check finds an error; its warnings are kept with it. The draft run exports a returned article
 into the AC repository and the site publishes it as not yet independently reviewed. A pilot
 technology with too little material gets one research question first.
+
+Mistral checks published articles in the daily review window (ops/packs/mistral_review.py; maintainer
+2026-12-29). Its findings come back as a correction: the same job format, with the published text and
+the findings, for the next revision letter.
 """
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -31,6 +36,8 @@ MIN_SOURCED = 8  # sourced statements on a technology before its article is draf
 MIN_SOURCES = 5  # from at least this many sources
 MAX_FINDINGS, MAX_CLAIMS, SOURCES_PER_JOB, MAX_SOURCES = 40, 30, 12, 60
 MAX_CHARS = 60_000
+CORRECTIONS, CORRECTION_DAYS = 2, 30  # corrections of one article in this many days, then the maintainer
+KEEP = 0.6  # a correction keeps at least this share of the article's words
 
 #: The pilot (annex decision 11): the 12 marked technologies and the generator set, workholding,
 #: timber preparation, extraction and the generator comparison first, then the woodshop, timber,
@@ -218,6 +225,87 @@ def job_input(m: dict, today: datetime.date | None = None) -> dict[str, Any]:
     }
 
 
+class QaFinding(BaseModel):
+    severity: Literal["critical", "major", "minor"]
+    location: str = Field(max_length=400)
+    defect: str = Field(min_length=5, max_length=1500)
+    correction: str = Field(default="", max_length=1500)
+    evidence: str = Field(default="", max_length=1500)
+
+
+class QaReview(BaseModel):
+    """One review of a published article that asks for corrections."""
+    reviewer: str = Field(min_length=3, max_length=300)
+    article: str = Field(min_length=200, max_length=MAX_CHARS)
+    findings: list[QaFinding] = Field(min_length=1, max_length=40)
+
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def correction_key(code: str, text: str) -> str:
+    return f"{KEY}:{code}:qa-{sha(text)[:12]}"
+
+
+def next_revision(text: str) -> str:
+    rev = str(articlecheck.split(text)[0].get("revision", ""))
+    if not re.fullmatch(r"[A-Y]", rev):
+        raise ValueError(f"revision {rev!r} has no next letter")
+    return chr(ord(rev) + 1)
+
+
+def with_article(cur, m: dict, text: str) -> dict:
+    """The material, with what the published article already uses and the material leaves out: its
+    sources, links and figures. A correction may keep them."""
+    head, body = articlecheck.split(text)
+    sources = dict(m["sources"])
+    urls = {_url(s.get("url")) for s in sources.values()}
+    records = {s.get("record") for s in sources.values()}
+    for rid, r in (head.get("references") or {}).items():
+        if not isinstance(r, dict):
+            continue
+        add = None
+        if r.get("source"):
+            if r["source"] not in records:
+                cur.execute("SELECT title, uri FROM graph_sources WHERE key = %s", (r["source"],))
+                s = cur.fetchone() or {}
+                add = {"title": s.get("title") or r["source"], "url": s.get("uri") or "", "record": r["source"]}
+        elif r.get("title") and r.get("url") and _url(r["url"]) not in urls:
+            add = {"title": _clip(r["title"], 200), "url": str(r["url"])}
+        if add:
+            sources[f"a{len(sources) + 1}"] = {**add, "note": f"cited by the published article as {rid}; "
+                                                              "what it says is not in this material"}
+    links = dict(m["links"])
+    for line in body.splitlines():
+        for target in articlecheck.LINK.findall(line):
+            links.setdefault(target.strip(), target.strip())
+    figures = sorted({f for line in body.splitlines() for f in articlecheck.FIGURE.findall(line)})
+    return {**m, "sources": sources, "links": links, "figures": figures}
+
+
+def correction_input(cur, m: dict, item: QaReview, today: datetime.date | None = None) -> dict[str, Any]:
+    """The job that corrects a published article by its review's findings."""
+    rev = next_revision(item.article)
+    base = job_input(with_article(cur, m, item.article), today)
+    t = m["technology"]
+    return {
+        **base, "revision": rev, "article": item.article, "corrects_sha256": sha(item.article),
+        "review": {"reviewer": item.reviewer, "findings": [f.model_dump() for f in item.findings]},
+        "maintainer_focus": {"focus": f"article correction: {t['code']}", "note": "", "pick": False},
+        "instructions": (
+            f"Correct the published Applied Commons article on {t['name']} ({t['code']}) and return it whole "
+            f"as revision {rev}, dated {base['date']}. 'article' is the published text; 'review' holds the "
+            "findings of a reviewer that is a different model from the writer. Check each finding against "
+            "'material' first. Where it is right, correct the text; where a statement has no support in the "
+            "material, cite what does support it, or leave the statement out. Where the finding is wrong, "
+            "leave the text as it is and say why in 'gaps', starting with 'Finding not accepted:'. Change "
+            "nothing the findings do not touch: keep the other text, sources, links and figures. The article "
+            "was written to these instructions, which still hold (figures it already has stay where they are): "
+            + base["instructions"]),
+    }
+
+
 class ArticleResult(BaseModel):
     summary: str = Field(min_length=10, max_length=4000)
     article: str = Field(min_length=200, max_length=MAX_CHARS)
@@ -240,6 +328,11 @@ def validate_article(payload: dict, output: dict) -> dict[str, Any]:
     head = articlecheck.split(text)[0] if not found["errors"] else {}
     if not found["errors"] and str(head.get("revision")) != str(payload.get("revision", "A")):
         found["errors"].append(f"revision must be {payload.get('revision', 'A')}")
+    if not found["errors"] and payload.get("corrects_sha256"):
+        before, after = (len(articlecheck.split(x)[1].split()) for x in (payload.get("article") or text, text))
+        if after < KEEP * before:
+            found["errors"].append(f"the correction has {after} words of the article's {before}: correct what the "
+                                   "findings name and keep the rest")
     if found["errors"]:
         raise ValueError("the article does not pass check_article.py: " + "; ".join(found["errors"][:8]))
     return {**output, "summary": result.summary, "article": text, "gaps": result.gaps,
