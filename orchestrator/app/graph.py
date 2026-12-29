@@ -2198,6 +2198,9 @@ def export(cur, include_candidates: bool = False) -> dict[str, Any]:
 
 REVIEW = "graph-review"
 REVIEW_PRIORITY = 0.85
+#: Corrections of safety-critical capabilities and the reviews of them: other
+#: records wait on a capability's approval.
+CAPABILITY_PRIORITY = 0.88
 VERDICTS = ("confirmed", "unsupported", "contradicted", "unclear")
 RECOMMENDATIONS = ("approve", "revise", "reject")
 
@@ -2244,18 +2247,27 @@ class Correction(_Clipped):
     given whole; the sources it relies on are its confirmed findings. withdraw
     names the record's published statements (claims[].id) that are wrong,
     repeated or about the record rather than the technology (approval review
-    of 2026-12-26: internal commentary in public content)."""
+    of 2026-12-26: internal commentary in public content). A capability is
+    corrected the same way (maintainer 2026-12-29); drop_requires names the
+    capabilities it wrongly requires, by code. Requirements are only added
+    by the maintainer."""
     description: str | None = Field(default=None, max_length=2000)
     failure_modes: list[str] | None = None
     comparison: dict[str, str] | None = None
     external_dependencies: list[str] | None = None
     withdraw: list[int] = Field(default_factory=list, max_length=40)
+    drop_requires: list[str] = Field(default_factory=list)
     note: str = Field(default="", max_length=1000)
 
     @field_validator("failure_modes", "external_dependencies", mode="before")
     @classmethod
     def _lists(cls, value):
         return None if value is None else _texts(value)
+
+    @field_validator("drop_requires", mode="before")
+    @classmethod
+    def _codes(cls, value):
+        return [] if value is None else _texts(value, 20, 200)
 
     @field_validator("withdraw", mode="before")
     @classmethod
@@ -2277,7 +2289,7 @@ class Correction(_Clipped):
         return text if len(text) >= 20 else None
 
     def changes(self) -> dict[str, Any]:
-        return {k: v for k, v in self.model_dump(exclude={"note", "withdraw"}).items()
+        return {k: v for k, v in self.model_dump(exclude={"note", "withdraw", "drop_requires"}).items()
                 if v is not None}
 
 
@@ -2318,6 +2330,28 @@ def latest_review(cur, subject_type: str, subject_id: int,
     return cur.fetchone()
 
 
+def _careful_capabilities(cur) -> list[dict]:
+    """The candidate capabilities that are safety-critical or medical."""
+    cur.execute(
+        "SELECT cap.* FROM capabilities cap WHERE cap.status = 'candidate' AND "
+        "(cap.safety_critical OR EXISTS (SELECT 1 FROM capability_links l JOIN need_categories c "
+        " ON c.id = l.category_id WHERE l.capability_id = cap.id AND l.status = 'active' "
+        " AND c.name = ANY(%s))) ORDER BY cap.id", (list(MEDICAL),))
+    return cur.fetchall()
+
+
+def capabilities_to_correct(cur) -> list[tuple[dict, dict]]:
+    """Those whose current revision's latest review recommends revise, each
+    with that review."""
+    out = []
+    for row in _careful_capabilities(cur):
+        latest = latest_review(cur, "capability", row["id"])
+        if (latest is not None and latest["revision"] == row["revision"]
+                and latest["recommendation"] == "revise"):
+            out.append((row, latest))
+    return out
+
+
 def review_due(cur) -> list[tuple[str, dict]]:
     """Candidates that need an independent review: safety-critical ones, and
     medical ones (records in or serving the health and early-life
@@ -2328,12 +2362,7 @@ def review_due(cur) -> list[tuple[str, dict]]:
         "SELECT n.* FROM needs n JOIN need_categories c ON c.id = n.category_id "
         "WHERE n.status = 'candidate' AND c.name = ANY(%s) ORDER BY n.id", (medical,))
     due = [("need", r) for r in cur.fetchall()]
-    cur.execute(
-        "SELECT cap.* FROM capabilities cap WHERE cap.status = 'candidate' AND "
-        "(cap.safety_critical OR EXISTS (SELECT 1 FROM capability_links l JOIN need_categories c "
-        " ON c.id = l.category_id WHERE l.capability_id = cap.id AND l.status = 'active' "
-        " AND c.name = ANY(%s))) ORDER BY cap.id", (medical,))
-    due += [("capability", r) for r in cur.fetchall()]
+    due += [("capability", r) for r in _careful_capabilities(cur)]
     cur.execute(
         "SELECT i.* FROM implementations i WHERE i.status = 'candidate' AND "
         "(i.safety_critical OR EXISTS (SELECT 1 FROM capability_links l JOIN need_categories c "
@@ -2356,9 +2385,12 @@ def _review_record(cur, kind: str, row: dict) -> dict[str, Any]:
         detail = capability_detail(cur, row["id"])
         return {**detail["capability"],
                 "serves": [{k: l[k] for k in ("category", "need", "relevance", "note", "state",
-                                              "source", "locator")} for l in detail["serves"]],
+                                              "source", "locator")} for l in detail["serves"]
+                           if l["status"] == "active"],
+                # Nor is a dropped edge (review 783 asked for the removal of one
+                # rejected the day before).
                 "requires": [{k: d[k] for k in ("requires", "kind", "note", "state")}
-                             for d in detail["requires"]],
+                             for d in detail["requires"] if d["status"] == "active"],
                 # A rejected record is no longer the capability's: listing it
                 # sent reviews back for records already gone (review 579, 2026-12-26).
                 "implementations": [{k: i[k] for k in ("code", "name", "pathway", "bootstrap")}

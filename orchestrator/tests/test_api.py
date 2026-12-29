@@ -6165,6 +6165,83 @@ def test_corrections_stop_at_the_limit_and_skip_a_changed_record(client, monkeyp
     assert rank_reviews_of(client, "pumping") == []
 
 
+def test_a_safety_critical_capability_is_corrected_and_reviewed_again(client, monkeypatch):
+    """Maintainer 2026-12-29: a safety-critical capability whose review
+    recommends revise gets a correcting review; the corrected revision is
+    reviewed by another run, and approval stays the maintainer's."""
+    import main
+
+    seed_gap()
+    monkeypatch.setenv("PAUSED_JOB_TYPES", "graph-review")  # as in production: focused ones run
+    cid, other = graph_id("capabilities", "pumping"), graph_id("capabilities", "precision-turning")
+    sql("UPDATE capabilities SET status = 'candidate', safety_critical = TRUE, "
+        "failure_modes = '[\"Seals wear.\"]' WHERE id = %s", cid)
+    sql("DELETE FROM capability_dependencies WHERE capability_id = %s", cid)
+    sql("INSERT INTO capability_dependencies (capability_id, requires_id) VALUES (%s, %s)", cid, other)
+    [(claim,)] = sql("INSERT INTO graph_assessments (subject_type, subject_id, attribute, value, state, "
+                     "assessor, revision) VALUES ('capability', %s, 'hazard', '\"Old route\"', "
+                     "'INFERRED', 't', 1) RETURNING id", cid)
+
+    def reviewed(recommendation):
+        [(revision,)] = sql("SELECT revision FROM capabilities WHERE id = %s", cid)
+        [(job,)] = sql("INSERT INTO jobs (job_type, status, unit_key, input) VALUES ('graph-review', "
+                       "'completed', 'test-review:' || gen_random_uuid(), '{}'::jsonb) RETURNING id")
+        [(review,)] = sql(
+            "INSERT INTO graph_reviews (subject_type, subject_id, revision, job_id, reviewer, "
+            "recommendation, summary, findings, missing_hazards) VALUES ('capability', %s, %s, %s, "
+            "'t', %s, 's', %s::jsonb, '[\"Backfeed.\"]') RETURNING id", cid, revision, job,
+            recommendation, json.dumps([{"attribute": "requires", "claim": "needs turning",
+                                         "verdict": "contradicted"}]))
+        return review, revision
+
+    def queued():
+        ids = [j["id"] for j in discover(client)["graph_reviews"]]
+        return sql("SELECT id, unit_key, input, priority FROM jobs WHERE id = ANY(%s) AND "
+                   "input->>'subject_type' = 'capability' AND input->>'subject_id' = %s", ids, str(cid))
+
+    reviewed("approve")
+    assert queued() == []  # an approve waits for the maintainer
+    review, revision = reviewed("revise")
+    [(job, key, payload, priority)] = queued()
+    assert key == f"graph-review:capability:{cid}:{revision}:correct-{review}"
+    assert payload["correct"] is True and payload["previous_review"]["missing_hazards"] == ["Backfeed."]
+    assert "drop_requires" in payload["instructions"] and '"drop_requires"' in payload["output_format"]
+    assert "comparison" not in payload["output_format"] and "technology" not in payload["instructions"].split("Independently")[0]
+    assert float(priority) == 0.88
+    assert queued() == []  # one for each review
+    sql("DELETE FROM jobs WHERE status = 'queued' AND id <> %s", job)
+    out = review_out("approve")
+    out["review"]["correction"] = {
+        "failure_modes": ["Seals wear.", "Backfeed into the grid."], "comparison": {"capital": "x"},
+        "withdraw": [claim], "drop_requires": ["precision-turning", "not-required"], "note": "Edge removed."}
+    claimed, r = run_job(client, "graph-review", out)
+    assert claimed["id"] == job and r.status_code == 200, r.text
+    [(status, critical, modes, now, update)] = sql(
+        "SELECT status, safety_critical, failure_modes, revision, update_id FROM capabilities WHERE id = %s", cid)
+    assert (status, critical) == ("candidate", True) and now > revision
+    assert modes == ["Seals wear.", "Backfeed into the grid."]
+    assert sql("SELECT status FROM capability_dependencies WHERE capability_id = %s", cid) == [("rejected",)]
+    assert sql("SELECT 1 FROM graph_assessments WHERE id = %s", claim) == []
+    [(kept,)] = sql("SELECT payload FROM graph_updates WHERE id = %s", update)
+    assert kept["before"]["failure_modes"] == ["Seals wear."] and kept["fields"] == ["failure_modes"]
+    assert [d["requires"] for d in kept["dropped_requires"]] == ["precision-turning"]
+    [(_, key, again, priority)] = queued()  # another run checks it; nothing is approved
+    assert again["record"]["requires"] == []  # a dropped requirement is not shown
+    sql("UPDATE capability_dependencies SET status = 'active' WHERE capability_id = %s", cid)
+    sql("DELETE FROM jobs WHERE status = 'queued' AND unit_key <> %s", key)
+    claimed, r = run_job(client, "graph-review", review_out("approve"))  # as it is when claimed
+    assert [d["requires"] for d in claimed["input"]["record"]["requires"]] == ["precision-turning"]
+    assert key == f"graph-review:capability:{cid}:{now}" and "correct" not in again
+    assert again["previous_review"]["id"] > review and float(priority) == 0.88
+    # After three corrections it waits for the maintainer.
+    sql("DELETE FROM jobs WHERE status = 'queued'")
+    reviewed("revise")
+    for n in range(main.CORRECTION_LIMIT - 1):
+        sql("INSERT INTO jobs (job_type, status, unit_key, input) VALUES ('graph-review', "
+            "'completed', %s, '{}'::jsonb)", f"graph-review:capability:{cid}:{n}:correct")
+    assert queued() == []
+
+
 def test_a_capability_review_does_not_list_its_rejected_records(client):
     import graph
     from psycopg.rows import dict_row

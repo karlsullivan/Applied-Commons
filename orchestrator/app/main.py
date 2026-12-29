@@ -1764,7 +1764,13 @@ def technology_review_input(cur, row: dict, previous: dict | None = None,
     asked for; or a correcting review, which also returns the corrected
     fields (instruction of 2026-12-26: targeted correction, no repeated
     full-record research where one correction is needed)."""
-    payload = graph.review_input(cur, "implementation", row)
+    return _review_again_input(cur, "implementation", row, previous, correct, focus)
+
+
+def _review_again_input(cur, kind: str, row: dict, previous: dict | None,
+                        correct: bool, focus: str = "") -> dict:
+    payload = graph.review_input(cur, kind, row)
+    subject = "technology" if kind == "implementation" else "capability"
     if previous is None and not correct:
         return payload
     lead = ""
@@ -1780,22 +1786,32 @@ def technology_review_input(cur, row: dict, previous: dict | None = None,
                  "request find wrong or unsupported, from sources you retrieve. Change only "
                  "that and keep the rest word for word. Return review.correction with the "
                  "fields you changed, each whole (description: the full new text; "
-                 "failure_modes: the full new list; comparison; external_dependencies), "
-                 "withdraw: the ids of claims that are wrong, repeated or about the record "
-                 "rather than the technology, and note: what you changed and why. Each "
+                 + ("failure_modes: the full new list; comparison; external_dependencies), "
+                    if kind == "implementation" else
+                    "failure_modes: the full new list, with the hazards previous_review found "
+                    "missing added and none a source supports taken out; "
+                    "external_dependencies), drop_requires: the codes in record.requires that "
+                    "the capability does not need, ")
+                 + "withdraw: the ids of claims that are wrong, repeated or about the record "
+                 f"rather than the {subject}, and note: what you changed and why. Each "
                  "confirmed finding is attached to the record and published as a cited "
-                 "statement: give what the page lacks (how it works, when to choose it, a "
-                 "limitation, performance with its conditions) as confirmed findings with "
-                 "attribute mechanism, comparison, failure_mode or performance, each claim a "
-                 "plain sentence about the technology with its source URL and locator. "
+                 "statement: "
+                 + ("give what the page lacks (how it works, when to choose it, a "
+                    "limitation, performance with its conditions) as confirmed findings with "
+                    "attribute mechanism, comparison, failure_mode or performance, each claim a "
+                    if kind == "implementation" else "word each claim as a ")
+                 + f"plain sentence about the {subject} with its source URL and locator. "
                  "Where no source supports a claim, remove or qualify it; never invent one. "
                  "The recommendation is for the record as you corrected it; another run "
                  "checks your correction. ")
         payload["output_format"] = payload["output_format"].replace(
             '"supported_maturity": "E3"}',
             '"supported_maturity": "E3", "correction": {"description": "", '
-            '"failure_modes": [""], "comparison": {}, "external_dependencies": [""], '
-            '"withdraw": [0], "note": ""}}')
+            '"failure_modes": [""], '
+            + ('"comparison": {}, "external_dependencies": [""], '
+               if kind == "implementation" else
+               '"external_dependencies": [""], "drop_requires": [""], ')
+            + '"withdraw": [0], "note": ""}}')
     else:
         lead += ("The record was changed after it: check that each change it asked for was "
                  "made correctly, and anything the change touched. Do not research again "
@@ -1804,9 +1820,9 @@ def technology_review_input(cur, row: dict, previous: dict | None = None,
     return payload
 
 
-def _corrections(cur, implementation_id: int) -> int:
+def _corrections(cur, subject_id: int, kind: str = "implementation") -> int:
     cur.execute("SELECT count(*) AS n FROM jobs WHERE unit_key LIKE %s AND status = 'completed'",
-                (f"{graph.REVIEW}:implementation:{implementation_id}:%:correct%",))
+                (f"{graph.REVIEW}:{kind}:{subject_id}:%:correct%",))
     return cur.fetchone()["n"]
 
 
@@ -1856,31 +1872,44 @@ def _rank_review(cur, stream, cap):
 
 
 def _apply_correction(cur, job: dict, review: graph.GraphReview, stored: dict) -> dict:
-    """A correcting review's changes, applied to the candidate technology it
-    corrected while the record is still the revision it read. The new
-    revision is reviewed again by another run (_rank_review); the correcting
-    review itself approves nothing. The record before, and each statement it
-    withdraws, are kept in the update's payload."""
+    """A correcting review's changes, applied to the candidate technology or
+    capability it corrected while the record is still the revision it read.
+    The new revision is reviewed again by another run (_rank_review,
+    _review_graph); the correcting review itself approves nothing. The record
+    before, each statement it withdraws and each requirement it drops are
+    kept in the update's payload."""
     payload = job["input"] or {}
-    if not payload.get("correct") or payload.get("subject_type") != "implementation":
+    kind = payload.get("subject_type")
+    table = {"implementation": "implementations", "capability": "capabilities"}.get(kind)
+    if not payload.get("correct") or table is None:
         return {}
     changes = review.correction.changes() if review.correction else {}
+    if kind == "capability":
+        changes.pop("comparison", None)
     withdraw = review.correction.withdraw if review.correction else []
-    if not changes and not withdraw:
+    drop = review.correction.drop_requires if review.correction and kind == "capability" else []
+    if not changes and not withdraw and not drop:
         return {"correction": "none returned"}
-    cur.execute("SELECT * FROM implementations WHERE id = %s", (payload.get("subject_id"),))
+    cur.execute(f"SELECT * FROM {table} WHERE id = %s FOR UPDATE", (payload.get("subject_id"),))
     row = cur.fetchone()
-    if (row is None or row["status"] != "candidate" or row["kind"] != "technology"
+    if (row is None or row["status"] != "candidate"
+            or (kind == "implementation" and row["kind"] != "technology")
             or row["revision"] != payload.get("revision")):
         return {"correction": "not applied: the record changed or was decided meanwhile"}
     withdrawn = []
     if withdraw:
         # The record's own statements only, as the job read them.
         cur.execute("SELECT * FROM graph_assessments WHERE id = ANY(%s) "
-                    "AND subject_type = 'implementation' AND subject_id = %s "
-                    "AND revision <= %s ORDER BY id", (withdraw, row["id"], row["revision"]))
+                    "AND subject_type = %s AND subject_id = %s "
+                    "AND revision <= %s ORDER BY id", (withdraw, kind, row["id"], row["revision"]))
         withdrawn = [json.loads(json.dumps(a, default=str)) for a in cur.fetchall()]
-    if not changes and not withdrawn:
+    dropped = []
+    if drop:
+        cur.execute("SELECT d.*, c.code AS requires FROM capability_dependencies d "
+                    "JOIN capabilities c ON c.id = d.requires_id WHERE d.capability_id = %s "
+                    "AND d.status = 'active' AND c.code = ANY(%s) ORDER BY d.id", (row["id"], drop))
+        dropped = [json.loads(json.dumps(d, default=str)) for d in cur.fetchall()]
+    if not changes and not withdrawn and not dropped:
         return {"correction": "none returned"}
     cur.execute(
         "INSERT INTO graph_updates (origin, proposed_by, job_id, summary, payload, counts) "
@@ -1889,19 +1918,26 @@ def _apply_correction(cur, job: dict, review: graph.GraphReview, stored: dict) -
          f"{row['code']}: corrected as review {stored.get('review')} found"[:500],
          Jsonb({"corrected": row["code"], "fields": sorted(changes),
                 "note": review.correction.note, "before": {k: row[k] for k in changes},
-                "withdrawn": withdrawn}),
-         Jsonb({"corrected": 1, "withdrawn": len(withdrawn)})))
+                "withdrawn": withdrawn, **({"dropped_requires": dropped} if dropped else {})}),
+         Jsonb({"corrected": 1, "withdrawn": len(withdrawn),
+                **({"dropped_requires": len(dropped)} if dropped else {})})))
     update_id = cur.fetchone()["id"]
     if withdrawn:
         cur.execute("DELETE FROM graph_assessments WHERE id = ANY(%s)",
                     ([a["id"] for a in withdrawn],))
     sets = "".join(f"{k} = %s, " for k in changes)
     values = [v if k == "description" else Jsonb(v) for k, v in changes.items()]
-    cur.execute(f"UPDATE implementations SET {sets}update_id = %s, updated_at = NOW(), "
+    if dropped:
+        cur.execute("UPDATE capability_dependencies SET status = 'rejected', update_id = %s, "
+                    "revision = nextval('graph_revision') WHERE id = ANY(%s)",
+                    (update_id, [d["id"] for d in dropped]))
+    cur.execute(f"UPDATE {table} SET {sets}update_id = %s, updated_at = NOW(), "
                 "revision = nextval('graph_revision') WHERE id = %s RETURNING revision",
                 (*values, update_id, row["id"]))
     return {"correction": {"update": update_id, "fields": sorted(changes),
                            "withdrawn": [a["id"] for a in withdrawn],
+                           **({"dropped_requires": [d["requires"] for d in dropped]}
+                              if dropped else {}),
                            "revision": cur.fetchone()["revision"]}}
 
 
@@ -3452,6 +3488,17 @@ def _refresh_on_claim(cur, job: dict) -> dict:
         cur.execute("UPDATE jobs SET input = %s WHERE id = %s RETURNING *",
                     (Jsonb(payload), job["id"]))
         return cur.fetchone()
+    if job["job_type"] == graph.REVIEW and (job.get("input") or {}).get("subject_type") == "capability":
+        # The links and requirements of a queued capability change without a
+        # new revision of it: the reviewer gets them as they are now.
+        cur.execute("SELECT * FROM capabilities WHERE id = %s AND revision = %s",
+                    (job["input"].get("subject_id"), job["input"].get("revision")))
+        row = cur.fetchone()
+        if row is not None:
+            record = json.loads(json.dumps(graph._review_record(cur, "capability", row), default=str))
+            cur.execute("UPDATE jobs SET input = jsonb_set(input, '{record}', %s) "
+                        "WHERE id = %s RETURNING *", (Jsonb(record), job["id"]))
+            job = cur.fetchone()
     if job["job_type"] in (graph.REVIEW, packs.REVIEW):
         k = _review_subject_knowledge(cur, job)
         if k is None:
@@ -4977,20 +5024,54 @@ def pack_reviews(pack_id: str | None = None, revision: str | None = None, limit:
 
 def _review_graph(cur, budget: int) -> list:
     """A graph-review job for each safety-critical or medical candidate
-    without a review of its current revision (section 4k)."""
+    without a review of its current revision (section 4k). A capability among
+    them whose review recommends revise gets a correcting review, up to
+    CORRECTION_LIMIT, one for each review, and its corrected revision a review
+    of what changed by another run (maintainer 2026-12-29). Approval stays the
+    maintainer's."""
     created = []
+    for row, latest in graph.capabilities_to_correct(cur):
+        if len(created) >= budget:
+            break
+        key = f"{graph.REVIEW}:capability:{row['id']}:{row['revision']}:correct-{latest['id']}"
+        if _unit_exists(cur, key) or _corrections(cur, row["id"], "capability") >= CORRECTION_LIMIT:
+            continue
+        job = _enqueue(cur, unit_key=key, job_type=graph.REVIEW,
+                       priority=graph.CAPABILITY_PRIORITY,
+                       payload={**_review_again_input(cur, "capability", row, latest, True),
+                                **_CAPABILITY_CYCLE})
+        if job:
+            created.append(job)
     for kind, row in graph.review_due(cur):
         if len(created) >= budget:
             break
         key = f"{graph.REVIEW}:{kind}:{row['id']}:{row['revision']}"
         if _unit_exists(cur, key):
             continue
+        corrected = (graph.latest_review(cur, kind, row["id"])
+                     if kind == "capability" and _corrected_since(cur, row) else None)
         job = _enqueue(cur, unit_key=key, job_type=graph.REVIEW,
-                       priority=graph.REVIEW_PRIORITY,
-                       payload=graph.review_input(cur, kind, row))
+                       priority=graph.CAPABILITY_PRIORITY if corrected else graph.REVIEW_PRIORITY,
+                       payload=({**_review_again_input(cur, kind, row, corrected, False),
+                                 **_CAPABILITY_CYCLE} if corrected
+                                else graph.review_input(cur, kind, row)))
         if job:
             created.append(job)
     return created
+
+
+#: Graph reviews are paused but for those the maintainer focuses; this cycle is.
+_CAPABILITY_CYCLE = {"maintainer_focus": {
+    "focus": "capability correction", "pick": False,
+    "note": "Safety-critical capability records are corrected and reviewed again until a review "
+            "recommends approve or the corrections run out (maintainer 2026-12-29)."}}
+
+
+def _corrected_since(cur, row: dict) -> bool:
+    """Whether the record's last change was a correcting review's."""
+    cur.execute("SELECT 1 FROM graph_updates WHERE id = %s AND payload->>'corrected' = %s",
+                (row.get("update_id"), row["code"]))
+    return cur.fetchone() is not None
 
 
 class AdmissionLock(BaseModel):
