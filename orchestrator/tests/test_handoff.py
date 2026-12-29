@@ -1145,6 +1145,20 @@ class SmallJobs(NextJob):
         self.assertTrue(all(len(f) <= 400 for f in body["focus"]), [f for f in body["focus"] if len(f) > 400])
         self.assertTrue(state["_reviews"][KEY]["12"]["whole"])
 
+    def test_the_final_review_opens_with_what_code_has_settled(self):
+        self.write("manifest.json", "{}")
+        jobs, asked = self.jobs(*dae.STAGES), self.reviewed(1, "basis")
+        asked["1"]["late"] = [finding("major", "sources/sources.md", "a quote is short")]
+        tool = os.path.join(dae.WT, "packs", "review_report.py")
+        for code, opens in (("print('DONE BY CODE on it, ' + ' '.join(json.load(sys.stdin)))", True), ("raise SystemExit('broken')", False)):
+            with open(tool, "w") as f:
+                f.write("import json, sys\n" + code + "\n")
+            self.posts.clear()
+            dae.ask_review(KEY, jobs[-1], jobs, self.state(jobs, asked), False)
+            report = self.posts[0][1]["check_report"]
+            self.assertEqual("DONE BY CODE on it, manifest.json" in report, opens)
+            self.assertIn("LEFT FINDING (major), sources/sources.md", report)
+
 
 class Files(unittest.TestCase):
     @unittest.skipUnless(os.path.exists(REPO_JOB), "the drafting worktree is not here")

@@ -760,6 +760,20 @@ def stale_paths(key, last):
     return out
 
 
+def code_report(key, attached):
+    """What code settles about the whole pack before its review (packs/review_report.py), so that the
+    reviewer does not do it again; empty when it cannot be had. A draft's own code is not run."""
+    tool = os.path.join(WT, "packs", "review_report.py")
+    if not os.path.isfile(tool):
+        return ""
+    try:
+        p = subprocess.run([sys.executable, "-I", tool, folder_of(key), "--attached=-"], input=json.dumps(sorted(attached)),
+                           capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return p.stdout.strip()[:8000] + "\n" if p.stdout.startswith("DONE BY CODE") else ""
+
+
 def ask_review(key, last, returned, state, dry):
     """Queue the stage review of the newest returned draft: the revision's text files as they
     stand, with what the reviewer is to look at."""
@@ -841,6 +855,7 @@ def ask_review(key, last, returned, state, dry):
                          + "\n".join(finding_line(f, "LEFT FINDING ") for f in late[:20]) + "\n")
     if not later:
         earlier_text += "".join(f"LOOK {x}\n" for x in (state.get("_look") or {}).get(key) or [])
+        earlier_text = code_report(key, files) + earlier_text
     if left:
         focus.append(("left out of 'files' for size: " + ", ".join(left))[:400])
     head = run("git", "-C", WT, "rev-parse", "HEAD", check=False).stdout.strip()
