@@ -106,7 +106,7 @@ def test_a_manifest_in_the_wrong_folder_fails():
 
 def test_a_citation_of_a_missing_revision_fails():
     d = copy()
-    edit(d, "sources/sources.md", lambda s: s + "\n- Tray sizes from AC-BP-PB revision C.\n")
+    edit(d, "sources/sources.md", lambda s: s + "\n- Tray sizes from AC-BP-PB revision Z.\n")
     assert "citations.resolve" in failing(d)
     d = copy()
     edit(d, "sources/sources.md", lambda s: s + "\n- See `packs/AC-BP-DR/Z`.\n")
@@ -389,7 +389,10 @@ def test_own_checks_run_on_what_the_download_holds():
     and fails there."""
     import hashlib
     d = copy()
+    left = lambda: {x for x in os.listdir(tempfile.gettempdir()) if x.startswith(("acdr-test-", "ac-own-"))}
+    before = left()
     r = G.run(d, only={"AC-BP-DR/B"}, own_only=True)
+    assert left() == before, "the pack's tests leave their copies behind"
     assert {x["check"]: x["pass"] for x in r.results} == {"own.download": True, "own.check": True,
                                                           "own.tests": True}
     unit = "AC-BP-DR/B"

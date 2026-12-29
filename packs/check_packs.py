@@ -422,6 +422,9 @@ def check_own(unit, pack, r):
         return
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
     with tempfile.TemporaryDirectory(prefix="ac-own-") as d:
+        # A pack's tests leave their copies behind: they go in here, removed with it.
+        env.update(dict.fromkeys(("TMPDIR", "TEMP", "TMP"), os.path.join(d, "tmp")))
+        os.mkdir(env["TMPDIR"])
         copy = os.path.join(d, os.path.basename(os.path.dirname(pack)), os.path.basename(pack))
         bad = download_copy(pack, copy)
         r.add(unit, "own.download", not bad, "missing or changed: %s" % ", ".join(bad[:5]) if bad else "")
