@@ -1,0 +1,44 @@
+{
+ "id": "AC-BP-TC",
+ "revision": "B",
+ "title": "Wall-hung tool cabinet on a French cleat",
+ "units": "mm, N, kg unless stated",
+ "controlled": {
+  "width": 700, "height": 400, "carcass_depth": 164, "panel": 18, "panel_min": 17.1,
+  "door_lip": 10, "door_gap": 2, "bottom_above_floor": 1000,
+  "bevel_deg": 45, "tip_flat": 2,
+  "wall_cleat_height": 170, "cabinet_cleat_height": 90, "batten_height": 80,
+  "wall_screw_row_1": 25, "wall_screw_row_2": 55, "wall_screw_row_3": 85, "wall_screw_row_4": 118,
+  "batten_screw_up": 20, "retaining_screw_up": 55,
+  "bolt_up_cleat": 35, "bolt_x_1": 75, "bolt_x_2": 258, "bolt_x_3": 442, "bolt_x_4": 625, "bolt_counterbore_depth": 5,
+  "shelf_bottom_up": 190
+ },
+ "limits": {
+  "wall_cleat_height": "170 or more; rows keep 5d between them, 3d to the lower edge and 7d to the mean top edge (checks C7 to C9)",
+  "width": "700 suits studs at 600 centres; a change needs new screw positions"
+ },
+ "wall": {
+  "kind": "solid timber studs, strength class C18 or better",
+  "stud_width_min": 45, "stud_depth_min": 70, "lining_max": 13,
+  "stud_centres": [600, 400], "offset_400_max": 25,
+  "stud_rho_k": 320
+ },
+ "duty": {
+  "contents_kg": 20, "contents_y_from_wall": 145, "contents_side_offset": 100,
+  "dynamic_factor": 2.0,
+  "door_edge_down_N": 150, "door_edge_y_from_wall": 549,
+  "knock_up_N": 200, "door_pull_out_N": 150,
+  "proof_load_kg": 40
+ },
+ "materials": {
+  "ply_mass_kg_m2": 12.2, "ply_f_m_k": 34.1, "ply_E": 7452, "ply_f_r_k": 2.34, "ply_rho_k_used": 380,
+  "bearing_f_c90_k": 2.5, "glue_f_t90_k": 0.4
+ },
+ "hardware": {
+  "screw_d": 6.0, "screw_head": 12.0, "screw_length": 80, "screw_thread": 40,
+  "retaining_length": 100, "screw_My_k": 9500, "screw_f_tens_k": 11300,
+  "screw_f_ax_k": 11.7, "screw_f_head_k_panel": 8.0, "screw_rho_a": 350, "pilot": 4,
+  "bolt_d": 6, "bolt_length": 50, "bolt_head_min": 15.45, "bolt_hole": 6.5, "bolt_As": 20.1, "bolt_f_ub": 400,
+  "washer_d": 18, "washer_t": 1.6, "nut_h": 6
+ }
+}
