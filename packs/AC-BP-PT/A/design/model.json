@@ -1,0 +1,2069 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "ground": "=-controlled.stub_depth",
+ "frame": "x along the tunnel from the front frame, y across from the middle, z up from the ground",
+ "let": {
+  "RL": "=controlled.half_width * 1.41421356",
+  "STUD": "=controlled.eave_z + controlled.half_width - controlled.stud_x - controlled.td / 2 * 1.41421356",
+  "ENDB": "=controlled.half_width + controlled.td / 2 - controlled.stud_x"
+ },
+ "notes": {
+  "STUD": "door stud, on its centre line, to the rafter's underside",
+  "ENDB": "end base board, from the outer face of the post to the middle of the door stud",
+  "RL": "rafter, along its centre line from the eave joint to the ridge joint",
+  "ends": "Rafters and posts are drawn square-ended. Cut them to materials/cut-list.csv: 22.5 degrees at the eave, 45 degrees at the ridge.",
+  "left out": "Plywood plates, diagonal braces, film battens, doors and film are not drawn. Plates: C8 to C12."
+ },
+ "points": {
+  "ridge": [
+   0,
+   0,
+   "=controlled.eave_z + controlled.half_width"
+  ],
+  "ground": [
+   0,
+   0,
+   0
+  ]
+ },
+ "joints": [],
+ "parts": [
+  {
+   "id": "post-al",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-al",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=0 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-al",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-al",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-al1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-al2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch + 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-ar",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-ar",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=0 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-ar",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch + controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-ar",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-ar1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-ar2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=0 * controlled.frame_pitch + 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-bl",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-bl",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=1 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-bl",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-bl",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-bl1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-bl2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch + 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-br",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-br",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=1 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-br",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch + controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-br",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-br1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-br2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=1 * controlled.frame_pitch + 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-cl",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-cl",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=2 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-cl",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-cl",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-cl1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-cl2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch + 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-cr",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-cr",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=2 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-cr",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch + controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-cr",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-cr1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-cr2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=2 * controlled.frame_pitch + 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-dl",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-dl",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=3 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-dl",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-dl",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-dl1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-dl2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch + 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-dr",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-dr",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=3 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-dr",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch + controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-dr",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-dr1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-dr2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=3 * controlled.frame_pitch + 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-el",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-el",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=4 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-el",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-el",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-el1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-el2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch + 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-er",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-er",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=4 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-er",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch + controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-er",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-er1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-er2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=4 * controlled.frame_pitch + 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-fl",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-fl",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=5 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-fl",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-fl",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-fl1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-fl2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch + 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-fr",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-fr",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=5 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-fr",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch + controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-fr",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch + 0.5 * controlled.tb + controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-fr1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-fr2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=5 * controlled.frame_pitch + 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-gl",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-gl",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=-controlled.half_width",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     "=6 * controlled.frame_pitch",
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-gl",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-gl",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - 0.5 * controlled.tb - controlled.heel_length / 2",
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-gl1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-gl2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - 2 * controlled.tb",
+    "=-controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "post-gr",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.eave_z - controlled.post_bottom"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.td / 2",
+    "=controlled.post_bottom"
+   ]
+  },
+  {
+   "id": "rafter-gr",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=RL",
+    "=controlled.td"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=controlled.half_width - RL",
+    "=controlled.eave_z - controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     "=6 * controlled.frame_pitch",
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stub-gr",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - controlled.tb",
+    "=controlled.half_width - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "heel-gr",
+   "name": "Heel board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.heel_length",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - 0.5 * controlled.tb - controlled.heel_length / 2",
+    "=controlled.half_width + controlled.td / 2",
+    "=-controlled.heel_top - controlled.base_w"
+   ]
+  },
+  {
+   "id": "cleat-gr1",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "cleat-gr2",
+   "name": "Cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.cleat_length",
+    "=controlled.td"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - 2 * controlled.tb",
+    "=controlled.half_width - controlled.cleat_length / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "base-l",
+   "name": "Base board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    0,
+    "=-controlled.half_width - controlled.td / 2 - controlled.base_t",
+    0
+   ]
+  },
+  {
+   "id": "hip-l",
+   "name": "Hip board",
+   "material": "sawn spruce or pine",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.board_t",
+    "=controlled.board_w"
+   ],
+   "at": [
+    0,
+    "=-controlled.half_width - controlled.td / 2 - controlled.board_t",
+    "=controlled.eave_z - controlled.board_w - 20"
+   ]
+  },
+  {
+   "id": "mid-l",
+   "name": "Middle rail",
+   "material": "sawn spruce or pine",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.board_w",
+    "=controlled.board_t"
+   ],
+   "at": [
+    0,
+    "=-controlled.half_width + controlled.mid_slope",
+    "=controlled.eave_z + controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     0,
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "ridge-l",
+   "name": "Ridge board",
+   "material": "sawn spruce or pine",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.board_w",
+    "=controlled.board_t"
+   ],
+   "at": [
+    0,
+    "=-controlled.half_width + (RL - controlled.board_w - 60)",
+    "=controlled.eave_z + controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": 45,
+    "about": [
+     0,
+     "=-controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "base-r",
+   "name": "Base board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.base_t",
+    "=controlled.base_w"
+   ],
+   "at": [
+    0,
+    "=controlled.half_width + controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "hip-r",
+   "name": "Hip board",
+   "material": "sawn spruce or pine",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.board_t",
+    "=controlled.board_w"
+   ],
+   "at": [
+    0,
+    "=controlled.half_width + controlled.td / 2",
+    "=controlled.eave_z - controlled.board_w - 20"
+   ]
+  },
+  {
+   "id": "mid-r",
+   "name": "Middle rail",
+   "material": "sawn spruce or pine",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.board_w",
+    "=controlled.board_t"
+   ],
+   "at": [
+    0,
+    "=controlled.half_width - controlled.mid_slope - controlled.board_w",
+    "=controlled.eave_z + controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     0,
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "ridge-r",
+   "name": "Ridge board",
+   "material": "sawn spruce or pine",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.board_w",
+    "=controlled.board_t"
+   ],
+   "at": [
+    0,
+    "=controlled.half_width - (RL - controlled.board_w - 60) - controlled.board_w",
+    "=controlled.eave_z + controlled.td / 2"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": -45,
+    "about": [
+     0,
+     "=controlled.half_width",
+     "=controlled.eave_z"
+    ]
+   }
+  },
+  {
+   "id": "stud-front-l",
+   "name": "Door stud",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=STUD"
+   ],
+   "at": [
+    "=0",
+    "=-controlled.stud_x - controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "doorstub-front-l",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=0 + controlled.tb",
+    "=-controlled.stud_x - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "endbase-front-l",
+   "name": "End base board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.base_t",
+    "=ENDB",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=-controlled.base_t",
+    "=-controlled.half_width - controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "stud-front-r",
+   "name": "Door stud",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=STUD"
+   ],
+   "at": [
+    "=0",
+    "=controlled.stud_x - controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "doorstub-front-r",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=0 + controlled.tb",
+    "=controlled.stud_x - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "endbase-front-r",
+   "name": "End base board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.base_t",
+    "=ENDB",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=-controlled.base_t",
+    "=controlled.stud_x",
+    0
+   ]
+  },
+  {
+   "id": "header-front",
+   "name": "Door header",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.td",
+    "=2 * controlled.stud_x - controlled.td",
+    "=controlled.tb"
+   ],
+   "at": [
+    "=0",
+    "=-controlled.stud_x + controlled.td / 2",
+    "=controlled.header_z"
+   ]
+  },
+  {
+   "id": "stud-back-l",
+   "name": "Door stud",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=STUD"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=-controlled.stud_x - controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "doorstub-back-l",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - controlled.tb",
+    "=-controlled.stud_x - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "endbase-back-l",
+   "name": "End base board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.base_t",
+    "=ENDB",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=-controlled.half_width - controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "stud-back-r",
+   "name": "Door stud",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=STUD"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch",
+    "=controlled.stud_x - controlled.td / 2",
+    0
+   ]
+  },
+  {
+   "id": "doorstub-back-r",
+   "name": "Ground stub",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.tb",
+    "=controlled.td",
+    "=controlled.stub_length"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - controlled.tb",
+    "=controlled.stud_x - controlled.td / 2",
+    "=-controlled.stub_depth"
+   ]
+  },
+  {
+   "id": "endbase-back-r",
+   "name": "End base board",
+   "material": "pressure-treated softwood",
+   "stock": "28 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.base_t",
+    "=ENDB",
+    "=controlled.base_w"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch + controlled.tb",
+    "=controlled.stud_x",
+    0
+   ]
+  },
+  {
+   "id": "header-back",
+   "name": "Door header",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.td",
+    "=2 * controlled.stud_x - controlled.td",
+    "=controlled.tb"
+   ],
+   "at": [
+    "=6 * controlled.frame_pitch - controlled.td + controlled.tb",
+    "=-controlled.stud_x + controlled.td / 2",
+    "=controlled.header_z"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "two rafters come out of one 4200 mm length, cut once at 45 degrees in the middle",
+   "expr": "=2 * RL + 2 * controlled.td / 2 * 0.4142 + 9 <= 4180"
+  },
+  {
+   "id": "C2",
+   "what": "four posts, or four ground stubs, come out of one 4200 mm length",
+   "expr": "=4 * (controlled.eave_z - controlled.post_bottom + controlled.td / 2 * 0.4142) + 12 <= 4180 and 4 * controlled.stub_length <= 4200"
+  },
+  {
+   "id": "C3",
+   "what": "post and stub lap by 250 mm or more above the ground",
+   "expr": "=controlled.stub_length - controlled.stub_depth - controlled.post_bottom >= 250"
+  },
+  {
+   "id": "C4",
+   "what": "two raised beds AC-BP-RB stand inside with a path of 420 mm or more",
+   "expr": "=2 * (controlled.half_width - controlled.td / 2) - 2 * controlled.bed_width >= 420"
+  },
+  {
+   "id": "C5",
+   "what": "a person 1850 mm tall stands upright within 400 mm of the middle",
+   "expr": "=controlled.eave_z + controlled.half_width - 400 - controlled.td / 2 * 1.4142 >= 1850"
+  },
+  {
+   "id": "C6",
+   "what": "the door fits between the studs, under the header, and the header under the rafters",
+   "expr": "=2 * controlled.stud_x - controlled.td - controlled.door_w >= 4 and controlled.header_z - controlled.door_h >= 30 and controlled.header_z + controlled.tb <= STUD"
+  },
+  {
+   "id": "C7",
+   "what": "the side opening between base and hip board is 700 mm or more",
+   "expr": "=zmin('hip-l') - zmax('base-l') >= 700"
+  },
+  {
+   "id": "C8",
+   "what": "two eave plates and one ridge plate come out of 1525 mm, with 3 mm cuts",
+   "expr": "=2 * controlled.plate_l + controlled.ridge_plate_l + 6 <= 1525"
+  },
+  {
+   "id": "C9",
+   "what": "seven eave plates, or eight ridge plates, come out of 1525 mm the other way",
+   "expr": "=7 * controlled.plate_w + 18 <= 1525 and 8 * controlled.ridge_plate_w + 21 <= 1525"
+  },
+  {
+   "id": "C10",
+   "what": "the eave plates cover every screw by 4 diameters",
+   "expr": "=controlled.plate_arm - (hardware.first + (hardware.columns - 1) * hardware.column_pitch + hardware.offset) >= 4 * hardware.screw_d"
+  },
+  {
+   "id": "C11",
+   "what": "the screws at the eave stand 12 diameters from the joint, 7 from the edge, 4 apart across and 5 along, counting both faces",
+   "expr": "=hardware.first >= 12 * hardware.screw_d and (controlled.td - hardware.row_pitch) / 2 >= 7 * hardware.screw_d and hardware.row_pitch >= 4 * hardware.screw_d and min(hardware.offset, hardware.column_pitch - hardware.offset) >= 5 * hardware.screw_d"
+  },
+  {
+   "id": "C12",
+   "what": "the eave plate's blank holds both arms, and covers the inner screws by 4 diameters",
+   "expr": "=controlled.plate_l >= 2 * (controlled.plate_arm * 0.9239 + controlled.td / 2 * 0.3827) - 1 and controlled.plate_w >= controlled.td / 2 / 0.9239 + controlled.plate_arm * 0.3827 + (hardware.row_pitch / 2 + 4 * hardware.screw_d) * 0.9239 - 1"
+  },
+  {
+   "id": "C13",
+   "what": "a module is three frame spaces",
+   "expr": "=abs(3 * controlled.frame_pitch - controlled.module) < 0.01 and (controlled.frames - 1) * controlled.frame_pitch % controlled.module < 0.01"
+  },
+  {
+   "id": "C14",
+   "what": "two door studs come out of one 4200 mm length",
+   "expr": "=2 * (STUD + controlled.td / 2) + 6 <= 4180"
+  }
+ ]
+}
