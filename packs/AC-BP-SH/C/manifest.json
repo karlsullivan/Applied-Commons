@@ -16,6 +16,11 @@
     "software": "GPL-3.0-or-later"
   },
   "calculations": {},
+  "variant": {
+    "length": 900,
+    "width": 496.8,
+    "height": 700
+  },
   "status": {
     "release": "draft",
     "build_ready": false,
@@ -23,7 +28,6 @@
       "no independent review recorded (engineering/review.md)",
       "no physical test evidence (evidence/README.md)",
       "no assembly views yet: they follow the model and the build stage",
-      "no drawing or CAD model yet: the model stage is not accepted",
       "no nameplate yet: made at release",
       "pack.html, pack.pdf and okh.yml are made at release",
       "the build stage is not accepted yet",
@@ -46,10 +50,16 @@
       "basis (job 2787): Fastener codes (finding 10): unifying the HBS codes across bom.csv, cut-list.csv and drawing metadata is a later stage; within the four basis files the fasteners are named consistently (HBS 5 x 70 and 5 x 90).",
       "basis (job 2787): Point-load assumption wording (finding 11): the finding quotes assumption text ('no concentrated load on the web or between supports') and screw positions (65/305 mm) that are not in the template's design-basis.md (its 'Assumptions and limits' section has three unnumbered bullets); per the review-15 rule this is not a finding against the basis files. Its substance is nevertheless made explicit in revision C's assumptions: the point load is checked against the web's panel-screw pattern rather than excluded.",
       "basis (job 2787): ETA edition comparison (finding 7, residual): the edition check was performed (EOTA entry 21435, version 7, issued 2025-08-20), but the 2025 issue's PDF was not located, so a table-by-table comparison of all 73 pages against the cited 2022 values is outstanding and recorded in sources/sources.md.",
-      "basis (job 2787): Review 15 UNCHECKED items (findings 13-19): the deterministic checks, drawings as delivered artifacts, Keila stock-plan alternative, other supplier prices, the full ETA comparison, the EN 1995-1-1 clause text, and physical buildability were not checked by that review and cannot be checked from the four basis files; they carry to the stages and reviews that own those artifacts."
+      "basis (job 2787): Review 15 UNCHECKED items (findings 13-19): the deterministic checks, drawings as delivered artifacts, Keila stock-plan alternative, other supplier prices, the full ETA comparison, the EN 1995-1-1 clause text, and physical buildability were not checked by that review and cannot be checked from the four basis files; they carry to the stages and reviews that own those artifacts.",
+      "model (job 3324): design/parameters.json: six source strings name 'AC-BP-SH revision B' (kerf, counterbore_cleat, counterbore_spreader, counterbore_stretcher, steel_free_depth and others), which fails the pack check revision.statements; this stage may write only design/model.json, so the fix - restate each provenance without naming the old revision, e.g. 'carried from the previous revision's parameters (fixing.counterbore_cleat); assumption to check' - belongs to the stage that owns parameters.json.",
+      "model (job 3324): design/model.json 'let': pi, gusset_width, web_length, spreader_width and the leg geometry (leg_w, leg_len, foot_y) are not fixed numerically in design/parameters.json or design-basis.md; they are derived from the rev-B CAD (packs/AC-BP-SH/B design/sawhorse.scad) and carried in the model's 'let' with notes, per the task rule. The basis must add them as controlled parameters, or the drawing stage must confirm them against the rev-B drawings.",
+      "model (job 3324): design/parameters.json / design-basis.md: basis-review finding 2 - the steel-free-zone check holds for one screw length only and the parameters do not say which screw goes in which joint; the model enforces the 45 mm zone geometrically (C3), but the per-joint screw assignment (cleat-to-beam: HBS 5 x 70 only) and the per-joint arithmetic lines (counterbore + screw length against beam depth - 45) belong to parameters.json and design-basis.md, which this stage may not write.",
+      "model (job 3324): sources/sources.md: basis-review finding 3 - the EOTA entry is described as 'Crown-copyright reference data', which is wrong (EOTA is an association under Belgian law, based in Brussels); the correction ('(c) EOTA, cited as reference, not copied') belongs to sources/sources.md, not a file of this stage.",
+      "model (job 3324): design/model.json: the rev-B legs and gussets are sheared/tapered boards (parallelogram and hexagon profiles in design/sawhorse.scad); the box checker cannot represent a shear or a polygon, so each is modelled as a rotated or plain box whose end-view extents match the rev-B silhouette. The true cut angles and profiles must be set in the drawing and materials stages.",
+      "model (job 3324): design/parameters.json: the stretcher's longitudinal datum (offset from leg inner faces or beam centreline) is not a controlled parameter (basis-stage finding 2); the model places the stretcher between the spreaders at x +/-(frame_x - timber_thickness/2); the drawing stage must add geometry.stretcher as a controlled parameter and drawing dimension.",
+      "model (job 3324): Later-stage artifacts: the basis-stage GAP lines on the full 28-file manifest/check_report, the CHANGELOG stretcher-screw wording, the SH-003/SH-004 drawing metadata, the calculations results (55 mm kerf vs 50 mm counterbore centre, 2.1 vs 2.16 N/mm2 bearing, 1.05 k_sys labelling), the bom/prices rounding differences, the acceptance-test 1.05 vs 1.10 pass-mark, fastener-code unification, and the outstanding EOTA 2025 edition table comparison fall to the calculations, drawings, materials, commissioning and documentation stages; they are carried unchanged."
     ],
     "stages_pending": [
-      "model",
       "calculations",
       "materials",
       "costs",
@@ -73,6 +83,15 @@
         "design/parameters.json",
         "sources/sources.md"
       ]
+    },
+    {
+      "job": 3324,
+      "stage": "model",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-29T01:09:11.328732+00:00",
+      "files": [
+        "design/model.json"
+      ]
     }
   ],
   "carried": {
@@ -88,9 +107,10 @@
     "bom": {
       "missing": "the materials stage is not accepted yet"
     },
-    "cad": {
-      "missing": "no drawing or CAD model yet: the model stage is not accepted"
-    },
+    "cad": [
+      "design/cad/model.scad",
+      "design/cad/model.stl"
+    ],
     "calculations": {
       "missing": "the calculations stage is not accepted yet"
     },
@@ -108,9 +128,9 @@
       "missing": "the materials stage is not accepted yet"
     },
     "design_basis": "design-basis.md",
-    "drawings": {
-      "missing": "no drawing or CAD model yet: the model stage is not accepted"
-    },
+    "drawings": [
+      "design/drawings/SH-001-general-arrangement.svg"
+    ],
     "economics": {
       "missing": "the costs stage is not accepted yet"
     },
@@ -164,8 +184,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "7b01b55a3620aa3d765fe01b7dea3fb36cf14568d1efd9e321eb06c2f71b3b62",
-      "bytes": 355
+      "sha256": "c3493190696eca28bbf9b44f367e33292b7b191b716795d3e0cea448102cbdbe",
+      "bytes": 369
     },
     {
       "path": "LICENSE.md",
@@ -183,9 +203,39 @@
       "bytes": 11462
     },
     {
+      "path": "design/cad/model.scad",
+      "sha256": "3f46613826005f56cb91e43e0f60f7c25b00f97f4dcf16a518892b8772163037",
+      "bytes": 4645
+    },
+    {
+      "path": "design/cad/model.stl",
+      "sha256": "5049fa22445bf91ae1e7f3448a7f4dcf14759c8029a13f1b54e29d0f79cb3e81",
+      "bytes": 20960
+    },
+    {
+      "path": "design/drawings/SH-001-general-arrangement.svg",
+      "sha256": "c26ecbbf8109b76e364f2d8ed93c61d4e13dd0e81c4650389cad71940ea815c9",
+      "bytes": 11658
+    },
+    {
+      "path": "design/model-report.md",
+      "sha256": "374e4021d5be8d3fb6a2aeaff7cc0f1c8a81309442e3d8aca09b8c0059c4a144",
+      "bytes": 2198
+    },
+    {
+      "path": "design/model.json",
+      "sha256": "34055904637bedf475d5c270e6bea7cd766141ca828365ebeb94645ea6c92be4",
+      "bytes": 9577
+    },
+    {
       "path": "design/parameters.json",
       "sha256": "5b0969a1704748894d002406f2b7cb8995ad0ddc7285a0630e30aaa1dc51d57d",
       "bytes": 5683
+    },
+    {
+      "path": "design/parts.csv",
+      "sha256": "1d087d6f7fa81501e61be1b77412b6f4b9f67ef32ce53d3a7ef3b9570b9f62a0",
+      "bytes": 946
     },
     {
       "path": "engineering/review.md",
@@ -211,6 +261,11 @@
       "path": "sources/sources.md",
       "sha256": "c95502d90215ac14fb9622cc23a7bffd19d26b7e5a104fcdcdca9ec4d3f01093",
       "bytes": 2714
+    },
+    {
+      "path": "tools/model.py",
+      "sha256": "b19866de22589033f04876c2ac1adcbcd069d329e002ba16543a3b38ed8690de",
+      "bytes": 34962
     }
   ]
 }
