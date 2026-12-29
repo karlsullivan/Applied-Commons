@@ -355,7 +355,8 @@ def qc(files, pack, revision):
             if gone:
                 said.append("construction/instructions.md never uses: " + ", ".join(gone[:12]))
     held = marks(files)
-    known = {(packcalc.fmt(v), u.replace(" ", "")) for v, u in held.values() if isinstance(v, (int, float))}
+    known = {(packcalc.fmt(x), u.replace(" ", "")) for v, u in held.values() if isinstance(v, (int, float))
+             for x in (v, round(v, 1), round(v))}  # a mark may give fewer decimals
     for path, text in sorted(md.items()):
         odd = [m.group(0) for m in QUANTITY.finditer(text) if float(m.group(1)) >= 10 and
                (packcalc.fmt(float(m.group(1))), m.group(2).replace(" ", "")) not in known]

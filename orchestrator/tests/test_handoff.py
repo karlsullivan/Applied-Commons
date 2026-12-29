@@ -1116,6 +1116,17 @@ class SmallJobs(NextJob):
         self.assertTrue(p["hold"].startswith("held for the maintainer: every stage is drafted"))
         self.assertIn("says 3 shelves", p["hold"])
 
+    def test_a_revision_a_complete_later_one_replaces_is_not_drafted_further(self):
+        later = os.path.join(dae.WT, "packs", KEY.split("/")[0], "B")
+        os.makedirs(later)
+        for pending, found in ((["build"], None), ([], "B")):
+            with open(os.path.join(later, "manifest.json"), "w") as f:
+                json.dump({"status": {"stages_pending": pending}}, f)
+            self.assertEqual(dae.newer_revision(KEY), found)
+        self.assertEqual(dae.newer_revision(KEY[:-1] + "B"), None)
+        self.assertEqual(dae.hand_off({KEY: [job(1, "basis")]}, {}, {KEY: [1]}, False), {KEY})
+        self.assertEqual(self.posts, [])
+
     def test_a_basis_with_no_existing_design_to_start_from_rests_and_says_so(self):
         self.outputs[1] = {"files": {"sources/sources.md": "searched"}, "gaps": ["No reference design: none with dimensions"]}
         self.assertIn("no existing design to start from", self.plan([job(1, "basis")])["hold"])

@@ -1409,6 +1409,21 @@ def newest_revision(pack):
     return None, None
 
 
+def newer_revision(key):
+    """The later revision of a pack that has every stage written, or None: it replaces the one named."""
+    pack, revision = key.split("/")
+    folder = os.path.join(WT, "packs", pack)
+    for later in sorted(os.listdir(folder), reverse=True) if os.path.isdir(folder) else []:
+        if re.fullmatch(r"[A-Z]", later) and later > revision:
+            try:
+                with open(os.path.join(folder, later, "manifest.json"), encoding="utf-8") as f:
+                    if not (json.load(f).get("status") or {}).get("stages_pending"):
+                        return later
+            except (OSError, ValueError):
+                continue
+    return None
+
+
 def backlog_state(revisions, resting):
     """Where each pack of BACKLOG stands, in its order, as (pack, what, where, review). 'what' is
     'in development' (a revision of it in this pipeline is not resting), 'rests' (every revision
@@ -1685,6 +1700,11 @@ def hand_off(revisions, reviews, state, dry):
         print("hand-off: held by the 'hold' file; returned reviews are still recorded")
     acted, resting = [], set()
     for key, jobs in sorted(revisions.items()):
+        later = newer_revision(key)
+        if later and not any(j["status"] in ("queued", "running") for j in jobs):
+            resting.add(key)
+            print(f"{key}: revision {later} replaces it; nothing more is drafted")
+            continue
         returned = returned_of(jobs)
         if not returned:
             # Nothing has returned yet: a first job in hand, or one that ended with nothing.

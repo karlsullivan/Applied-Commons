@@ -17,6 +17,7 @@ import packcalc as C  # noqa: E402
 import packdata  # noqa: E402
 import packfill as F  # noqa: E402
 import packs  # noqa: E402
+import stagecheck  # noqa: E402
 
 PACK, REV = "AC-BP-XX", "A"
 SHELF = {"shelf": {k: {"value": v, "unit": "mm", "source": "plan"} for k, v in (("width", 300), ("thickness", 18), ("span", 700))},
@@ -31,7 +32,7 @@ STOCK = {"format": "ac-pack-stock/1", "kerf_mm": 3, "stocks": [
 
 def bom(qty="1"):
     row = dict.fromkeys(packdata.HEADERS[packdata.BOM], "")
-    row.update(item="PLY18", parts="P01 P02", description="Plywood", qty_required="1", unit_required="sheet",
+    row.update(line="1", item="PLY18", parts="P01 P02", description="Plywood", qty_required="1", unit_required="sheet",
                purchase_qty=qty, purchase_unit="sheet", make_buy_reuse="buy")
     return F._csv(packdata.HEADERS[packdata.BOM], [row])
 
@@ -158,6 +159,25 @@ def test_a_basis_without_an_existing_design_is_refused_and_an_older_job_is_not()
     assert packs.validate_draft(payload, ok)["files"]
     # Queued before the change: its instructions never asked for a reference.
     assert packs.validate_draft({k: v for k, v in payload.items() if k != "numbers"}, out)["files"]
+
+
+def test_prices_return_without_the_bom_and_code_fills_it(tmp_path):
+    head = packdata.HEADERS[packdata.PRICES]
+    def prices(item):
+        return F._csv(head, [{**dict.fromkeys(head, ""), "item": item, "description": "Plywood", "purchase_unit": "sheet",
+                              "unit_price_eur": "73.11", "vat": "yes", "price_date": "2026-12-10", "supplier": "Yard",
+                              "source": "https://example.org", "region": "EU", "match": "specified"}])
+    payload = request("costs", earlier={packdata.BOM: bom("2")})
+    got = packs.validate_draft(payload, {"summary": "The prices found.", "files": {packdata.PRICES: prices("PLY18")}, "gaps": []})
+    assert F.rows_of(got["files"][packdata.BOM])[0]["line_total_eur"] == "146.22"
+    with pytest.raises(ValueError, match="item codes must match"):
+        packs.validate_draft(payload, {"summary": "The prices found.", "files": {packdata.PRICES: prices("PLY9")}, "gaps": []})
+    (tmp_path / "materials").mkdir()
+    (tmp_path / packdata.BOM).write_text(bom("2"))
+    for item, failed in (("PLY18", False), ("PLY9", True)):
+        (tmp_path / packdata.PRICES).write_text(prices(item))
+        r = stagecheck.run(str(tmp_path), PACK, REV, "costs")
+        assert r.failed is failed, r.lines
 
 
 @pytest.mark.parametrize("calculation,severity", [

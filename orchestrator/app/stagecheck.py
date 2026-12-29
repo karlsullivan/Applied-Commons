@@ -184,6 +184,8 @@ def check_numbers(folder, pack, revision, stage, r):
     if errs:
         return
     now = {**earlier, **mine, **derived}
+    if stage == "costs":
+        r.check("costs.bom", validate({**mine, **derived}, stage="costs", earlier=earlier, revision=revision))
     texts = {p: t for p, t in mine.items() if p.endswith(".md")}
     if texts:
         r.check("numbers.marks", packfill.missing_marks(mine, {**earlier, **derived}))
@@ -246,7 +248,10 @@ def run(folder, pack, revision, stage):
     check_files(folder, stage, r)
     files = files_of(folder, stage)
     data = {p: read(folder, p) for p in files if has(folder, p)}
-    r.check("engineering.data", validate(data, stage="build" if stage == "tests" else None, revision=revision))
+    if stage == "costs":  # compared with the BOM once code has put the prices in it
+        r.check("engineering.data", packdata.table(packdata.PRICES, data[packdata.PRICES])[1] if packdata.PRICES in data else [])
+    else:
+        r.check("engineering.data", validate(data, stage="build" if stage == "tests" else None, revision=revision))
     check_statements(folder, pack, revision, stage, r)
     if stage == "basis":
         check_basis(folder, r)

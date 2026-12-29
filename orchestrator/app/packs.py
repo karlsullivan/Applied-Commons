@@ -681,6 +681,8 @@ def validate_draft(payload: dict, output: dict) -> dict[str, Any]:
 
 def _table_errors(files: dict, earlier: dict, stage: str | None, revision: str | None, authored: bool) -> list[str]:
     """The table checks of a stage's files. ``authored``: before code adds what it writes."""
+    if stage == "costs" and authored:  # compared with the BOM once code has put the prices in it
+        return packdata.table(packdata.PRICES, files[packdata.PRICES])[1] if packdata.PRICES in files else []
     if stage in ("materials", "costs", "tests") or authored:
         errors = packdata.validate(files, earlier=earlier, revision=revision,
                                    stage={"tests": "build", "costs": None if authored else "costs"}.get(stage))
