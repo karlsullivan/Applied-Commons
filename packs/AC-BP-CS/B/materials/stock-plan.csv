@@ -1,0 +1,6 @@
+stock,board,stock_length_mm,cuts,used_mm,end_trim_mm,offcut_mm
+T45x145,1,3000,P01 900,900,10,2087
+T45x95,1,3000,P02 900 + P03 600 + P06 150 + P04 140 + P05 100 + P05 100,1990,10,982
+PLY18,1,1525,P07 600 x 445; beside it from one strip 100 wide: P10 200 + P08 100 + P09 40 + P09 40,600,5,917
+BEECH,1,1000,P11 445 x 2 side by side,445,10,542
+ROD8,1,1000,P13 140 + P13 140 + P14 115 x 4,740,,245

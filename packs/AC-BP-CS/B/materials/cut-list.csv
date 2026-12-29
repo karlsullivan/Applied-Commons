@@ -1,0 +1,15 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Fence,T45x145,1,900,145,45,900,1,"slot 9 wide from 210 to 430 mm left of the middle, its centre 77 mm above the bottom edge"
+P02,Fence foot,T45x95,1,900,95,45,900,1,9 mm hole 250 mm right of the middle; 9 x 17 mm slot 250 mm left of it; both 65 mm from the rear edge
+P03,Front bridge,T45x95,1,600,95,45,600,1,
+P04,Blade exit block,T45x95,1,140,95,45,140,1,painted red
+P05,Hold-down bracket,T45x95,2,100,70,45,100,1,ripped from 95 to 70 mm
+P06,Cover ledger,T45x95,1,150,45,30,150,1,ripped from 45 x 95 to 45 x 30
+P07,Sled base,PLY18,1,600,445,18,600,1,"two counterbores 32 mm across, 9 mm deep, in the underside"
+P08,Length stop plate,PLY18,1,100,90,18,100,1,"two 8.5 mm holes 60 mm apart, 75 mm above the lower edge"
+P09,Hold-down pad,PLY18,2,40,40,18,40,1,"9 mm hole, 8 mm deep, in the middle"
+P10,Travel stop block,PLY18,1,200,100,18,200,1,"clamped to the saw table, not to the sled"
+P11,Runner,BEECH,2,445,18.85,8.5,445,2,reference size: make it to the measured slot (results.md)
+P12,Blade cover,PC5,1,305,150,5,305,1,four 6 mm holes
+P13,Hold-down stud,ROD8,2,140,,,140,1,one end rounded
+P14,Bracket rod,ROD8,4,115,,,115,1,
