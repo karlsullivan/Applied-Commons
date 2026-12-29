@@ -2,7 +2,7 @@
 """Dowel-type fasteners in timber: screws, nails and bolts (EN 1995-1-1 section 8)."""
 import math
 
-from .method import method, scope
+from .method import OutOfScope, method, scope
 
 # EN 1995-1-1 8.2.2(2): the rope-effect contribution may not exceed this share of the Johansen part.
 ROPE_SHARE = {"round nail": 0.15, "square nail": 0.25, "other nail": 0.5, "screw": 1.0, "bolt": 0.25, "dowel": 0.0}
@@ -183,3 +183,54 @@ def centroid(points):
     """Centroid of a fastener group."""
     n = len(points)
     return sum(p[0] for p in points) / n, sum(p[1] for p in points) / n
+
+
+HISTORY_4 = ("1 (2026-12-29): lifted from the AC-BP-TC revision B calculations",)
+STATUS_4 = "implemented; checked against its worked example; not independently reviewed"
+
+
+@method(basis="rigid-plastic (Johansen) equilibrium of a fastener across a gap that carries nothing; without a gap, "
+              "EN 1995-1-1 eq. (8.6) without its 1.05 and 1.15 factors and without the rope effect",
+        inputs={"fh1": "N/mm2, embedment strength, headside", "t1": "mm, headside", "fh2": "N/mm2, embedment strength, pointside",
+                "t2": "mm, penetration in the pointside member", "d": "mm", "my": "Nmm, characteristic yield moment",
+                "gap": "mm, thickness of the lining or air between the members"},
+        output="N, characteristic lateral capacity per fastener",
+        assumptions=["single shear", "the layer in the gap carries nothing", "no rope effect (on the safe side)"],
+        limitations=["strength only: a gap also makes the joint much softer; check the slip where it matters"],
+        status=STATUS_4, history=HISTORY_4)
+def lateral_gap(fh1, t1, fh2, t2, d, my, gap):
+    """Characteristic lateral capacity of a screw or nail across a gap, such as wall lining."""
+    if gap < 0 or min(fh1, t1, fh2, t2, d, my) <= 0:
+        raise OutOfScope("lateral_gap needs positive strengths and thicknesses and a gap of 0 or more")
+    q1, q2 = fh1 * d, fh2 * d
+
+    def face(q, t, f):
+        a = f / q
+        return min(q * (t * t / 4 - a * t / 2 - a * a / 4), my - q * a * a / 2)
+    lo, hi = 0.0, min(q1 * t1, q2 * t2)
+    for _ in range(80):
+        f = (lo + hi) / 2
+        if face(q1, t1, f) + face(q2, t2, f) >= f * gap:
+            lo = f
+        else:
+            hi = f
+    return lo
+
+
+@method(basis="ETA-11/0030 (2022 issue), Rotho Blaas screws: f_head,k = 8.0 N/mm2 for wood-based panels 12 to 20 mm "
+              "thick, 10.5 N/mm2 for softwood and panels over 20 mm; rho_a = 350 kg/m3; panel density taken at most "
+              "380 kg/m3; EN 1995-1-1 eq. (8.40b) density correction",
+        inputs={"dk": "mm, head diameter", "t": "mm, thickness of the member under the head",
+                "rho_k": "kg/m3, its characteristic density", "panel": "bool, true for plywood and other wood-based panels"},
+        output="N, characteristic head pull-through capacity",
+        assumptions=["a screw this ETA covers, with its head on the member"],
+        limits=["panels of 12 mm or more"],
+        limitations=["the 2025 issue of the ETA has not been compared", "another maker's screw: use its own ETA"],
+        status=STATUS_4, history=HISTORY_4)
+def head_pull_through(dk, t, rho_k, panel):
+    """Characteristic head pull-through of a screw in softwood or a wood-based panel."""
+    if panel:
+        scope(t >= 12, "the panel is %s mm: the ETA's value starts at 12 mm" % t, False)
+        rho_k = min(rho_k, 380.0)
+    f = 8.0 if panel and t <= 20 else 10.5
+    return f * dk ** 2 * (rho_k / 350.0) ** 0.8

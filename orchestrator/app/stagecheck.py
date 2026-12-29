@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The checks one stage of an engineering pack draft runs before it is returned.
 
-The pipeline runs the same checks on the exported revision (packs/check_packs.py); a draft
-that fails one there costs a review round. Standard library only. At the calculations stage
-it runs the stage's own calc.py, as the stage instructions ask the drafter to.
+The pipeline runs the same checks when the draft returns and on the exported revision; a
+draft that fails one there costs a review round. Standard library only, and it runs no code
+from the pack. packcalc.py, packdata.py, packfill.py, packmodel.py and accalc/ stand beside it.
 
     python3 stagecheck.py FOLDER PACK REVISION STAGE
 
@@ -11,39 +11,41 @@ FOLDER holds this stage's files and the 'earlier' files, at the paths the job gi
 It prints one line a check: 'ok   <check>', 'FAIL <check>: <what is wrong>' (fix the files,
 never the check) or 'NOTE <check>: <what to say in gaps>'. Exit status 1 on a FAIL."""
 import csv
-import hashlib
 import io
 import json
 import os
 import re
-import subprocess
 import sys
 
+import packcalc
+import packdata
+import packfill
+import packmodel
 from packdata import HEADERS, TESTS, validate
 
 # As orchestrator/app/packs.py STAGES (a test keeps them the same).
 STAGES = {
     "basis": ("design-basis.md", "design/parameters.json", "sources/sources.md", "ATTRIBUTION.md"),
     "model": ("design/model.json",),
-    "calculations": ("engineering/calculations/calc.py", "engineering/calculations/results.md",
-                     "engineering/calculations/results.json", "engineering/risk-assessment.md"),
-    "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
-                  "materials/cut-list.csv", "materials/stock-plan.csv"),
-    "costs": ("materials/prices.csv", "materials/bom.csv", "economics/productive-economics.md"),
-    "build": ("construction/instructions.md", "commissioning/acceptance-tests.md",
-              "commissioning/test-record.csv"),
-    "operation": ("operation/operating-guide.md", "operation/maintenance.md", "README.md"),
+    "calculations": ("engineering/calculations/checks.json",),
+    "risk": ("engineering/risk-assessment.md",),
+    "materials": ("materials/bom.csv", "materials/stock.json"),
+    "tools": ("materials/procurement.md", "materials/tools.csv"),
+    "costs": ("materials/prices.csv",),
+    "economics": ("economics/productive-economics.md",),
+    "build": ("construction/instructions.md",),
+    "tests": ("commissioning/acceptance-tests.md", "commissioning/test-record.csv"),
+    "operation": ("operation/operating-guide.md", "operation/maintenance.md"),
+    "readme": ("README.md",),
 }
-# As packs/check_packs.py (a test keeps them the same).
-STATED = ("README.md", "design-basis.md", "construction/instructions.md", "commissioning/acceptance-tests.md",
-          "operation/operating-guide.md", "engineering/calculations/results.md")
+# Markdown files that state their revision.
+STATED = tuple(p for paths in STAGES.values() for p in paths if p.endswith(".md"))
 REQUIREMENTS = ("Intended application", "Required performance", "Capacity and working envelope",
                 "Operating environment", "Duty cycle", "Accuracy and tolerances",
                 "Available materials and components", "Manufacturing constraints", "Maintenance requirements",
                 "Safety requirements", "Cost constraints", "Acceptance criteria")
 TEST_RECORD_COLUMNS = HEADERS[TESTS]
 MATCH = {"", "specified", "substitute", "unconfirmed"}
-CALC_SECONDS = 120
 
 
 class Report:
@@ -75,12 +77,20 @@ def rows_of(folder, path):
     return list(csv.reader(io.StringIO(read(folder, path))))
 
 
+def files_of(folder, stage):
+    """The stage's files; a revision without a model writes its cut list and stock plan itself."""
+    if stage == "materials" and not has(folder, packfill.PARTS):
+        return ("materials/bom.csv", "materials/cut-list.csv", "materials/stock-plan.csv")
+    return STAGES[stage]
+
+
 def check_files(folder, stage, r):
-    gone = [p for p in STAGES[stage] if not has(folder, p)]
+    wanted = files_of(folder, stage)
+    gone = [p for p in wanted if not has(folder, p)]
     if gone:
         r.note("files", "not written: " + ", ".join(gone) + " (say why in 'gaps')")
     errs = []
-    for p in STAGES[stage]:
+    for p in wanted:
         if not has(folder, p):
             continue
         if not read(folder, p).strip():
@@ -134,50 +144,63 @@ def check_basis(folder, r):
                 ["design/parameters.json must be one JSON object"])
 
 
-def check_calculations(folder, pack, revision, r):
-    if not has(folder, "engineering/calculations/results.json"):
-        return
-    errs = []
-    if has(folder, "engineering/calculations/calc.py"):
-        try:
-            run = subprocess.run([sys.executable, "engineering/calculations/calc.py"], cwd=folder,
-                                 capture_output=True, text=True, timeout=CALC_SECONDS)
-            if run.returncode != 0:
-                errs.append("calc.py ends with exit status %d: %s" % (run.returncode, " ".join(run.stderr.split())[-300:]))
-        except subprocess.TimeoutExpired:
-            errs.append(f"calc.py runs for more than {CALC_SECONDS} s")
+def check_reference(folder, r):
+    """The design starts from one that exists (as packs.reference_errors, which decides)."""
     try:
-        res = json.loads(read(folder, "engineering/calculations/results.json"))
-    except ValueError:
-        r.check("calculations.results", errs)
+        ref = json.loads(read(folder, "design/parameters.json")).get("reference")
+    except (OSError, ValueError, AttributeError):
+        ref = None
+    if not isinstance(ref, dict):
+        r.check("basis.reference", ["design/parameters.json has no 'reference': name the existing design this one adapts"])
         return
-    if not isinstance(res, dict):
-        r.check("calculations.results", errs + ["results.json must be one JSON object"])
+    held = {k: v.get("value") for k, v in ref.items() if isinstance(v, dict)}
+    errs = [f"reference.{k} is missing" for k in ("design", "source", "licence") if not str(held.get(k) or "").strip()]
+    dims = [1 for _, v, unit in packfill._leaves(ref) if isinstance(v, (int, float)) and not isinstance(v, bool)
+            and unit.strip() in ("mm", "cm", "m", "in", "deg")]
+    if len(dims) < 3:
+        errs.append(f"'reference' holds {len(dims)} published dimensions; it needs three or more, with units")
+    r.check("basis.reference", errs)
+
+
+def check_model(folder, r):
+    try:
+        res = packmodel.resolve(json.loads(read(folder, "design/parameters.json")), json.loads(read(folder, "design/model.json")))
+    except (OSError, ValueError) as e:
+        r.check("model.draws", [str(e)])
         return
-    for k, v in (("pack", pack), ("revision", revision)):
-        if res.get(k) != v:
-            errs.append(f"results.json {k} is {res.get(k)!r}, not {v!r}")
-    if has(folder, "design/parameters.json"):
-        with open(os.path.join(folder, "design/parameters.json"), "rb") as f:
-            sha = hashlib.sha256(f.read()).hexdigest()[:12]
-        if res.get("parameters_sha256_12") != sha:
-            errs.append(f"results.json parameters_sha256_12 is {res.get('parameters_sha256_12')!r}; "
-                        f"design/parameters.json's is {sha!r}")
-    checks = res.get("checks")
-    if not isinstance(checks, list) or not checks:
-        errs.append("results.json holds no 'checks' list")
-        checks = []
-    failing = []
-    for n, c in enumerate(checks):
-        miss = [k for k in ("id", "what", "value", "limit", "unit", "pass") if not isinstance(c, dict) or k not in c]
-        if miss:
-            errs.append(f"check {n + 1} lacks {', '.join(miss)}")
-        elif c["pass"] is not True:
-            failing.append(str(c["id"]))
-    r.check("calculations.results", errs)
-    if failing:
-        r.note("calculations.failing", "checks that do not pass: " + ", ".join(failing)
-               + " (say in 'gaps' what in the design or the basis must change)")
+    r.check("model.draws", res["errors"])
+    if not res["errors"]:
+        r.check("model.checks", packmodel.summary(res)["failing"])
+        r.check("model.found", res["warnings"])
+
+
+def check_numbers(folder, pack, revision, stage, r):
+    """What code writes from these files, and the value marks in their texts."""
+    held = packfill.read_folder(folder)
+    mine = {p: held[p] for p in files_of(folder, stage) if p in held}
+    earlier = {p: t for p, t in held.items() if p not in mine}
+    derived, errs = packfill.derive(mine, earlier, pack, revision)
+    r.check("numbers.derived", errs)
+    if errs:
+        return
+    now = {**earlier, **mine, **derived}
+    texts = {p: t for p, t in mine.items() if p.endswith(".md")}
+    if texts:
+        r.check("numbers.marks", packfill.missing_marks(mine, {**earlier, **derived}))
+        marks = packfill.marks(now)
+        r.check("numbers.typed", [x for p, t in texts.items() for x in packfill.typed_values(p, t, marks)])
+    if packcalc.RESULTS in derived:
+        failing = [f"{c['id']} ({c['what']})" for c in json.loads(derived[packcalc.RESULTS])["checks"] if not c["pass"]]
+        if failing:
+            r.note("calculations.failing", "checks that do not pass: " + ", ".join(failing)
+                   + " (say in 'gaps' what in the design or the basis must change)")
+
+
+def check_steps(folder, r):
+    if not has(folder, packfill.PARTS) or not has(folder, "construction/instructions.md"):
+        return
+    must, _ = packfill.qc({p: read(folder, p) for p in ("construction/instructions.md", packfill.PARTS)}, "", "")
+    r.check("build.parts", must)
 
 
 def check_costs(folder, r):
@@ -221,17 +244,23 @@ def check_build(folder, revision, r):
 def run(folder, pack, revision, stage):
     r = Report()
     check_files(folder, stage, r)
-    data = {p: read(folder, p) for p in STAGES[stage] if has(folder, p)}
-    r.check("engineering.data", validate(data, stage=stage, revision=revision))
+    files = files_of(folder, stage)
+    data = {p: read(folder, p) for p in files if has(folder, p)}
+    r.check("engineering.data", validate(data, stage="build" if stage == "tests" else None, revision=revision))
     check_statements(folder, pack, revision, stage, r)
     if stage == "basis":
         check_basis(folder, r)
-    elif stage == "calculations":
-        check_calculations(folder, pack, revision, r)
+        check_reference(folder, r)
+    elif stage == "model":
+        check_model(folder, r)
     elif stage == "costs":
         check_costs(folder, r)
     elif stage == "build":
+        check_steps(folder, r)
+    elif stage == "tests":
         check_build(folder, revision, r)
+    if not r.failed:
+        check_numbers(folder, pack, revision, stage, r)
     return r
 
 

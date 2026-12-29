@@ -28,49 +28,62 @@ import sys
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+
 # As orchestrator/app/packs.py STAGES (a test keeps them the same).
 STAGES = {
     "basis": ("design-basis.md", "design/parameters.json", "sources/sources.md", "ATTRIBUTION.md"),
     "model": ("design/model.json",),
-    "calculations": ("engineering/calculations/calc.py", "engineering/calculations/results.md",
-                     "engineering/calculations/results.json", "engineering/risk-assessment.md"),
-    "materials": ("materials/bom.csv", "materials/procurement.md", "materials/tools.csv",
-                  "materials/cut-list.csv", "materials/stock-plan.csv"),
-    "costs": ("materials/prices.csv", "materials/bom.csv", "economics/productive-economics.md"),
-    "build": ("construction/instructions.md", "commissioning/acceptance-tests.md",
-              "commissioning/test-record.csv"),
-    "operation": ("operation/operating-guide.md", "operation/maintenance.md", "README.md"),
+    "calculations": ("engineering/calculations/checks.json",),
+    "risk": ("engineering/risk-assessment.md",),
+    "materials": ("materials/bom.csv", "materials/stock.json"),
+    "tools": ("materials/procurement.md", "materials/tools.csv"),
+    "costs": ("materials/prices.csv",),
+    "economics": ("economics/productive-economics.md",),
+    "build": ("construction/instructions.md",),
+    "tests": ("commissioning/acceptance-tests.md", "commissioning/test-record.csv"),
+    "operation": ("operation/operating-guide.md", "operation/maintenance.md"),
+    "readme": ("README.md",),
 }
-# The accepted files each stage works from (the whole revision does not fit one request).
+_BASIS = ("design-basis.md", "design/parameters.json")
+_RESULTS = "engineering/calculations/results.json"
+# The accepted files each stage works from: those its decisions rest on, and those whose values it names.
 EARLIER = {
     "basis": (),
-    "model": ("design-basis.md", "design/parameters.json"),
-    "calculations": ("design-basis.md", "design/parameters.json", "sources/sources.md",
-                     "design/model.json", "design/parts.csv"),
-    "materials": ("design-basis.md", "design/parameters.json", "sources/sources.md",
-                  "engineering/calculations/results.md", "design/parts.csv"),
-    "costs": ("design-basis.md", "materials/bom.csv", "materials/procurement.md"),
-    "build": ("design-basis.md", "design/parameters.json", "engineering/calculations/results.md",
-              "engineering/risk-assessment.md", "materials/bom.csv", "materials/tools.csv",
-              "design/parts.csv"),
-    "operation": ("design-basis.md", "engineering/calculations/results.md",
-                  "engineering/risk-assessment.md", "materials/bom.csv",
-                  "construction/instructions.md", "commissioning/acceptance-tests.md"),
+    "model": _BASIS,
+    "calculations": (*_BASIS, "design/model.json", "design/parts.csv"),
+    "risk": (*_BASIS, _RESULTS, "design/parts.csv"),
+    "materials": (*_BASIS, "engineering/calculations/results.md", "design/parts.csv"),
+    "tools": (*_BASIS, "materials/bom.csv", "design/parts.csv"),
+    "costs": ("design/parameters.json", "materials/bom.csv", "materials/procurement.md"),
+    "economics": (*_BASIS, _RESULTS, "materials/bom.csv", "materials/prices.csv"),
+    "build": (*_BASIS, _RESULTS, "design/model.json", "design/parts.csv", "engineering/risk-assessment.md",
+              "materials/bom.csv", "materials/tools.csv", "materials/cut-list.csv", "materials/stock-plan.csv"),
+    "tests": (*_BASIS, _RESULTS, "design/parts.csv", "construction/instructions.md"),
+    "operation": (*_BASIS, _RESULTS, "engineering/risk-assessment.md", "materials/bom.csv", "design/parts.csv",
+                  "construction/instructions.md"),
+    "readme": (*_BASIS, _RESULTS, "materials/bom.csv", "materials/prices.csv", "design/parts.csv",
+               "commissioning/acceptance-tests.md", "operation/operating-guide.md"),
 }
 # The project's old-format build sections each stage can use.
 OLD_SECTIONS = {"basis": ("design",), "model": ("design",), "calculations": ("design", "test"),
-                "materials": ("bom",), "costs": ("bom",), "build": ("design", "test"), "operation": ("test",)}
+                "materials": ("bom",), "tools": ("bom",), "costs": ("bom",), "build": ("design",), "tests": ("test",),
+                "operation": ("test",)}
 # What each stage needs from the brief (a worker's context is limited).
 BRIEF = {
     "basis": ("design", "design_knowledge", "technology", "technology_knowledge", "capability_knowledge", "related_designs",
-              "project", "assessment_fit", "research", "safety_review", "earlier_build_sections", "sources"),
-    "model": ("design", "design_knowledge", "technology", "project"),
-    "calculations": ("design", "design_knowledge", "technology", "technology_knowledge", "project", "safety_review",
-                     "earlier_build_sections"),
-    "materials": ("design", "design_knowledge", "technology", "related_designs", "project", "earlier_build_sections", "sources"),
-    "costs": ("design", "design_knowledge", "project", "earlier_build_sections"),
-    "build": ("design", "design_knowledge", "technology", "project", "safety_review", "earlier_build_sections"),
-    "operation": ("design", "design_knowledge", "project", "research", "safety_review", "earlier_build_sections"),
+              "reference_packs", "project", "assessment_fit", "research", "safety_review", "earlier_build_sections", "sources"),
+    "model": ("design", "design_knowledge", "project"),
+    "calculations": ("design", "design_knowledge", "technology_knowledge", "safety_review", "earlier_build_sections"),
+    "risk": ("design", "design_knowledge", "technology_knowledge", "safety_review"),
+    "materials": ("design", "design_knowledge", "earlier_build_sections"),
+    "tools": ("design", "design_knowledge", "earlier_build_sections", "sources"),
+    "costs": ("design", "design_knowledge", "earlier_build_sections"),
+    "economics": ("design", "design_knowledge", "technology", "project"),
+    "build": ("design", "design_knowledge", "safety_review", "earlier_build_sections"),
+    "tests": ("design", "design_knowledge", "safety_review", "earlier_build_sections"),
+    "operation": ("design", "design_knowledge", "research", "safety_review", "earlier_build_sections"),
+    "readme": ("design", "project"),
 }
 LIMIT = 150_000  # packs.MAX_DRAFT_INPUT_CHARS
 
@@ -88,6 +101,11 @@ STAGE_TERMS = {  # the maintainer's stage table, 2026-12-27
              "tolerance tolerances interface interfaces fit",
     "calculations": "strength stress load loads bending shear deflection modulus density factor capacity span "
                     "mpa equation equations stiffness fatigue property properties limit limits",
+    "risk": "hazard injury injuries failure failures dust noise guard overload collapse limit limits",
+    "tools": "supplier suppliers availability available tool tools grade specification substitute lead",
+    "economics": "price prices cost costs euro life lifetime output yield budget",
+    "tests": "test tests acceptance criteria deflection tolerance measure measured proof load",
+    "readme": "function purpose user users limit limits",
     "materials": "species grade timber steel specification specifications stock section quantity quantities "
                  "availability available supplier moisture cost costs price",
     "costs": "price prices cost costs euro budget supplier",
@@ -273,7 +291,33 @@ def _research(questions: list) -> list:
     return out
 
 
-def brief(api: str, project: int | None, design: str, stage: str) -> dict:
+def reference_packs(packs_dir: str, about: set, most: int = 3) -> list:
+    """Applied Commons packs a design may start from: the newest revision whose every stage is written,
+    with its overall size and its parts, those that share most words with the design first."""
+    out = []
+    for pack in sorted(os.listdir(packs_dir)) if os.path.isdir(packs_dir) else []:
+        folder = os.path.join(packs_dir, pack)
+        for revision in sorted(os.listdir(folder), reverse=True) if re.fullmatch(r"AC-BP-[A-Z]{2}", pack) else []:
+            try:
+                with open(os.path.join(folder, revision, "manifest.json"), encoding="utf-8") as fh:
+                    man = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            status = man.get("status") or {}
+            if status.get("stages_pending") or not (man.get("calculations") or {}).get("checks_pass"):
+                continue
+            held = read_files(os.path.join(folder, revision), ("design/parts.csv", "materials/cut-list.csv"))
+            parts = held.get("design/parts.csv") or held.get("materials/cut-list.csv") or ""
+            shared = len(_words(str(man.get("title")) + " " + parts) & about)
+            if parts and shared:
+                out.append((shared, {"pack": f"{pack} revision {revision}", "title": man.get("title"),
+                                     "size_mm": man.get("variant"), "licence": (man.get("licences") or {}).get("hardware"),
+                                     "standing": status.get("release"), "parts": parts[:3000]}))
+            break
+    return [x for _, x in sorted(out, key=lambda x: -x[0])[:most]]
+
+
+def brief(api: str, project: int | None, design: str, stage: str, packs_dir: str | None = None) -> dict:
     """What AC knows about the design. An Applied Commons design has no
     catalogue project: its brief is the graph's (technology, capability,
     related designs) without a project's research."""
@@ -303,12 +347,13 @@ def brief(api: str, project: int | None, design: str, stage: str) -> dict:
                             for x in export["implementations"]
                             if x.get("kind") == "design" and x["code"] != design and tech
                             and x.get("technology") == d.get("technology")],
+        "reference_packs": reference_packs(packs_dir, about) if packs_dir and stage == "basis" else None,
         "project": {k: p.get(k) for k in ("id", "code", "name", "summary", "source_uris")} if p else None,
         "assessment_fit": (record.get("reviews") or [{}])[-1].get("fit"),
         "research": _research(record.get("questions") or []),
         "safety_review": record.get("safety"),
         "earlier_build_sections": {k: (record.get("build") or {}).get(k)
-                                   for k in OLD_SECTIONS[stage] if (record.get("build") or {}).get(k)},
+                                   for k in OLD_SECTIONS.get(stage, ()) if (record.get("build") or {}).get(k)},
         "sources": ([{"uri": e["source_uri"], "title": e.get("title")} for e in record.get("evidence") or []]
                     + [{"uri": a["source_uri"], "licence": a.get("licence"), "archived": a.get("kind")}
                        for a in record.get("archives") or []
@@ -350,21 +395,29 @@ def main() -> int:
     if args.stage not in STAGES:
         sys.exit(f"stage must be one of {list(STAGES)}")
     template = read_files(os.path.join(args.packs, args.template), STAGES[args.stage])
-    if args.stage == "model" and not template:
-        # No released pack has a model yet: the tool's own worked example stands in.
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+    if not template:  # no pack holds this file yet: the tool's own worked example stands in
+        import packcalc
+        import packdata
+        import packfill
         import packmodel
-        template = {"design/model.json": packmodel.example()}
+        template = {"model": {"design/model.json": packmodel.example()},
+                    "calculations": {packcalc.SHEET: packcalc.example()},
+                    "materials": {packdata.BOM: ",".join(packdata.HEADERS[packdata.BOM]) + "\n"},
+                    }.get(args.stage) or {STAGES[args.stage][0]: "(no example: the instructions say what it holds)\n"}
+        if args.stage == "materials":
+            template[packfill.STOCK_SHEET] = json.dumps({"format": packfill.STOCK_FORMAT, "kerf_mm": 3, "stocks": [], "not_cut": {}})
     earlier = read_files(os.path.join(args.packs, args.pack, args.revision), EARLIER[args.stage])
     previous = {}
     if args.redraft:
         job = get(args.api, f"/jobs/{args.redraft}")
         if not (job.get("output") or {}).get("files"):
             sys.exit(f"job {args.redraft} has no draft files")
-        previous = job["output"]["files"]
+        derived = set(job["output"].get("derived") or [])  # code writes these again
+        previous = {p: t for p, t in job["output"]["files"].items() if p not in derived
+                    and next((s for s, own in STAGES.items() if p in own), args.stage) == args.stage}
     req = {"project_id": args.project, "pack_id": args.pack, "revision": args.revision,
            "stage": args.stage, "title": args.title, "requested_by": args.by, "hazard": args.hazard,
-           "brief": brief(args.api, args.project, args.design, args.stage), "template": template,
+           "brief": brief(args.api, args.project, args.design, args.stage, args.packs), "template": template,
            "earlier": earlier, "previous": previous, "findings": findings_from(args.findings),
            "focus": args.focus}
     sizes = {"brief": len(json.dumps(req["brief"]))}

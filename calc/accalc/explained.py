@@ -150,6 +150,19 @@ EXPLAINED = {
         call=dict(b=45, h=45, he=22.5), result=4226.2,
         working="45 x 45 mm member loaded at mid-depth (h_e = 22.5 mm): "
                 "14 x 45 x sqrt(22.5 / (1 - 0.5)) = 14 x 45 x sqrt(45) = 4226 N."),
+    "fasteners.lateral_gap": dict(
+        title="Screw in shear across a gap",
+        equations=["M_1(F) + M_2(F) = F g", "M_i(F) = min(q_i (t_i^2 / 4 - a_i t_i / 2 - a_i^2 / 4), M_y - q_i a_i^2 / 2), "
+                   "a_i = F / q_i, q_i = f_h,i d"],
+        call=dict(fh1=29.0, t1=18, fh2=27.0, t2=40, d=6.0, my=9500, gap=13), result=904.32,
+        working="6 mm screw through 18 mm plywood and 13 mm of plasterboard into a stud: the force at which the "
+                "moments at the two faces just carry it across the gap is 904 N; with no gap it is 1496 N."),
+    "fasteners.head_pull_through": dict(
+        title="Head pull-through of a screw",
+        equations=["F_ax,Rk = f_head,k d_k^2 (rho_k / 350)^0.8"],
+        call=dict(dk=12, t=18, rho_k=630, panel=True), result=1230.34,
+        working="12 mm head on 18 mm birch plywood: density capped at 380 kg/m3, "
+                "8.0 x 144 x (380 / 350)^0.8 = 1230 N."),
     "fasteners.k_ser": dict(
         title="Slip modulus of a fastener",
         equations=["K_ser = rho_m^1.5 d / 23 (dowels, bolts, screws, predrilled nails)",

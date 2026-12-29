@@ -1,4 +1,8 @@
 """Engineering data shared by the standalone worker, API, exporter and site."""
+import base64
+import io
+import runpy
+import zipfile
 import json
 import pathlib
 import sys
@@ -29,12 +33,12 @@ def test_generated_templates_and_worker_are_self_contained(tmp_path):
     payload = packs.draft_input(request)
     assert payload["template"][p.BOM] == csv_file(p.BOM)
     assert p.VERSION in payload["instructions"]
-    ns = {"__name__": "worker"}
-    exec(payload["tools"]["stagecheck.py"], ns)
+    zipfile.ZipFile(io.BytesIO(base64.b64decode(payload["toolbox"]))).extract("tools/packdata.py", tmp_path)
+    ns = runpy.run_path(str(tmp_path / "tools/packdata.py"))
     assert ns["validate"](MATERIALS, stage="materials") == []
     assert ns["validate"]({**MATERIALS, p.BOM: "item,qty\nP1,1"}, stage="materials")
     with pytest.raises(ValueError, match="columns must be"):
-        packs.validate_draft(payload, {"files": {**MATERIALS, p.BOM: "item,qty\nP1,1"}, "summary": "test invalid header"})
+        packs.validate_draft(payload, {"files": {p.BOM: "item,qty\nP1,1"}, "summary": "test invalid header"})
 
 
 @pytest.mark.parametrize("path,row", [

@@ -42,13 +42,16 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draft_job import STAGES, call, get  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app"))
+import packcalc  # noqa: E402
 import packdata  # noqa: E402
+import packfill  # noqa: E402
 import packmodel  # noqa: E402
 
 SCHEMA = "ac-pack-manifest/0.2"
@@ -83,6 +86,9 @@ STAGE_OF: dict = {}
 for _s, _paths in STAGES.items():
     for _p in _paths:
         STAGE_OF.setdefault(_p, _s)  # the stage that first writes it
+# What code writes, or an earlier format's stage wrote, goes with the stage it comes from.
+STAGE_OF.update({"engineering/calculations/calc.py": "calculations", packcalc.RESULTS: "calculations",
+                 packcalc.REPORT: "calculations", packdata.CUT: "materials", packdata.STOCK: "materials"})
 # A carried file that no stage names goes with the stage whose folder holds it (an earlier
 # revision's drawings, figures or vendored calculation library); the first match decides.
 STAGE_DIRS = (("sources/", "basis"), ("engineering/calculations/", "calculations"), ("design/", "model"),
@@ -202,6 +208,45 @@ def carried_deliverables(d: dict, earlier: dict, folder: str, stages: list[str])
         if paths and all(carry_stage(p) in stages and os.path.exists(os.path.join(folder, p)) for p in paths):
             out[key] = paths if isinstance(was, list) else was
     return out
+
+
+CALC = '''#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Works out this revision's calculation sheet (checks.json) again: results.json and results.md.
+
+    python3 engineering/calculations/calc.py
+
+The arithmetic is packcalc.py and the Applied Commons calculation library (accalc/), beside this file."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import packcalc  # noqa: E402
+
+sys.exit(packcalc.main(["calc.py", os.path.join(HERE, "..", ".."), "{pack}", "{revision}", "--write"]))
+'''
+
+
+def calculation_tool(folder: str, packs_dir: str, pack: str, revision: str) -> dict | None:
+    """With a calculation sheet in the revision: the tool that works it out and the whole library
+    beside it, so the pack stands alone. Returns what the manifest says of the library."""
+    if not os.path.exists(os.path.join(folder, packcalc.SHEET)):
+        return None
+    here = os.path.join(folder, "engineering/calculations")
+    write(folder, "engineering/calculations/calc.py", CALC.format(pack=pack, revision=revision))
+    for tool in (packcalc, packmodel):
+        shutil.copyfile(tool.__file__, os.path.join(here, os.path.basename(tool.__file__)))
+    library = os.path.join(os.path.dirname(packs_dir), "calc", "accalc")
+    copy = os.path.join(here, "accalc")
+    shutil.rmtree(copy, ignore_errors=True)
+    os.makedirs(copy)
+    for name in sorted(os.listdir(library)):
+        if name.endswith(".py"):
+            shutil.copyfile(os.path.join(library, name), os.path.join(copy, name))
+    with open(os.path.join(library, "__init__.py"), encoding="utf-8") as fh:
+        version = re.search(r'^VERSION = "([^"]+)"', fh.read(), re.M).group(1)
+    return {"name": "accalc", "path": "engineering/calculations/accalc", "version": version}
 
 
 def model_files(folder: str, pack: str, revision: str, title: str) -> tuple[dict, dict | None]:
@@ -387,7 +432,7 @@ def main() -> int:
         "root: `Licence-Hardware.md`, `Licence-Docs.md`, `Licence.md`).\n\n| Files | Licence |\n|---|---|\n"
         "| Design files: `design/`, `materials/` | CERN-OHL-S-2.0 |\n"
         "| Documents: all `.md` files | CC-BY-SA-4.0 |\n"
-        "| Software: `engineering/calculations/calc.py`, `tools/` | GPL-3.0-or-later |\n\n"
+        "| Software: the `.py` files in `engineering/calculations/` and `tools/` | GPL-3.0-or-later |\n\n"
         "Upstream designs and third-party material keep their own licences: see `ATTRIBUTION.md`.\n"))
     write(folder, "CHANGELOG.md", (
         f"# Change log\n\n## Revision {args.revision} (draft {today})\n\n"
@@ -403,6 +448,10 @@ def main() -> int:
             "signed test records from builds go here, named by test id (commissioning/test-record.csv).\n"))
     params = os.path.join(folder, "design/parameters.json")
     derived, model = model_files(folder, args.pack, args.revision, args.title)
+    made, unfilled = packfill.fill_folder(packfill.read_folder(folder), args.pack, args.revision)
+    for path, text in made.items():
+        write(folder, path, text)
+    library = calculation_tool(folder, packs_dir, args.pack, args.revision)
     d, blockers = deliverables(folder, pairs(args.missing), pairs(args.not_applicable), derived)
     if carried:
         try:
@@ -412,7 +461,8 @@ def main() -> int:
             earlier = {}
         d = carried_deliverables(d, earlier, folder, carried)
         blockers = sorted({v["missing"] for v in d.values() if isinstance(v, dict) and "missing" in v})
-    pending = [s for s in STAGES if s not in carried and s not in {x["stage"] for x in drafted}]
+    pending = [s for s in STAGES if s not in carried and not any(
+        x["stage"] == s or any(STAGE_OF.get(p) == s for p in x["files"]) for x in drafted)]
     model_blockers, model_notes = [], []
     if model:
         if model["errors"]:
@@ -430,13 +480,14 @@ def main() -> int:
         "graph": {"design": args.design,
                   "capabilities": [c for c in [design.get("primary_capability")] if c]},
         "licences": LICENCES,
-        "calculations": calculations(folder),
+        "calculations": {**calculations(folder), **({"library": library} if library else {})},
         **({"cost": priced} if priced else {}),
         **({"variant": {k: int(v) if float(v).is_integer() else v
                         for k, v in zip(("length", "width", "height"), model["size"])}}
            if model and model.get("size") else {}),
         "status": {"release": "draft", "build_ready": False,
-                   "blockers": STANDING + blockers + model_blockers + unpriced,
+                   "blockers": STANDING + blockers + model_blockers + unpriced
+                   + [f"not worked out: {x}" for x in unfilled],
                    "limitations": ["a draft: not built, not independently reviewed, not released"]
                    + ([f"the {', '.join(carried)} stage{'s are' if len(carried) > 1 else ' is'} carried unchanged "
                        f"from revision {args.carried_from}"] if carried else [])
@@ -461,6 +512,17 @@ def main() -> int:
     write(folder, "manifest.json", json.dumps(man, indent=2) + "\n")
     print(f"{folder}: {len(files)} files; blockers {len(blockers)}")
     results = check(packs_dir, unit, folder, man)
+    held = packfill.read_folder(folder)
+    must, look = packfill.qc(held, args.pack, args.revision)
+    try:
+        failing = [f"{c['id']} {c['what']}" for c in json.loads(held.get(packcalc.RESULTS) or "{}").get("checks") or []
+                   if not c.get("pass")]
+    except (ValueError, AttributeError, KeyError):
+        failing = []
+    for name, said in (("numbers.filled", unfilled), ("calculations.pass", failing), ("files.agree", must)):
+        results += [{"unit": unit, "check": name, "pass": False, "detail": x} for x in said[:6]]
+    for x in look:  # for the reader of the whole pack, not a failure
+        print("LOOK " + " ".join(x.split())[:400])
     for x in results:
         print("%-4s %-26s %s" % ("ok" if x["pass"] else "FAIL", x["check"], x["detail"][:600]))
     return 0 if all(x["pass"] for x in results) else 1

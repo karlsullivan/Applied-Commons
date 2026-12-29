@@ -1,10 +1,12 @@
 """The stage checks a pack draft's worker runs before returning (app/stagecheck.py), and the draft
 instructions that ask for them (maintainer 2026-12-28)."""
-import hashlib
+import base64
+import io
 import json
 import os
 import pathlib
 import sys
+import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "app"))
 import packs  # noqa: E402
@@ -13,6 +15,15 @@ import stagecheck as S  # noqa: E402
 PACK, REV = "AC-BP-XX", "A"
 ROWS = "\n".join(f"| {q} | stated |" for q in S.REQUIREMENTS)
 BASIS = f"# Thing: design basis\n\n{PACK} revision {REV}\n\n## Requirements\n\n| Requirement | Value |\n|---|---|\n{ROWS}\n\n## Parameters\n"
+
+
+def _v(value, unit="mm"):
+    return {"value": value, "unit": unit, "source": "the plan, sheet 1"}
+
+
+PARAMS = {"height": _v(900), "reference": {
+    "design": _v("Farm shelf, plan 5", "-"), "source": _v("https://example.org/plan5", "-"), "licence": _v("public domain", "-"),
+    "height": _v(914), "width": _v(1220), "depth": _v(305)}}
 
 
 def put(folder, files):
@@ -34,10 +45,22 @@ def test_the_checks_are_the_pipelines():
 
 
 def test_a_basis_passes_with_every_requirement_and_its_revision_stated(tmp_path):
-    folder = put(tmp_path, {"design-basis.md": BASIS, "design/parameters.json": '{"height": {"value": 900, "unit": "mm", "source": "drawing"}}',
-                            "sources/sources.md": "# Sources\n", "ATTRIBUTION.md": "# Attribution\n"})
+    folder = put(tmp_path, {"design-basis.md": BASIS, "design/parameters.json": json.dumps(PARAMS),
+                            "sources/sources.md": f"# Sources\n\n{PACK} revision {REV}\n",
+                            "ATTRIBUTION.md": f"# Attribution\n\n{PACK} revision {REV}\n"})
     r = S.run(folder, PACK, REV, "basis")
     assert not r.failed, r.lines
+
+
+def test_a_basis_starts_from_an_existing_design_with_its_dimensions(tmp_path):
+    files = {"design-basis.md": BASIS, "sources/sources.md": f"# Sources\n\n{PACK} revision {REV}\n",
+             "ATTRIBUTION.md": f"# Attribution\n\n{PACK} revision {REV}\n"}
+    none = S.run(put(tmp_path / "none", {**files, "design/parameters.json": json.dumps({"height": PARAMS["height"]})}),
+                 PACK, REV, "basis")
+    assert none.failed and "name the existing design" in "\n".join(none.lines)
+    two = {**PARAMS, "reference": {k: v for k, v in PARAMS["reference"].items() if k != "depth"}}
+    few = S.run(put(tmp_path / "few", {**files, "design/parameters.json": json.dumps(two)}), PACK, REV, "basis")
+    assert few.failed and "holds 2 published dimensions" in "\n".join(few.lines)
 
 
 def test_a_basis_fails_on_a_missing_row_another_revision_and_bad_json(tmp_path):
@@ -54,26 +77,25 @@ def test_a_basis_fails_on_a_missing_row_another_revision_and_bad_json(tmp_path):
     assert lines(r, "NOTE files") and "ATTRIBUTION.md" in lines(r, "NOTE files")[0]
 
 
-def calc_files(sha_of, passes=True, code="import sys\nsys.exit(0)\n"):
-    results = {"pack": PACK, "revision": REV, "parameters_sha256_12": sha_of,
-               "checks": [{"id": "C1", "what": "bending", "value": 5, "limit": 10, "unit": "MPa", "pass": passes}]}
-    return {"design/parameters.json": '{"span": 900}\n',
-            "engineering/calculations/calc.py": code,
-            "engineering/calculations/results.json": json.dumps(results),
-            "engineering/calculations/results.md": f"# Results\n\n{PACK} revision {REV}\n",
-            "engineering/risk-assessment.md": "# Risks\n"}
+SHEET = {"format": "ac-pack-calc/1", "constants": {"most": {"value": 500, "unit": "N", "source": "the basis"}}, "values": [
+    {"id": "load", "what": "load on the shelf", "expr": "=span * 0.5", "unit": "N", "basis": "0.5 N for each mm of span"}],
+    "checks": [{"id": "C1", "what": "shelf load", "covers": "shelf overload", "value": "=load", "limit": "=most", "sense": "max",
+                "unit": "N"}], "assumptions": []}
 
 
-def test_calculations_run_calc_py_and_tie_results_to_the_parameters(tmp_path):
-    sha = hashlib.sha256(b'{"span": 900}\n').hexdigest()[:12]
-    ok = S.run(put(tmp_path / "ok", calc_files(sha)), PACK, REV, "calculations")
+def test_calculations_are_worked_out_by_code(tmp_path):
+    def sheet(folder, change=lambda s: None):
+        s = json.loads(json.dumps(SHEET))
+        change(s)
+        return S.run(put(tmp_path / folder, {
+            "design/parameters.json": '{"span": {"value": 900, "unit": "mm", "source": "plan"}}\n',
+            "engineering/calculations/checks.json": json.dumps(s)}), PACK, REV, "calculations")
+    ok = sheet("ok")
     assert not ok.failed, ok.lines
-    stale = S.run(put(tmp_path / "stale", calc_files("0" * 12)), PACK, REV, "calculations")
-    assert stale.failed and "parameters_sha256_12" in "\n".join(stale.lines)
-    broken = S.run(put(tmp_path / "broken", calc_files(sha, code="raise SystemExit(3)\n")), PACK, REV, "calculations")
-    assert broken.failed and "exit status 3" in "\n".join(broken.lines)
+    unknown = sheet("unknown", lambda s: s["values"][0].update(expr="=width * 0.5"))
+    assert unknown.failed and "width" in "\n".join(unknown.lines)
     # A check that does not pass is the design's problem, said in 'gaps', not the files'.
-    failing = S.run(put(tmp_path / "failing", calc_files(sha, passes=False)), PACK, REV, "calculations")
+    failing = sheet("failing", lambda s: s["constants"]["most"].update(value=400))
     assert not failing.failed and "C1" in lines(failing, "NOTE calculations.failing")[0]
 
 
@@ -89,35 +111,36 @@ def test_build_tests_agree_and_none_is_marked_done(tmp_path):
                                                   "| T1 | load |\n| T2 | level |\n",
              "construction/instructions.md": f"# Build\n\n{PACK} revision {REV}\n"}
     ok = S.run(put(tmp_path / "ok", {**files, "commissioning/test-record.csv": f"{head}\nT1,,,A,,,,,\nT2,,,A,,,,,\n"}),
-               PACK, REV, "build")
+               PACK, REV, "tests")
     assert not ok.failed, ok.lines
     bad = S.run(put(tmp_path / "bad", {**files, "commissioning/test-record.csv": f"{head}\nT1,,,A,,,,pass,\n"}),
-                PACK, REV, "build")
+                PACK, REV, "tests")
     text = "\n".join(bad.lines)
     assert bad.failed and "T2" in text and "nobody has tested it" in text
 
 
 def test_every_stage_carries_the_checks_and_the_basis_leaves_strength_to_the_calculations():
+    def names(payload):
+        return set(zipfile.ZipFile(io.BytesIO(base64.b64decode(payload["toolbox"]))).namelist())
+
     def request(stage, **kw):
         return packs.DraftRequest(project_id=None, pack_id="AC-BP-HP", revision="A", stage=stage,
                                   title="Afridev hand pump", requested_by="maintainer (test)",
                                   brief={"design": {"code": "afridev-hand-pump"}},
                                   template={packs.STAGES[stage][0]: "x"}, **kw)
     basis = packs.draft_input(request("basis"))
-    assert set(basis["tools"]) == {"stagecheck.py"}
-    assert "from packdata import" not in basis["tools"]["stagecheck.py"]
-    compile(basis["tools"]["stagecheck.py"], "stagecheck.py", "exec")
-    assert "python3 stagecheck.py <folder> AC-BP-HP A basis" in basis["instructions"]
+    assert "tools" not in basis and names(basis) >= {"tools/stagecheck.py", "tools/packdata.py"}
+    assert "python3 tools/stagecheck.py pack AC-BP-HP A basis" in basis["instructions"]
     assert "does not check strength, stiffness or stability" in basis["instructions"]
-    assert "with python3 and copy the printed value" in basis["instructions"]
+    assert "never do arithmetic by hand" in basis["instructions"]
     calc = packs.draft_input(request("calculations"))
     assert "does not check strength" not in calc["instructions"]
-    assert "python3 stagecheck.py <folder> AC-BP-HP A calculations" in calc["instructions"]
-    assert set(packs.draft_input(request("model"))["tools"]) == {"stagecheck.py", "model.py", "MODEL-GUIDE.md"}
+    assert "python3 tools/stagecheck.py pack AC-BP-HP A calculations" in calc["instructions"]
+    assert "tools/MODEL-GUIDE.md" in names(packs.draft_input(request("model")))
 
 
 def test_the_script_runs_from_the_command_line(tmp_path, capsys):
-    folder = put(tmp_path, {"design-basis.md": BASIS})
+    folder = put(tmp_path, {"design-basis.md": BASIS, "design/parameters.json": json.dumps(PARAMS)})
     assert S.main(["stagecheck.py", folder, PACK, REV, "basis"]) == 0
     assert "ok   contract.requirements" in capsys.readouterr().out
     assert S.main(["stagecheck.py", folder, PACK, REV, "nonsense"]) == 2

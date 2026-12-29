@@ -152,6 +152,27 @@ def test_splitting():
     near(F.splitting(45, 45, 22.5), 14 * 45 * math.sqrt(45))     # 4226 N
 
 
+def test_a_gap_weakens_a_screw_and_no_gap_is_the_johansen_joint():
+    args = dict(fh1=29.0, t1=18, fh2=29.0, t2=40, d=6.0, my=9500)
+    fits = [F.lateral_gap(gap=g, **args) for g in (0, 5, 13, 30)]
+    assert fits == sorted(fits, reverse=True) and fits[-1] > 0
+    # The six modes of eq. (8.6) without the 1.05 and 1.15 factors: no gap lies between them and the code's value.
+    code, _ = F.johansen_timber(18, 40, 6.0, 29.0, 9500)
+    assert code / 1.15 - 1 <= fits[0] <= code + 1
+
+
+def test_head_pull_through_caps_a_panel():
+    near(F.head_pull_through(12, 18, 630, True), 8 * 144 * (380 / 350) ** 0.8)
+    near(F.head_pull_through(12, 45, 350, False), 10.5 * 144)
+    near(F.head_pull_through(12, 21, 350, True), 10.5 * 144)
+    try:
+        F.head_pull_through(12, 9, 630, True)
+    except OutOfScope:
+        pass
+    else:
+        raise AssertionError("a 9 mm panel is outside the ETA")
+
+
 def test_k_ser():
     near(F.k_ser(420, 5), 420 ** 1.5 * 5 / 23)                   # 1871 N/mm
     near(F.k_ser(420, 5, steel_to_timber=True), 2 * 420 ** 1.5 * 5 / 23)

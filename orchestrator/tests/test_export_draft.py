@@ -55,7 +55,7 @@ def test_a_file_goes_with_the_stage_that_writes_it_or_whose_folder_holds_it():
     assert ed.carry_stage("design/drawings/QQ-001.svg") == "model"
     assert ed.carry_stage("construction/figures/step-1.svg") == "build"
     assert ed.carry_stage("engineering/calculations/accalc/timber.py") == "calculations"
-    assert ed.carry_stage("engineering/risk-assessment.md") == "calculations"
+    assert ed.carry_stage("engineering/risk-assessment.md") == "risk"
     assert ed.carry_stage("materials/prices.csv") == "costs"
     assert ed.carry_stage("materials/bom.csv") == "materials"
     for path in ("manifest.json", "CHANGELOG.md", "engineering/review.md", "okh.yml", "pack.html", "tools/build.py"):
@@ -79,7 +79,7 @@ def test_a_carried_test_record_moves_only_the_tests_not_done(tmp_path):
     make(tmp_path, dict(OLD, **{"commissioning/test-record.csv": (
         "test,date,tester,revision,as_built_changes,measured,predicted_or_limit,result,notes\n"
         "T1,,,B,,,within 10 mm,,\nT2,2026-12-20,KS,B,,8 mm,within 10 mm,pass,\nT3,,,B,,,<= 3.7 mm,not done,\n")}))
-    ed.carry(str(tmp_path), PACK, "B", "C", ["build"])
+    ed.carry(str(tmp_path), PACK, "B", "C", ["tests"])
     rows = (tmp_path / PACK / "C/commissioning/test-record.csv").read_text().splitlines()
     assert [r.split(",")[3] for r in rows[1:]] == ["C", "B", "C"]
 
@@ -117,7 +117,7 @@ def test_an_export_records_the_carried_stages_and_the_stages_still_to_draft(tmp_
                                 "T1,Board,m,5,yes,2026-01-02,Seller,https://example.org,,EU,specified,\n",
         "commissioning/test-record.csv": "test,date,tester,revision,as_built_changes,measured,"
                                          "predicted_or_limit,result,notes\nT1,,,B,,,5 mm,,\n"})
-    stages = ["model", "materials", "costs", "build", "operation"]
+    stages = [s for s in ed.STAGES if s not in ("basis", "calculations")]
     ed.carry(str(tmp_path), PACK, "B", "C", stages)
     job = {"id": 3286, "status": "completed", "worker": "apollo-hermes", "completed_at": "2026-12-27T22:52:36",
            "input": {"format": "ac-pack-draft/1", "pack_id": PACK, "revision": "C", "stage": "basis"},
@@ -151,4 +151,4 @@ def test_an_export_without_carried_stages_lists_every_stage_not_drafted(tmp_path
     assert ed.main() == 0
     man = json.loads((tmp_path / PACK / "A/manifest.json").read_text())
     assert "carried" not in man
-    assert man["status"]["stages_pending"] == ["model", "calculations", "materials", "costs", "build", "operation"]
+    assert man["status"]["stages_pending"] == [s for s in ed.STAGES if s != "basis"]

@@ -3788,7 +3788,9 @@ def test_a_pack_draft_is_a_focused_build_pack_job_that_stores_its_files(client, 
 
     job, done = run_job(client, "build-pack", draft_out(**{
         "design-basis.md": "# AC-BP-HP revision A\r\n\r\n## Requirements\r\n",
-        "design/parameters.json": '{"cylinder_bore": {"value": 50, "unit": "mm", "source": "s"}}'}))
+        "design/parameters.json": json.dumps({"reference": {k: {"value": v, "unit": u, "source": "s"} for k, v, u in (
+            ("design", "Afridev", "-"), ("source", "https://example.org/afridev", "-"), ("licence", "public domain", "-"),
+            ("bore", 50, "mm"), ("stroke", 225, "mm"), ("handle", 900, "mm"))}})}))
     assert done.status_code == 200, done.text
     assert job["input"]["format"] == "ac-pack-draft/1"
     assert "Write only these files: design-basis.md, design/parameters.json" in job["input"]["instructions"]
@@ -3820,7 +3822,7 @@ def test_a_pack_draft_writes_only_its_stage_files(client):
                        ("basis", draft_out(**{"../design-basis.md": "x"})),
                        ("basis", draft_out(**{"design-basis.md": "  \n"})),
                        ("basis", draft_out()),
-                       ("build", draft_out(**{"commissioning/test-record.csv": "test,result\nT1,\n"})),
+                       ("tests", draft_out(**{"commissioning/test-record.csv": "test,result\nT1,\n"})),
                        ("materials", draft_out(**{"materials/bom.csv": "just one column\n"}))):
         with pytest.raises(ValueError):
             packs.validate_draft({"stage": stage}, bad)
@@ -3860,8 +3862,8 @@ def test_the_model_stage_is_checked_by_the_model_tool(client):
     assert r.status_code == 200, r.text
     job, done = run_job(client, "build-pack", draft_out(**{"design/model.json": packmodel.example()}))
     assert done.status_code == 200, done.text
-    assert set(job["input"]["tools"]) == {"model.py", "MODEL-GUIDE.md", "stagecheck.py"}
-    assert "python3 model.py" in job["input"]["instructions"]
+    assert "tools" not in job["input"] and job["input"]["toolbox"]
+    assert "tools/MODEL-GUIDE.md" in job["input"]["instructions"]
     assert job["input"]["files_allowed"] == ["design/model.json"]
     out = sql("SELECT output FROM jobs WHERE id = %s", job["id"])[0][0]
     assert out["model"]["failing"] == [] and out["model"]["errors"] == [] and out["model"]["parts"] == 9
@@ -3876,8 +3878,6 @@ def test_the_model_stage_is_checked_by_the_model_tool(client):
     failing["checks"].append({"id": "C9", "what": "never true", "expr": "=1 > 2"})
     kept = packs.validate_draft(job["input"], draft_out(**{"design/model.json": json.dumps(failing)}))
     assert kept["model"]["failing"] == ["C9: never true"]
-    # Other stages carry the stage checks only.
-    assert set(packs.draft_input(packs.DraftRequest(**draft_request()))["tools"]) == {"stagecheck.py"}
 
 
 def test_pack_drafts_do_not_complete_a_project(client):
@@ -3897,7 +3897,7 @@ def test_the_draft_scripts_know_the_stages(client):
     script = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(script)
     assert script.STAGES == packs.STAGES
-    assert set(script.EARLIER) == set(script.OLD_SECTIONS) == set(script.BRIEF) == set(packs.STAGES)
+    assert set(script.EARLIER) == set(script.BRIEF) == set(packs.STAGES) >= set(script.OLD_SECTIONS)
     assert script.LIMIT == packs.MAX_DRAFT_INPUT_CHARS
     assert set(script.STAGE_TERMS) == set(packs.STAGES)
 

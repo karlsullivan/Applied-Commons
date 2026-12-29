@@ -58,12 +58,16 @@ SCHEMA = {
                 "location": {"type": "string"},
                 "defect": {"type": "string"},
                 "correction": {"type": "string"},
-                "evidence": {"type": "string"}},
-            "required": ["severity", "location", "defect", "correction", "evidence"]}}},
+                "evidence": {"type": "string"},
+                "calculation": {"type": "object", "properties": {
+                    "expression": {"type": "string"}, "result": {"type": "number"}},
+                    "required": ["expression", "result"]}},
+            "required": ["severity", "location", "defect", "correction", "evidence", "calculation"]}}},
     "required": ["verdict", "findings"],
 }
 SHAPE = ('{"verdict": "pass|revise|escalate|reject", "findings": [{"severity": "minor|major|critical", '
-         '"location": "file that must change", "defect": "...", "correction": "...", "evidence": "..."}]}')
+         '"location": "file that must change", "defect": "...", "correction": "...", "evidence": "...", '
+         '"calculation": {"expression": "numbers only, e.g. 1.35*400*0.6/2, or empty", "result": 0}}]}')
 SEVERITY = {"critical": "blocker", "major": "major", "minor": "minor"}
 RECOMMENDATION = {"pass": "approve", "revise": "revise", "escalate": "revise", "reject": "reject"}
 AREAS = (("engineering/calculations", "calculations"), ("design-basis", "design-basis"),
@@ -185,7 +189,8 @@ def to_result(obj, inp):
             issue += " Evidence: " + f["evidence"].strip()
         findings.append({"area": area_of(path or f["location"]), "severity": SEVERITY[f["severity"]],
                          "file": path[:200], "location": clip(f["location"], 300), "issue": clip(issue, 1500),
-                         "suggestion": clip(f["correction"], 1500), "source_url": None})
+                         "suggestion": clip(f["correction"], 1500), "source_url": None,
+                         "calculation": f["calculation"] if isinstance(f.get("calculation"), dict) else None})
     count = {s: sum(1 for f in obj["findings"][:60] if f["severity"] == s) for s in SEVERITY}
     verdict = obj["verdict"]
     summary = (f"Stage review by Mistral 5 Nano: verdict {verdict}, {len(findings)} findings "
