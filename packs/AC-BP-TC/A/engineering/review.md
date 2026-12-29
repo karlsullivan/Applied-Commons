@@ -1,6 +1,6 @@
 # Review record
 
-**Status: held for the maintainer: the calculations job could not be queued: sign-basis.md, design/parameters.json, sources/sources.md, design/model.json, design/parts.csv sizes: {'brief': 19731, 'template': 38749, 'earlier': 52005, 'previous': 62433} total 172918 limit 150000.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
+**Status: held for the maintainer: the calculations job could not be queued: sign-basis.md, design/parameters.json, sources/sources.md, design/model.json, design/parts.csv sizes: {'brief': 19773, 'template': 38749, 'earlier': 52005, 'previous': 62433} total 172960 limit 150000.** Nothing in this revision is released, built or tested, and the pack has not had its independent review before release.
 
 ## Stage reviews
 
