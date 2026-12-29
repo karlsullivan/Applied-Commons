@@ -1,8 +1,8 @@
 {
  "format": "ac-productive-system/1",
  "code": "timber-conversion",
- "revision": "B",
- "date": "2026-12-28",
+ "revision": "C",
+ "date": "2026-12-29",
  "title": "Timber conversion: from standing tree to finished product",
  "status": "Draft: composed from sources and pack calculations; nothing in it has been measured",
  "map": "local-timber-conversion",
@@ -49,6 +49,233 @@
    {"stage": "Finished kiln-dried stock", "percent": 40, "material": "bought-stock"}
   ]
  },
+ "stages": [
+  {
+   "stage": 1,
+   "name": "Green wood: handles, stakes and small round parts",
+   "equipment": [
+    "The starting tools of the woodworking workshop (its stage 1), with the hand saw, plane, chisel and long drill bits the pack lists",
+    "Drawknife and spokeshave",
+    "Short, straight green logs of small diameter: no sawmill or drying shed is needed"
+   ],
+   "technologies": [
+    "ws-green-woodworking"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-HS",
+     "revision": "B",
+     "role": "shaving horse: holds green wood for the drawknife (made from bought timber)"
+    }
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "102.47 EUR",
+     "unit": "materials for the shaving horse",
+     "basis": "AC-BP-HS B bill of materials, every line priced (29 Dec 2026)."
+    },
+    {
+     "state": "unknown",
+     "basis": "The drawknife and spokeshave are not priced. The starting tools are costed in the woodworking workshop's sequence."
+    }
+   ],
+   "enables": "Tool handles, stakes and shakes made straight from the log. About a day to build the horse (the pack's estimate).",
+   "sources": []
+  },
+  {
+   "stage": 2,
+   "name": "Air drying, with the boards sawn by someone else",
+   "equipment": [
+    "Boards sawn from your logs by a regional sawmill or mobile sawing service, or bought green",
+    "Sawhorses, circular saw and drill/driver; a rip fence for the stickers",
+    "Spade, hammer drill with a 14 mm masonry bit, and a load cell or 300 kg crane scale for the anchor proof test",
+    "Moisture meter, a scale reading to 1 g and an oven for the sample boards"
+   ],
+   "technologies": [
+    "timber-air-drying",
+    "ws-timber-moisture-metering"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-SH",
+     "revision": "B",
+     "role": "sawhorses to cut the rack's parts on, if you have none"
+    },
+    {
+     "pack": "AC-BP-DR",
+     "revision": "D",
+     "role": "outdoor drying rack with a roof strapped to buried anchors"
+    }
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "1,146.78 EUR",
+     "unit": "materials for the drying rack",
+     "basis": "AC-BP-DR D bill of materials, every line priced (29 Dec 2026)."
+    },
+    {
+     "state": "calculated",
+     "value": "112.05 EUR, plus 2 lines not yet priced",
+     "unit": "materials for the sawhorse pair",
+     "basis": "AC-BP-SH B bill of materials at its dated prices."
+    },
+    {
+     "state": "evidenced",
+     "value": "59.00 EUR",
+     "unit": "for a moisture meter",
+     "basis": "Yato 4-in-1 detector, wood range 5 to 50% as the seller states it. Greener wood is measured by weighing and oven drying, as the pack describes.",
+     "source": "espak-ee"
+    },
+    {
+     "state": "unknown",
+     "basis": "Sawing service, logs and the load cell are not priced."
+    }
+   ],
+   "enables": "Your own boards: about 3.0 m3 of 25 mm boards a batch, at 20% moisture after about 60 days if stacked in early summer, 120 days or more from autumn (southern Wisconsin; slower where it is colder). They serve unheated buildings, outdoor work and parts that carry no load. About two and a half days to build the rack.",
+   "sources": [
+    "fpl-gtr-117",
+    "espak-ee"
+   ]
+  },
+  {
+   "stage": 3,
+   "name": "Sorting and dry storage",
+   "equipment": [
+    "Rule, gauges and the written grading rules",
+    "A dry building with stud walls to anchor the rack to"
+   ],
+   "technologies": [
+    "timber-visual-strength-grading",
+    "ws-modular-storage"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-ST",
+     "revision": "B",
+     "role": "storage rack: timber on two levels, sheets on edge, shelves"
+    }
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "578.61 EUR, plus 3 lines not yet priced",
+     "unit": "materials for the rack",
+     "basis": "AC-BP-ST B bill of materials at its dated prices."
+    },
+    {
+     "state": "unknown",
+     "basis": "The grading rules and a trained grader are not priced."
+    }
+   ],
+   "enables": "Boards sorted by size and use and kept straight. The rack holds about 0.89 m3 of timber, under a third of one drying batch: the rest stays stickered under a roof. Boards replace bought C18 or C24 only after a trained grader has graded them to that class.",
+   "sources": [
+    "insta-142"
+   ]
+  },
+  {
+   "stage": 4,
+   "name": "Making products and using the residues",
+   "equipment": [
+    "The woodworking workshop of stages 1 to 3 in its own sequence",
+    "Separate bins for clean wood and for treated, glued or coated wood",
+    "A covered store off the ground for fuelwood"
+   ],
+   "technologies": [
+    "wood-hand-and-power-tools",
+    "timber-firewood-seasoning"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-CH",
+     "revision": "B",
+     "role": "mobile chicken house: uses clean softwood shavings as litter (its structure is bought graded and treated timber)"
+    }
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "1,418.52 EUR, plus 21 lines not yet priced",
+     "unit": "materials for one chicken house",
+     "basis": "AC-BP-CH B bill of materials at its dated prices."
+    },
+    {
+     "state": "unknown",
+     "basis": "The bins and fuelwood store are not priced."
+    }
+   ],
+   "enables": "Shelving, boxes, cladding and other parts that carry no load, from your own boards. Clean offcuts become fuelwood once below 20% moisture; clean, dry softwood shavings become poultry litter.",
+   "sources": [
+    "epa-burnwise",
+    "bc-bedding",
+    "jacob-litter"
+   ]
+  },
+  {
+   "stage": 5,
+   "name": "Drying for heated rooms",
+   "equipment": [
+    "Solar kiln: an insulated chamber with a sloped clear roof, fans and vents",
+    "Moisture meter and sample boards from stage 2"
+   ],
+   "technologies": [
+    "timber-solar-kiln",
+    "ws-timber-moisture-metering"
+   ],
+   "packs": [],
+   "coming": [
+    "No Applied Commons kiln design yet; Virginia Tech publishes a plan (420-030)"
+   ],
+   "cost": {
+    "state": "evidenced",
+    "value": "about USD 1,866",
+    "unit": "materials for the Virginia Tech kiln at 2005 prices",
+    "basis": "The plan's own materials list, as cited in Applied Commons' article on the solar kiln. Not priced for today or for Europe.",
+    "source": "vt-420-030"
+   },
+   "enables": "Boards dry enough for furniture and indoor joinery (about 6 to 8%), which air drying alone does not reach. The kiln holds about 1,000 board feet (2.4 m3) and takes about a month in moderately sunny weather; cool, dark winters slow it badly.",
+   "sources": [
+    "vt-420-030"
+   ]
+  },
+  {
+   "stage": 6,
+   "name": "Sawing your own logs",
+   "equipment": [
+    "Chainsaw mill with a guide frame, a petrol chainsaw to suit it and ripping chain; or a portable band sawmill",
+    "The protective equipment the makers specify",
+    "A trained operator"
+   ],
+   "technologies": [
+    "timber-chainsaw-frame-milling",
+    "timber-mechanised-sawmilling"
+   ],
+   "packs": [],
+   "coming": [
+    "None planned: Applied Commons does not design felling or sawmilling equipment"
+   ],
+   "cost": [
+    {
+     "state": "evidenced",
+     "value": "1,999 EUR",
+     "unit": "for a chainsaw mill, without the saw",
+     "basis": "Logosol F2, 4 m, for logs up to 60 cm: an Austrian dealer's offer with 20% VAT, 29 Dec 2026 (list price 2,219 EUR).",
+     "source": "neureiter-at"
+    },
+    {
+     "state": "unknown",
+     "basis": "The chainsaw, protective equipment, training and a portable band sawmill are not priced."
+    }
+   ],
+   "enables": "Boards in the sizes you need, without waiting for a sawing service, and slabs, edgings and sawdust to use. It comes last because it costs the most and is the most dangerous step; a sawing service supplies every earlier stage. Sawmills turn about 54% of the log into green boards; no figure was found for a chainsaw mill, which loses more to its wide cut.",
+   "sources": [
+    "neureiter-at",
+    "fao-1990",
+    "hdra-r8510"
+   ]
+  }
+ ],
  "processes": [
   {
    "key": "harvest",
@@ -83,7 +310,7 @@
    "technologies": ["timber-chainsaw-frame-milling", "timber-mechanised-sawmilling"],
    "packs": [],
    "equipment": ["Chainsaw with a milling frame or guide rail", "Portable, mobile or static band or circular sawmill", "Or a regional sawing service"],
-   "material": "Green boards hold their full green moisture: pine sapwood up to about 134%, spruce sapwood 113%, birch 89% of oven-dry mass (FPL-GTR-117 Table 1, nearest North American species, as used by AC-BP-DR C).",
+   "material": "Green boards hold their full green moisture: pine sapwood up to about 134%, spruce sapwood 113%, birch 89% of oven-dry mass (FPL-GTR-117 Table 1, nearest North American species, as used by AC-BP-DR D).",
    "labour": {"state": "unknown", "basis": "Output per day not sourced for either technology."},
    "energy": {"state": "unknown", "basis": "Fuel or electricity per m3 sawn not sourced."},
    "capacity": {"state": "unknown"},
@@ -103,20 +330,20 @@
    "outputs": ["air-dried-boards"],
    "coproducts": [],
    "technologies": ["timber-air-drying"],
-   "packs": [{"pack": "AC-BP-DR", "revision": "C", "role": "drying rack: a stickered stack on raised beams under a roof strapped to buried anchors"}],
+   "packs": [{"pack": "AC-BP-DR", "revision": "D", "role": "drying rack: a stickered stack on raised beams under a roof strapped to buried anchors"}],
    "equipment": ["AC-BP-DR drying rack", "Moisture meter, sample boards and a scale (AC-BP-DR operating guide)"],
    "material": "Air drying stops near the moisture of the outdoor air, about 20%: enough to stop stain and decay fungi and for unheated buildings and outdoor work. Heated interiors need further drying (FPL-GTR-117).",
-   "labour": {"state": "estimated", "value": "2.5 days to build one rack", "basis": "AC-BP-DR C productive economics: a drafting estimate, not a measurement. Stacking and weighing not estimated."},
+   "labour": {"state": "estimated", "value": "2.5 days to build one rack", "basis": "AC-BP-DR D productive economics: a drafting estimate, not a measurement. Stacking and weighing not estimated."},
    "energy": {"state": "evidenced", "value": 0, "unit": "fuel or electricity", "basis": "Air drying uses only the outdoor air.", "source": "fpl-gtr-117"},
    "capacity": [
-    {"state": "calculated", "value": 3.0, "unit": "m3 of 25 mm boards per rack batch", "basis": "AC-BP-DR C: stack 3600 x 1400 x 1100 mm, 23 courses on 21.5 mm stickers."},
+    {"state": "calculated", "value": 3.0, "unit": "m3 of 25 mm boards per rack batch", "basis": "AC-BP-DR D: stack 3600 x 1400 x 1100 mm, 23 courses on 21.5 mm stickers."},
     {"state": "evidenced", "value": "about 60 days stacked in early summer; 120 days or more stacked in autumn", "unit": "25 mm boards to 20% moisture", "basis": "Southern Wisconsin. Time rises with thickness to the power 1.5; colder climates are slower. Times where a rack stands are to be measured.", "source": "fpl-gtr-117"}
    ],
    "yield": {"state": "evidenced", "value": 96.3, "unit": "% of green sawn volume", "basis": "Shrinkage of 2 parts in 54 (FAO 1990 Table 1). Degrade (stain, checks, warp) comes on top and is not known until a batch is recorded.", "source": "fao-1990"},
    "quality": "Dry when the wettest sample board reads 20% or less, or its mass stops falling for a month. Boards above 20% are not piled solid (AC-BP-DR operating guide; FPL-GTR-117).",
    "economics": {"state": "unknown", "basis": "Saving per m3 = price of bought air- or kiln-dried boards less sawing cost and degrade (AC-BP-DR productive economics); none measured."},
    "alternatives": ["Kiln drying (AC library item X002), needed for heated interiors", "Buy air-dried or kiln-dried stock"],
-   "safety": "A full stack of green 50 mm boards weighs up to about 3.9 t. The roof is strapped down to its anchors whenever it is on; it is too light to stay on by its weight. The anchor holes are dug before the pads and covered while open (AC-BP-DR C).",
+   "safety": "A full stack of green 50 mm boards weighs up to about 3.9 t. The roof is strapped down to its anchors whenever it is on; it is too light to stay on by its weight. The anchor holes are dug before the pads and covered while open (AC-BP-DR D).",
    "sources": ["fpl-gtr-117", "fao-1990"]
   },
   {
@@ -153,7 +380,7 @@
    "material": "Stock is kept dry, straight and off the floor (AC-BP-ST B).",
    "labour": {"state": "estimated", "value": "9 hours, two people for the assembly, to build the rack", "basis": "AC-BP-ST B productive economics: a drafting estimate, not a measurement."},
    "energy": {"state": "n/a"},
-   "capacity": {"state": "calculated", "value": 0.89, "unit": "m3 of dry timber on the rack's two timber levels", "basis": "2 x 200 kg (AC-BP-ST B) at 450 kg/m3, the lightest dry density AC-BP-DR C uses; plus 300 kg of sheets on edge."},
+   "capacity": {"state": "calculated", "value": 0.89, "unit": "m3 of dry timber on the rack's two timber levels", "basis": "2 x 200 kg (AC-BP-ST B) at 450 kg/m3, the lightest dry density AC-BP-DR D uses; plus 300 kg of sheets on edge."},
    "yield": {"state": "unknown", "basis": "Storage losses not measured; FAO 1990 excludes them."},
    "quality": "Boards above 20% moisture are not piled solid (FPL-GTR-117).",
    "economics": {"state": "unknown"},
@@ -205,7 +432,7 @@
   }
  ],
  "products": [
-  {"pack": "AC-BP-DR", "revision": "C", "product": "Timber drying rack", "grade": "C18; beams and bearers pressure-treated", "sawn_m3": 0.589, "treated_m3": 0.173, "used_fraction": 0.796, "log_m3": 1.472},
+  {"pack": "AC-BP-DR", "revision": "D", "product": "Timber drying rack", "grade": "C18; beams and bearers pressure-treated", "sawn_m3": 0.589, "treated_m3": 0.173, "used_fraction": 0.796, "log_m3": 1.472},
   {"pack": "AC-BP-ST", "revision": "B", "product": "Workshop storage rack", "grade": "C24", "sawn_m3": 0.508, "treated_m3": 0.0, "used_fraction": 0.928, "log_m3": 1.27},
   {"pack": "AC-BP-WB", "revision": "B", "product": "Workbench", "grade": "C24", "sawn_m3": 0.077, "treated_m3": 0.0, "used_fraction": 0.893, "log_m3": 0.193},
   {"pack": "AC-BP-SH", "revision": "B", "product": "Sawhorses, pair", "grade": "C24", "sawn_m3": 0.046, "treated_m3": 0.0, "used_fraction": 0.97, "log_m3": 0.115},
@@ -284,6 +511,9 @@
   {"key": "jacob-litter", "title": "Litter material for small and backyard poultry flocks", "publisher": "J. Jacob, University of Kentucky (Poultry Extension)", "year": "n.d.", "url": "https://poultry.extension.org/articles/getting-started-with-small-and-backyard-poultry/housing-for-small-and-backyard-poultry-flocks/litter-material-for-small-and-backyard-poultry-flocks/", "read": "2026-12-17", "used_for": "Softwood shavings as the preferred litter; pine sawdust"},
   {"key": "bc-bedding", "title": "Good agricultural practices 9.2: Bedding use", "publisher": "Government of British Columbia", "year": "2024 (updated 1 August 2024)", "url": "https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/food-safety/good-agricultural-practices/9-2-bedding-use", "read": "2026-12-17", "used_for": "No treated wood or cedar in bedding; no mouldy bedding"},
   {"key": "uga-b1267", "title": "Litter quality and broiler performance. Bulletin 1267", "publisher": "C. W. Ritz and B. D. Fairchild, University of Georgia Cooperative Extension", "year": "2026 (revision of 30 September 2026)", "url": "https://fieldreport.caes.uga.edu/publications/B1267/litter-quality-and-broiler-performance", "read": "2026-12-17", "used_for": "Pine shavings and coarse sawdust; hardwood residues wet and mould-prone; litter moisture"},
-  {"key": "epa-burnwise", "title": "Best wood-burning practices (Burn Wise; programme ended 2025, kept as a historic record)", "publisher": "US Environmental Protection Agency", "year": "n.d.", "url": "https://www.epa.gov/burnwise/best-wood-burning-practices", "read": "2026-12-17", "used_for": "Burn below 20% moisture; season at least six months; treated, coated, glued wood and plywood release toxic chemicals"}
+  {"key": "epa-burnwise", "title": "Best wood-burning practices (Burn Wise; programme ended 2025, kept as a historic record)", "publisher": "US Environmental Protection Agency", "year": "n.d.", "url": "https://www.epa.gov/burnwise/best-wood-burning-practices", "read": "2026-12-17", "used_for": "Burn below 20% moisture; season at least six months; treated, coated, glued wood and plywood release toxic chemicals"},
+  {"key": "espak-ee", "title": "Espak online shop, Estonia: tool prices with VAT", "publisher": "Espak AS", "url": "https://espak.ee/epood/", "read": "2026-12-29", "used_for": "Prices of the tools named in the establishment sequence"},
+  {"key": "neureiter-at", "title": "Chainsaw mills and accessories: Logosol F2 4.0 m", "publisher": "Neureiter Maschinen, Austria", "url": "https://neureiter-shop.at/en/produkte/holzbearbeitung/maschinen/sagewerke/kettensagewerke-und-passendes-zubehor/", "read": "2026-12-29", "used_for": "Price and log size of a chainsaw mill"},
+  {"key": "vt-420-030", "title": "Design and Operation of a Solar-Heated Dry Kiln (publication 420-030)", "publisher": "B. Bond, Virginia Cooperative Extension", "url": "https://vtechworks.lib.vt.edu/bitstream/handle/10919/48091/420-030_pdf.pdf", "read": "by Applied Commons research for the article on the solar kiln; not read again for this system", "used_for": "Kiln capacity, drying time, winter limit, materials cost in 2005"}
  ]
 }

@@ -1,8 +1,8 @@
 {
  "format": "ac-productive-system/1",
  "code": "steel-fabrication",
- "revision": "A",
- "date": "2026-12-23",
+ "revision": "B",
+ "date": "2026-12-29",
  "title": "Steel fabrication workshop: from bar, tube and plate to welded parts",
  "aliases": [
   "metalwork",
@@ -10,9 +10,9 @@
   "welding shop",
   "fabrication shop"
  ],
- "status": "Draft: composed from Applied Commons research on the technologies it uses. No engineering pack belongs to it yet and nothing in it has been measured",
+ "status": "Draft: composed from Applied Commons research on the technologies it uses. Its first engineering packs are still being drafted and nothing in it has been measured",
  "map": "local-make-and-repair",
- "summary": "Steel bar, tube, section and plate are stored, marked out, cut, drilled and bent, welded into assemblies, dressed, inspected and protected against rust. It is the workshop that makes the steel parts other designs call for, first the head, handle and stand of the Afridev hand pump. No Applied Commons pack sets its equipment yet, so this revision states the chain, its hazards and what is open; it gives no capacity, labour or cost figure.",
+ "summary": "Steel bar, tube, section and plate are stored, marked out, cut, drilled and bent, welded into assemblies, dressed, inspected and protected against rust. It is the workshop that makes the steel parts other designs call for, first the head, handle and stand of the Afridev hand pump. No Applied Commons pack is ready for it yet. This revision states the order to set it up in, with dated tool prices, the chain, its hazards and what is open; it gives no capacity or labour figure.",
  "boundary": "From bought or recovered steel stock at the door to a welded, protected part leaving it. Plain carbon steel only, in thicknesses a small arc welder joins. Turning and milling to a fit are the machining capability; forging, heat treatment and casting are capabilities of their own; hot-dip galvanising is a bought service. Stainless, galvanised and painted steel are left out of this revision because of their fume. Pressure vessels, lifting gear and vehicle or trailer frames are not made here.",
  "materials": [
   {"key": "stock", "name": "Steel bar, tube, section and plate", "kind": "input"},
@@ -38,6 +38,210 @@
    {"stage": "Steel stock bought", "percent": 100, "material": "stock"}
   ]
  },
+ "stages": [
+  {
+   "stage": 1,
+   "name": "Hand cutting, drilling and bolted parts",
+   "equipment": [
+    "Bench vice on a steady bench",
+    "Hacksaw, half-round file, centre punch, square, tape and callipers",
+    "The cordless drill of the woodworking workshop's starting tools, with metal drill bits",
+    "Taps for M6, M8 and M10 with a holder",
+    "Safety glasses"
+   ],
+   "technologies": [
+    "ws-hand-metalworking",
+    "ws-hand-measuring-layout",
+    "ws-threaded-fastening"
+   ],
+   "packs": [],
+   "coming": [
+    "No design yet"
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "116.90 EUR",
+     "unit": "for the hand tools",
+     "basis": "Espak, 29 Dec 2026, with VAT: 100 mm vice 41.90, hacksaw 9.90, 200 mm half-round file 6.20, centre punch 3.60, callipers 15.50, 5 m tape 7.95, glasses 2.45, taps M6 6.00, M8 6.20 and M10 7.30, tap holder 9.90.",
+     "source": "espak-ee"
+    },
+    {
+     "state": "unknown",
+     "basis": "The square, drill bits, bench and steel are not priced; the cordless drill is costed in the woodworking workshop's sequence."
+    }
+   ],
+   "enables": "Brackets, plates and bolted repairs in mild steel, with cut threads. Nothing is welded, so there is no fume or arc to control.",
+   "sources": [
+    "espak-ee"
+   ]
+  },
+  {
+   "stage": 2,
+   "name": "Powered cutting and accurate holes",
+   "equipment": [
+    "Angle grinder, 125 mm, with its guard, and cutting discs rated for its speed",
+    "Drill press with a vice clamped to its table",
+    "Hearing protection, safety glasses and a P3 respirator for grinding dust",
+    "Fire extinguisher",
+    "A place for sparks at least 10.7 m (35 ft) from anything that burns, or screened from it: not among the sawdust of a wood workshop"
+   ],
+   "technologies": [
+    "ws-abrasive-cutting-grinding",
+    "ws-drilling"
+   ],
+   "packs": [],
+   "coming": [
+    "Fixed limit gauges for checking holes and parts (AC-BP-FL): being drafted"
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "299.75 EUR",
+     "unit": "for the machines, five discs and protection",
+     "basis": "Espak, 29 Dec 2026, with VAT: Einhell TC-AG 125/850 grinder 49.00, five 125 mm discs at 1.20, Fartools DP16E drill press (350 W, 16 mm chuck) 205.00, 100 mm drill-press vice 26.90, ear defenders 10.70, one FFP3 mask 2.15.",
+     "source": "espak-ee"
+    },
+    {
+     "state": "evidenced",
+     "value": "60.20 EUR",
+     "unit": "for a 6 kg ABC powder extinguisher",
+     "basis": "Reimo online shop, 29 Dec 2026.",
+     "source": "reimo"
+    }
+   ],
+   "enables": "Bar, tube and section cut in quantity, and square, repeatable holes: frames bolted together from drilled parts.",
+   "sources": [
+    "espak-ee",
+    "reimo",
+    "osha-1910-215",
+    "osha-1910-252"
+   ]
+  },
+  {
+   "stage": 3,
+   "name": "Stick welding of parts that carry no load",
+   "equipment": [
+    "Manual metal arc (stick) welder and electrodes",
+    "Welding helmet, leather gloves, jacket and boots",
+    "Fume extraction at the arc, or a respirator where extraction does not remove the fume",
+    "Steel surface to weld on, clamps and welding squares",
+    "Chipping hammer and wire brush",
+    "Screens, the extinguisher of stage 2, and someone to watch for fire for half an hour after the work"
+   ],
+   "technologies": [
+    "ws-mma-welding",
+    "air-reusable-half-mask"
+   ],
+   "packs": [],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "337.50 EUR",
+     "unit": "for the welder, helmet and gloves",
+     "basis": "Espak, 29 Dec 2026, with VAT: Spartus EasyARC 216 (200 A, single-phase 230 V) 280.00, self-darkening helmet 45.00, leather gloves 12.50.",
+     "source": "espak-ee"
+    },
+    {
+     "state": "unknown",
+     "basis": "Fume extraction, respirator, electrodes, clothing and clamps are not priced. The electrical circuit the welder needs is not stated: check its rating plate with an electrician."
+    }
+   ],
+   "enables": "Joints without bolts: light brackets, trays and practice pieces to cut open and inspect. Nothing whose failure could hurt someone.",
+   "sources": [
+    "espak-ee",
+    "iarc-118",
+    "osha-1910-252"
+   ]
+  },
+  {
+   "stage": 4,
+   "name": "Square work and lasting finishes",
+   "equipment": [
+    "Fixture table with clamps and stops",
+    "Rack for long stock, anchored, with its safe load shown",
+    "Cleaning, primer and paint, in a ventilated place"
+   ],
+   "technologies": [
+    "ws-fixture-tables",
+    "store-rated-racking",
+    "ws-parts-cleaning",
+    "ws-metal-coating"
+   ],
+   "packs": [],
+   "coming": [
+    "Steel fixture table, 1200 x 600 mm (AC-BP-FT): being drafted"
+   ],
+   "cost": {
+    "state": "unknown",
+    "basis": "The fixture table's materials are not costed yet; the rack and coatings are not priced."
+   },
+   "enables": "Assemblies that come out square and the same each time, protected against rust for dry indoor use. Steel is kept sorted by grade.",
+   "sources": [
+    "hse-hsg76"
+   ]
+  },
+  {
+   "stage": 5,
+   "name": "Welds that carry load",
+   "equipment": [
+    "A welder qualified for the joint (ISO 9606-1 is the test for steel)",
+    "An agreed way to inspect each weld before it is painted",
+    "Steel with its grade on the supplier's document",
+    "A hot-dip galvaniser for outdoor parts"
+   ],
+   "technologies": [
+    "ws-mma-welding"
+   ],
+   "packs": [],
+   "coming": [
+    "Afridev hand pump head, handle and stand (AC-BP-HP): being drafted, with no part drawings yet"
+   ],
+   "cost": {
+    "state": "unknown",
+    "basis": "Training and qualification, weld inspection and galvanising are not priced."
+   },
+   "enables": "Parts other systems depend on, first the hand pump's steelwork. Until a weld inspection method is chosen (Open, below), a welding shop makes these welds.",
+   "sources": [
+    "iso-9606-1"
+   ]
+  },
+  {
+   "stage": 6,
+   "name": "Faster production",
+   "equipment": [
+    "Metal-cutting bandsaw",
+    "MIG/MAG welder with wire and shielding gas",
+    "Shop press or tube bender"
+   ],
+   "technologies": [
+    "ws-metal-sawing",
+    "fab-commodity-welder",
+    "ws-presses-tube-bending"
+   ],
+   "packs": [],
+   "coming": [
+    "No design yet"
+   ],
+   "cost": [
+    {
+     "state": "evidenced",
+     "value": "235.00 to 890.00 EUR",
+     "unit": "for a mains metal-cutting bandsaw",
+     "basis": "Espak, 29 Dec 2026, with VAT: Quantum SQ-V10 to Optisaw S 100G.",
+     "source": "espak-ee"
+    },
+    {
+     "state": "unknown",
+     "basis": "The MIG/MAG welder, gas, press and bender are not priced."
+    }
+   ],
+   "enables": "Batches: many equal lengths cut with fewer sparks, longer welds without stopping to change electrodes, and bent tube. Worth buying once orders or repeat jobs fill the hand-fed tools.",
+   "sources": [
+    "espak-ee"
+   ]
+  }
+ ],
  "processes": [
   {
    "key": "storage",
@@ -236,7 +440,7 @@
   {"measure": "Gas cylinders in storage", "keep": "Upright, caps on, oxygen 6 m (20 ft) from fuel gas or behind a barrier", "check": "Weekly", "response": "Separate them", "source": ["osha-1910-253"]}
  ],
  "open": [
-  "No engineering pack belongs to this system: no equipment list, floor plan, electrical supply, capacity, labour or cost is stated, and nothing has been measured.",
+  "No engineering pack for this system is ready: no floor plan, electrical supply, capacity or labour is stated, its cost is known only for the tools priced in the establishment sequence, and nothing has been measured.",
   "How welds that carry load are checked is not composed: the graph records no weld inspection technology.",
   "The Afridev hand pump's head, handle and stand are the first parts it is meant for. AC-BP-HP has no part drawings yet, and the RWSN specification drawings have not been brought into the pack.",
   "Stainless, galvanised and painted steel are left out because of their fume; cutting or welding them needs its own controls.",
@@ -255,6 +459,8 @@
   {"key": "hse-indg297", "title": "INDG297: Safety in gas welding, cutting and similar processes", "publisher": "UK Health and Safety Executive", "url": "https://www.hse.gov.uk/pubns/indg297.pdf", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "flashback arresters; acetylene cylinder hazards"},
   {"key": "hse-hsg76", "title": "HSG76: Warehousing and storage: a guide to health and safety", "publisher": "UK Health and Safety Executive", "url": "https://www.hse.gov.uk/pubns/books/hsg76.htm", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "racking load notices, anchoring and inspection"},
   {"key": "iso-9606-1", "title": "ISO 9606-1:2012 Qualification testing of welders: fusion welding, part 1: steels", "publisher": "International Organization for Standardization", "year": "2012", "url": "https://www.iso.org/standard/54936.html", "read": "the catalogue entry only, by Applied Commons research in December 2026; the standard itself was not read", "used_for": "a qualification test for welders exists"},
-  {"key": "tm-10-445", "title": "The Machinist (War Department Technical Manual TM 10-445)", "publisher": "US War Department", "url": "https://www.govinfo.gov/content/pkg/GOVPUB-W-53474847ec8b93e37b1715a293c72c03/html/GOVPUB-W-53474847ec8b93e37b1715a293c72c03.htm", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "drilling machine practice and hazards"}
+  {"key": "tm-10-445", "title": "The Machinist (War Department Technical Manual TM 10-445)", "publisher": "US War Department", "url": "https://www.govinfo.gov/content/pkg/GOVPUB-W-53474847ec8b93e37b1715a293c72c03/html/GOVPUB-W-53474847ec8b93e37b1715a293c72c03.htm", "read": "by Applied Commons research in December 2026; not read again for this system", "used_for": "drilling machine practice and hazards"},
+  {"key": "espak-ee", "title": "Espak online shop, Estonia: tool prices with VAT", "publisher": "Espak AS", "url": "https://espak.ee/epood/", "read": "2026-12-29", "used_for": "Prices of the tools named in the establishment sequence"},
+  {"key": "reimo", "title": "ABC powder fire extinguisher, 6 kg", "publisher": "Reimo online shop", "url": "https://www.reimo.com/et/telkimispood/vargusekaitse-turvalisus/tulekustuti/10703/abc-feuerloescher-6kg", "read": "2026-12-29", "used_for": "Extinguisher price"}
  ]
 }
