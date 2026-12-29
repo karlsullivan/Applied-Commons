@@ -1,0 +1,489 @@
+{
+  "document": {
+    "id": {
+      "value": "AC-BP-HS",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "revision": {
+      "value": "B",
+      "unit": "text",
+      "source": "CHANGELOG.md"
+    },
+    "title": {
+      "value": "Shaving horse with a foot-operated swinging clamp",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "units": {
+      "value": "mm",
+      "unit": "text",
+      "source": "EN ISO 129-1"
+    },
+    "quantity": {
+      "value": 1,
+      "unit": "count",
+      "source": "one horse"
+    }
+  },
+  "controlled": {
+    "seat_height": {
+      "value": 450,
+      "unit": "mm",
+      "source": "design choice; cut the legs to suit the user"
+    },
+    "beam_length": {
+      "value": 1270,
+      "unit": "mm",
+      "source": "foot bar's swing clears the front legs (CLEAR-FRONT)"
+    },
+    "table_slope": {
+      "value": 15,
+      "unit": "deg",
+      "source": "design choice: the work rises towards the user"
+    },
+    "table_length": {
+      "value": 520,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "work_min": {
+      "value": 5,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "work_change": {
+      "value": 45,
+      "unit": "mm",
+      "source": "thickness at which the crossbar moves to the upper holes"
+    },
+    "work_max": {
+      "value": 95,
+      "unit": "mm",
+      "source": "stated range, hold checked (HOLD-UPPER)"
+    },
+    "bar_radius_lower": {
+      "value": 235,
+      "unit": "mm",
+      "source": "hold and jaw angle (calc.py)"
+    },
+    "bar_radius_upper": {
+      "value": 295,
+      "unit": "mm",
+      "source": "hold and jaw angle (calc.py)"
+    }
+  },
+  "limits": {
+    "seat_height": {
+      "min": {
+        "value": 440,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 500,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "beam_length": {
+      "min": {
+        "value": 1265,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 1400,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "table_slope": {
+      "min": {
+        "value": 12,
+        "unit": "deg",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 18,
+        "unit": "deg",
+        "source": "range the checks were run over"
+      }
+    },
+    "table_length": {
+      "min": {
+        "value": 500,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 600,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "work_min": {
+      "min": {
+        "value": 5,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 10,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "work_change": {
+      "min": {
+        "value": 40,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 45,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "work_max": {
+      "min": {
+        "value": 60,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 95,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "bar_radius_lower": {
+      "min": {
+        "value": 230,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 240,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    },
+    "bar_radius_upper": {
+      "min": {
+        "value": 290,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      },
+      "max": {
+        "value": 295,
+        "unit": "mm",
+        "source": "range the checks were run over"
+      }
+    }
+  },
+  "layout": {
+    "pivot_x": {
+      "value": 715,
+      "unit": "mm",
+      "source": "design choice: reach (REACH) and table position"
+    },
+    "pivot_above_seat": {
+      "value": 20,
+      "unit": "mm",
+      "source": "end distance above the pivot in the post"
+    },
+    "pivot_to_table_top": {
+      "value": 135,
+      "unit": "mm",
+      "source": "end distance above the pivot in the post, plus the table"
+    },
+    "near_post_x": {
+      "value": 545,
+      "unit": "mm",
+      "source": "under the crossbar's contact points"
+    },
+    "table_near_x": {
+      "value": 500,
+      "unit": "mm",
+      "source": "clear of the user"
+    },
+    "arm_floor_clear": {
+      "value": 40,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "foot_bar_from_end": {
+      "value": 45,
+      "unit": "mm",
+      "source": "end distance of its screws"
+    },
+    "arm_end_above_top_hole": {
+      "value": 85,
+      "unit": "mm",
+      "source": "EN 1995-1-1 Table 8.4: 7d"
+    },
+    "bearer_length": {
+      "value": 300,
+      "unit": "mm",
+      "source": "spans both posts"
+    },
+    "bearer_near_s": {
+      "value": 235,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "post_below_bolt": {
+      "value": 82.5,
+      "unit": "mm",
+      "source": "EN 1995-1-1 Table 8.4: 80 mm"
+    },
+    "crosspiece_length": {
+      "value": 360,
+      "unit": "mm",
+      "source": "holds both leg joints"
+    },
+    "leg_splay": {
+      "value": 15,
+      "unit": "deg",
+      "source": "design choice: sideways stability (TIP-SIDE)"
+    },
+    "leg_bolt_y": {
+      "value": 115,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "rear_crosspiece_x": {
+      "value": 60,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "front_crosspiece_from_end": {
+      "value": 93,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "seat_board_length": {
+      "value": 240,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "seat_boards": {
+      "value": 5,
+      "unit": "count",
+      "source": "design choice"
+    },
+    "foot_bar_length": {
+      "value": 500,
+      "unit": "mm",
+      "source": "a foot outside each arm"
+    },
+    "cleat_length": {
+      "value": 90,
+      "unit": "mm",
+      "source": "beam width"
+    },
+    "plank_width": {
+      "value": 88,
+      "unit": "mm",
+      "source": "clears the arms"
+    },
+    "strip_width": {
+      "value": 46,
+      "unit": "mm",
+      "source": "95 less one kerf, halved"
+    },
+    "arm_washer": {
+      "value": 2.5,
+      "unit": "mm",
+      "source": "DIN 125, M12"
+    }
+  },
+  "stock": {
+    "thickness": {
+      "value": 45,
+      "unit": "mm",
+      "source": "prices.csv T45x95"
+    },
+    "depth": {
+      "value": 95,
+      "unit": "mm",
+      "source": "prices.csv T45x95"
+    },
+    "timber_length": {
+      "value": 4200,
+      "unit": "mm",
+      "source": "supplier's lengths, prices.csv T45x95"
+    },
+    "kerf": {
+      "value": 3,
+      "unit": "mm",
+      "source": "typical circular saw blade"
+    },
+    "end_trim": {
+      "value": 10,
+      "unit": "mm",
+      "source": "workshop allowance"
+    },
+    "rod_length": {
+      "value": 1000,
+      "unit": "mm",
+      "source": "prices.csv ROD12, ROD10"
+    }
+  },
+  "fixing": {
+    "screw_length": {
+      "value": 80,
+      "unit": "mm",
+      "source": "prices.csv S6x80"
+    },
+    "pilot": {
+      "value": 3.5,
+      "unit": "mm",
+      "source": "ETA-23/0747 Table 2: at most 3.5 mm in softwood"
+    },
+    "rod12_cut": {
+      "value": 325,
+      "unit": "mm",
+      "source": "both arms, washers and two nuts at each end"
+    },
+    "rod10_near": {
+      "value": 205,
+      "unit": "mm",
+      "source": "two posts, the beam, washers and nuts"
+    },
+    "rod10_main": {
+      "value": 176,
+      "unit": "mm",
+      "source": "ends 2 mm inside the main posts' faces"
+    },
+    "recess_d": {
+      "value": 35,
+      "unit": "mm",
+      "source": "30 mm washer (DIN 9021)"
+    },
+    "recess_depth": {
+      "value": 14,
+      "unit": "mm",
+      "source": "3 mm washer, 8 mm nut, thread and clearance: the arms pass 2.5 mm outside"
+    },
+    "rod10_leg": {
+      "value": 115,
+      "unit": "mm",
+      "source": "leg, crosspiece, washers and nuts"
+    },
+    "hole12": {
+      "value": 13,
+      "unit": "mm",
+      "source": "M12 plus 1 mm (EN 1995-1-1 10.4.3)"
+    },
+    "hole10": {
+      "value": 11,
+      "unit": "mm",
+      "source": "M10 plus 1 mm (EN 1995-1-1 10.4.3)"
+    },
+    "joint_dx": {
+      "value": 29,
+      "unit": "mm",
+      "source": "EN 1995-1-1 Table 8.2: 3d edge"
+    },
+    "joint_dz": {
+      "value": 28,
+      "unit": "mm",
+      "source": "4d of M10 from the bolt"
+    },
+    "rod_fub": {
+      "value": 800,
+      "unit": "N/mm2",
+      "source": "ISO 898-1, class 8.8"
+    },
+    "rod_fyb": {
+      "value": 640,
+      "unit": "N/mm2",
+      "source": "ISO 898-1, class 8.8"
+    },
+    "rod12_d3": {
+      "value": 9.853,
+      "unit": "mm",
+      "source": "ISO 724"
+    },
+    "rod10_d3": {
+      "value": 8.16,
+      "unit": "mm",
+      "source": "ISO 724"
+    }
+  },
+  "duty": {
+    "drawknife_pull": {
+      "value": 250,
+      "unit": "N",
+      "source": "assumption: a firm two-handed pull; measured in T4"
+    },
+    "design_foot_force": {
+      "value": 350,
+      "unit": "N",
+      "source": "assumption: the pull's own reaction (250 N) plus 100 N; measured in T4"
+    },
+    "max_foot_force": {
+      "value": 700,
+      "unit": "N",
+      "source": "assumption for strength: seat friction (0.4 x 120 kg) plus a 250 N pull, about 720 N, is all that holds the user back against the push"
+    },
+    "max_pull": {
+      "value": 400,
+      "unit": "N",
+      "source": "assumption: for strength"
+    },
+    "friction": {
+      "value": 0.3,
+      "unit": "-",
+      "source": "Wood Handbook FPL-GTR-190 p. 4-17: 0.3 to 0.5 dry and smooth, higher when green"
+    },
+    "user_mass": {
+      "value": 120,
+      "unit": "kg",
+      "source": "rated user"
+    },
+    "user_dynamic": {
+      "value": 1.5,
+      "unit": "-",
+      "source": "engineering judgement: sitting down hard"
+    },
+    "light_user_mass": {
+      "value": 50,
+      "unit": "kg",
+      "source": "engineering judgement, for stability"
+    },
+    "side_push": {
+      "value": 200,
+      "unit": "N",
+      "source": "engineering judgement: a stumble against the seat"
+    },
+    "leg_reach_popliteal": {
+      "value": 360,
+      "unit": "mm",
+      "source": "US women, 5th percentile (S8)"
+    },
+    "leg_reach_thigh": {
+      "value": 441,
+      "unit": "mm",
+      "source": "US Army women, 5th percentile (S12)"
+    },
+    "body_depth": {
+      "value": 230,
+      "unit": "mm",
+      "source": "engineering judgement: back to belly, seated"
+    },
+    "belly_clear": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "service_class": {
+      "value": 2,
+      "unit": "-",
+      "source": "EN 1995-1-1 2.3.1.3, covered"
+    }
+  }
+}
