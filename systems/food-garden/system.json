@@ -1,0 +1,1040 @@
+{
+ "format": "ac-productive-system/1",
+ "code": "food-garden",
+ "revision": "A",
+ "date": "2026-12-29",
+ "title": "Food garden: from bare ground to harvest under cover",
+ "status": "Draft: composed from Applied Commons packs and the sources they cite; no garden has been built to it and nothing in it has been measured",
+ "map": "food-production-year-round",
+ "aliases": [
+  "vegetable garden",
+  "kitchen garden",
+  "allotment",
+  "growing food",
+  "smallholding garden"
+ ],
+ "summary": "Ground is tested and opened as beds; crop waste and kitchen waste become compost that goes back on them; roof rain waters them by gravity; covers, then a polytunnel, lengthen the season; the harvest is stored and seed is kept for the next year. Each part works without the next one, and most have a cheaper way in that is named beside the pack. One of each pack costs about 1440 EUR in priced materials, with a quarter of a roll of film; a first bed in good ground costs work and seed.",
+ "boundary": "From a piece of open ground, seed, organic waste and roof rain to harvested vegetables and saved seed. Field crops, livestock, orchards and heated greenhouses are separate. Drying, jars and grain storage belong to food storage. Which crops suit a site, and what it yields, are not settled here.",
+ "materials": [
+  {
+   "key": "seed",
+   "name": "Seed, and seed potatoes and sets",
+   "kind": "input"
+  },
+  {
+   "key": "greens",
+   "name": "Fresh green waste, vegetable waste and stable manure",
+   "kind": "input"
+  },
+  {
+   "key": "browns",
+   "name": "Dead leaves, straw, chopped twigs and cardboard",
+   "kind": "input"
+  },
+  {
+   "key": "rain",
+   "name": "Roof rainwater",
+   "kind": "input"
+  },
+  {
+   "key": "soil",
+   "name": "Garden soil",
+   "kind": "input"
+  },
+  {
+   "key": "bed-soil",
+   "name": "Prepared bed",
+   "kind": "intermediate"
+  },
+  {
+   "key": "compost",
+   "name": "Ripe compost",
+   "kind": "intermediate"
+  },
+  {
+   "key": "stored-water",
+   "name": "Stored water for the beds",
+   "kind": "intermediate"
+  },
+  {
+   "key": "seedlings",
+   "name": "Seedlings",
+   "kind": "intermediate"
+  },
+  {
+   "key": "produce",
+   "name": "Vegetables, salads and herbs",
+   "kind": "main"
+  },
+  {
+   "key": "crop-waste",
+   "name": "Crop waste",
+   "kind": "co-product"
+  },
+  {
+   "key": "saved-seed",
+   "name": "Saved seed",
+   "kind": "co-product"
+  }
+ ],
+ "balance": {
+  "kind": "Compost balance",
+  "title": "Compost balance of one bay, per 100 of volume filled",
+  "state": "calculated",
+  "basis": "A heap shrinks to about a third of its volume (US EPA); the greens are one part to two of browns, the low end of EPA's range. One full bay of AC-BP-CB is 0.79 m3 and gives about 0.26 m3: 20 mm over 13 m2, more than the four beds of 2.42 m2 (9.7 m2) that the rainwater tank serves take in a year.",
+  "source": [
+   "epa-compost",
+   "pack-cb"
+  ],
+  "finished": "compost",
+  "rows": [
+   {
+    "stage": "Browns",
+    "percent": 67,
+    "material": "browns"
+   },
+   {
+    "stage": "Greens",
+    "percent": 33,
+    "material": "greens"
+   },
+   {
+    "stage": "Ripe compost",
+    "percent": 33,
+    "material": "compost"
+   },
+   {
+    "stage": "Lost as gas, water and settling",
+    "percent": 67
+   }
+  ]
+ },
+ "stages": [
+  {
+   "stage": 1,
+   "name": "Know the ground and open the first bed",
+   "equipment": [
+    "Soil test: pH and nutrients, from a laboratory or a field kit",
+    "Spade, digging fork or broadfork, rake, hand fork, watering can",
+    "Seed",
+    "Only for the raised bed: saw, drill driver, spirit level"
+   ],
+   "technologies": [
+    "soil-field-test-kit",
+    "soil-sampling-lab-testing",
+    "soil-broadfork-permanent-beds"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-RB",
+     "revision": "A",
+     "role": "only where the ground is wet in spring, shallow or stony: a bed 260 mm deep, open below. Not over contaminated ground"
+    }
+   ],
+   "cost": [
+    {
+     "state": "n/a",
+     "basis": "Good ground: no materials. The soil test, hand tools and seed are not priced."
+    },
+    {
+     "state": "calculated",
+     "value": "70.10 EUR, plus 3 lines not yet priced",
+     "unit": "materials for one raised bed, without soil",
+     "basis": "AC-BP-RB A bill of materials without its bagged soil; 136.70 EUR with it.",
+     "source": "pack-rb"
+    }
+   ],
+   "enables": "A first harvest in the open. Paths that are never dug and beds that are never trodden, which every later stage is laid out around. The test says whether the ground may be used for food at all.",
+   "sources": [
+    "pack-rb",
+    "usu-raised"
+   ]
+  },
+  {
+   "stage": 2,
+   "name": "Compost",
+   "equipment": [
+    "Four to seven sound pallets stamped HT, a ring of welded mesh, or the three bays",
+    "Fork, watering can, thermometer 400 mm long",
+    "FFP2 mask and gloves for turning"
+   ],
+   "technologies": [
+    "mat-hot-composting"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-CB",
+     "revision": "A",
+     "role": "three bays of 0.79 m3, where a bay can be filled at once several times a year; pallets do the same work for almost nothing"
+    }
+   ],
+   "cost": {
+    "state": "calculated",
+    "value": "164.00 EUR, plus 2 lines not yet priced",
+    "unit": "materials for three bays",
+    "basis": "AC-BP-CB A bill of materials at its dated prices.",
+    "source": "pack-cb"
+   },
+   "enables": "One full bay a year, 0.26 m3, gives four beds of 2.42 m2 their 20 mm of compost with some over. Filling one raised bed takes about 0.62 m3 of soil and compost. Ready in 3 to 5 months, longer over winter: start it the season before it is needed.",
+   "sources": [
+    "pack-cb",
+    "epa-compost"
+   ]
+  },
+  {
+   "stage": 3,
+   "name": "Water by gravity",
+   "equipment": [
+    "For one or two beds: a barrel under the downpipe and a watering can",
+    "For three or four beds: a used food-grade IBC tank on a block stand, filter, drip lines",
+    "A roof that is not asbestos-cement, tar, treated wood shingle, copper or lead"
+   ],
+   "technologies": [
+    "water-drip-irrigation"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-RW",
+     "revision": "A",
+     "role": "1000 l tank with a first-flush pipe and drip lines that fit the raised bed"
+    }
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "202.90 EUR, plus 8 lines not yet priced",
+     "unit": "materials with the drip set for one bed; about 36 EUR for each further bed",
+     "basis": "AC-BP-RW A bill of materials at its dated prices. The tank itself is among the unpriced lines.",
+     "source": "pack-rw"
+    },
+    {
+     "state": "evidenced",
+     "value": "58.00 EUR",
+     "unit": "for a 260 l barrel instead",
+     "basis": "Espak, read 29 Dec 2026.",
+     "source": "pack-rw"
+    }
+   ],
+   "enables": "Four beds watered for 22 dry days from one filling, 10 l a bed a day, without carrying. It takes 30 mm of rain on a 40 m2 roof to fill. Needed before the tunnel: no rain falls inside.",
+   "sources": [
+    "pack-rw"
+   ]
+  },
+  {
+   "stage": 4,
+   "name": "Low covers",
+   "equipment": [
+    "Fleece or film on low hoops over one bed",
+    "A cold frame: a bottomless box with a clear lid",
+    "Insect netting on the same hoops"
+   ],
+   "technologies": [
+    "grow-cold-frame",
+    "pest-exclusion-netting"
+   ],
+   "packs": [],
+   "coming": [
+    "An Applied Commons cold frame pack: not started"
+   ],
+   "cost": {
+    "state": "unknown",
+    "basis": "Not priced."
+   },
+   "enables": "An earlier spring, by 3 to 5 weeks for a cold frame (University of Nebraska), and salads later into autumn, on one bed and for little money. A season with covers shows whether a tunnel is worth its cost and daily care.",
+   "sources": [
+    "unl-g2246"
+   ]
+  },
+  {
+   "stage": 5,
+   "name": "Polytunnel and propagation bench",
+   "equipment": [
+    "Saw, two drill drivers, spade, two step ladders; two people, three for the film",
+    "Someone there every day to open and shut it, and to sweep snow at 150 mm",
+    "A soft broom, a thermometer"
+   ],
+   "technologies": [
+    "grow-high-tunnel",
+    "food-propagation-benches"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-PT",
+     "revision": "A",
+     "role": "3 x 6 m on timber frames; extends by 3 m"
+    },
+    {
+     "pack": "AC-BP-PB",
+     "revision": "C",
+     "role": "after the tunnel, since it needs a roof: 14 standard seed trays at working height"
+    }
+   ],
+   "cost": [
+    {
+     "state": "calculated",
+     "value": "640.70 EUR, plus 3 lines not yet priced",
+     "unit": "materials for the tunnel without film",
+     "basis": "AC-BP-PT A bill of materials without its roll of film.",
+     "source": "pack-pt"
+    },
+    {
+     "state": "calculated",
+     "value": "about 109 EUR",
+     "unit": "of film: a quarter of a 437.26 EUR roll",
+     "basis": "15 m used of a 60 m roll. Bought for one tunnel, the whole roll is paid.",
+     "source": "pack-pt"
+    },
+    {
+     "state": "calculated",
+     "value": "190.14 EUR, plus 2 lines not yet priced",
+     "unit": "materials for the bench",
+     "basis": "AC-BP-PB C bill of materials at its dated prices.",
+     "source": "pack-pb"
+    }
+   ],
+   "enables": "Tomatoes, cucumbers and peppers in a short summer, and own seedlings in place of bought ones. Each side of the tunnel takes two raised beds, or one bed and the bench. In North Dakota low covers inside a tunnel brought the harvest 3 to 4 weeks forward of the field.",
+   "sources": [
+    "pack-pt",
+    "pack-pb",
+    "ndsu-lowtunnel"
+   ]
+  },
+  {
+   "stage": 6,
+   "name": "Keep the harvest and the seed",
+   "equipment": [
+    "A cool, dark, damp store for roots and cabbage",
+    "Paper bags, labels and a dry cool place for seed",
+    "A bed plan for each year"
+   ],
+   "technologies": [
+    "store-root-cellar-practice",
+    "food-seed-saving",
+    "soil-rotation-planning"
+   ],
+   "packs": [],
+   "coming": [
+    "An Applied Commons root cellar pack: not started"
+   ],
+   "cost": {
+    "state": "unknown",
+    "basis": "Not priced."
+   },
+   "enables": "Roots and cabbage eaten after the season, and next year's seed from this year's open-pollinated crops. A rotation keeps soil diseases from building up, above all in the tunnel.",
+   "sources": []
+  }
+ ],
+ "processes": [
+  {
+   "key": "ground",
+   "name": "Test the soil and make beds",
+   "capabilities": [
+    "soil-zone-assessment",
+    "food-soil-preparation",
+    "soil-nutrient-acidity"
+   ],
+   "technologies": [
+    "soil-field-test-kit",
+    "soil-sampling-lab-testing",
+    "soil-broadfork-permanent-beds"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-RB",
+     "revision": "A",
+     "role": "where the ground is wet, shallow or stony"
+    }
+   ],
+   "inputs": [
+    "soil",
+    "compost"
+   ],
+   "outputs": [
+    "bed-soil"
+   ],
+   "coproducts": [],
+   "equipment": [
+    "Fork or broadfork, rake",
+    "Soil test",
+    "Raised bed, where needed"
+   ],
+   "material": "20 to 30 mm of ripe compost a year on each bed; 0.62 m3 of soil to fill a raised bed.",
+   "labour": {
+    "state": "unknown",
+    "basis": "Not measured: time to open or build a bed."
+   },
+   "energy": {
+    "state": "n/a",
+    "basis": "Hand work."
+   },
+   "capacity": {
+    "state": "calculated",
+    "value": "2.42 m2 a raised bed",
+    "basis": "AC-BP-RB A.",
+    "source": "pack-rb"
+   },
+   "yield": {
+    "state": "unknown",
+    "basis": "The packs claim no yield."
+   },
+   "quality": "pH and nutrients by test before the first crop and every three years. No feet on the bed.",
+   "economics": {
+    "state": "calculated",
+    "value": "70.10 EUR a raised bed, 136.70 EUR with bagged soil",
+    "basis": "AC-BP-RB A bill of materials; some lines unpriced.",
+    "source": "pack-rb"
+   },
+   "alternatives": [
+    "Permanent beds without a box, wherever the ground drains and can be dug",
+    "Machine tillage for a field"
+   ],
+   "safety": "Test for contamination before growing food near old buildings, roads or tips. A raised bed is open below and does not separate roots from bad ground.",
+   "sources": [
+    "pack-rb",
+    "usu-raised"
+   ]
+  },
+  {
+   "key": "compost",
+   "name": "Make compost",
+   "capabilities": [
+    "mat-organic-processing"
+   ],
+   "technologies": [
+    "mat-hot-composting"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-CB",
+     "revision": "A",
+     "role": "three bays"
+    }
+   ],
+   "inputs": [
+    "greens",
+    "browns",
+    "crop-waste"
+   ],
+   "outputs": [
+    "compost"
+   ],
+   "coproducts": [],
+   "equipment": [
+    "Bays, pallets or a mesh ring",
+    "Fork, thermometer"
+   ],
+   "material": "Two to three parts of browns to one of greens. No meat, fish, dairy, fat, dog or cat dirt.",
+   "labour": {
+    "state": "unknown",
+    "basis": "Not measured: filling and turning."
+   },
+   "energy": {
+    "state": "n/a",
+    "basis": "Hand work."
+   },
+   "capacity": {
+    "state": "calculated",
+    "value": "0.79 m3 a bay",
+    "basis": "AC-BP-CB A, filled 900 mm high.",
+    "source": "pack-cb"
+   },
+   "yield": {
+    "state": "calculated",
+    "value": "about 0.26 m3 of compost from a full bay",
+    "basis": "A third of the volume filled (US EPA).",
+    "source": [
+     "epa-compost",
+     "pack-cb"
+    ]
+   },
+   "quality": "Dark, crumbly, cool, no longer heats. 40 to 60 C while it works.",
+   "economics": {
+    "state": "calculated",
+    "value": "164.00 EUR for three bays",
+    "basis": "AC-BP-CB A bill of materials; 2 lines unpriced.",
+    "source": "pack-cb"
+   },
+   "alternatives": [
+    "Pallets or a mesh ring",
+    "A cold heap: a year or more, weed seeds live"
+   ],
+   "safety": "Germs and mould: mask and gloves for turning; people with asthma, lung disease or weak immunity do not turn it. Compost with manure counts as raw manure: not on growing crops eaten raw.",
+   "sources": [
+    "pack-cb",
+    "epa-compost",
+    "cornell-compost"
+   ]
+  },
+  {
+   "key": "water",
+   "name": "Collect rain and water the beds",
+   "capabilities": [
+    "soil-water-management"
+   ],
+   "technologies": [
+    "water-drip-irrigation"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-RW",
+     "revision": "A",
+     "role": "tank and drip lines"
+    }
+   ],
+   "inputs": [
+    "rain"
+   ],
+   "outputs": [
+    "stored-water"
+   ],
+   "coproducts": [],
+   "equipment": [
+    "Barrel and can, or tank, filter and drip lines"
+   ],
+   "material": "30 mm of rain on 40 m2 of roof fills the tank.",
+   "labour": {
+    "state": "unknown",
+    "basis": "Not measured: minutes a day; the pack calculates 2 to 4 minutes a bed."
+   },
+   "energy": {
+    "state": "n/a",
+    "basis": "Gravity; no pump."
+   },
+   "capacity": {
+    "state": "calculated",
+    "value": "850 l for use: four beds for 22 dry days",
+    "basis": "10 l a bed a day, 4 mm.",
+    "source": "pack-rw"
+   },
+   "yield": {
+    "state": "unknown",
+    "basis": "Loss at the soil surface not measured."
+   },
+   "quality": "Water reaches every hole within the pack's test T7. Soil damp 50 mm down.",
+   "economics": {
+    "state": "calculated",
+    "value": "202.90 EUR with one bed's drip set",
+    "basis": "AC-BP-RW A bill of materials; 8 lines unpriced, the tank among them.",
+    "source": "pack-rw"
+   },
+   "alternatives": [
+    "A 260 l barrel and a watering can for one or two beds",
+    "The drip set alone where a well or tap is beside the beds"
+   ],
+   "safety": "Not drinking water. On the soil, never on leaves; no spray. A full tank weighs about 1.4 t: level ground, no climbing.",
+   "sources": [
+    "pack-rw"
+   ]
+  },
+  {
+   "key": "raise",
+   "name": "Sow and raise seedlings",
+   "capabilities": [
+    "food-sowing-transplanting"
+   ],
+   "technologies": [
+    "food-propagation-benches"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-PB",
+     "revision": "C",
+     "role": "needs a roof over it"
+    }
+   ],
+   "inputs": [
+    "seed",
+    "saved-seed",
+    "stored-water",
+    "compost"
+   ],
+   "outputs": [
+    "seedlings"
+   ],
+   "coproducts": [],
+   "equipment": [
+    "Seed trays",
+    "Propagation bench under cover, or a light windowsill"
+   ],
+   "material": "Seed, sowing mix, water.",
+   "labour": {
+    "state": "unknown",
+    "basis": "Not measured: sowing and pricking out."
+   },
+   "energy": {
+    "state": "unknown",
+    "basis": "Heat and light for early sowings not calculated; the tunnel is unheated."
+   },
+   "capacity": {
+    "state": "calculated",
+    "value": "14 standard seed trays on one bench",
+    "basis": "AC-BP-PB C tray table.",
+    "source": "pack-pb"
+   },
+   "yield": {
+    "state": "unknown",
+    "basis": "Germination not measured."
+   },
+   "quality": "Trays drained, air under them. Seedlings hardened off before planting out.",
+   "economics": {
+    "state": "calculated",
+    "value": "190.14 EUR for the bench",
+    "basis": "AC-BP-PB C bill of materials; 2 lines unpriced.",
+    "source": "pack-pb"
+   },
+   "alternatives": [
+    "Sowing straight into the bed",
+    "Bought seedlings"
+   ],
+   "safety": "A loaded bench is heavy: use it within the pack's limits.",
+   "sources": [
+    "pack-pb"
+   ]
+  },
+  {
+   "key": "grow",
+   "name": "Grow in the open and under cover",
+   "capabilities": [
+    "winter-protected-cultivation",
+    "food-pest-weed-management"
+   ],
+   "technologies": [
+    "grow-cold-frame",
+    "grow-high-tunnel",
+    "pest-exclusion-netting"
+   ],
+   "packs": [
+    {
+     "pack": "AC-BP-PT",
+     "revision": "A",
+     "role": "3 x 6 m tunnel"
+    }
+   ],
+   "inputs": [
+    "bed-soil",
+    "seedlings",
+    "seed",
+    "stored-water"
+   ],
+   "outputs": [
+    "produce"
+   ],
+   "coproducts": [
+    "crop-waste"
+   ],
+   "equipment": [
+    "Low hoops with fleece or netting",
+    "Cold frame",
+    "Polytunnel"
+   ],
+   "material": "Film, fleece and netting wear out.",
+   "labour": {
+    "state": "unknown",
+    "basis": "Not measured: daily opening, watering and weeding."
+   },
+   "energy": {
+    "state": "n/a",
+    "basis": "Unheated."
+   },
+   "capacity": {
+    "state": "calculated",
+    "value": "18.1 m2 under the tunnel: four raised beds, or three and a bench",
+    "basis": "AC-BP-PT A; beds of 2230 mm, bench of 1800 mm, 6 m of length on each side.",
+    "source": [
+     "pack-pt",
+     "pack-rb",
+     "pack-pb"
+    ]
+   },
+   "yield": {
+    "state": "unknown",
+    "basis": "The packs claim no yield."
+   },
+   "quality": "25 C or less inside; no standing damp in the morning.",
+   "economics": {
+    "state": "calculated",
+    "value": "640.70 EUR without film, about 109 EUR of film",
+    "basis": "AC-BP-PT A bill of materials; 3 lines unpriced.",
+    "source": "pack-pt"
+   },
+   "alternatives": [
+    "Low tunnel or cold frame over one bed",
+    "A bought tunnel"
+   ],
+   "safety": "Sweep snow at 150 mm or take the film off in winter. Shut it before a storm and stay out. No flame, heater or engine inside.",
+   "sources": [
+    "pack-pt",
+    "unl-g2246",
+    "ndsu-lowtunnel"
+   ]
+  },
+  {
+   "key": "keep",
+   "name": "Harvest, store and save seed",
+   "capabilities": [
+    "food-harvesting",
+    "store-root-cellar",
+    "food-seed-commons"
+   ],
+   "technologies": [
+    "store-root-cellar-practice",
+    "food-seed-saving"
+   ],
+   "packs": [],
+   "inputs": [
+    "produce"
+   ],
+   "outputs": [
+    "produce",
+    "saved-seed"
+   ],
+   "coproducts": [
+    "crop-waste"
+   ],
+   "equipment": [
+    "Knife, crates",
+    "Cool store",
+    "Seed bags and labels"
+   ],
+   "material": "Crates or damp sand for roots.",
+   "labour": {
+    "state": "unknown",
+    "basis": "Not measured: harvest and storing."
+   },
+   "energy": {
+    "state": "n/a",
+    "basis": "A root cellar needs none."
+   },
+   "capacity": {
+    "state": "unknown",
+    "basis": "Store not sized: depends on the crop plan."
+   },
+   "yield": {
+    "state": "unknown",
+    "basis": "Losses in store not measured."
+   },
+   "quality": "Only sound crops stored; the store looked through every week or two.",
+   "economics": {
+    "state": "unknown",
+    "basis": "No pack, no price."
+   },
+   "alternatives": [
+    "Drying, fermenting and jars (food storage)",
+    "Eating in season"
+   ],
+   "safety": "Wash produce in drinking water, not tank water. Never eat potatoes that have gone green.",
+   "sources": []
+  }
+ ],
+ "products": [],
+ "products_note": "The product is food. No yield is given: the packs claim none, and none has been measured.",
+ "connections": [
+  {
+   "from": [
+    "browns"
+   ],
+   "use": "Sawdust, bark and chips from timber conversion as browns and path mulch",
+   "capability": "mat-organic-processing",
+   "packs": [
+    {
+     "pack": "AC-BP-CB",
+     "revision": "A",
+     "role": "takes thin layers of sawdust"
+    }
+   ],
+   "support": {
+    "state": "unknown",
+    "basis": "Quantity depends on the sawing done."
+   },
+   "conditions": [
+    "From untreated, unpainted timber only.",
+    "Sawdust in thin layers with fresh grass: it is very poor in nitrogen."
+   ]
+  },
+  {
+   "from": [
+    "seedlings"
+   ],
+   "use": "Seedlings for aquaponic beds",
+   "capability": "food-soilless-cultivation",
+   "packs": [
+    {
+     "pack": "AC-BP-PB",
+     "revision": "C",
+     "role": "raises them"
+    }
+   ],
+   "support": {
+    "state": "unknown",
+    "basis": "Not measured."
+   },
+   "conditions": [
+    "Raised without pesticides that harm fish."
+   ]
+  },
+  {
+   "from": [
+    "produce"
+   ],
+   "use": "Stored roots, cabbage and onions through winter",
+   "capability": "store-root-cellar",
+   "packs": [],
+   "support": {
+    "state": "unknown",
+    "basis": "Quantity not measured."
+   },
+   "conditions": [
+    "Sound, unwashed, undamaged crops.",
+    "A store at the temperature and humidity each crop needs."
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "item": "Seed",
+   "kind": "consumable",
+   "routes": [
+    "purchased",
+    "local"
+   ],
+   "note": "Saved seed replaces part of it from the second year; hybrids do not come true."
+  },
+  {
+   "item": "Green and brown waste",
+   "kind": "raw material",
+   "routes": [
+    "local",
+    "recovered"
+   ],
+   "note": "0.79 m3 at a time for a hot heap; less makes a slow, cold one."
+  },
+  {
+   "item": "Untreated sawn boards for the compost bays",
+   "kind": "raw material",
+   "routes": [
+    "local",
+    "purchased"
+   ],
+   "note": "From the timber conversion system."
+  },
+  {
+   "item": "Graded C24 timber for the tunnel",
+   "kind": "manufactured component",
+   "routes": [
+    "purchased"
+   ],
+   "note": "Ungraded local boards do not replace it."
+  },
+  {
+   "item": "Pressure-treated timber for beds and ground stubs",
+   "kind": "manufactured component",
+   "routes": [
+    "purchased",
+    "substituted"
+   ],
+   "note": "Shop timber is mostly treated for use above ground only; larch or oak heartwood is an alternative."
+  },
+  {
+   "item": "Greenhouse film",
+   "kind": "replacement part",
+   "routes": [
+    "purchased"
+   ],
+   "note": "Wears out. Building film does not last a summer."
+  },
+  {
+   "item": "Used food-grade IBC tank",
+   "kind": "equipment",
+   "routes": [
+    "recovered",
+    "purchased"
+   ],
+   "note": "Only one that has held food goods."
+  },
+  {
+   "item": "Rain",
+   "kind": "raw material",
+   "routes": [
+    "local"
+   ],
+   "note": "The tank fills once from 30 mm on a 40 m2 roof; in a long drought it is filled from a well or the mains."
+  },
+  {
+   "item": "Basic woodworking tools",
+   "kind": "equipment",
+   "routes": [
+    "local",
+    "purchased"
+   ],
+   "note": "Stage 1 of the woodworking workshop system."
+  },
+  {
+   "item": "Daily attention",
+   "kind": "skill",
+   "routes": [
+    "local"
+   ],
+   "note": "A shut tunnel in April sun kills seedlings within an hour."
+  }
+ ],
+ "monitoring": [
+  {
+   "measure": "Soil moisture in the beds",
+   "keep": "Damp 50 mm down",
+   "alarm": "Dry at 50 mm",
+   "check": "Every day in summer",
+   "response": "10 l a bed, on the soil and not the leaves",
+   "source": [
+    "pack-rb",
+    "pack-rw"
+   ]
+  },
+  {
+   "measure": "Temperature in the middle of the heap",
+   "keep": "40 to 65 C while it works",
+   "alarm": "Over 65 C",
+   "check": "Every day or two",
+   "response": "Turn it",
+   "source": [
+    "pack-cb",
+    "cornell-compost"
+   ]
+  },
+  {
+   "measure": "Air in the tunnel",
+   "keep": "25 C or less",
+   "alarm": "Over 25 C",
+   "check": "Daily; twice on a sunny spring day",
+   "response": "Open both doors, then the sides",
+   "source": [
+    "pack-pt"
+   ]
+  },
+  {
+   "measure": "Snow on the tunnel",
+   "keep": "Less than 150 mm",
+   "alarm": "150 mm, or snow lying as high as the hip boards at the sides",
+   "check": "Every few hours in heavy snow",
+   "response": "Sweep both slopes; clear the sides; nobody stays inside",
+   "source": [
+    "pack-pt"
+   ]
+  },
+  {
+   "measure": "Water left in the tank",
+   "keep": "100 l or more while it stands on its stand",
+   "alarm": "100 l",
+   "check": "Each week",
+   "response": "Stop watering from it; before frost empty it and take it down",
+   "source": [
+    "pack-rw"
+   ]
+  },
+  {
+   "measure": "Soil pH and nutrients",
+   "keep": "Within the laboratory's range for vegetables",
+   "alarm": "Outside it",
+   "check": "Before the first crop, then every three years",
+   "response": "Lime or feed by the test, not by guess",
+   "source": [
+    "pack-rb"
+   ]
+  }
+ ],
+ "open": [
+  "No yield, labour or saving is given: nothing has been built or measured.",
+  "The five packs have not been built together. Only their sizes were compared: beds in the tunnel, drip lines on the bed, compost for the beds.",
+  "All five packs are drafts, not released. The compost bays carry a health risk from germs and mould and need the maintainer's release.",
+  "Cold frame and root cellar have no pack and no price.",
+  "Water need of a tunnel bed in summer is not calculated; the tank's 22 days are for 4 mm a day.",
+  "The tunnel's snow and wind values are second-hand; see AC-BP-PT, sources.",
+  "Nebraska's 3 to 5 weeks and North Dakota's 3 to 4 weeks come from AC research findings and were not re-read here; neither was measured in Estonia."
+ ],
+ "sources": [
+  {
+   "key": "pack-rb",
+   "title": "AC-BP-RB revision A: timber raised bed",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-RB/A",
+   "read": "2026-12-29",
+   "used_for": "Size, soil, cost, care"
+  },
+  {
+   "key": "pack-cb",
+   "title": "AC-BP-CB revision A: compost bays",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-CB/A",
+   "read": "2026-12-29",
+   "used_for": "Volume, ratio, turning, cost, health"
+  },
+  {
+   "key": "pack-rw",
+   "title": "AC-BP-RW revision A: rainwater tank with gravity drip",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-RW/A",
+   "read": "2026-12-29",
+   "used_for": "Water, rain, roofs, cost"
+  },
+  {
+   "key": "pack-pb",
+   "title": "AC-BP-PB revision C: seed propagation bench",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-PB/C",
+   "read": "2026-12-29",
+   "used_for": "Size, trays, cost"
+  },
+  {
+   "key": "pack-pt",
+   "title": "AC-BP-PT revision A: modular polytunnel",
+   "publisher": "Applied Commons",
+   "year": "2026",
+   "held": "packs/AC-BP-PT/A",
+   "read": "2026-12-29",
+   "used_for": "Size, limits, cost"
+  },
+  {
+   "key": "epa-compost",
+   "title": "Composting at Home",
+   "publisher": "US Environmental Protection Agency",
+   "url": "https://www.epa.gov/recycle/composting-home",
+   "read": "2026-12-29",
+   "used_for": "Browns to greens, volume, time"
+  },
+  {
+   "key": "cornell-compost",
+   "title": "Compost Physics",
+   "publisher": "Cornell Waste Management Institute",
+   "url": "https://compost.css.cornell.edu/physics.html",
+   "read": "2026-12-29",
+   "used_for": "Temperature"
+  },
+  {
+   "key": "usu-raised",
+   "title": "Raised Bed Gardening",
+   "publisher": "Utah State University Extension",
+   "url": "https://extension.usu.edu/yardandgarden/research/raised-bed-gardening",
+   "read": "2026-12-29",
+   "used_for": "Height and width of a bed"
+  },
+  {
+   "key": "unl-g2246",
+   "title": "UNL NebGuide G2246, on cold frames",
+   "publisher": "University of Nebraska-Lincoln Extension",
+   "held": "AC research finding 2201",
+   "read": "Not re-read here: from the finding",
+   "used_for": "Weeks gained by a cold frame"
+  },
+  {
+   "key": "ndsu-lowtunnel",
+   "title": "Low tunnels inside a high tunnel, field study (Hatterman-Valenti)",
+   "publisher": "North Dakota State University",
+   "held": "AC research finding 2202",
+   "read": "Not re-read here: from the finding",
+   "used_for": "Weeks gained under two covers"
+  }
+ ]
+}
