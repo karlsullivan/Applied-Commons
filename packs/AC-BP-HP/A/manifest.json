@@ -1,5 +1,6 @@
 {
   "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
   "id": "AC-BP-HP",
   "revision": "A",
   "title": "Afridev hand pump",
@@ -33,10 +34,13 @@
       "schematics: applicability not yet decided",
       "the build stage is not accepted yet",
       "the calculations stage is not accepted yet",
-      "the costs stage is not accepted yet",
+      "the economics stage is not accepted yet",
       "the materials stage is not accepted yet",
       "the materials stage is not accepted yet; the costs stage is not accepted yet",
-      "the operation stage is not accepted yet"
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
     ],
     "limitations": [
       "a draft: not built, not independently reviewed, not released",
@@ -81,10 +85,15 @@
     ],
     "stages_pending": [
       "calculations",
+      "risk",
       "materials",
+      "tools",
       "costs",
+      "economics",
       "build",
-      "operation"
+      "tests",
+      "operation",
+      "readme"
     ],
     "package_maturity": {
       "claimed_by_author": null,
@@ -170,7 +179,7 @@
     },
     "changelog": "CHANGELOG.md",
     "commissioning": {
-      "missing": "the build stage is not accepted yet"
+      "missing": "the tests stage is not accepted yet"
     },
     "competencies": {
       "missing": "the build stage is not accepted yet"
@@ -186,7 +195,7 @@
       "design/drawings/HP-001-general-arrangement.svg"
     ],
     "economics": {
-      "missing": "the costs stage is not accepted yet"
+      "missing": "the economics stage is not accepted yet"
     },
     "instructions": {
       "missing": "the build stage is not accepted yet"
@@ -211,14 +220,14 @@
       "missing": "pack.html, pack.pdf and okh.yml are made at release"
     },
     "procurement": {
-      "missing": "the materials stage is not accepted yet"
+      "missing": "the tools stage is not accepted yet"
     },
     "quality_control": {
       "missing": "the build stage is not accepted yet"
     },
     "review": "engineering/review.md",
     "risk_assessment": {
-      "missing": "the calculations stage is not accepted yet"
+      "missing": "the risk stage is not accepted yet"
     },
     "schematics": {
       "missing": "schematics: applicability not yet decided"
@@ -227,10 +236,10 @@
       "missing": "the materials stage is not accepted yet"
     },
     "tooling": {
-      "missing": "the materials stage is not accepted yet"
+      "missing": "the tools stage is not accepted yet"
     },
     "validation": {
-      "missing": "the build stage is not accepted yet"
+      "missing": "the tests stage is not accepted yet"
     }
   },
   "files": [
@@ -241,13 +250,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "4914208d7a27f5fdc412a8fa0c69055a210cbc6d907a7d5f0c3ded4126779cdc",
+      "sha256": "3be86eeef578685ef7ab9a0d1202eb508eaca0471676f7bdeb38d6e33b309d9e",
       "bytes": 326
     },
     {
       "path": "LICENSE.md",
-      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
-      "bytes": 455
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
     },
     {
       "path": "design-basis.md",
@@ -291,8 +300,8 @@
     },
     {
       "path": "engineering/review.md",
-      "sha256": "1499ccbaccae721ffd721324f59f2943dafd5a125cc7502222ae834012a78273",
-      "bytes": 29920
+      "sha256": "6e07098fcbb18ae611cdc393be8aafb6f032f76e0eaba27f2caffac6e288fcca",
+      "bytes": 38162
     },
     {
       "path": "evidence/README.md",
