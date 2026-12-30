@@ -1,15 +1,15 @@
 item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
-P01,2,Wall insulation,extruded polystyrene,50 mm sheet,box,1526,725,50,xwall-b xwall-f
-P02,2,Wall insulation,extruded polystyrene,50 mm sheet,box,886,725,50,xwall-l xwall-r
-P03,2,"Lid insulation, lower",extruded polystyrene,50 mm sheet,box,790,637,50,xlow-l xlow-r
-P04,4,"Lid insulation, upper",extruded polystyrene,50 mm sheet,box,790,251,45,xlid-l1 xlid-l2 xlid-r1 xlid-r2
-P05,8,Crate,polypropylene,600 x 400 x 220,box,600,400,220,crate-l11 crate-l12 crate-l21 crate-l22 crate-r11 crate-r12 crate-r21 crate-r22
-P06,10,Long board,pressure-treated softwood,28 x 145,box,1426,145,28,long-b1 long-b2 long-b3 long-b4 long-b5 long-f1 long-f2 long-f3 long-f4 long-f5
-P07,2,Beam,pressure-treated softwood,28 x 145,box,830,145,28,beam-1 beam-2
-P08,10,Short board,pressure-treated softwood,28 x 145,box,830,145,28,short-l1 short-l2 short-l3 short-l4 short-l5 short-r1 short-r2 short-r3 short-r4 short-r5
-P09,14,Lid board,pressure-treated softwood,28 x 145,box,725,145,28,deck-l1 deck-l2 deck-l3 deck-l4 deck-l5 deck-l6 deck-l7 deck-r1 deck-r2 deck-r3 deck-r4 deck-r5 deck-r6 deck-r7
-P10,8,Slat,pressure-treated softwood,28 x 145,box,626,145,28,slat-l1 slat-l2 slat-l3 slat-l4 slat-r1 slat-r2 slat-r3 slat-r4
-P11,2,Middle post,pressure-treated softwood,28 x 145,box,580,145,28,mid-b mid-f
-P12,4,Bearer,spruce,45 x 45,box,830,45,45,bearer-1 bearer-2 bearer-3 bearer-4
-P13,6,Lid batten,spruce,45 x 45,box,790,45,45,lbat-l1 lbat-l2 lbat-l3 lbat-r1 lbat-r2 lbat-r3
-P14,4,Corner post,spruce,45 x 45,box,580,45,45,corner-lb corner-lf corner-rb corner-rf
+M01,2,Wall insulation,extruded polystyrene,50 mm sheet,box,1526,725,50,xwall-b xwall-f
+M02,2,Wall insulation,extruded polystyrene,50 mm sheet,box,886,725,50,xwall-l xwall-r
+M03,2,"Lid insulation, lower",extruded polystyrene,50 mm sheet,box,790,637,50,xlow-l xlow-r
+M04,4,"Lid insulation, upper",extruded polystyrene,50 mm sheet,box,790,251,45,xlid-l1 xlid-l2 xlid-r1 xlid-r2
+M05,8,Crate,polypropylene,600 x 400 x 220,box,600,400,220,crate-l11 crate-l12 crate-l21 crate-l22 crate-r11 crate-r12 crate-r21 crate-r22
+M06,10,Long board,pressure-treated softwood,28 x 145,box,1426,145,28,long-b1 long-b2 long-b3 long-b4 long-b5 long-f1 long-f2 long-f3 long-f4 long-f5
+M07,2,Beam,pressure-treated softwood,28 x 145,box,830,145,28,beam-1 beam-2
+M08,10,Short board,pressure-treated softwood,28 x 145,box,830,145,28,short-l1 short-l2 short-l3 short-l4 short-l5 short-r1 short-r2 short-r3 short-r4 short-r5
+M09,14,Lid board,pressure-treated softwood,28 x 145,box,725,145,28,deck-l1 deck-l2 deck-l3 deck-l4 deck-l5 deck-l6 deck-l7 deck-r1 deck-r2 deck-r3 deck-r4 deck-r5 deck-r6 deck-r7
+M10,8,Slat,pressure-treated softwood,28 x 145,box,626,145,28,slat-l1 slat-l2 slat-l3 slat-l4 slat-r1 slat-r2 slat-r3 slat-r4
+M11,2,Middle post,pressure-treated softwood,28 x 145,box,580,145,28,mid-b mid-f
+M12,4,Bearer,spruce,45 x 45,box,830,45,45,bearer-1 bearer-2 bearer-3 bearer-4
+M13,6,Lid batten,spruce,45 x 45,box,790,45,45,lbat-l1 lbat-l2 lbat-l3 lbat-r1 lbat-r2 lbat-r3
+M14,4,Corner post,spruce,45 x 45,box,580,45,45,corner-lb corner-lf corner-rb corner-rf

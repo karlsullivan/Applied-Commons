@@ -496,7 +496,7 @@ def parts_csv(res) -> str:
     order = sorted(groups, key=lambda k: (k[0], k[1], -k[3], k[6]))
     for n, key in enumerate(order, 1):
         material, stock, shape, length, width, thickness, name = key
-        cells = [f"P{n:02d}", str(len(groups[key])), name, material, stock, shape, _n(length), _n(width),
+        cells = [f"M{n:02d}", str(len(groups[key])), name, material, stock, shape, _n(length), _n(width),
                  "" if thickness is None else _n(thickness), " ".join(sorted(groups[key]))]
         rows.append(",".join('"' + c.replace('"', '""') + '"' if any(x in c for x in ',"\n') else c
                              for c in cells))

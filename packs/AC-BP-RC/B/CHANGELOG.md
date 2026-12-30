@@ -4,6 +4,7 @@
 
 Answers pack review job 3452 of revision A.
 
+- The model's parts list numbers its items M01 on. Its P numbers stood for other parts than the cut list's.
 - T4 loads each lid with 125 kg, the design load. T1 also looks after a rainstorm.
 - The 4 mm gap between the lids is in step 8.
 - The stock plan's saw cuts are explained. No part, size or price changes.

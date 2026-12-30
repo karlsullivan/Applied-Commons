@@ -19,6 +19,7 @@ Do you need it? A few crates keep in an unheated cellar or a cold shed, and a he
 - What it does and why: `design-basis.md`
 - Drawing and model: `design/drawings/RC-001-general-arrangement.svg`, `design/model.json`
 - Calculations: `engineering/calculations/results.md`
+- Part numbers: P, C, S, X and G are the cut list's; M01 on in `design/parts.csv` are the model's
 - Buy and cut: `materials/procurement.md`, `materials/bom.csv`, `materials/cut-list.csv`, `materials/stock-plan.csv`
 - Build: `construction/instructions.md`
 - Test: `commissioning/acceptance-tests.md`
