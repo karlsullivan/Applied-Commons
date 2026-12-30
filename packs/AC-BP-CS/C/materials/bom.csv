@@ -1,0 +1,19 @@
+line,item,parts,description,qty_required,unit_required,purchase_qty,purchase_unit,unit_price_eur,line_total_eur,vat,price_date,supplier,make_buy_reuse,notes
+1,T45x145,P01,"Planed spruce C24 (EN 338), 45 x 145 mm, kiln dried",0.90,m,3.00,m,4.10,12.30,incl. 24%,2026-12-29,Keila Ehituspood,buy,sold in lengths of 3000 mm or more; a straight offcut of 950 mm does
+2,T45x95,P02 P03 P04 P05 P06,"Planed spruce C24 (EN 338), 45 x 95 mm, kiln dried",1.99,m,3.00,m,2.68,8.04,incl. 24%,2026-12-29,Keila Ehituspood,buy,one length; see stock-plan.csv
+3,PLY18,P08 P09 P10 P11,"Birch plywood 18 mm, 1525 x 1525 mm",0.30,m2,1,sheet,73.11,73.11,incl. 24%,2026-12-10,Bregvald,buy,or reuse an offcut of 610 x 560 mm: this line is then 0.00
+4,BEECH,P07,"Beech board, planed, 20 mm thick, 100 mm wide, 1000 mm long, dry",0.02,m2,1,piece,,,,,,buy,a hardwood offcut does; straight grain
+5,PC5,P12,"Solid clear polycarbonate sheet 5 mm, 305 x 150 mm",1,pcs,1,pcs,,,,,,buy,"solid sheet, not the hollow greenhouse kind, not acrylic"
+6,S5x90E,joints,"Structural wood screw 5 x 90, countersunk, partly threaded, with a European Technical Assessment",12,pcs,1,box of 100,,,,,,buy,"ten in the fence, two in the ledger"
+7,S5x60E,joints,"Structural wood screw 5 x 60, countersunk, partly threaded, with a European Technical Assessment",12,pcs,1,box of 100,,,,,,buy,"six in the bridge, four in the exit block, two lock screws in the foot"
+8,S4x25,runners cover,"Wood screw, countersunk, 4.0 x 25 mm, zinc-plated",12,pcs,1,pack of 25,1.70,1.70,not shown,2026-12-29,Espak,buy,"eight in the runners, four in the cover"
+9,ROD8,P15 P16,"Threaded rod M8 x 1000 mm, class 4.8, zinc-plated",0.74,m,1,piece,,,,,,buy,two studs of 140 mm and four bracket rods of 115 mm
+10,B8x70,fence bolts,"Hex bolt M8 x 70, DIN 931, stainless A4",2,pcs,1,pack of 4,3.80,3.80,not shown,2026-12-29,Espak,buy,any class from 4.8 up does; this pack is the smallest sold
+11,CB8x80,stop bolts,"Carriage bolt M8 x 80, DIN 603, class 4.8, zinc-plated",2,pcs,1,pack of 6,2.90,2.90,not shown,2026-12-29,Espak,buy,
+12,N8,,"Lock nut M8, DIN 985, zinc-plated",12,pcs,2,pack of 10,1.50,3.00,not shown,2026-12-29,Espak,buy,"two on the fence bolts, eight on the bracket rods, two under the stud knobs"
+13,W8,,"Washer M8, large series, DIN 9021, 24 x 2 mm, zinc-plated",10,pcs,1,pack of 10,1.50,1.50,not shown,2026-12-29,Espak,buy,"eight on the brackets, two on the length stop"
+14,W10,,"Washer M10, large series, DIN 9021, 30 x 2.5 mm, zinc-plated",4,pcs,1,pack of 10,1.40,1.40,not shown,2026-12-28,Espak,buy,"on the M8 fence bolts, for the larger bearing area"
+15,TN8,,"Drive-in T-nut M8 x 11, zinc-plated",2,pcs,1,pack of 10,1.60,1.60,not shown,2026-12-29,Espak,buy,flange 20 mm or more across
+16,KN8,,"Star knob with steel nut M8, about 40 mm, black",4,pcs,4,pcs,3.95,15.80,not shown,2026-12-29,K-Rauta (Finland),buy,through thread or a blind hole 12 mm deep or more
+17,GLUE-D3,,"PVA wood glue, EN 204 class D3, 1 l",0.1,l,1,bottle,8.20,8.20,not shown,2026-12-29,Espak,buy,or reuse from another build
+18,PAINT,,Red paint or red tape,1,pcs,1,pcs,,,,,,reuse,marks the exit block and the no-hands strip
