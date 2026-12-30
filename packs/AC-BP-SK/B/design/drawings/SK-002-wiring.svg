@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="Arial, sans-serif" font-size="14">
+<title>AC-BP-SK revision B: wiring</title>
+<rect width="900" height="420" fill="white"/>
+<text x="24" y="34" font-size="20" font-weight="bold">Wiring of the fans</text>
+<rect x="40" y="130" width="120" height="110" fill="rgb(170,215,240)" stroke="#333"/><text x="100" y="180" text-anchor="middle">solar panel</text><text x="100" y="200" text-anchor="middle">50 W</text>
+<rect x="230" y="138" width="80" height="34" fill="white" stroke="#333"/><text x="270" y="160" text-anchor="middle">switch</text>
+<path d="M160,155 H230 M310,155 H830" stroke="rgb(200,30,30)" stroke-width="3" fill="none"/><path d="M160,220 H190 V330 H830" stroke="#222" stroke-width="3" fill="none"/>
+<text x="172" y="145">+</text><text x="172" y="212">-</text><text x="340" y="145">red, plus</text><text x="205" y="350">black, minus. Cable 2 x 1.5 mm2</text>
+<path d="M430,155 V205" stroke="rgb(200,30,30)" stroke-width="2"/><path d="M430,265 V330" stroke="#222" stroke-width="2"/><rect x="400" y="205" width="60" height="60" fill="rgb(240,140,40)" stroke="#333"/><text x="430" y="240" text-anchor="middle">fan 1</text>
+<path d="M508,155 V205" stroke="rgb(200,30,30)" stroke-width="2"/><path d="M508,265 V330" stroke="#222" stroke-width="2"/><rect x="478" y="205" width="60" height="60" fill="rgb(240,140,40)" stroke="#333"/><text x="508" y="240" text-anchor="middle">fan 2</text>
+<path d="M586,155 V205" stroke="rgb(200,30,30)" stroke-width="2"/><path d="M586,265 V330" stroke="#222" stroke-width="2"/><rect x="556" y="205" width="60" height="60" fill="rgb(240,140,40)" stroke="#333"/><text x="586" y="240" text-anchor="middle">fan 3</text>
+<path d="M664,155 V205" stroke="rgb(200,30,30)" stroke-width="2"/><path d="M664,265 V330" stroke="#222" stroke-width="2"/><rect x="634" y="205" width="60" height="60" fill="rgb(240,140,40)" stroke="#333"/><text x="664" y="240" text-anchor="middle">fan 4</text>
+<path d="M742,155 V205" stroke="rgb(200,30,30)" stroke-width="2"/><path d="M742,265 V330" stroke="#222" stroke-width="2"/><rect x="712" y="205" width="60" height="60" fill="rgb(240,140,40)" stroke="#333"/><text x="742" y="240" text-anchor="middle">fan 5</text>
+<path d="M820,155 V205" stroke="rgb(200,30,30)" stroke-width="2"/><path d="M820,265 V330" stroke="#222" stroke-width="2"/><rect x="790" y="205" width="60" height="60" fill="rgb(240,140,40)" stroke="#333"/><text x="820" y="240" text-anchor="middle">fan 6</text>
+<text x="24" y="385">Six fans 24 V DC, 9.2 W, side by side. No battery, no converter. Under 26 V and 2.5 A.</text>
+<text x="24" y="406" font-size="13">AC-BP-SK revision B, drawing SK-002. DRAFT: not released for construction.</text>
+</svg>

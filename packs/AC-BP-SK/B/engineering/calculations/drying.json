@@ -1,0 +1,350 @@
+{
+ "parameters_sha256_12": "46de2f07140e",
+ "years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "cases": {
+  "start March": {
+   "days": [
+    45.6,
+    41.5,
+    39.5,
+    58.5,
+    36.4
+   ],
+   "left": [
+    8.0,
+    7.9,
+    8.0,
+    7.9,
+    8.0
+   ],
+   "highest": 44.1,
+   "fastest": 1.04
+  },
+  "start April": {
+   "days": [
+    20.5,
+    21.5,
+    19.4,
+    30.5,
+    24.5
+   ],
+   "left": [
+    7.9,
+    7.9,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "highest": 48.2,
+   "fastest": 1.68
+  },
+  "start May": {
+   "days": [
+    21.5,
+    15.5,
+    11.6,
+    13.4,
+    16.5
+   ],
+   "left": [
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    7.9
+   ],
+   "highest": 51.7,
+   "fastest": 2.44
+  },
+  "start June": {
+   "days": [
+    8.4,
+    10.5,
+    9.5,
+    11.5,
+    14.4
+   ],
+   "left": [
+    7.9,
+    8.0,
+    8.0,
+    7.9,
+    7.9
+   ],
+   "highest": 52.9,
+   "fastest": 2.6
+  },
+  "start July": {
+   "days": [
+    9.3,
+    9.6,
+    11.5,
+    12.5,
+    14.5
+   ],
+   "left": [
+    8.0,
+    8.0,
+    7.9,
+    8.0,
+    7.9
+   ],
+   "highest": 53.9,
+   "fastest": 2.98
+  },
+  "start August": {
+   "days": [
+    12.6,
+    8.5,
+    12.6,
+    12.5,
+    11.5
+   ],
+   "left": [
+    8.0,
+    8.0,
+    8.0,
+    8.0,
+    7.9
+   ],
+   "highest": 53.0,
+   "fastest": 2.31
+  },
+  "start September": {
+   "days": [
+    37.5,
+    24.5,
+    17.5,
+    11.5,
+    25.5
+   ],
+   "left": [
+    8.0,
+    7.9,
+    7.9,
+    8.0,
+    8.0
+   ],
+   "highest": 48.1,
+   "fastest": 2.02
+  },
+  "start October": {
+   "days": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "left": [
+    12.7,
+    12.4,
+    13.5,
+    12.4,
+    13.7
+   ],
+   "highest": 32.3,
+   "fastest": 1.24
+  },
+  "birch or pine sapwood from 60 %": {
+   "days": [
+    19.5,
+    23.5,
+    19.4,
+    24.3,
+    31.6
+   ],
+   "left": [
+    7.9,
+    8.0,
+    7.9,
+    8.0,
+    8.0
+   ],
+   "highest": 55.8,
+   "fastest": 4.7
+  },
+  "slow wood, as oak": {
+   "days": [
+    14.5,
+    18.5,
+    14.4,
+    19.6,
+    28.6
+   ],
+   "left": [
+    8.0,
+    7.9,
+    8.0,
+    7.9,
+    8.0
+   ],
+   "highest": 57.5,
+   "fastest": 1.99
+  },
+  "boards 50 mm thick": {
+   "days": [
+    21.5,
+    24.7,
+    20.4,
+    25.5,
+    44.5
+   ],
+   "left": [
+    8.0,
+    8.0,
+    7.9,
+    8.0,
+    8.0
+   ],
+   "highest": 61.9,
+   "fastest": 1.58
+  },
+  "half a load": {
+   "days": [
+    6.4,
+    8.5,
+    7.6,
+    7.5,
+    12.5
+   ],
+   "left": [
+    7.8,
+    7.9,
+    8.0,
+    7.9,
+    7.9
+   ],
+   "highest": 58.0,
+   "fastest": 3.8
+  },
+  "vents half shut": {
+   "days": [
+    7.5,
+    10.3,
+    8.6,
+    10.4,
+    13.5
+   ],
+   "left": [
+    7.9,
+    7.9,
+    8.0,
+    8.0,
+    7.9
+   ],
+   "highest": 59.4,
+   "fastest": 2.57
+  },
+  "fans stopped, vents open": {
+   "days": [
+    9.7,
+    14.4,
+    11.6,
+    15.5,
+    19.5
+   ],
+   "left": [
+    8.0,
+    8.0,
+    7.9,
+    8.0,
+    7.9
+   ],
+   "highest": 73.5,
+   "fastest": 1.7
+  },
+  "fans stopped, vents shut": {
+   "days": [
+    17.6,
+    22.6,
+    17.8,
+    23.6,
+    33.4
+   ],
+   "left": [
+    7.9,
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ],
+   "highest": 78.3,
+   "fastest": 1.0
+  }
+ },
+ "measured": [
+  {
+   "wood": "red oak",
+   "stacked": "May",
+   "measured_days": 65,
+   "calculated_days": 68.8
+  },
+  {
+   "wood": "sugar maple",
+   "stacked": "May",
+   "measured_days": 39,
+   "calculated_days": 38.7
+  },
+  {
+   "wood": "beech",
+   "stacked": "May",
+   "measured_days": 33,
+   "calculated_days": 38.9
+  },
+  {
+   "wood": "red oak",
+   "stacked": "July",
+   "measured_days": 72,
+   "calculated_days": 50.3
+  },
+  {
+   "wood": "sugar maple",
+   "stacked": "July",
+   "measured_days": 42,
+   "calculated_days": 29.4
+  },
+  {
+   "wood": "beech",
+   "stacked": "August",
+   "measured_days": 35,
+   "calculated_days": 23.3
+  },
+  {
+   "wood": "red oak",
+   "stacked": "October",
+   "measured_days": 188,
+   "calculated_days": 113.0
+  },
+  {
+   "wood": "sugar maple",
+   "stacked": "October",
+   "measured_days": 170,
+   "calculated_days": 79.9
+  },
+  {
+   "wood": "red oak",
+   "stacked": "January",
+   "measured_days": 115,
+   "calculated_days": 267.9
+  },
+  {
+   "wood": "sugar maple",
+   "stacked": "January",
+   "measured_days": 94,
+   "calculated_days": 239.0
+  },
+  {
+   "wood": "ponderosa pine",
+   "stacked": "July",
+   "measured_days": 26,
+   "calculated_days": 4.1
+  }
+ ]
+}

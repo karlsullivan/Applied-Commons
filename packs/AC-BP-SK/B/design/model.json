@@ -1,0 +1,3265 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "ground": "=GROUND - controlled.flag_depth - 20",
+ "frame": "x along the kiln from west to east, y from the front (south, low side) to the doors (north), z up from the top of the joists",
+ "let": {
+  "SLOPE": "=tan(radians(controlled.pitch))",
+  "HP": "=controlled.plate_top",
+  "UNDER0": "=HP - SLOPE * controlled.rafter_seat",
+  "OVER0": "=UNDER0 + (controlled.deep + controlled.glazing_t) / cos(radians(controlled.pitch)) - 12",
+  "POST": "=controlled.width - controlled.deep",
+  "HEAD": "=UNDER0 + SLOPE * (POST + 5 + controlled.stud)",
+  "BASE": "=-2 * controlled.deep",
+  "GROUND": "=BASE - controlled.block_h + controlled.sunk",
+  "JP": "=(controlled.length - controlled.stud) / 6",
+  "FLOOR": "=controlled.xps_t + controlled.deck_t",
+  "SKIN": "=controlled.stud + controlled.xps_t + controlled.lining_t",
+  "STACK": "=controlled.layers * (controlled.board_thick + controlled.sticker)",
+  "BAFFLE": "=controlled.stack_y + controlled.stack_width",
+  "BLOW": "=FLOOR + controlled.stud + STACK + controlled.lining_t + 29",
+  "FANZ": "=(BLOW + UNDER0 + SLOPE * BAFFLE) / 2 - 20",
+  "ROD": "=controlled.flag_depth - GROUND - controlled.deep + controlled.stud + 45"
+ },
+ "notes": {
+  "UNDER0": "rafters' lower edge at the outer face of the front wall",
+  "HEAD": "top of the header",
+  "BASE": "foot of the floor beams",
+  "GROUND": "ground level: blocks stand 150 in the ground",
+  "FLOOR": "top of the floor deck",
+  "SKIN": "from the outer face of a wall frame to the inner face of its lining",
+  "BAFFLE": "front face of the baffle",
+  "BLOW": "lower edge of the baffle",
+  "left out": "Laps of the cladding, sloped cuts, notches in the rafters, vent holes, seals, hinges, solar panel and cable are not in the model. Rafters are drawn square at the front: they are cut plumb with the wall. The deep notches make the parts listed under joints share space."
+ },
+ "points": {},
+ "joints": [
+  [
+   "rafter-1",
+   "plate-s2"
+  ],
+  [
+   "rafter-1",
+   "header-1"
+  ],
+  [
+   "rafter-1",
+   "header-2"
+  ],
+  [
+   "rafter-1",
+   "clad-s9"
+  ],
+  [
+   "rafter-1",
+   "clad-s8"
+  ],
+  [
+   "rafter-2",
+   "plate-s2"
+  ],
+  [
+   "rafter-2",
+   "header-1"
+  ],
+  [
+   "rafter-2",
+   "header-2"
+  ],
+  [
+   "rafter-2",
+   "clad-s9"
+  ],
+  [
+   "rafter-2",
+   "clad-s8"
+  ],
+  [
+   "rafter-3",
+   "plate-s2"
+  ],
+  [
+   "rafter-3",
+   "header-1"
+  ],
+  [
+   "rafter-3",
+   "header-2"
+  ],
+  [
+   "rafter-3",
+   "clad-s9"
+  ],
+  [
+   "rafter-3",
+   "clad-s8"
+  ],
+  [
+   "rafter-4",
+   "plate-s2"
+  ],
+  [
+   "rafter-4",
+   "header-1"
+  ],
+  [
+   "rafter-4",
+   "header-2"
+  ],
+  [
+   "rafter-4",
+   "clad-s9"
+  ],
+  [
+   "rafter-4",
+   "clad-s8"
+  ],
+  [
+   "rafter-5",
+   "plate-s2"
+  ],
+  [
+   "rafter-5",
+   "header-1"
+  ],
+  [
+   "rafter-5",
+   "header-2"
+  ],
+  [
+   "rafter-5",
+   "clad-s9"
+  ],
+  [
+   "rafter-5",
+   "clad-s8"
+  ],
+  [
+   "rafter-6",
+   "plate-s2"
+  ],
+  [
+   "rafter-6",
+   "header-1"
+  ],
+  [
+   "rafter-6",
+   "header-2"
+  ],
+  [
+   "rafter-6",
+   "clad-s9"
+  ],
+  [
+   "rafter-6",
+   "clad-s8"
+  ],
+  [
+   "rafter-1",
+   "clad-w9"
+  ],
+  [
+   "rafter-6",
+   "clad-e9"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "block-s1",
+   "name": "Hollow block",
+   "material": "concrete",
+   "stock": "190 x 190 x 390",
+   "shape": "box",
+   "size": [
+    390,
+    190,
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=25 + 0 * (controlled.beam_length - 390) / 2",
+    "=controlled.beam_y1 + 22.5 - 95",
+    "=BASE - controlled.block_h"
+   ]
+  },
+  {
+   "id": "block-s2",
+   "name": "Hollow block",
+   "material": "concrete",
+   "stock": "190 x 190 x 390",
+   "shape": "box",
+   "size": [
+    390,
+    190,
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=25 + 1 * (controlled.beam_length - 390) / 2",
+    "=controlled.beam_y1 + 22.5 - 95",
+    "=BASE - controlled.block_h"
+   ]
+  },
+  {
+   "id": "block-s3",
+   "name": "Hollow block",
+   "material": "concrete",
+   "stock": "190 x 190 x 390",
+   "shape": "box",
+   "size": [
+    390,
+    190,
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=25 + 2 * (controlled.beam_length - 390) / 2",
+    "=controlled.beam_y1 + 22.5 - 95",
+    "=BASE - controlled.block_h"
+   ]
+  },
+  {
+   "id": "beam-s",
+   "name": "Floor beam",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.beam_length",
+    "=controlled.stud",
+    "=controlled.deep"
+   ],
+   "at": [
+    25,
+    "=controlled.beam_y1",
+    "=BASE"
+   ]
+  },
+  {
+   "id": "block-n1",
+   "name": "Hollow block",
+   "material": "concrete",
+   "stock": "190 x 190 x 390",
+   "shape": "box",
+   "size": [
+    390,
+    190,
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=25 + 0 * (controlled.beam_length - 390) / 2",
+    "=controlled.beam_y2 + 22.5 - 95",
+    "=BASE - controlled.block_h"
+   ]
+  },
+  {
+   "id": "block-n2",
+   "name": "Hollow block",
+   "material": "concrete",
+   "stock": "190 x 190 x 390",
+   "shape": "box",
+   "size": [
+    390,
+    190,
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=25 + 1 * (controlled.beam_length - 390) / 2",
+    "=controlled.beam_y2 + 22.5 - 95",
+    "=BASE - controlled.block_h"
+   ]
+  },
+  {
+   "id": "block-n3",
+   "name": "Hollow block",
+   "material": "concrete",
+   "stock": "190 x 190 x 390",
+   "shape": "box",
+   "size": [
+    390,
+    190,
+    "=controlled.block_h"
+   ],
+   "at": [
+    "=25 + 2 * (controlled.beam_length - 390) / 2",
+    "=controlled.beam_y2 + 22.5 - 95",
+    "=BASE - controlled.block_h"
+   ]
+  },
+  {
+   "id": "beam-n",
+   "name": "Floor beam",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.beam_length",
+    "=controlled.stud",
+    "=controlled.deep"
+   ],
+   "at": [
+    25,
+    "=controlled.beam_y2",
+    "=BASE"
+   ]
+  },
+  {
+   "id": "joist-1",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=0 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "joist-2",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=1 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "joist-3",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=2 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "joist-4",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=3 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "joist-5",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=4 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "joist-6",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=5 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "joist-7",
+   "name": "Joist",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.width",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=6 * JP",
+    0,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "cleat-ws",
+   "name": "Anchor cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.deep",
+    250,
+    "=controlled.stud"
+   ],
+   "at": [
+    "=-controlled.deep",
+    125,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "rod-ws",
+   "name": "Anchor rod M12",
+   "material": "steel 8.8, galvanised",
+   "stock": "M12 x 1000",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=ROD",
+   "axis": "z",
+   "at": [
+    "=-controlled.deep + 35",
+    250,
+    "=GROUND - controlled.flag_depth - 20"
+   ]
+  },
+  {
+   "id": "flag-ws",
+   "name": "Paving flag",
+   "material": "concrete",
+   "stock": "500 x 500 x 50",
+   "shape": "box",
+   "size": [
+    "=controlled.flag",
+    "=controlled.flag",
+    "=controlled.flag_t"
+   ],
+   "at": [
+    "=-controlled.deep + 35 - controlled.flag / 2",
+    "=250 - controlled.flag / 2",
+    "=GROUND - controlled.flag_depth"
+   ]
+  },
+  {
+   "id": "cleat-wn",
+   "name": "Anchor cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.deep",
+    250,
+    "=controlled.stud"
+   ],
+   "at": [
+    "=-controlled.deep",
+    1165,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "rod-wn",
+   "name": "Anchor rod M12",
+   "material": "steel 8.8, galvanised",
+   "stock": "M12 x 1000",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=ROD",
+   "axis": "z",
+   "at": [
+    "=-controlled.deep + 35",
+    1290,
+    "=GROUND - controlled.flag_depth - 20"
+   ]
+  },
+  {
+   "id": "flag-wn",
+   "name": "Paving flag",
+   "material": "concrete",
+   "stock": "500 x 500 x 50",
+   "shape": "box",
+   "size": [
+    "=controlled.flag",
+    "=controlled.flag",
+    "=controlled.flag_t"
+   ],
+   "at": [
+    "=-controlled.deep + 35 - controlled.flag / 2",
+    "=1290 - controlled.flag / 2",
+    "=GROUND - controlled.flag_depth"
+   ]
+  },
+  {
+   "id": "cleat-es",
+   "name": "Anchor cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.deep",
+    250,
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length",
+    125,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "rod-es",
+   "name": "Anchor rod M12",
+   "material": "steel 8.8, galvanised",
+   "stock": "M12 x 1000",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=ROD",
+   "axis": "z",
+   "at": [
+    "=controlled.length + 60",
+    250,
+    "=GROUND - controlled.flag_depth - 20"
+   ]
+  },
+  {
+   "id": "flag-es",
+   "name": "Paving flag",
+   "material": "concrete",
+   "stock": "500 x 500 x 50",
+   "shape": "box",
+   "size": [
+    "=controlled.flag",
+    "=controlled.flag",
+    "=controlled.flag_t"
+   ],
+   "at": [
+    "=controlled.length + 60 - controlled.flag / 2",
+    "=250 - controlled.flag / 2",
+    "=GROUND - controlled.flag_depth"
+   ]
+  },
+  {
+   "id": "cleat-en",
+   "name": "Anchor cleat",
+   "material": "pressure-treated softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.deep",
+    250,
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length",
+    1165,
+    "=-controlled.deep"
+   ]
+  },
+  {
+   "id": "rod-en",
+   "name": "Anchor rod M12",
+   "material": "steel 8.8, galvanised",
+   "stock": "M12 x 1000",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=ROD",
+   "axis": "z",
+   "at": [
+    "=controlled.length + 60",
+    1290,
+    "=GROUND - controlled.flag_depth - 20"
+   ]
+  },
+  {
+   "id": "flag-en",
+   "name": "Paving flag",
+   "material": "concrete",
+   "stock": "500 x 500 x 50",
+   "shape": "box",
+   "size": [
+    "=controlled.flag",
+    "=controlled.flag",
+    "=controlled.flag_t"
+   ],
+   "at": [
+    "=controlled.length + 60 - controlled.flag / 2",
+    "=1290 - controlled.flag / 2",
+    "=GROUND - controlled.flag_depth"
+   ]
+  },
+  {
+   "id": "xfloor",
+   "name": "Floor insulation",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.length - 2 * controlled.stud",
+    "=controlled.width - controlled.stud",
+    "=controlled.xps_t"
+   ],
+   "at": [
+    "=controlled.stud",
+    "=controlled.stud",
+    0
+   ]
+  },
+  {
+   "id": "deck-1",
+   "name": "Floor deck",
+   "material": "OSB/3",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    1250,
+    "=controlled.width - controlled.stud",
+    "=controlled.deck_t"
+   ],
+   "at": [
+    "=controlled.length / 2 - 1250 + 0 * 1250",
+    "=controlled.stud",
+    "=controlled.xps_t"
+   ]
+  },
+  {
+   "id": "deck-2",
+   "name": "Floor deck",
+   "material": "OSB/3",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    1250,
+    "=controlled.width - controlled.stud",
+    "=controlled.deck_t"
+   ],
+   "at": [
+    "=controlled.length / 2 - 1250 + 1 * 1250",
+    "=controlled.stud",
+    "=controlled.xps_t"
+   ]
+  },
+  {
+   "id": "plate-s1",
+   "name": "Bottom plate, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "plate-s2",
+   "name": "Top plate, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    0,
+    0,
+    "=controlled.plate_top - controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-s1",
+   "name": "Stud, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.plate_top - 2 * controlled.stud"
+   ],
+   "at": [
+    "=0 * controlled.rafter_pitch",
+    0,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-s2",
+   "name": "Stud, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.plate_top - 2 * controlled.stud"
+   ],
+   "at": [
+    "=1 * controlled.rafter_pitch",
+    0,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-s3",
+   "name": "Stud, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.plate_top - 2 * controlled.stud"
+   ],
+   "at": [
+    "=2 * controlled.rafter_pitch",
+    0,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-s4",
+   "name": "Stud, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.plate_top - 2 * controlled.stud"
+   ],
+   "at": [
+    "=3 * controlled.rafter_pitch",
+    0,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-s5",
+   "name": "Stud, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.plate_top - 2 * controlled.stud"
+   ],
+   "at": [
+    "=4 * controlled.rafter_pitch",
+    0,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-s6",
+   "name": "Stud, front",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.plate_top - 2 * controlled.stud"
+   ],
+   "at": [
+    "=5 * controlled.rafter_pitch",
+    0,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "plate-w",
+   "name": "Bottom plate, side",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=POST - controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=0",
+    "=controlled.stud",
+    0
+   ]
+  },
+  {
+   "id": "stud-w1",
+   "name": "Stud, side",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=UNDER0 + SLOPE * 440 - controlled.stud"
+   ],
+   "at": [
+    "=0",
+    440,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-w2",
+   "name": "Stud, side",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=UNDER0 + SLOPE * 880 - controlled.stud"
+   ],
+   "at": [
+    "=0",
+    880,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "post-w",
+   "name": "Back post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.deep",
+    "=HEAD - controlled.deep"
+   ],
+   "at": [
+    "=0",
+    "=POST",
+    0
+   ]
+  },
+  {
+   "id": "jamb-w",
+   "name": "Door jamb",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=HEAD - controlled.deep - FLOOR"
+   ],
+   "at": [
+    "=controlled.stud",
+    "=controlled.width - controlled.stud",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "plate-e",
+   "name": "Bottom plate, side",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=POST - controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud",
+    "=controlled.stud",
+    0
+   ]
+  },
+  {
+   "id": "stud-e1",
+   "name": "Stud, side",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=UNDER0 + SLOPE * 440 - controlled.stud"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud",
+    440,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "stud-e2",
+   "name": "Stud, side",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=UNDER0 + SLOPE * 880 - controlled.stud"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud",
+    880,
+    "=controlled.stud"
+   ]
+  },
+  {
+   "id": "post-e",
+   "name": "Back post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.deep",
+    "=HEAD - controlled.deep"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud",
+    "=POST",
+    0
+   ]
+  },
+  {
+   "id": "jamb-e",
+   "name": "Door jamb",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=HEAD - controlled.deep - FLOOR"
+   ],
+   "at": [
+    "=controlled.length - 2 * controlled.stud",
+    "=controlled.width - controlled.stud",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "header-1",
+   "name": "Header board",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.stud",
+    "=controlled.deep"
+   ],
+   "at": [
+    0,
+    "=POST + 5 + 0 * controlled.stud",
+    "=HEAD - controlled.deep"
+   ]
+  },
+  {
+   "id": "header-2",
+   "name": "Header board",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.stud",
+    "=controlled.deep"
+   ],
+   "at": [
+    0,
+    "=POST + 5 + 1 * controlled.stud",
+    "=HEAD - controlled.deep"
+   ]
+  },
+  {
+   "id": "rafter-1",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.rafter_length",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=0 * controlled.rafter_pitch",
+    "=controlled.rafter_seat - 55",
+    "=HP"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "rafter-2",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.rafter_length",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=1 * controlled.rafter_pitch",
+    "=controlled.rafter_seat - 55",
+    "=HP"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "rafter-3",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.rafter_length",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=2 * controlled.rafter_pitch",
+    "=controlled.rafter_seat - 55",
+    "=HP"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "rafter-4",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.rafter_length",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=3 * controlled.rafter_pitch",
+    "=controlled.rafter_seat - 55",
+    "=HP"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "rafter-5",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.rafter_length",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=4 * controlled.rafter_pitch",
+    "=controlled.rafter_seat - 55",
+    "=HP"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "rafter-6",
+   "name": "Rafter",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.rafter_length",
+    "=controlled.deep"
+   ],
+   "at": [
+    "=5 * controlled.rafter_pitch",
+    "=controlled.rafter_seat - 55",
+    "=HP"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "xwall-s",
+   "name": "Wall insulation, front",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.length - 2 * controlled.stud",
+    "=controlled.xps_t",
+    "=controlled.plate_top - FLOOR"
+   ],
+   "at": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "line-s",
+   "name": "Front lining",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.length - 2 * SKIN + 2 * controlled.lining_t",
+    "=controlled.lining_t",
+    "=controlled.plate_top - FLOOR"
+   ],
+   "at": [
+    "=SKIN - controlled.lining_t",
+    "=SKIN - controlled.lining_t",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "xwall-w1",
+   "name": "Wall insulation, side",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    359,
+    "=UNDER0 + SLOPE * 103 - FLOOR"
+   ],
+   "at": [
+    "=controlled.stud",
+    103,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "xwall-w2",
+   "name": "Wall insulation, side",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    440,
+    "=UNDER0 + SLOPE * 462 - FLOOR"
+   ],
+   "at": [
+    "=controlled.stud",
+    462,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "xwall-w3",
+   "name": "Wall insulation, side",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    543,
+    "=UNDER0 + SLOPE * 902 - FLOOR"
+   ],
+   "at": [
+    "=controlled.stud",
+    902,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "line-w1",
+   "name": "Side lining",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.lining_t",
+    799,
+    "=UNDER0 + SLOPE * 103 - FLOOR"
+   ],
+   "at": [
+    "=SKIN - controlled.lining_t",
+    103,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "line-w2",
+   "name": "Side lining",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.lining_t",
+    593,
+    "=UNDER0 + SLOPE * 902 - FLOOR"
+   ],
+   "at": [
+    "=SKIN - controlled.lining_t",
+    902,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "xwall-e1",
+   "name": "Wall insulation, side",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    359,
+    "=UNDER0 + SLOPE * 103 - FLOOR"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud - controlled.xps_t",
+    103,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "xwall-e2",
+   "name": "Wall insulation, side",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    440,
+    "=UNDER0 + SLOPE * 462 - FLOOR"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud - controlled.xps_t",
+    462,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "xwall-e3",
+   "name": "Wall insulation, side",
+   "material": "extruded polystyrene",
+   "stock": "50 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.xps_t",
+    543,
+    "=UNDER0 + SLOPE * 902 - FLOOR"
+   ],
+   "at": [
+    "=controlled.length - controlled.stud - controlled.xps_t",
+    902,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "line-e1",
+   "name": "Side lining",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.lining_t",
+    799,
+    "=UNDER0 + SLOPE * 103 - FLOOR"
+   ],
+   "at": [
+    "=controlled.length - SKIN",
+    103,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "line-e2",
+   "name": "Side lining",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.lining_t",
+    593,
+    "=UNDER0 + SLOPE * 902 - FLOOR"
+   ],
+   "at": [
+    "=controlled.length - SKIN",
+    902,
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "clad-s1",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 0 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s2",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 1 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s3",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 2 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s4",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 3 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s5",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 4 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s6",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 5 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s7",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 6 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s8",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 7 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-s9",
+   "name": "Cladding, front",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.clad_t",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    0,
+    "=-controlled.clad_t",
+    "=-30 + 8 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w1",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 0 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w2",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 1 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w3",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 2 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w4",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 3 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w5",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 4 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w6",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 5 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w7",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 6 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w8",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 7 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w9",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=-controlled.clad_t",
+    "=-30 + 8 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w10",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((770 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(770 - OVER0) / SLOPE",
+    "=-30 + 9 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w11",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((850 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(850 - OVER0) / SLOPE",
+    "=-30 + 10 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w12",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((930 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(930 - OVER0) / SLOPE",
+    "=-30 + 11 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w13",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1010 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1010 - OVER0) / SLOPE",
+    "=-30 + 12 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w14",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1090 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1090 - OVER0) / SLOPE",
+    "=-30 + 13 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w15",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1170 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1170 - OVER0) / SLOPE",
+    "=-30 + 14 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w16",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1250 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1250 - OVER0) / SLOPE",
+    "=-30 + 15 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w17",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1330 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1330 - OVER0) / SLOPE",
+    "=-30 + 16 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w18",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1410 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1410 - OVER0) / SLOPE",
+    "=-30 + 17 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w19",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1490 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1490 - OVER0) / SLOPE",
+    "=-30 + 18 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w20",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1570 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1570 - OVER0) / SLOPE",
+    "=-30 + 19 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w21",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1650 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1650 - OVER0) / SLOPE",
+    "=-30 + 20 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-w22",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1730 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=-controlled.clad_t",
+    "=(1730 - OVER0) / SLOPE",
+    "=-30 + 21 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e1",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 0 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e2",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 1 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e3",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 2 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e4",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 3 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e5",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 4 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e6",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 5 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e7",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 6 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e8",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 7 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e9",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - (-controlled.clad_t)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=-controlled.clad_t",
+    "=-30 + 8 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e10",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((770 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(770 - OVER0) / SLOPE",
+    "=-30 + 9 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e11",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((850 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(850 - OVER0) / SLOPE",
+    "=-30 + 10 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e12",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((930 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(930 - OVER0) / SLOPE",
+    "=-30 + 11 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e13",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1010 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1010 - OVER0) / SLOPE",
+    "=-30 + 12 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e14",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1090 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1090 - OVER0) / SLOPE",
+    "=-30 + 13 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e15",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1170 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1170 - OVER0) / SLOPE",
+    "=-30 + 14 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e16",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1250 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1250 - OVER0) / SLOPE",
+    "=-30 + 15 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e17",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1330 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1330 - OVER0) / SLOPE",
+    "=-30 + 16 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e18",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1410 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1410 - OVER0) / SLOPE",
+    "=-30 + 17 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e19",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1490 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1490 - OVER0) / SLOPE",
+    "=-30 + 18 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e20",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1570 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1570 - OVER0) / SLOPE",
+    "=-30 + 19 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e21",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1650 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1650 - OVER0) / SLOPE",
+    "=-30 + 20 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "clad-e22",
+   "name": "Cladding, side",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.clad_t",
+    "=controlled.width - ((1730 - OVER0) / SLOPE)",
+    "=controlled.clad_cover"
+   ],
+   "at": [
+    "=controlled.length",
+    "=(1730 - OVER0) / SLOPE",
+    "=-30 + 21 * controlled.clad_cover"
+   ]
+  },
+  {
+   "id": "close-s1",
+   "name": "Closing board, front",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    80
+   ],
+   "at": [
+    "=0 * controlled.rafter_pitch + controlled.stud",
+    0,
+    "=HP"
+   ]
+  },
+  {
+   "id": "close-n1",
+   "name": "Closing board, back",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    130
+   ],
+   "at": [
+    "=0 * controlled.rafter_pitch + controlled.stud",
+    "=controlled.width - controlled.clad_t",
+    "=HEAD"
+   ]
+  },
+  {
+   "id": "close-s2",
+   "name": "Closing board, front",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    80
+   ],
+   "at": [
+    "=1 * controlled.rafter_pitch + controlled.stud",
+    0,
+    "=HP"
+   ]
+  },
+  {
+   "id": "close-n2",
+   "name": "Closing board, back",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    130
+   ],
+   "at": [
+    "=1 * controlled.rafter_pitch + controlled.stud",
+    "=controlled.width - controlled.clad_t",
+    "=HEAD"
+   ]
+  },
+  {
+   "id": "close-s3",
+   "name": "Closing board, front",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    80
+   ],
+   "at": [
+    "=2 * controlled.rafter_pitch + controlled.stud",
+    0,
+    "=HP"
+   ]
+  },
+  {
+   "id": "close-n3",
+   "name": "Closing board, back",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    130
+   ],
+   "at": [
+    "=2 * controlled.rafter_pitch + controlled.stud",
+    "=controlled.width - controlled.clad_t",
+    "=HEAD"
+   ]
+  },
+  {
+   "id": "close-s4",
+   "name": "Closing board, front",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    80
+   ],
+   "at": [
+    "=3 * controlled.rafter_pitch + controlled.stud",
+    0,
+    "=HP"
+   ]
+  },
+  {
+   "id": "close-n4",
+   "name": "Closing board, back",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    130
+   ],
+   "at": [
+    "=3 * controlled.rafter_pitch + controlled.stud",
+    "=controlled.width - controlled.clad_t",
+    "=HEAD"
+   ]
+  },
+  {
+   "id": "close-s5",
+   "name": "Closing board, front",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    80
+   ],
+   "at": [
+    "=4 * controlled.rafter_pitch + controlled.stud",
+    0,
+    "=HP"
+   ]
+  },
+  {
+   "id": "close-n5",
+   "name": "Closing board, back",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.rafter_pitch - controlled.stud",
+    "=controlled.clad_t",
+    130
+   ],
+   "at": [
+    "=4 * controlled.rafter_pitch + controlled.stud",
+    "=controlled.width - controlled.clad_t",
+    "=HEAD"
+   ]
+  },
+  {
+   "id": "glaze-1",
+   "name": "Clear sheet",
+   "material": "twin-wall polycarbonate",
+   "stock": "10 x 1050 x 2000",
+   "shape": "box",
+   "size": [
+    1050,
+    "=controlled.glazing_length",
+    "=controlled.glazing_t"
+   ],
+   "at": [
+    12,
+    0,
+    "=HP + controlled.deep"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "glaze-2",
+   "name": "Clear sheet",
+   "material": "twin-wall polycarbonate",
+   "stock": "10 x 1050 x 2000",
+   "shape": "box",
+   "size": [
+    1038,
+    "=controlled.glazing_length",
+    "=controlled.glazing_t"
+   ],
+   "at": [
+    1067,
+    0,
+    "=HP + controlled.deep"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "glaze-3",
+   "name": "Clear sheet",
+   "material": "twin-wall polycarbonate",
+   "stock": "10 x 1050 x 2000",
+   "shape": "box",
+   "size": [
+    540,
+    "=controlled.glazing_length",
+    "=controlled.glazing_t"
+   ],
+   "at": [
+    2110,
+    0,
+    "=HP + controlled.deep"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "strip-1",
+   "name": "Cover strip",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    100,
+    1900,
+    "=controlled.clad_t"
+   ],
+   "at": [
+    "=-40",
+    0,
+    "=HP + controlled.deep + controlled.glazing_t"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "strip-2",
+   "name": "Cover strip",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    45,
+    1900,
+    "=controlled.clad_t"
+   ],
+   "at": [
+    "=2 * controlled.rafter_pitch",
+    0,
+    "=HP + controlled.deep + controlled.glazing_t"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "strip-3",
+   "name": "Cover strip",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    45,
+    1900,
+    "=controlled.clad_t"
+   ],
+   "at": [
+    "=4 * controlled.rafter_pitch",
+    0,
+    "=HP + controlled.deep + controlled.glazing_t"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "strip-4",
+   "name": "Cover strip",
+   "material": "spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    100,
+    1900,
+    "=controlled.clad_t"
+   ],
+   "at": [
+    "=controlled.length - 60",
+    0,
+    "=HP + controlled.deep + controlled.glazing_t"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "cap",
+   "name": "Cap board",
+   "material": "spruce",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length + 80",
+    150,
+    "=controlled.clad_t"
+   ],
+   "at": [
+    -40,
+    1910,
+    "=HP + controlled.deep + controlled.glazing_t"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=controlled.pitch",
+    "about": [
+     0,
+     "=controlled.rafter_seat",
+     "=HP"
+    ]
+   }
+  },
+  {
+   "id": "batten-f",
+   "name": "Baffle batten",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.length - 2 * SKIN",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=SKIN",
+    "=BAFFLE - controlled.stud",
+    "=UNDER0 + SLOPE * (BAFFLE - controlled.stud) - controlled.stud"
+   ]
+  },
+  {
+   "id": "baffle-1",
+   "name": "Baffle",
+   "material": "OSB/3",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.length / 2 - SKIN",
+    "=controlled.deck_t",
+    "=UNDER0 + SLOPE * BAFFLE - BLOW"
+   ],
+   "at": [
+    "=SKIN + 0 * (controlled.length / 2 - SKIN)",
+    "=BAFFLE",
+    "=BLOW"
+   ]
+  },
+  {
+   "id": "baffle-2",
+   "name": "Baffle",
+   "material": "OSB/3",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.length / 2 - SKIN",
+    "=controlled.deck_t",
+    "=UNDER0 + SLOPE * BAFFLE - BLOW"
+   ],
+   "at": [
+    "=SKIN + 1 * (controlled.length / 2 - SKIN)",
+    "=BAFFLE",
+    "=BLOW"
+   ]
+  },
+  {
+   "id": "fan-1",
+   "name": "Fan",
+   "material": "plastic and aluminium",
+   "stock": "120 x 120 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.fan_size",
+    "=controlled.fan_deep",
+    "=controlled.fan_size"
+   ],
+   "at": [
+    "=controlled.length / 2 + (-2.5) * 400 - controlled.fan_size / 2",
+    "=BAFFLE + controlled.deck_t",
+    "=FANZ - controlled.fan_size / 2"
+   ]
+  },
+  {
+   "id": "fan-2",
+   "name": "Fan",
+   "material": "plastic and aluminium",
+   "stock": "120 x 120 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.fan_size",
+    "=controlled.fan_deep",
+    "=controlled.fan_size"
+   ],
+   "at": [
+    "=controlled.length / 2 + (-1.5) * 400 - controlled.fan_size / 2",
+    "=BAFFLE + controlled.deck_t",
+    "=FANZ - controlled.fan_size / 2"
+   ]
+  },
+  {
+   "id": "fan-3",
+   "name": "Fan",
+   "material": "plastic and aluminium",
+   "stock": "120 x 120 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.fan_size",
+    "=controlled.fan_deep",
+    "=controlled.fan_size"
+   ],
+   "at": [
+    "=controlled.length / 2 + (-0.5) * 400 - controlled.fan_size / 2",
+    "=BAFFLE + controlled.deck_t",
+    "=FANZ - controlled.fan_size / 2"
+   ]
+  },
+  {
+   "id": "fan-4",
+   "name": "Fan",
+   "material": "plastic and aluminium",
+   "stock": "120 x 120 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.fan_size",
+    "=controlled.fan_deep",
+    "=controlled.fan_size"
+   ],
+   "at": [
+    "=controlled.length / 2 + (0.5) * 400 - controlled.fan_size / 2",
+    "=BAFFLE + controlled.deck_t",
+    "=FANZ - controlled.fan_size / 2"
+   ]
+  },
+  {
+   "id": "fan-5",
+   "name": "Fan",
+   "material": "plastic and aluminium",
+   "stock": "120 x 120 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.fan_size",
+    "=controlled.fan_deep",
+    "=controlled.fan_size"
+   ],
+   "at": [
+    "=controlled.length / 2 + (1.5) * 400 - controlled.fan_size / 2",
+    "=BAFFLE + controlled.deck_t",
+    "=FANZ - controlled.fan_size / 2"
+   ]
+  },
+  {
+   "id": "fan-6",
+   "name": "Fan",
+   "material": "plastic and aluminium",
+   "stock": "120 x 120 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.fan_size",
+    "=controlled.fan_deep",
+    "=controlled.fan_size"
+   ],
+   "at": [
+    "=controlled.length / 2 + (2.5) * 400 - controlled.fan_size / 2",
+    "=BAFFLE + controlled.deck_t",
+    "=FANZ - controlled.fan_size / 2"
+   ]
+  },
+  {
+   "id": "dskin-1",
+   "name": "Door, inner sheet",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width",
+    "=controlled.lining_t",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4)",
+    "=controlled.width",
+    -20
+   ]
+  },
+  {
+   "id": "dfr-11",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4) + 0",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + 0"
+   ]
+  },
+  {
+   "id": "dfr-12",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4) + controlled.door_width - controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + 0"
+   ]
+  },
+  {
+   "id": "dfr-13",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width - 2 * controlled.stud",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4) + controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + 0"
+   ]
+  },
+  {
+   "id": "dfr-14",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width - 2 * controlled.stud",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4) + controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + (controlled.door_height - controlled.stud) / 2"
+   ]
+  },
+  {
+   "id": "dfr-15",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width - 2 * controlled.stud",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4) + controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + controlled.door_height - controlled.stud"
+   ]
+  },
+  {
+   "id": "dout-1",
+   "name": "Door, outer sheet",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width",
+    "=controlled.lining_t",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 0 * (controlled.door_width + 4)",
+    "=controlled.width + controlled.lining_t + controlled.stud",
+    -20
+   ]
+  },
+  {
+   "id": "dskin-2",
+   "name": "Door, inner sheet",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width",
+    "=controlled.lining_t",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4)",
+    "=controlled.width",
+    -20
+   ]
+  },
+  {
+   "id": "dfr-21",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4) + 0",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + 0"
+   ]
+  },
+  {
+   "id": "dfr-22",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stud",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4) + controlled.door_width - controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + 0"
+   ]
+  },
+  {
+   "id": "dfr-23",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width - 2 * controlled.stud",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4) + controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + 0"
+   ]
+  },
+  {
+   "id": "dfr-24",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width - 2 * controlled.stud",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4) + controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + (controlled.door_height - controlled.stud) / 2"
+   ]
+  },
+  {
+   "id": "dfr-25",
+   "name": "Door frame",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width - 2 * controlled.stud",
+    "=controlled.stud",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4) + controlled.stud",
+    "=controlled.width + controlled.lining_t",
+    "=-20 + controlled.door_height - controlled.stud"
+   ]
+  },
+  {
+   "id": "dout-2",
+   "name": "Door, outer sheet",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.door_width",
+    "=controlled.lining_t",
+    "=controlled.door_height"
+   ],
+   "at": [
+    "=controlled.length / 2 - 2 - controlled.door_width + 1 * (controlled.door_width + 4)",
+    "=controlled.width + controlled.lining_t + controlled.stud",
+    -20
+   ]
+  },
+  {
+   "id": "bearer-1",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 0 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "bearer-2",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 1 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "bearer-3",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 2 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "bearer-4",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 3 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "bearer-5",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 4 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "bearer-6",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 5 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "bearer-7",
+   "name": "Stack bearer",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.stud",
+    "=controlled.stack_width",
+    "=controlled.stud"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2 + 6 * (controlled.board_length - controlled.stud) / 6",
+    "=controlled.stack_y",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "stack",
+   "name": "Boards on stickers (the load)",
+   "material": "sawn timber",
+   "stock": "25 mm boards",
+   "shape": "box",
+   "size": [
+    "=controlled.board_length",
+    "=controlled.stack_width",
+    "=STACK"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2",
+    "=controlled.stack_y",
+    "=FLOOR + controlled.stud"
+   ]
+  },
+  {
+   "id": "cover",
+   "name": "Stack cover",
+   "material": "OSB/3",
+   "stock": "8 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.board_length",
+    "=controlled.stack_width",
+    "=controlled.lining_t"
+   ],
+   "at": [
+    "=(controlled.length - controlled.board_length) / 2",
+    "=controlled.stack_y",
+    "=FLOOR + controlled.stud + STACK"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "a floor beam and a joist come out of one 4200 mm length, two joists out of another",
+   "expr": "=controlled.beam_length + controlled.width + 6 <= 4200 and 2 * controlled.width + 4 * 250 + 18 <= 4200"
+  },
+  {
+   "id": "C2",
+   "what": "two rafters come out of one 4200 mm length, a header board and a back post out of one 4800",
+   "expr": "=2 * controlled.rafter_length + 6 <= 4200 and controlled.length + HEAD - controlled.deep + 6 <= 4800"
+  },
+  {
+   "id": "C3",
+   "what": "boards of the full length go between the linings with 20 mm or more at each end",
+   "expr": "=(controlled.length - 2 * SKIN - controlled.board_length) / 2 >= 20"
+  },
+  {
+   "id": "C4",
+   "what": "the same boards go through the door opening",
+   "expr": "=controlled.length - 4 * controlled.stud - controlled.board_length >= 40"
+  },
+  {
+   "id": "C5",
+   "what": "the stack and its cover clear the rafters by 20 mm or more",
+   "expr": "=UNDER0 + SLOPE * controlled.stack_y - (FLOOR + controlled.stud + STACK + controlled.lining_t) >= 20"
+  },
+  {
+   "id": "C6",
+   "what": "air passages in front of and behind the stack are 200 mm wide or more",
+   "expr": "=controlled.stack_y - SKIN >= 200 and controlled.width - BAFFLE - controlled.deck_t - controlled.fan_deep >= 200"
+  },
+  {
+   "id": "C7",
+   "what": "the baffle stands on the line of the stack's back face and 15 to 60 mm above its cover",
+   "expr": "=abs(BAFFLE - controlled.stack_y - controlled.stack_width) < 1 and BLOW - (FLOOR + controlled.stud + STACK + controlled.lining_t) >= 15 and BLOW - (FLOOR + controlled.stud + STACK + controlled.lining_t) <= 60"
+  },
+  {
+   "id": "C8",
+   "what": "the fans fit in the baffle with 60 mm of board or more above and below",
+   "expr": "=FANZ - controlled.fan_size / 2 - BLOW >= 60 and UNDER0 + SLOPE * BAFFLE - FANZ - controlled.fan_size / 2 >= 60"
+  },
+  {
+   "id": "C9",
+   "what": "the doors overlap jambs and header by 12 mm or more",
+   "expr": "=(2 * controlled.door_width + 4 - (controlled.length - 4 * controlled.stud)) / 2 >= 12 and controlled.door_height - 20 - (HEAD - controlled.deep) >= 12"
+  },
+  {
+   "id": "C10",
+   "what": "the open doors pass under the rafters",
+   "expr": "=UNDER0 + SLOPE * controlled.width - (controlled.door_height - 20) >= 60"
+  },
+  {
+   "id": "C11",
+   "what": "at each joint of the clear roof both sheets bear 15 mm or more on the rafter under it",
+   "expr": "=xmax('glaze-1') - xmin('rafter-3') >= 15 and xmax('rafter-3') - xmin('glaze-2') >= 15 and xmax('glaze-2') - xmin('rafter-5') >= 15 and xmax('rafter-5') - xmin('glaze-3') >= 15"
+  },
+  {
+   "id": "C12",
+   "what": "the cap reaches past the doors",
+   "expr": "=controlled.rafter_seat + 2015 * cos(radians(controlled.pitch)) - (controlled.deep + 32) * sin(radians(controlled.pitch)) >= controlled.width + 61"
+  },
+  {
+   "id": "C13",
+   "what": "a door sheet, a front lining and a pair of side linings come out of sheets of 1250 x 2500",
+   "expr": "=controlled.door_width <= 1250 and controlled.length - 2 * SKIN + 2 * controlled.lining_t <= 2500 and 2 * 593 + 3 <= 1250 and UNDER0 + SLOPE * 902 - FLOOR <= 1245"
+  },
+  {
+   "id": "C14",
+   "what": "the anchor rod is long enough, with 40 mm or more above its cleat",
+   "expr": "=ROD <= 1000 and GROUND - controlled.flag_depth - 20 + ROD - (controlled.stud - controlled.deep) >= 20"
+  }
+ ]
+}

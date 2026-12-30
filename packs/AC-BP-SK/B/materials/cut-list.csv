@@ -1,0 +1,40 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Floor beam,T45x95,2,2600,95,45,2600,1,on edge
+P02,Joist,T45x95,7,1540,95,45,1540,2,on edge
+P03,Anchor cleat,T45x95,4,250,95,45,250,4,"flat; one hole of 14, 60 from the joist"
+P04,Rafter,C24-45x95,6,2010,95,45,2010,2,"front end cut plumb at 35 degrees; two notches 45 long, 32 deep measured upright"
+P05,Header board,C24-45x95,2,2650,95,45,2650,1,"on edge, side by side"
+P06,Back post,C24-45x95,2,1589,95,45,1589,1,
+P07,Front plate,BATTEN45,2,2650,45,45,2650,1,
+P08,Front stud,BATTEN45,6,579,45,45,579,5,
+P09,Side plate,BATTEN45,2,1400,45,45,1400,2,
+P10a,"Side stud, front",BATTEN45,2,932,45,45,932,1,long edge; upper end cut at 35 degrees
+P10b,"Side stud, back",BATTEN45,2,1240,45,45,1240,1,long edge; upper end cut at 35 degrees
+P11,Door jamb,BATTEN45,2,1521,45,45,1521,1,
+P12,Baffle batten,BATTEN45,1,2444,45,45,2444,1,
+P13,Door stile,BATTEN45,4,1630,45,45,1630,1,
+P14,Door rail,BATTEN45,6,1158,45,45,1158,1,
+P15,Stack bearer,BATTEN45,7,900,45,45,900,3,
+P16,Baffle side batten,BATTEN45,2,500,45,45,500,1,
+C1,Front cladding,BOARD22x100,9,2650,100,22,2650,1,laps 20 over the board below
+C2,"Side cladding, full",BOARD22x100,20,1562,100,22,1562,2,ten each side; the uppermost of them cut to the slope
+C3,"Side cladding, sloped",BOARD22x100,24,1516,100,22,1516,1,"each side one of 1516, 1402, 1288, 1173, 1059, 945, 831, 716, 602, 488, 374, 259; one end at 35 degrees; a last one of 145 from scrap"
+C4,Edge strip,BOARD22x100,2,1900,100,22,1900,2,
+C5,Joint strip,BOARD22x100,2,1900,45,22,1900,2,one board ripped
+C6,Sticker,BOARD22x100,105,900,45,22,900,8,boards ripped in half; all of one thickness
+C7,Cap board,BOARD22x150,1,2730,150,22,2730,1,
+C8,"Closing board, front",BOARD22x150,5,476,80,22,476,6,
+C9,"Closing board, back",BOARD22x150,5,476,130,22,476,6,
+S1,Door sheet,OSB8,4,1630,1248,8,1630,1,
+S2a,"Side lining, front",OSB8,2,1201,799,8,1201,1,"from the rest of a door sheet; upper edge 642 to 1201, sloped"
+S2b,"Side lining, back",OSB8,2,1616,593,8,1616,2,"upper edge 1201 to 1616, sloped"
+S3,Front lining,OSB8,1,2460,601,8,2460,1,
+S6,Stack cover,OSB8,1,2400,900,8,2400,1,in pieces: 2400 x 600 and three of 800 x 300
+S4,Floor deck,OSB18,2,1495,1250,18,1495,1,
+S5,Baffle half,OSB18,2,1222,646,18,1222,1,three holes of 115 each
+X1,Floor insulation,XPS50,1,2560,1495,50,1185,1,pieced from sheets
+X2,Wall insulation,XPS50,1,2560,601,50,1185,1,"front; both sides are cut on the wall, see step 7"
+X3,Door insulation,XPS30,4,1158,600,30,1158,1,and four strips of 1158 x 148
+G1,Clear sheet,PC10,1,2000,1050,10,2000,1,
+G2,"Clear sheet, middle",PC10,1,2000,1038,10,2000,1,
+G3,"Clear sheet, narrow",PC10,1,2000,540,10,2000,1,
