@@ -559,7 +559,7 @@ def drawing_svg(res, pack: str, revision: str, title: str) -> str:
              f"{_n(size[0])} x {_n(size[1])} x {_n(size[2])}.",
              "Generated from design/model.json and design/parameters.json by tools/model.py. Do not scale: "
              "use the dimensions in the parts list.",
-             "DRAFT: not released for construction."
+             "Released 2026-12-30. Not yet physically tested."
              + (f" Model checks failing: {', '.join(fails)}." if fails else "")
              + (f" {len(res['warnings'])} thing(s) found by the tool: see design/model-report.md."
                 if res["warnings"] else "")]

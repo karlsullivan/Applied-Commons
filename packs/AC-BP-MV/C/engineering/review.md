@@ -1,6 +1,6 @@
 # Review record
 
-**Status: revision C has no independent review yet.** Revision B was reviewed (review 3315, below); C settles its findings. Written by Claude in a maintainer's Claude Code session. The pack's own checks (the model checks, the calculations, the pack checker) are not a review.
+**Status: released 2026-12-30 by the maintainer.** Review 3315 of revision B recommended revise and its findings are settled in C; review 3438, of C, recommended approve. Written by Claude in a maintainer's Claude Code session; the reviews came from other reviewers. The physical acceptance tests are not yet recorded. The pack's own checks (the model checks, the calculations, the pack checker) are not a review.
 
 ## Required before release
 
@@ -37,6 +37,21 @@ By an independent AI reviewer (AC pack-review job 3315). Not checked by the revi
 | The cut list gives a fixed 12 mm handwheel recess; the instructions say nut height less 1 mm | minor | The cut list says the same as the instructions. |
 | The plywood values in A6, A9 and A10 have no source | minor | Taken from the Handbook of Finnish Plywood (sources S11). |
 
-### Revision C
+### Revision C: review 3438, 2026-12-29, recommendation approve
 
-None yet.
+| Field | Value |
+|---|---|
+| Reviewer identity and type | independent AI reviewer (AC pack-review job 3438) |
+| Scope | the whole pack and the findings of review 3315; drawings, step figures, CAD files and tools/model.py were left out of the request for size |
+| Revision and manifest sha256 | C, d10021ba38e7c2a652d8a4f697c5f0846a29ca03d40595280b3fe7cd9a176968 |
+| Findings and exceptions | two notes, below |
+| Blockers | none |
+
+The reviewer worked out the governing checks again, fetched the plywood handbook and found the same values, and found the findings of review 3315 settled.
+
+| Finding | Severity | Answer |
+|---|---|---|
+| B2, the bench held by 100 kg alone, passes at 0.99 with nothing in reserve | note | Fixing the bench stays the first choice (0.46), and 100 kg is the least that is allowed (operation/operating-guide.md). |
+| The Eurocodes and product standards were not opened by the author or the reviewer | note | Not settled. Listed as a limitation in manifest.json; the maintainer released it knowing this. |
+
+**2026-12-30, released:** the maintainer released revision C as build-ready. What changed after the review is in CHANGELOG.md.

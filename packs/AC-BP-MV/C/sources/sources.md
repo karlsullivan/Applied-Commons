@@ -16,4 +16,4 @@
 
 ## What was read
 
-The standards S2 to S7 were not retrieved for this revision. The values used are their published values as widely reproduced; check them against the standards before release. S8 was read for AC-BP-WB revision B and not re-read here. S11 was read for this revision. The retail listings were read on the dates in `prices.csv`; some carry older dates on the sellers' pages, as their notes say.
+The standards S2 to S7 were not retrieved for this revision. The values used are their published values as widely reproduced. Neither the author nor the reviewer checked them against the standards' text. S8 was read for AC-BP-WB revision B and not re-read here. S11 was read for this revision. The retail listings were read on the dates in `prices.csv`; some carry older dates on the sellers' pages, as their notes say.

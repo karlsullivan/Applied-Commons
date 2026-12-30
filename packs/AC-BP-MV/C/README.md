@@ -1,6 +1,6 @@
 # AC-BP-MV revision C: Moxon vise, twin-screw, clamped to a bench top
 
-**Status: DRAFT, not independently reviewed, not built.** It settles the independent review of revision B (engineering/review.md) and waits for its own. Limitations are listed in `manifest.json` under `status.limitations`.
+**Status: RELEASED 2026-12-30 after independent review; not yet physically tested.** An independent review recommended release (engineering/review.md) and the maintainer released it. Run the acceptance tests on the first build and record them in `commissioning/test-record.csv`. Limitations are listed in `manifest.json` under `status.limitations`.
 
 A twin-screw vise bolted to the front of a bench. It holds a board up to 500 mm wide upright with its end 113 mm above the bench top, for sawing dovetails and tenons and planing end grain. It is made from four 700 mm lengths of 45 x 95 C24 timber, a 700 x 250 piece of 18 mm plywood, a metre of M16 class 8.8 threaded rod and standard nuts, washers and bolts. Building it needs a saw, a drill with a drill guide, Forstner bits, a chisel and a hacksaw.
 
@@ -16,6 +16,7 @@ A twin-screw vise bolted to the front of a bench. It holds a board up to 500 mm 
 ## Contents
 
 - `design-basis.md`: need, what it establishes, requirements, duty, form, load path, the bench rule, assumptions, acceptance criteria.
+- `pack.html` and `pack.pdf`: everything in one file, to read offline or print.
 - `design/parameters.json`: the controlled dimensions; `design/model.json`: the parts, placed, and the geometry checks C1 to C23.
 - `design/drawings/MV-001-general-arrangement.svg`, `design/cad/` (`model.scad`, `model.stl`), `design/parts.csv`, `design/model-report.md`: derived from the model.
 - `materials/`: `bom.csv`, `cut-list.csv`, `stock-plan.csv`, `prices.csv` (dated sources), `tools.csv`, `procurement.md`.

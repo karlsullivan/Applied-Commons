@@ -1,5 +1,10 @@
 # Change log
 
+## Revision C released (2026-12-30)
+
+- Released by the maintainer after independent pack review job 3438, which recommended approve. Not yet physically tested: the acceptance tests are run on the first build and recorded.
+- After the review the status lines, this log, the review record, one line in sources/sources.md and the stamp on the drawings changed; the nameplate, okh.yml, pack.html and pack.pdf were added. No design, calculation, material or test changed.
+
 ## Revision C (draft, 2026-12-29)
 
 Settles the independent review of revision B (review 3315, engineering/review.md) and two faults found while doing so. The form and size do not change.
