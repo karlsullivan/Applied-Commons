@@ -1,6 +1,6 @@
 ---
 technology: biosand-filter-concrete
-revision: A
+revision: B
 date: 2026-12-29
 facts:
   use: {text: "An intermittently operated household slow-sand filter with a biological layer on the sand; the common body is concrete cast in a steel mould (the CAWST version 10 design).", cite: "s2, Fewtrell Box 2; s1, Stage A-D and Sections 2.4/3.2"}
@@ -43,7 +43,7 @@ The filter removes more than 95% of turbidity, about 1 LRV for viruses, 2 LRV fo
 
 ## Hazards and limits
 
-At start-up the biolayer takes up to 30 days to fully form, and during this period removal is only about 30-70% by mechanical and adsorption processes; the manual recommends disinfecting filtered water during this initial period [@s6, Section 3.2 biolayer maturation and disinfection guidance]. Irregular use kills the biolayer: it dies off if the filter is not used every 1-2 days, and a pause over 48 hours also kills it [@s6, Sections 3.2/3.3 (biolayer and pause period)]. There is no residual protection — filtered water carries no residual disinfectant, and a significant proportion of treated-and-stored samples became recontaminated after filtration [@s2, Fewtrell storage results]. Adding chlorine or other oxidants to the filter water destroys the biological layer and degrades long-term removal [@s1, Sections 3.2-3.8]. Pre-sedimentation is recommended for highly turbid source water, because high turbidity plugs the sand faster and reduces performance [@s1, Operation and maintenance sections]. The filter is not a treatment for chemical contaminants: removal of arsenic and other chemical contaminants was not assessed [@s2, Fewtrell 2012].
+At start-up the biolayer takes up to 30 days to fully form, and during this period removal is only about 30-70% by mechanical and adsorption processes; the manual recommends disinfecting filtered water during this initial period [@s6, Section 3.2 biolayer maturation and disinfection guidance]. Irregular use kills the biolayer: it dies off if the filter is not used every 1-2 days, and a pause over 48 hours also kills it [@s6, Sections 3.2/3.3 (biolayer and pause period)]. There is no residual protection — filtered water carries no residual disinfectant, and a significant proportion of treated-and-stored samples became recontaminated after filtration [@s2, Fewtrell storage results]. Adding chlorine or other oxidants to the filter water destroys the biological layer and degrades long-term removal [@s1, Sections 3.2-3.8]. Pre-sedimentation is recommended when source-water turbidity exceeds about 50 NTU, because high turbidity plugs the sand faster and reduces performance [@s1, Operation and maintenance sections]. Chemical-contaminant removal is not demonstrated: little research has focused on removal of arsenic, fluoride and nitrate/nitrite by biosand filters, and arsenic removal was not assessed [@s2, Fewtrell 2012].
 
 ## Use and maintenance
 
