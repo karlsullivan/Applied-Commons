@@ -1,0 +1,1208 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x along the bays from the left end as seen from the front, y back from the front of the stops, z up from the top of the gravel",
+ "let": {
+  "T": "=controlled.board_thickness",
+  "B": "=(controlled.length - 2 * controlled.overhang - 4 * controlled.board_thickness) / 3",
+  "PITCH": "=controlled.board_height + controlled.gap"
+ },
+ "notes": {
+  "B": "clear width of one bay",
+  "PITCH": "one board and one gap",
+  "screws": "Screws are not drawn. Their places are checked in C12 to C15.",
+  "stakes": "The four stakes at the outer corners are driven beside the end walls on site and are not modelled."
+ },
+ "points": {
+  "heap-top": [
+   "=controlled.overhang + T + B / 2",
+   "=controlled.wall_length / 2",
+   "=controlled.fill_height"
+  ]
+ },
+ "joints": [],
+ "parts": [
+  {
+   "id": "wall-1-1",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T)",
+    0,
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-1-2",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T)",
+    0,
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-1-3",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T)",
+    0,
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-1-4",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T)",
+    0,
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-1-5",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T)",
+    0,
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-1-6",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T)",
+    0,
+    "=5 * PITCH"
+   ]
+  },
+  {
+   "id": "front-stop-1r",
+   "name": "Front stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "rear-stop-1r",
+   "name": "Rear stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T",
+    "=controlled.batten + controlled.channel",
+    0
+   ]
+  },
+  {
+   "id": "back-batten-1r",
+   "name": "Back batten",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T",
+    "=controlled.wall_length - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "wall-2-1",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T)",
+    0,
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-2-2",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T)",
+    0,
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-2-3",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T)",
+    0,
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-2-4",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T)",
+    0,
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-2-5",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T)",
+    0,
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-2-6",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T)",
+    0,
+    "=5 * PITCH"
+   ]
+  },
+  {
+   "id": "front-stop-2l",
+   "name": "Front stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) - controlled.batten",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "rear-stop-2l",
+   "name": "Rear stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) - controlled.batten",
+    "=controlled.batten + controlled.channel",
+    0
+   ]
+  },
+  {
+   "id": "back-batten-2l",
+   "name": "Back batten",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) - controlled.batten",
+    "=controlled.wall_length - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "front-stop-2r",
+   "name": "Front stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "rear-stop-2r",
+   "name": "Rear stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T",
+    "=controlled.batten + controlled.channel",
+    0
+   ]
+  },
+  {
+   "id": "back-batten-2r",
+   "name": "Back batten",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T",
+    "=controlled.wall_length - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "wall-3-1",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T)",
+    0,
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-3-2",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T)",
+    0,
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-3-3",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T)",
+    0,
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-3-4",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T)",
+    0,
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-3-5",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T)",
+    0,
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-3-6",
+   "name": "Divider board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T)",
+    0,
+    "=5 * PITCH"
+   ]
+  },
+  {
+   "id": "front-stop-3l",
+   "name": "Front stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) - controlled.batten",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "rear-stop-3l",
+   "name": "Rear stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) - controlled.batten",
+    "=controlled.batten + controlled.channel",
+    0
+   ]
+  },
+  {
+   "id": "back-batten-3l",
+   "name": "Back batten",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) - controlled.batten",
+    "=controlled.wall_length - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "front-stop-3r",
+   "name": "Front stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "rear-stop-3r",
+   "name": "Rear stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T",
+    "=controlled.batten + controlled.channel",
+    0
+   ]
+  },
+  {
+   "id": "back-batten-3r",
+   "name": "Back batten",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T",
+    "=controlled.wall_length - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "wall-4-1",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T)",
+    0,
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-4-2",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T)",
+    0,
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-4-3",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T)",
+    0,
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-4-4",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T)",
+    0,
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-4-5",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T)",
+    0,
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "wall-4-6",
+   "name": "End wall board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.wall_length",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T)",
+    0,
+    "=5 * PITCH"
+   ]
+  },
+  {
+   "id": "front-stop-4l",
+   "name": "Front stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T) - controlled.batten",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "rear-stop-4l",
+   "name": "Rear stop",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T) - controlled.batten",
+    "=controlled.batten + controlled.channel",
+    0
+   ]
+  },
+  {
+   "id": "back-batten-4l",
+   "name": "Back batten",
+   "material": "planed spruce, untreated",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=controlled.batten",
+    "=controlled.batten_length"
+   ],
+   "at": [
+    "=controlled.overhang + 3 * (B + T) - controlled.batten",
+    "=controlled.wall_length - controlled.batten",
+    0
+   ]
+  },
+  {
+   "id": "back-1",
+   "name": "Back board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=controlled.wall_length",
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "back-2",
+   "name": "Back board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=controlled.wall_length",
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "back-3",
+   "name": "Back board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=controlled.wall_length",
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "back-4",
+   "name": "Back board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=controlled.wall_length",
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "back-5",
+   "name": "Back board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=controlled.wall_length",
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "back-6",
+   "name": "Back board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=controlled.wall_length",
+    "=5 * PITCH"
+   ]
+  },
+  {
+   "id": "front-1-0",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "front-1-1",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "front-1-2",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "front-1-3",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "front-1-4",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 0 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "front-2-0",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "front-2-1",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "front-2-2",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "front-2-3",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "front-2-4",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 1 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "front-3-0",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=0 * PITCH"
+   ]
+  },
+  {
+   "id": "front-3-1",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=1 * PITCH"
+   ]
+  },
+  {
+   "id": "front-3-2",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=2 * PITCH"
+   ]
+  },
+  {
+   "id": "front-3-3",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=3 * PITCH"
+   ]
+  },
+  {
+   "id": "front-3-4",
+   "name": "Front board",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.front_length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    "=controlled.overhang + 2 * (B + T) + T + (B - controlled.front_length) / 2",
+    "=controlled.batten",
+    "=4 * PITCH"
+   ]
+  },
+  {
+   "id": "rail-top",
+   "name": "Front rail",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=-T",
+    "=controlled.rail_z"
+   ]
+  },
+  {
+   "id": "rail-bottom",
+   "name": "Front rail",
+   "material": "sawn spruce or pine, untreated",
+   "stock": "22 x 150",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=T",
+    "=controlled.board_height"
+   ],
+   "at": [
+    0,
+    "=-T",
+    0
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the four walls and three bays make up the length",
+   "expr": "=abs(4 * T + 3 * B + 2 * controlled.overhang - controlled.length) < 0.01 and abs(xmax('wall-4-1') - controlled.length + controlled.overhang) < 0.01"
+  },
+  {
+   "id": "C2",
+   "what": "each bay, filled 900 mm high behind its front boards, holds the smallest heap that heats, or more",
+   "expr": "=B * (controlled.wall_length - ymax('front-1-1')) * controlled.fill_height / 1e9 >= controlled.volume_min"
+  },
+  {
+   "id": "C3",
+   "what": "three wall boards, three front boards or three battens come out of one 3000 mm length with 3 mm cuts and 10 mm trimmed off each end, and so does one back board or rail",
+   "expr": "=max(3 * controlled.wall_length + 9, 3 * controlled.front_length + 9, 3 * controlled.batten_length + 9, controlled.length) <= 2980"
+  },
+  {
+   "id": "C4",
+   "what": "the walls stand 50 mm or more above a heap at its full height",
+   "expr": "=zmax('wall-1-6') - controlled.fill_height >= 50"
+  },
+  {
+   "id": "C5",
+   "what": "the channel takes the thickest board as sold with 3 mm or more to spare",
+   "expr": "=controlled.channel - controlled.board_thickness_max >= 3"
+  },
+  {
+   "id": "C6",
+   "what": "with all walls at the greatest thickness the front boards still have 8 mm or more of play in length",
+   "expr": "=(controlled.length - 2 * controlled.overhang - 4 * controlled.board_thickness_max) / 3 - controlled.front_length >= 8"
+  },
+  {
+   "id": "C7",
+   "what": "pushed to one side, a front board still bears 25 mm or more on the other stop",
+   "expr": "=controlled.batten - (B - controlled.front_length) >= 25"
+  },
+  {
+   "id": "C8",
+   "what": "the front boards end below the top rail with 15 to 40 mm between",
+   "expr": "=zmin('rail-top') - zmax('front-1-4') >= 15 and zmin('rail-top') - zmax('front-1-4') <= 40"
+  },
+  {
+   "id": "C9",
+   "what": "the top rail is flush with the battens' tops and within 20 mm of the walls' tops",
+   "expr": "=abs(zmax('rail-top') - zmax('front-stop-1r')) < 0.01 and zmax('rail-top') - zmax('wall-1-6') <= 20 and zmax('rail-top') >= zmax('wall-1-6')"
+  },
+  {
+   "id": "C10",
+   "what": "the gaps between boards are 10 to 20 mm",
+   "expr": "=PITCH - controlled.board_height >= 10 and PITCH - controlled.board_height <= 20"
+  },
+  {
+   "id": "C11",
+   "what": "the back boards bear on the walls' ends and on the back battens",
+   "expr": "=abs(ymin('back-1') - ymax('wall-1-1')) < 0.01 and abs(ymin('back-1') - ymax('back-batten-1r')) < 0.01"
+  },
+  {
+   "id": "C12",
+   "what": "in the battens, screws from two directions pass each other with 15 mm or more between their axes",
+   "expr": "=min(abs(hardware.wall_screw_1 - hardware.second_screw_1), abs(hardware.second_screw_1 - hardware.bottom_screw_1), abs(hardware.second_screw_1 - hardware.back_screw_1), abs(hardware.wall_screw_2 - hardware.bottom_screw_2), abs(hardware.wall_screw_2 - hardware.back_screw_1), abs(hardware.wall_screw_2 - hardware.second_screw_2), abs(hardware.second_screw_2 - hardware.back_screw_2), abs(hardware.second_screw_2 - hardware.bottom_screw_3)) >= 15"
+  },
+  {
+   "id": "C13",
+   "what": "the top rail's screws pass the walls' screws of the top course with 15 mm or more",
+   "expr": "=min(abs(hardware.rail_screw_1 - 5 * PITCH - hardware.second_screw_1), abs(hardware.rail_screw_1 - 5 * PITCH - hardware.wall_screw_2), abs(hardware.rail_screw_2 - 5 * PITCH - hardware.second_screw_2)) >= 15"
+  },
+  {
+   "id": "C14",
+   "what": "the 55 mm screws hold 30 mm or more in a batten and do not come through; the 75 mm screws reach the first batten of a divider and do not come through it",
+   "expr": "=hardware.screw55 - controlled.board_thickness >= 30 and hardware.screw55 <= controlled.board_thickness + controlled.batten - 5 and hardware.screw75 >= controlled.batten + controlled.board_thickness + 5 and hardware.screw75 <= 2 * controlled.batten + controlled.board_thickness - 10"
+  },
+  {
+   "id": "C15",
+   "what": "the end screws of rails and back boards stand 12 diameters or more from the board's end, 7 or more from the batten's inner edge and 3 or more from its outer edge",
+   "expr": "=hardware.end_screw_x >= 12 * hardware.screw_d and xmax('front-stop-1r') - hardware.end_screw_x >= 7 * hardware.screw_d - 0.01 and hardware.end_screw_x - xmin('front-stop-1r') >= 3 * hardware.screw_d - 0.01"
+  }
+ ]
+}
