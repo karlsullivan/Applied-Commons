@@ -1,6 +1,6 @@
 ---
 technology: elec-engine-generation
-revision: A
+revision: B
 date: 2026-12-29
 facts:
   use: {text: "An engine-driven generating set produces AC electricity from a petrol, diesel or gas engine.", cite: "iso, ISO catalog page for ISO 8528-1:2018; redcross, Using a Generator at Home section"}
@@ -41,7 +41,7 @@ Generators also present fire, overload, hot-surface and wet-condition hazards. K
 
 ## Operation and maintenance
 
-Follow the owner's manual for starting, loading, grounding and shutdown. Generac's portable-generator manual calls for checking engine oil before use and after every eight hours of operation, and provides an hour meter for scheduled maintenance. Use the manual for the actual model rather than treating those intervals as universal. [@generac, Maintenance Schedule / Add Engine Oil; @generac, Hour Meter, Section 2]
+Follow the owner's manual for starting, loading, grounding and shutdown. Generac's portable-generator manual calls for inspecting engine oil level prior to each use, or every 8 hours of operation, and provides an hour meter for scheduled maintenance. Use the manual for the actual model rather than treating those intervals as universal. [@generac, Maintenance Schedule / Add Engine Oil; @generac, Hour Meter, Section 2]
 
 Keep exhaust and hot surfaces away from combustibles, and keep the set on a level, dry surface. Inspect fuel hoses, connections and guards as part of routine maintenance. A generator that is damaged, wet or operating unsafely should be isolated and serviced rather than pushed through an outage. [@generac, Fuel / Safety Rules; @osha, Fire Hazards section]
 
