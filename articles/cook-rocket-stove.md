@@ -1,6 +1,6 @@
 ---
 technology: cook-rocket-stove
-revision: A
+revision: B
 date: 2026-12-29
 facts:
   use: {text: "A natural-draught rocket stove burns small dry sticks hot and clean along a short insulated flame path, saving fuel and smoke against an open fire; field programmes report 50-70% firewood savings.", cite: "s20, Kenya brick stove datasheet; s18, Malawi institutional stove study"}
@@ -96,7 +96,7 @@ In Kenya, GIZ adapted the Aprovecho 1982 design guidelines into fixed in-situ br
 
 > **Safety.** Surfaces reach cooking temperature and can burn, and unvented indoor use is the main health concern: WHO's 2015 review found post-intervention kitchen PM2.5 averaged 410 ug/m3 around unvented rocket stoves, about ten times the Interim Target 1 of 35 ug/m3, and WHO's 2021 indoor CO guideline is 4 mg/m3 as a 24-hour level [@s30, WHO 2015 guideline quotes; @s40, WHO 2021 guidelines].
 
-In the largest trial of a natural-draught rocket stove — a cluster RCT of about 15,000 households in Rwanda — 48-h personal PM2.5 exposure did not change significantly (218 ug/m3 with the stove versus 223 ug/m3 without) and remained above WHO's air quality guideline and interim target; the null result is attributed to cooking moving outdoors and continued use of traditional stoves [@s8, Rwanda cluster-RCT]. Chimneys help but do not solve indoor air: WHO's vented emission-rate targets assume about 25% of smoke remains in the kitchen in field use [@s31, WHO emission-rate targets page].
+In the largest trial of a natural-draught rocket stove — a cluster RCT of about 15,000 households in Rwanda — 48-h personal PM2.5 exposure did not change significantly (218 ug/m3 with the stove versus 223 ug/m3 without) and remained above WHO's air quality guideline and interim target; the null result is attributed to cooking moving outdoors and continued use of traditional stoves [@s8, Rwanda cluster-RCT]. Chimneys move most smoke outside but do not by themselves bring indoor air down to guideline levels: WHO's vented emission-rate targets assume about 25% of smoke remains in the kitchen in field use [@s31, WHO emission-rate targets page]. Unvented indoor use can leave kitchen carbon monoxide above health guideline levels even after rocket-stove use, so ventilation and where cooking takes place must be addressed; the WHO 24-hour indoor CO guideline to judge against is 4 mg/m3 [@s40, WHO 2021 guidelines, indoor CO].
 
 ## Use and maintenance
 
