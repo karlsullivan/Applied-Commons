@@ -1,10 +1,10 @@
 ---
 technology: ceramic-pot-filter
-revision: A
+revision: B
 date: 2026-12-29
 facts:
   use: {text: "A fired clay and combustible-filler pot impregnated with colloidal silver, sitting in a storage container with a tap; low-cost household units at US$15-25 per completed unit and US$4-6 per replacement element.", cite: "s2, Construction and manufacturing sections; s1, Program description / cost section"}
-  capacity: {text: "Factory quality control requires a minimum first-hour flow of 1 L/hr and a maximum of 0.35 L/hr per litre of capacity; CDC lists a low flow rate of 1-3 litres per hour as a drawback.", cite: "s4, Sec 8.3.4; s16, Ceramic filtration fact sheet"}
+  capacity: {text: "Factory quality control requires a minimum first-hour flow of 1 L/hr and a maximum of 0.35 L/hr per litre of capacity, measured with a calibrated T-device after a 12-24 h saturation soak; CDC lists a low flow rate of 1-3 litres per hour in non-turbid waters as a drawback.", cite: "s4, Sec 8.3.4; s16, Ceramic filtration fact sheet"}
   dependencies: {text: "Colloidal silver is an external dependency of the silver-treated variant: impregnation raises bacterial removal from about 2 LRV to up to about 5 LRV and prevents biofilm growth and post-treatment recontamination.", cite: "s2, Silver impregnation section"}
   maintenance: {text: "Flow declines as the pot clogs and is restored by scrubbing the ceramic surface with a sturdy brush and flushing; frequent scrubbing raises the risk of recontamination and breakage through hairline cracks.", cite: "s3, Abstract / results: clogging, frequent scrubbing, recontamination, breakage; s9, cleaning instructions"}
   limits: {text: "Virus removal is poor and variable: measured virus removal was only 0.21-0.45 log in isolated-virus tests, and silver does not inactivate viruses.", cite: "s20, Virus removal efficiency study; s22, long-term experiment; s4, Sec 2.1.3"}
@@ -91,4 +91,4 @@ Clean the pot by scrubbing the ceramic surface with a sturdy brush and flushing 
 
 > **Safety.** Silver does not inactivate viruses and measured virus removal is low and variable, so the filter should not be relied on for virus reduction [@s22, long-term experiment; @s4, Sec 2.1.3]. For silver handling in manufacturing, gloves and apron are required for liquid silver and a facemask and goggles for powdered silver, with UV-protected storage and spill containment [@s4, Sec 7.6].
 
-See also [[filt-potters-for-peace|Potters for Peace ceramic water purifier]] and [[water-potpress|PotPress open hydraulic press for ceramic filters]].
+See also [[filt-potters-for-peace]] and [[water-potpress]].
