@@ -1,0 +1,194 @@
+{
+ "pack": "AC-BP-RW",
+ "revision": "B",
+ "parameters_sha256_12": "943273fd3e2e",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "a pallet foot does not crush the block",
+   "action": 0.467937,
+   "resistance": 1.6666666666666667,
+   "unit": "N/mm2",
+   "utilisation": 0.28076219999999996,
+   "pass": true,
+   "notes": "2340 N on one foot of the middle row"
+  },
+  {
+   "id": "S2",
+   "title": "the ground carries the middle wall",
+   "action": 18.218571428571433,
+   "resistance": 50,
+   "unit": "kN/m2",
+   "utilisation": 0.3643714285714287,
+   "pass": true,
+   "notes": "8.6 kN, spread 1 in 2 through 150 mm of gravel"
+  },
+  {
+   "id": "S3",
+   "title": "the dry walls do not rock over sideways, tank full, wind and a person leaning",
+   "action": 1998.6240000000003,
+   "resistance": 3945.210810810811,
+   "unit": "N",
+   "utilisation": 0.5065949820788531,
+   "pass": true,
+   "notes": "wind 832 N; each wall can lean until the load stands on its edge"
+  },
+  {
+   "id": "S4",
+   "title": "the full tank and stand do not tip",
+   "action": 2268.4382400000004,
+   "resistance": 6268.59,
+   "unit": "N m",
+   "utilisation": 0.3618737610850287,
+   "pass": true,
+   "notes": "about the outer edge of an outer wall"
+  },
+  {
+   "id": "S5",
+   "title": "wind does not slide the nearly empty tank with the two walls strapped to it",
+   "action": 1248.624,
+   "resistance": 1765.8,
+   "unit": "N",
+   "utilisation": 0.7071151885830785,
+   "pass": true,
+   "notes": "100 l left in the tank; without straps and water it slides"
+  },
+  {
+   "id": "S6",
+   "title": "wind does not tip the nearly empty tank",
+   "action": 1417.18824,
+   "resistance": 1765.8,
+   "unit": "N m",
+   "utilisation": 0.8025757390417941,
+   "pass": true,
+   "notes": "straps hold the two outer walls to the pallet"
+  },
+  {
+   "id": "S7",
+   "title": "the overflow passes a cloudburst before the tank is full to 30 mm below its top",
+   "action": 1.2,
+   "resistance": 1.3967101738813854,
+   "unit": "l/s",
+   "utilisation": 0.8591617806185674,
+   "pass": true,
+   "notes": "40 m2 of roof, 50 mm pipe"
+  },
+  {
+   "id": "S8",
+   "title": "the first-flush pipe holds the first rain",
+   "action": 16.0,
+   "resistance": 16.24796377519288,
+   "unit": "l",
+   "utilisation": 0.9847387784325649,
+   "pass": true,
+   "notes": "0.4 l on each square metre of roof"
+  },
+  {
+   "id": "S9",
+   "title": "holes in one bed give nearly the same, tank low",
+   "action": 0.11954691227693692,
+   "resistance": 0.2,
+   "unit": "-",
+   "utilisation": 0.5977345613846846,
+   "pass": true,
+   "notes": "0.42 m at the header, 8 mm lost in the set, 30 mm uneven ground, holes 0.04 mm apart; limit: sources.md S1"
+  },
+  {
+   "id": "S10",
+   "title": "one bed gets a day's water in a quarter of an hour, tank low",
+   "action": 3.3675139054309886,
+   "resistance": 15,
+   "unit": "min",
+   "utilisation": 0.22450092702873256,
+   "pass": true,
+   "notes": "9.6 l at 171 l/h"
+  },
+  {
+   "id": "S11",
+   "title": "the tank lasts two dry weeks",
+   "action": 14,
+   "resistance": 22.135416666666668,
+   "unit": "days",
+   "utilisation": 0.6324705882352941,
+   "pass": true,
+   "notes": "4 beds, 38 l a day"
+  },
+  {
+   "id": "S12",
+   "title": "the straps press the nearly empty tank's pallet on its walls hard enough that wind does not slide it off them",
+   "action": 301.2799999999999,
+   "resistance": 500,
+   "unit": "N",
+   "utilisation": 0.6025599999999999,
+   "pass": true,
+   "notes": "pull in each strap leg; the tank and 100 l alone hold 706 N of the wind's 1249 N"
+  },
+  {
+   "id": "S13",
+   "title": "a strap holds its tension and its wall's weight when the wind lifts one side",
+   "action": 1382.9,
+   "resistance": 3924.0,
+   "unit": "N",
+   "utilisation": 0.352420998980632,
+   "pass": true,
+   "notes": "one leg; the wall's weight x 1.5 on two legs, half the loop's rating"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.985,
+ "governing_check": "S8",
+ "notes": {
+  "dose_l": 9.6,
+  "days": 22,
+  "rain_to_fill_mm": 30,
+  "flow_table": [
+   {
+    "level": 1.0,
+    "head_m": 1.32,
+    "bed_l_per_h": 269,
+    "minutes_for_dose": 2.1
+   },
+   {
+    "level": 0.75,
+    "head_m": 1.13,
+    "bed_l_per_h": 248,
+    "minutes_for_dose": 2.3
+   },
+   {
+    "level": 0.5,
+    "head_m": 0.94,
+    "bed_l_per_h": 225,
+    "minutes_for_dose": 2.6
+   },
+   {
+    "level": 0.25,
+    "head_m": 0.74,
+    "bed_l_per_h": 200,
+    "minutes_for_dose": 2.9
+   },
+   {
+    "level": 0.0,
+    "head_m": 0.55,
+    "bed_l_per_h": 171,
+    "minutes_for_dose": 3.4
+   }
+  ],
+  "hole_ml_per_min_low": 102,
+  "full_kg": 1420,
+  "stand_kg": 360,
+  "wind_N": 832,
+  "first_flush_l": 16.2,
+  "holes": 28,
+  "head_low_m": 0.55,
+  "head_full_m": 1.32
+ },
+ "assumptions": [
+  "A1: a block weighs 16 kg and the smallest pallet foot bears on 100 x 50 mm. Firm garden soil under the gravel carries 50 kN/m2; the middle wall takes half of the tank.",
+  "A2: wind pressure 460 N/m2 on the tank's long side; friction 0.5 between pallet, blocks and gravel.",
+  "A3: a common 1000 l IBC, 1200 x 1000 x 1160 mm, 60 kg empty, valve axis 150 mm above the pallet's underside. Tanks differ: measure the one bought.",
+  "A4: a bed loses 4 mm of water on a dry day in June.",
+  "A5: a cloudburst brings 0.03 l/s on each square metre of roof; over a month 80 % of the rain reaches the tank.",
+  "A6: hole discharge coefficient 0.75; fittings and filter as in parameters.json; holes in one set differ by 0.04 mm at most. Test T6 measures the real flow."
+ ]
+}
