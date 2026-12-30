@@ -1,0 +1,416 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-TC",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "C",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Wall-hung tool cabinet on a French cleat",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg unless stated",
+   "unit": "text",
+   "source": "AC pack register"
+  }
+ },
+ "controlled": {
+  "width": {
+   "value": 700,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "height": {
+   "value": 400,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "carcass_depth": {
+   "value": 164,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "panel": {
+   "value": 18,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "panel_min": {
+   "value": 17.1,
+   "unit": "mm",
+   "source": "S3: least thickness, 18 mm sheet"
+  },
+  "door_lip": {
+   "value": 10,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "door_gap": {
+   "value": 2,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bottom_above_floor": {
+   "value": 1000,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bevel_deg": {
+   "value": 45,
+   "unit": "deg",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "tip_flat": {
+   "value": 2,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "wall_cleat_height": {
+   "value": 170,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "cabinet_cleat_height": {
+   "value": 90,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "batten_height": {
+   "value": 80,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "wall_screw_row_1": {
+   "value": 25,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "wall_screw_row_2": {
+   "value": 55,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "wall_screw_row_3": {
+   "value": 85,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "wall_screw_row_4": {
+   "value": 118,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "batten_screw_up": {
+   "value": 20,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "retaining_screw_up": {
+   "value": 55,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bolt_up_cleat": {
+   "value": 35,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bolt_x_1": {
+   "value": 75,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bolt_x_2": {
+   "value": 258,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bolt_x_3": {
+   "value": 442,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bolt_x_4": {
+   "value": 625,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "bolt_counterbore_depth": {
+   "value": 5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  },
+  "shelf_bottom_up": {
+   "value": 190,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form)"
+  }
+ },
+ "limits": {
+  "wall_cleat_height": {
+   "value": "170 or more; rows keep 5d between them, 3d to the lower edge and 7d to the mean top edge (checks C7 to C9)",
+   "unit": "text",
+   "source": "design-basis.md"
+  },
+  "width": {
+   "value": "700 suits studs at 600 centres; a change needs new screw positions",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ },
+ "wall": {
+  "kind": {
+   "value": "solid timber studs, strength class C18 or better",
+   "unit": "text",
+   "source": "design choice (design-basis.md, Walls)"
+  },
+  "stud_width_min": {
+   "value": 45,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Walls)"
+  },
+  "stud_depth_min": {
+   "value": 70,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Walls)"
+  },
+  "lining_max": {
+   "value": 13,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Walls)"
+  },
+  "offset_400_max": {
+   "value": 25,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Walls)"
+  },
+  "stud_rho_k": {
+   "value": 320,
+   "unit": "kg/m3",
+   "source": "S5: C18"
+  },
+  "stud_centres_wide": {
+   "value": 600,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Walls)"
+  },
+  "stud_centres_narrow": {
+   "value": 400,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Walls)"
+  }
+ },
+ "duty": {
+  "contents_kg": {
+   "value": 20,
+   "unit": "kg",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "contents_y_from_wall": {
+   "value": 145,
+   "unit": "mm",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "contents_side_offset": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "dynamic_factor": {
+   "value": 2.0,
+   "unit": "1",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "door_edge_down_N": {
+   "value": 150,
+   "unit": "N",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "door_edge_y_from_wall": {
+   "value": 549,
+   "unit": "mm",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "knock_up_N": {
+   "value": 200,
+   "unit": "N",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "door_pull_out_N": {
+   "value": 150,
+   "unit": "N",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  },
+  "proof_load_kg": {
+   "value": 40,
+   "unit": "kg",
+   "source": "design-basis.md, Duty and assumptions A1, A2"
+  }
+ },
+ "materials": {
+  "ply_mass_kg_m2": {
+   "value": 12.2,
+   "unit": "kg/m2",
+   "source": "S3: 18 mm standard lay-up"
+  },
+  "ply_f_m_k": {
+   "value": 34.1,
+   "unit": "N/mm2",
+   "source": "S3: 18 mm standard lay-up"
+  },
+  "ply_E": {
+   "value": 7452,
+   "unit": "N/mm2",
+   "source": "S3: 18 mm standard lay-up"
+  },
+  "ply_E_face": {
+   "value": 10048,
+   "unit": "N/mm2",
+   "source": "S3: 18 mm standard lay-up"
+  },
+  "ply_G_face": {
+   "value": 206,
+   "unit": "N/mm2",
+   "source": "S3: 18 mm standard lay-up"
+  },
+  "ply_k_def": {
+   "value": 1.0,
+   "unit": "1",
+   "source": "S4: Table 3.2, plywood, service class 2"
+  },
+  "ply_f_r_k": {
+   "value": 2.34,
+   "unit": "N/mm2",
+   "source": "S3: 18 mm standard lay-up"
+  },
+  "ply_rho_k_used": {
+   "value": 380,
+   "unit": "kg/m3",
+   "source": "S1; assumption A7"
+  },
+  "bearing_f_c90_k": {
+   "value": 2.5,
+   "unit": "N/mm2",
+   "source": "assumption A5"
+  },
+  "stud_f_c90_k": {
+   "value": 2.2,
+   "unit": "N/mm2",
+   "source": "S5: C18"
+  },
+  "glue_f_t90_k": {
+   "value": 0.4,
+   "unit": "N/mm2",
+   "source": "assumption A6"
+  }
+ },
+ "hardware": {
+  "screw_d": {
+   "value": 6.0,
+   "unit": "mm",
+   "source": "S1; lengths S2"
+  },
+  "screw_head": {
+   "value": 12.0,
+   "unit": "mm",
+   "source": "S1; lengths S2"
+  },
+  "screw_length": {
+   "value": 80,
+   "unit": "mm",
+   "source": "S1; lengths S2"
+  },
+  "screw_thread": {
+   "value": 40,
+   "unit": "mm",
+   "source": "S1; lengths S2"
+  },
+  "retaining_length": {
+   "value": 100,
+   "unit": "mm",
+   "source": "S1; lengths S2"
+  },
+  "screw_My_k": {
+   "value": 9500,
+   "unit": "N mm",
+   "source": "S1; lengths S2"
+  },
+  "screw_f_tens_k": {
+   "value": 11300,
+   "unit": "N",
+   "source": "S1; lengths S2"
+  },
+  "screw_f_ax_k": {
+   "value": 11.7,
+   "unit": "N/mm2",
+   "source": "S1; lengths S2"
+  },
+  "screw_f_head_k_panel": {
+   "value": 8.0,
+   "unit": "N/mm2",
+   "source": "S1; lengths S2"
+  },
+  "screw_rho_a": {
+   "value": 350,
+   "unit": "kg/m3",
+   "source": "S1; lengths S2"
+  },
+  "pilot": {
+   "value": 4,
+   "unit": "mm",
+   "source": "S1; lengths S2"
+  },
+  "bolt_d": {
+   "value": 6,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  },
+  "bolt_length": {
+   "value": 50,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  },
+  "bolt_head_min": {
+   "value": 15.45,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  },
+  "bolt_hole": {
+   "value": 6.5,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  },
+  "bolt_As": {
+   "value": 20.1,
+   "unit": "mm2",
+   "source": "S6: class 4.8, M6"
+  },
+  "bolt_f_ub": {
+   "value": 400,
+   "unit": "N/mm2",
+   "source": "S6: class 4.8, M6"
+  },
+  "washer_d": {
+   "value": 18,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  },
+  "washer_t": {
+   "value": 1.6,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  },
+  "nut_h": {
+   "value": 6,
+   "unit": "mm",
+   "source": "S7; bolt hole and length by design"
+  }
+ }
+}
