@@ -5677,11 +5677,13 @@ STARVE_PER_DAY = 0.3
 STARVE_MAX = 2.0
 #: Jobs are claimed in tiers, highest first; within a tier by priority,
 #: focus, aging and starvation, as before.
-#: - RESERVED: one worker position is kept (maintainer 2026-12-27:
-#:   engineering priority must not starve the reviews that close Phase 1).
-#:   While no job whose maintainer_focus is marked "reserved" runs, the next
-#:   one goes ahead of all other work; once one runs, the rest wait in their
-#:   own tier. The reservation ends by itself when none is left waiting.
+#: - RESERVED: RESERVED_MAX worker positions are kept for reviews of the
+#:   knowledge graph at REVIEW_PRIORITY or above, and for any job whose
+#:   maintainer_focus is marked "reserved" (maintainer 2026-12-27: engineering
+#:   priority must not starve them; four instead of one 2026-12-30, when none
+#:   had run for hours behind packs and articles). While fewer run, the next
+#:   one goes ahead of all other work; beyond that they wait in their own
+#:   tier. The reservation ends by itself when none is left waiting.
 #: - ENGINEERING: pack drafts and pack reviews (maintainer 2026-12-27: most
 #:   of the Spark's AC work goes to producing designs).
 #: - ARTICLE: a build-pack job in articles.FORMAT, ahead of ordinary research
@@ -5691,6 +5693,9 @@ STARVE_MAX = 2.0
 #: - everything else.
 ENGINEERING = (research.BUILD_PACK, packs.REVIEW)
 TIER_RESERVED, TIER_ENGINEERING, TIER_ARTICLE, TIER_OTHER = 3, 2, 1, 0
+RESERVED_MAX = 4
+_RESERVED = ("COALESCE({0}.input->'maintainer_focus'->>'reserved' = 'true' "
+             f"OR ({{0}}.job_type = '{graph.REVIEW}' AND {{0}}.priority >= {graph.REVIEW_PRIORITY}), FALSE)")
 
 
 @app.post("/jobs/claim")
@@ -5747,11 +5752,10 @@ def claim_job(item: JobClaim):
                             )
                           )
                     ORDER BY
-                        CASE WHEN input->'maintainer_focus'->>'reserved' = 'true'
-                                  AND NOT EXISTS (
-                                      SELECT 1 FROM jobs r WHERE r.status = 'running'
+                        CASE WHEN """ + _RESERVED.format("jobs") + """
+                                  AND (SELECT count(*) FROM jobs r WHERE r.status = 'running'
                                         AND r.lease_until >= NOW()
-                                        AND r.input->'maintainer_focus'->>'reserved' = 'true')
+                                        AND """ + _RESERVED.format("r") + """) < %s
                              THEN %s
                              WHEN job_type = ANY(%s) AND COALESCE(input->>'format', '') <> %s THEN %s
                              WHEN job_type = %s AND input->>'format' = %s THEN %s
@@ -5803,6 +5807,7 @@ def claim_job(item: JobClaim):
                     SOURCE_CHECKS_MAX,
                     item.worker,
                     sorted(_paused_job_types()),
+                    RESERVED_MAX,
                     TIER_RESERVED,
                     list(ENGINEERING),
                     articles.FORMAT,

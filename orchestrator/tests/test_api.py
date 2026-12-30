@@ -2334,26 +2334,31 @@ def test_articles_go_ahead_of_research_and_behind_engineering(client):
     assert [take(), take(), take()] == [draft, article, old]
 
 
-def test_one_position_is_kept_for_reserved_jobs(client):
-    """While no reserved job runs, the next one goes ahead of engineering
-    (maintainer 2026-12-27: the reviews that close Phase 1 are not starved);
-    once one runs, the next reserved job waits its turn behind engineering."""
+def test_positions_are_kept_for_graph_reviews(client):
+    """RESERVED_MAX positions go to capability and technology reviews at their normal priority or above, and to jobs
+    marked reserved, ahead of engineering and articles (maintainer 2026-12-27, 2026-12-30); beyond that they wait
+    behind engineering. Low-priority graph reviews hold no position."""
+    import graph
     import main
     from psycopg.types.json import Jsonb
-    pid = project(client)
-    first, second = (job(client, project_id=pid) for _ in range(2))
-    sql("UPDATE jobs SET input = input || %s WHERE id IN (%s, %s)",
-        Jsonb({"maintainer_focus": {"focus": "phase 1 closure", "reserved": True}}), first, second)
-    sql("UPDATE jobs SET created_at = NOW() - INTERVAL '1 hour' WHERE id = %s", first)
-    reviews = [r for (r,) in sql("INSERT INTO jobs (job_type, worker, priority, input) "
-                                 "VALUES ('pack-review', 'unassigned', 0.9, '{}'), "
-                                 "('pack-review', 'unassigned', 0.9, '{}') RETURNING id")]
-    take = lambda: claim(client, APOLLO, ["literature-collection", "pack-review"]).json()["job"]["id"]
-    assert take() == first  # the reserved position was free
-    assert take() in reviews  # it is taken: the second reserved job does not jump engineering
-    sql("UPDATE jobs SET status = 'completed' WHERE id = %s", first)
-    assert take() == second  # free again
-    assert take() in reviews
+    marked = job(client, project_id=project(client))
+    sql("UPDATE jobs SET priority = 0.95, input = input || %s WHERE id = %s",
+        Jsonb({"maintainer_focus": {"focus": "phase 1 closure", "reserved": True}}), marked)
+    add = lambda kind, priority, n: [sql("INSERT INTO jobs (job_type, worker, priority, input) VALUES (%s, 'unassigned', %s, %s) "
+                                         "RETURNING id", kind, priority, Jsonb({"maintainer_focus": {"focus": "x"}}))[0][0]
+                                     for _ in range(n)]
+    low = add(graph.REVIEW, 0.5, 1)
+    reviews = add(graph.REVIEW, graph.REVIEW_PRIORITY, main.RESERVED_MAX)
+    packs_ = add("pack-review", 0.9, 3)
+    take = lambda: claim(client, APOLLO, ["literature-collection", "pack-review", graph.REVIEW]).json()["job"]["id"]
+    first = [take() for _ in range(main.RESERVED_MAX)]
+    assert marked in first and set(first) - {marked} == set(reviews[:-1])
+    assert take() in packs_  # every kept position is taken: the last review does not jump engineering
+    sql("UPDATE jobs SET status = 'completed' WHERE id = %s", first[0])
+    assert take() == reviews[-1]  # one is free again
+    sql("UPDATE jobs SET status = 'completed' WHERE id = ANY(%s)", first[1:])
+    assert {take(), take()} | {low[0]} == set(packs_[1:]) | set(low)  # positions free, none waiting for them
+    assert take() == low[0]
     assert main.TIER_RESERVED > main.TIER_ENGINEERING
 
 
