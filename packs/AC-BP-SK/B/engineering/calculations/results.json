@@ -1,0 +1,190 @@
+{
+ "pack": "AC-BP-SK",
+ "revision": "B",
+ "parameters_sha256_12": "46de2f07140e",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the clear roof carries full snow",
+   "action": 0.9394141003279681,
+   "resistance": 1.7301038062283742,
+   "unit": "kN/m2",
+   "utilisation": 0.5429813499895654,
+   "pass": true,
+   "notes": "476 mm clear between rafters; from the maker's 0.8 kN/m2 at 700 mm, by the square of the width"
+  },
+  {
+   "id": "S2",
+   "title": "a rafter carries the snow, notched at its seats",
+   "action": 8.46495842268508,
+   "resistance": 14.159224253972264,
+   "unit": "N/mm2",
+   "utilisation": 0.5978405505026378,
+   "pass": true,
+   "notes": "2.24 kN/m2 on plan, span 1445 mm, the notched depth taken over the whole length"
+  },
+  {
+   "id": "S3",
+   "title": "the header carries the roof over the doors",
+   "action": 9.811802,
+   "resistance": 14.159224253972264,
+   "unit": "N/mm2",
+   "utilisation": 0.6929618335020983,
+   "pass": true,
+   "notes": "two boards on edge over 2470 mm"
+  },
+  {
+   "id": "S4",
+   "title": "the header does not sag onto the doors",
+   "action": 7.3861919444444455,
+   "resistance": 10,
+   "unit": "mm",
+   "utilisation": 0.7386191944444446,
+   "pass": true,
+   "notes": "full snow; the doors overlap it by 21 mm"
+  },
+  {
+   "id": "S5",
+   "title": "a joist carries its share of the load",
+   "action": 2.528070170162248,
+   "resistance": 7.416736513985472,
+   "unit": "N/mm2",
+   "utilisation": 0.3408601836394157,
+   "pass": true,
+   "notes": "592 kg of boards on seven joists; span 995 mm, the overhangs' help left out"
+  },
+  {
+   "id": "S6",
+   "title": "a floor beam carries load, kiln and snow",
+   "action": 8.008912381234062,
+   "resistance": 9.43948283598151,
+   "unit": "N/mm2",
+   "utilisation": 0.8484482169622274,
+   "pass": true,
+   "notes": "915 mm clear between blocks; one block's share spread over a span; without snow it is lower against the long-term strength"
+  },
+  {
+   "id": "S7",
+   "title": "the ground carries a block",
+   "action": 50.6882649502934,
+   "resistance": 100,
+   "unit": "kN/m2",
+   "utilisation": 0.506882649502934,
+   "pass": true,
+   "notes": "each block 390 x 190 mm on firm ground or tamped gravel; loads without factors"
+  },
+  {
+   "id": "S8",
+   "title": "the anchors keep the empty kiln standing in a storm",
+   "action": 1189.07021588025,
+   "resistance": 2430.0,
+   "unit": "N",
+   "utilisation": 0.489329306946605,
+   "pass": true,
+   "notes": "wind 4168 N on the back at 1.10 m; two anchors in tension, each a buried flag with the soil straight above it"
+  },
+  {
+   "id": "S9",
+   "title": "wind does not push the empty kiln along",
+   "action": 4168.086890004715,
+   "resistance": 4665.243404179029,
+   "unit": "N",
+   "utilisation": 0.8934339602240322,
+   "pass": true,
+   "notes": "friction 1819 N, sunk blocks 903 N, two anchors with their nuts tight 1944 N"
+  },
+  {
+   "id": "S10",
+   "title": "the upper hinge holds a door",
+   "action": 162.8582987880309,
+   "resistance": 2700.789355625016,
+   "unit": "N",
+   "utilisation": 0.06030025942187642,
+   "pass": true,
+   "notes": "door of 28 kg on four hinges; three screws 4 x 25 in the upper one"
+  },
+  {
+   "id": "S11",
+   "title": "the air stays cool enough for the fans with a load inside",
+   "action": 53.9,
+   "resistance": 70,
+   "unit": "degrees C",
+   "utilisation": 0.77,
+   "pass": true,
+   "notes": "hottest hour of five years, vents open, fans turning"
+  },
+  {
+   "id": "S12",
+   "title": "a load is dry within a month, May to August",
+   "action": 21.5,
+   "resistance": 30,
+   "unit": "days",
+   "utilisation": 0.7166666666666667,
+   "pass": true,
+   "notes": "slowest of twenty loads, from 20 to 8 per cent"
+  },
+  {
+   "id": "S13",
+   "title": "the boards do not dry too fast",
+   "action": 2.98,
+   "resistance": 6.1,
+   "unit": "points a day",
+   "utilisation": 0.48852459016393446,
+   "pass": true,
+   "notes": "Virginia Tech's limit for 1 inch yellow birch"
+  },
+  {
+   "id": "S14",
+   "title": "the panel drives six fans in full sun",
+   "action": 39.961996375868054,
+   "resistance": 50,
+   "unit": "W",
+   "utilisation": 0.7992399275173611,
+   "pass": true,
+   "notes": "power of a fan taken with the cube of its voltage, 21.6 of 24 V"
+  },
+  {
+   "id": "S15",
+   "title": "the drying model uses the kiln's heat loss",
+   "action": 22.9,
+   "resistance": 24.150000000000002,
+   "unit": "W/K",
+   "utilisation": 0.9482401656314698,
+   "pass": true,
+   "notes": "clear roof 13.1, the rest 9.8; joints are counted as air change"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.948,
+ "governing_check": "S15",
+ "notes": {
+  "stack_m3": 0.77,
+  "load_kg": 592,
+  "empty_kg": 413,
+  "qp_N_m2": 400,
+  "wind_N": 4168,
+  "snow": 1.4,
+  "door_kg": 28,
+  "anchor_test": 800,
+  "anchor_hold": 2430,
+  "heat_loss_W_K": 22.9,
+  "glass_W_K": 13.1,
+  "flow_full": 1260.0,
+  "flow_low": 650.0,
+  "volts_low": 11.1,
+  "air_speed": 0.44,
+  "top_mm": 2107
+ },
+ "assumptions": [
+  "A1: battens of 45 x 45 are as strong as C16; they are not graded. Rafters, header and back posts are C24; floor beams and joists are taken as C16.",
+  "A2: snow lies on the whole roof and does not slide. The snow is on no other part.",
+  "A3: backfill over an anchor weighs 16 kN/m3; ground under a block bears 100 kN/m2; the ground in front of a sunk block resists with three times its own weight; concrete on gravel slides at 0.4.",
+  "A4: wind presses on the whole side with a factor of 1.3 and does not lift the roof separately. The kiln is empty, doors shut. An open door in a storm is not calculated.",
+  "D1: dry wood weighs 430 kg/m3, as spruce or pine; birch is heavier and holds more water at the same moisture content.",
+  "D2: sugar maple stands for the load. It dries more slowly than birch or softwood sapwood should; no diffusion value for Estonian spruce, pine or birch was found in the same form.",
+  "D3: 0.65 of the sunlight on the clear roof ends as heat inside. Wood, lining and air have one temperature. Polystyrene 0.036, wood and OSB 0.13 W/mK.",
+  "D4: four holes of 100 mm change 80 m3 of air an hour with the fans running, joints 5 m3. Neither is measured.",
+  "D5: the fans turn fast enough from 200 W/m2 of sun on the panel, about half speed. The fans' lowest and highest voltage were not found on the pages read."
+ ]
+}

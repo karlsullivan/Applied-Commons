@@ -1,0 +1,88 @@
+# Design basis: AC-BP-FT revision A
+
+AC-BP-FT revision A. This basis fixes what the design must do and what it is; it does not check strength, stiffness or stability — the calculations stage does that in code.
+
+## Scope
+
+This pack covers a steel fixture table for a metal workshop, built by its owner: the top with its fixture-hole grid, the welded frame, the levelling feet, and the maintenance regime that keeps the top flat and rust-free. The design is an Applied Commons original; no open design of this technology was ready to build from, so one configuration is chosen and specified here. The closest public reference — a browser-only layout planner that publishes the D16/50 grid profile — is named in `design/parameters.json` under `reference` and in `sources/sources.md` (S3); only its published grid dimensions were used, no code or geometry was copied.
+
+The pack leaves to suppliers or other documents: the fixture-hole accessories themselves (dogs, stops, clamps and jigs bought for the declared grid system — the technology record covers the technology, not each accessory), the welding machine and its power supply, the shop's fire-prevention and ventilation equipment, and the builder's own hazard assessment under the workplace rules of the country of use. The calculations, materials, costs, build, commissioning and operation stages produce the checks, cut list, prices, instructions and tests this basis calls for.
+
+## The design selected, and why
+
+A single plate top with a fixture-hole grid, carried on a welded square-tube frame with levelling feet. The work registers against the grid, so repeated setups come out the same; the grid is the interface that makes dogs, stops and clamps interchangeable between jobs.
+
+The grid system is declared: 16 mm holes on a 50 mm square grid (D16/50), holes starting 25 mm from the datum edges. This is the metric European system named in the technology's related designs (the public D16/50 profile). It is not the US 5/8 in (15.875 mm) hole on a 2 in grid, and it is not the proprietary 3/4 in hole on a 2 in grid; those are different systems and their accessories do not fit this table (AC technology finding 3773: the systems are not interchangeable, and re-drilling a grid is major rework). A single declared system is chosen because every accessory bought for it then fits every job, and because re-drilling the grid into plate is rework, not a variant.
+
+The simplest configuration that meets the outcome: one fixed plate on one fixed frame, no moving parts, no pivots, no linkages. The table stands on four legs with levelling feet so it can be levelled on an uneven or cold-shop floor; every load has a path to the ground through the legs. The frame is inset 100 mm from the plate edges. The inset clears the holes of the inner fixture field, but the holes whose centres lie over the frame rails intersect the tube, so the usable grid is declared as the inner field and the holes over the rails are declared non-usable for fixture accessories (see Derived geometry). The geometry is fixed completely by the controlled dimensions and the declared grid, and can be checked by hand.
+
+## Requirements
+
+| Requirement | Statement |
+|---|---|
+| Intended application | General-purpose metal-shop fixture table: holds work square and repeatably for welding, assembly and light machining, registering work against a 16 mm hole grid on a 50 mm pitch. For adults doing ordinary metal shop work; not for children's use, not for overhead or structural welding without a separate risk assessment, not for outdoor use. |
+| Required performance | The top stays flat within the declared tolerance over the declared reference area under the duty loads; no rocking on a level floor; the hole grid pitch is within tolerance so declared accessories fit; clamp force is directed against a solid component. |
+| Capacity and working envelope | Duty cases D1, D2 and H of the duty-case table below (distributed 200 kg; point 100 kg on a 200x200 mm patch; horizontal 300 N / 150 N at the working height). Top 1200 x 600 mm at 850 mm finished working height (floor to top surface, feet at mid-travel); fixture-hole grid 16 mm holes on a 50 mm square grid, 24 holes along the length and 12 across the width (288 holes drilled; 200 usable over the inset frame, derived in design-basis.md; the 88 holes whose centres lie over the frame rails are drilled but non-usable for fixture accessories). |
+| Operating environment | Indoor, sheltered building, may be unheated; not exposed to rain. In a cold or unheated shop the governing failure mode is condensation-driven rust on the steel surface (AC technology finding 3774), not direct weather. |
+| Duty cycle | Regular daily use in a small shop. Weld spatter and surface damage are routine maintenance, not a defect (AC technology finding 3775, anecdotal weight). |
+| Accuracy and tolerances | Flatness is declared as a local limit in millimetres over a named, located reference area, not as one global figure and not as a per-area scaling: a straightedge or spirit level across the declared 300 x 300 mm reference area must read within 0.1 mm (accuracy.flatness_limit, unit mm; the limit is declared directly as this pack's local mm figure and is NOT a conversion of AC technology finding 3769's about-0.1 mm/m2 industry reference, which over the 0.09 m2 reference area would give 0.009 mm — finding 3769 is an order-of-magnitude anchor only). The reference area is located: a 300 x 300 mm square centred on the top, its centre 600x300 mm from the datum corner, measured along the length then across the width (accuracy.flatness_reference_centre). Hole pitch and hole diameter per the declared D16/50 grid, within the declared tolerances of this pack (grid.pitch_tolerance and grid.hole_diameter_tolerance, both 0.5 mm; pack assumptions to be confirmed against the accessories actually bought). |
+| Available materials and components | Steel plate top and steel square-tube frame, all from retail; European stock (mm, ISO fasteners). Plate grade S235JR to EN 10025-2; frame tube grade S235JRH to EN 10219-1 (the certified designation for cold-formed structural hollow sections of this use). Grades are fixed in design/parameters.json with their sources. Fixture accessories bought for the declared D16/50 grid system. |
+| Manufacturing constraints | One builder with basic metalworking tools (welder, drill, angle grinder, clamps). The plate is cut to size and the grid drilled on a jig; the frame is welded and levelled. The plate is stitch/skip welded to the frame to limit warping (AC technology finding 3772, guide-level). |
+| Maintenance requirements | Clean and dry the top after use; apply a thin sacrificial rust-preventive film (paste wax, way oil or a lanolin-type coating) every 2-6 months in a damp shop, applied thin because thick coats collect grinding dust into an abrasive paste (AC technology finding 3774). |
+| Safety requirements | Work clamped so a clamp cannot slip into the operator's path. Because fixtured work cannot readily be moved, all movable fire hazards in the vicinity must be taken to a safe place before welding — OSHA 29 CFR 1910.252(a)(1)(i); where hazards cannot be removed, guards confining the heat, sparks and slag protect the immovable hazards — 1910.252(a)(1)(ii); if neither can be done, welding shall not be performed — 1910.252(a)(1)(iii). The equivalent duty applies under the workplace rules of the country of use. The welding return clamp is attached directly to the workpiece; the table, its frame, its feet and the floor are never used as the welding return. Any protective earthing of the table or of the welding equipment is governed separately by the shop's electrical-safety rules and the equipment manufacturer's instructions, not by this pack. Fume and coating hazards: welding on coated steels is controlled per OSHA 29 CFR 1910.252(c) — hot or cold galvanized (zinc) coatings (c)(6), lead or lead compounds (c)(7), beryllium copper (c)(8), cadmium and cadmium coatings (c)(9) — and where such coatings are present local exhaust or general ventilation must keep the fumes below the maximum allowable concentration of 29 CFR 1910.1000 (1910.252(c)(1)(iii), with the ventilation design provisions of (c)(2)-(c)(3)); the shop's ventilation provisions govern the equipment. 1910.252(b) "Protection of personnel" carries no coating-specific duty; it governs fall protection, welding-cable routing, eye protection and PPE. Confined-space hot work is governed separately: 1910.252(a)(4) "Confined spaces" (when arc welding is suspended, electrodes removed from holders and the machine disconnected, (a)(4)(i); torch valves closed and gas supply shut off outside the confined area, (a)(4)(ii)) and 1910.252(b)(4) "Work in confined spaces" (ventilation a prerequisite, gas cylinders and welding machines left outside, lifelines and an attendant where a welder enters through a small opening). PPE per the shop's hazard assessment under OSHA 1910.132. A competent person — the builder, a welder, or a supervisor with welding-supervision experience — approves the weld quality and the return-clamp practice before first use; this is a safety-critical step. |
+| Cost constraints | Lowest-cost build that meets these requirements. A single unverified practitioner field report put a 48 x 36 in DIY table (2 x 2 x 1/8 in square-tube frame, 3/8 in hot-rolled plate top, 34 in height) at $187 in materials, against $400-$800 retail (AC technology finding 3771). Commercial cast-iron options run $1,495-$9,300 (AC technology finding 3768). These are cost anchors, not specifications; the pack's costs stage prices the actual bill of materials in euro. |
+| Acceptance criteria | The section "Acceptance criteria" below, and the tests the build stage writes in commissioning/acceptance-tests.md. |
+
+## Duty cases
+
+Every load the calculations stage must check, with magnitude, direction, application and allowed combinations. Self-weight (approximately 142.2 kg, derived below) acts in every case as a dead load and is included in the checks; it is not a separate case.
+
+| Case | Load | Magnitude | Direction | Application | Combinations |
+|---|---|---|---|---|---|
+| D1 | Distributed work load | 200 kg (1962 N, derived) | Vertical, down | Evenly over the top area | D1 alone, or D1 + H |
+| D2 | Point work load | 100 kg (981 N, derived) | Vertical, down | 200 x 200 mm patch anywhere on the top | D2 alone, or D2 + H |
+| H | Horizontal force | 300 N along the length, 150 N across the width | Horizontal | Applied at the working height (850 mm) | H alone, or H with D1 or D2 |
+
+D1, D2 and H are duty-envelope assumptions, not measured capacities (see Assumptions). The calculations stage checks each case, and each allowed combination, at a utilisation of 1.0 or less.
+
+## Design parameters with units and sources
+
+The governing parameters, each with its value, unit and source, are in `design/parameters.json`. The controlled dimensions are: top length 1200 mm, width 600 mm, finished working height 850 mm; plate thickness 12 mm; frame square-tube 80x80x4 mm; fixture-hole grid 16 mm holes on a 50 mm square grid starting 25 mm from the datum edges. The duty cases are D1, D2 and H of the duty-case table above. The flatness limit is declared locally over the named, located 300 x 300 mm reference area (accuracy.flatness_limit, accuracy.flatness_reference_area and accuracy.flatness_reference_centre). The self-weight is carried in parameters as weight.self_weight and weight.self_weight_force.
+
+Derived geometry, computed with python3 and copied from the printed values (never by hand):
+
+- Holes along the length: 24, span 1150 mm, margins 25 mm each end.
+- Holes across the width: 12, span 550 mm, margins 25 mm each side.
+- Total holes drilled: 288. Web between adjacent holes: 34 mm.
+- Frame inset 100 mm from each plate edge: frame outside 1000 x 400 mm. The frame rails run under the edge holes, so the holes whose centres lie over the rails intersect the tube and an accessory dropped into them would not pass through. Of the 288 holes drilled, 200 lie clear of the four frame rails and are usable for fixture accessories; the 88 holes over the rails remain drilled in the plate but are declared non-usable for fixture accessories throughout this pack. The usable grid is the inner field (20 columns by 10 rows).
+- Top plate: 0.72 m2 at 12 mm thick, mass 67.8 kg (steel at 7850 kg/m3).
+- Frame layout, declared so the leg and rail stack-up is reconciled and no volume is shared. The frame is two butt-jointed levels, each a rectangle of outer dimensions 1000 x 400 mm, inset 100 mm from the plate edges. Each level is built from two long rails of 1000 mm (running along the length, at the inset lines) and two end rails of 240 mm (the clear width between the long rails, 400 - 2 x 80), so 2 x 1000 + 2 x 240 = 2480 mm per level and 4960 mm total. The plate is carried on the upper rail: the upper rail's top face is at the plate underside, 850 - 12 = 838 mm above the floor, so the upper rail spans 838 down to 758 mm and the lower rail (top at 250 mm) spans 250 down to 170 mm. The four legs stand at the four corners, in line with the rail centrelines. Each leg runs from the upper-rail underside down to the top of the levelling foot: leg length = 758 mm (upper-rail underside) - 50 mm (foot assembly height) = 708 mm. The lower rails are set between the legs at each corner and welded to the leg faces, so no rail and no leg occupies the same volume. The stack-up is then 50 mm foot + 708 mm leg + 80 mm upper rail + 12 mm plate = 850 mm finished height, with no shared volume at the corners. Frame square-tube 80 x 80 x 4 mm section area 1216 mm2, mass 9.55 kg/m; rail mass 47.3 kg.
+- Levelling feet: bought foot assembly 50 mm at mid-travel, adjustment about +/-15 mm. Tube leg length 708 mm (derived above from the declared layout, foot-top to upper-rail underside); leg mass 27.0 kg (4 x 708 mm x 1216 mm2 x 7850 kg/m3).
+- Total steel mass approximately 142.2 kg (plate 67.8 + rails 47.3 + legs 27.0); self-weight approximately 1395 N (142.2 kg x 9.81 m/s2). This is the dead load the calculations stage uses in every case; the value is carried in parameters as weight.self_weight.
+- Duty forces: distributed 1962 N; point 981 N on a 200x200 mm patch; horizontal 300 N / 150 N at 850 mm height.
+
+## Assumptions
+
+- The table stands on a level, firm floor. On an uneven floor, use the levelling feet; do not shim with loose packs.
+- The declared D16/50 grid system is fixed for this revision. A different grid system is a change to the design and needs its own accessory check.
+- The duty cases D1 (200 kg distributed), D2 (100 kg on a 200x200 mm patch) and H (300 N / 150 N horizontal at the working height) are a duty envelope for the calculations stage to check; they are pack assumptions, not measured capacities, and no source in this pack supports them as capacities (see the duty-case table and the sources file).
+- The $187 DIY figure is a single unverified field report; it is a cost anchor, not a specification.
+- Flatness is declared as a local limit in millimetres (0.1 mm) over the named, located 300 x 300 mm reference area, not as one global figure and not as a per-area scaling; the acceptance test measures the declared reference area with a straightedge or spirit level.
+- The levelling-foot assembly height of 50 mm at mid-travel is a pack assumption for a bought foot; the materials stage records the foot actually bought and the leg length is re-derived if its height differs.
+- The hole-grid tolerances (grid.pitch_tolerance and grid.hole_diameter_tolerance, both 0.5 mm) are pack assumptions for a drilled fixture grid, not published standard values; they are declared as this pack's requirement so bought D16/50 accessories seat without reaming, and are to be confirmed against the accessories actually bought.
+
+## Limits of use
+
+- Indoor, sheltered use only; not for rain or outdoor exposure.
+- The declared grid system is fixed; mixing grid systems is rework, not a variant.
+- No vice or heavy fixture is included. Bolting a vice, or any heavy fixture, to the top is a change to the design and needs its own check of the top and the frame.
+- Working height is 850 mm finished, adjustable only within the levelling feet's travel; it is not otherwise adjustable in this revision.
+- The table is not a lifting anchor, not a crowd barrier, and not a substitute for the shop's fire-prevention and ventilation equipment.
+- The table is not used as the welding return. The return clamp attaches to the workpiece; protective earthing, if any, is a separate matter under the shop's electrical-safety rules.
+
+## Acceptance criteria
+
+1. Calculations: the top and frame strength and stiffness checks pass at a utilisation of 1.0 or less under each duty case and each allowed combination of the duty-case table (to be produced at the calculations stage).
+2. Consistency: the pack's own checks pass, so the drawings, cut list, BOM, CAD and instructions all match the parameters.
+3. Physical, after building (commissioning/acceptance-tests.md): the top is flat within the declared local limit of 0.1 mm over the declared, located 300 x 300 mm reference area (centre 600x300 mm from the datum corner, measured along the length then across the width), read with a straightedge or spirit level; no rocking on a level floor; the hole grid pitch is within tolerance so declared accessories fit; clamp force is directed against a solid component.
+4. Release: an independent review is recorded, with no open safety blockers, and a competent person has approved the weld quality and the return-clamp practice before first use.

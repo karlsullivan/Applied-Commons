@@ -1,0 +1,597 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Clamp: the arms, crossbar and foot bar are one rigid frame turning on the pivot. The crossbar, free to turn, presses square to the table at the work's top face. The jaw angle is between the arms and the table's normal.",
+    "Grip from foot push: moments about the pivot. Push x (pivot height less foot bar height) = grip x R x (sin b + mu cos b), b the jaw angle and R the crossbar's radius. The mu term is friction while the clamp closes, taken against the user. The foot push is taken as horizontal.",
+    "Hold: friction at the crossbar and at the table, 2 x mu x grip. The pull on the work drags the crossbar towards the user and raises the grip further; that gain is not counted in the hold, and is counted in the strength checks.",
+    "Friction 0.3: the low end of the US Wood Handbook's range for smooth dry wood (0.3 to 0.5); it gives 0.7 to 0.9 near fibre saturation. A wet, slimy or icy surface can be lower: bark and sap film are scraped off first (operating guide).",
+    "HOLD-UPPER and REACH pass because of what is assumed, with little to spare: a pull over about 260 N on 45 mm work in the upper holes, or a user with legs shorter than the 5th percentile, is outside them. The lower holes hold 45 mm work with far more.",
+    "Drawknife pull 250 N and foot push 350 N are assumptions, tested in T4. The pull itself draws the user forward by 250 N, which the feet take; the rest is the seat's friction.",
+    "Strength: foot push 700 N (T5 applies it) and pull 400 N, factor 1.5, short-term, C18, k_mod 0.9, gamma_M 1.3.",
+    "Bolts and rods: EN 1995-1-1 8.2.2 single shear (Johansen, no rope effect) with 0.9 of the thread's outer diameter, embedment at the force's angle to each member's grain, f_u 800 N/mm2. Screws beside a bolt are not counted.",
+    "User: 120 kg, x 1.5 for sitting down hard, x 1.5.",
+    "Beam: simply supported on the crosspieces; the clamp's own closed loop (crossbar down on the near posts, pivot up on the main posts) added at its full lever as if it fell at the same place as the user.",
+    "Reach: seated leg reach as buttock to back of knee plus back of knee to sole, stretched to 95%, for women of the 5th percentile in US surveys (sources S8, S12), from the seat to the foot bar."
+  ],
+  "checks": [
+    {
+      "action": 250,
+      "id": "HOLD-LOWER",
+      "notes": "foot push 350 N, friction 0.3, grip 1.56 x the push",
+      "pass": true,
+      "resistance": 328.53,
+      "title": "Clamp, crossbar in the lower holes: drawknife pull against the least hold (work 5 mm)",
+      "unit": "N",
+      "utilisation": 0.761
+    },
+    {
+      "action": 250,
+      "id": "HOLD-UPPER",
+      "notes": "foot push 350 N, friction 0.3, grip 1.24 x the push",
+      "pass": true,
+      "resistance": 259.833,
+      "title": "Clamp, crossbar in the upper holes: drawknife pull against the least hold (work 45 mm)",
+      "unit": "N",
+      "utilisation": 0.962
+    },
+    {
+      "action": 50,
+      "id": "OPEN-LOWER",
+      "notes": "hangs 6.1 degrees from upright, by the weights of its parts",
+      "pass": true,
+      "resistance": 61.81,
+      "title": "Clamp hanging free: gap over the table against the thickest work, plus 5 mm",
+      "unit": "mm",
+      "utilisation": 0.809
+    },
+    {
+      "action": 100,
+      "id": "OPEN-UPPER",
+      "notes": "hangs 10.0 degrees from upright, by the weights of its parts",
+      "pass": true,
+      "resistance": 109.952,
+      "title": "Clamp hanging free: gap over the table against the thickest work, plus 5 mm",
+      "unit": "mm",
+      "utilisation": 0.909
+    },
+    {
+      "action": 736.054,
+      "id": "REACH",
+      "notes": "back of the user 220 mm from the seat's rear",
+      "pass": true,
+      "resistance": 760.95,
+      "title": "Small user: seat to the foot bar's face, at its farthest, against leg reach",
+      "unit": "mm",
+      "utilisation": 0.967
+    },
+    {
+      "action": 1061.669,
+      "id": "CLEAR-FRONT",
+      "notes": "crossbar on the bare table",
+      "pass": true,
+      "resistance": 1082,
+      "title": "Arms at the end of their swing against the front inner cleat, 20 mm clear",
+      "unit": "mm",
+      "utilisation": 0.981
+    },
+    {
+      "action": 12.4,
+      "id": "CLEAR-NUTS",
+      "notes": "the arms pass 2.5 mm outside the posts",
+      "pass": true,
+      "resistance": 14,
+      "title": "Main post joint: washer, nut and thread inside the recess",
+      "unit": "mm",
+      "utilisation": 0.886
+    },
+    {
+      "action": 570,
+      "id": "CLEAR-NEAR",
+      "notes": "10 mm clear; arms upright",
+      "pass": true,
+      "resistance": 667.5,
+      "title": "Near post joint: washer's edge clear of the arms, which its nuts would strike",
+      "unit": "mm",
+      "utilisation": 0.854
+    },
+    {
+      "action": 25,
+      "id": "CLEAR-FLOOR",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 37.406,
+      "title": "Lower ends of the arms: at least 25 mm above the floor",
+      "unit": "mm",
+      "utilisation": 0.668
+    },
+    {
+      "action": 2.936,
+      "id": "ARM-BEND",
+      "notes": "1050 N of foot push on two arms",
+      "pass": true,
+      "resistance": 13.654,
+      "title": "Arm: bending at the pivot hole, hard shove",
+      "unit": "N/mm2",
+      "utilisation": 0.215
+    },
+    {
+      "action": 0.656,
+      "id": "ARM-NOTCH",
+      "notes": "",
+      "pass": true,
+      "resistance": 13.654,
+      "title": "Arm: bending at the foot bar's notch, hard shove",
+      "unit": "N/mm2",
+      "utilisation": 0.048
+    },
+    {
+      "action": 2221.22,
+      "id": "PIVOT-WOOD",
+      "notes": "foot push, grip and pull together; force at its angle to each grain",
+      "pass": true,
+      "resistance": 2707.081,
+      "title": "Pivot rod in arm and post: shear at each side",
+      "unit": "N",
+      "utilisation": 0.821
+    },
+    {
+      "action": 513.051,
+      "id": "PIVOT-ROD",
+      "notes": "taken as a cantilever from the post",
+      "pass": true,
+      "resistance": 640.0,
+      "title": "Pivot rod M12 8.8: bending across the washer gap, thread core",
+      "unit": "N/mm2",
+      "utilisation": 0.802
+    },
+    {
+      "action": 11.407,
+      "id": "BAR-BEND",
+      "notes": "grip 3834 N; the rod inside not counted",
+      "pass": true,
+      "resistance": 15.854,
+      "title": "Crossbar: bending between its ends, narrow work in the middle",
+      "unit": "N/mm2",
+      "utilisation": 0.719
+    },
+    {
+      "action": 1959.542,
+      "id": "BAR-ROD",
+      "notes": "arm to crossbar",
+      "pass": true,
+      "resistance": 2472.569,
+      "title": "Crossbar rod in the arms: shear at each side",
+      "unit": "N",
+      "utilisation": 0.793
+    },
+    {
+      "action": 2.743,
+      "id": "TABLE-BEND",
+      "notes": "",
+      "pass": true,
+      "resistance": 15.854,
+      "title": "Table planks: bending between the posts under the grip",
+      "unit": "N/mm2",
+      "utilisation": 0.173
+    },
+    {
+      "action": 497.5,
+      "id": "TABLE-NEAR",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 542.73,
+      "title": "Crossbar's nearest contact to the user: not past the near post's edge",
+      "unit": "mm",
+      "utilisation": 0.917
+    },
+    {
+      "action": 1025.286,
+      "id": "POST-JOINT",
+      "notes": "screws not counted; post thinned by the recess",
+      "pass": true,
+      "resistance": 1884.971,
+      "title": "Main post to beam: grip lifting the pivot less its table load, M10 in each post",
+      "unit": "N",
+      "utilisation": 0.544
+    },
+    {
+      "action": 347.426,
+      "id": "POST-RACK",
+      "notes": "M10 in each post",
+      "pass": true,
+      "resistance": 1867.486,
+      "title": "Posts: pull and shove turning them over, taken as a couple between the two pairs",
+      "unit": "N",
+      "utilisation": 0.186
+    },
+    {
+      "action": 9.918,
+      "id": "BEAM-BEND",
+      "notes": "span 1117 mm",
+      "pass": true,
+      "resistance": 13.654,
+      "title": "Beam: user at the seat's front edge plus the clamp's loop",
+      "unit": "N/mm2",
+      "utilisation": 0.726
+    },
+    {
+      "action": 1.698,
+      "id": "BEAM-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.354,
+      "title": "Beam: shear",
+      "unit": "N/mm2",
+      "utilisation": 0.721
+    },
+    {
+      "action": 1371.068,
+      "id": "LEG-JOINT",
+      "notes": "screws not counted",
+      "pass": true,
+      "resistance": 1867.486,
+      "title": "Leg to crosspiece: the user's weight on one trestle, M10 in each leg",
+      "unit": "N",
+      "utilisation": 0.734
+    },
+    {
+      "action": 92704.5,
+      "id": "CROSS-BEND",
+      "notes": "beam bearing at its edges",
+      "pass": true,
+      "resistance": 924173.831,
+      "title": "Crosspiece: the user's weight on one trestle, legs at its bolts",
+      "unit": "Nmm",
+      "utilisation": 0.1
+    },
+    {
+      "action": 1.549,
+      "id": "SEAT-BEND",
+      "notes": "",
+      "pass": true,
+      "resistance": 15.854,
+      "title": "Seat board: half the user's load on two boards' overhang",
+      "unit": "N/mm2",
+      "utilisation": 0.098
+    },
+    {
+      "action": 318.287,
+      "id": "SEAT-SCREWS",
+      "notes": "29 mm of thread",
+      "pass": true,
+      "resistance": 1382.667,
+      "title": "Seat screws: the whole load at 90 mm off centre",
+      "unit": "N",
+      "utilisation": 0.23
+    },
+    {
+      "action": 4.466,
+      "id": "FOOT-BAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 15.785,
+      "title": "Foot bar: one foot at its end, half the shove",
+      "unit": "N/mm2",
+      "utilisation": 0.283
+    },
+    {
+      "action": 1033.333,
+      "id": "RACK",
+      "notes": "lever half the cleat's 45 mm; one trestle takes half; outer cleats and the user's weight not counted",
+      "pass": true,
+      "resistance": 1382.667,
+      "title": "Trestle to beam: a push along the horse at seat height, on the two screws into an inner cleat",
+      "unit": "N",
+      "utilisation": 0.747
+    },
+    {
+      "action": 135.0,
+      "id": "TIP-SIDE",
+      "notes": "legs 235 mm out",
+      "pass": true,
+      "resistance": 147.467,
+      "title": "Tipping sideways: push at seat height against a light user's weight",
+      "unit": "Nm",
+      "utilisation": 0.915
+    },
+    {
+      "action": 135.0,
+      "id": "TIP-BACK",
+      "notes": "user 335 mm from the seat's rear",
+      "pass": true,
+      "resistance": 260.247,
+      "title": "Tipping backwards: push at seat height against a light user's weight",
+      "unit": "Nm",
+      "utilisation": 0.519
+    },
+    {
+      "action": 141.264,
+      "id": "TIP-LEAN",
+      "notes": "weight 120 mm off centre",
+      "pass": true,
+      "resistance": 292.403,
+      "title": "Tipping sideways: heavy user leaning over the seat's edge",
+      "unit": "Nm",
+      "utilisation": 0.483
+    },
+    {
+      "action": 84,
+      "id": "SETOUT-ARM-TOP",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 85,
+      "title": "Set-out: arm, upper crossbar hole to the end (7d)",
+      "unit": "mm",
+      "utilisation": 0.988
+    },
+    {
+      "action": 47.17,
+      "id": "SETOUT-ARM-EDGE",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 47.5,
+      "title": "Set-out: arm, 12 mm holes to the edge ((2 + 2 sin a)d, a from the grain)",
+      "unit": "mm",
+      "utilisation": 0.993
+    },
+    {
+      "action": 84,
+      "id": "SETOUT-POST-TOP",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 93.175,
+      "title": "Set-out: main post, pivot hole to the sloping top on the centreline (7d)",
+      "unit": "mm",
+      "utilisation": 0.902
+    },
+    {
+      "action": 80,
+      "id": "SETOUT-POST-END",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 82.5,
+      "title": "Set-out: posts, bolt to the lower end (80 mm)",
+      "unit": "mm",
+      "utilisation": 0.97
+    },
+    {
+      "action": 40,
+      "id": "SETOUT-POST-EDGE",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 47.5,
+      "title": "Set-out: beam and posts, M10 to the edge (4d)",
+      "unit": "mm",
+      "utilisation": 0.842
+    },
+    {
+      "action": 40,
+      "id": "SETOUT-LEG-END",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 49.176,
+      "title": "Set-out: leg, M10 to the top cut (4d)",
+      "unit": "mm",
+      "utilisation": 0.813
+    },
+    {
+      "action": 18,
+      "id": "SETOUT-JOINT-EDGE",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 18.5,
+      "title": "Set-out: screws beside the bolt to the edge (3d)",
+      "unit": "mm",
+      "utilisation": 0.973
+    },
+    {
+      "action": 40,
+      "id": "SETOUT-JOINT-BOLT",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 40.311,
+      "title": "Set-out: screws to the bolt (4d of M10)",
+      "unit": "mm",
+      "utilisation": 0.992
+    },
+    {
+      "action": 6.5,
+      "id": "SETOUT-BEARER",
+      "notes": "required vs actual",
+      "pass": true,
+      "resistance": 44,
+      "title": "Set-out: bearer clear of the pivot rod's hole",
+      "unit": "mm",
+      "utilisation": 0.148
+    }
+  ],
+  "grade": "C18",
+  "margin_from": 0.85,
+  "margins": [
+    {
+      "at_limit": "friction 0.286, or a foot push of 337 N, or a pull of 260 N",
+      "confirmed_by": "test T4, 45 mm work in the upper holes, dry and green; the operating guide puts 45 mm work in the lower holes",
+      "consequence": "the work slides towards the user under the knife (risk 1). The pull's own tightening of the grip is not counted; the lower holes hold 45 mm work to 441 N",
+      "depends_on": "friction 0.3 at both faces of the work; foot push 350 N; pull 250 N; 45 mm work in the upper holes",
+      "id": "HOLD-UPPER",
+      "utilisation": 0.962,
+      "values": {
+        "foot_push_N": 336.8,
+        "friction": 0.2856,
+        "pull_N": 259.8
+      }
+    },
+    {
+      "at_limit": "a hang of 14.2 degrees, or work 105 mm thick",
+      "confirmed_by": "test T1",
+      "consequence": "the thickest work does not slide under the crossbar: it is lifted by hand; no part is loaded harder",
+      "depends_on": "the free clamp's hang, 10.0 degrees from upright, from the weights of its parts",
+      "id": "OPEN-UPPER",
+      "utilisation": 0.909,
+      "values": {
+        "hang_deg": 14.2
+      }
+    },
+    {
+      "at_limit": "a leg reach of 775 mm (26 mm shorter), or the foot bar 25 mm farther away",
+      "confirmed_by": "the user tries the reach before use (design-basis.md, Fit); test T4",
+      "consequence": "the user cannot push the foot bar far enough to close the clamp there; no part is loaded harder",
+      "depends_on": "a small user's leg reach, 360 + 441 mm (5th-percentile women), stretched to 95%, against the foot bar at its farthest",
+      "id": "REACH",
+      "utilisation": 0.967,
+      "values": {
+        "leg_reach_mm": 774.8
+      }
+    },
+    {
+      "at_limit": "the arms 20 mm nearer the front inner cleat, 40 mm clear of it now",
+      "confirmed_by": "test T6 (10 mm clear)",
+      "consequence": "the arms knock the front inner cleat at the end of their swing; no part is loaded harder",
+      "depends_on": "the arms' swing with the crossbar on the bare table in the upper holes",
+      "id": "CLEAR-FRONT",
+      "utilisation": 0.981,
+      "values": {}
+    },
+    {
+      "at_limit": "1.6 mm less depth, or a thicker washer or nut",
+      "confirmed_by": "step 8 check: a 45 x 95 offcut slides over the post's face",
+      "consequence": "the arm rubs the nut: the clamp binds and the arm wears",
+      "depends_on": "the main posts' recesses, 14 mm deep, against a washer (3 mm), a nut (8.4 mm) and 1 mm of thread",
+      "id": "CLEAR-NUTS",
+      "utilisation": 0.886,
+      "values": {}
+    },
+    {
+      "at_limit": "98 mm less clearance",
+      "confirmed_by": "test T1",
+      "consequence": "the arms knock the near post's washer and nuts",
+      "depends_on": "the arms' path past the near post's washer, upright or hanging free",
+      "id": "CLEAR-NEAR",
+      "utilisation": 0.854,
+      "values": {}
+    },
+    {
+      "at_limit": "the contact 45 mm nearer the user",
+      "confirmed_by": "drawing HS-003 A",
+      "consequence": "the crossbar presses the table outside the near posts, beyond the span TABLE-BEND checks (0.17)",
+      "depends_on": "where the crossbar meets the thinnest work in the upper holes, along the table",
+      "id": "TABLE-NEAR",
+      "utilisation": 0.917,
+      "values": {}
+    },
+    {
+      "at_limit": "a push of 218 N, or a user of 44 kg",
+      "confirmed_by": "not tested; T3 loads one side of the seat only",
+      "consequence": "the horse and user tip sideways (risk 5). Without the two factors the weight's moment is 1.8 times the push's",
+      "depends_on": "a 200 N push at seat height (x 1.5) against a 50 kg user and the horse's 21.2 kg (x 0.9), legs 235 mm out",
+      "id": "TIP-SIDE",
+      "utilisation": 0.915,
+      "values": {
+        "light_user_kg": 43.98,
+        "side_push_N": 218.5
+      }
+    },
+    {
+      "at_limit": "the hole 1.00 mm nearer the end",
+      "confirmed_by": "step 3 check",
+      "consequence": "the arm's end can split above the crossbar rod (BAR-ROD 0.79)",
+      "depends_on": "the upper crossbar hole from the arm's end, 85 mm; EN 1995-1-1 Table 8.4, a3,t (7d) = 84 mm",
+      "id": "SETOUT-ARM-TOP",
+      "utilisation": 0.988,
+      "values": {}
+    },
+    {
+      "at_limit": "a hole 0.33 mm off the centreline, or the force at 78.3 degrees to the grain",
+      "confirmed_by": "step 3 check: every hole within 0.3 mm of the centreline on both faces",
+      "consequence": "the loaded edge is nearer the hole than the code allows, and splitting of the arm at its holes is not covered (PIVOT-WOOD 0.82, BAR-ROD 0.79)",
+      "depends_on": "the arms' M12 holes on the centreline, 47.5 mm from each edge; EN 1995-1-1 Table 8.4, (2 + 2 sin a) d = 47.17 mm with the force at 74.9 degrees to the grain",
+      "id": "SETOUT-ARM-EDGE",
+      "utilisation": 0.993,
+      "values": {}
+    },
+    {
+      "at_limit": "the hole 9.17 mm nearer the top",
+      "confirmed_by": "step 4 check",
+      "consequence": "the post's top can split above the pivot (PIVOT-WOOD 0.82)",
+      "depends_on": "the main post's pivot hole below its sloping top, 93.17 mm; EN 1995-1-1 Table 8.4, a3,t (7d) = 84 mm",
+      "id": "SETOUT-POST-TOP",
+      "utilisation": 0.902,
+      "values": {}
+    },
+    {
+      "at_limit": "the hole 2.50 mm nearer the end",
+      "confirmed_by": "step 4 check",
+      "consequence": "the post's lower end can split under the grip lifting the pivot (POST-JOINT 0.54)",
+      "depends_on": "the posts' M10 hole from the lower end, 82.5 mm; EN 1995-1-1 Table 8.4, a3,t = 80 mm",
+      "id": "SETOUT-POST-END",
+      "utilisation": 0.97,
+      "values": {}
+    },
+    {
+      "at_limit": "a screw 0.50 mm nearer the edge",
+      "confirmed_by": "steps 6 and 8: no split at a screw",
+      "consequence": "a split while the screw is driven, seen at once; no strength check counts these screws",
+      "depends_on": "the joint screws beside the bolt, from the edge, 18.5 mm; EN 1995-1-1 Table 8.2, a4 (3d) = 18 mm",
+      "id": "SETOUT-JOINT-EDGE",
+      "utilisation": 0.973,
+      "values": {}
+    },
+    {
+      "at_limit": "a screw 0.31 mm nearer the bolt",
+      "confirmed_by": "steps 6 and 8: no split at a screw",
+      "consequence": "a split while the screw is driven, seen at once; no strength check counts these screws",
+      "depends_on": "the joint screws from the bolt's centre, 40.31 mm; EN 1995-1-1 spacing from the bolt, 4d of M10, = 40 mm",
+      "id": "SETOUT-JOINT-BOLT",
+      "utilisation": 0.992,
+      "values": {}
+    }
+  ],
+  "mass_kg": 21.22,
+  "pack": "AC-BP-HS",
+  "parameters_sha256_12": "d35637d1f5b4",
+  "revision": "D",
+  "sensitivity": {
+    "all_pass": true,
+    "governing": "HOLD-UPPER",
+    "grade": "C24",
+    "max_util": 0.962
+  },
+  "states": [
+    {
+      "R": 235,
+      "beta": 46.252,
+      "foot_lever": 341.845,
+      "hold": 328.53,
+      "phi": 31.252,
+      "ratio": 1.564,
+      "t": 5
+    },
+    {
+      "R": 235,
+      "beta": 30.492,
+      "foot_lever": 377.556,
+      "hold": 440.501,
+      "phi": 15.492,
+      "ratio": 2.098,
+      "t": 45
+    },
+    {
+      "R": 295,
+      "beta": 46.651,
+      "foot_lever": 340.591,
+      "hold": 259.833,
+      "phi": 31.651,
+      "ratio": 1.237,
+      "t": 45
+    },
+    {
+      "R": 295,
+      "beta": 31.137,
+      "foot_lever": 376.64,
+      "hold": 346.463,
+      "phi": 16.137,
+      "ratio": 1.65,
+      "t": 95
+    }
+  ]
+}

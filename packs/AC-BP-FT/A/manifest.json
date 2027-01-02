@@ -1,0 +1,253 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
+  "id": "AC-BP-FT",
+  "revision": "A",
+  "title": "Fixture tables and work-holding (AC original)",
+  "parameters_sha256_12": "825012e36c30",
+  "graph": {
+    "design": "ac-bp-ft",
+    "capabilities": [
+      "ws-work-holding"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the economics stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3321): design/parameters.json: plate/frame grade S235JR and its 235 MPa minimum yield (t <= 16 mm) are cited from EN 10025-2:2019 per the house convention for standards (purchase required; value widely reproduced); no public online primary table was reachable this run (search backends down, mill pages failed), so the value must be confirmed from the mill certificate of the plate and section bought at the materials stage.",
+      "basis (job 3321): design-basis.md: the cost constraint is an anchor only: the $187 DIY figure is finding 3771, a single unverified practitioner field report in USD; euro retail prices belong to the costs stage, not to this basis.",
+      "basis (job 3321): design-basis.md: the duty envelope (200 kg distributed, 100 kg on a 200x200 mm patch, 300 N / 150 N horizontal) is stated as an assumption to check at the calculations stage; no strength, stiffness or stability check has been done yet, by design.",
+      "basis (job 3321): sources/sources.md: no public licence page exists for the Applied Commons internal technology record (S1); it is cited as internal Applied Commons material under the pack's own licences.",
+      "basis (job 3509): duty cases D1/D2/H: pack duty assumptions, not measured capacities; no source in this pack supports them as capacities (declared in design-basis.md Assumptions and sources.md notes).",
+      "basis (job 3509): materials.plate_grade / frame_grade: the 235 MPa minimum-yield values are widely reproduced figures; they must be confirmed from the mill certificates of the plate and tube actually bought (materials stage records the grade purchased).",
+      "basis (job 3509): EN 10219-1 (S5): the standard is purchase-required; the S235JRH / material no. 1.0039 designation was confirmed via public product-declaration references citing 'Grade S235JRH / 1.0039, EN 10219-1' (the Tata Steel UK DoP PDF itself was bot-blocked on download), not from the standard text.",
+      "basis (job 3509): levelling feet: the 50 mm foot-assembly height at mid-travel is a pack assumption for a bought foot; the materials stage records the foot actually bought and the leg length is re-derived if its height differs.",
+      "basis (job 3509): finding [3] mentions manifest.json, which is not among the files allowed for this stage; the duty-case alignment is delivered in design-basis.md and design/parameters.json.",
+      "basis (job 3509): welding-return electrical duty: the applicable national electrical-safety code and the welding equipment manufacturer's instructions were not available for reading in this workspace; the basis defers that duty explicitly rather than citing a clause that does not exist in 1910.252.",
+      "basis (job 3610): root cause of the second rejection (stated first, as the body requires): the earlier correction edited prose but not the governing parameter set, so design/parameters.json kept leg_length 788 mm (derived from a stack-up that ignored the 80 mm upper rail), flatness_limit kept the unusable unit mm/m2, the frame_inset/holes_usable sources kept the false universal clearance claim, and sources.md kept the unqualified 'bare grounded top' phrase and the vague OSHA mapping. This revision changed the parameters and the citation chain themselves, and propagated every change into design-basis.md (design-selected paragraph, capacity row, accuracy row, safety row, frame-inset and frame-layout bullets, flatness assumption, acceptance criterion 3) and ATTRIBUTION.md, so no file repeats a superseded value",
+      "basis (job 3610): F3 (OSHA clause mapping): the finding asked for a remap to (a)(1)(ii) for movable hazards and (b) for coating-specific duties. Verified against the current eCFR text (2027-01-01): (a)(1)(i) 'Fire hazards' IS the duty to take movable fire hazards to a safe place; (a)(1)(ii) 'Guards' covers immovable hazards; (a)(4) is 'Confined spaces'; (b) 'Protection of personnel' contains no coating duty. The requested remap is therefore not supported by the regulation and was not applied; instead the genuine defects in the draft were fixed: the 'taken to a safe place or guarded' conflation is removed ((a)(1)(i) safe-place duty, (a)(1)(ii) guarding, (a)(1)(iii) prohibition if neither can be done) and the coating duties are cited precisely as (c)(1)(iii) MAC plus (c)(6)-(c)(9).",
+      "basis (job 3610): F2 (flatness): the source figure (AC finding 3769, 'about 0.1 mm/m2') is an industry reference, not a measured or standardised tolerance for this design. The declared 0.1 mm local limit over the 300 x 300 mm reference area is an engineering translation of that reference (0.1 mm/m2 over the ~0.09 m2 reference area is about 0.009 mm); the basis declares it as such and the calculations stage must confirm it is achievable with the declared weld and levelling sequence. No standard flatness class is claimed.",
+      "basis (job 3610): Flatness verification method: the basis declares the local limit and the reference area but leaves the exact verification procedure (datum, instrument, number of reference areas) to the acceptance/commissioning stage; the design-selected paragraph names a competent fitter for the levelling check.",
+      "basis (job 3610): strength/stiffness/stability checks are out of scope for the basis stage by design (the calculations stage does them in code); the basis states the loads, limits and material values they will use, and the duty cases D1, D2, H are declared pack assumptions, not measured capacities.",
+      "basis (job 3610): S4/S5 material values (S235JR / S235JRH minimum yield by thickness band) must be confirmed from the mill certificate of the plate and section actually bought; the materials and costs stages record the grade purchased. The standards themselves were not reproduced (copyright); scope was confirmed via public descriptions.",
+      "basis (job 3771): design-basis.md duty cases: D1 (200 kg distributed), D2 (100 kg on a 200x200 mm patch) and H (300 N / 150 N horizontal) are duty-envelope assumptions, not measured capacities; no source in this pack supports them as capacities, so the calculations stage checks them as stated rather than against a sourced rating.",
+      "basis (job 3771): design/parameters.json tolerances: grid.pitch_tolerance and grid.hole_diameter_tolerance (both 0.5 mm) are pack assumptions for a drilled fixture grid, not published standard values; they must be confirmed against the D16/50 accessories actually bought at the materials/procurement stage.",
+      "basis (job 3771): design/parameters.json levelling feet: foot_assembly_height 50 mm at mid-travel and foot_travel 15 mm are pack assumptions for a bought foot; the materials stage records the foot actually bought and the leg length is re-derived if its height differs.",
+      "basis (job 3771): sources/sources.md standards: EN 10025-2 and EN 10219-1 are cited, not reproduced (copyright standards); the 235 MPa minimum yield at t <= 16 mm is a widely reproduced value to be confirmed from mill certificates."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "risk",
+      "materials",
+      "tools",
+      "costs",
+      "economics",
+      "build",
+      "tests",
+      "operation",
+      "readme"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3321,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T11:17:50.365879+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3509,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-31T02:24:58.692474+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3610,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-01T02:48:26.365798+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3771,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-01T22:47:42.371062+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the tests stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the economics stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the risk stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the tests stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "c28af4b67ca7c36ec2d9c0712fb3f634e23ffb3f064d1cf555b9971923e23cf7",
+      "bytes": 4541
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "ccb5aaf866c4337c8bec5bd12a786089247db66d3dc320ca6a9a1e84310fa52f",
+      "bytes": 298
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "e37844081c4e63e5b024439e812f8c7a4f13b6bb14fdaee1b92c3317de17c63c",
+      "bytes": 17694
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "825012e36c303bbeee43b7ea6c364fa7662d310485c47c53a3e7b69a85f7d8ab",
+      "bytes": 12928
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "97f55a11e9d6c86d06ff57ed9ebe13bf06b0334fb3bef71fb163bd32e734323b",
+      "bytes": 22140
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "124d20bc5fd02f33ec3740c7eff94668323f0d2ceae808c7ecf94c9ad081302f",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "c8b338ae41d34029084fb4b6f7c54d094ef91384a6f5233211def73a746f36af",
+      "bytes": 6832
+    }
+  ]
+}

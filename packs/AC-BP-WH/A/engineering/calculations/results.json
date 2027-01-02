@@ -1,0 +1,194 @@
+{
+ "pack": "AC-BP-WH",
+ "revision": "A",
+ "parameters_sha256_12": "fa8f4b889215",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "a person can push the hoe at 30 mm depth",
+   "action": 154.58685623749076,
+   "resistance": 245,
+   "unit": "N",
+   "utilisation": 0.6309667601530236,
+   "pass": true,
+   "notes": "139 N of soil on a blade 163 wide, 15 N to roll"
+  },
+  {
+   "id": "S2",
+   "title": "the pole does not break at the lock rod",
+   "action": 6.2619281082035005,
+   "resistance": 8.615384615384615,
+   "unit": "N/mm2",
+   "utilisation": 0.7268309411307635,
+   "pass": true,
+   "notes": "300 N square to the pole, 940 mm from the lock rod, hole taken off"
+  },
+  {
+   "id": "S3",
+   "title": "the rods do not crush the pole",
+   "action": 6.055555555555555,
+   "resistance": 7.8726596279537455,
+   "unit": "N/mm2",
+   "utilisation": 0.7691880306947183,
+   "pass": true,
+   "notes": "2180 N on the lock rod, 1880 N on the pivot, across the grain"
+  },
+  {
+   "id": "S4",
+   "title": "the rods do not split the pole",
+   "action": 2820.0,
+   "resistance": 3306.4125431236557,
+   "unit": "N",
+   "utilisation": 0.8528881266993595,
+   "pass": true,
+   "notes": "EN 1995-1-1 equation 8.4, rods in the middle of 95; the greater shear is 1880 N"
+  },
+  {
+   "id": "S5",
+   "title": "the lock rod does not bend",
+   "action": 33108.75,
+   "resistance": 60046.61912688439,
+   "unit": "Nmm",
+   "utilisation": 0.5513840825915272,
+   "pass": true,
+   "notes": "carried by both cheeks, lever from the middle of a cheek to the middle of half the pole"
+  },
+  {
+   "id": "S6",
+   "title": "the cheeks do not break at the stirrup's holes",
+   "action": 2.372004852591109,
+   "resistance": 17.5,
+   "unit": "N/mm2",
+   "utilisation": 0.13554313443377763,
+   "pass": true,
+   "notes": "300 N straight forward at the highest grip, blade caught: the wheel then carries 1088 N"
+  },
+  {
+   "id": "S7",
+   "title": "the axle does not bend",
+   "action": 20812.5,
+   "resistance": 60046.61912688439,
+   "unit": "Nmm",
+   "utilisation": 0.3466056924207697,
+   "pass": true,
+   "notes": "1500 N on the wheel, 18.5 mm from the middle of a bearing to the middle of a cheek"
+  },
+  {
+   "id": "S8",
+   "title": "the bearings carry the wheel",
+   "action": 1125.0,
+   "resistance": 3000,
+   "unit": "N",
+   "utilisation": 0.375,
+   "pass": true,
+   "notes": "half on each of two"
+  },
+  {
+   "id": "S9",
+   "title": "the bearings do not work loose in the wood",
+   "action": 3.515625,
+   "resistance": 10.5,
+   "unit": "N/mm2",
+   "utilisation": 0.33482142857142855,
+   "pass": true,
+   "notes": "seat 32 x 10; plywood on its edge taken at 60 % of its bending strength"
+  },
+  {
+   "id": "S10",
+   "title": "a leg of the stirrup does not bend",
+   "action": 169.71040040292118,
+   "resistance": 235,
+   "unit": "N/mm2",
+   "utilisation": 0.7221719166081753,
+   "pass": true,
+   "notes": "600 N on one corner, all of it on one leg; hole of 12.5 taken off"
+  },
+  {
+   "id": "S11",
+   "title": "the blade does not bend upwards",
+   "action": 163.4765625,
+   "resistance": 235,
+   "unit": "N/mm2",
+   "utilisation": 0.6956449468085106,
+   "pass": true,
+   "notes": "600 N under its middle, ends held by the bent corners, new blade"
+  },
+  {
+   "id": "S12",
+   "title": "the stirrup's pivot rod does not bend",
+   "action": 38250.0,
+   "resistance": 60046.61912688439,
+   "unit": "Nmm",
+   "utilisation": 0.6370050563408741,
+   "pass": true,
+   "notes": "2550 N from one leg, taken to act 10 mm outside its support in the packer; the stop rod gets 1950 N"
+  },
+  {
+   "id": "S13",
+   "title": "the rods do not crush the packers",
+   "action": 23.61111111111111,
+   "resistance": 31.79507692307692,
+   "unit": "N/mm2",
+   "utilisation": 0.7426027358963276,
+   "pass": true,
+   "notes": "2550 N at the end of a rod: the outermost wood taken to get four times the mean over 54 mm"
+  },
+  {
+   "id": "S14",
+   "title": "the grip does not break",
+   "action": 4.040404040404041,
+   "resistance": 8.615384615384615,
+   "unit": "N/mm2",
+   "utilisation": 0.46897546897546905,
+   "pass": true,
+   "notes": "150 N on each end, 200 mm from the middle; hole taken off"
+  },
+  {
+   "id": "S15",
+   "title": "the grip does not twist off the pole",
+   "action": 1.1870845204178537,
+   "resistance": 1.7230769230769232,
+   "unit": "N/mm2",
+   "utilisation": 0.6889329805996472,
+   "pass": true,
+   "notes": "one hand pushes 75 N more than the other; glue face 45 x 45 alone, without notch and rod"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.853,
+ "governing_check": "S4",
+ "notes": {
+  "mass": 10.5,
+  "flat": 695,
+  "rods": 903,
+  "push": {
+   "10": 62,
+   "15": 85,
+   "20": 108,
+   "30": 155,
+   "50": 247
+  },
+  "grip": [
+   865,
+   968,
+   1058
+  ],
+  "width": 163,
+  "length": 1540,
+  "height": 1083,
+  "across": 500,
+  "swing": 5.7,
+  "travel": 39,
+  "area": 196,
+  "soil": 28.4
+ },
+ "assumptions": [
+  "A1: the soil resists as in the field trial of source S1: 384 N for a cut 450 wide and 30 deep, 0.028 N/mm2, dry loam, weeds one month old. That draft was itself worked out from a soil resistance, not read from a scale. Wet clay and old turf resist several times more. Test T5 measures it.",
+  "A2: the wheel takes 15 % of the hoe's weight to roll on loose soil.",
+  "A3: the wood is taken as C16 whatever is bought; outdoor work, short loads.",
+  "A4: birch plywood bends at 30 N/mm2 or more in any direction and weighs 680 kg/m3.",
+  "A5: a 6201 bearing carries 3000 N standing still.",
+  "A6: the loads of 300, 600 and 1500 N are chosen, not measured: a person of 80 kg who runs into a stone, or lets the hoe drop off a kerb."
+ ]
+}

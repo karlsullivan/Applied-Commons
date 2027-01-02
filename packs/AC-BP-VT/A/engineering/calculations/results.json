@@ -1,0 +1,230 @@
+{
+ "pack": "AC-BP-VT",
+ "revision": "A",
+ "parameters_sha256_12": "306854a9c2b9",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the full mould is shaken hard enough",
+   "action": 3,
+   "resistance": 3.9051013780266,
+   "unit": "g",
+   "utilisation": 0.7682258946926538,
+   "pass": true,
+   "notes": "3335 N on 87 kg; with the first shovel of concrete in the mould it is 7.2 g, half full 5.1 g"
+  },
+  {
+   "id": "S2",
+   "title": "the ends are not shaken too hard",
+   "action": 6.108647744044185,
+   "resistance": 7,
+   "unit": "g",
+   "utilisation": 0.8726639634348835,
+   "pass": true,
+   "notes": "the motor hangs 207 mm below the common centre of gravity and rocks the table: 6.1 g at the ends of the mould, 3.9 g in the middle"
+  },
+  {
+   "id": "S3",
+   "title": "the table on its rubber swings far more slowly than the motor turns",
+   "action": 18.441721919188588,
+   "resistance": 20.0,
+   "unit": "Hz",
+   "utilisation": 0.9220860959594294,
+   "pass": true,
+   "notes": "a mount 121 N/mm at rest, taken a third stiffer; mould half full. Full it is 16 Hz"
+  },
+  {
+   "id": "S4",
+   "title": "the stand does not hop on the floor",
+   "action": 525.1272438457312,
+   "resistance": 622.827849294,
+   "unit": "N",
+   "utilisation": 0.8431338522209366,
+   "pass": true,
+   "notes": "mould half full, movement 0.58 mm to each side; the stand and what lies on it weigh 91 kg, seven tenths of it counted. With an empty mould it could hop: do not run it so"
+  },
+  {
+   "id": "S5",
+   "title": "a mount carries its share, with the load 100 mm off the middle",
+   "action": 424.62239712222225,
+   "resistance": 1408,
+   "unit": "N",
+   "utilisation": 0.30157840704703287,
+   "pass": true,
+   "notes": "107 kg on the table, 20 kg of spilt concrete with it"
+  },
+  {
+   "id": "S6",
+   "title": "the table does not tip when the full mould is set on its edge first",
+   "action": 31602.34602,
+   "resistance": 51719.89352400001,
+   "unit": "Nmm",
+   "utilisation": 0.6110288298512313,
+   "pass": true,
+   "notes": "half the mould's weight on the long edge; the mounts' bolts are left out"
+  },
+  {
+   "id": "S7",
+   "title": "the table is too stiff lengthways to swing along with the motor",
+   "action": 75.0,
+   "resistance": 95.76857242945555,
+   "unit": "Hz",
+   "utilisation": 0.7831379135910795,
+   "pass": true,
+   "notes": "a free bar with four rib lines and the mass spread evenly; the top is left out"
+  },
+  {
+   "id": "S8",
+   "title": "the sides of the table are too stiff to flap",
+   "action": 75.0,
+   "resistance": 149.60156138361876,
+   "unit": "Hz",
+   "utilisation": 0.5013316659689117,
+   "pass": true,
+   "notes": "four cross ribs, half their height left at the notches, sticking out 247 mm from the main ribs; without them the bare top would flap at about 48 Hz"
+  },
+  {
+   "id": "S9",
+   "title": "the mould's base does not drum between the stiffeners",
+   "action": 75.0,
+   "resistance": 222.50572078108596,
+   "unit": "Hz",
+   "utilisation": 0.33706998515237885,
+   "pass": true,
+   "notes": "stiffeners 190 mm apart. On its three bearers alone the base would drum at about 51 Hz between them, close to the motor's 50"
+  },
+  {
+   "id": "S10",
+   "title": "the ribs stand the shaking where they are notched",
+   "action": 3.9891826523210625,
+   "resistance": 5,
+   "unit": "N/mm2",
+   "utilisation": 0.7978365304642125,
+   "pass": true,
+   "notes": "bending 359 Nm to and fro; main ribs with half their height, edge ribs whole, top left out"
+  },
+  {
+   "id": "S11",
+   "title": "the motor's bolts stay tight",
+   "action": 1953.5387001861518,
+   "resistance": 4980.0,
+   "unit": "N",
+   "utilisation": 0.39227684742693814,
+   "pass": true,
+   "notes": "each gives and takes 1302 N; preload 8300 N, of which 60 % are counted"
+  },
+  {
+   "id": "S12",
+   "title": "the motor's foot does not slide",
+   "action": 4002.0,
+   "resistance": 5976.0,
+   "unit": "N",
+   "utilisation": 0.6696787148594378,
+   "pass": true,
+   "notes": "friction only; the bolts would not touch their holes"
+  },
+  {
+   "id": "S13",
+   "title": "the washers do not sink into the ribs",
+   "action": 9.60717111027441,
+   "resistance": 12,
+   "unit": "N/mm2",
+   "utilisation": 0.8005975925228674,
+   "pass": true,
+   "notes": "washer 37 mm on a rib of 36 mm, hole 14"
+  },
+  {
+   "id": "S14",
+   "title": "the clamps hold the mould down",
+   "action": 807.2262685078838,
+   "resistance": 900.0,
+   "unit": "N",
+   "utilisation": 0.8969180761198708,
+   "pass": true,
+   "notes": "a rod; the full mould wants to jump with 6.1 g, the empty one with 11.3 g"
+  },
+  {
+   "id": "S15",
+   "title": "a clamp beam bears a nut turned too far",
+   "action": 14.73015873015873,
+   "resistance": 16.44150914912445,
+   "unit": "N/mm2",
+   "utilisation": 0.8959128141192043,
+   "pass": true,
+   "notes": "2000 N on each rod, the walls 87 mm inside the rods"
+  },
+  {
+   "id": "S16",
+   "title": "the wet concrete presses on the walls less than they were reckoned for",
+   "action": 4.952276067006388,
+   "resistance": 6.2,
+   "unit": "kPa",
+   "utilisation": 0.7987542043558691,
+   "pass": true,
+   "notes": "mean over the height: 0.6 at rest, 3.5 from moving up and down, 2.6 from moving lengthways, the last two a quarter turn apart"
+  },
+  {
+   "id": "S17",
+   "title": "the wedges hold the long wall",
+   "action": 291.9098441792934,
+   "resistance": 540.0,
+   "unit": "N",
+   "utilisation": 0.5405737855172099,
+   "pass": true,
+   "notes": "the table does not shake across the mould; three pairs of wedges, 60 % of their push counted"
+  },
+  {
+   "id": "S18",
+   "title": "the empty table does not tip when somebody leans on it",
+   "action": 150000,
+   "resistance": 176408.07406020002,
+   "unit": "Nmm",
+   "utilisation": 0.8503012166484617,
+   "pass": true,
+   "notes": "200 N sideways at the height of the top; 58 kg"
+  },
+  {
+   "id": "S19",
+   "title": "two people lift the full mould off",
+   "action": 26.84535,
+   "resistance": 30,
+   "unit": "kg",
+   "utilisation": 0.894845,
+   "pass": true,
+   "notes": "mould with its stiffeners 13.7 kg, concrete 40 kg"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.922,
+ "governing_check": "S3",
+ "notes": {
+  "full": 87.1,
+  "empty": 47.1,
+  "table_kg": 32.5,
+  "total_kg": 58.0,
+  "g_full": 3.9,
+  "g_end": 6.1,
+  "g_empty": 7.2,
+  "g_half": 5.1,
+  "amp": 0.39,
+  "amp_half": 0.58,
+  "mould_kg": 13.7,
+  "mould_full": 53.7,
+  "mount_k": 121,
+  "swing": 18.4,
+  "length": 1036,
+  "width": 638,
+  "height": 750,
+  "turn_kg": 33.0
+ },
+ "assumptions": [
+  "A1: the table moves as one stiff body, with all of the concrete moving along. The motor runs at 50 turns a second. Its force turns in the plane across its shaft, so the table moves up and down and lengthways, not sideways.",
+  "A2: a mount of 55 Shore A has a shear modulus of 0.8 N/mm2 and is 1.4 times as stiff at 10 to 50 Hz. The maker gives only the highest load. Rubber differs by a third either way.",
+  "A3: the plywood bends with 7000 N/mm2, flat or on edge, in either direction. For the main ribs the top is left out.",
+  "A4: glued birch plywood stands 5 N/mm2 of bending to and fro without end. About an eighth of its short-time strength; not tested.",
+  "A5: a bolt keeps 60 % of its preload between two checks; plywood pressed on its edge carries 12 N/mm2; friction between motor foot and plywood is 0.3.",
+  "A6: concrete that vibrates presses like a liquid. Its pressure grows with the acceleration upwards; the push of an end wall sets only a shallow layer in motion (Housner's formula for a tank).",
+  "A7: the pull on the clamps is reckoned as if mould and concrete were one stiff block held by the clamps alone."
+ ]
+}

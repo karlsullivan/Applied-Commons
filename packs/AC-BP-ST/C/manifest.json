@@ -1,0 +1,739 @@
+{
+  "assembly_format": "ac-assembly/2",
+  "calculations": {
+    "stability_basis": "empty, unanchored rack, horizontal force at the top shelf, factor 1.5; frames braced across the depth (RACK checks); anchors stop tipping",
+    "stability_pass": true,
+    "strength_and_stiffness_pass": true
+  },
+  "cost": {
+    "complete": true,
+    "currency": "EUR",
+    "estimated_items": [
+      "S5x45"
+    ],
+    "known_total_eur": 638.94,
+    "price_date": "2027-01-02",
+    "region": "Estonia, Finland, retail",
+    "unknown_items": []
+  },
+  "deliverables": {
+    "bom": "materials/bom.csv",
+    "cad": [
+      "design/cad/storage-rack.scad",
+      "design/cad/storage-rack.stl",
+      "design/cad/plywood-parts.dxf",
+      "design/cad/cleat-wall.scad",
+      "design/cad/cleat-wall.stl",
+      "design/cad/gridfinity/gridfinity-rebuilt-baseplate.scad",
+      "design/cad/gridfinity/gridfinity-rebuilt-bins.scad"
+    ],
+    "calculations": [
+      "engineering/calculations/calc.py",
+      "engineering/calculations/results.md"
+    ],
+    "commissioning": [
+      "commissioning/acceptance-tests.md",
+      "commissioning/test-record.csv"
+    ],
+    "cut_list": "materials/cut-list.csv",
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/ST-001-general-arrangement.svg",
+      "design/drawings/ST-002-parts.svg",
+      "design/drawings/ST-003-joints.svg",
+      "design/drawings/ST-004-cutting-plans.svg",
+      "design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg",
+      "design/drawings/nameplate.svg"
+    ],
+    "economics": "economics/productive-economics.md",
+    "instructions": "construction/instructions.md",
+    "nameplate": "design/drawings/nameplate.svg",
+    "offline": "pack.html",
+    "okh": "okh.yml",
+    "operation": [
+      "operation/operating-guide.md",
+      "operation/maintenance.md"
+    ],
+    "printable_pdf": {
+      "missing": "no printable PDF yet: it is printed from pack.html at release"
+    },
+    "procurement": "materials/procurement.md",
+    "review": "engineering/review.md",
+    "risk_assessment": "engineering/risk-assessment.md",
+    "schematics": {
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
+    },
+    "stock_plan": "materials/stock-plan.csv",
+    "tooling": "materials/tools.csv"
+  },
+  "dependencies": [
+    "a timber-frame wall with studs at 600 mm centres (or set stud_spacing and rebuild) for the anchors and the cleat wall",
+    "a 3D printer for the Gridfinity baseplates and bins (OpenSCAD files in design/cad/gridfinity/, MIT)"
+  ],
+  "engineering_data": "ac-engineering-data/1",
+  "files": [
+    {
+      "bytes": 1556,
+      "licence": "CC-BY-SA-4.0",
+      "path": "ATTRIBUTION.md",
+      "role": "source",
+      "sha256": "b8f6e7944e82c3e03468155e9b7857e63e67f0ec498039a0ba5c5390d87079be"
+    },
+    {
+      "bytes": 6716,
+      "licence": "CC-BY-SA-4.0",
+      "path": "CHANGELOG.md",
+      "role": "source",
+      "sha256": "1f07e3b0474b9fb84754de789261e0c65f0714aa742060c4b01dafe73eab852e"
+    },
+    {
+      "bytes": 1152,
+      "licence": "CC-BY-SA-4.0",
+      "path": "LICENSE.md",
+      "role": "source",
+      "sha256": "26f67334c6c61f158c2d67f38bc971ab6bd321157366be4d81ce22eda34137f7"
+    },
+    {
+      "bytes": 3984,
+      "licence": "CC-BY-SA-4.0",
+      "path": "README.md",
+      "role": "derived",
+      "sha256": "b275af12b0f2d4fe26a0893ee2edc1bff5a9f12842361d850c9904474146a536"
+    },
+    {
+      "bytes": 3103,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/acceptance-tests.md",
+      "role": "derived",
+      "sha256": "87ecfddba073ed1afd3655c81f011b34216271a9c0f28e0cdf0f6a2c3ef4eef9"
+    },
+    {
+      "bytes": 454,
+      "licence": "CC-BY-SA-4.0",
+      "path": "commissioning/test-record.csv",
+      "role": "derived",
+      "sha256": "3eaf9a79c1f6e3cd7e194d0e6becdd732138022220402f27febab18a9f5de94e"
+    },
+    {
+      "bytes": 5538,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-1.svg",
+      "role": "derived",
+      "sha256": "fd4e194030d67dd5ecf977358e31fcdb22abbd52aa64a0f0a2984e2c447215a7"
+    },
+    {
+      "bytes": 3432,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-10.svg",
+      "role": "derived",
+      "sha256": "4291fd874fef0f49e47b47d5528c4988a07b69b4661a30735e0aadf0cde7e916"
+    },
+    {
+      "bytes": 2299,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-11.svg",
+      "role": "derived",
+      "sha256": "c7744ef87545f9c442f49cce0c62418ae35bae9634b9b6fc973c5eca82a434d0"
+    },
+    {
+      "bytes": 9727,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-12.svg",
+      "role": "derived",
+      "sha256": "92c49742c368e1d0eb1f911566bf00c50a7665f2562517855f74cbd2c3deae06"
+    },
+    {
+      "bytes": 3069,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-2.svg",
+      "role": "derived",
+      "sha256": "95e60fda348aa9655fa5f6406b31392f1b34996e087fac5edc1033e4a8ff20e0"
+    },
+    {
+      "bytes": 2535,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-3.svg",
+      "role": "derived",
+      "sha256": "767062cdb8dcf3aeebeb19dffd473dc7eaff8e4844c8a351ca6811921a27dcde"
+    },
+    {
+      "bytes": 2666,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-4.svg",
+      "role": "derived",
+      "sha256": "57284a3c08c39e0c37ef90169e75e06c331fcace70d06780b59b2a136e5c50d2"
+    },
+    {
+      "bytes": 4368,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-5.svg",
+      "role": "derived",
+      "sha256": "79a49c585ea6bb81f4ff3acb72b4c8d2b295cd71b41aa72f8eebcc9f2da24c1c"
+    },
+    {
+      "bytes": 13682,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-6.svg",
+      "role": "derived",
+      "sha256": "262272e97c40225412ca51135344063e02c1cd2e5da217a17bbf6b626ca30829"
+    },
+    {
+      "bytes": 15596,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-7.svg",
+      "role": "derived",
+      "sha256": "54560e6b771f698c9ac262d6076f3a7064d423184fc7ce82e2bce27f8272eac4"
+    },
+    {
+      "bytes": 16188,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-8.svg",
+      "role": "derived",
+      "sha256": "2aba1c62be69ce1368721d83fab5da617868267a4e0ed4ab7edd0f1efd599b0b"
+    },
+    {
+      "bytes": 19896,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/figures/step-9.svg",
+      "role": "derived",
+      "sha256": "94203e42b53148b5671cd748fd38fcbef06f0cd05a75c53e67a76ff7d02d0c6f"
+    },
+    {
+      "bytes": 18815,
+      "licence": "CC-BY-SA-4.0",
+      "path": "construction/instructions.md",
+      "role": "derived",
+      "sha256": "8149e0d81f602c2c76e394371f1a270599f73d2191d0bf665ec5db16c4c4abb1"
+    },
+    {
+      "bytes": 11015,
+      "licence": "CC-BY-SA-4.0",
+      "path": "design-basis.md",
+      "role": "derived",
+      "sha256": "637e748785f5232b9d1a6210dc72b2cf3f41c439773d579409c1caf767bce5cb"
+    },
+    {
+      "bytes": 3643,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/cleat-wall.scad",
+      "role": "derived",
+      "sha256": "baf6e39b3bb3d3bffc1b29e87134ae4502a3a9e7fb6f2a526b5d840a95321d9f"
+    },
+    {
+      "bytes": 48569,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/cleat-wall.stl",
+      "role": "derived",
+      "sha256": "6eeb64dbe24fae0428dfa79473900ecfe305c678246f425f4a8c2c4fd8827c27"
+    },
+    {
+      "bytes": 2208,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/LICENSE",
+      "role": "vendored",
+      "sha256": "799eab97e99096cf4b731f3f7679c5f95e2fc085bd95d7b8b8949c2d40da5080",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 11420,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/gridfinity-rebuilt-baseplate.scad",
+      "role": "vendored",
+      "sha256": "1733cf3d125b9c0a9ed3ed38afd294f9e0845ccd7938aafb97b2777231e99342",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 9620,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/gridfinity-rebuilt-bins.scad",
+      "role": "vendored",
+      "sha256": "582c381faec8ba2ecc1bd58c036ad2e214810f15e8a337099d761108df415590",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 14809,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/base.scad",
+      "role": "vendored",
+      "sha256": "cd5a795ed4ca94c36889f8c246f7d86008027ee4d3206672a2e2deec6764839c",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 15089,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/bin.scad",
+      "role": "vendored",
+      "sha256": "f2308ba230d0e653800878fef21db51098adbb87c4dfaa8c13282d598f332a8e",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 10796,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/cutouts.scad",
+      "role": "vendored",
+      "sha256": "cb4d1e1f6419e20e8350bdae2a3a8e5eb4773d96b3cd42ee4b2841b94c0c449a",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 5643,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/gridfinity-baseplate.scad",
+      "role": "vendored",
+      "sha256": "88c6c00d9ce11c2035b614000877ff826940b65323a4cf46abdeba2eb831d9b4",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 11399,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/gridfinity-rebuilt-holes.scad",
+      "role": "vendored",
+      "sha256": "e944025251a0c88f15bec7e2d37d5ad5ce6d039f184fa6d3b03db20b51d76baf",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 2714,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/gridfinity-rebuilt-utility.scad",
+      "role": "vendored",
+      "sha256": "dee582646daedebf49722545f829b6deb7b8344956c1efc1135014c0c21f2a4a",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 8328,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/standard.scad",
+      "role": "vendored",
+      "sha256": "6beb251db2a0f88be0c38e2fc48cb135cb45a3dbbb4ad4283ac758367954c786",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 5230,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/tab.scad",
+      "role": "vendored",
+      "sha256": "fa61a3a660f6ffc66a85828781367324e9a2b1aa7b247018dd6004c4e47615dc",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 12483,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/core/wall.scad",
+      "role": "vendored",
+      "sha256": "80d3134b36e8f3f3bc97fd04c7314520011bdbecd1fb920dad8cc64a0b7fa5b0",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 19630,
+      "licence": "CC0-1.0",
+      "path": "design/cad/gridfinity/src/external/threads-scad/threads.scad",
+      "role": "vendored",
+      "sha256": "43ad776c3a2775ef4594812fe40f724af58be5b76c2331191dfa0d139dbe5ba4",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 1307,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/helpers/angles.scad",
+      "role": "vendored",
+      "sha256": "aa8326cdacb8207f7312883cad465bd9a2f0b2e79255644c9ab0d07cf4b00fdd",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 6415,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/helpers/generic-helpers.scad",
+      "role": "vendored",
+      "sha256": "d99ac4941c13164998eee92fd19e4391e5811d4a0096b9b033cd7e5218426ba5",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 22421,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/helpers/grid.scad",
+      "role": "vendored",
+      "sha256": "e43d0fa6a966093b3cc30ff23f0a3c2aa69d43ce82068197ee770e4a8e7169af",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 12642,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/helpers/grid_element.scad",
+      "role": "vendored",
+      "sha256": "bc7cf3d075ce889242702d106523d45e5b1e8e00ff92165e0587f584d91f51e1",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 3112,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/helpers/list.scad",
+      "role": "vendored",
+      "sha256": "71c22426338238f1d4ceb62959f5dfb851099a858642c89feb25b5a6ad36e8c3",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 6070,
+      "licence": "MIT",
+      "path": "design/cad/gridfinity/src/helpers/shapes.scad",
+      "role": "vendored",
+      "sha256": "d4eb0898925c624d8bbe8b60a7bbfb4e58f90de50bc928ecdab5c76e3c679a10",
+      "upstream": "https://github.com/kennetek/gridfinity-rebuilt-openscad@910e22d8607fd7f5f51ad5e5cbc5287a76810bfd"
+    },
+    {
+      "bytes": 1570,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/plywood-parts.dxf",
+      "role": "derived",
+      "sha256": "326e124e18d7fb911f5285b58d949a43feb7f890958498e753ca3cc5dc429f7c"
+    },
+    {
+      "bytes": 6587,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/storage-rack.scad",
+      "role": "derived",
+      "sha256": "b47d4983d7f06d568b1988da1187cb5ae27bffe15c9bd2919e139acdf9f39134"
+    },
+    {
+      "bytes": 100157,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/cad/storage-rack.stl",
+      "role": "derived",
+      "sha256": "dfe99dd03a65743216d8a9fd5251a3651a63a2056d1ba090515cd36387aedefc"
+    },
+    {
+      "bytes": 43578,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-001-general-arrangement.svg",
+      "role": "derived",
+      "sha256": "0d73bb9b920f833ecbb9885d22433cb6b404df8113f6b83b21a23bfac9e9be6c"
+    },
+    {
+      "bytes": 16833,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-002-parts.svg",
+      "role": "derived",
+      "sha256": "848b623fbaec152bdb67a3e824e57b0d68f653573a29ead4c3eaa8c51759037a"
+    },
+    {
+      "bytes": 14572,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-003-joints.svg",
+      "role": "derived",
+      "sha256": "90869c4845a772d18b8c16e26521a12b77a3bb4f646adf66cc648104c76c5756"
+    },
+    {
+      "bytes": 10959,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-004-cutting-plans.svg",
+      "role": "derived",
+      "sha256": "4dedf4178608cf18b6304f3b2bdd233e9cfd47f4e1892a70695d53f7a83cd59e"
+    },
+    {
+      "bytes": 28982,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/ST-005-cleat-wall-and-gridfinity-shelf.svg",
+      "role": "derived",
+      "sha256": "6e9ca2b2e3f69262e67b9a818ef9608e1774fc1a1ef80109a0f49d317aa7bc5f"
+    },
+    {
+      "bytes": 2368,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/drawings/nameplate.svg",
+      "role": "derived",
+      "sha256": "9c4d5eb2501411cce622bceb56746a139732484084b494437e6fe80a041bd5e8"
+    },
+    {
+      "bytes": 14980,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "design/parameters.json",
+      "role": "source",
+      "sha256": "694b9bc79d8632e463aff6cc7928b6ba11b616978931f8c7b0e41d45d3cecbe5"
+    },
+    {
+      "bytes": 752,
+      "licence": "CC-BY-SA-4.0",
+      "path": "economics/productive-economics.md",
+      "role": "source",
+      "sha256": "3fe63663fb4bb81c5e028bf803bb78cb62bb552a0495db68230cfeb30784c14d"
+    },
+    {
+      "bytes": 30959,
+      "licence": "GPL-3.0-or-later",
+      "path": "engineering/calculations/calc.py",
+      "role": "source",
+      "sha256": "979256c3abaa6cde0fe5b5f2fff510552d3a0fd6eafaf0d59ac4d52505876ade"
+    },
+    {
+      "bytes": 18724,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.json",
+      "role": "derived",
+      "sha256": "7f6ce392e646baba4645eb78cd39c260a02e034611fdcb73590f1f8521a4a429"
+    },
+    {
+      "bytes": 18689,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/calculations/results.md",
+      "role": "derived",
+      "sha256": "6b0c786697ac8e59311892a41076abac635d95223c4442611f8fb696a2b15ca0"
+    },
+    {
+      "bytes": 1579,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/review.md",
+      "role": "source",
+      "sha256": "192f30fbd37e175270ae6e2e5739718ca004141abd392d2f8b8d88f1d155cb4f"
+    },
+    {
+      "bytes": 3583,
+      "licence": "CC-BY-SA-4.0",
+      "path": "engineering/risk-assessment.md",
+      "role": "source",
+      "sha256": "b8063f7c2707d83ffef4a671b3ceb6a05f98fd9b51800ef14082f70c0084cbf5"
+    },
+    {
+      "bytes": 420,
+      "licence": "CC-BY-SA-4.0",
+      "path": "evidence/README.md",
+      "role": "source",
+      "sha256": "286b4186ca8c181fd3a75469d9b7a0e2dbd7818406319088d331f0bc20abe7c3"
+    },
+    {
+      "bytes": 2786,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/bom.csv",
+      "role": "derived",
+      "sha256": "5779dc6d0b17fd48b212f683c97698c35b5abc54417915ca8632d69cd87af1e3"
+    },
+    {
+      "bytes": 1494,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/cut-list.csv",
+      "role": "derived",
+      "sha256": "d14fb95e63f720a13fac516fdea72ed9e5a8f7cff0a0df66e0660e43b5c9edf5"
+    },
+    {
+      "bytes": 3165,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/prices.csv",
+      "role": "source",
+      "sha256": "ce0cec76df8018f11f1364ab3dbfc719f33612009d9d2e410546b4d56b8eb6cb"
+    },
+    {
+      "bytes": 3733,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/procurement.md",
+      "role": "source",
+      "sha256": "4ae761060af9e8b2668f3bed90e9a1c60a36193ad1f3fa2e1a393d2b73c1cb09"
+    },
+    {
+      "bytes": 1981,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/stock-plan.csv",
+      "role": "derived",
+      "sha256": "7f1379a00035b64c6008a09c949974acf5dcd31219e314e1be58cc1dfee34af5"
+    },
+    {
+      "bytes": 1648,
+      "licence": "CERN-OHL-S-2.0",
+      "path": "materials/tools.csv",
+      "role": "source",
+      "sha256": "36ed89a909dfe52b45b5e0c1503b827ade5961089da643370886f97cbd48f8f9"
+    },
+    {
+      "bytes": 937,
+      "licence": "CC-BY-SA-4.0",
+      "path": "okh.yml",
+      "role": "derived",
+      "sha256": "d4e6298aedcee167aa0bed4a85deb18ac220e24da8a95fef3a881ee31e0d65f4"
+    },
+    {
+      "bytes": 1270,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/maintenance.md",
+      "role": "source",
+      "sha256": "70ee4bf24142a8f60e2607c030f67df6b04291bbadc17f1ff826ef7460c7c162"
+    },
+    {
+      "bytes": 2677,
+      "licence": "CC-BY-SA-4.0",
+      "path": "operation/operating-guide.md",
+      "role": "derived",
+      "sha256": "08caf0c48dc73b97c8eeb51c52c7e32f4014ff44a4e7d832e9490d18d8e59e16"
+    },
+    {
+      "bytes": 325827,
+      "licence": "CC-BY-SA-4.0",
+      "path": "pack.html",
+      "role": "derived",
+      "sha256": "0ebad069b2a92e6743f403a7043501d463ccc8e40ffa2a7f2f9bb400ad4e36c8"
+    },
+    {
+      "bytes": 1275,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/selection.md",
+      "role": "source",
+      "sha256": "58fd9409e8257e45ca8f39f697e504c8474167062b0268a4076da144d57be687"
+    },
+    {
+      "bytes": 3995,
+      "licence": "CC-BY-SA-4.0",
+      "path": "sources/sources.md",
+      "role": "source",
+      "sha256": "e3263f63feec50baa004e593ea1ae866c439d316c039f59d3d8888414f668753"
+    },
+    {
+      "bytes": 130905,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/build.py",
+      "role": "source",
+      "sha256": "f5a61d224083d6a709bcbc5cbe25c306f000ec4c6b20b4d3678bf1073d959177"
+    },
+    {
+      "bytes": 22059,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/check.py",
+      "role": "source",
+      "sha256": "c1e0f635f92a79076232723ed6e983fd267142290677b32512e87944c0d24f48"
+    },
+    {
+      "bytes": 4777,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/review_request.py",
+      "role": "source",
+      "sha256": "103ff271a5638a7b4d5a013098be7a664cd871b6ea8bee79b7062fa69f2b0a79"
+    },
+    {
+      "bytes": 4125,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/README.md.in",
+      "role": "source",
+      "sha256": "dae56149c39797ea1e14f33d8a6a68cf997ef2a3849bfc59546a9b310279b453"
+    },
+    {
+      "bytes": 3213,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/acceptance-tests.md.in",
+      "role": "source",
+      "sha256": "6483fce356abac8c5ed29c2b7c78a3df2dd30275df35bdf362cd78db21fa4073"
+    },
+    {
+      "bytes": 11639,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/design-basis.md.in",
+      "role": "source",
+      "sha256": "6fd0e6a3f9525eee291b6cb13a59fb0000eb085a7ed476c1745d8466ecc13a48"
+    },
+    {
+      "bytes": 18152,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/instructions.md.in",
+      "role": "source",
+      "sha256": "3b1f2c967acdda0cfc290c08b41a410ae9c671511a3b2f6ff35287302d2dd56a"
+    },
+    {
+      "bytes": 2794,
+      "licence": "CC-BY-SA-4.0",
+      "path": "tools/templates/operating-guide.md.in",
+      "role": "source",
+      "sha256": "d0435dd71afb96fb60e41275e23f30ce35724611ce7fc3d00fff686a911fe811"
+    },
+    {
+      "bytes": 13380,
+      "licence": "GPL-3.0-or-later",
+      "path": "tools/test_pack.py",
+      "role": "source",
+      "sha256": "ca3dcebb34e2a5a276ecdffadbc262a950a56ed582a232134cc98be70f9145a3"
+    }
+  ],
+  "graph": {
+    "capabilities": [
+      "ws-woodworking",
+      "ws-hand-tools-fastening"
+    ],
+    "design": "ac-bp-st",
+    "implementation": "proposed: storage for timber, sheets and parts in the proving ground's workshop (stage: Workshop, roadmap item 3)",
+    "library_capability": "CAP32",
+    "library_items": [
+      "X142"
+    ],
+    "need": "local-make-and-repair",
+    "note": "AC library finding 299 proposes a capability 'Workshop handling and storage'; undecided, so the workshop capabilities of AC-BP-WB are used"
+  },
+  "id": "AC-BP-ST",
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later",
+    "vendored": "design/cad/gridfinity/: MIT (upstream LICENSE kept unchanged); threads.scad in it CC0-1.0"
+  },
+  "parameters_sha256_12": "694b9bc79d86",
+  "revision": "C",
+  "safety_constraints": [
+    "anchor the top rail to the wall studs before loading (2 screws 5 x 90 through the rail at every stud clear of the frames; studs at no more than 600 mm centres, at least 3 clear of the frames): the anchors stop the rack tipping",
+    "hang Gridfinity shelves on any cleat row but the lowest; rated load per shelf on ST-005 and in operating-guide.md",
+    "rated loads on the nameplate and in operating-guide.md; heavy stock on the low levels",
+    "not a ladder: do not climb",
+    "AI-generated calculations; no AI certification of safety"
+  ],
+  "schema": "ac-pack-manifest/0.1",
+  "selected_source": {
+    "basis": "open-design screen G-01 (research/G-01-adopt-screen.md)",
+    "route": "invent",
+    "see": "sources/selection.md",
+    "upstream_revision": null
+  },
+  "standards": [
+    "ac-build-pack-docs"
+  ],
+  "status": {
+    "blockers": [
+      "no physical test evidence (evidence/README.md)"
+    ],
+    "build_ready": false,
+    "package_maturity": {
+      "claimed_by_author": 3,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    },
+    "release": "draft"
+  },
+  "title": "Workshop storage rack for timber, sheets and parts",
+  "upstream_references": [
+    {
+      "files": "design/cad/gridfinity/",
+      "licence": "MIT",
+      "name": "Gridfinity (Zack Freedman), via gridfinity-rebuilt-openscad",
+      "revision": "910e22d8607fd7f5f51ad5e5cbc5287a76810bfd",
+      "url": "https://github.com/kennetek/gridfinity-rebuilt-openscad",
+      "use": "baseplate and bin OpenSCAD files copied unchanged into design/cad/gridfinity/ with the upstream LICENSE; the shelf is sized to the 42 mm grid"
+    }
+  ],
+  "variant": {
+    "bays": 3,
+    "cleat_length": 1300,
+    "cleat_lowest": 900,
+    "cleat_pitch": 200,
+    "cleat_rows": 5,
+    "end_overhang": 70,
+    "gf_shelves": 4,
+    "gf_units_x": 6,
+    "gf_units_y": 3,
+    "height": 1945,
+    "height_to_top_rungs": 1900,
+    "length": 3575,
+    "ply_thickness": 18,
+    "quantity": 1,
+    "shelf_level_1": 950,
+    "shelf_level_2": 1400,
+    "slat_gap": 10,
+    "slats_per_shelf": 5,
+    "slot_width": 200,
+    "stud_spacing": 600,
+    "timber_depth": 95,
+    "timber_level_1": 95,
+    "timber_level_2": 500,
+    "timber_thickness": 45,
+    "width": 1063
+  }
+}

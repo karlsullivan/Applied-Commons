@@ -1,0 +1,416 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-VT",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "B",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Vibrating table for concrete moulds, 1000 x 620 mm",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "controlled": {
+  "length": {
+   "value": 1000,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "width": {
+   "value": 620,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "ply": {
+   "value": 18,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rib": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): height of all ribs"
+  },
+  "twin": {
+   "value": 36,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): main rib, two layers"
+  },
+  "rib_off": {
+   "value": 45,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1): half the distance of the foot holes along the shaft"
+  },
+  "edge_off": {
+   "value": 262,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): inner face of the edge ribs from the centreline"
+  },
+  "cross_x": {
+   "value": 380,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): near face of the first inner cross rib"
+  },
+  "pad_x": {
+   "value": 150,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "mount_x": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "mount_off": {
+   "value": 162,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): mounts from the centreline"
+  },
+  "mount_d": {
+   "value": 50,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "mount_h": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "seat": {
+   "value": 150,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "leg_w": {
+   "value": 95,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "leg_t": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "leg_h": {
+   "value": 551,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): top at 750"
+  },
+  "panel": {
+   "value": 360,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "rail_low": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "clamp_x": {
+   "value": 37.5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "clamp_w": {
+   "value": 35,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "clamp_h": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rod_off": {
+   "value": 296,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "rod": {
+   "value": 10,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rod_l": {
+   "value": 205,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bolt_l": {
+   "value": 155,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  }
+ },
+ "motor": {
+  "force": {
+   "value": 3335,
+   "unit": "N",
+   "source": "motor maker's table (sources/sources.md S1)"
+  },
+  "moment": {
+   "value": 34,
+   "unit": "kgmm",
+   "source": "motor maker's table (sources/sources.md S1)"
+  },
+  "rpm": {
+   "value": 3000,
+   "unit": "1/min",
+   "source": "motor maker's table (sources/sources.md S1): no-load; about 2900 under load"
+  },
+  "mass": {
+   "value": 10.2,
+   "unit": "kg",
+   "source": "motor maker's table (sources/sources.md S1)"
+  },
+  "length": {
+   "value": 285,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), A"
+  },
+  "height": {
+   "value": 175,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), B"
+  },
+  "body": {
+   "value": 152,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), M"
+  },
+  "foot_l": {
+   "value": 130,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), L"
+  },
+  "hole_axial": {
+   "value": 90,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), D"
+  },
+  "hole_across": {
+   "value": 125,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), E"
+  },
+  "shaft_h": {
+   "value": 75,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), H"
+  },
+  "hole": {
+   "value": 13,
+   "unit": "mm",
+   "source": "motor maker's table (sources/sources.md S1), G"
+  },
+  "amps": {
+   "value": 1.5,
+   "unit": "A",
+   "source": "motor maker's table (sources/sources.md S1)"
+  }
+ },
+ "mould": {
+  "length": {
+   "value": 960,
+   "unit": "mm",
+   "source": "AC-BP-PM revision A, design/parameters.json"
+  },
+  "width": {
+   "value": 564,
+   "unit": "mm",
+   "source": "AC-BP-PM revision A, design/parameters.json"
+  },
+  "empty": {
+   "value": 12.5,
+   "unit": "kg",
+   "source": "AC-BP-PM revision A, results.json"
+  },
+  "concrete": {
+   "value": 40,
+   "unit": "kg",
+   "source": "AC-BP-PM revision A, results.json"
+  },
+  "height": {
+   "value": 50,
+   "unit": "mm",
+   "source": "AC-BP-PM revision A, design/parameters.json"
+  },
+  "bay": {
+   "value": 400,
+   "unit": "mm",
+   "source": "AC-BP-PM revision A, design/parameters.json"
+  },
+  "wall_p": {
+   "value": 6.2,
+   "unit": "kPa",
+   "source": "AC-BP-PM revision A, S4"
+  },
+  "wedges": {
+   "value": 900,
+   "unit": "N",
+   "source": "AC-BP-PM revision A, S6: three pairs"
+  },
+  "wall_l": {
+   "value": 950,
+   "unit": "mm",
+   "source": "AC-BP-PM revision A, design/parameters.json"
+  },
+  "stiff_l": {
+   "value": 350,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "stiff_off": {
+   "value": 95,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "batten": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "wall_off": {
+   "value": 209,
+   "unit": "mm",
+   "source": "AC-BP-PM revision A, design/parameters.json: middle of a long wall from the mould's centreline"
+  },
+  "rho": {
+   "value": 2350,
+   "unit": "kg/m3",
+   "source": "AC-BP-PM revision A, design/parameters.json"
+  }
+ },
+ "material": {
+  "E_ply": {
+   "value": 7000,
+   "unit": "N/mm2",
+   "source": "assumption A3"
+  },
+  "rho_ply": {
+   "value": 700,
+   "unit": "kg/m3",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rho_wood": {
+   "value": 420,
+   "unit": "kg/m3",
+   "source": "EN 338, C24"
+  },
+  "E_wood": {
+   "value": 11000,
+   "unit": "N/mm2",
+   "source": "EN 338, C24"
+  },
+  "f_m": {
+   "value": 24,
+   "unit": "N/mm2",
+   "source": "EN 338, C24"
+  },
+  "k_mod": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, short, service class 3"
+  },
+  "gamma_M": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 2.3"
+  },
+  "fat_ply": {
+   "value": 5,
+   "unit": "N/mm2",
+   "source": "assumption A4"
+  },
+  "bear_ply": {
+   "value": 12,
+   "unit": "N/mm2",
+   "source": "assumption A5"
+  },
+  "G_rubber": {
+   "value": 0.8,
+   "unit": "N/mm2",
+   "source": "assumption A2: 55 Shore A"
+  },
+  "dyn": {
+   "value": 1.4,
+   "unit": "-",
+   "source": "assumption A2"
+  },
+  "mount_max": {
+   "value": 1408,
+   "unit": "N",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "mu": {
+   "value": 0.3,
+   "unit": "-",
+   "source": "assumption A5"
+  }
+ },
+ "duty": {
+  "g_min": {
+   "value": 3,
+   "unit": "g",
+   "source": "sources/sources.md S3, S4"
+  },
+  "g_max": {
+   "value": 7,
+   "unit": "g",
+   "source": "sources/sources.md S4: 5 to 10 g was tried on concrete"
+  },
+  "preload_m": {
+   "value": 8300,
+   "unit": "N",
+   "source": "design choice (design-basis.md): 20 Nm on M12 above the lock nut's own drag, nut factor 0.2"
+  },
+  "keep": {
+   "value": 0.6,
+   "unit": "-",
+   "source": "assumption A5: part of the preload that stays between two checks"
+  },
+  "preload_c": {
+   "value": 1500,
+   "unit": "N",
+   "source": "design choice (design-basis.md): one turn of the nut after the beam touches"
+  },
+  "preload_c_max": {
+   "value": 2000,
+   "unit": "N",
+   "source": "design choice (design-basis.md)"
+  },
+  "f_ratio": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "design choice (design-basis.md): natural frequencies of the table at 1.5 times the motor's or higher"
+  },
+  "lift_two": {
+   "value": 30,
+   "unit": "kg",
+   "source": "design choice (design-basis.md): each of two people, a few steps"
+  },
+  "sag_load": {
+   "value": 100,
+   "unit": "kg",
+   "source": "design choice (design-basis.md): test T3, load on the table"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: all must pass.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}

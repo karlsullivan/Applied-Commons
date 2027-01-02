@@ -1,0 +1,103 @@
+# Build instructions: {{id}} revision {{revision}}
+
+**DRAFT: not released for construction.** Revision {{revision}} has no independent review and no physical test yet. Revision C is the released revision.
+
+The English shaving horse, from one size of timber, 45 x 95. Dimensions are in millimetres. Drawings: HS-001 general arrangement, HS-002 parts, HS-003 joints and clamp (its letters are used below), HS-004 cutting plan. Each step has a figure in `construction/figures/` (step-1.svg to step-12.svg).
+
+## Skills needed
+
+- Measuring and marking to 1 mm, and to 0.5 mm with a marking gauge; setting a sliding bevel to an angle and sawing to it.
+- Ripping 45 x 95 along its length against a fence or a guide, and planing a strip square.
+- Drilling 11 and 13 mm holes square through 45 to 90 mm of timber on a punched centre, with a drill guide or a drill press; boring a flat-bottomed recess.
+- Sawing and chiselling a notch to a push fit.
+- Cutting threaded rod with a hacksaw and locking two nuts against each other.
+
+## Before you start
+
+Time: an estimate, not a measured figure: about a day for one person.
+Assistance: a second person to turn the beam over and stand it on its trestles (step 7); the finished horse weighs about {{mass}} kg.
+Preparation: a flat floor, on which the horse is levelled in step 7; eye and hearing protection for sawing and drilling; the tools in `materials/tools.csv` and the material in `materials/bom.csv` at hand.
+
+- Every 6 x 80 screw gets a {{pilot}} mm pilot hole, 80 mm deep. Countersink where the text says so.
+- Keep knots out of the arms' holes and notch, and out of the crossbar.
+- Clamp small pieces; never hold them by hand at a saw.
+- Several bolt holes sit at the smallest edge and end distances EN 1995-1-1 allows (`engineering/calculations/results.md`, Narrow margins). Mark them with a marking gauge from one face, punch the centre and drill square. The arms' holes have {{arm_edge_tol}} mm to spare from the arms' edges.
+
+## Parts
+
+{{cut_table}}
+
+## Steps
+
+1. **Cut the timber.** Cross-cut the {{n_boards}} lengths of {{timber_length}} mm as HS-004 and `materials/stock-plan.csv` show: trim {{end_trim}} mm off each end first, then cut the parts in order along each length. Label each piece with its part number as you cut it.
+   Tools: Hand saw or circular saw, tape measure, square, pencil
+   Details: {{cut_details}}
+   Drawing: {{dr1}}
+   Check: Every piece at its stock_mm within 1 mm and square at both ends; the two beam halves P01 alike within 1 mm.
+   If outside limits: Recut a long piece. Cut a short piece again from the last length, which has {{spare_offcut}} mm to spare.
+2. **Rip the strips and cut the angles.** Rip one {{P06.length}} mm piece down the middle for the two bearers P06, and the foot bar P09, to {{strip_width}} wide; the table planks P07 to {{plank_width}}; the outer cleats P13 to {{P13.width}} and P14 to {{P14.width}}. Rip a strip for the crossbar P11 and plane it to 45 x 45. Cut both ends of each leg P03 at {{leg_splay}} degrees, parallel, to {{leg_long}} mm between the long points. Cut the tops of the posts P04 and P05 at {{table_slope}} degrees: {{P04.length}} and {{P05.length}} are their long edges.
+   Tools: Rip saw or table saw, hand plane, sliding bevel or protractor, hand saw, clamps
+   Details: P06, {{P06.qty}} of {{P06.length}} x {{strip_width}} from one piece | P09 {{P09.length}} x {{strip_width}} | P07, {{P07.qty}} of {{P07.length}} x {{plank_width}} | P11 {{P11.length}}, planed to 45 x 45 | P13 {{P13.length}} x {{P13.width}}; P14 {{P14.length}} x {{P14.width}} | P03, {{P03.qty}}, ends at {{leg_splay}} degrees, parallel, {{leg_long}} long point to long point | P04, {{P04.qty}} of {{P04.length}}, and P05, {{P05.qty}} of {{P05.length}}, on the long edge; tops at {{table_slope}} degrees
+   Drawing: {{dr2}}
+   Check: The four legs alike within 1 mm laid side by side; every post top at {{table_slope}} degrees to the bevel; P11 square and 45 x 45 within 1 mm.
+   If outside limits: Make a short leg or post again from the last length's spare. A wrong angle: recut it if the piece stays long enough, or make it again.
+3. **Drill and notch the arms; drill the crossbar.** Mark each arm P08 on the centreline of its face with a marking gauge, from the foot end: the pivot at {{arm_pivot}}, the lower crossbar hole at {{arm_lower}} and the upper at {{arm_upper}}. Punch the centres and drill each arm on its own, square, with a drill guide or a drill press: through 45 mm the bit wanders less than through both arms. Saw and chisel the notch in the edge that will face the seat, {{notch_a}} to {{notch_b}} from the foot end and {{strip_width}} deep, a push fit on P09. Drill P11 {{hole12}} mm end to end through its centre, half way from each end, and round its four long edges to about 5 mm.
+   Tools: Drill with a drill guide or a drill press, wood bit {{hole12}} mm and 180 mm long, marking gauge, centre punch or awl, square, saw, 25 mm chisel and mallet, hand plane
+   Details: three {{hole12}} mm holes at {{arm_pivot}}, {{arm_lower}} and {{arm_upper}} from the foot end, on the centreline | {{arm_end_above_top_hole}} from the upper hole to the arm's end | notch {{notch_a}} to {{notch_b}} from the foot end, {{strip_width}} deep, in the edge towards the seat | P11 drilled end to end, half from each end | P11's long edges rounded about 5 mm
+   Drawing: {{dr3}}
+   Check: On both faces of each arm, every hole's centre within {{arm_edge_tol}} mm of the centreline, measured from both edges; the upper hole {{arm_end_above_top_hole}} mm or more from the end; the foot bar P09 pushes into both notches.
+   If outside limits: A hole more than {{arm_edge_tol}} mm off the centreline is nearer an edge than EN 1995-1-1 allows (SETOUT-ARM-EDGE): make that arm again from the last length's spare. A crossbar whose two drillings miss each other by more than 1 mm: make it again.
+4. **Drill the posts and crosspieces; cut the rods.** On the outer face of each main post P04, bore the recess, {{recess_d}} mm across and {{recess_depth}} mm deep, centred on the centreline {{post_below_bolt}} mm from the bottom; then the {{hole10}} mm hole in its centre. One main post is the mirror of the other. Clamp the two P04 together and drill the {{hole12}} mm pivot hole {{post_pivot}} mm from the bottom, on the centreline. Drill each near post P05 {{hole10}} mm, {{post_below_bolt}} mm from the bottom. Drill each crosspiece P02 {{hole10}} mm at {{cross_h1}} and {{cross_h2}} mm from one end, on the centreline. Cut the rods: M12, two of {{rod12_cut}}; M10, one of {{rod10_near}}, one of {{rod10_main}} and four of {{rod10_leg}}. File the ends so that a nut starts.
+   Tools: Drill, wood bits {{hole10}} and {{hole12}} mm, Forstner or flat bit {{recess_d}} mm, marking gauge, square, clamps, hacksaw and file
+   Details: P04 recess {{recess_d}} across and {{recess_depth}} deep, on the outer face | P04 and P05, {{hole10}} mm at {{post_below_bolt}} from the bottom | P04 {{hole12}} mm pivot at {{post_pivot}} from the bottom, both posts clamped together | P02 {{hole10}} mm at {{cross_h1}} and {{cross_h2}} | rods: M12 2 x {{rod12_cut}}; M10 {{rod10_near}}, {{rod10_main}} and 4 x {{rod10_leg}}
+   Drawing: {{dr4}}
+   Check: Recesses {{recess_depth}} mm deep within 0.5 mm and flat; every {{hole10}} mm post hole 80 mm or more from the bottom; the pivot holes {{post_pivot}} mm from the bottom within 2 mm; a nut runs onto every rod end.
+   If outside limits: Deepen a shallow recess. A post hole nearer the bottom than 80 mm is nearer the end than EN 1995-1-1 allows (SETOUT-POST-END): make that post again.
+5. **Beam.** Lay the beam halves P01 ({{P01.length}} mm) face to face, ends and edges flush, and screw them together (HS-003 C): four screws from each side at 190, 380, 850 and 1050 mm from the rear end, alternately 30 and 65 mm above the underside; on the other side 65 and 30, so that they miss each other. Drill the two {{hole10}} mm holes through both halves, square, on the centreline, {{xn}} and {{pivot_x}} mm from the rear end.
+   Tools: Drill/driver with Torx 30 bit, {{pilot}} mm pilot bit with a countersink, wood bit {{hole10}} mm and 180 mm long, clamps, square
+   Details: 8 screws 6 x 80 | at 190, 380, 850 and 1050 from the rear end | 30 and 65 above the underside, alternating, the other side 65 and 30 | {{hole10}} mm holes at {{xn}} and {{pivot_x}} from the rear end | holes square through 90 mm
+   Drawing: {{dr5}}
+   Check: Ends and edges flush within 1 mm; a {{hole10}} mm bit in each hole lines up with a square stood on the beam's face.
+   If outside limits: A hole more than 2 mm out of square across the beam: glue an 11 mm dowel into it, let it set and drill again.
+6. **Trestles.** Lay a crosspiece P02 flat and put two legs P03 on its outer face, their tops level with its top edge and their feet splayed outwards. Clamp them, drill {{hole10}} mm through each leg from the crosspiece's hole, and bolt them with the {{rod10_leg}} mm M10 rods, a washer and nut at each end. Drive the joint's two screws (HS-003 B): {{joint_dx}} mm beside the bolt and {{joint_dz}} mm above or below it, one high on the right, one low on the left. Make the second trestle the same.
+   Tools: Drill, wood bit {{hole10}} mm, {{pilot}} mm pilot bit, drill/driver with Torx 30 bit, 17 mm spanners, clamps, rule
+   Details: 2 legs P03 on the outer face of each crosspiece P02 | leg tops level with the crosspiece's top edge | M10 x {{rod10_leg}}, a washer and nut at each end | 2 screws 6 x 80 per joint, {{joint_dx}} beside and {{joint_dz}} above or below the bolt, at the smallest spacing EN 1995-1-1 allows
+   Drawing: {{dr6}}
+   Check: Each leg's bolt {{leg_bolt}} mm from its top cut within 2 mm; the two trestles alike, stood back to back; no split at a screw.
+   If outside limits: A screw that splits the wood: take it out and drive a new one 10 mm further along the grain, away from the bolt and the edge. Trestles that differ by more than 2 mm: slacken the bolt and set the leg again.
+7. **Cleats; trestles to the beam.** Turn the beam upside down. Screw the inner cleats P12 to it, flat and square across it, their outer edges {{x_in}} mm from the rear end and, at the front, {{xf}} mm from it (HS-003 D). Stand each trestle on the beam, its crosspiece against the outer edge of its cleat and its legs outside the cleat; two screws through the crosspiece into the cleat's edge and two through the cleat up into the beam. Then screw the outer cleats P13 at the rear and P14 at the front, tight against the crosspieces and between the legs, with two screws each up into the beam. Turn the horse over onto a flat floor.
+   Tools: Drill/driver with Torx 30 bit, {{pilot}} mm pilot bit with a countersink, square, tape measure
+   Details: P12 outer edges {{x_in}} from the rear end and {{xf}} from it at the front | crosspieces against the P12s' outer edges, legs outside | 2 screws through each crosspiece into its P12; 2 through each P12 into the beam | P13 ({{P13.width}} wide) at the rear, P14 ({{P14.width}} wide) at the front, 2 screws each | horse turned over onto a flat floor
+   Drawing: {{dr7}}
+   Check: On the flat floor the horse rocks 3 mm or less; the crosspieces square to the beam.
+   If outside limits: Pare the long leg's foot; do not pack the short one.
+8. **Posts.** Stand the near posts P05 at {{xn}} mm and the main posts P04 at {{pivot_x}} mm from the rear end, one of each on both sides of the beam, their long edges towards the seat and the recesses of P04 outwards. Put in the M10 rods, {{rod10_near}} mm through P05 and {{rod10_main}} mm through P04, with a washer and nut at each end; the washers and nuts of P04 sit in its recesses. Lay a straightedge along the tops: the four slopes must lie in one plane. Tighten, then drive the joint's two screws in each post (HS-003 B), countersunk on P04.
+   Tools: 17 mm spanners, straightedge, drill/driver with Torx 30 bit, {{pilot}} mm pilot bit with a countersink, clamps
+   Details: P05 at {{xn}} and P04 at {{pivot_x}} from the rear end | long edges towards the seat | M10 x {{rod10_near}} through P05; M10 x {{rod10_main}} through P04 | P04's washers and nuts in the recesses, rod ends 2 mm inside the faces | 2 screws per post, countersunk on P04
+   Drawing: {{dr8}}
+   Check: Nothing on the main posts' outer faces stands proud: a 45 x 95 offcut slides over them (CLEAR-NUTS has {{spare_nuts}} mm to spare); the four post tops lie in one plane under the straightedge.
+   If outside limits: A nut or rod end proud: deepen the recess or cut the rod back. A high post top: plane it down to the plane of the others.
+9. **Table.** Set the two bearers P06 side by side between the posts, their top edges level with the post tops and their near ends {{bearer_set}} mm short of the table's near end (HS-003 F). Drive two screws through each post into the bearer beside it, countersunk flush. Lay the planks P07 side by side on the posts and bearers, centred on the beam, and drive three screws up through each bearer into its plank.
+   Tools: Drill/driver with Torx 30 bit, {{pilot}} mm pilot bit with a countersink, straightedge, clamps
+   Details: 2 bearers P06, {{P06.length}} long, between the posts | bearer tops level with the post tops | near ends {{bearer_set}} short of the table's near end | 2 screws from each post, countersunk flush | 2 planks P07, {{P07.length}} x {{plank_width}}; 3 screws up through each bearer
+   Drawing: {{dr9}}
+   Check: No screw or metal shows on the table's top; a straightedge across both planks rocks 1 mm or less.
+   If outside limits: A screw point showing: take the screw out and drive it again square, 20 mm along. A high plank: plane it level.
+10. **Seat.** Screw the seat boards P10 across the beam from its rear end, edge to edge, two screws each, 22 mm either side of the seam between the beam halves, the heads 3 mm deep. Round the outer edges well.
+   Tools: Drill/driver with Torx 30 bit, {{pilot}} mm pilot bit with a countersink, rasp or hand plane, sandpaper
+   Details: {{P10.qty}} boards P10, {{P10.length}} x 95, from the rear end: {{seat_len}} of seat | 2 screws each, 22 either side of the seam | heads 3 mm deep | outer edges rounded
+   Drawing: {{dr10}}
+   Check: Boards tight together and flush; no screw head above the surface; no sharp edge.
+   If outside limits: Drive a proud screw deeper; plane or sand a step between boards.
+11. **Clamp.** Slide an M12 pivot rod through an arm P08, a washer, both main posts, a washer and the other arm, the notches towards the seat and the longer ends down. A washer and two nuts at each end: turn the first nut until it just touches, back it off a quarter turn and lock the second against it. Fit the crossbar P11 between the arms in the lower holes on the second M12 rod, a washer at each end, fastened the same way. Push the foot bar P09 into the notches, equal both sides, and drive one screw through it into each arm. File the rod ends smooth and cap or tape them: they pass beside the user's shins and hands. Grease the pivot rod lightly; leave the table and the crossbar bare.
+   Tools: Two 19 mm spanners (18 mm for ISO 4032 nuts), file, drill/driver with Torx 30 bit, {{pilot}} mm pilot bit
+   Details: M12 x {{rod12_cut}} pivot: arm, washer, posts, washer, arm | M12 x {{rod12_cut}} crossbar rod in the lower holes | a washer and two locked nuts outside each arm | foot bar P09 in the notches, 1 screw into each arm | rod ends filed and capped | pivot greased; table and crossbar bare
+   Drawing: {{dr11}}
+   Check: The arms, {{P08.length}} mm long, swing freely and fall open by themselves; with the crossbar in the lower holes the gap over the table is more than {{work_change}} mm (test T1).
+   If outside limits: Arms that bind: back the nuts off further. An arm that rubs a post's nut: see step 8.
+12. **Finish and test.** Oil the seat, beam and legs if you like, not the table or the crossbar. Fix the nameplate (`design/drawings/nameplate.svg`) on the beam's side. Do the tests in `commissioning/acceptance-tests.md` in order and record them in `commissioning/test-record.csv`.
+   Tools: The scales and straps in materials/tools.csv, tape measure, feeler gauge or shims
+   Details: oil on the seat, beam and legs only | nameplate on the beam's side | tests T1 to T6 in order | T5 rigged as commissioning/acceptance-tests.md describes | results in commissioning/test-record.csv
+   Drawing: {{dr12}}
+   Check: T1 to T6 passed and recorded.
+   If outside limits: A failed test stops use until the cause is found, corrected and the test repeated.

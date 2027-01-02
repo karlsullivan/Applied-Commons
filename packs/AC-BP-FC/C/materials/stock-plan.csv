@@ -1,0 +1,12 @@
+stock,board,stock_length_mm,cuts,used_mm,end_trim_mm,offcut_mm
+C24-45x95,1,5400,680 x 4 + 600 x 3 + 402 x 2,5348,0,52
+ASPEN,1,1200,D 206 x 5,1042,0,158
+ASPEN,2,1200,D 206 x 5,1042,0,158
+ASPEN,3,1200,E 166 x 7,1180,0,20
+ASPEN,4,1200,E 166 x 3 + F 156 x 2,822,0,378
+ASPEN,5,1200,"ripped into two of 38. First: G 320 x 3 + H 220; second: G 320",1189,0,11
+PLY18,1,1525,strip 390 wide: M x 3,1176,0,349
+HDPE20,1,500,J 4 x 2 in rows of 118; K and L x 2 above them,469,0,31
+ROD16SS,1,1000,395 + 193,591,0,409
+ROD5SS,1,1000,60 x 2,123,0,877
+TUBE20,1,150,54 x 2 + 29,143,0,7

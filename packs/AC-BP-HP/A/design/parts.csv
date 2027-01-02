@@ -1,0 +1,16 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,1,Concrete platform (falls to the drain),C20 concrete,1800 x 1800 x 120,box,1800,1800,120,platform_slab
+P02,1,Drain channel floor,C20 concrete,1800 x 200 x 40,box,1800,200,40,drain_floor
+P03,1,Drain channel wall (left),C20 concrete,1800 x 40 x 80,box,1800,80,40,drain_wall_l
+P04,1,Drain channel wall (right),C20 concrete,1800 x 40 x 80,box,1800,80,40,drain_wall_r
+P05,1,"Pump rod (pumprod option D, FRP with brass connectors)","FRP, brass connectors (option D/A5889)",dia 25 FRP,cylinder,13580,25,,pump_rod
+P06,1,Rising main,PVC-U,dia 63,cylinder,13580,63,,riser
+P07,1,Pump cylinder (PVC-U with brass liner),PVC-U with brass liner (option A/A2070),dia 50,cylinder,3000,50,,cylinder
+P08,1,"Spout (head A short, 300 mm)",galvanised steel,dia 33 x 300,cylinder,300,33,,spout
+P09,1,Stand column,galvanised steel CHS,CHS 114 x 6,cylinder,1500,114,,stand_column
+P10,1,"Pump head (head A, short spout)",galvanised steel fabrication,120 x 100 x 140,box,140,120,100,pump_head
+P11,1,Handle lever (static pose: bottom of stroke),galvanised steel tube,CHS 33 x 3,cylinder,900,33,,handle_lever
+P12,1,Fulcrum pin,steel,dia 20 x 140,cylinder,140,20,,fulcrum_pin
+P13,1,Stand top plate,steel plate,200 x 200 x 20,box,200,200,20,stand_top_plate
+P14,1,Fulcrum cheek (left),steel plate,60 x 10 x 120,box,120,60,10,cheek_l
+P15,1,Fulcrum cheek (right),steel plate,60 x 10 x 120,box,120,60,10,cheek_r

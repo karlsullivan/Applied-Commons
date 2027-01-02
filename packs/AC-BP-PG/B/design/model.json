@@ -1,0 +1,1574 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "as AC-BP-PB: x along the bench; y across, from the front; z up from the floor",
+ "let": {
+  "BAR_L": "=bench.length - 2 * controlled.gap",
+  "Z_BAR": "=controlled.hang - controlled.b / 2",
+  "Z_STRIP": "=Z_BAR - controlled.alu_t - 2",
+  "TRAY_L": "=controlled.tray_l + 2 * controlled.side_t",
+  "TRAY_W": "=controlled.tray_w + 2 * controlled.side_t",
+  "TX": "=(bench.length - TRAY_L) / 2",
+  "TY": "=(bench.width - TRAY_W) / 2",
+  "Z_BOX": "=bench.height + controlled.side_t",
+  "Z_SAND": "=Z_BOX + controlled.xps + controlled.sand",
+  "PIN_Y": "=controlled.post_y + controlled.b / 2"
+ },
+ "notes": {
+  "Z_STRIP": "height of the shining face",
+  "Z_SAND": "height of the sand's surface",
+  "PIN_Y": "middle of the first post",
+  "left out": "Braces, side legs and screws of the bench, cables, boxes, nuts and washers are not in the model."
+ },
+ "points": {},
+ "joints": [
+  [
+   "fin-1",
+   "batten-1"
+  ],
+  [
+   "fin-1",
+   "batten-2"
+  ],
+  [
+   "fin-2",
+   "batten-1"
+  ],
+  [
+   "fin-2",
+   "batten-2"
+  ],
+  [
+   "fin-3",
+   "batten-1"
+  ],
+  [
+   "fin-3",
+   "batten-2"
+  ],
+  [
+   "fin-4",
+   "batten-1"
+  ],
+  [
+   "fin-4",
+   "batten-2"
+  ],
+  [
+   "fin-5",
+   "batten-1"
+  ],
+  [
+   "fin-5",
+   "batten-2"
+  ],
+  [
+   "fin-6",
+   "batten-1"
+  ],
+  [
+   "fin-6",
+   "batten-2"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "bench-slat-1",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=0 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-2",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=1 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-3",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=2 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-4",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=3 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-5",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=4 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-6",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=5 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-7",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=6 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-8",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=7 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-9",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=8 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-10",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=9 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-11",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=10 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-12",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=11 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-13",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=12 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-14",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=13 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-slat-15",
+   "name": "Bench slat",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.slat",
+    "=bench.width",
+    "=bench.t"
+   ],
+   "at": [
+    "=14 * (bench.slat + (bench.length - 15 * bench.slat) / 14)",
+    0,
+    "=bench.height - bench.t"
+   ]
+  },
+  {
+   "id": "bench-long-1",
+   "name": "Bench upper long rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.length",
+    "=bench.t",
+    "=bench.slat"
+   ],
+   "at": [
+    0,
+    "=bench.rail_y",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "bench-longlow-1",
+   "name": "Bench lower long rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.length - 4 * bench.t + 1.4",
+    "=bench.t",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.end_x + bench.t",
+    "=bench.rail_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "bench-long-2",
+   "name": "Bench upper long rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.length",
+    "=bench.t",
+    "=bench.slat"
+   ],
+   "at": [
+    0,
+    "=bench.width - bench.rail_y - bench.t",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "bench-longlow-2",
+   "name": "Bench lower long rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.length - 4 * bench.t + 1.4",
+    "=bench.t",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.end_x + bench.t",
+    "=bench.width - bench.rail_y - bench.t",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "bench-end-1",
+   "name": "Bench end rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.width - 2 * bench.leg_y",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.end_x",
+    "=bench.leg_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "bench-end-2",
+   "name": "Bench end rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.width - 2 * bench.leg_y",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.end_x",
+    "=bench.leg_y",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "bench-end-3",
+   "name": "Bench end rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.width - 2 * bench.leg_y",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.length - bench.end_x - bench.t",
+    "=bench.leg_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "bench-end-4",
+   "name": "Bench end rail",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.width - 2 * bench.leg_y",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.length - bench.end_x - bench.t",
+    "=bench.leg_y",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "bench-leg-1",
+   "name": "Bench end leg",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.slat",
+    "=bench.height - bench.t"
+   ],
+   "at": [
+    "=bench.end_x + bench.t",
+    "=bench.leg_y",
+    0
+   ]
+  },
+  {
+   "id": "bench-leg-2",
+   "name": "Bench end leg",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.slat",
+    "=bench.height - bench.t"
+   ],
+   "at": [
+    "=bench.end_x + bench.t",
+    "=bench.width - bench.leg_y - bench.slat",
+    0
+   ]
+  },
+  {
+   "id": "bench-leg-3",
+   "name": "Bench end leg",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.slat",
+    "=bench.height - bench.t"
+   ],
+   "at": [
+    "=bench.length - bench.end_x - 2 * bench.t",
+    "=bench.leg_y",
+    0
+   ]
+  },
+  {
+   "id": "bench-leg-4",
+   "name": "Bench end leg",
+   "material": "AC-BP-PB",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=bench.t",
+    "=bench.slat",
+    "=bench.height - bench.t"
+   ],
+   "at": [
+    "=bench.length - bench.end_x - 2 * bench.t",
+    "=bench.width - bench.leg_y - bench.slat",
+    0
+   ]
+  },
+  {
+   "id": "post-1",
+   "name": "Post",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.b",
+    "=controlled.b",
+    "=controlled.post_l"
+   ],
+   "at": [
+    "=-controlled.b",
+    "=controlled.post_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "block-1-1",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=0",
+    "=controlled.post_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "rod-1-1",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.b - 10",
+    "=controlled.post_y + controlled.b / 2",
+    "=bench.low + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "block-1-2",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=0",
+    "=controlled.post_y",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "rod-1-2",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.b - 10",
+    "=controlled.post_y + controlled.b / 2",
+    "=bench.up + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "pin-1",
+   "name": "Pin",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.pin_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.b - 12",
+    "=controlled.post_y + controlled.b / 2",
+    "=controlled.hang"
+   ]
+  },
+  {
+   "id": "post-2",
+   "name": "Post",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.b",
+    "=controlled.b",
+    "=controlled.post_l"
+   ],
+   "at": [
+    "=-controlled.b",
+    "=bench.width - controlled.post_y - controlled.b",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "block-2-1",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=0",
+    "=bench.width - controlled.post_y - controlled.b",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "rod-2-1",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.b - 10",
+    "=bench.width - controlled.post_y - controlled.b + controlled.b / 2",
+    "=bench.low + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "block-2-2",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=0",
+    "=bench.width - controlled.post_y - controlled.b",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "rod-2-2",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.b - 10",
+    "=bench.width - controlled.post_y - controlled.b + controlled.b / 2",
+    "=bench.up + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "pin-2",
+   "name": "Pin",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.pin_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.b - 12",
+    "=bench.width - controlled.post_y - controlled.b + controlled.b / 2",
+    "=controlled.hang"
+   ]
+  },
+  {
+   "id": "post-3",
+   "name": "Post",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.b",
+    "=controlled.b",
+    "=controlled.post_l"
+   ],
+   "at": [
+    "=bench.length",
+    "=controlled.post_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "block-3-1",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.length - bench.end_x",
+    "=controlled.post_y",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "rod-3-1",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=bench.length + controlled.b + 10 - controlled.rod_l",
+    "=controlled.post_y + controlled.b / 2",
+    "=bench.low + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "block-3-2",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.length - bench.end_x",
+    "=controlled.post_y",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "rod-3-2",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=bench.length + controlled.b + 10 - controlled.rod_l",
+    "=controlled.post_y + controlled.b / 2",
+    "=bench.up + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "pin-3",
+   "name": "Pin",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.pin_l",
+   "axis": "x",
+   "at": [
+    "=bench.length + controlled.b + 12 - controlled.pin_l",
+    "=controlled.post_y + controlled.b / 2",
+    "=controlled.hang"
+   ]
+  },
+  {
+   "id": "post-4",
+   "name": "Post",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.b",
+    "=controlled.b",
+    "=controlled.post_l"
+   ],
+   "at": [
+    "=bench.length",
+    "=bench.width - controlled.post_y - controlled.b",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "block-4-1",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.length - bench.end_x",
+    "=bench.width - controlled.post_y - controlled.b",
+    "=bench.low"
+   ]
+  },
+  {
+   "id": "rod-4-1",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=bench.length + controlled.b + 10 - controlled.rod_l",
+    "=bench.width - controlled.post_y - controlled.b + controlled.b / 2",
+    "=bench.low + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "block-4-2",
+   "name": "Block",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=bench.end_x",
+    "=controlled.b",
+    "=bench.slat"
+   ],
+   "at": [
+    "=bench.length - bench.end_x",
+    "=bench.width - controlled.post_y - controlled.b",
+    "=bench.up"
+   ]
+  },
+  {
+   "id": "rod-4-2",
+   "name": "Threaded rod",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.rod_l",
+   "axis": "x",
+   "at": [
+    "=bench.length + controlled.b + 10 - controlled.rod_l",
+    "=bench.width - controlled.post_y - controlled.b + controlled.b / 2",
+    "=bench.up + bench.slat / 2"
+   ]
+  },
+  {
+   "id": "pin-4",
+   "name": "Pin",
+   "material": "stainless steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": "=controlled.pin_l",
+   "axis": "x",
+   "at": [
+    "=bench.length + controlled.b + 12 - controlled.pin_l",
+    "=bench.width - controlled.post_y - controlled.b + controlled.b / 2",
+    "=controlled.hang"
+   ]
+  },
+  {
+   "id": "batten-1",
+   "name": "Batten",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.b",
+    "=controlled.batten_l",
+    "=controlled.b"
+   ],
+   "at": [
+    "=0",
+    "=(bench.width - controlled.batten_l) / 2",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "batten-2",
+   "name": "Batten",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.b",
+    "=controlled.batten_l",
+    "=controlled.b"
+   ],
+   "at": [
+    "=bench.length - controlled.b",
+    "=(bench.width - controlled.batten_l) / 2",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "bar-1",
+   "name": "Light bar, flat side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.flange",
+    "=controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_1",
+    "=Z_BAR - controlled.alu_t"
+   ]
+  },
+  {
+   "id": "fin-1",
+   "name": "Light bar, upright side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.alu_t",
+    "=controlled.fin - controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_1",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "strip-1",
+   "name": "LED strip",
+   "material": "bought",
+   "stock": "24 V, 20 W/m",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_l",
+    "=controlled.strip_w",
+    2
+   ],
+   "at": [
+    "=(bench.length - controlled.strip_l) / 2",
+    "=controlled.bar_1 + (controlled.flange - controlled.strip_w) / 2",
+    "=Z_STRIP"
+   ]
+  },
+  {
+   "id": "bar-2",
+   "name": "Light bar, flat side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.flange",
+    "=controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_2",
+    "=Z_BAR - controlled.alu_t"
+   ]
+  },
+  {
+   "id": "fin-2",
+   "name": "Light bar, upright side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.alu_t",
+    "=controlled.fin - controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_2",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "strip-2",
+   "name": "LED strip",
+   "material": "bought",
+   "stock": "24 V, 20 W/m",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_l",
+    "=controlled.strip_w",
+    2
+   ],
+   "at": [
+    "=(bench.length - controlled.strip_l) / 2",
+    "=controlled.bar_2 + (controlled.flange - controlled.strip_w) / 2",
+    "=Z_STRIP"
+   ]
+  },
+  {
+   "id": "bar-3",
+   "name": "Light bar, flat side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.flange",
+    "=controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_3",
+    "=Z_BAR - controlled.alu_t"
+   ]
+  },
+  {
+   "id": "fin-3",
+   "name": "Light bar, upright side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.alu_t",
+    "=controlled.fin - controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_3",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "strip-3",
+   "name": "LED strip",
+   "material": "bought",
+   "stock": "24 V, 20 W/m",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_l",
+    "=controlled.strip_w",
+    2
+   ],
+   "at": [
+    "=(bench.length - controlled.strip_l) / 2",
+    "=controlled.bar_3 + (controlled.flange - controlled.strip_w) / 2",
+    "=Z_STRIP"
+   ]
+  },
+  {
+   "id": "bar-4",
+   "name": "Light bar, flat side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.flange",
+    "=controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_4",
+    "=Z_BAR - controlled.alu_t"
+   ]
+  },
+  {
+   "id": "fin-4",
+   "name": "Light bar, upright side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.alu_t",
+    "=controlled.fin - controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_4",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "strip-4",
+   "name": "LED strip",
+   "material": "bought",
+   "stock": "24 V, 20 W/m",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_l",
+    "=controlled.strip_w",
+    2
+   ],
+   "at": [
+    "=(bench.length - controlled.strip_l) / 2",
+    "=controlled.bar_4 + (controlled.flange - controlled.strip_w) / 2",
+    "=Z_STRIP"
+   ]
+  },
+  {
+   "id": "bar-5",
+   "name": "Light bar, flat side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.flange",
+    "=controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_5",
+    "=Z_BAR - controlled.alu_t"
+   ]
+  },
+  {
+   "id": "fin-5",
+   "name": "Light bar, upright side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.alu_t",
+    "=controlled.fin - controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_5",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "strip-5",
+   "name": "LED strip",
+   "material": "bought",
+   "stock": "24 V, 20 W/m",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_l",
+    "=controlled.strip_w",
+    2
+   ],
+   "at": [
+    "=(bench.length - controlled.strip_l) / 2",
+    "=controlled.bar_5 + (controlled.flange - controlled.strip_w) / 2",
+    "=Z_STRIP"
+   ]
+  },
+  {
+   "id": "bar-6",
+   "name": "Light bar, flat side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.flange",
+    "=controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_6",
+    "=Z_BAR - controlled.alu_t"
+   ]
+  },
+  {
+   "id": "fin-6",
+   "name": "Light bar, upright side",
+   "material": "aluminium",
+   "stock": "angle 30 x 15",
+   "shape": "box",
+   "size": [
+    "=BAR_L",
+    "=controlled.alu_t",
+    "=controlled.fin - controlled.alu_t"
+   ],
+   "at": [
+    "=controlled.gap",
+    "=controlled.bar_6",
+    "=Z_BAR"
+   ]
+  },
+  {
+   "id": "strip-6",
+   "name": "LED strip",
+   "material": "bought",
+   "stock": "24 V, 20 W/m",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_l",
+    "=controlled.strip_w",
+    2
+   ],
+   "at": [
+    "=(bench.length - controlled.strip_l) / 2",
+    "=controlled.bar_6 + (controlled.flange - controlled.strip_w) / 2",
+    "=Z_STRIP"
+   ]
+  },
+  {
+   "id": "foot-1",
+   "name": "Cross board",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.side_h",
+    "=TRAY_W",
+    "=controlled.side_t"
+   ],
+   "at": [
+    "=TX + 0 * (TRAY_L - controlled.side_h) / 3",
+    "=TY",
+    "=bench.height"
+   ]
+  },
+  {
+   "id": "foot-2",
+   "name": "Cross board",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.side_h",
+    "=TRAY_W",
+    "=controlled.side_t"
+   ],
+   "at": [
+    "=TX + 1 * (TRAY_L - controlled.side_h) / 3",
+    "=TY",
+    "=bench.height"
+   ]
+  },
+  {
+   "id": "foot-3",
+   "name": "Cross board",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.side_h",
+    "=TRAY_W",
+    "=controlled.side_t"
+   ],
+   "at": [
+    "=TX + 2 * (TRAY_L - controlled.side_h) / 3",
+    "=TY",
+    "=bench.height"
+   ]
+  },
+  {
+   "id": "foot-4",
+   "name": "Cross board",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.side_h",
+    "=TRAY_W",
+    "=controlled.side_t"
+   ],
+   "at": [
+    "=TX + 3 * (TRAY_L - controlled.side_h) / 3",
+    "=TY",
+    "=bench.height"
+   ]
+  },
+  {
+   "id": "side-1",
+   "name": "Long side",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=TRAY_L",
+    "=controlled.side_t",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=TX",
+    "=TY",
+    "=Z_BOX"
+   ]
+  },
+  {
+   "id": "side-2",
+   "name": "Long side",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=TRAY_L",
+    "=controlled.side_t",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=TX",
+    "=TY + TRAY_W - controlled.side_t",
+    "=Z_BOX"
+   ]
+  },
+  {
+   "id": "endb-1",
+   "name": "Short side",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.side_t",
+    "=controlled.tray_w",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=TX",
+    "=TY + controlled.side_t",
+    "=Z_BOX"
+   ]
+  },
+  {
+   "id": "endb-2",
+   "name": "Short side",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.side_t",
+    "=controlled.tray_w",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=TX + TRAY_L - controlled.side_t",
+    "=TY + controlled.side_t",
+    "=Z_BOX"
+   ]
+  },
+  {
+   "id": "xps",
+   "name": "Insulation board",
+   "material": "XPS",
+   "stock": "50 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.tray_l",
+    "=controlled.tray_w",
+    "=controlled.xps"
+   ],
+   "at": [
+    "=TX + controlled.side_t",
+    "=TY + controlled.side_t",
+    "=Z_BOX"
+   ]
+  },
+  {
+   "id": "sand",
+   "name": "Sand bed with the heating cable",
+   "material": "sand",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.tray_l",
+    "=controlled.tray_w",
+    "=controlled.sand"
+   ],
+   "at": [
+    "=TX + controlled.side_t",
+    "=TY + controlled.side_t",
+    "=Z_BOX + controlled.xps"
+   ]
+  },
+  {
+   "id": "seed-1",
+   "name": "Module tray 530 x 310",
+   "material": "bought",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    308,
+    528,
+    55
+   ],
+   "at": [
+    "=TX + controlled.side_t + 3",
+    "=TY + controlled.side_t + 8",
+    "=Z_SAND"
+   ]
+  },
+  {
+   "id": "seed-2",
+   "name": "Module tray 530 x 310",
+   "material": "bought",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    308,
+    528,
+    55
+   ],
+   "at": [
+    "=TX + controlled.side_t + 315",
+    "=TY + controlled.side_t + 8",
+    "=Z_SAND"
+   ]
+  },
+  {
+   "id": "seed-3",
+   "name": "Module tray 530 x 310",
+   "material": "bought",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    308,
+    528,
+    55
+   ],
+   "at": [
+    "=TX + controlled.side_t + 627",
+    "=TY + controlled.side_t + 8",
+    "=Z_SAND"
+   ]
+  },
+  {
+   "id": "seed-4",
+   "name": "Module tray 530 x 310",
+   "material": "bought",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    308,
+    528,
+    55
+   ],
+   "at": [
+    "=TX + controlled.side_t + 939",
+    "=TY + controlled.side_t + 8",
+    "=Z_SAND"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the posts pass between the bench's end legs with 5 or more to spare",
+   "expr": "=controlled.post_y - bench.leg_y - bench.slat >= 5 and controlled.post_y + controlled.b <= bench.width / 2"
+  },
+  {
+   "id": "C2",
+   "what": "the light hangs in one of the drilled holes",
+   "expr": "=abs((controlled.hang - controlled.hole_1) / controlled.hole_step - round((controlled.hang - controlled.hole_1) / controlled.hole_step)) < 0.001 and controlled.hang >= controlled.hole_1 and controlled.hang <= controlled.hole_1 + (controlled.holes - 1) * controlled.hole_step"
+  },
+  {
+   "id": "C3",
+   "what": "20 or more of wood stay above the highest hole",
+   "expr": "=bench.low + controlled.post_l - controlled.hole_1 - (controlled.holes - 1) * controlled.hole_step - 5 >= 20"
+  },
+  {
+   "id": "C4",
+   "what": "the strip hangs 280 to 320 above the module trays",
+   "expr": "=280 <= Z_STRIP - Z_SAND - 55 and Z_STRIP - Z_SAND - 55 <= 320"
+  },
+  {
+   "id": "C5",
+   "what": "no slot for a bar lies within 5 of a pin's hole of 10",
+   "expr": "=min(abs(controlled.bar_1 - PIN_Y), abs(controlled.bar_2 - PIN_Y), abs(controlled.bar_3 - PIN_Y), abs(controlled.bar_4 - bench.width + PIN_Y), abs(controlled.bar_5 - bench.width + PIN_Y), abs(controlled.bar_6 - bench.width + PIN_Y)) >= 5 + 5"
+  },
+  {
+   "id": "C6",
+   "what": "the strips lie alike on both sides of the bench's middle",
+   "expr": "=abs(controlled.bar_1 + controlled.bar_6 + controlled.flange - bench.width) <= 1 and abs(controlled.bar_2 + controlled.bar_5 + controlled.flange - bench.width) <= 1 and abs(controlled.bar_3 + controlled.bar_4 + controlled.flange - bench.width) <= 1"
+  },
+  {
+   "id": "C7",
+   "what": "a strip ends 30 or more before the end of its bar",
+   "expr": "=(BAR_L - controlled.strip_l) / 2 >= 30"
+  },
+  {
+   "id": "C8",
+   "what": "a rod reaches through post, block and rail with washers and lock nuts, and one thread or more beyond",
+   "expr": "=controlled.rod_l >= controlled.b + bench.end_x + bench.t + 2 * (2 + 8) + 3"
+  },
+  {
+   "id": "C9",
+   "what": "a pin reaches through post and batten with washers and lock nuts",
+   "expr": "=controlled.pin_l >= 2 * controlled.b + 2 * (2 + 8) + 3"
+  },
+  {
+   "id": "C10",
+   "what": "the tray stands on the bench with 50 or more free on each side",
+   "expr": "=TX >= 50 and TY >= 50"
+  },
+  {
+   "id": "C11",
+   "what": "four module trays of 530 x 310 fit in the tray",
+   "expr": "=controlled.tray_l >= 4 * 310 and controlled.tray_w >= 530"
+  },
+  {
+   "id": "C12",
+   "what": "the heating cable's rows fit in the tray, 15 or more from the sides",
+   "expr": "=(controlled.runs - 1) * controlled.pitch + 30 <= controlled.tray_w and controlled.run_l + 2 * 15 <= controlled.tray_l"
+  },
+  {
+   "id": "C13",
+   "what": "the sand stays 20 or more below the tray's rim",
+   "expr": "=controlled.side_h - controlled.xps - controlled.sand >= 20"
+  },
+  {
+   "id": "C14",
+   "what": "the insulation comes out of one board of 585 x 2485",
+   "expr": "=controlled.tray_w <= 585 and controlled.tray_l <= 2485"
+  },
+  {
+   "id": "C15",
+   "what": "two posts come out of a batten of 3000 with cuts of 4",
+   "expr": "=2 * controlled.post_l + 4 <= 3000"
+  }
+ ]
+}

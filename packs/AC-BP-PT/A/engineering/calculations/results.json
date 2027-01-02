@@ -1,0 +1,193 @@
+{
+ "pack": "AC-BP-PT",
+ "revision": "A",
+ "parameters_sha256_12": "c1b69a6a4cdc",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "posts and rafters do not break, buckling included",
+   "action": 0.6444457425327372,
+   "resistance": 1.0,
+   "unit": "-",
+   "utilisation": 0.6444457425327372,
+   "pass": true,
+   "notes": "wind across, pressure inside + snow both; moment 0.79 kNm, force 1.30 kN"
+  },
+  {
+   "id": "S2",
+   "title": "posts and rafters do not shear",
+   "action": 0.22209911908759505,
+   "resistance": 1.0,
+   "unit": "-",
+   "utilisation": 0.22209911908759505,
+   "pass": true,
+   "notes": "wind across, suction inside + snow left"
+  },
+  {
+   "id": "S3",
+   "title": "the screws of an eave hold",
+   "action": 673.9031005265288,
+   "resistance": 711.9851764999505,
+   "unit": "N",
+   "utilisation": 0.9465128246621236,
+   "pass": true,
+   "notes": "wind across, pressure inside + snow both; 0.79 kNm at the joint; 20 screws in each member, both faces"
+  },
+  {
+   "id": "S4",
+   "title": "the eave plates do not break",
+   "action": 0.18058944478940042,
+   "resistance": 1.0,
+   "unit": "-",
+   "utilisation": 0.18058944478940042,
+   "pass": true,
+   "notes": "wind across, pressure inside + snow both"
+  },
+  {
+   "id": "S5",
+   "title": "the screws of the ridge hold",
+   "action": 0.24377457725702575,
+   "resistance": 1.0,
+   "unit": "-",
+   "utilisation": 0.24377457725702575,
+   "pass": true,
+   "notes": "wind along; 1.39 kN"
+  },
+  {
+   "id": "S6",
+   "title": "the screws between post and stub hold",
+   "action": 229.53573928992165,
+   "resistance": 492.9448937486564,
+   "unit": "N",
+   "utilisation": 0.46564178308936444,
+   "pass": true,
+   "notes": "snow both"
+  },
+  {
+   "id": "S7",
+   "title": "the soil carries a stub",
+   "action": 72.11690986392313,
+   "resistance": 100,
+   "unit": "kN/m2",
+   "utilisation": 0.7211690986392313,
+   "pass": true,
+   "notes": "snow both + wind across, suction inside; 2.26 kN on stub and two cleats"
+  },
+  {
+   "id": "S8",
+   "title": "the soil above the cleats holds a stub down",
+   "action": 1127.6666917404857,
+   "resistance": 1257.0829568664644,
+   "unit": "N",
+   "utilisation": 0.8970503383097523,
+   "pass": true,
+   "notes": "wind along; soil spreading 1 in 4 above the cleats"
+  },
+  {
+   "id": "S9",
+   "title": "the cleats stay on the stub",
+   "action": 324.52609438765404,
+   "resistance": 492.9448937486564,
+   "unit": "N",
+   "utilisation": 0.6583415276295042,
+   "pass": true,
+   "notes": "6 screws"
+  },
+  {
+   "id": "S10",
+   "title": "the soil holds a stub sideways",
+   "action": 1122.4592888488553,
+   "resistance": 1328.5607343749996,
+   "unit": "N",
+   "utilisation": 0.8448686309978133,
+   "pass": true,
+   "notes": "wind across, pressure inside + snow both; Broms' formula for a short stiff post, with the heel board; safety 1.4"
+  },
+  {
+   "id": "S11",
+   "title": "the hip boards hold the roof film",
+   "action": 428.09987122472086,
+   "resistance": 568.5265348823151,
+   "unit": "N",
+   "utilisation": 0.7529989278571447,
+   "pass": true,
+   "notes": "wind along the tunnel; 1284 N at each post"
+  },
+  {
+   "id": "S12",
+   "title": "the battens hold the roof film",
+   "action": 321.07490341854066,
+   "resistance": 568.5265348823151,
+   "unit": "N",
+   "utilisation": 0.5647491958928585,
+   "pass": true,
+   "notes": "a screw every 250 mm"
+  },
+  {
+   "id": "S13",
+   "title": "the diagonal boards hold the tunnel lengthwise",
+   "action": 139.32275129892838,
+   "resistance": 568.5265348823151,
+   "unit": "N",
+   "utilisation": 0.2450593644283783,
+   "pass": true,
+   "notes": "1741 N on both ends' faces, shared by four side braces"
+  },
+  {
+   "id": "S14",
+   "title": "a door stud does not break",
+   "action": 6.782808342900412,
+   "resistance": 18.20471689796434,
+   "unit": "N/mm2",
+   "utilisation": 0.37258521409134737,
+   "pass": true,
+   "notes": "1.01 kN/m over 1908 mm"
+  },
+  {
+   "id": "S15",
+   "title": "the ridge sinks little under full snow",
+   "action": 3.577108873418678,
+   "resistance": 29.0,
+   "unit": "mm",
+   "utilisation": 0.12334858184202337,
+   "pass": true,
+   "notes": "elastic 2.4 mm, half as much again for creep and slip; limit span / 100, own choice"
+  },
+  {
+   "id": "S16",
+   "title": "the frame leans little in the wind",
+   "action": 15.553778615219818,
+   "resistance": 40.833333333333336,
+   "unit": "mm",
+   "utilisation": 0.3809088640461996,
+   "pass": true,
+   "notes": "ridge, elastic 10.4 mm, half as much again for slip in the joints; limit height / 60, own choice"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.947,
+ "governing_check": "S3",
+ "notes": {
+  "solver_error_percent": -0.0,
+  "stick_eave": 1.31,
+  "stick_timber": 0.97,
+  "qp_N_m2": 422,
+  "snow_roof_kN_m2": 0.7,
+  "area_m2": 18.1,
+  "kc": 0.47,
+  "screw_ply_Rk_N": 1028,
+  "screw_board_Rk_N": 821,
+  "up_kN": 1.13,
+  "down_kN": 2.26,
+  "side_kN": 1.12,
+  "cases": 18
+ },
+ "assumptions": [
+  "A1: timber, boards and film weigh 0.06 kN on each metre of frame.",
+  "A2: snow slides off the 45 degree film: shape factor 0.4, on both slopes or half of it on one. Wind with doors and sides shut: inside pressure +0.2 or -0.3.",
+  "A3: garden soil of 17 kN/m3 and 30 degrees friction, well tamped round the stubs; it carries 100 kN/m2 at 700 mm depth.",
+  "A4: a deck screw 4.5 mm has a 3.0 mm core and steel of 600 N/mm2; birch plywood has 630 kg/m3 and 35 N/mm2 on edge. These are low values, not the makers'.",
+  "A5: frost is not calculated. The stubs end above the depth of frost and can lift."
+ ]
+}

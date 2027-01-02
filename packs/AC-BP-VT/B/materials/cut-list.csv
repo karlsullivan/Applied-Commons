@@ -1,0 +1,13 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+A,Top,PLY18,1,1000,620,18,2500,1,smooth side up
+B,Layer of a main rib,PLY18,4,964,100,18,2500,4,two glued to one rib of 36
+C,Edge rib,PLY18,2,1000,100,18,2500,2,
+D,Cross rib,PLY18,4,524,100,18,2500,4,two of them notched
+E,Mount pad,PLY18,4,253,150,18,2500,4,
+F,Seat,PLY18,2,620,150,18,2500,2,
+G,Back panel,PLY18,1,1000,360,18,2500,1,
+H,End panel,PLY18,2,620,360,18,2500,2,
+J,Leg,C24-45x95,4,551,95,45,3600,3,
+K,Rail,C24-45x95,4,1000,95,45,3600,3,
+L,Clamp beam,C24-45x95,2,620,45,35,3600,2,both ripped from one length of 620; no knot larger than 10
+M,Stiffener for a mould of AC-BP-PM,B45,16,350,45,45,3000,8,four for each mould

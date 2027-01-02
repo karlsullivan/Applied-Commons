@@ -1,0 +1,671 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-MV",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "C",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Moxon vise, twin-screw, clamped to a bench top",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "controlled": {
+  "chop_length": {
+   "value": 700,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "chop_height": {
+   "value": 95,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "lamina_thickness": {
+   "value": 45,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "screw_centres": {
+   "value": 540,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "max_opening": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "model_opening": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "board_width_max": {
+   "value": 500,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "work_thickness_max": {
+   "value": 75,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "base_length": {
+   "value": 700,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "base_depth": {
+   "value": 250,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "base_thickness": {
+   "value": 18,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "wheel_across_flats": {
+   "value": 150,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "wheel_thickness": {
+   "value": 18,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "bolt_x": {
+   "value": 300,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  },
+  "bolt_y": {
+   "value": -200,
+   "unit": "mm",
+   "source": "design choice (design-basis.md, Form and size)"
+  }
+ },
+ "limits": {
+  "screw_centres_min": {
+   "value": 400,
+   "unit": "mm",
+   "source": "range the form is drawn for (design-basis.md)"
+  },
+  "screw_centres_max": {
+   "value": 620,
+   "unit": "mm",
+   "source": "range the form is drawn for (design-basis.md)"
+  },
+  "chop_length_min": {
+   "value": 560,
+   "unit": "mm",
+   "source": "range the form is drawn for (design-basis.md)"
+  },
+  "chop_length_max": {
+   "value": 780,
+   "unit": "mm",
+   "source": "range the form is drawn for (design-basis.md)"
+  },
+  "max_opening_min": {
+   "value": 60,
+   "unit": "mm",
+   "source": "range the form is drawn for (design-basis.md)"
+  },
+  "max_opening_max": {
+   "value": 100,
+   "unit": "mm",
+   "source": "range the form is drawn for (design-basis.md)"
+  },
+  "note": {
+   "value": "chop_length = screw_centres + 160 keeps 80 mm of chop outside each rod; base_length = chop_length; bolt_x = chop_length / 2 - 50. Change a value only together with design/model.json and engineering/calculations/calc.py, and run both",
+   "unit": "text",
+   "source": "design-basis.md, Form and size"
+  }
+ },
+ "hardware": {
+  "rod_diameter": {
+   "value": 16,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "rod_pitch": {
+   "value": 2,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "rod_stress_area": {
+   "value": 157,
+   "unit": "mm2",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "rod_length": {
+   "value": 340,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "rod_yield": {
+   "value": 640,
+   "unit": "N/mm2",
+   "source": "property class 8.8, EN 1993-1-8 Table 3.1"
+  },
+  "rod_tensile": {
+   "value": 800,
+   "unit": "N/mm2",
+   "source": "property class 8.8, EN 1993-1-8 Table 3.1"
+  },
+  "rod_mass_per_m": {
+   "value": 1.26,
+   "unit": "kg/m",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "nut_across_flats": {
+   "value": 24,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "nut_height": {
+   "value": 13,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "washer_outer": {
+   "value": 50,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "washer_inner": {
+   "value": 17,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "washer_thickness": {
+   "value": 3,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "plate_width": {
+   "value": 50,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "plate_hole": {
+   "value": 18,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "plate_thickness": {
+   "value": 5,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "counterbore_diameter": {
+   "value": 30,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "counterbore_depth": {
+   "value": 16,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "rear_hole": {
+   "value": 18,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "front_hole": {
+   "value": 20,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "wheel_hole": {
+   "value": 18,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "wheel_recess_depth": {
+   "value": 12,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "nut_proud": {
+   "value": 1,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "acorn_height": {
+   "value": 29,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "acorn_engagement": {
+   "value": 16,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "rear_end_past_nut": {
+   "value": 2.2,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_diameter": {
+   "value": 10,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_length": {
+   "value": 60,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_thread_length": {
+   "value": 26,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_hole": {
+   "value": 11,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_head_diameter": {
+   "value": 25,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_washer_outer": {
+   "value": 30,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_washer_inner": {
+   "value": 10.5,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "bolt_washer_thickness": {
+   "value": 2.5,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "wing_nut_thread_min": {
+   "value": 12,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_diameter": {
+   "value": 5,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_length": {
+   "value": 70,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_thread": {
+   "value": 35,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_head": {
+   "value": 10,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screws_per_row": {
+   "value": 6,
+   "unit": "count",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_rows": {
+   "value": "22.5 and 67.5 mm behind the jaw face: the centre lines of the two laminae",
+   "unit": "text",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_x1": {
+   "value": 60,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_x2": {
+   "value": 180,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  },
+  "base_screw_x3": {
+   "value": 300,
+   "unit": "mm",
+   "source": "fastener standards (sources S7) and design-basis.md, Form and size"
+  }
+ },
+ "duty": {
+  "hand_torque_normal_Nm": {
+   "value": 5,
+   "unit": "N m",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "hand_torque_max_Nm": {
+   "value": 20,
+   "unit": "N m",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "jam_torque_Nm": {
+   "value": 40,
+   "unit": "N m",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "nut_factor": {
+   "value": 0.2,
+   "unit": "ratio",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "steel_friction": {
+   "value": 0.15,
+   "unit": "ratio",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "nut_bearing_radius": {
+   "value": 10.5,
+   "unit": "mm",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "jaw_friction": {
+   "value": 0.3,
+   "unit": "ratio",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "push_across_N": {
+   "value": 100,
+   "unit": "N",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "push_along_N": {
+   "value": 150,
+   "unit": "N",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "vertical_work_N": {
+   "value": 300,
+   "unit": "N",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "edge_force_N": {
+   "value": 750,
+   "unit": "N",
+   "source": "EN 527-2:2016 4.3"
+  },
+  "edge_force_basis": {
+   "value": "EN 527-2:2016 4.3 (test method EN 1730:2012 7.2), applied at the front top edge of the front chop at maximum opening",
+   "unit": "text",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  },
+  "safety_factor": {
+   "value": 1.5,
+   "unit": "ratio",
+   "source": "EN 1990, variable actions"
+  },
+  "work_above_jaws": {
+   "value": 50,
+   "unit": "mm",
+   "source": "design-basis.md, Duty and assumptions A1 to A7"
+  }
+ },
+ "materials": {
+  "timber": {
+   "value": "C24 to EN 338, planed, kiln dried",
+   "unit": "text",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "f_m_k": {
+   "value": 24,
+   "unit": "N/mm2",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "f_c_90_k": {
+   "value": 2.5,
+   "unit": "N/mm2",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "f_c_0_k": {
+   "value": 21,
+   "unit": "N/mm2",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "f_v_k": {
+   "value": 4.0,
+   "unit": "N/mm2",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "k_cr": {
+   "value": 0.67,
+   "unit": "ratio",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "rho_k": {
+   "value": 350,
+   "unit": "kg/m3",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "E_0_mean": {
+   "value": 11000,
+   "unit": "N/mm2",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "rho_mean": {
+   "value": 420,
+   "unit": "kg/m3",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "k_mod_short": {
+   "value": 0.9,
+   "unit": "ratio",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "gamma_M_timber": {
+   "value": 1.3,
+   "unit": "ratio",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "washer_bearing_factor": {
+   "value": 3.0,
+   "unit": "ratio",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "gamma_M0_steel": {
+   "value": 1.0,
+   "unit": "ratio",
+   "source": "EN 1993-1-1 6.1"
+  },
+  "gamma_M2_steel": {
+   "value": 1.25,
+   "unit": "ratio",
+   "source": "EN 1993-1-8 Table 2.1"
+  },
+  "plywood_mass_per_m2": {
+   "value": 12.2,
+   "unit": "kg/m2",
+   "source": "AC-BP-WB revision B, sources S4"
+  },
+  "steel_density": {
+   "value": 7850,
+   "unit": "kg/m3",
+   "source": "EN 1991-1-1 Annex A"
+  },
+  "plate_f_y": {
+   "value": 200,
+   "unit": "N/mm2",
+   "source": "assumption A8"
+  },
+  "plate_basis": {
+   "value": "anchor plate = square washer DIN 436 M16 (50 x 50 x 5, hole 18), steel 100 HV; f_y taken as 200 N/mm2 (assumption A8)",
+   "unit": "text",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "plywood_f_c_k": {
+   "value": 27.2,
+   "unit": "N/mm2",
+   "source": "Handbook of Finnish Plywood, birch 18 mm, 13 plies (sources S11), Table 3-2, along the face grain"
+  },
+  "gamma_M_plywood": {
+   "value": 1.2,
+   "unit": "ratio",
+   "source": "EN 1995-1-1 Table 2.3"
+  },
+  "plywood_f_m_k": {
+   "value": 34.1,
+   "unit": "N/mm2",
+   "source": "Handbook of Finnish Plywood, birch 18 mm, 13 plies (sources S11), Table 3-2, across the face grain"
+  },
+  "k_mod_permanent_plywood": {
+   "value": 0.6,
+   "unit": "ratio",
+   "source": "EN 1995-1-1 Table 3.1"
+  },
+  "screw_f_ax_k": {
+   "value": 11.0,
+   "unit": "N/mm2",
+   "source": "assumption A11"
+  },
+  "screw_f_head_k": {
+   "value": 8.0,
+   "unit": "N/mm2",
+   "source": "ETA-11/0030, wood-based panels 12 to 20 mm (assumption A11)"
+  },
+  "screw_rho_a": {
+   "value": 350,
+   "unit": "kg/m3",
+   "source": "ETA-11/0030"
+  },
+  "screw_basis": {
+   "value": "structural wood screw 5 x 70, partly threaded, with a European Technical Assessment; f_ax,k at 350 kg/m3; f_head,k for wood-based panels 12 to 20 mm thick, panel density taken at no more than 380 kg/m3 (assumption A11): check the chosen screw's assessment",
+   "unit": "text",
+   "source": "EN 338 and EN 1995-1-1 (sources S2, S3)"
+  },
+  "screw_head_rho_k": {
+   "value": 380,
+   "unit": "kg/m3",
+   "source": "ETA-11/0030, 3.9"
+  },
+  "plywood_f_c_across_k": {
+   "value": 24.8,
+   "unit": "N/mm2",
+   "source": "Handbook of Finnish Plywood, birch 18 mm, 13 plies (sources S11), Table 3-2, across the face grain"
+  },
+  "plywood_f_v_k": {
+   "value": 9.5,
+   "unit": "N/mm2",
+   "source": "Handbook of Finnish Plywood, birch 18 mm, 13 plies (sources S11), Table 3-7, panel shear"
+  },
+  "plywood_min_thickness": {
+   "value": 17.1,
+   "unit": "mm",
+   "source": "EN 315 tolerance on 18 mm, as AC-BP-WB revision B"
+  }
+ },
+ "host_bench": {
+  "name": {
+   "value": "AC-BP-WB revision B (the companion bench)",
+   "unit": "text",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "mass": {
+   "value": 43.7,
+   "unit": "kg",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "height": {
+   "value": 900,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "top_thickness": {
+   "value": 18,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "rail_inner_face_from_edge": {
+   "value": 70,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "com_inside_tipping_edge": {
+   "value": 218,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "top_edge_outside_tipping_edge": {
+   "value": 70,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "shelf_com_inside_tipping_edge": {
+   "value": 218,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "tipping_edges_apart": {
+   "value": 460,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "ballast_kg": {
+   "value": 100,
+   "unit": "kg",
+   "source": "check B2"
+  },
+  "ballast_basis": {
+   "value": "five 20 kg bags of sand or gravel side by side along the shelf",
+   "unit": "text",
+   "source": "design choice"
+  },
+  "shelf_span": {
+   "value": 505,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "shelf_strip_width": {
+   "value": 200,
+   "unit": "mm",
+   "source": "one bag's narrowest contact, a lower bound"
+  },
+  "fixings": {
+   "value": 2,
+   "unit": "count",
+   "source": "design choice"
+  },
+  "fixing_capacity_N": {
+   "value": 500,
+   "unit": "N",
+   "source": "requirement, check B3"
+  },
+  "ballast_bags": {
+   "value": 5,
+   "unit": "count",
+   "source": "design choice"
+  },
+  "lower_rail_length": {
+   "value": 1010,
+   "unit": "mm",
+   "source": "AC-BP-WB revision B (sources S9)"
+  },
+  "joint_screw_short_N": {
+   "value": 966.04,
+   "unit": "N",
+   "source": "AC-BP-WB revision B, results.md, JOINT-VERT (short-term)"
+  }
+ }
+}

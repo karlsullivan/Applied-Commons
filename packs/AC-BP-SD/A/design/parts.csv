@@ -1,0 +1,25 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,1,"Hoe, pole",AC-BP-WH,,box,1170,95,45,hoe-pole
+P02,2,"Hoe, cheek",AC-BP-WH,,box,625,190,18,hoe-cheek-l hoe-cheek-r
+P03,1,"Hoe, grip",AC-BP-WH,,box,500,45,45,hoe-grip
+P04,1,"Hoe, middle block",AC-BP-WH,,box,155,95,45,hoe-block
+P05,2,"Hoe, two packers",AC-BP-WH,,box,155,60,36,hoe-pack-l hoe-pack-r
+P06,1,"Hoe, axle",AC-BP-WH,,cylinder,116,12,,hoe-axle
+P07,1,"Hoe, pole pivot",AC-BP-WH,,cylinder,116,12,,hoe-polepin
+P08,1,"Hoe, wheel",AC-BP-WH,,cylinder,36,350,,hoe-wheel
+P09,2,Side plate,birch plywood,18 mm,box,618,230,18,side-l side-r
+P10,2,"End board, stem",birch plywood,18 mm,box,173,56,18,stem-front stem-rear
+P11,2,Throat plate,birch plywood,18 mm,box,173,100,18,throat-l throat-r
+P12,2,"End board, upper part",birch plywood,18 mm,box,155,77,18,top-front top-rear
+P13,2,Bearing cover,birch plywood,18 mm,box,110,70,18,cover-l cover-r
+P14,2,Hopper slope,birch plywood,18 mm,box,102.4,100,18,slope-l slope-r
+P15,2,Press disc,birch plywood,18 mm,cylinder,18,200,,disc-l disc-r
+P16,2,Bearing 6201-2RS,bought,12 x 32 x 10,cylinder,10,32,,bearing-l bearing-r
+P17,2,Block,plastic PE-HD,20 mm,box,173,29,20,block-front block-rear
+P18,1,Seed roller,plastic PE-HD,20 mm,cylinder,19,60,,roller
+P19,2,Opener bolt,steel,M8 x 40,cylinder,40,8,,bolt-1 bolt-2
+P20,1,Pivot rod,steel 8.8,M12,cylinder,225,12,,pivot
+P21,1,Stop rod,steel 8.8,M12,cylinder,225,12,,stop
+P22,1,Axle,steel 8.8,M12,cylinder,222,12,,axle
+P23,1,Opener,steel S235,flat 40 x 4,box,306,40,4,opener
+P24,2,Tube,steel tube,16 mm,cylinder,21.5,16,,tube-l tube-r

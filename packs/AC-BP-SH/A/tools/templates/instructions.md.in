@@ -1,0 +1,48 @@
+# Construction instructions: {{id}} revision {{revision}}
+
+**DRAFT, NOT BUILD-READY.** These steps have not been checked by an independent reviewer or by a physical build.
+
+The steps make one sawhorse; make the second the same way. Time: an estimate, not a measured figure, is 3 to 4 hours for the pair's cutting and 2 hours to assemble each, for one competent person. Work on the workbench (AC-BP-WB).
+
+## Before you start
+
+- Tools: see materials/tools.csv. Material: see materials/bom.csv.
+- Safety: wear eye and hearing protection when sawing and drilling, and a dust mask when sanding. Clamp the workpiece; never hold it by hand while sawing. Keep both hands behind the saw's cutting line.
+- All dimensions are in millimetres. Let the timber stand in the workshop for a few days before cutting.
+
+## Parts (for the pair)
+
+{{cut_table}}
+
+## Steps
+
+1. **Cut the timber.** Follow SH-004 and materials/stock-plan.csv: {{n_boards}} lengths of {{stock_length}} mm.
+   - P01 beam {{P01.length}} and P05 stretcher {{P05.length}}: square ends.
+   - P02 legs: {{P02.length}} along each edge, both ends cut at {{splay}} degrees from square and parallel to each other, so that each leg is a long parallelogram (SH-002). Set a bevel gauge or the saw to {{splay}} degrees once, mark all eight legs from one edge, and cut them with a stop block. Each uses {{P02.stock}} mm of stock.
+   - P03 cleats: {{P03.length}}, square ends.
+   - P04 spreaders: {{P04.length}} on the long edge, both ends at {{splay}} degrees, sloping inwards towards the short edge (a trapezoid, SH-002).
+   [figure step-1]
+2. **Cut and drill the plywood.** Cut the P07 web {{P07.length}} x {{P07.width}}. Cut each P06 gusset from a {{P06.length}} x {{P06.width}} rectangle to the six-sided outline on SH-002: top edge {{cleat_length}}, square for 45 mm down, then sloping out to the full width. Mark and drill the holes ({{pilot5}} mm, countersunk) from SH-002 or plywood-parts.dxf.
+3. **Counterbore the timber parts** before assembly (SH-003):
+   - each cleat P03: two holes on the middle of its length, {{beam_x1}} and {{beam_x2}} mm from the edge that will face outwards, from the face that will be underneath: counterbore {{cb_cleat}}, then a {{pilot5}} mm hole through;
+   - each spreader P04: four holes on the face that will be inside, positions on SH-002: counterbore {{cb_spreader}}, then {{pilot5}} mm through; and one hole up through the middle of its long (bottom) edge, in the middle of its thickness: counterbore {{cb_stretcher}}, then {{pilot6}} mm through.
+4. **Assemble an end frame.** Lay two legs on the bench, outer faces up, with their top ends on one straight line and their inner top corners touching. Lay a gusset on them, its top edge 45 mm (the cleat's thickness) above the line of the leg tops and its sloping edges flush with the legs' outer edges: the gusset sets the splay. Drive three 5 x 45 screws through the gusset into each leg. Turn the frame over, gusset down. Put a cleat on the gusset's top strip, tight against both leg tops, its ends flush with the gusset's edges and its counterbores facing the legs. Clamp it, turn the frame back over and drive two 5 x 45 screws through the gusset into the cleat.
+   [figure step-2]
+5. **Fit the spreader.** With the frame gusset down, place a spreader across the legs' inner faces, long edge down, its top {{spreader_top}} mm above the feet and its ends flush with the legs' outer edges. Drive two 5 x 70 screws through its counterbores into each leg. Check the outside width at the feet: {{foot_spread}} mm.
+6. **Make the second end frame** the same way, and check that the two match by laying one on the other.
+   [figure step-3]
+7. **Fit the beam.** Lay the beam upside down on the bench. Stand both end frames upside down on it, cleats on the beam, with the legs' outer faces {{frame_gap}} mm apart, so that the beam overhangs {{beam_overhang}} mm at each end, and the beam on the middle of each cleat. Square the frames to the beam. Drive two 5 x 70 screws through each cleat's counterbores into the beam.
+   [figure step-4]
+8. **Fit the stretcher.** Lay the sawhorse on its side. Put the stretcher on the two spreaders, under the beam and in line with it, its ends flush with the spreaders' outer faces. Clamp it and drive one 6 x 100 screw up through each spreader's bottom counterbore into it.
+   [figure step-5]
+9. **Fit the web.** With the sawhorse still on its side, lay the web against the side of the beam and the stretcher, its top edge {{web_top_below}} mm below the top of the beam and its bottom edge flush with the bottom of the stretcher, centred between the cleats. Drive two rows of {{n_web_row}} screws 5 x 45 through the web, one row into the beam and one into the stretcher.
+   [figure step-6]
+10. **Finish.** Stand the sawhorse up. Round over exposed edges and sand off splinters. Write on the beam: "No steel in the top {{steel_free}} mm: set the saw to cut no deeper." Print design/drawings/nameplate.svg at full size (100 x 60 mm) on weatherproof label stock, fill in maker and build date, and fix it to the outside of an end frame's gusset.
+11. **Make the second sawhorse**, then commission both: commissioning/acceptance-tests.md.
+
+## Inspection points
+
+- After step 1: the eight legs lie on top of each other with edges and ends flush.
+- After step 3: every cleat counterbore is {{cb_cleat}}; a deeper counterbore puts the screw tip closer to the beam top.
+- After step 6: the end frames match; the feet are {{foot_spread}} mm apart outside.
+- After step 9: the sawhorse stands without rocking; no screw head stands proud.

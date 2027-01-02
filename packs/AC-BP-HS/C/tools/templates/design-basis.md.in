@@ -1,0 +1,56 @@
+# Design basis: {{id}} revision {{revision}}
+
+## Use
+
+One seated user shaves wood with a drawknife or spokeshave: tool handles, stakes, shakes, chair parts, spoons roughed out. Indoors or under a roof (service class {{service_class}}); it may be carried outside in dry weather.
+
+## The mechanism
+
+A rigid frame, two arms (P08) joined by a foot bar (P09) and a crossbar (P11), turns on one rod through the main posts, {{pivot_to_table_top}} mm below the table's top measured square to it. The feet push the foot bar away; the crossbar comes back and down on the work. There is no link and no second pivot.
+
+- The crossbar meets the table at every thickness from {{work_min}} to {{work_max}} mm, in two pairs of holes: {{bar_radius_lower}} mm above the pivot for {{work_min}} to {{work_change}} mm, {{bar_radius_upper}} mm for {{work_change}} to {{work_max}} mm.
+- Grip is {{ratio_min}} to {{ratio_max}} times the foot push (results.md, "The clamp").
+- Let go, the frame hangs open: gap about {{gap_lower}} mm in the lower holes and {{gap_upper}} mm in the upper ones.
+- The pull drags the crossbar towards the user, which tightens the grip. The calculated hold leaves this out.
+
+## Duty
+
+| Load | Value | Basis |
+|---|---|---|
+| Drawknife pull to hold | {{drawknife_pull}} N | assumption, measured in T4 |
+| Foot push for that hold | {{design_foot_force}} N or less | assumption: the pull's own reaction plus 100 N; measured in T4 |
+| Foot push, strength | {{max_foot_force}} N | about what seat friction and the pull can hold the user against |
+| Pull, strength | {{max_pull}} N | assumption |
+| User | {{user_mass}} kg, x {{user_dynamic}} for sitting down hard | chosen |
+| Friction, wood on wood | {{friction}}, at both faces of the work | low end for smooth dry wood; USDA Wood Handbook gives 0.3 to 0.5 dry, 0.7 to 0.9 near fibre saturation (S11) |
+
+Pull and foot push both act through the user's body, so they do not tip the horse. The tipping checks take a {{side_push}} N push from outside.
+
+## Fit
+
+- Seat {{seat_height}} mm. Allowed 440 to 500: change `seat_height` and rebuild; do not shorten finished legs, because the arms need their clearance from the floor.
+- Small user: reach is checked for women of the 5th percentile (back of knee to sole {{leg_reach_popliteal}} mm, S8; buttock to back of knee {{leg_reach_thigh}} mm, S12), sitting well forward. It passes only with little to spare, so a smaller user must try the reach first (REACH {{u.REACH}}).
+- The clamp frame is 275 mm wide over the arms; the thighs pass outside it.
+- The foot bar's centre is {{foot_lo}} to {{foot_hi}} mm above the floor.
+
+## Limits
+
+| Parameter | Range |
+|---|---|
+| Seat height | 440 to 500 mm |
+| Beam length | 1265 to 1400 mm |
+| Table slope | 12 to 18 degrees |
+| Work | {{work_min}} to {{work_max}} mm |
+
+A combination inside the ranges can still fail a check: `build.py` reports it. Timber is 45 x 95 mm, {{grade}} or better.
+
+## Acceptance
+
+T1 to T6 in commissioning/acceptance-tests.md, all passed and recorded, and an independent review.
+
+## What is assumed and open
+
+- Pull, foot push and friction are not measured.
+- Bark, sap film, mud or ice lowers friction below the value used.
+- Softwood arms, table and crossbar wear: life is not known.
+- Thin, flexible work (chair spindles) can buckle under the crossbar rather than hold.

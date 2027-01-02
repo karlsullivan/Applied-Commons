@@ -1,0 +1,18 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Long board,DECK28x145,10,1426,145,28,1426,3,
+P02,Short board,DECK28x145,10,830,145,28,830,5,
+P03,Corner post,BATTEN45,4,580,45,45,580,5,
+P04,Middle post,DECK28x145,2,580,145,28,580,7,stands on edge
+P05,Beam board,DECK28x145,2,830,145,28,830,5,side by side on edge
+P06,Bearer,BATTEN45,4,830,45,45,830,3,
+P07,Slat,DECK28x145,8,626,145,28,626,7,loose
+P08,Lid board,DECK28x145,14,725,145,28,725,6,
+P09,Lid batten,BATTEN45,6,790,45,45,790,3,
+P10a,"Wall sheet, long wall",XPS50,2,1185,585,50,1185,1,with P10b makes 1526
+P10b,"Wall sheet, long wall",XPS50,2,341,585,50,341,3,
+P10c,"Wall sheet, short wall",XPS50,2,886,585,50,886,1,
+P10d,Wall strip,XPS50,14,395,140,50,395,8,"4824 in all, above the sheets"
+P11a,"Lid sheet, upper",XPS50,4,790,251,50,790,2,between the battens
+P11b,"Lid sheet, lower",XPS50,2,790,585,50,790,1,with P11c makes 637
+P11c,"Lid strip, lower",XPS50,2,790,52,50,790,1,cut with P11a
+P12,Stake,DECK28x145,4,745,70,28,745,12,"two pieces of 745 ripped in half, one end pointed"

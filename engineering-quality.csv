@@ -1,0 +1,75 @@
+pack,revision,status,steps,missing_drawing,missing_tools,missing_details,missing_check,missing_correction,shown,latest,format,missing_step_svg,v2_presentation
+AC-BP-CB,A,review,7,,,,,1 2 3 4 5 6 7,False,False,legacy,4 5 6 7,incomplete
+AC-BP-CB,B,review,7,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-CF,A,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-CF,B,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-CH,B,review,9,,,,,,True,False,legacy,9,incomplete
+AC-BP-CH,C,review,9,,,,,1 2 3 4 5 6 7 8 9,False,True,legacy,9,incomplete
+AC-BP-CM,A,review,10,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-CM,B,review,10,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-CS,A,review,9,1 2 4 8 9,1 2 3 4 5 6 7 8 9,1 3 4 8 9,1 2 3 4 5 6 7 8 9,1 2 3 4 5 6 7 8 9,False,False,legacy,6 7 8 9,incomplete
+AC-BP-CS,B,review,13,,,,,1 2 3 4 5 6 7 8 9 10 11 12 13,False,False,legacy,6 7 8 9 10 11 12 13,incomplete
+AC-BP-CS,C,review,13,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-DR,B,review,11,1 2 6 9 10 11,1 2 3 4 5 6 7 8 9 10 11,2 3 5 7 8 9 10 11,2 4 6 7 8 10 11,1 2 3 4 5 6 7 8 9 10 11,False,False,legacy,7 8 9 10 11,incomplete
+AC-BP-DR,C,review,12,1 2 3 7 10 11 12,1 2 3 4 5 6 7 8 9 10 11 12,2 3 4 6 8 9 10 11 12,3 5 7 8 9 11 12,1 2 3 4 5 6 7 8 9 10 11 12,False,False,legacy,7 8 9 10 11 12,incomplete
+AC-BP-DR,D,review,12,,,,,,True,False,legacy,7 8 9 10 11 12,incomplete
+AC-BP-DR,E,instructions unavailable,0,,,,,,False,True,legacy,,incomplete
+AC-BP-EM,A,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-FC,A,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-FC,B,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-FC,C,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-FD,A,review,10,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-FL,A,instructions unavailable,0,,,,,,True,True,legacy,,incomplete
+AC-BP-FP,A,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-FS,A,review,10,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-FS,B,review,10,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-FS,C,review,10,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-FT,A,instructions unavailable,0,,,,,,True,True,legacy,,incomplete
+AC-BP-HP,A,instructions unavailable,0,,,,,,True,True,legacy,,incomplete
+AC-BP-HS,A,instructions unavailable,0,,,,,,False,False,legacy,,incomplete
+AC-BP-HS,B,review,6,,,,,1 2 3 4 5 6,False,False,legacy,5 6,incomplete
+AC-BP-HS,C,released,6,1 6,1 2 3 4 5 6,1 2 3 4 5 6,1 2 3 4 5 6,1 2 3 4 5 6,True,False,legacy,5 6,incomplete
+AC-BP-HS,D,review,12,,,,,,False,True,ac-assembly/2,,pass
+AC-BP-MV,A,instructions unavailable,0,,,,,,False,False,legacy,,incomplete
+AC-BP-MV,B,review,12,1 3 4 5 6 7 9,1 2 3 4 5 6 7 8 9 10 11 12,1 4 5 6 7 8 9 10 11 12,3 5 7 11,1 2 3 4 5 6 7 8 9 10 11 12,False,False,legacy,6 7 8 9 10 11 12,incomplete
+AC-BP-MV,C,released,12,1 3 4 5 6 7 9,1 2 3 4 5 6 7 8 9 10 11 12,1 4 5 6 7 8 9 10 11 12,3 5 7 11,1 2 3 4 5 6 7 8 9 10 11 12,True,False,legacy,6 7 8 9 10 11 12,incomplete
+AC-BP-MV,D,review,12,,,,,,False,True,ac-assembly/2,,pass
+AC-BP-OA,A,instructions unavailable,0,,,,,,True,True,legacy,,incomplete
+AC-BP-OF,A,released,11,1 10 11,1 2 3 4 5 6 7 8 9 10 11,4 9 10 11,5 10 11,1 2 3 4 5 6 7 8 9 10 11,True,False,legacy,9 10 11,incomplete
+AC-BP-OF,B,review,9,,,,,,False,True,ac-assembly/2,,pass
+AC-BP-PB,B,released,11,,,,,1 2 3 4 5 6 7 8 9 10 11,True,False,legacy,7 8 9 10 11,incomplete
+AC-BP-PB,C,review,11,,,,,1 2 3 4 5 6 7 8 9 10 11,False,True,legacy,7 8 9 10 11,incomplete
+AC-BP-PG,A,review,9,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-PG,B,review,9,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-PM,A,review,7,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-PM,B,review,7,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-PT,A,review,7,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-PT,B,review,7,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-RA,A,instructions unavailable,0,,,,,,True,True,legacy,,incomplete
+AC-BP-RB,A,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-RB,B,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-RB,C,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-RC,A,review,8,,,,,1 2 3 4 5 6 7 8,False,False,ac-assembly/1,,incomplete
+AC-BP-RC,B,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-RC,C,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-RS,A,instructions unavailable,0,,,,,,True,True,legacy,,incomplete
+AC-BP-RW,A,review,8,,,,,1 2 3 4 5 6 7 8,False,False,legacy,4 5 6 7 8,incomplete
+AC-BP-RW,B,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-RW,C,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-SD,A,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-SH,A,review,11,2 3 5 10 11,1 2 3 4 5 6 7 8 9 10 11,4 5 6 7 8 9 10 11,2 4 5 7 8 10 11,1 2 3 4 5 6 7 8 9 10 11,False,False,legacy,7 8 9 10 11,incomplete
+AC-BP-SH,B,review,11,,,,,,True,False,legacy,7 8 9 10 11,incomplete
+AC-BP-SH,C,instructions unavailable,0,,,,,,False,True,legacy,,incomplete
+AC-BP-SK,A,review,12,,,,,1 2 3 4 5 6 7 8 9 10 11 12,False,False,ac-assembly/1,,incomplete
+AC-BP-SK,B,review,12,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-ST,B,released,14,,,,,1 2 3 4 5 6 7 8 9 10 11 12 13 14,True,False,legacy,7 8 9 10 11 12 13 14,incomplete
+AC-BP-ST,C,review,12,,,,,,False,True,ac-assembly/2,,pass
+AC-BP-TC,A,instructions unavailable,0,,,,,,False,False,legacy,,incomplete
+AC-BP-TC,B,review,11,,,,,1 2 3 4 5 6 7 8 9 10 11,False,False,legacy,6 7 8 9 10 11,incomplete
+AC-BP-TC,C,review,11,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-VT,A,review,8,,,,,,False,False,ac-assembly/2,,pass
+AC-BP-VT,B,review,8,,,,,,True,True,ac-assembly/2,,pass
+AC-BP-WB,A,review,10,2 8 9 10,1 2 3 4 5 6 7 8 9 10,4 8 9 10,3 4 6 8 9 10,1 2 3 4 5 6 7 8 9 10,False,False,legacy,7 8 9 10,incomplete
+AC-BP-WB,B,released,10,,,,,1 2 3 4 5 6 7 8 9 10,True,False,legacy,8 9 10,incomplete
+AC-BP-WB,C,review,10,,,,,1 2 3 4 5 6 7 8 9 10,False,True,legacy,8 9 10,incomplete
+AC-BP-WH,A,review,8,,,,,,True,True,ac-assembly/2,,pass

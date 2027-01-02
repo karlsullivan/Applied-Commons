@@ -1,0 +1,501 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x along the mould, from the end away from the test bar; y across, from the fixed cleat to the wedges; z up from the ground",
+ "let": {
+  "FLOOR": "=controlled.batten + controlled.ply",
+  "Y0": "=controlled.batten + controlled.pack + controlled.ply",
+  "W": "=2 * controlled.batten + 2 * controlled.ply + controlled.slab + controlled.gap + controlled.pack",
+  "X1": "=controlled.side + controlled.stub + controlled.ply",
+  "X2": "=X1 + controlled.slab + controlled.ply",
+  "X3": "=X2 + controlled.slab + controlled.ply",
+  "L": "=X3 + controlled.bar_w + controlled.ply + controlled.stub + controlled.side"
+ },
+ "notes": {
+  "FLOOR": "top of the base, on which the slabs are cast",
+  "L": "length of the base",
+  "W": "width of the base",
+  "left out": "Screws are not in the model. Each pair of wedges is drawn as one block. The concrete is drawn in the mould."
+ },
+ "points": {},
+ "joints": [
+  [
+   "base",
+   "bearer-1"
+  ],
+  [
+   "base",
+   "bearer-2"
+  ],
+  [
+   "base",
+   "bearer-3"
+  ],
+  [
+   "base",
+   "cleat-1"
+  ],
+  [
+   "base",
+   "cleat-2"
+  ],
+  [
+   "cleat-1",
+   "packing"
+  ],
+  [
+   "packing",
+   "wall-1"
+  ],
+  [
+   "wall-1",
+   "cross-1"
+  ],
+  [
+   "wall-1",
+   "cross-2"
+  ],
+  [
+   "wall-1",
+   "cross-3"
+  ],
+  [
+   "wall-1",
+   "cross-4"
+  ],
+  [
+   "wall-2",
+   "cross-1"
+  ],
+  [
+   "wall-2",
+   "cross-2"
+  ],
+  [
+   "wall-2",
+   "cross-3"
+  ],
+  [
+   "wall-2",
+   "cross-4"
+  ],
+  [
+   "wedge-1",
+   "wall-2"
+  ],
+  [
+   "wedge-2",
+   "wall-2"
+  ],
+  [
+   "wedge-3",
+   "wall-2"
+  ],
+  [
+   "wedge-1",
+   "cleat-2"
+  ],
+  [
+   "wedge-2",
+   "cleat-2"
+  ],
+  [
+   "wedge-3",
+   "cleat-2"
+  ],
+  [
+   "slab-1",
+   "base"
+  ],
+  [
+   "slab-2",
+   "base"
+  ],
+  [
+   "test-bar",
+   "base"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "bearer-1",
+   "name": "Bearer",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=W",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.bearer_in",
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bearer-2",
+   "name": "Bearer",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=W",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=L / 2 - controlled.batten / 2",
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bearer-3",
+   "name": "Bearer",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.batten",
+    "=W",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=L - controlled.bearer_in - controlled.batten",
+    0,
+    0
+   ]
+  },
+  {
+   "id": "base",
+   "name": "Base",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=L",
+    "=W",
+    "=controlled.ply"
+   ],
+   "at": [
+    0,
+    0,
+    "=controlled.batten"
+   ]
+  },
+  {
+   "id": "cleat-1",
+   "name": "Cleat",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=L",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    0,
+    "=0",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "cleat-2",
+   "name": "Cleat",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=L",
+    "=controlled.batten",
+    "=controlled.batten"
+   ],
+   "at": [
+    0,
+    "=W - controlled.batten",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "wall-1",
+   "name": "Long wall",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=L - 2 * controlled.side",
+    "=controlled.ply",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=controlled.side",
+    "=Y0 - controlled.ply",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "wall-2",
+   "name": "Long wall",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=L - 2 * controlled.side",
+    "=controlled.ply",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=controlled.side",
+    "=Y0 + controlled.slab",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "packing",
+   "name": "Packing strip",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=L - 2 * controlled.side",
+    "=controlled.pack",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.side",
+    "=controlled.batten",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "cross-1",
+   "name": "Cross wall",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.slab + 2 * controlled.housing",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X1 - controlled.ply",
+    "=Y0 - controlled.housing",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "cross-2",
+   "name": "Cross wall",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.slab + 2 * controlled.housing",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X1 + controlled.slab",
+    "=Y0 - controlled.housing",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "cross-3",
+   "name": "Cross wall",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.slab + 2 * controlled.housing",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X2 + controlled.slab",
+    "=Y0 - controlled.housing",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "cross-4",
+   "name": "Cross wall",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.slab + 2 * controlled.housing",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X3 + controlled.bar_w",
+    "=Y0 - controlled.housing",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "wedge-1",
+   "name": "Pair of wedges",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.wedge_l",
+    "=controlled.gap",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=controlled.wedge_1 - controlled.wedge_l / 2",
+    "=Y0 + controlled.slab + controlled.ply",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "wedge-2",
+   "name": "Pair of wedges",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.wedge_l",
+    "=controlled.gap",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=L / 2 - controlled.wedge_l / 2",
+    "=Y0 + controlled.slab + controlled.ply",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "wedge-3",
+   "name": "Pair of wedges",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.wedge_l",
+    "=controlled.gap",
+    "=controlled.batten"
+   ],
+   "at": [
+    "=L - controlled.wedge_1 - controlled.wedge_l / 2",
+    "=Y0 + controlled.slab + controlled.ply",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "slab-1",
+   "name": "Slab",
+   "material": "concrete",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.slab",
+    "=controlled.slab",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X1",
+    "=Y0",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "slab-2",
+   "name": "Slab",
+   "material": "concrete",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.slab",
+    "=controlled.slab",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X2",
+    "=Y0",
+    "=FLOOR"
+   ]
+  },
+  {
+   "id": "test-bar",
+   "name": "Test bar",
+   "material": "concrete",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.bar_w",
+    "=controlled.slab",
+    "=controlled.slab_t"
+   ],
+   "at": [
+    "=X3",
+    "=Y0",
+    "=FLOOR"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the base ends where the second long wall and its overhang end",
+   "expr": "=abs(X3 + controlled.bar_w + controlled.ply + controlled.stub + controlled.side - L) <= 0.5"
+  },
+  {
+   "id": "C2",
+   "what": "a slab is 25 kg or lighter, so that one person can lay it",
+   "expr": "=controlled.slab ** 2 * controlled.slab_t * 2350e-9 <= 25"
+  },
+  {
+   "id": "C3",
+   "what": "the cleats stay 5 mm or more below the walls, so that the strike-off board runs on the walls only",
+   "expr": "=controlled.slab_t - controlled.batten >= 5"
+  },
+  {
+   "id": "C4",
+   "what": "a housing leaves 10 mm or more of the wall",
+   "expr": "=controlled.ply - controlled.housing >= 10"
+  },
+  {
+   "id": "C5",
+   "what": "the wood beyond an end wall's housing is as long as the housing is deep, twice over",
+   "expr": "=controlled.stub >= 2 * controlled.housing"
+  },
+  {
+   "id": "C6",
+   "what": "a pair of wedges is thicker than the gap when flush, and grips before it is 60 mm out of line",
+   "expr": "=controlled.wedge_thick + controlled.wedge_thin > controlled.gap and (controlled.wedge_thick + controlled.wedge_thin - controlled.gap) / ((controlled.wedge_thick - controlled.wedge_thin) / controlled.wedge_l) <= 60"
+  },
+  {
+   "id": "C7",
+   "what": "two wedges and a cut of 4 mm come out of one batten",
+   "expr": "=controlled.wedge_thick + controlled.wedge_thin + 4 <= controlled.batten"
+  },
+  {
+   "id": "C8",
+   "what": "both long walls come away from the concrete: with wedges and packing gone each can move 10 mm farther than its housings are deep",
+   "expr": "=min(controlled.gap, controlled.pack) >= controlled.housing + 10"
+  },
+  {
+   "id": "C9",
+   "what": "bar and slabs slide out lengthways between the cleats, each to its own end; the inner cross walls stay behind and are lifted away",
+   "expr": "=W - 2 * controlled.batten >= controlled.slab + 40"
+  },
+  {
+   "id": "C10",
+   "what": "two packing strips and a cut of 4 mm come out of one batten",
+   "expr": "=2 * controlled.pack + 4 <= controlled.batten"
+  },
+  {
+   "id": "C11",
+   "what": "four bases, 8 long walls and 16 cross walls come out of a sheet of 1250 x 2500 with cuts of 4 mm",
+   "expr": "=4 * W + 3 * 4 <= 2500 and L + 4 + 5 * controlled.slab_t + 4 * 4 <= 1250 and 2 * (L - 10) + 412 + 8 <= 2500 and 6 * 412 + 5 * 4 <= 2500 and 2500 - 4 * W - 16 >= 4 * controlled.slab_t + 12"
+  }
+ ]
+}

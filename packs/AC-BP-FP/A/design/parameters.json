@@ -1,0 +1,294 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-FP",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "A",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Fruit press",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "jack": {
+  "force": {
+   "value": 19620,
+   "unit": "N",
+   "source": "2 t, bottle jack in materials/prices.csv"
+  },
+  "low": {
+   "value": 148,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "high": {
+   "value": 278,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv): 80 by oil, 50 by its screw"
+  },
+  "base": {
+   "value": 90,
+   "unit": "mm",
+   "source": "assumption A2"
+  },
+  "mass": {
+   "value": 2.3,
+   "unit": "kg",
+   "source": "as sold (materials/prices.csv)"
+  }
+ },
+ "controlled": {
+  "member_b": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "beam_h": {
+   "value": 145,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "post_w": {
+   "value": 95,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "ply": {
+   "value": 18,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "open": {
+   "value": 656,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): between the beams"
+  },
+  "base_z": {
+   "value": 330,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): underside of the base beam"
+  },
+  "rod_y": {
+   "value": 190,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "rod_d": {
+   "value": 12,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rod_l": {
+   "value": 1000,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rod_out": {
+   "value": 25,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): rod below the base beam"
+  },
+  "plate_w": {
+   "value": 80,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "plate_t": {
+   "value": 10,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "mid_half": {
+   "value": 230,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "post_y": {
+   "value": 231,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "pad_l": {
+   "value": 180,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "pack": {
+   "value": 250,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "layer": {
+   "value": 50,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "layers": {
+   "value": 4,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "rack": {
+   "value": 280,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "slat_t": {
+   "value": 10,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "slat_w": {
+   "value": 28,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "slats": {
+   "value": 8,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "bed_x": {
+   "value": 300,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bed_y": {
+   "value": 330,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "tray_l": {
+   "value": 530,
+   "unit": "mm",
+   "source": "EN 631, GN 1/1"
+  },
+  "tray_w": {
+   "value": 325,
+   "unit": "mm",
+   "source": "EN 631, GN 1/1"
+  },
+  "tray_h": {
+   "value": 40,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "tray_x": {
+   "value": -165,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "spout_x": {
+   "value": 325,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "tray_t": {
+   "value": 1,
+   "unit": "mm",
+   "source": "rounded up from 0.6"
+  },
+  "block": {
+   "value": 170,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "block_t": {
+   "value": 36,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): two layers of plywood"
+  },
+  "foot_l": {
+   "value": 700,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "foot_x": {
+   "value": -300,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "pressed": {
+   "value": 0.35,
+   "unit": "-",
+   "source": "assumption A3"
+  }
+ },
+ "load": {
+  "factor": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "aim": {
+   "value": 280000,
+   "unit": "Pa",
+   "source": "design choice (design-basis.md): 2.8 bar"
+  },
+  "push": {
+   "value": 60,
+   "unit": "N",
+   "source": "assumption A4"
+  }
+ },
+ "material": {
+  "k_mod": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, service class 3, short"
+  },
+  "f_y": {
+   "value": 235,
+   "unit": "N/mm2",
+   "source": "EN 10025-2, S235"
+  },
+  "rod_u": {
+   "value": 800,
+   "unit": "N/mm2",
+   "source": "ISO 898-1, class 8.8"
+  },
+  "rod_as": {
+   "value": 84.3,
+   "unit": "mm2",
+   "source": "ISO 898-1, M12"
+  },
+  "ply_rho": {
+   "value": 680,
+   "unit": "kg/m3",
+   "source": "AC-BP-WH revision A, assumption A4"
+  },
+  "aspen_f": {
+   "value": 2.0,
+   "unit": "N/mm2",
+   "source": "assumption A5"
+  },
+  "aspen_rho": {
+   "value": 450,
+   "unit": "kg/m3",
+   "source": "assumption A5"
+  },
+  "pulp_rho": {
+   "value": 900,
+   "unit": "kg/m3",
+   "source": "assumption A3"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: all must pass.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}

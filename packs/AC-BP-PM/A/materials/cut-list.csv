@@ -1,0 +1,8 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+A,Base,PLY18,4,960,564,18,2500,4,smooth side up
+B,Long wall,PLY18,8,950,50,18,2500,2,four housings each; the 50 exact
+C,Cross wall,PLY18,16,412,50,18,2500,6,the 50 exact; two spares come out as well
+D,Cleat,B45,8,960,45,45,3000,3,
+E,Bearer,B45,12,564,45,45,3000,5,
+F,Wedge,B45,24,160,45,14,3000,36,"two from a block 160 long: 14 thick at one end, 8 at the other"
+G,Packing strip,B45,4,950,45,18,3000,6,two from a length of 950; a notch in the top at each end to lift it by

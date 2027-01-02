@@ -1,0 +1,11 @@
+test,date,tester,revision,as_built_changes,measured,predicted_or_limit,result,notes
+T1,,,A,,,3V3 to G: over 1 kohm before power; 3.2 to 3.4 V after,not done,
+T2,,,A,,,each probe 0 C within 0.3 after its offset; offset itself 1.0 or less,not done,
+T3,,,A,,,75 %RH within 3 after its offset; offset itself 5 or less,not done,
+T4,,,A,,,air limit set above the reading: horn after 5 to 6 minutes; stops when set back,not done,
+T5,,,A,,,probe pulled out: Alarm shows 'probe lost' after 5 to 6 minutes,not done,
+T6,,,A,,,"button: quiet for an hour, lamp stays on",not done,
+T7,,,A,,,"power off for a minute: limits still there, page back within a minute",not done,
+T8,,,A,,,"shield in full sun, still air: within 1.5 C of a shaded, fanned thermometer",not done,
+T9,,,A,,,"24 hours in place, one line every 10 minutes in log.py: 5 or fewer gaps",not done,
+T10,,,A,,,"after a season: T2 and T3 again; no green copper, no water in the box",not done,

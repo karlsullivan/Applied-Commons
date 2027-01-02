@@ -1,0 +1,413 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-SD",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "A",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Seed drill for the wheel hoe",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "hoe": {
+  "tool_x": {
+   "value": 300,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "pivot_z": {
+   "value": 165,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json: middle hole"
+  },
+  "stop": {
+   "value": 60,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "packers": {
+   "value": 153,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json: width over the packers"
+  },
+  "cheek_end": {
+   "value": 580,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "pole_x": {
+   "value": 430,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "pole_z": {
+   "value": 165,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "pole_h": {
+   "value": 95,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "angle_1": {
+   "value": 37,
+   "unit": "deg",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "angle_2": {
+   "value": 44.5,
+   "unit": "deg",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "grip_at": {
+   "value": 1090,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "wheel_d": {
+   "value": 350,
+   "unit": "mm",
+   "source": "AC-BP-WH revision A, design/parameters.json"
+  },
+  "mass": {
+   "value": 9.3,
+   "unit": "kg",
+   "source": "AC-BP-WH revision A, design/parameters.json: without its stirrup and rods"
+  }
+ },
+ "controlled": {
+  "ply": {
+   "value": 18,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "inner": {
+   "value": 155,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): between the side plates"
+  },
+  "side_x": {
+   "value": 262,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "side_l": {
+   "value": 618,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "side_z": {
+   "value": 60,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "side_h": {
+   "value": 230,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "stop_hole": {
+   "value": 20,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "axle_x": {
+   "value": 800,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "disc_d": {
+   "value": 200,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "disc_y": {
+   "value": 31,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): inner face of a disc from the middle"
+  },
+  "roller_d": {
+   "value": 60,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "roller_w": {
+   "value": 19,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "gap": {
+   "value": 20,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv): thickness of the plastic"
+  },
+  "play": {
+   "value": 0.5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): roller to block"
+  },
+  "throat_z": {
+   "value": 40,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "throat_top": {
+   "value": 213,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "block_w": {
+   "value": 29,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "chan_l": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): inside of the hopper along the row"
+  },
+  "top_z": {
+   "value": 290,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "stem_w": {
+   "value": 56,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bar_w": {
+   "value": 40,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "bar_t": {
+   "value": 4,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "bar_l": {
+   "value": 306,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "depth": {
+   "value": 22.5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle setting"
+  },
+  "depth_range": {
+   "value": 12.5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): each way"
+  },
+  "bolt_1": {
+   "value": 228,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bolt_2": {
+   "value": 252,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "rod_d": {
+   "value": 12,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rod_l": {
+   "value": 225,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "axle_l": {
+   "value": 222,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bear_d": {
+   "value": 32,
+   "unit": "mm",
+   "source": "bearing 6201"
+  },
+  "bear_b": {
+   "value": 10,
+   "unit": "mm",
+   "source": "bearing 6201"
+  },
+  "tube_l": {
+   "value": 21.5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "cover_w": {
+   "value": 70,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "cover_h": {
+   "value": 110,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "holes_1": {
+   "value": 24,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "holes_2": {
+   "value": 24,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "holes_3": {
+   "value": 12,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "holes_4": {
+   "value": 6,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  }
+ },
+ "seed": {
+  "radish": {
+   "value": 25,
+   "unit": "mm",
+   "source": "sources/sources.md S1: 1 inch"
+  },
+  "pea": {
+   "value": 51,
+   "unit": "mm",
+   "source": "sources/sources.md S1: 2 inches; beet the same"
+  },
+  "bean_min": {
+   "value": 76,
+   "unit": "mm",
+   "source": "sources/sources.md S1: 3 inches"
+  },
+  "bean_max": {
+   "value": 152,
+   "unit": "mm",
+   "source": "sources/sources.md S1: 6 inches"
+  }
+ },
+ "load": {
+  "jolt": {
+   "value": 250,
+   "unit": "N",
+   "source": "design choice (design-basis.md): opener against a stone"
+  },
+  "drop": {
+   "value": 600,
+   "unit": "N",
+   "source": "design choice (design-basis.md): press discs dropped on hard ground"
+  },
+  "roller_drag": {
+   "value": 10,
+   "unit": "N",
+   "source": "assumption A3"
+  },
+  "factor": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1990"
+  }
+ },
+ "soil": {
+  "k": {
+   "value": 0.0284,
+   "unit": "N/mm2",
+   "source": "AC-BP-WH revision A, results.md"
+  },
+  "blunt": {
+   "value": 2,
+   "unit": "-",
+   "source": "assumption A1"
+  },
+  "grip": {
+   "value": 0.4,
+   "unit": "-",
+   "source": "assumption A2"
+  },
+  "rolling": {
+   "value": 0.15,
+   "unit": "-",
+   "source": "AC-BP-WH revision A, assumption A2"
+  },
+  "chain": {
+   "value": 5,
+   "unit": "N",
+   "source": "assumption A1"
+  },
+  "most": {
+   "value": 245,
+   "unit": "N",
+   "source": "AC-BP-WH revision A, sources.md S1"
+  }
+ },
+ "material": {
+  "ply_rho": {
+   "value": 680,
+   "unit": "kg/m3",
+   "source": "AC-BP-WH revision A, assumption A4"
+  },
+  "f_y": {
+   "value": 235,
+   "unit": "N/mm2",
+   "source": "EN 10025-2, S235"
+  },
+  "rod_y": {
+   "value": 640,
+   "unit": "N/mm2",
+   "source": "ISO 898-1, class 8.8"
+  },
+  "rod_root": {
+   "value": 9.85,
+   "unit": "mm",
+   "source": "M12, root of the thread"
+  },
+  "bearing_c0": {
+   "value": 3000,
+   "unit": "N",
+   "source": "AC-BP-WH revision A, assumption A5"
+  },
+  "ply_embed": {
+   "value": 59,
+   "unit": "N/mm2",
+   "source": "EN 1995-1-1 equation 8.36, 12 mm rod, 610 kg/m3"
+  },
+  "k_mod": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, plywood outdoors, short"
+  },
+  "gamma": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 2.3"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: all must pass.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}

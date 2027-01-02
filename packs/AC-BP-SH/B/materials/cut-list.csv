@@ -1,0 +1,8 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,notes
+P01,Beam,T45x95,2,900,95,45,900,on edge; the wearing part
+P02,Leg,T45x95,8,580,95,45,606,"ends parallel, at 15 degrees to square; length on each edge"
+P03,Cleat,T45x95,4,197,95,45,197,laid flat across the leg tops; 2 counterbored holes
+P04,Spreader,T45x95,4,441,95,45,441,"ends at 15 degrees, opposite ways; length on the long (bottom) edge"
+P05,Stretcher,T45x95,2,610,95,45,610,"on edge, on the spreaders"
+P06,Gusset,PLY18,4,280,200,18,,"six-sided, see SH-002; face grain across"
+P07,Web,PLY18,2,510,450,18,,face grain along

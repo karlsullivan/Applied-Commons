@@ -1,0 +1,9 @@
+stock,board,stock_length_mm,cuts,used_mm,end_trim_mm,offcut_mm
+PLY18,1,2500,"sheet 1250 wide. First rip a strip 286 wide off its long side. Crosscut the 960 wide piece into A 564 x 4, 228 left. Rip the 286 strip into five strips of 50: four give B 950 x 2 + C 412 each, the fifth gives C 412 x 6. Rip the piece of 960 x 228 along its 960 into four strips of 50: C 412 x 2 each. That is 18 C, two of them spare",2496,0,4
+B45,1,3000,D 960 x 3,2888,0,112
+B45,2,3000,D 960 x 3,2888,0,112
+B45,3,3000,D 960 x 2 + six blocks of 160 for F,2908,0,92
+B45,4,3000,E 564 x 5,2836,0,164
+B45,5,3000,E 564 x 5,2836,0,164
+B45,6,3000,E 564 x 2 + six blocks of 160 for F,2116,0,884
+B45,7,3000,"950 x 2, each ripped into two strips G 18 thick",1908,0,1092

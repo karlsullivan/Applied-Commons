@@ -1,0 +1,249 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
+  "id": "AC-BP-DR",
+  "revision": "E",
+  "title": "Timber drying rack, outdoor air-drying stack with an anchored roof",
+  "parameters_sha256_12": "f4905689b988",
+  "graph": {
+    "design": "ac-bp-dr",
+    "capabilities": [
+      "timber-drying"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the economics stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3469): engineering/calculations + manifest (findings 1-9, 18): pack review 41's notes on calc.py, the missing tools/build.py geometry, the SHEET-SCREW-HOLD 344 mm load-width assumption, the SETOUT-J* utilisation-1.00 tolerance note, and the ROOF-SLIDE margin are calculations-stage concerns; the basis states the loads, limits and material values those checks use but does not run them. Carried forward to the calculations stage.",
+      "basis (job 3469): sources/sources.md (finding 12, EN 1991-1-4 Table 7.6): the canopy pressure/force coefficients (-1.4 overall; net A -1.6, B -2.2, C -2.5) are quoted from the structuraldynamics.ulb.be copy and were not independently verified against the standard text this run. Carried as a verification gap.",
+      "basis (job 3469): sources/sources.md (findings 13-17): EN 338 C18/C24 values, EN 1995-1-1 eq. 8.38/8.40 constants and Table 8.6 set-out minima, EN 1993-1-3 Table 8.2 pull-over halving, the Estonian NA snow (1.25-1.75 kN/m2) and v_b,0=21 m/s, and the Blachotrapez T-20 PLUS load table are cited from their sources but not re-derived against the standard/seller text in this run. Only ETA-23/0747 was re-verified against a primary document this run.",
+      "basis (job 3566): design-basis.md (wind): v_b,0 = 23 m/s is a design choice above the Estonian national annex value of 21 m/s (EVS-EN 1991-1-4:2005/NA:2007, not read; the annex text is sold by EVS). The pair (23 m/s, q_p = 471 Pa) is carried as self-consistent; a different choice must carry its own derivation.",
+      "basis (job 3566): design-basis.md (roof sheet): the load table quoted is another maker's (Blachotrapez T-20 PLUS, roof side, S250GD), not the priced Ruukki sheet's; no load table was found for the priced sheet. The sheets are not bought until their maker's table covers the design snow and the wind uplift; recorded in materials/procurement.md at that stage.",
+      "basis (job 3566): design-basis.md (roof closure): the 4-sheet closure assumes delivered covers of the 1090 mm priced width; if the delivered covers are narrower, a fifth sheet is the change. Priced at the 1090 mm cover, not the 1100 mm nominal.",
+      "basis (job 3566): Carried to later stages, not settled in the basis (stated in design-basis.md 'Reference design'): the missing tools/build.py, the re-derivation of the action side of the focus checks, the 344 mm roofing-screw load width, the J1-J4 set-out tolerance note, the rod-bending partial factor, and the roof-slide margin. These belong to the calculations, results and instructions stages, which check strength, stiffness and stability in code.",
+      "basis (job 3566): sources/sources.md (standards): EN 1990, EN 1991-1-3, EN 1991-1-4, EN 1992-1-1, EN 1993-1-8, EN 1995-1-1, EN 335 and DIN 582 are cited, not redistributed; the Estonian national annexes were not read (the annex texts are sold by EVS).",
+      "basis (job 3601): root cause (required by the second-rejection instruction): the earlier revision-E correction fixed presentation, not geometry. Derivations and check descriptions were added in prose, but the typed constants - anchor_offset 200 mm, the 0.75 m eave height, the 592.5 mm sticker spacing presented as an FPL minimum, and the 0.13 N/mm2 bearing stress - were carried over from the rejected draft and never recomputed against the parameter set. This revision recomputes each from design/parameters.json with a script and corrects the design rather than replacing it; no finding said the concept cannot work.",
+      "basis (job 3601): Roof-sheet load table (design-basis.md, Roof): the only load table found is another maker's (Blachotrapez T-20 PLUS, S250GD); the priced Ruukki sheet's own span table was not found, so the sheets are not bought until a table covering these spans and the wind uplift exists. Carried to the calculations/procurement stages.",
+      "basis (job 3601): EN 1991-1-3 and EN 1991-1-4 national-annex texts (sources.md): the annexes are sold by EVS and were not read; the Estonian ground-snow and v_b,0 values were taken from sources that quote the annexes. Flagged as secondary attribution.",
+      "basis (job 3601): Eave/ridge heights (design-basis.md, wind paragraph): stated as approximate (about 1.62 m eave, about 1.75 m ridge) from the stack geometry; the exact bearer/sheet seating depth is a construction detail the calculations stage should confirm, but both are well below the z_min 2 m datum so the exposure factors and q_p are unaffected.",
+      "basis (job 3770): sources/sources.md: the Estonian national annexes EVS-EN 1991-1-3:2006/NA:2006 and EVS-EN 1991-1-4:2005/NA:2007 are listed but not read; the ground snow loads (1.25-1.75 kN/m2) and v_b,0 = 21 m/s quoted from the Ministry of Climate guidance and the Reinhold thesis are secondary sources, and the calculations stage must confirm them against the annexes themselves.",
+      "basis (job 3770): Roof sheet load data: the Blachotrapez T-20 PLUS load table is a different maker's profile than the priced Ruukki T20 sheet, and the Ruukki documents carry no load or span table; the sheet span check in the calculations stage must use the delivered sheet's own manufacturer table.",
+      "basis (job 3770): Roof sheet covers: the 1090 mm priced cover width comes from prices.csv; the delivered cover width must be confirmed before cutting, because the four-sheet roof closure (4 x 1090 = 4360) leaves no margin, and narrower delivered covers mean the fifth sheet the design now names.",
+      "basis (job 3770): design-basis.md purlin material line: the three purlins of each frame are stated as planed spruce 45 x 95 workshop stock but cut to the 4360 mm sheeted length from the treated stock; if the calculations stage grades the purlins as untreated C18, the treated-stock source note on that line needs revisiting."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "risk",
+      "materials",
+      "tools",
+      "costs",
+      "economics",
+      "build",
+      "tests",
+      "operation",
+      "readme"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3469,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-30T05:10:12.763140+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3566,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-31T15:36:14.882526+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3601,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-01T04:31:01.496627+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3770,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-02T05:16:25.952098+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the tests stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the economics stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the risk stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the tests stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "c1b2e14f881f01fda2343ee469ccbefdb9600652ebc1b39eb821864be19ffe15",
+      "bytes": 1096
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "eb975fb755334d1ee02cd0ff063fe6fd3d8ae7e9c988b98062b38455f2c33b81",
+      "bytes": 298
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "341bd58d642b585351baa9ba322e44f1151df9df3eedb0d9014f029a7a3a4a3e",
+      "bytes": 25095
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "f4905689b988753896ac441f85979200b2d6af2cefb2d2e20bdc7f4702a39194",
+      "bytes": 19737
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "6ac052157d9ac86980e1846858cce4c4c6e9bc285eed37f672e43982e04c5455",
+      "bytes": 17487
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "5bf9e27074ca415b9592c59820ad1a382858dec520bbe298bca533d49adc42c5",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "2c5f3fedec1a18fb7d7585fd3306d5572187b2581ac5879d985032bfd9fb5dd1",
+      "bytes": 7554
+    }
+  ]
+}

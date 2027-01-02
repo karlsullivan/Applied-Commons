@@ -1,0 +1,151 @@
+{
+ "pack": "AC-BP-FP",
+ "revision": "A",
+ "parameters_sha256_12": "47c109b0c973",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the fruit gets the pressure wanted",
+   "action": 2.8,
+   "resistance": 3.1391999999999998,
+   "unit": "bar",
+   "utilisation": 0.891946992864424,
+   "pass": true,
+   "notes": "19620 N on 250 x 250 mm"
+  },
+  {
+   "id": "S2",
+   "title": "the head beam does not break in bending",
+   "action": 4.510344827586207,
+   "resistance": 13.010997121388382,
+   "unit": "N/mm2",
+   "utilisation": 0.3466563542752452,
+   "pass": true,
+   "notes": "three beams 45 x 145 on 380 mm between the rods, load spread over 180 mm"
+  },
+  {
+   "id": "S3",
+   "title": "nor in shear",
+   "action": 1.6829644879053012,
+   "resistance": 2.1538461538461537,
+   "unit": "N/mm2",
+   "utilisation": 0.7813763693846042,
+   "pass": true,
+   "notes": "14715 N at each end, loads multiplied"
+  },
+  {
+   "id": "S4",
+   "title": "the head beam is not crushed above its pad",
+   "action": 0.9083333333333333,
+   "resistance": 1.346153846153846,
+   "unit": "N/mm2",
+   "utilisation": 0.6747619047619048,
+   "pass": true,
+   "notes": "EN 1995-1-1 6.1.5: length of the pad and 30 mm on each side, no other increase"
+  },
+  {
+   "id": "S5",
+   "title": "the beams are not crushed under the end plates",
+   "action": 0.8384615384615385,
+   "resistance": 1.346153846153846,
+   "unit": "N/mm2",
+   "utilisation": 0.6228571428571429,
+   "pass": true,
+   "notes": "the same rule; the middle beam ends at the plate"
+  },
+  {
+   "id": "S6",
+   "title": "the rods hold",
+   "action": 7357.5,
+   "resistance": 48556.8,
+   "unit": "N",
+   "utilisation": 0.15152357651245552,
+   "pass": true,
+   "notes": "four rods M12, EN 1993-1-8 Table 3.4"
+  },
+  {
+   "id": "S7",
+   "title": "the end plates do not bend",
+   "action": 154507.5,
+   "resistance": 393625.0,
+   "unit": "Nmm",
+   "utilisation": 0.3925246109876151,
+   "pass": true,
+   "notes": "a third of the end load on each beam, 31.5 mm from rod to the middle of the outer beam; plastic"
+  },
+  {
+   "id": "S8",
+   "title": "the ram pad brings the load to the outer beams",
+   "action": 618030.0,
+   "resistance": 940000.0,
+   "unit": "Nmm",
+   "utilisation": 0.6574787234042553,
+   "pass": true,
+   "notes": "two plates 80 x 10 on each other; the plywood above them not counted; plastic"
+  },
+  {
+   "id": "S9",
+   "title": "the bed holds where it stands out over the beams",
+   "action": 0.7749900000000001,
+   "resistance": 1.365,
+   "unit": "N/mm2",
+   "utilisation": 0.5677582417582419,
+   "pass": true,
+   "notes": "shear between the layers, 39.5 mm out"
+  },
+  {
+   "id": "S10",
+   "title": "the pressing plate holds round the jack",
+   "action": 0.86328,
+   "resistance": 1.365,
+   "unit": "N/mm2",
+   "utilisation": 0.6324395604395605,
+   "pass": true,
+   "notes": "shear between the layers, 44 mm out from the block; bending is 2.1 N/mm2 of 19.9"
+  },
+  {
+   "id": "S11",
+   "title": "the slats are not crushed where they cross",
+   "action": 0.7357499999999999,
+   "resistance": 1.0769230769230769,
+   "unit": "N/mm2",
+   "utilisation": 0.6831964285714285,
+   "pass": true,
+   "notes": "64 % of the area carries"
+  },
+  {
+   "id": "S12",
+   "title": "the press does not tip when the lever is pulled",
+   "action": 101790.0,
+   "resistance": 129428.23813920001,
+   "unit": "Nmm",
+   "utilisation": 0.7864589788398796,
+   "pass": true,
+   "notes": "60 N at 1131 mm, empty press, over the back ends of the feet"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.892,
+ "governing_check": "S1",
+ "notes": {
+  "mass": 44.0,
+  "bar": 3.1,
+  "fruit": 11.2,
+  "low": 6,
+  "high": 7,
+  "length": 700,
+  "width": 742,
+  "height": 1305,
+  "spare": 7,
+  "rod": 4905,
+  "end": 9810
+ },
+ "assumptions": [
+  "A1: the jack gives 2 t at most. The shop's page states no overload valve. The factor of 1.5 is the margin.",
+  "A2: the jack's foot covers 90 x 90 mm or more. It stands on one block or more, which spreads its load at 45 degrees.",
+  "A3: fruit lies in the form at 0.9 kg a litre and is pressed to about a third of its thickness. Between 50 and 65 % of its weight becomes juice.",
+  "A4: a hand on the lever pushes sideways with 60 N.",
+  "A5: aspen across the grain carries 2 N/mm2 and weighs 450 kg/m3."
+ ]
+}

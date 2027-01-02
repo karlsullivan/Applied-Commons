@@ -1,0 +1,754 @@
+{
+ "format": "applied-commons capability map 2",
+ "map": "CM-AIR",
+ "need": "safe-breathable-air",
+ "name": "Breathe clean air at home and at work",
+ "status": "candidate",
+ "family": "physical",
+ "site_profile": "",
+ "thresholds": {
+  "minimum": {
+   "condition": "No smoke from cooking or heating in living spaces; a carbon monoxide alarm wherever fuel is burned indoors; kitchens and bathrooms ventilated so damp and odours clear; the home's air hazards named.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every occupied room of the home, through the heating season. Workspaces are covered from baseline.",
+   "safety": "Combustion appliances, radon mitigation and respiratory protection are safety-critical: designs and installations follow the product's instructions and the applicable building and product rules, and gas or flue work is done by competent installers.",
+   "locator": "",
+   "outcome": "No smoke from cooking or heating in living spaces; carbon monoxide detected wherever fuel is burned indoors; damp and odours cleared from kitchens and bathrooms; the home's air hazards named.",
+   "sources": [
+    "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+    "who-dampness-mould-2009",
+    "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the minimum outcome: no smoke in living spaces",
+     "state": "evidenced",
+     "metric": "rooms where fuel is burned with the stove, heater or boiler venting its smoke outside through a flue, chimney or hood",
+     "source": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution-and-health",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "fuel is burned indoors"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the minimum outcome: damp cleared; WHO: prevent persistent dampness",
+     "state": "evidenced",
+     "metric": "kitchens and bathrooms with extract or openable ventilation that clears steam and odours after use",
+     "source": "who-dampness-mould-2009",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the minimum outcome: the home's air hazards named",
+     "state": "assumed",
+     "metric": "the home's air hazards listed: combustion appliances, damp, radon risk and work done indoors",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the minimum outcome",
+     "state": "assumed",
+     "metric": "no visible smoke or smoke smell in living spaces during cooking and heating",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the minimum outcome",
+     "state": "assumed",
+     "metric": "a working carbon monoxide alarm in each room where fuel is burned",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "fuel is burned indoors"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "WHO: persistent dampness and mould harm health",
+     "state": "evidenced",
+     "metric": "no visible mould or persistent damp patches in living spaces",
+     "source": "who-dampness-mould-2009",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "ug/m3",
+     "basis": "WHO 2021 interim target 4 for 24-hour PM2.5; the guideline level applies from baseline. WHO states its levels apply indoors as well as outdoors.",
+     "state": "evidenced",
+     "metric": "24-hour mean PM2.5 in the main living space during ordinary cooking and heating",
+     "source": "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content",
+     "target": 50.0,
+     "compare": "<=",
+     "locator": "Recommended AQG levels and interim targets, PM2.5, 24-hour",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "The hazard list, the alarm test date and the 24-hour reading, kept by the household.",
+   "unknowns": [
+    {
+     "question": "Emission targets for household stoves and heaters",
+     "research": "map:CM-AIR:AIR-R1",
+     "significance": "would let a stove be chosen before it is installed"
+    }
+   ],
+   "acceptance": "Smoke: no visible smoke or smoke smell in living spaces through an evening of cooking and heating, and a 24-hour PM2.5 reading in the main living space at or below the target. Carbon monoxide: the alarm in each room where fuel is burned sounds on test. Damp: kitchen and bathroom ventilation clears steam after use and no room shows mould or persistent damp. Hazards: the list of the home's air hazards is kept with the record.",
+   "conditions": "Windows shut in the heating season; normal cooking and heating.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Walk-through naming each hazard; alarm test; a 24-hour particle reading in the main living space during cooking and heating; kitchen and bathroom checked for condensation and mould."
+  },
+  "baseline": {
+   "condition": "Radon measured in living spaces and kept below the reference level; fine particles and carbon dioxide in living spaces within the targets; smoke events and work dust controlled at source, by filtration or by respiratory protection.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every occupied room, all year; any indoor workspace where dusty, smoky or fume-producing work is done.",
+   "safety": "Combustion appliances, radon mitigation and respiratory protection are safety-critical: designs and installations follow the product's instructions and the applicable building and product rules, and gas or flue work is done by competent installers.",
+   "locator": "",
+   "outcome": "Radon in living spaces below the reference level; fine particles and carbon dioxide within the targets; smoke events and work dust controlled.",
+   "sources": [
+    "https://www.who.int/publications/i/item/9789241547673",
+    "https://www.ncbi.nlm.nih.gov/books/NBK143222",
+    "ssm-nordic-radon-2024",
+    "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content",
+    "who-iaq-selected-pollutants-2010"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "WHO: long-term measurement gives the annual mean",
+     "state": "evidenced",
+     "metric": "living spaces with a long-term radon measurement through the heating season",
+     "source": "https://www.ncbi.nlm.nih.gov/books/NBK143222",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "WHO handbook: prevention and mitigation",
+     "state": "evidenced",
+     "metric": "living spaces above the radon reference level mitigated (sealing, sub-slab depressurisation or ventilation) and measured again",
+     "source": "https://www.who.int/publications/i/item/9789241547673",
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "a living space measures above the reference level"
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the baseline outcome",
+     "state": "assumed",
+     "metric": "living spaces with PM2.5 measured through a heating season",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the baseline outcome",
+     "state": "assumed",
+     "metric": "occupied bedrooms with carbon dioxide measured overnight",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the baseline outcome: work dust controlled",
+     "state": "assumed",
+     "metric": "work areas with dust and fume captured at source, or respirators of the right class fitted, fit-checked and worn during the work",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": "dusty, smoky or fume-producing work is done"
+    }
+   ],
+   "criteria": [
+    {
+     "note": "A lower national reference level applies where there is one; 100 is the WHO aim.",
+     "unit": "Bq/m3",
+     "basis": "WHO: a reference level of 100 Bq/m3, and not above about 300 where 100 cannot be met; EU 2013/59/Euratom: national reference levels not above 300",
+     "state": "evidenced",
+     "metric": "annual mean indoor radon in living spaces",
+     "source": "https://www.who.int/publications/i/item/9789241547673",
+     "target": 300.0,
+     "compare": "<=",
+     "locator": "Reference levels",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "ug/m3",
+     "basis": "WHO 2021 guideline level, 24-hour mean (exceeded on no more than 3-4 days a year)",
+     "state": "evidenced",
+     "metric": "24-hour mean indoor PM2.5 in living spaces",
+     "source": "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content",
+     "target": 15.0,
+     "compare": "<=",
+     "locator": "Recommended AQG levels and interim targets, PM2.5, 24-hour",
+     "research": "",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "mg/m3",
+     "basis": "WHO indoor air guideline for carbon monoxide, 8-hour mean",
+     "state": "evidenced",
+     "metric": "8-hour mean carbon monoxide in rooms where fuel is burned",
+     "source": "who-iaq-selected-pollutants-2010",
+     "target": 10.0,
+     "compare": "<=",
+     "locator": "Carbon monoxide: guidelines",
+     "research": "",
+     "condition": "fuel is burned indoors"
+    },
+    {
+     "note": "An indicator of ventilation, not a health limit.",
+     "unit": "ppm",
+     "basis": "",
+     "state": "unknown",
+     "metric": "carbon dioxide in occupied bedrooms overnight",
+     "source": null,
+     "target": null,
+     "compare": "<=",
+     "locator": "",
+     "research": "map:CM-AIR:AIR-R1",
+     "condition": ""
+    },
+    {
+     "note": "",
+     "unit": "pass",
+     "basis": "the baseline outcome: smoke events controlled",
+     "state": "assumed",
+     "metric": "smoke events (wildfire or nearby burning) handled by closing up and filtering, with a filter or air cleaner ready",
+     "source": null,
+     "target": 1.0,
+     "compare": "=",
+     "locator": "",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Radon report, monitor logs and the workspace check, kept with the record.",
+   "unknowns": [
+    {
+     "question": "Overnight carbon dioxide target for bedrooms as a ventilation indicator",
+     "research": "map:CM-AIR:AIR-R1",
+     "significance": "sets the carbon dioxide criterion"
+    }
+   ],
+   "acceptance": "Radon: a long-term test report for each living space at or below the reference level, or a mitigation record and a retest. Particles and ventilation: a heating-season week of PM2.5 readings in the main living space and overnight carbon dioxide readings in occupied bedrooms against the targets. Carbon monoxide: readings from rooms where fuel is burned. Smoke events: the filter or air cleaner and how the home is closed up. Workspaces, where dusty, smoky or fume-producing work is done: capture at source seen working, or respirators of the right class fitted and fit-checked.",
+   "conditions": "A full heating season, and any smoke event.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "Long-term radon results and any retest; a week of particle and carbon dioxide readings in the heating season; carbon monoxide readings where fuel is burned; each workspace looked at while the work is done."
+  },
+  "improved": {
+   "condition": "Indoor fine particles near the long-term health guideline all year, with ventilation and controls matched to the sources in the home.",
+   "note": "",
+   "basis": "ac-proposed",
+   "demand": "Every occupied room, all year. Workspaces as at baseline.",
+   "safety": "Combustion appliances, radon mitigation and respiratory protection are safety-critical: designs and installations follow the product's instructions and the applicable building and product rules, and gas or flue work is done by competent installers.",
+   "locator": "",
+   "outcome": "Indoor fine particles near the long-term health guideline all year.",
+   "sources": [
+    "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content"
+   ],
+   "capacity": [
+    {
+     "note": "",
+     "unit": "days",
+     "basis": "WHO 2021: the 24-hour guideline is the 99th percentile, 3-4 days a year above it",
+     "state": "evidenced",
+     "metric": "days a year the 24-hour mean PM2.5 in living spaces is above the guideline level (15 ug/m3)",
+     "source": "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content",
+     "target": 4.0,
+     "compare": "<=",
+     "locator": "Recommended AQG levels and interim targets, PM2.5, 24-hour",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "criteria": [
+    {
+     "note": "'Near the long-term guideline': 5 ug/m3 is the guideline itself.",
+     "unit": "ug/m3",
+     "basis": "WHO 2021 interim target 4, annual mean; the guideline level is 5",
+     "state": "evidenced",
+     "metric": "annual mean indoor PM2.5 in living spaces",
+     "source": "https://iris.who.int/server/api/core/bitstreams/551b515e-2a32-4e1a-a58c-cdaecd395b19/content",
+     "target": 10.0,
+     "compare": "<=",
+     "locator": "Recommended AQG levels and interim targets, PM2.5, annual",
+     "research": "",
+     "condition": ""
+    }
+   ],
+   "evidence": "Annual monitor summary with the days above the guideline counted.",
+   "unknowns": [],
+   "acceptance": "A year of PM2.5 readings from the living spaces: the annual mean at or below the target, and no more than four days above the 24-hour guideline level, smoke events included.",
+   "conditions": "All seasons, including smoke events.",
+   "reliability": [],
+   "jurisdiction": "Where it is applied.",
+   "verification": "A year of monitor data from the living spaces, the monitor checked against a reference or replaced as its maker states."
+  }
+ },
+ "acceptance": {
+  "minimum": "acceptance criteria defined",
+  "baseline": "acceptance criteria defined",
+  "improved": "acceptance criteria incomplete"
+ },
+ "rules": [
+  {
+   "expr": {
+    "all": [
+     "clean-cooking",
+     "shel-ventilation-moisture"
+    ]
+   },
+   "note": "",
+   "label": "smoke-free living spaces, carbon monoxide detected, damp cleared",
+   "level": "minimum"
+  },
+  {
+   "expr": {
+    "all": [
+     "clean-cooking",
+     "shel-ventilation-moisture",
+     {
+      "if": {
+       "then": "ws-safe-workspace",
+       "condition": "dusty, smoky or fume-producing work is done"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "radon low; particles and ventilation within targets",
+   "level": "baseline"
+  },
+  {
+   "expr": {
+    "all": [
+     "clean-cooking",
+     "shel-ventilation-moisture",
+     {
+      "if": {
+       "then": "ws-safe-workspace",
+       "condition": "dusty, smoky or fume-producing work is done"
+      }
+     }
+    ]
+   },
+   "note": "",
+   "label": "near-guideline particles all year, monitored",
+   "level": "improved"
+  }
+ ],
+ "sets": {},
+ "nodes": [
+  {
+   "key": "AIR02",
+   "capability": "clean-cooking",
+   "name": "Cook and bake food cleanly and efficiently",
+   "status": "approved",
+   "published": true,
+   "optional": false,
+   "note": "",
+   "covers": {}
+  },
+  {
+   "key": "AIR03",
+   "capability": "shel-ventilation-moisture",
+   "name": "Ventilation, air cleaning and moisture control",
+   "status": "candidate",
+   "published": true,
+   "optional": false,
+   "note": "Shared with CM-THERMAL H04. Takes in safety-radon, merged here 2026-12-22 (capability and technology review). Takes in shel-indoor-air-cleaning, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  },
+  {
+   "key": "AIR07",
+   "capability": "ws-safe-workspace",
+   "name": "Maintain safe working conditions",
+   "status": "candidate",
+   "published": true,
+   "optional": true,
+   "note": "Takes in air-respiratory-protection, merged here 2026-12-22 (capability and technology review).",
+   "covers": {}
+  }
+ ],
+ "edges": [
+  {
+   "from": "AIR02",
+   "to": "fuel-production",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "solid fuel or biogas",
+   "phase": "",
+   "note": "fuel prepared on site, or bought"
+  },
+  {
+   "from": "AIR02",
+   "to": "mat-organic-processing",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "biogas is used for cooking",
+   "phase": "",
+   "note": "external capability review 2026-12-20: energy from organic residues"
+  },
+  {
+   "from": "AIR02",
+   "to": "AIR03",
+   "kind": "requires",
+   "any_group": "",
+   "condition": "fuel burned indoors",
+   "phase": "",
+   "note": "smoke and combustion gases vented outside"
+  },
+  {
+   "from": "AIR03",
+   "to": "elec-site-distribution",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "powered ventilation",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> elec-site-distribution"
+  },
+  {
+   "from": "AIR03",
+   "to": "shel-building-energy-design",
+   "external": true,
+   "kind": "requires",
+   "any_group": "",
+   "condition": "mechanical or balanced ventilation is designed",
+   "phase": "",
+   "note": "CM-THERMAL H04 -> H01"
+  },
+  {
+   "from": "AIR03",
+   "to": "shel-frost-safe-foundation",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "Radon protection is designed into the foundation and slab of a new building. (moved 2026-12-22 with the merged capability)"
+  },
+  {
+   "from": "AIR07",
+   "to": "shel-structure-envelope",
+   "external": true,
+   "kind": "benefits-from",
+   "any_group": "",
+   "condition": "workshop in a building; existing suitable premises may satisfy",
+   "phase": "",
+   "note": "CM-INFRA ws-safe-workspace -> INF06"
+  }
+ ],
+ "external": [
+  {
+   "capability": "fuel-production",
+   "name": "Produce and prepare fuels",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H10",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "mat-organic-processing",
+   "name": "Convert organic residues into useful products",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-SANITATION",
+     "node": "S14",
+     "need": "safe-excreta-management",
+     "href": "capabilities-safe-excreta-management.html"
+    }
+   ]
+  },
+  {
+   "capability": "elec-site-distribution",
+   "name": "Distribute power to loads within voltage and capacity limits",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-ELECTRIC",
+     "node": "E05",
+     "need": "household-electricity-access",
+     "href": "capabilities-household-electricity-access.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-building-energy-design",
+   "name": "Assess building condition and heat and moisture loads",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-THERMAL",
+     "node": "H01",
+     "need": "warm-dry-healthy-dwelling",
+     "href": "capabilities-warm-dry-healthy-dwelling.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-frost-safe-foundation",
+   "name": "Support structures safely under local ground conditions",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF05",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  },
+  {
+   "capability": "shel-structure-envelope",
+   "name": "Weatherproof structure and wall systems",
+   "published": true,
+   "maps": [
+    {
+     "key": "CM-INFRA",
+     "node": "INF06",
+     "need": "site-infrastructure",
+     "href": "capabilities-site-infrastructure.html"
+    }
+   ]
+  }
+ ],
+ "used_by": [
+  {
+   "capability": "mat-ceramics",
+   "name": "Make fired clay products",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-MATERIALS"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "silica dust, kiln heat and fuel-kiln fumes"
+  },
+  {
+   "capability": "mat-mineral-building-materials",
+   "name": "Make building materials from local earth and stone",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-INFRA"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "lime burned or slaked",
+   "phase": "",
+   "note": "quicklime burns and kiln fumes"
+  },
+  {
+   "capability": "mat-process-chemicals",
+   "name": "Make soaps, finishes, adhesives and lubricants",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "lye, solvents and hot oils"
+  },
+  {
+   "capability": "shel-insulation-airtightness",
+   "name": "Limit heat loss and overheating through the building envelope",
+   "node": "AIR03",
+   "published": true,
+   "maps": [
+    "CM-THERMAL"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "the envelope is made airtight",
+   "phase": "",
+   "note": "An airtight envelope needs mechanical ventilation; sealing without it raises damp and radon (reversed from the edge recorded the other way round, 2026-12-14)."
+  },
+  {
+   "capability": "store-fermentation-canning",
+   "name": "Ferment, acidify and heat-process food in jars",
+   "node": "AIR02",
+   "published": true,
+   "maps": [
+    "CM-PRESERVE"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "food heat-processed in jars",
+   "phase": "",
+   "note": "a heat source held at a rolling boil or pressure"
+  },
+  {
+   "capability": "waste-solid-recovery",
+   "name": "Sort waste and recover serviceable items and materials",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-CLOTHING",
+    "CM-TIMBER",
+    "CM-MATERIALS"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "dismantling, cutting and baling hazards"
+  },
+  {
+   "capability": "ws-casting",
+   "name": "Cast metal parts",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "molten metal: fire, burns and fume control"
+  },
+  {
+   "capability": "ws-digital-fabrication",
+   "name": "Digital fabrication",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP",
+    "CM-MATERIALS"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "laser fire and fume, printing and resin fumes, and router dust controlled"
+  },
+  {
+   "capability": "ws-forging",
+   "name": "Forge metal parts",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "hot work: fire, burns and fume control"
+  },
+  {
+   "capability": "ws-heat-treatment",
+   "name": "Heat-treat metals",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "hot work and quench baths: fire, burns and fume control"
+  },
+  {
+   "capability": "ws-tool-sharpening",
+   "name": "Maintain cutting tools",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W04 -> W01"
+  },
+  {
+   "capability": "ws-work-holding",
+   "name": "Hold and support work",
+   "node": "AIR07",
+   "published": true,
+   "maps": [
+    "CM-WORKSHOP"
+   ],
+   "kind": "requires",
+   "any_group": "",
+   "condition": "",
+   "phase": "",
+   "note": "CM-WORKSHOP W03 -> W01 (moved 2026-12-18 from ws-workshop-handling-storage -> ws-safe-workspace, closeout phase 7)"
+  }
+ ]
+}

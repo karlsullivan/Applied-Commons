@@ -1,0 +1,202 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
+  "id": "AC-BP-OA",
+  "revision": "A",
+  "title": "OSE aquaponic greenhouse (Factor e Farm, 2015)",
+  "parameters_sha256_12": "6cabbacd64fe",
+  "graph": {
+    "design": "aqua-ose-greenhouse",
+    "capabilities": [
+      "food-soilless-cultivation"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the economics stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3779): design-basis.md: winter design indoor temperature and heating load are stated as operator-set from local records, not fixed by this pack; the calculations stage will size the heater from the envelope U-value and the site's design indoor-outdoor delta.",
+      "basis (job 3779): design-basis.md: structural loads (snow, wind, soil bearing) are site-specific and carried into the calculations stage; this basis states the process loads (hydraulic, thermal, biological) and the fish temperature band.",
+      "basis (job 3779): design/parameters.json: the reference figures are as published by OSE/OBI; this pack has not surveyed the build, so they are starting geometry, not verified dimensions.",
+      "basis (job 3779): sources/sources.md: FAO TP589, SRAC 5008, and Alkhalidi et al. are cited in the job brief's capability/technology knowledge, not fetched as primary documents by this pack; they are used for duty limits and safety requirements, not copied.",
+      "basis (job 3779): ATTRIBUTION.md: the reference design's CAD (SweetHome3D) and part library are public (linked from OSE wiki); this pack names them but does not reproduce them, per the share-alike licence."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "risk",
+      "materials",
+      "tools",
+      "costs",
+      "economics",
+      "build",
+      "tests",
+      "operation",
+      "readme"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3779,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-02T00:28:44.892567+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the tests stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the economics stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the risk stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the tests stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "6732103dd533968537d669bb12ca19fc78cda3809c69877c8d2f577cd9142236",
+      "bytes": 1739
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "a051552285c0ce8a8c6cf8caa8dd21b6cae3d5ca221b05cf364794207b01bee0",
+      "bytes": 256
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "e3fce7fd8d2a5f4055551b2a09b23c8a5dea2e292473898455530104221452d4",
+      "bytes": 11438
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "6cabbacd64fe3fc3dc176aebfa156feaf6722a369f718daa41ddf13aedf19872",
+      "bytes": 5010
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "8505969c021817c19777af26091ee74239c03d1de74f045c084c2682ac87e0b2",
+      "bytes": 658
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "8d20a1a59356159218da31e1db6c0ef4cc47ae154b4c5ee30031053fd109cb2e",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "4f82437fdb8c621d69b3007000dbea526e8ba32129efa103e7bc076136eb7d58",
+      "bytes": 2856
+    }
+  ]
+}

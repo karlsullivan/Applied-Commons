@@ -1,0 +1,339 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x out from the wall; y along the wall, from the middle of the arm; z up from the floor",
+ "let": {
+  "TOP1": "=controlled.top - controlled.board - controlled.tube",
+  "STACK": "=8 + 2 + controlled.board + controlled.tube + (controlled.saucers - 1) * controlled.pitch + controlled.skin + 2 + 8",
+  "ROD0": "=controlled.top + 14 - controlled.rod_l"
+ },
+ "notes": {
+  "TOP1": "top of the first saucer",
+  "STACK": "nut, washer, arm, tube, saucers, washer, nut on a rod",
+  "ROD0": "lower end of a rod",
+  "left out": "The gusset is drawn as a square; it is sawn to a triangle. Openings in the saucers, tubes, nuts, screws, cables and what is in the box are not in the model."
+ },
+ "points": {},
+ "joints": [],
+ "parts": [
+  {
+   "id": "wall",
+   "name": "Wall or post",
+   "material": "there already",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    22,
+    620,
+    520
+   ],
+   "at": [
+    -22,
+    -60,
+    "=controlled.top - 480"
+   ]
+  },
+  {
+   "id": "back",
+   "name": "Back",
+   "material": "sawn board",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.board",
+    "=controlled.wide",
+    "=controlled.back_l"
+   ],
+   "at": [
+    0,
+    "=-controlled.wide / 2",
+    "=controlled.top - controlled.back_l"
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "Arm",
+   "material": "sawn board",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.arm_l",
+    "=controlled.wide",
+    "=controlled.board"
+   ],
+   "at": [
+    "=controlled.board",
+    "=-controlled.wide / 2",
+    "=controlled.top - controlled.board"
+   ]
+  },
+  {
+   "id": "gusset",
+   "name": "Gusset",
+   "material": "sawn board",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.gusset",
+    "=controlled.board",
+    "=controlled.gusset"
+   ],
+   "at": [
+    "=controlled.board",
+    "=-controlled.board / 2",
+    "=controlled.top - controlled.board - controlled.gusset"
+   ]
+  },
+  {
+   "id": "saucer-1",
+   "name": "Saucer",
+   "material": "white plastic",
+   "stock": "flower pot saucer",
+   "shape": "cylinder",
+   "diameter": "=controlled.saucer_d",
+   "length": "=controlled.rim",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    0,
+    "=TOP1 - 0 * controlled.pitch - controlled.rim"
+   ]
+  },
+  {
+   "id": "saucer-2",
+   "name": "Saucer",
+   "material": "white plastic",
+   "stock": "flower pot saucer",
+   "shape": "cylinder",
+   "diameter": "=controlled.saucer_d",
+   "length": "=controlled.rim",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    0,
+    "=TOP1 - 1 * controlled.pitch - controlled.rim"
+   ]
+  },
+  {
+   "id": "saucer-3",
+   "name": "Saucer",
+   "material": "white plastic",
+   "stock": "flower pot saucer",
+   "shape": "cylinder",
+   "diameter": "=controlled.saucer_d",
+   "length": "=controlled.rim",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    0,
+    "=TOP1 - 2 * controlled.pitch - controlled.rim"
+   ]
+  },
+  {
+   "id": "saucer-4",
+   "name": "Saucer",
+   "material": "white plastic",
+   "stock": "flower pot saucer",
+   "shape": "cylinder",
+   "diameter": "=controlled.saucer_d",
+   "length": "=controlled.rim",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    0,
+    "=TOP1 - 3 * controlled.pitch - controlled.rim"
+   ]
+  },
+  {
+   "id": "saucer-5",
+   "name": "Saucer",
+   "material": "white plastic",
+   "stock": "flower pot saucer",
+   "shape": "cylinder",
+   "diameter": "=controlled.saucer_d",
+   "length": "=controlled.rim",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    0,
+    "=TOP1 - 4 * controlled.pitch - controlled.rim"
+   ]
+  },
+  {
+   "id": "rod-l",
+   "name": "Rod",
+   "material": "steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    "=-controlled.rod_y",
+    "=ROD0"
+   ]
+  },
+  {
+   "id": "rod-r",
+   "name": "Rod",
+   "material": "steel A4",
+   "stock": "M8",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=controlled.mid_x",
+    "=controlled.rod_y",
+    "=ROD0"
+   ]
+  },
+  {
+   "id": "sensor",
+   "name": "Air sensor",
+   "material": "bought",
+   "stock": "SHT4x board",
+   "shape": "box",
+   "size": [
+    3,
+    20,
+    "=controlled.sensor_h"
+   ],
+   "at": [
+    "=controlled.mid_x - 1.5",
+    -10,
+    "=controlled.sensor_z"
+   ]
+  },
+  {
+   "id": "case",
+   "name": "Box",
+   "material": "bought",
+   "stock": "120 x 80 x 50",
+   "shape": "box",
+   "size": [
+    "=controlled.box_d",
+    "=controlled.box_l",
+    "=controlled.box_h"
+   ],
+   "at": [
+    0,
+    "=controlled.box_y",
+    "=controlled.top - 150"
+   ]
+  },
+  {
+   "id": "probe-1",
+   "name": "Probe",
+   "material": "bought",
+   "stock": "DS18B20, 6 x 50",
+   "shape": "cylinder",
+   "diameter": 6,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    3,
+    "=controlled.box_y + 30",
+    "=controlled.top - 400"
+   ]
+  },
+  {
+   "id": "probe-2",
+   "name": "Probe",
+   "material": "bought",
+   "stock": "DS18B20, 6 x 50",
+   "shape": "cylinder",
+   "diameter": 6,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    3,
+    "=controlled.box_y + 60",
+    "=controlled.top - 400"
+   ]
+  },
+  {
+   "id": "probe-3",
+   "name": "Probe",
+   "material": "bought",
+   "stock": "DS18B20, 6 x 50",
+   "shape": "cylinder",
+   "diameter": 6,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    3,
+    "=controlled.box_y + 90",
+    "=controlled.top - 400"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the saucers hang 75 or more from the wall",
+   "expr": "=controlled.mid_x - controlled.saucer_d / 2 >= 75"
+  },
+  {
+   "id": "C2",
+   "what": "air passes between the saucers: 8 to 12 open",
+   "expr": "=8 <= controlled.pitch - controlled.rim and controlled.pitch - controlled.rim <= 12"
+  },
+  {
+   "id": "C3",
+   "what": "the third saucer's rim covers the sensor to the sides",
+   "expr": "=TOP1 - 2 * controlled.pitch - controlled.rim <= controlled.sensor_z and controlled.sensor_z + controlled.sensor_h <= TOP1 - 2 * controlled.pitch - controlled.skin"
+  },
+  {
+   "id": "C4",
+   "what": "tube and one saucer make the pitch",
+   "expr": "=controlled.tube + controlled.skin == controlled.pitch"
+  },
+  {
+   "id": "C5",
+   "what": "a rod reaches from nut to nut with 4 to 12 to spare",
+   "expr": "=4 <= controlled.rod_l - STACK and controlled.rod_l - STACK <= 12"
+  },
+  {
+   "id": "C6",
+   "what": "both rods come out of 1000",
+   "expr": "=2 * (controlled.rod_l + 2) <= 1000"
+  },
+  {
+   "id": "C7",
+   "what": "the gusset stays 5 or more clear of the saucers",
+   "expr": "=controlled.mid_x - controlled.saucer_d / 2 - controlled.board - controlled.gusset >= 5"
+  },
+  {
+   "id": "C8",
+   "what": "the arm covers the saucers along its length",
+   "expr": "=controlled.board + controlled.arm_l - controlled.mid_x - controlled.saucer_d / 2 >= 5"
+  },
+  {
+   "id": "C9",
+   "what": "a tube stands 5 or more clear of the opening and the rim",
+   "expr": "=controlled.rod_y - 8 - controlled.opening / 2 >= 5 and controlled.saucer_d / 2 - controlled.rod_y - 8 >= 5"
+  },
+  {
+   "id": "C10",
+   "what": "a rod hole lies 10 or more inside the arm's edge",
+   "expr": "=controlled.wide / 2 - controlled.rod_y - 4.25 >= 10"
+  },
+  {
+   "id": "C11",
+   "what": "the cable reaches the box with half as much again",
+   "expr": "=controlled.cable >= 1.5 * (controlled.mid_x + controlled.box_y + 120 - controlled.board)"
+  },
+  {
+   "id": "C12",
+   "what": "the circuit board fits the box with 5 all round",
+   "expr": "=controlled.box_l - 2 * controlled.wall - controlled.pcb_l >= 10 and controlled.box_h - 2 * controlled.wall - controlled.pcb_w >= 10 and controlled.box_d - 2 * controlled.wall - controlled.pcb_tall >= 5"
+  },
+  {
+   "id": "C13",
+   "what": "the air is measured 1100 to 1500 above the floor",
+   "expr": "=1100 <= controlled.sensor_z and controlled.sensor_z <= 1500"
+  }
+ ]
+}

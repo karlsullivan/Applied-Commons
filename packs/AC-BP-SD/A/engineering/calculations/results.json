@@ -1,0 +1,139 @@
+{
+ "pack": "AC-BP-SD",
+ "revision": "A",
+ "parameters_sha256_12": "3e9fa0c8c09a",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the drill's weight keeps the opener down at its deepest",
+   "action": 23137.350000000002,
+   "resistance": 24336.405652930593,
+   "unit": "Nmm",
+   "utilisation": 0.9507299611113197,
+   "pass": true,
+   "notes": "the soil pushes the opener back with 85 N, 182 mm below the pivot; empty hopper"
+  },
+  {
+   "id": "S2",
+   "title": "the press discs turn the roller",
+   "action": 450.0,
+   "resistance": 712.9204522344473,
+   "unit": "Nmm",
+   "utilisation": 0.6312064671305226,
+   "pass": true,
+   "notes": "18 N left on the discs at the deepest setting, 29 N at the middle one"
+  },
+  {
+   "id": "S3",
+   "title": "radish falls as thin as wanted",
+   "action": 25,
+   "resistance": 28.797932657906443,
+   "unit": "mm",
+   "utilisation": 0.868117871410338,
+   "pass": true,
+   "notes": "one pocket every 26 mm of row; a tenth nearer is allowed"
+  },
+  {
+   "id": "S4",
+   "title": "peas and beets fall as thin as wanted",
+   "action": 51,
+   "resistance": 57.59586531581289,
+   "unit": "mm",
+   "utilisation": 0.8854802288385448,
+   "pass": true,
+   "notes": "one pocket every 52 mm"
+  },
+  {
+   "id": "S5",
+   "title": "beans fall no farther apart than wanted",
+   "action": 104.71975511965978,
+   "resistance": 152,
+   "unit": "mm",
+   "utilisation": 0.6889457573661828,
+   "pass": true,
+   "notes": "one pocket every 105 mm; wanted 76 to 152"
+  },
+  {
+   "id": "S6",
+   "title": "a person can push hoe and drill at the deepest setting",
+   "action": 163.44566986233238,
+   "resistance": 245,
+   "unit": "N",
+   "utilisation": 0.6671251831115608,
+   "pass": true,
+   "notes": "109 N; 81 N at the middle setting"
+  },
+  {
+   "id": "S7",
+   "title": "the opener does not bend against a stone",
+   "action": 202.1484375,
+   "resistance": 235,
+   "unit": "N/mm2",
+   "utilisation": 0.8602061170212766,
+   "pass": true,
+   "notes": "250 N, 58 mm below the stem that backs it"
+  },
+  {
+   "id": "S8",
+   "title": "the axle does not bend when the drill is dropped",
+   "action": 22725.0,
+   "resistance": 60046.61912688439,
+   "unit": "Nmm",
+   "utilisation": 0.37845594523781345,
+   "pass": true,
+   "notes": "600 N on two discs, 50.5 mm from disc to bearing"
+  },
+  {
+   "id": "S9",
+   "title": "the bearings carry that",
+   "action": 450.0,
+   "resistance": 3000,
+   "unit": "N",
+   "utilisation": 0.15,
+   "pass": true,
+   "notes": "half on each"
+  },
+  {
+   "id": "S10",
+   "title": "the stop rod carries the lifted drill",
+   "action": 2.8167136172373373,
+   "resistance": 31.769230769230766,
+   "unit": "N/mm2",
+   "utilisation": 0.08866168770964986,
+   "pass": true,
+   "notes": "203 N in each side plate, doubled for the swing"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.951,
+ "governing_check": "S1",
+ "notes": {
+  "mass": 7.3,
+  "both": 16.6,
+  "press": 29,
+  "spacing": {
+   "1": 26,
+   "2": 26,
+   "3": 52,
+   "4": 105
+  },
+  "push_mid": 81,
+  "push_deep": 109,
+  "hopper": 0.67,
+  "width": 227,
+  "length": 638,
+  "height": 315,
+  "rods": 672,
+  "slope": 49,
+  "turn10": 6.28,
+  "float": 33
+ },
+ "assumptions": [
+  "A1: a blunt upright bar meets twice the soil resistance of the hoe's flat blade: 0.057 N/mm2 on its face. The chain drags with 5 N. Raked, crumbly soil.",
+  "A2: a press disc grips raked soil with 0.4 of its load.",
+  "A3: brush, seed and bearings together hold the roller back with 10 N at its rim.",
+  "A4: the discs roll without slipping. Real drills slip a little: test T3 counts it.",
+  "A5: the loads of 250 and 600 N are chosen, not measured."
+ ]
+}

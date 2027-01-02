@@ -1,0 +1,282 @@
+{
+  "pack": {
+    "value": "AC-BP-FT",
+    "unit": "-",
+    "source": "this pack's identifier; delivery contract"
+  },
+  "revision": {
+    "value": "A",
+    "unit": "-",
+    "source": "this revision's identifier; delivery contract"
+  },
+  "title": {
+    "value": "Steel fixture table, 1200 x 600 mm, welded frame, D16/50 fixture-hole grid",
+    "unit": "-",
+    "source": "pack title; design-basis.md"
+  },
+  "units": {
+    "value": "mm, N, kg",
+    "unit": "-",
+    "source": "house metric convention; design-basis.md"
+  },
+  "geometry": {
+    "length": {
+      "value": 1200,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; house metric convention"
+    },
+    "width": {
+      "value": 600,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md"
+    },
+    "height": {
+      "value": 850,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; finished working height from floor to top surface, including levelling feet set at mid-travel"
+    },
+    "plate_thickness": {
+      "value": 12,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; above the 1/4 in (6.35 mm) guide minimum of AC technology finding 3772"
+    },
+    "frame_section": {
+      "value": "80x80x4",
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; square hollow section, European stock"
+    },
+    "frame_inset": {
+      "value": 100,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; the frame stands 100 mm in from each plate edge, which clears the holes of the inner fixture field. The holes whose centres lie over the frame bands (1000 x 400 mm outside, 80 mm rails) intersect the tube, so those 88 holes are declared non-usable for fixture accessories; the usable grid is the inner field of 200 holes (see grid.holes_usable). Chosen so the 100 mm edge band clears every inner-field hole envelope (edge hole spans 17-33 mm from the edge) with margin"
+    },
+    "frame_outside_length": {
+      "value": 1000,
+      "unit": "mm",
+      "source": "derived: design-basis.md, calc.py (1200 - 2*100)"
+    },
+    "frame_outside_width": {
+      "value": 400,
+      "unit": "mm",
+      "source": "derived: design-basis.md, calc.py (600 - 2*100)"
+    },
+    "lower_rail_top": {
+      "value": 250,
+      "unit": "mm",
+      "source": "pack choice; house convention (AC-BP-WB template lower_rail_top 200-350 mm band)"
+    }
+  },
+  "grid": {
+    "system": {
+      "value": "D16/50",
+      "unit": "-",
+      "source": "AC technology finding 3773 (16 mm hole on 50/100 mm grid is the European system); confirmed against the public D16/50 profile in WEBzaytsev/welding-table-generator (MIT)"
+    },
+    "hole_diameter": {
+      "value": 16,
+      "unit": "mm",
+      "source": "declared grid system D16/50; see grid.system"
+    },
+    "grid_pitch": {
+      "value": 50,
+      "unit": "mm",
+      "source": "declared grid system D16/50; see grid.system"
+    },
+    "grid_edge_offset": {
+      "value": 25,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; half-pitch inset keeps the web symmetric"
+    },
+    "holes_along_length": {
+      "value": 24,
+      "unit": "-",
+      "source": "derived: design-basis.md, calc.py ((1200 - 2*25) / 50 + 1)"
+    },
+    "holes_across_width": {
+      "value": 12,
+      "unit": "-",
+      "source": "derived: design-basis.md, calc.py ((600 - 2*25) / 50 + 1)"
+    },
+    "total_holes": {
+      "value": 288,
+      "unit": "-",
+      "source": "derived: design-basis.md, calc.py (24 * 12)"
+    },
+    "web_between_holes": {
+      "value": 34,
+      "unit": "mm",
+      "source": "derived: design-basis.md, calc.py (50 - 16)"
+    },
+    "holes_usable": {
+      "value": 200,
+      "unit": "holes",
+      "source": "derived: holes clear of the four frame rails (see design-basis.md Derived geometry); the inner field is 20 columns by 10 rows = 200 of 288 holes, with the 88 holes over the rails drilled but declared non-usable for fixture accessories"
+    },
+    "pitch_tolerance": {
+      "value": 0.5,
+      "unit": "mm",
+      "source": "pack assumption (clearly marked): the tolerance a drilled fixture grid must hold for the bought D16/50 accessories to seat without reaming; not a published standard value, so it is declared as this pack's requirement and to be confirmed against the accessories actually bought"
+    },
+    "hole_diameter_tolerance": {
+      "value": 0.5,
+      "unit": "mm",
+      "source": "pack assumption (clearly marked): the tolerance on the 16 mm hole diameter so a bought locating dog or pin seats without reaming; not a published standard value, so it is declared as this pack's requirement and to be confirmed against the accessories actually bought"
+    },
+    "holes_over_bands": {
+      "value": 88,
+      "unit": "holes",
+      "source": "derived: holes whose centres lie over the four frame rails and so intersect the tube (288 - 200 = 88); drilled but declared non-usable for fixture accessories throughout this pack"
+    }
+  },
+  "feet": {
+    "foot_assembly_height": {
+      "value": 50,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; bought levelling foot, pad plus stud, set at mid-travel; tube leg length is derived from it so the finished height is achieved"
+    },
+    "foot_travel": {
+      "value": 15,
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; levelling adjustment range about the mid-travel setting; the leg length is set at mid-travel"
+    }
+  },
+  "legs": {
+    "leg_length": {
+      "value": 708,
+      "unit": "mm",
+      "source": "derived: design-basis.md, calc.py (758 - 50): upper-rail underside minus foot-assembly height. The plate is carried on the upper rail, whose top face is at the plate underside (850 - 12 = 838 mm) and which spans 838 down to 758 mm; each leg runs from the upper-rail underside (758 mm) down to the top of the levelling foot (50 mm at mid-travel), so 708 mm. The lower rails are set between the legs at each corner and welded to the leg faces, so no rail and no leg occupies the same volume. The stack-up foot 50 + leg 708 + upper rail 80 + plate 12 = 850 mm finished height, with no shared volume at the corners. (Earlier revision A derived 788 mm as 850 - 12 - 50, which double-counted the upper-rail zone; corrected per review.)"
+    }
+  },
+  "duty": {
+    "distributed_load": {
+      "value": 200,
+      "unit": "kg",
+      "source": "pack duty assumption (duty case D1); design-basis.md duty-case table. Not anchored by any measured source; AC technology finding 3771 is a materials-cost report and supports no load value"
+    },
+    "point_load": {
+      "value": 100,
+      "unit": "kg",
+      "source": "pack duty assumption (duty case D2); design-basis.md duty-case table"
+    },
+    "point_load_patch": {
+      "value": "200x200",
+      "unit": "mm",
+      "source": "pack duty assumption (duty case D2); design-basis.md duty-case table"
+    },
+    "horizontal_force_length": {
+      "value": 300,
+      "unit": "N",
+      "source": "pack duty assumption (duty case H); design-basis.md duty-case table; applied at 850 mm height along the length"
+    },
+    "horizontal_force_width": {
+      "value": 150,
+      "unit": "N",
+      "source": "pack duty assumption (duty case H); design-basis.md duty-case table; applied at 850 mm height across the width"
+    },
+    "distributed_force": {
+      "value": 1962,
+      "unit": "N",
+      "source": "derived: design-basis.md, calc.py (200 kg * 9.81 m/s2)"
+    },
+    "point_force": {
+      "value": 981,
+      "unit": "N",
+      "source": "derived: design-basis.md, calc.py (100 kg * 9.81 m/s2)"
+    }
+  },
+  "accuracy": {
+    "flatness_limit": {
+      "value": 0.1,
+      "unit": "mm",
+      "source": "pack engineering requirement, declared directly as a local limit of 0.1 mm over the located 300 x 300 mm reference area (flatness_reference_area, flatness_reference_centre); NOT a conversion of AC technology finding 3769's about-0.1 mm/m2 industry reference, which over the 0.09 m2 reference area would give 0.009 mm. Finding 3769 is an order-of-magnitude industry reference only; the pack's 0.1 mm local limit is its own requirement, and the acceptance test reads a straightedge or spirit level across the located reference area against this mm limit"
+    },
+    "flatness_reference_area": {
+      "value": "300x300",
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; the located reference area the flatness limit is declared over: a 300 x 300 mm square centred on the top (150 mm from each edge along both axes), read with a straightedge or spirit level across it"
+    },
+    "flatness_commercial_anchor": {
+      "value": "0.13-0.19",
+      "unit": "mm",
+      "source": "AC technology finding 3768 (+/-0.005 to +/-0.0075 in over the whole table); anchor only, not the declared limit"
+    },
+    "flatness_reference_centre": {
+      "value": "600x300",
+      "unit": "mm",
+      "source": "pack choice; basis design-basis.md; the centre of the located flatness reference area, measured from the datum corner (length 1200/2 = 600 mm, width 600/2 = 300 mm), so the 300 x 300 mm square is centred on the top"
+    },
+    "flatness_tolerance_note": {
+      "value": "0.1 mm local over the located reference area",
+      "unit": "-",
+      "source": "pack engineering requirement: flatness is declared as a local millimetre limit over a located reference area, NOT as one global figure and NOT as a per-area scaling. The limit 0.1 mm applies over the located 300 x 300 mm reference area centred at 600x300 mm from the datum corner; AC technology finding 3769's about-0.1 mm/m2 industry reference is an order-of-magnitude anchor only (0.1 mm/m2 over the 0.09 m2 reference area would give 0.009 mm), and the pack's 0.1 mm local limit is its own requirement."
+    }
+  },
+  "materials": {
+    "plate_grade": {
+      "value": "S235JR",
+      "unit": "-",
+      "source": "EN 10025-2:2019 hot-rolled non-alloy structural steel plate (cited, purchase required); min yield 235 MPa at t <= 16 mm, a widely reproduced value; to be confirmed from the mill certificate of the plate bought"
+    },
+    "frame_grade": {
+      "value": "S235JRH",
+      "unit": "-",
+      "source": "EN 10219-1 cold-formed welded structural hollow sections (cited, purchase required); S235JRH is the certified designation for 80x80x4 mm SHS of this use; min yield 235 MPa at t <= 16 mm; to be confirmed from the mill certificate of the tube bought"
+    },
+    "density": {
+      "value": 7850,
+      "unit": "kg/m3",
+      "source": "standard nominal density of structural steel; used in calc.py for mass estimates only"
+    }
+  },
+  "maintenance": {
+    "rust_preventive_coating_interval": {
+      "value": "2-6",
+      "unit": "months",
+      "source": "AC technology finding 3774 (thin sacrificial film: paste wax, way oil or lanolin-type; thin coats, because thick coats collect grinding dust)"
+    }
+  },
+  "reference": {
+    "design": {
+      "value": "Welding Table Generator (WEBzaytsev/welding-table-generator), public browser-only welding-table layout planner; clean-room implementation of publicly observable product behaviour, not affiliated with the original project",
+      "unit": "-",
+      "source": "https://github.com/WEBzaytsev/welding-table-generator, README and docs/tooling-grid.md, read 2026-12-28"
+    },
+    "source": {
+      "value": "https://github.com/WEBzaytsev/welding-table-generator",
+      "unit": "-",
+      "source": "public repository; README and docs/tooling-grid.md read 2026-12-28; the D16/50 grid dimensions were confirmed against docs/tooling-grid.md (Fixed datums: D16/50 = 16 mm holes, 50 mm pitch, 25 mm origin)"
+    },
+    "licence": {
+      "value": "MIT (permissive)",
+      "unit": "-",
+      "source": "LICENSE file of WEBzaytsev/welding-table-generator, read 2026-12-28; permissive, compatible with this pack's CERN-OHL-S-2.0 / CC-BY-SA-4.0 licensing"
+    },
+    "grid_hole_diameter": {
+      "value": 16,
+      "unit": "mm",
+      "source": "reference design, published grid profile D16/50; docs/tooling-grid.md Fixed datums"
+    },
+    "grid_pitch": {
+      "value": 50,
+      "unit": "mm",
+      "source": "reference design, published grid profile D16/50; docs/tooling-grid.md Fixed datums"
+    },
+    "grid_origin_offset": {
+      "value": 25,
+      "unit": "mm",
+      "source": "reference design, published grid profile D16/50; docs/tooling-grid.md Fixed datums (origin measured from the -X and -Z edges)"
+    }
+  },
+  "weight": {
+    "self_weight": {
+      "value": 142.2,
+      "unit": "kg",
+      "source": "derived: design-basis.md Derived geometry (plate 67.8 + rails 47.3 + legs 27.0); the calculations stage uses this as the dead load, not a separate value"
+    },
+    "self_weight_force": {
+      "value": 1395,
+      "unit": "N",
+      "source": "derived: design-basis.md Derived geometry (142.2 kg x 9.81 m/s2)"
+    }
+  }
+}

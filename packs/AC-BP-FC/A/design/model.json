@@ -1,0 +1,910 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x to the front, where the fruit is broken; y along the shaft, to the wheel; z up from the floor",
+ "let": {
+  "YW": "=controlled.inner_y / 2 + controlled.board_t",
+  "YB": "=controlled.inner_y / 2 + controlled.board_t + controlled.disc_t",
+  "YL": "=controlled.inner_y / 2 + controlled.board_t + 2 * controlled.timber_b",
+  "SX": "=controlled.front_x - controlled.back_x + 2 * controlled.board_t",
+  "DW": "=controlled.disc_n * controlled.disc_t",
+  "TIP": "=controlled.drum_d / 2 + controlled.tooth",
+  "GAP": "=controlled.front_x - controlled.breaker_t - controlled.shims * controlled.shim - TIP",
+  "RT": "=controlled.shaft_z - 40",
+  "TOP": "=controlled.shaft_z - 120 + 5 * controlled.board_h"
+ },
+ "notes": {
+  "YW": "outer face of the side walls",
+  "YB": "outer face of the bearings",
+  "YL": "outer face of the legs",
+  "SX": "length of the side boards",
+  "DW": "width of the drum",
+  "TIP": "radius over the teeth",
+  "GAP": "teeth to breaker plate",
+  "RT": "top of rails and legs",
+  "TOP": "rim of the hopper",
+  "left out": "Teeth, screws, bolts, cross pins, nuts and the handle's rod are not in the model. The pusher is drawn above the hopper."
+ },
+ "points": {},
+ "joints": [],
+ "parts": [
+  {
+   "id": "side-l1",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-YW",
+    "=controlled.shaft_z - 120 + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-r1",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-1",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-1",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.front_x",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 0 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-l2",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-YW",
+    "=controlled.shaft_z - 120 + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-r2",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-2",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-2",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.front_x",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 1 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-l3",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-YW",
+    "=controlled.shaft_z - 120 + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-r3",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-3",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-3",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.front_x",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 2 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-l4",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-YW",
+    "=controlled.shaft_z - 120 + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-r4",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-4",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-4",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.front_x",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 3 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-l5",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-YW",
+    "=controlled.shaft_z - 120 + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "side-r5",
+   "name": "Side board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=SX",
+    "=controlled.board_t",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "back-5",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "front-5",
+   "name": "Cross board",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.inner_y",
+    "=controlled.board_h"
+   ],
+   "at": [
+    "=controlled.front_x",
+    "=-controlled.inner_y / 2",
+    "=controlled.shaft_z - 120 + 4 * controlled.board_h"
+   ]
+  },
+  {
+   "id": "batten-lb",
+   "name": "Batten",
+   "material": "aspen",
+   "stock": "28 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.batten_w",
+    "=controlled.board_t",
+    "=controlled.batten_l"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=-YW - controlled.board_t",
+    "=RT"
+   ]
+  },
+  {
+   "id": "batten-lf",
+   "name": "Batten",
+   "material": "aspen",
+   "stock": "28 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.batten_w",
+    "=controlled.board_t",
+    "=controlled.batten_l"
+   ],
+   "at": [
+    "=controlled.front_x + controlled.board_t - controlled.batten_w",
+    "=-YW - controlled.board_t",
+    "=RT"
+   ]
+  },
+  {
+   "id": "bearing-l",
+   "name": "Bearing block",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.block",
+    "=controlled.disc_t",
+    "=controlled.block"
+   ],
+   "at": [
+    "=-controlled.block / 2",
+    "=-YW - controlled.disc_t",
+    "=controlled.shaft_z - controlled.block / 2"
+   ]
+  },
+  {
+   "id": "rail-l",
+   "name": "Rail",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_l",
+    "=controlled.timber_b",
+    "=controlled.timber_h"
+   ],
+   "at": [
+    "=-controlled.rail_l / 2",
+    "=-YW - controlled.timber_b",
+    "=RT - controlled.timber_h"
+   ]
+  },
+  {
+   "id": "leg-lb",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.timber_h",
+    "=controlled.timber_b",
+    "=RT"
+   ],
+   "at": [
+    "=-controlled.rail_l / 2",
+    "=-YL",
+    0
+   ]
+  },
+  {
+   "id": "leg-lf",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.timber_h",
+    "=controlled.timber_b",
+    "=RT"
+   ],
+   "at": [
+    "=controlled.rail_l / 2 - controlled.timber_h",
+    "=-YL",
+    0
+   ]
+  },
+  {
+   "id": "batten-rb",
+   "name": "Batten",
+   "material": "aspen",
+   "stock": "28 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.batten_w",
+    "=controlled.board_t",
+    "=controlled.batten_l"
+   ],
+   "at": [
+    "=controlled.back_x - controlled.board_t",
+    "=YW",
+    "=RT"
+   ]
+  },
+  {
+   "id": "batten-rf",
+   "name": "Batten",
+   "material": "aspen",
+   "stock": "28 x 38",
+   "shape": "box",
+   "size": [
+    "=controlled.batten_w",
+    "=controlled.board_t",
+    "=controlled.batten_l"
+   ],
+   "at": [
+    "=controlled.front_x + controlled.board_t - controlled.batten_w",
+    "=YW",
+    "=RT"
+   ]
+  },
+  {
+   "id": "bearing-r",
+   "name": "Bearing block",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.block",
+    "=controlled.disc_t",
+    "=controlled.block"
+   ],
+   "at": [
+    "=-controlled.block / 2",
+    "=YW",
+    "=controlled.shaft_z - controlled.block / 2"
+   ]
+  },
+  {
+   "id": "rail-r",
+   "name": "Rail",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_l",
+    "=controlled.timber_b",
+    "=controlled.timber_h"
+   ],
+   "at": [
+    "=-controlled.rail_l / 2",
+    "=YW",
+    "=RT - controlled.timber_h"
+   ]
+  },
+  {
+   "id": "leg-rb",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.timber_h",
+    "=controlled.timber_b",
+    "=RT"
+   ],
+   "at": [
+    "=-controlled.rail_l / 2",
+    "=YL - controlled.timber_b",
+    0
+   ]
+  },
+  {
+   "id": "leg-rf",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.timber_h",
+    "=controlled.timber_b",
+    "=RT"
+   ],
+   "at": [
+    "=controlled.rail_l / 2 - controlled.timber_h",
+    "=YL - controlled.timber_b",
+    0
+   ]
+  },
+  {
+   "id": "stretcher-b",
+   "name": "Stretcher",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.timber_b",
+    "=2 * YL",
+    "=controlled.timber_h"
+   ],
+   "at": [
+    "=-controlled.rail_l / 2 - controlled.timber_b",
+    "=-YL",
+    80
+   ]
+  },
+  {
+   "id": "stretcher-f",
+   "name": "Stretcher",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.timber_b",
+    "=2 * YL",
+    "=controlled.timber_h"
+   ],
+   "at": [
+    "=controlled.rail_l / 2",
+    "=-YL",
+    "=RT - controlled.timber_h"
+   ]
+  },
+  {
+   "id": "tread",
+   "name": "Tread",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_l",
+    "=controlled.timber_h",
+    "=controlled.timber_b"
+   ],
+   "at": [
+    "=-controlled.rail_l / 2",
+    "=YL",
+    0
+   ]
+  },
+  {
+   "id": "drum",
+   "name": "Drum of eight discs",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "cylinder",
+   "diameter": "=controlled.drum_d",
+   "length": "=DW",
+   "axis": "y",
+   "at": [
+    0,
+    "=-DW / 2",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "breaker",
+   "name": "Breaker plate",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.breaker_t",
+    "=controlled.inner_y - 2",
+    "=controlled.breaker_h"
+   ],
+   "at": [
+    "=controlled.front_x - controlled.shims * controlled.shim - controlled.breaker_t",
+    "=-controlled.inner_y / 2 + 1",
+    "=controlled.shaft_z - 40"
+   ]
+  },
+  {
+   "id": "shaft",
+   "name": "Shaft",
+   "material": "stainless steel A4",
+   "stock": "M16",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "y",
+   "at": [
+    0,
+    "=-controlled.stop - controlled.washer_t - controlled.nut_t - 2",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "tube-l",
+   "name": "Sleeve",
+   "material": "stainless steel tube",
+   "stock": "20 x 1.5",
+   "shape": "cylinder",
+   "diameter": "=controlled.tube_d",
+   "length": "=-DW / 2 + 1 - (-controlled.stop)",
+   "axis": "y",
+   "at": [
+    0,
+    "=-controlled.stop",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "tube-r",
+   "name": "Sleeve",
+   "material": "stainless steel tube",
+   "stock": "20 x 1.5",
+   "shape": "cylinder",
+   "diameter": "=controlled.tube_d",
+   "length": "=controlled.stop - (DW / 2 - 1)",
+   "axis": "y",
+   "at": [
+    0,
+    "=DW / 2 - 1",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "tube-w",
+   "name": "Sleeve",
+   "material": "stainless steel tube",
+   "stock": "20 x 1.5",
+   "shape": "cylinder",
+   "diameter": "=controlled.tube_d",
+   "length": "=controlled.wheel_y - (controlled.stop + controlled.washer_t)",
+   "axis": "y",
+   "at": [
+    0,
+    "=controlled.stop + controlled.washer_t",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "stop-l",
+   "name": "Stop washer",
+   "material": "stainless steel A4",
+   "stock": "M16, 50 x 3",
+   "shape": "cylinder",
+   "diameter": 50,
+   "length": "=controlled.washer_t",
+   "axis": "y",
+   "at": [
+    0,
+    "=-controlled.stop - controlled.washer_t",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "stop-r",
+   "name": "Stop washer",
+   "material": "stainless steel A4",
+   "stock": "M16, 50 x 3",
+   "shape": "cylinder",
+   "diameter": 50,
+   "length": "=controlled.washer_t",
+   "axis": "y",
+   "at": [
+    0,
+    "=controlled.stop",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "wheel",
+   "name": "Wheel",
+   "material": "birch plywood",
+   "stock": "18 mm, three layers",
+   "shape": "cylinder",
+   "diameter": "=controlled.wheel_d",
+   "length": "=controlled.wheel_t",
+   "axis": "y",
+   "at": [
+    0,
+    "=controlled.wheel_y",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "grip",
+   "name": "Grip",
+   "material": "plastic pipe",
+   "stock": "25",
+   "shape": "cylinder",
+   "diameter": 25,
+   "length": 100,
+   "axis": "y",
+   "at": [
+    "=controlled.handle_r",
+    "=controlled.handle_y - 50",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "grip-rod",
+   "name": "Handle rod",
+   "material": "stainless steel A4",
+   "stock": "M16",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": 193,
+   "axis": "y",
+   "at": [
+    "=controlled.handle_r",
+    "=controlled.wheel_y + 2",
+    "=controlled.shaft_z"
+   ]
+  },
+  {
+   "id": "pusher",
+   "name": "Pusher",
+   "material": "aspen",
+   "stock": "28 x 70, two",
+   "shape": "box",
+   "size": [
+    140,
+    156,
+    28
+   ],
+   "at": [
+    "=controlled.back_x + 5",
+    -78,
+    "=TOP + 20"
+   ]
+  },
+  {
+   "id": "pusher-grip",
+   "name": "Pusher, grip",
+   "material": "aspen",
+   "stock": "28 x 38",
+   "shape": "box",
+   "size": [
+    28,
+    38,
+    220
+   ],
+   "at": [
+    "=controlled.back_x + 61",
+    -19,
+    "=TOP + 48"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the teeth pass the breaker plate at 3 to 6",
+   "expr": "=3 <= GAP - 0.05 and GAP <= 6 and controlled.front_x - controlled.breaker_t - TIP >= GAP"
+  },
+  {
+   "id": "C2",
+   "what": "without washers the gap is 6, with two it is 2.8 or more",
+   "expr": "=controlled.front_x - controlled.breaker_t - TIP == 6 and 6 - 2 * controlled.shim >= 2.79"
+  },
+  {
+   "id": "C3",
+   "what": "the teeth pass the back at 5 to 8",
+   "expr": "=5 <= -controlled.back_x - TIP and -controlled.back_x - TIP <= 8"
+  },
+  {
+   "id": "C4",
+   "what": "the drum runs 2 or more clear of the side walls, more than the shaft can shift",
+   "expr": "=(controlled.inner_y - DW) / 2 - (controlled.stop - YB) >= 1 and controlled.stop - YB >= 1"
+  },
+  {
+   "id": "C5",
+   "what": "the breaker plate reaches from 40 below the shaft to above the teeth",
+   "expr": "=controlled.breaker_h - 40 - TIP >= 15"
+  },
+  {
+   "id": "C6",
+   "what": "the skirt reaches 50 or more below the teeth",
+   "expr": "=120 - TIP >= 50"
+  },
+  {
+   "id": "C7",
+   "what": "fingers over the rim are 200 or more from the teeth",
+   "expr": "=TOP - controlled.shaft_z - TIP >= 200"
+  },
+  {
+   "id": "C8",
+   "what": "the bearing block stands on the rail",
+   "expr": "=controlled.block / 2 == controlled.shaft_z - RT"
+  },
+  {
+   "id": "C9",
+   "what": "the wheel runs 8 or more clear of the rail and 10 or more clear of legs and battens",
+   "expr": "=controlled.wheel_y - YW - controlled.timber_b >= 8 and controlled.rail_l / 2 - controlled.timber_h - controlled.wheel_d / 2 >= 10 and controlled.wheel_y - YW - controlled.board_t >= 10"
+  },
+  {
+   "id": "C10",
+   "what": "the wheel's outer face stands proud of the legs, so that the hand passes outside them",
+   "expr": "=controlled.wheel_y + controlled.wheel_t - YL >= 15"
+  },
+  {
+   "id": "C11",
+   "what": "the handle's inner nut and washer sink into the wheel, 30 or more of it left",
+   "expr": "=controlled.wheel_t - 20 >= 30 and controlled.nut_t + controlled.washer_t <= 20"
+  },
+  {
+   "id": "C12",
+   "what": "shaft ends show 2 or more beyond the lock nuts",
+   "expr": "=controlled.rod_l - 2 * controlled.nut_t - 2 * controlled.washer_t - controlled.stop - controlled.wheel_y - controlled.wheel_t >= 4"
+  },
+  {
+   "id": "C13",
+   "what": "the sleeve turns in a bearing of 20.5 and slides over the rod",
+   "expr": "=controlled.tube_id - controlled.rod_d == 1"
+  },
+  {
+   "id": "C14",
+   "what": "a tub 550 high, 300 wide and 400 long stands under it",
+   "expr": "=controlled.shaft_z - 120 >= 550 and 2 * (YL - controlled.timber_b) >= 300 and controlled.rail_l - 2 * controlled.timber_h >= 400"
+  },
+  {
+   "id": "C15",
+   "what": "half an apple of 80 lies between drum and breaker plate",
+   "expr": "=controlled.front_x - controlled.back_x >= 140"
+  },
+  {
+   "id": "C16",
+   "what": "shaft and handle come out of one rod of 1000",
+   "expr": "=controlled.rod_l + 193 + 6 <= 1000"
+  }
+ ]
+}

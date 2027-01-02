@@ -1,0 +1,266 @@
+{
+ "cabinet_cleat_pass": true,
+ "carcass_pass": true,
+ "checks": [
+  {
+   "basis": "one stud carries 337 N down and 337 N out (studs at 400); top screw tension 273 N by the lever rule about the cleat's lower edge against 662 N (head 662, thread 1407, x k_mod/gamma_M); shear 154 N with n_ef 2.19 of 4 against 426 N, through 13 mm of lining; EN 1995-1-1 (8.28)",
+   "capacity": 1.0,
+   "case": "LC1 stored tools",
+   "check": "Wall cleat, top screw: head pull-through and shear together",
+   "demand": 0.3,
+   "id": "W1",
+   "result": "pass",
+   "unit": "-",
+   "utilisation": 0.3
+  },
+  {
+   "basis": "one stud carries 661 N down and 716 N out (studs at 400); top screw tension 577 N by the lever rule about the cleat's lower edge against 852 N (head 852, thread 1810, x k_mod/gamma_M); shear 301 N with n_ef 2.19 of 4 against 547 N, through 13 mm of lining; EN 1995-1-1 (8.28)",
+   "capacity": 1.0,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Wall cleat, top screw: head pull-through and shear together",
+   "demand": 0.761,
+   "id": "W2",
+   "result": "pass",
+   "unit": "-",
+   "utilisation": 0.761
+  },
+  {
+   "basis": "one stud carries 576 N down and 576 N out (studs at 400); top screw tension 466 N by the lever rule about the cleat's lower edge against 852 N (head 852, thread 1810, x k_mod/gamma_M); shear 263 N with n_ef 2.19 of 4 against 547 N, through 13 mm of lining; EN 1995-1-1 (8.28)",
+   "capacity": 1.0,
+   "case": "LC3 tools dropped in, dynamic factor 2 on the contents",
+   "check": "Wall cleat, top screw: head pull-through and shear together",
+   "demand": 0.53,
+   "id": "W3",
+   "result": "pass",
+   "unit": "-",
+   "utilisation": 0.53
+  },
+  {
+   "basis": "larger of H L/8 = 57242 and the overhang's 53764 N mm, on the upper half of the cleat, 85 x 17.1 mm; f_m,k 34.1, the plywood's weaker direction",
+   "capacity": 25.575,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Wall cleat bending outward, between studs at 600 or past a stud at 400",
+   "demand": 13.818,
+   "id": "W4",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.54
+  },
+  {
+   "basis": "larger of the hold-down in LC2, 58 N, and a 200 N knock from below on the empty cabinet, 184 N, both without friction; 0.81 of it on one screw",
+   "capacity": 671.544,
+   "case": "LC2 or LC4",
+   "check": "Retaining screws hold the cabinet down on its bevel",
+   "demand": 149.164,
+   "id": "R1",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.222
+  },
+  {
+   "basis": "150 N x 1.5 at the doors' mid-height, empty cabinet, all on one screw",
+   "capacity": 851.773,
+   "case": "LC5 pull on a door",
+   "check": "Retaining screws hold the bottom against a pull on a stuck door",
+   "demand": 59.909,
+   "id": "R2",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.07
+  },
+  {
+   "basis": "no friction: the pull at the bevel is held by the empty cabinet's weight (116 N) and one retaining screw in shear",
+   "capacity": 787.958,
+   "case": "LC5 pull on a door",
+   "check": "Bevel holds the top against the same pull",
+   "demand": 165.091,
+   "id": "R3",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.21
+  },
+  {
+   "basis": "752 N out at the bevel, x 1.47 about the cleat's top edge, 0.50 on one of 4 bolts; 3 f_c,90,k on 154 mm2 (EN 1995-1-1 8.5.2(2)); the glue between cleat and back is not counted",
+   "capacity": 801.139,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Cabinet cleat bolts: head bearing on the plywood",
+   "demand": 558.952,
+   "id": "B1",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.698
+  },
+  {
+   "basis": "perimeter of the head x 12.1 mm x planar shear f_r,k 2.34",
+   "capacity": 1030.72,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Cabinet cleat bolts: head punching through the plywood left under the counterbore",
+   "demand": 558.952,
+   "id": "B2",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.542
+  },
+  {
+   "basis": "class 4.8, EN 1993-1-8 Table 3.4",
+   "capacity": 5788.8,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Cabinet cleat bolts: steel",
+   "demand": 558.952,
+   "id": "B3",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.097
+  },
+  {
+   "basis": "the pull T = 752 N spread between the sides, 682 mm apart, on a strip of the back 90 x 17.1 mm alone (cleat and top panel not counted); weaker direction, so the grain may run either way",
+   "capacity": 25.575,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Back bending across the cabinet at the cleat",
+   "demand": 14.61,
+   "id": "K1",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.571
+  },
+  {
+   "basis": "moment 180 N m x 1.46 for the load's sideways offset, on the glued edges of top, bottom and sides; limited to f_t,90,k 0.4 of softwood (A6); the assembly screws are not counted",
+   "capacity": 0.277,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Glue line, carcass to back: tension across the joint",
+   "demand": 0.052,
+   "id": "K2",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.187
+  },
+  {
+   "basis": "sides alone; planar shear of the plywood, long-term",
+   "capacity": 1.365,
+   "case": "LC2 stored tools and 150 N down on an open door's edge",
+   "check": "Glue line, sides to back: shear",
+   "demand": 0.074,
+   "id": "K3",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.054
+  },
+  {
+   "basis": "simply supported over 664 mm; dynamic factor with the long-term k_mod",
+   "capacity": 19.892,
+   "case": "LC3",
+   "check": "Shelf bending with all the contents on it",
+   "demand": 6.112,
+   "id": "K4",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.307
+  },
+  {
+   "basis": "1.47 mm at once, x 1.8 for creep",
+   "capacity": 2.656,
+   "case": "service",
+   "check": "Shelf deflection",
+   "demand": 2.644,
+   "id": "K5",
+   "result": "pass",
+   "unit": "mm",
+   "utilisation": 0.995
+  },
+  {
+   "basis": "all the contents on one shelf",
+   "capacity": 1.365,
+   "case": "LC3",
+   "check": "Glue line, shelf or bottom to a side: shear",
+   "demand": 0.105,
+   "id": "K6",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.077
+  }
+ ],
+ "governing_check": "K5",
+ "governing_utilisation": 0.995,
+ "notes": {
+  "actions": {
+   "LC1 stored tools": {
+    "H": 468.9,
+    "H_stud": 337.3,
+    "T": 243.3,
+    "V": 468.9,
+    "V_stud": 337.3,
+    "duration": "long",
+    "hold_down": 0.0,
+    "stud_centres": 400,
+    "x": 287.2
+   },
+   "LC2 stored tools and 150 N down on an open door's edge": {
+    "H": 751.7,
+    "H_stud": 715.8,
+    "T": 751.7,
+    "V": 693.9,
+    "V_stud": 660.8,
+    "duration": "short",
+    "hold_down": 57.8,
+    "stud_centres": 400,
+    "x": 194.1
+   },
+   "LC3 tools dropped in, dynamic factor 2 on the contents": {
+    "H": 763.2,
+    "H_stud": 576.5,
+    "T": 410.8,
+    "V": 763.2,
+    "V_stud": 576.5,
+    "duration": "short",
+    "hold_down": 0.0,
+    "stud_centres": 400,
+    "x": 272.9
+   }
+  },
+  "cabinet_mass_kg": 13.19,
+  "lever_mm": 239.0,
+  "n_ef": 2.19,
+  "proof_load": {
+   "contents_kg": 40,
+   "share_of_design_LC3": 0.68,
+   "total_down_N": 521.7
+  },
+  "screw_characteristic_N": {
+   "head_pull_through": 1230,
+   "shear": 790,
+   "shear_retaining": 970,
+   "withdrawal": 2614
+  },
+  "self_weight_centre_from_wall_mm": 112.8,
+  "top_screw": {
+   "LC1 stored tools": {
+    "shear": 153.8,
+    "tension": 272.9
+   },
+   "LC2 stored tools and 150 N down on an open door's edge": {
+    "shear": 301.2,
+    "tension": 576.6
+   },
+   "LC3 tools dropped in, dynamic factor 2 on the contents": {
+    "shear": 262.8,
+    "tension": 466.3
+   }
+  },
+  "total_plywood_mass_kg": 15.24,
+  "wall_cleat_demand_characteristic": {
+   "stored tools": {
+    "down_N": 325.5,
+    "outward_N": 325.5
+   },
+   "stored tools and the door load": {
+    "down_N": 475.5,
+    "outward_N": 506.7
+   }
+  },
+  "wall_parts_mass_kg": 2.06
+ },
+ "pack": "AC-BP-TC",
+ "parameters_sha256_12": "1417aeafeac9",
+ "revision": "B",
+ "wall_fixing_pass": true
+}

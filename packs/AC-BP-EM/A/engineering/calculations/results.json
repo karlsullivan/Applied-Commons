@@ -1,0 +1,140 @@
+{
+ "pack": "AC-BP-EM",
+ "revision": "A",
+ "parameters_sha256_12": "d2e251cfb78e",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the air sensor's signal rises in time",
+   "action": 460.53925170068027,
+   "resistance": 1000,
+   "unit": "ns",
+   "utilisation": 0.4605392517006803,
+   "pass": true,
+   "notes": "3197 ohm with 170 pF; 1000 ns is allowed up to 100 kHz, the bus runs at 20 kHz"
+  },
+  {
+   "id": "S2",
+   "title": "the sensor can pull the signal down",
+   "action": 1.0321276595744682,
+   "resistance": 3,
+   "unit": "mA",
+   "utilisation": 0.3440425531914894,
+   "pass": true,
+   "notes": "both pull-ups together"
+  },
+  {
+   "id": "S3",
+   "title": "a probe's signal rises in time",
+   "action": 1.974,
+   "resistance": 5,
+   "unit": "us",
+   "utilisation": 0.3948,
+   "pass": true,
+   "notes": "3.0 m of cable; the box looks about 10 us after it lets go"
+  },
+  {
+   "id": "S4",
+   "title": "the sensor keeps its voltage while its heater runs",
+   "action": 19.418181818181818,
+   "resistance": 100,
+   "unit": "mV",
+   "utilisation": 0.19418181818181818,
+   "pass": true,
+   "notes": "0.19 ohm there and back"
+  },
+  {
+   "id": "S5",
+   "title": "the board's regulator carries everything at once",
+   "action": 646.7424242424242,
+   "resistance": 800,
+   "unit": "mA",
+   "utilisation": 0.8084280303030303,
+   "pass": true,
+   "notes": "sending, sensor heater, horn, lamp and three probes"
+  },
+  {
+   "id": "S6",
+   "title": "a 1 A adapter is enough",
+   "action": 808.4280303030303,
+   "resistance": 1000,
+   "unit": "mA",
+   "utilisation": 0.8084280303030302,
+   "pass": true,
+   "notes": "with a quarter to spare"
+  },
+  {
+   "id": "S7",
+   "title": "no pin gives more than it can",
+   "action": 33.0,
+   "resistance": 40,
+   "unit": "mA",
+   "utilisation": 0.825,
+   "pass": true,
+   "notes": "horn 33 mA behind 100 ohm, lamp 4 mA behind 330 ohm"
+  },
+  {
+   "id": "S8",
+   "title": "the box stays cool enough for the board",
+   "action": 47.76360544217687,
+   "resistance": 85,
+   "unit": "C",
+   "utilisation": 0.5619247699079631,
+   "pass": true,
+   "notes": "0.65 W make it 3 K warmer than air of 45 C. In the sun it gets hotter: shade it"
+  },
+  {
+   "id": "S9",
+   "title": "the frost alarm comes before the frost",
+   "action": 0.7833333333333333,
+   "resistance": 2,
+   "unit": "K",
+   "utilisation": 0.39166666666666666,
+   "pass": true,
+   "notes": "sensor error 0.5 K, 0.3 K lost while it waits; 24 minutes stay until 0 C"
+  },
+  {
+   "id": "S10",
+   "title": "humidity is as good as it needs to be",
+   "action": 4.8,
+   "resistance": 6,
+   "unit": "%RH",
+   "utilisation": 0.7999999999999999,
+   "pass": true,
+   "notes": "typical error of a new SHT40 and its drift after 60 hours above 80 %RH"
+  },
+  {
+   "id": "S11",
+   "title": "the arm holds in a storm",
+   "action": 23.368500000000004,
+   "resistance": 263.8730769230769,
+   "unit": "N",
+   "utilisation": 0.08855962219598586,
+   "pass": true,
+   "notes": "wind 11 N on the saucers; two screws into the end of the arm, gusset not counted"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.825,
+ "governing_check": "S7",
+ "notes": {
+  "pull": 3197,
+  "ohm": 0.19,
+  "warm": 2.8,
+  "minutes": 24,
+  "wind": 11,
+  "kwh": 7.6,
+  "mass": 1.6,
+  "length": 262,
+  "width": 100,
+  "height": 200
+ },
+ "assumptions": [
+  "A1: cable has 100 pF a metre, sensor and pins together 50 pF. A bought SHT4x board carries its own pull-ups of 10 kohm.",
+  "A2: ESP32 board: 500 mA for moments while it sends, 130 mA on average; regulator for 800 mA; a pin gives 40 mA at most; air round it up to 85 C.",
+  "A3: a closed box gives off 6 W/m2K from its whole surface.",
+  "A4: on a clear night the tunnel cools by 3 K an hour.",
+  "A5: arm, saucers and sensor weigh 1 kg; a screw in end grain holds a third of what it holds across the grain (11 N/mm2)."
+ ]
+}

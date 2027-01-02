@@ -1,0 +1,965 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x along the table; y across, from the open front to the back panel; z up from the floor",
+ "let": {
+  "CX": "=controlled.length / 2",
+  "CY": "=controlled.width / 2",
+  "Z_MOUNT": "=controlled.leg_h + controlled.ply",
+  "Z_PAD": "=Z_MOUNT + controlled.mount_h",
+  "Z_RIB": "=Z_PAD + controlled.ply",
+  "Z_TOP": "=Z_RIB + controlled.rib + controlled.ply",
+  "MX": "=(controlled.length - mould.length) / 2",
+  "PAD_L": "=controlled.edge_off + controlled.ply - controlled.rib_off + controlled.twin / 2",
+  "Z_CLAMP": "=Z_TOP + mould.batten + controlled.ply + mould.height"
+ },
+ "notes": {
+  "Z_TOP": "height of the table top",
+  "PAD_L": "a mount pad reaches from the inner face of a main rib to the outer face of an edge rib",
+  "MX": "end of the mould from the end of the table",
+  "left out": "Screws, nuts and washers are not in the model. The motor is drawn as a block. The mould of AC-BP-PM is drawn with its walls and concrete as one block."
+ },
+ "points": {},
+ "joints": [
+  [
+   "main-1",
+   "cross-2"
+  ],
+  [
+   "main-1",
+   "cross-3"
+  ],
+  [
+   "main-2",
+   "cross-2"
+  ],
+  [
+   "main-2",
+   "cross-3"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "leg-1",
+   "name": "Leg",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.leg_w",
+    "=controlled.leg_t",
+    "=controlled.leg_h"
+   ],
+   "at": [
+    "=0",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "leg-2",
+   "name": "Leg",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.leg_w",
+    "=controlled.leg_t",
+    "=controlled.leg_h"
+   ],
+   "at": [
+    "=controlled.length - controlled.leg_w",
+    "=0",
+    0
+   ]
+  },
+  {
+   "id": "leg-3",
+   "name": "Leg",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.leg_w",
+    "=controlled.leg_t",
+    "=controlled.leg_h"
+   ],
+   "at": [
+    "=0",
+    "=controlled.width - controlled.leg_t",
+    0
+   ]
+  },
+  {
+   "id": "leg-4",
+   "name": "Leg",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.leg_w",
+    "=controlled.leg_t",
+    "=controlled.leg_h"
+   ],
+   "at": [
+    "=controlled.length - controlled.leg_w",
+    "=controlled.width - controlled.leg_t",
+    0
+   ]
+  },
+  {
+   "id": "rail-1",
+   "name": "Rail",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.leg_t",
+    "=controlled.leg_w"
+   ],
+   "at": [
+    0,
+    "=controlled.leg_t",
+    "=controlled.leg_h - controlled.leg_w"
+   ]
+  },
+  {
+   "id": "rail-2",
+   "name": "Rail",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.leg_t",
+    "=controlled.leg_w"
+   ],
+   "at": [
+    0,
+    "=controlled.width - 2 * controlled.leg_t",
+    "=controlled.leg_h - controlled.leg_w"
+   ]
+  },
+  {
+   "id": "rail-3",
+   "name": "Rail",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.leg_t",
+    "=controlled.leg_w"
+   ],
+   "at": [
+    0,
+    "=controlled.leg_t",
+    "=controlled.rail_low"
+   ]
+  },
+  {
+   "id": "rail-4",
+   "name": "Rail",
+   "material": "planed spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.leg_t",
+    "=controlled.leg_w"
+   ],
+   "at": [
+    0,
+    "=controlled.width - 2 * controlled.leg_t",
+    "=controlled.rail_low"
+   ]
+  },
+  {
+   "id": "panel-back",
+   "name": "Back panel",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.ply",
+    "=controlled.panel"
+   ],
+   "at": [
+    0,
+    "=controlled.width",
+    "=controlled.leg_h - controlled.panel"
+   ]
+  },
+  {
+   "id": "panel-1",
+   "name": "End panel",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.width",
+    "=controlled.panel"
+   ],
+   "at": [
+    "=-controlled.ply",
+    0,
+    "=controlled.leg_h - controlled.panel"
+   ]
+  },
+  {
+   "id": "panel-2",
+   "name": "End panel",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.width",
+    "=controlled.panel"
+   ],
+   "at": [
+    "=controlled.length",
+    0,
+    "=controlled.leg_h - controlled.panel"
+   ]
+  },
+  {
+   "id": "seat-1",
+   "name": "Seat",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.seat",
+    "=controlled.width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=0",
+    0,
+    "=controlled.leg_h"
+   ]
+  },
+  {
+   "id": "seat-2",
+   "name": "Seat",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.seat",
+    "=controlled.width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=controlled.length - controlled.seat",
+    0,
+    "=controlled.leg_h"
+   ]
+  },
+  {
+   "id": "mount-1",
+   "name": "Rubber mount",
+   "material": "rubber, steel plates",
+   "stock": "50 x 45, M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.mount_d",
+   "length": "=controlled.mount_h",
+   "axis": "z",
+   "at": [
+    "=controlled.mount_x",
+    "=CY - controlled.mount_off",
+    "=Z_MOUNT"
+   ]
+  },
+  {
+   "id": "mount-2",
+   "name": "Rubber mount",
+   "material": "rubber, steel plates",
+   "stock": "50 x 45, M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.mount_d",
+   "length": "=controlled.mount_h",
+   "axis": "z",
+   "at": [
+    "=controlled.mount_x",
+    "=CY + controlled.mount_off",
+    "=Z_MOUNT"
+   ]
+  },
+  {
+   "id": "mount-3",
+   "name": "Rubber mount",
+   "material": "rubber, steel plates",
+   "stock": "50 x 45, M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.mount_d",
+   "length": "=controlled.mount_h",
+   "axis": "z",
+   "at": [
+    "=controlled.length - controlled.mount_x",
+    "=CY - controlled.mount_off",
+    "=Z_MOUNT"
+   ]
+  },
+  {
+   "id": "mount-4",
+   "name": "Rubber mount",
+   "material": "rubber, steel plates",
+   "stock": "50 x 45, M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.mount_d",
+   "length": "=controlled.mount_h",
+   "axis": "z",
+   "at": [
+    "=controlled.length - controlled.mount_x",
+    "=CY + controlled.mount_off",
+    "=Z_MOUNT"
+   ]
+  },
+  {
+   "id": "pad-1",
+   "name": "Mount pad",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    "=PAD_L",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=controlled.mount_x - controlled.pad_x / 2",
+    "=CY - controlled.edge_off - controlled.ply",
+    "=Z_PAD"
+   ]
+  },
+  {
+   "id": "pad-2",
+   "name": "Mount pad",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    "=PAD_L",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=controlled.mount_x - controlled.pad_x / 2",
+    "=CY + controlled.rib_off - controlled.twin / 2",
+    "=Z_PAD"
+   ]
+  },
+  {
+   "id": "pad-3",
+   "name": "Mount pad",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    "=PAD_L",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=controlled.length - controlled.mount_x - controlled.pad_x / 2",
+    "=CY - controlled.edge_off - controlled.ply",
+    "=Z_PAD"
+   ]
+  },
+  {
+   "id": "pad-4",
+   "name": "Mount pad",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    "=PAD_L",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=controlled.length - controlled.mount_x - controlled.pad_x / 2",
+    "=CY + controlled.rib_off - controlled.twin / 2",
+    "=Z_PAD"
+   ]
+  },
+  {
+   "id": "main-1",
+   "name": "Main rib, two layers",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet, two layers",
+   "shape": "box",
+   "size": [
+    "=controlled.length - 2 * controlled.ply",
+    "=controlled.twin",
+    "=controlled.rib"
+   ],
+   "at": [
+    "=controlled.ply",
+    "=CY - controlled.rib_off - controlled.twin / 2",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "main-2",
+   "name": "Main rib, two layers",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet, two layers",
+   "shape": "box",
+   "size": [
+    "=controlled.length - 2 * controlled.ply",
+    "=controlled.twin",
+    "=controlled.rib"
+   ],
+   "at": [
+    "=controlled.ply",
+    "=CY + controlled.rib_off - controlled.twin / 2",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "edge-1",
+   "name": "Edge rib",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.ply",
+    "=controlled.rib"
+   ],
+   "at": [
+    0,
+    "=CY - controlled.edge_off - controlled.ply",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "edge-2",
+   "name": "Edge rib",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.ply",
+    "=controlled.rib"
+   ],
+   "at": [
+    0,
+    "=CY + controlled.edge_off",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "cross-1",
+   "name": "Cross rib",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=2 * controlled.edge_off",
+    "=controlled.rib"
+   ],
+   "at": [
+    "=0",
+    "=CY - controlled.edge_off",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "cross-2",
+   "name": "Cross rib",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=2 * controlled.edge_off",
+    "=controlled.rib"
+   ],
+   "at": [
+    "=controlled.cross_x - controlled.ply",
+    "=CY - controlled.edge_off",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "cross-3",
+   "name": "Cross rib",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=2 * controlled.edge_off",
+    "=controlled.rib"
+   ],
+   "at": [
+    "=controlled.length - controlled.cross_x",
+    "=CY - controlled.edge_off",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "cross-4",
+   "name": "Cross rib",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=2 * controlled.edge_off",
+    "=controlled.rib"
+   ],
+   "at": [
+    "=controlled.length - controlled.ply",
+    "=CY - controlled.edge_off",
+    "=Z_RIB"
+   ]
+  },
+  {
+   "id": "top",
+   "name": "Table top",
+   "material": "film-faced birch plywood",
+   "stock": "18 mm sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.length",
+    "=controlled.width",
+    "=controlled.ply"
+   ],
+   "at": [
+    0,
+    0,
+    "=Z_RIB + controlled.rib"
+   ]
+  },
+  {
+   "id": "motor",
+   "name": "Vibration motor",
+   "material": "bought",
+   "stock": "VB 2-350 M",
+   "shape": "box",
+   "size": [
+    "=motor.body",
+    "=motor.length",
+    "=motor.height"
+   ],
+   "at": [
+    "=CX - motor.body / 2",
+    "=CY - motor.length / 2",
+    "=Z_RIB - motor.height"
+   ]
+  },
+  {
+   "id": "motor-bolt-1",
+   "name": "Motor rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=controlled.bolt_l",
+   "axis": "z",
+   "at": [
+    "=CX - motor.hole_across / 2",
+    "=CY - motor.hole_axial / 2",
+    "=Z_TOP - 1 - controlled.bolt_l"
+   ]
+  },
+  {
+   "id": "motor-bolt-2",
+   "name": "Motor rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=controlled.bolt_l",
+   "axis": "z",
+   "at": [
+    "=CX - motor.hole_across / 2",
+    "=CY + motor.hole_axial / 2",
+    "=Z_TOP - 1 - controlled.bolt_l"
+   ]
+  },
+  {
+   "id": "motor-bolt-3",
+   "name": "Motor rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=controlled.bolt_l",
+   "axis": "z",
+   "at": [
+    "=CX + motor.hole_across / 2",
+    "=CY - motor.hole_axial / 2",
+    "=Z_TOP - 1 - controlled.bolt_l"
+   ]
+  },
+  {
+   "id": "motor-bolt-4",
+   "name": "Motor rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": "=controlled.bolt_l",
+   "axis": "z",
+   "at": [
+    "=CX + motor.hole_across / 2",
+    "=CY + motor.hole_axial / 2",
+    "=Z_TOP - 1 - controlled.bolt_l"
+   ]
+  },
+  {
+   "id": "mould-bearer-1",
+   "name": "Mould's bearer",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.batten",
+    "=mould.width",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + 60",
+    "=CY - mould.width / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "mould-bearer-2",
+   "name": "Mould's bearer",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.batten",
+    "=mould.width",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + mould.length / 2 - mould.batten / 2",
+    "=CY - mould.width / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "mould-bearer-3",
+   "name": "Mould's bearer",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.batten",
+    "=mould.width",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + mould.length - 60 - mould.batten",
+    "=CY - mould.width / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "stiffener-1",
+   "name": "Stiffener under the mould",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=mould.stiff_l",
+    "=mould.batten",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + 60 + mould.batten + 1",
+    "=CY - mould.stiff_off - mould.batten / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "stiffener-2",
+   "name": "Stiffener under the mould",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=mould.stiff_l",
+    "=mould.batten",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + 60 + mould.batten + 1",
+    "=CY + mould.stiff_off - mould.batten / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "stiffener-3",
+   "name": "Stiffener under the mould",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=mould.stiff_l",
+    "=mould.batten",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + mould.length / 2 + mould.batten / 2 + 1",
+    "=CY - mould.stiff_off - mould.batten / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "stiffener-4",
+   "name": "Stiffener under the mould",
+   "material": "planed spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=mould.stiff_l",
+    "=mould.batten",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX + mould.length / 2 + mould.batten / 2 + 1",
+    "=CY + mould.stiff_off - mould.batten / 2",
+    "=Z_TOP"
+   ]
+  },
+  {
+   "id": "mould-base",
+   "name": "Mould's base",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.length",
+    "=mould.width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=MX",
+    "=CY - mould.width / 2",
+    "=Z_TOP + mould.batten"
+   ]
+  },
+  {
+   "id": "mould-cleat-1",
+   "name": "Mould's cleat",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.length",
+    "=mould.batten",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX",
+    "=CY - mould.width / 2",
+    "=Z_TOP + mould.batten + controlled.ply"
+   ]
+  },
+  {
+   "id": "mould-cleat-2",
+   "name": "Mould's cleat",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.length",
+    "=mould.batten",
+    "=mould.batten"
+   ],
+   "at": [
+    "=MX",
+    "=CY + mould.width / 2 - mould.batten",
+    "=Z_TOP + mould.batten + controlled.ply"
+   ]
+  },
+  {
+   "id": "mould-bays",
+   "name": "Mould's walls with the concrete",
+   "material": "AC-BP-PM",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=mould.wall_l",
+    "=2 * mould.wall_off + controlled.ply",
+    "=mould.height"
+   ],
+   "at": [
+    "=MX + 5",
+    "=CY - mould.wall_off - controlled.ply / 2",
+    "=Z_TOP + mould.batten + controlled.ply"
+   ]
+  },
+  {
+   "id": "clamp-1",
+   "name": "Clamp beam",
+   "material": "planed spruce C24",
+   "stock": "45 x 95, ripped",
+   "shape": "box",
+   "size": [
+    "=controlled.clamp_w",
+    "=controlled.width",
+    "=controlled.clamp_h"
+   ],
+   "at": [
+    "=controlled.clamp_x - controlled.clamp_w / 2",
+    0,
+    "=Z_CLAMP"
+   ]
+  },
+  {
+   "id": "clamp-2",
+   "name": "Clamp beam",
+   "material": "planed spruce C24",
+   "stock": "45 x 95, ripped",
+   "shape": "box",
+   "size": [
+    "=controlled.clamp_w",
+    "=controlled.width",
+    "=controlled.clamp_h"
+   ],
+   "at": [
+    "=controlled.length - controlled.clamp_x - controlled.clamp_w / 2",
+    0,
+    "=Z_CLAMP"
+   ]
+  },
+  {
+   "id": "rod-1",
+   "name": "Clamp rod",
+   "material": "steel 8.8",
+   "stock": "M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=controlled.clamp_x",
+    "=CY - controlled.rod_off",
+    "=Z_TOP - controlled.ply - 10"
+   ]
+  },
+  {
+   "id": "rod-2",
+   "name": "Clamp rod",
+   "material": "steel 8.8",
+   "stock": "M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=controlled.clamp_x",
+    "=CY + controlled.rod_off",
+    "=Z_TOP - controlled.ply - 10"
+   ]
+  },
+  {
+   "id": "rod-3",
+   "name": "Clamp rod",
+   "material": "steel 8.8",
+   "stock": "M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=controlled.length - controlled.clamp_x",
+    "=CY - controlled.rod_off",
+    "=Z_TOP - controlled.ply - 10"
+   ]
+  },
+  {
+   "id": "rod-4",
+   "name": "Clamp rod",
+   "material": "steel 8.8",
+   "stock": "M10",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=controlled.length - controlled.clamp_x",
+    "=CY + controlled.rod_off",
+    "=Z_TOP - controlled.ply - 10"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the table top is 750 above the floor",
+   "expr": "=abs(Z_TOP - 750) <= 0.5"
+  },
+  {
+   "id": "C2",
+   "what": "the holes of the motor's foot lie in the middle of the main ribs",
+   "expr": "=abs(2 * controlled.rib_off - motor.hole_axial) <= 0.5"
+  },
+  {
+   "id": "C3",
+   "what": "wood stays on both sides of a hole of 14 in a main rib, 10 or more",
+   "expr": "=(controlled.twin - 14) / 2 >= 10"
+  },
+  {
+   "id": "C4",
+   "what": "the motor hangs clear of the inner cross ribs by 30 or more on each side",
+   "expr": "=motor.hole_across / 2 + 20 + 30 <= CX - controlled.cross_x"
+  },
+  {
+   "id": "C5",
+   "what": "the motor hangs clear of the rails by 50 or more, and 300 or more above the floor",
+   "expr": "=controlled.width / 2 - 2 * controlled.leg_t - motor.length / 2 >= 50 and Z_RIB - motor.height >= 300"
+  },
+  {
+   "id": "C6",
+   "what": "the mould lies on the table with 15 or more to spare at every side",
+   "expr": "=(controlled.length - mould.length) / 2 >= 15 and (controlled.width - mould.width) / 2 >= 15"
+  },
+  {
+   "id": "C7",
+   "what": "a clamp beam covers the end wall and leaves the slab's bay free",
+   "expr": "=controlled.clamp_x + controlled.clamp_w / 2 - MX <= 37"
+  },
+  {
+   "id": "C8",
+   "what": "a clamp rod passes the mould's base with 5 or more to spare, and its washer of 30 passes the edge rib",
+   "expr": "=controlled.rod_off - controlled.rod / 2 - mould.width / 2 >= 5 and controlled.rod_off - 15 >= controlled.edge_off + controlled.ply"
+  },
+  {
+   "id": "C9",
+   "what": "the rod is long enough: washers and lock nuts at both ends, one thread or more beyond each",
+   "expr": "=controlled.rod_l >= 10 + controlled.ply + mould.batten + controlled.ply + mould.height + controlled.clamp_h + 2.5 + 10 + 2"
+  },
+  {
+   "id": "C10",
+   "what": "a stiffener fits between two bearers with 1 to 5 to spare",
+   "expr": "=1 <= mould.length / 2 - 60 - 1.5 * mould.batten - mould.stiff_l <= 5"
+  },
+  {
+   "id": "C11",
+   "what": "a mount's nut can be reached between rail and centre: 20 or more from the rail",
+   "expr": "=CY - controlled.mount_off - 2 * controlled.leg_t - 8.5 >= 20"
+  },
+  {
+   "id": "C12",
+   "what": "all plywood parts come out of one sheet of 1250 x 2500 with cuts of 4",
+   "expr": "=controlled.width + 6 * controlled.rib + 6 * 4 <= 1250 and controlled.length + 4 + 2 * controlled.width + 4 <= 2500 and controlled.length + 4 + 4 * PAD_L + 12 <= 2500 and controlled.length + 4 + 2 * 2 * controlled.edge_off + 4 <= 2500 and 2 * 150 + 2 * controlled.rib + 2 * controlled.panel + 5 * 4 <= 1250"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+stock,board,stock_length_mm,cuts,used_mm,end_trim_mm,offcut_mm
+C24-45x95,1,3600,P01 1790 x 2,3583,0,17
+C24-45x95,2,3000,P05 200 x 4 + P13 208 x 2,1234,0,1766
+PLY18,1,1525,"across the sheet: P02 690 + P03 598 + P08 45 x 4; beside the runners P07 50 x 2, P08 x 2, P09 x 2",1483,0,42
+PLY12,1,1525,"across the sheet, all lying lengthwise side by side: P04 590 + P06 208 + four strips of 30: P10; P10; P11 x 2 + P12 x 2; P12 x 2. One P12 blank of 250 x 30 gives two wedges",936,0,589

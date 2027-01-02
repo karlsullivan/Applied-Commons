@@ -1,0 +1,18 @@
+{
+  "working_envelope_depth": {"value": "10-45", "unit": "m", "source": "[2] RWSN Afridev technology page"},
+  "design_population": {"value": 300, "unit": "persons", "source": "[2] RWSN Afridev technology page"},
+  "per_capita_consumption": {"value": "15-20", "unit": "lpcd", "source": "[2] RWSN Afridev technology page"},
+  "design_demand": {"value": "4.5-6.0", "unit": "m3/day", "source": "derivation in this pack: 300 x 15-20 / 1000 [2]"},
+  "discharge_at_75W": {"value": "1.4 at 10 m, 1.1 at 15 m, 0.9 at 20 m, 0.7 at 30 m", "unit": "m3/h", "source": "[2] RWSN Afridev technology page"},
+  "stroke_length": {"value": 0.442, "unit": "m", "source": "[1] Afridev I&M Manual Rev 2-2007, section 3"},
+  "stroke_volume": {"value": 0.442, "unit": "litres", "source": "[1] Afridev I&M Manual Rev 2-2007, section 3"},
+  "pump_speed": {"value": 40, "unit": "strokes/min", "source": "[1] Afridev I&M Manual Rev 2-2007, section 6.2.29"},
+  "test_pump_rate": {"value": "1000 (800 on marginal holes)", "unit": "L/h", "source": "[1] Afridev I&M Manual Rev 2-2007, section 5.1.2"},
+  "joint_set_time": {"value": 5, "unit": "minutes", "source": "[1] Afridev I&M Manual Rev 2-2007, section 5.4.5(a)"},
+  "commissioning_discharge": {"value": 16, "unit": "litres at approx. 40 strokes/min", "source": "[1] Afridev I&M Manual Rev 2-2007, section 6.2.29"},
+  "disinfection_chlorine_solution": {"value": 0.2, "unit": "% chlorine solution, 1 L per 100 L water", "source": "[4] WHO/SEARO TN1"},
+  "disinfection_contact_time": {"value": ">= 30", "unit": "minutes", "source": "[4] WHO/SEARO TN1"},
+  "residual_chlorine_limit": {"value": "< 0.5", "unit": "mg/l", "source": "[4] WHO/SEARO TN1"},
+  "rod_pH_exclusion": {"value": "< 6.5 excludes rod option A", "unit": "pH", "source": "[1] Afridev I&M Manual Rev 2-2007, option table p6"},
+  "default_configuration": {"value": "head A/B2003, stand B/B2055, rising main A/A2099, cylinder A/A2070, pumprod D/A5889", "unit": "drawing numbers", "source": "[1] Afridev I&M Manual Rev 2-2007, option table p6 example composition"}
+}

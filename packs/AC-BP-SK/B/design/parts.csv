@@ -1,0 +1,59 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+M01,2,Floor deck,OSB/3,18 mm,box,1495,1250,18,deck-1 deck-2
+M02,2,Baffle,OSB/3,18 mm,box,1222,645.8,18,baffle-1 baffle-2
+M03,1,Front lining,OSB/3,8 mm,box,2460,601,8,line-s
+M04,1,Stack cover,OSB/3,8 mm,box,2400,900,8,cover
+M05,2,"Door, inner sheet",OSB/3,8 mm,box,1630,1248,8,dskin-1 dskin-2
+M06,2,"Door, outer sheet",OSB/3,8 mm,box,1630,1248,8,dout-1 dout-2
+M07,2,Side lining,OSB/3,8 mm,box,1201.1,593,8,line-e2 line-w2
+M08,2,Side lining,OSB/3,8 mm,box,799,641.6,8,line-e1 line-w1
+M09,6,Hollow block,concrete,190 x 190 x 390,box,390,190,190,block-n1 block-n2 block-n3 block-s1 block-s2 block-s3
+M10,4,Paving flag,concrete,500 x 500 x 50,box,500,500,50,flag-en flag-es flag-wn flag-ws
+M11,1,Floor insulation,extruded polystyrene,50 mm sheet,box,2560,1495,50,xfloor
+M12,1,"Wall insulation, front",extruded polystyrene,50 mm sheet,box,2560,601,50,xwall-s
+M13,2,"Wall insulation, side",extruded polystyrene,50 mm sheet,box,1201.1,543,50,xwall-e3 xwall-w3
+M14,2,"Wall insulation, side",extruded polystyrene,50 mm sheet,box,893,440,50,xwall-e2 xwall-w2
+M15,2,"Wall insulation, side",extruded polystyrene,50 mm sheet,box,641.6,359,50,xwall-e1 xwall-w1
+M16,6,Fan,plastic and aluminium,120 x 120 x 38,box,120,120,38,fan-1 fan-2 fan-3 fan-4 fan-5 fan-6
+M17,2,Floor beam,pressure-treated softwood,45 x 95,box,2600,95,45,beam-n beam-s
+M18,7,Joist,pressure-treated softwood,45 x 95,box,1540,95,45,joist-1 joist-2 joist-3 joist-4 joist-5 joist-6 joist-7
+M19,4,Anchor cleat,pressure-treated softwood,45 x 95,box,250,95,45,cleat-en cleat-es cleat-wn cleat-ws
+M20,1,Boards on stickers (the load),sawn timber,25 mm boards,box,2400,900,705,stack
+M21,9,"Cladding, front",spruce,22 x 100,box,2650,80,22,clad-s1 clad-s2 clad-s3 clad-s4 clad-s5 clad-s6 clad-s7 clad-s8 clad-s9
+M22,2,Cover strip,spruce,22 x 100,box,1900,100,22,strip-1 strip-4
+M23,2,Cover strip,spruce,22 x 100,box,1900,45,22,strip-2 strip-3
+M24,18,"Cladding, side",spruce,22 x 100,box,1562,80,22,clad-e1 clad-e2 clad-e3 clad-e4 clad-e5 clad-e6 clad-e7 clad-e8 clad-e9 clad-w1 clad-w2 clad-w3 clad-w4 clad-w5 clad-w6 clad-w7 clad-w8 clad-w9
+M25,2,"Cladding, side",spruce,22 x 100,box,1516.7,80,22,clad-e10 clad-w10
+M26,2,"Cladding, side",spruce,22 x 100,box,1402.4,80,22,clad-e11 clad-w11
+M27,2,"Cladding, side",spruce,22 x 100,box,1288.2,80,22,clad-e12 clad-w12
+M28,2,"Cladding, side",spruce,22 x 100,box,1173.9,80,22,clad-e13 clad-w13
+M29,2,"Cladding, side",spruce,22 x 100,box,1059.7,80,22,clad-e14 clad-w14
+M30,2,"Cladding, side",spruce,22 x 100,box,945.4,80,22,clad-e15 clad-w15
+M31,2,"Cladding, side",spruce,22 x 100,box,831.2,80,22,clad-e16 clad-w16
+M32,2,"Cladding, side",spruce,22 x 100,box,716.9,80,22,clad-e17 clad-w17
+M33,2,"Cladding, side",spruce,22 x 100,box,602.7,80,22,clad-e18 clad-w18
+M34,2,"Cladding, side",spruce,22 x 100,box,488.4,80,22,clad-e19 clad-w19
+M35,2,"Cladding, side",spruce,22 x 100,box,374.2,80,22,clad-e20 clad-w20
+M36,2,"Cladding, side",spruce,22 x 100,box,259.9,80,22,clad-e21 clad-w21
+M37,2,"Cladding, side",spruce,22 x 100,box,145.7,80,22,clad-e22 clad-w22
+M38,1,Cap board,spruce,22 x 150,box,2730,150,22,cap
+M39,5,"Closing board, back",spruce,22 x 150,box,476,130,22,close-n1 close-n2 close-n3 close-n4 close-n5
+M40,5,"Closing board, front",spruce,22 x 150,box,476,80,22,close-s1 close-s2 close-s3 close-s4 close-s5
+M41,1,"Bottom plate, front",spruce,45 x 45,box,2650,45,45,plate-s1
+M42,1,"Top plate, front",spruce,45 x 45,box,2650,45,45,plate-s2
+M43,1,Baffle batten,spruce,45 x 45,box,2444,45,45,batten-f
+M44,4,Door frame,spruce,45 x 45,box,1630,45,45,dfr-11 dfr-12 dfr-21 dfr-22
+M45,2,Door jamb,spruce,45 x 45,box,1521.3,45,45,jamb-e jamb-w
+M46,2,"Bottom plate, side",spruce,45 x 45,box,1400,45,45,plate-e plate-w
+M47,2,"Stud, side",spruce,45 x 45,box,1208.7,45,45,stud-e2 stud-w2
+M48,6,Door frame,spruce,45 x 45,box,1158,45,45,dfr-13 dfr-14 dfr-15 dfr-23 dfr-24 dfr-25
+M49,2,"Stud, side",spruce,45 x 45,box,900.6,45,45,stud-e1 stud-w1
+M50,7,Stack bearer,spruce,45 x 45,box,900,45,45,bearer-1 bearer-2 bearer-3 bearer-4 bearer-5 bearer-6 bearer-7
+M51,6,"Stud, front",spruce,45 x 45,box,579,45,45,stud-s1 stud-s2 stud-s3 stud-s4 stud-s5 stud-s6
+M52,2,Header board,spruce C24,45 x 95,box,2650,95,45,header-1 header-2
+M53,6,Rafter,spruce C24,45 x 95,box,2010,95,45,rafter-1 rafter-2 rafter-3 rafter-4 rafter-5 rafter-6
+M54,2,Back post,spruce C24,45 x 95,box,1589.3,95,45,post-e post-w
+M55,4,Anchor rod M12,"steel 8.8, galvanised",M12 x 1000,cylinder,875,12,,rod-en rod-es rod-wn rod-ws
+M56,1,Clear sheet,twin-wall polycarbonate,10 x 1050 x 2000,box,2000,1050,10,glaze-1
+M57,1,Clear sheet,twin-wall polycarbonate,10 x 1050 x 2000,box,2000,1038,10,glaze-2
+M58,1,Clear sheet,twin-wall polycarbonate,10 x 1050 x 2000,box,2000,540,10,glaze-3

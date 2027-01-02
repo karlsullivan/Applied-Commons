@@ -1,0 +1,238 @@
+{
+ "pack": "AC-BP-CS",
+ "revision": "B",
+ "parameters_sha256_12": "a78bc594d697",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the adjusting slot takes the correction for a fence 5 mm/m out",
+   "action": 2.5,
+   "resistance": 4.0,
+   "unit": "mm",
+   "utilisation": 0.625,
+   "pass": true,
+   "notes": "an offcut 12 mm wider at one end over 600 mm is 5 mm/m; the fence moves 2.50 mm at the adjusting bolt, 500 mm from the pivot"
+  },
+  {
+   "id": "S2",
+   "title": "the fence does not slip on the base when pushed at one end",
+   "action": 315.0,
+   "resistance": 375.0,
+   "unit": "N",
+   "utilisation": 0.84,
+   "pass": true,
+   "notes": "225 N at the fence's end puts 315 N on the nearer bolt; 3 N m gives 1875 N preload and friction 0.2 on one face. The two lock screws are not counted"
+  },
+  {
+   "id": "S3",
+   "title": "the fence stays tight on the base under the hold-downs",
+   "action": 781.25,
+   "resistance": 1875.0,
+   "unit": "N",
+   "utilisation": 0.4166666666666667,
+   "pass": true,
+   "notes": "0.5 N m on the knob gives 312 N on the work, 162.5 mm in front of the foot's rear edge; the bolt is 65 mm from it and takes 781 N; compared with the bolt's preload"
+  },
+  {
+   "id": "S4",
+   "title": "the washer on the foot does not crush the timber, over the adjusting slot",
+   "action": 1875.0,
+   "resistance": 2846.7771899355075,
+   "unit": "N",
+   "utilisation": 0.6586395333743971,
+   "pass": true,
+   "notes": "the larger of the preload and 1.5 times the hold-down's pull; M10 large washer 30 mm, less the slot: 548 mm2 at 3 f_c,90"
+  },
+  {
+   "id": "S5",
+   "title": "the base's plywood holds the bolt's washer",
+   "action": 1875.0,
+   "resistance": 3220.6233437816613,
+   "unit": "N",
+   "utilisation": 0.5821854342639061,
+   "pass": true,
+   "notes": "under the base, in the counterbore; softwood's f_c,90 used for the birch plywood, which is stronger"
+  },
+  {
+   "id": "S6",
+   "title": "the screws from fence to foot hold the hold-downs' pull",
+   "action": 376.6741071428571,
+   "resistance": 726.9230769230769,
+   "unit": "N",
+   "utilisation": 0.5181760204081632,
+   "pass": true,
+   "notes": "both hold-downs, 1.5 times 312 N, 67.5 mm from the joint; screws 28 mm below the foot's top edge; six of ten counted (A7). Withdrawal 1713 N, head 727 N (design)"
+  },
+  {
+   "id": "S7",
+   "title": "the bracket stays tight on the fence",
+   "action": 234.375,
+   "resistance": 3750.0,
+   "unit": "N",
+   "utilisation": 0.0625,
+   "pass": true,
+   "notes": "the bracket's pull about its top edge, 30 mm above the bolts, against the two bolts' preload"
+  },
+  {
+   "id": "S8",
+   "title": "the bracket's washers do not crush the timber",
+   "action": 1875.0,
+   "resistance": 2018.6243180397878,
+   "unit": "N",
+   "utilisation": 0.9288503973937775,
+   "pass": true,
+   "notes": "M8 large washer 24 mm at 3 f_c,90; the preload governs"
+  },
+  {
+   "id": "S9",
+   "title": "friction holds the bracket up, without the bolts bearing on the timber",
+   "action": 468.75,
+   "resistance": 750.0,
+   "unit": "N",
+   "utilisation": 0.625,
+   "pass": true,
+   "notes": "1.5 times the hold-down force against friction 0.2 under two bolts at 1875 N each"
+  },
+  {
+   "id": "S10",
+   "title": "the T-nut does not pull into the bracket",
+   "action": 468.75,
+   "resistance": 1223.4086775998715,
+   "unit": "N",
+   "utilisation": 0.3831507889249332,
+   "pass": true,
+   "notes": "flange 20 mm (A6), pushed up against the bracket's underside"
+  },
+  {
+   "id": "S11",
+   "title": "the pad does not mark the work",
+   "action": 312.5,
+   "resistance": 2769.2307692307695,
+   "unit": "N",
+   "utilisation": 0.11284722222222221,
+   "pass": true,
+   "notes": "40 x 40 mm pad on softwood, f_c,90"
+  },
+  {
+   "id": "S12",
+   "title": "the length stop does not slip along the fence",
+   "action": 225.0,
+   "resistance": 562.5,
+   "unit": "N",
+   "utilisation": 0.4,
+   "pass": true,
+   "notes": "two bolts at 3 N m; friction 0.15 on one face each"
+  },
+  {
+   "id": "S13",
+   "title": "the length stop does not turn: its two bolts bear on the slot",
+   "action": 288.75,
+   "resistance": 4476.659340659341,
+   "unit": "N",
+   "utilisation": 0.06450122245787675,
+   "pass": true,
+   "notes": "the push at the base's level, 77 mm below bolts 60 mm apart; embedment across the grain, EN 1995-1-1 (8.31) to (8.33)"
+  },
+  {
+   "id": "S14",
+   "title": "the travel stop holds the pushed sled",
+   "action": 225.0,
+   "resistance": 300.0,
+   "unit": "N",
+   "utilisation": 0.75,
+   "pass": true,
+   "notes": "two F-clamps at 1000 N (A4), friction 0.15 under the block only"
+  },
+  {
+   "id": "S15",
+   "title": "the bridge alone carries the sled lifted by one end, after the kerf is cut",
+   "action": 4.86749594375338,
+   "resistance": 16.615384615384613,
+   "unit": "N/mm2",
+   "utilisation": 0.29295114476293493,
+   "pass": true,
+   "notes": "225 N at 300 mm from the kerf; 43 mm of timber left above it; the fence is not counted"
+  },
+  {
+   "id": "S16",
+   "title": "the fence does not break when pushed at its end",
+   "action": 0.9803921568627451,
+   "resistance": 16.615384615384613,
+   "unit": "N/mm2",
+   "utilisation": 0.059005083514887445,
+   "pass": true,
+   "notes": "200 mm past the bolt; the fence without its foot, less the stop's slot"
+  },
+  {
+   "id": "S17",
+   "title": "a hand leaning on the cover does not press it onto the blade",
+   "action": 5.761376811594203,
+   "resistance": 33,
+   "unit": "mm",
+   "utilisation": 0.17458717610891525,
+   "pass": true,
+   "notes": "100 N in the middle of 215 mm; 10 mm kept in hand"
+  },
+  {
+   "id": "S18",
+   "title": "the cover does not yield",
+   "action": 12.9,
+   "resistance": 60,
+   "unit": "N/mm2",
+   "utilisation": 0.215,
+   "pass": true,
+   "notes": "the same load, times 1.5"
+  },
+  {
+   "id": "S19",
+   "title": "the sled does not tip off the table's front edge when drawn back for the widest work",
+   "action": 1.5,
+   "resistance": 2.7968410784100843,
+   "unit": "-",
+   "utilisation": 0.5363193538521333,
+   "pass": true,
+   "notes": "10.2 kg with its centre 178 mm from the trailing edge, table edge at 156 mm; 20 N of hands on the fence; the work's own weight, which helps, is left out"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.929,
+ "governing_check": "S8",
+ "notes": {
+  "pad_force_N": 312.5,
+  "foot_bolt_force_N": 781.2,
+  "mass_kg": 10.2,
+  "centre_of_mass_mm": 178,
+  "runner_width_mm": 18.85,
+  "runner_thickness_mm": 8.5,
+  "blade_reach_at_stop_mm": 76.5,
+  "five_cut_example": {
+   "mm_per_m": 5.0,
+   "deg": 0.2864765102770745,
+   "move_mm": 2.5
+  },
+  "masses_kg": {
+   "base": 3.26,
+   "runners": 0.1,
+   "foot": 1.62,
+   "fence": 2.47,
+   "exit block": 0.25,
+   "bridge": 1.08,
+   "ledger": 0.09,
+   "cover": 0.27,
+   "brackets and pads": 0.3,
+   "stop plate": 0.11,
+   "hardware (estimate)": 0.7
+  }
+ },
+ "assumptions": [
+  "A1: the values under saw in design/parameters.json are references. The builder measures the saw, replaces them and runs tools/model.py and this file before cutting.",
+  "A2: preload follows T = K F d with K = 0.2. Hand torque scatters widely: tests T4 to T6 check what the clamps hold.",
+  "A3: friction 0.2 between wood faces and 0.15 between steel and wood, the low end of the usual ranges.",
+  "A4: each F-clamp on the travel stop presses with 1000 N or more. Test T3 pushes against it.",
+  "A5: the structural screws give f_ax,k 11 N/mm2 or more, f_head,k 10.5 N/mm2 or more in softwood at 350 kg/m3, and 7.9 kN in tension. Confirm them in the assessment of the screw bought.",
+  "A6: the T-nut's flange is 20 mm or more across.",
+  "A7: the six fence screws nearest the hold-downs carry the hold-down force; the glue and the other four are not counted.",
+  "A8: polycarbonate values are typical ones for solid sheet, not a maker's."
+ ]
+}

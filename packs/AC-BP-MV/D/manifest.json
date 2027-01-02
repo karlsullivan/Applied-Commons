@@ -1,0 +1,503 @@
+{
+ "schema": "ac-pack-manifest/0.2",
+ "id": "AC-BP-MV",
+ "revision": "D",
+ "engineering_data": "ac-engineering-data/1",
+ "assembly_format": "ac-assembly/2",
+ "title": "Moxon vise, twin-screw, clamped to a bench top",
+ "parameters_sha256_12": "412eeef53e3c",
+ "graph": {
+  "design": "ac-bp-mv",
+  "capabilities": [
+   "ws-work-holding"
+  ],
+  "need": "local-make-and-repair"
+ },
+ "licences": {
+  "documentation": "CC-BY-SA-4.0",
+  "hardware": "CERN-OHL-S-2.0",
+  "software": "GPL-3.0-or-later"
+ },
+ "calculations": {
+  "vise_checks_pass": true,
+  "companion_bench_rule_pass": true,
+  "governing_utilisation": 0.94,
+  "stability_basis": "EN 527-2:2016 4.3, test method EN 1730:2012 7.2"
+ },
+ "cost": {
+  "complete": true,
+  "currency": "EUR",
+  "known_total_eur": 153.08,
+  "price_date": "2027-01-02",
+  "region": "Estonia and Finland, retail",
+  "unknown_items": [],
+  "note": "prices read 2026-12-10, 2026-12-28, 2026-12-29 and 2027-01-02; 79.97 EUR with the companion bench's plywood offcut; the structural screws priced are fischer PowerFast II CTP, a substitute for Rotho Blaas HBS"
+ },
+ "mass_kg": 9.17,
+ "variant": {
+  "length": 700,
+  "width": 498,
+  "height": 150,
+  "jaw_top_above_bench": 113,
+  "max_opening": 100,
+  "board_width_max": 500,
+  "screw_centres": 540
+ },
+ "transport": {
+  "assembled": "700 x 498 x 150 mm, about 9 kg: a one-person lift"
+ },
+ "dependencies": [
+  "structural screws 5 x 70 with an ETA (Rotho Blaas HBS, fischer PowerFast II CTP or equal)",
+  "D3 PVA glue (any brand meeting EN 204 D3)",
+  "two-part epoxy adhesive"
+ ],
+ "safety_constraints": [
+  "used only on a bench fixed at its back legs or carrying 100 kg on its shelf (design-basis.md, The bench)",
+  "rods of property class 8.8 only",
+  "hand torque only: no bar or spanner on the handwheels",
+  "not an anvil: no hammering or chopping on the vise",
+  "AI-generated calculations; no AI certification of safety"
+ ],
+ "selected_source": {
+  "route": "adapt",
+  "basis": "Moxon, Mechanick Exercises (1677), public domain",
+  "see": "sources/selection.md",
+  "upstream_revision": null
+ },
+ "standards": [
+  "ac-build-pack-docs",
+  "ac-transport-dimensions"
+ ],
+ "status": {
+  "release": "draft",
+  "build_ready": false,
+  "blockers": [
+   "no independent review of revision D recorded (engineering/review.md)",
+   "no physical test evidence (evidence/README.md)",
+   "pack.html, pack.pdf and okh.yml are made at release",
+   "no nameplate yet: made at release"
+  ],
+  "limitations": [
+   "no physical test evidence yet: run the acceptance tests on the first build and record them (commissioning/test-record.csv, evidence/)",
+   "the standards cited (sources/sources.md, S2 to S7 and S14) were not opened: their values are used as published, and neither the author nor the reviewer checked them against the standards' text",
+   "assumptions A6 and A8 to A11 (design-basis.md): the square washer's yield is taken from its hardness class, not tested; the plywood's and the structural screw's values are published ones, to be matched by what is bought",
+   "the structural screws priced are a substitute (fischer PowerFast II CTP for Rotho Blaas HBS); the shop page does not give the ETA number: check it on the box"
+  ],
+  "stages_pending": [],
+  "package_maturity": {
+   "claimed_by_author": null,
+   "granted": null,
+   "note": "the author may not grant maturity; the release gate and an independent review do"
+  }
+ },
+ "drafted_by": [
+  {
+   "by": "Claude (a maintainer's Claude Code session)",
+   "stage": "whole pack",
+   "completed_at": "2026-12-29",
+   "note": "settles review 3315 on revision B"
+  },
+  {
+   "by": "Claude (a maintainer's Claude Code session)",
+   "stage": "whole pack",
+   "completed_at": "2027-01-02",
+   "note": "revision D: prices, assumptions A8 and A11, assembly format 2 with a drawing per step, under the corrective instruction of 2027-01-02"
+  }
+ ],
+ "deliverables": {
+  "assembly_views": [
+   "construction/figures/step-1.svg",
+   "construction/figures/step-2.svg",
+   "construction/figures/step-3.svg",
+   "construction/figures/step-4.svg",
+   "construction/figures/step-5.svg",
+   "construction/figures/step-6.svg",
+   "construction/figures/step-7.svg",
+   "construction/figures/step-8.svg",
+   "construction/figures/step-9.svg",
+   "construction/figures/step-10.svg",
+   "construction/figures/step-11.svg",
+   "construction/figures/step-12.svg"
+  ],
+  "bom": "materials/bom.csv",
+  "cad": [
+   "design/cad/model.scad",
+   "design/cad/model.stl"
+  ],
+  "calculations": [
+   "engineering/calculations/calc.py",
+   "engineering/calculations/results.md",
+   "engineering/calculations/results.json"
+  ],
+  "changelog": "CHANGELOG.md",
+  "commissioning": [
+   "commissioning/acceptance-tests.md",
+   "commissioning/test-record.csv"
+  ],
+  "competencies": "construction/instructions.md",
+  "costs": [
+   "materials/bom.csv",
+   "materials/prices.csv"
+  ],
+  "cut_list": "materials/cut-list.csv",
+  "design_basis": "design-basis.md",
+  "drawings": [
+   "design/drawings/MV-001-general-arrangement.svg"
+  ],
+  "economics": "economics/productive-economics.md",
+  "instructions": "construction/instructions.md",
+  "licence": "LICENSE.md",
+  "maintenance": "operation/maintenance.md",
+  "nameplate": {
+   "missing": "no nameplate yet: made at release"
+  },
+  "offline": {
+   "missing": "pack.html, pack.pdf and okh.yml are made at release"
+  },
+  "okh": {
+   "missing": "pack.html, pack.pdf and okh.yml are made at release"
+  },
+  "operation": "operation/operating-guide.md",
+  "printable_pdf": {
+   "missing": "pack.html, pack.pdf and okh.yml are made at release"
+  },
+  "procurement": "materials/procurement.md",
+  "quality_control": "construction/instructions.md",
+  "review": "engineering/review.md",
+  "risk_assessment": "engineering/risk-assessment.md",
+  "schematics": {
+   "applicable": false,
+   "rationale": "no electrical, hydraulic or pneumatic parts"
+  },
+  "stock_plan": "materials/stock-plan.csv",
+  "tooling": "materials/tools.csv",
+  "validation": [
+   "commissioning/test-record.csv",
+   "evidence/README.md"
+  ]
+ },
+ "files": [
+  {
+   "bytes": 644,
+   "licence": "CC-BY-SA-4.0",
+   "path": "ATTRIBUTION.md",
+   "role": "source",
+   "sha256": "99668bad895fc24e720629e7e4f075d448334d531ac74a90dae9c42631eab8bc"
+  },
+  {
+   "bytes": 5842,
+   "licence": "CC-BY-SA-4.0",
+   "path": "CHANGELOG.md",
+   "role": "source",
+   "sha256": "5fbfd8dc6d5c87f751f3e3d78cff7bcc6539656d66ced06b95580821f9aed3eb"
+  },
+  {
+   "bytes": 680,
+   "licence": "CC-BY-SA-4.0",
+   "path": "LICENSE.md",
+   "role": "source",
+   "sha256": "80e083c52b70e784dc20676c6081cac6f2f5ddd244e7d159d0c97d4c0d554453"
+  },
+  {
+   "bytes": 3257,
+   "licence": "CC-BY-SA-4.0",
+   "path": "README.md",
+   "role": "source",
+   "sha256": "2950a1fb91717d22c588188126b2d951e5316b78998e03a17a3f97b20ba66ca0"
+  },
+  {
+   "bytes": 15086,
+   "licence": "CC-BY-SA-4.0",
+   "path": "design-basis.md",
+   "role": "source",
+   "sha256": "c6ca2f4697b65abb1cdca18e13ca63426f3c9f48635a1aa0e88100304a013e90"
+  },
+  {
+   "bytes": 3151,
+   "licence": "CC-BY-SA-4.0",
+   "path": "commissioning/acceptance-tests.md",
+   "role": "source",
+   "sha256": "57b097b74de61d433b02e8b10372ad4564825d3aa24dfb1506141a062f9b383a"
+  },
+  {
+   "bytes": 701,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "commissioning/test-record.csv",
+   "role": "source",
+   "sha256": "4595b1a1e89f27d85e0a4c0ec165d3879823a56bc93f59e6a34f52f019462b56"
+  },
+  {
+   "bytes": 16060,
+   "licence": "CC-BY-SA-4.0",
+   "path": "construction/instructions.md",
+   "role": "source",
+   "sha256": "ed0305ef1788884f6bab665a2b3d02c3bd5dd25bb9ca054424d1e46a590b0c49"
+  },
+  {
+   "bytes": 4164,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-1.svg",
+   "role": "derived",
+   "sha256": "98d59034d04ee7413e0868bb87e4f80245eaae108d3d9a338012ae3da63a6f72"
+  },
+  {
+   "bytes": 15818,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-10.svg",
+   "role": "derived",
+   "sha256": "f18fe563678c20eed6c76f270f413da4911b160c5b8b8d68fa5ecc7d842ac650"
+  },
+  {
+   "bytes": 27621,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-11.svg",
+   "role": "derived",
+   "sha256": "9bba4b19eb54059e8a4eb1974bc0d73cd9a6641b3f470bea21e3b5cc559d7d4e"
+  },
+  {
+   "bytes": 36253,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-12.svg",
+   "role": "derived",
+   "sha256": "99c9db28a32b2df56a442342094f3adf9fac30b80c7959f2c648d1efe816dbe8"
+  },
+  {
+   "bytes": 8865,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-2.svg",
+   "role": "derived",
+   "sha256": "9765f95ca80676268c1ba36389d11877b8e906fe95735c2bc86a179e7aa2f888"
+  },
+  {
+   "bytes": 4844,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-3.svg",
+   "role": "derived",
+   "sha256": "0bde12a597534984b9aad3efeee5f5a484a8d758b6bd0e455aa171ffb2745846"
+  },
+  {
+   "bytes": 5325,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-4.svg",
+   "role": "derived",
+   "sha256": "b1bdca5e530e7838c73e99156f78242643734ae07b2fb4b4c4bbcb975570f624"
+  },
+  {
+   "bytes": 7144,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-5.svg",
+   "role": "derived",
+   "sha256": "64410198f4b621e856b6ec1539609c0eb8e31e44756459449f8b5e061a8c3c5d"
+  },
+  {
+   "bytes": 5265,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-6.svg",
+   "role": "derived",
+   "sha256": "838b0442f77ef0792b2e23411be9126df02983fde86c959dd0c2ba07a0320459"
+  },
+  {
+   "bytes": 8121,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-7.svg",
+   "role": "derived",
+   "sha256": "e925d18cadb5515bc5cf756b6a97196f200f28ff7ec3e9cd697f72d397465ea4"
+  },
+  {
+   "bytes": 3472,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-8.svg",
+   "role": "derived",
+   "sha256": "393cfa1c619ba2dd3f7dc3feb6cbd50b2d43466bfdc373c0cf5742a150e7ba2f"
+  },
+  {
+   "bytes": 6306,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-9.svg",
+   "role": "derived",
+   "sha256": "1b4657dba8f579278a0bb009043b6957548f8a66486beba47311a3046bff7ba5"
+  },
+  {
+   "bytes": 5176,
+   "licence": "CC-BY-SA-4.0",
+   "path": "design/model-report.md",
+   "role": "derived",
+   "sha256": "383d4cb8837fe7ef58e569e033645eb26669407facc206d46b22395c36393d61"
+  },
+  {
+   "bytes": 11012,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/model.json",
+   "role": "source",
+   "sha256": "26fb7a7a10e45ba4a856bb55acbe69ee4ff1050eb2d3a01ec8b0b99306127920"
+  },
+  {
+   "bytes": 17713,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/parameters.json",
+   "role": "source",
+   "sha256": "412eeef53e3cccdbbdb4356188865c65dd51e212a1fc018b14bd95715bef15a8"
+  },
+  {
+   "bytes": 1684,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/parts.csv",
+   "role": "derived",
+   "sha256": "9c8844745b405b114167f11fd6ba50791c32f0231ac3cf5addcc76b20c863ee1"
+  },
+  {
+   "bytes": 16505,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/cad/model.scad",
+   "role": "derived",
+   "sha256": "571f754e8ed21f5efd7613d41014914d728dcb147445c850695cc2ca94c3938e"
+  },
+  {
+   "bytes": 97732,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/cad/model.stl",
+   "role": "derived",
+   "sha256": "a3f5c653f1588ff7ee10a2396517b67c3474ace2e085a962b20e3ad8277a4abc"
+  },
+  {
+   "bytes": 37322,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/drawings/MV-001-general-arrangement.svg",
+   "role": "derived",
+   "sha256": "98127c011e489dfbf01beaa6ef8820b98415c1388f6514c3e83a7e9588ff64ce"
+  },
+  {
+   "bytes": 1113,
+   "licence": "CC-BY-SA-4.0",
+   "path": "economics/productive-economics.md",
+   "role": "source",
+   "sha256": "86af11e576ff0dba4bcf1d996fe62ce584c846809faf872a378204d936c94e00"
+  },
+  {
+   "bytes": 4036,
+   "licence": "CC-BY-SA-4.0",
+   "path": "engineering/review.md",
+   "role": "source",
+   "sha256": "e9041011604a543842300dbaca182236b6917416a4beea578bae77954099a6ce"
+  },
+  {
+   "bytes": 2774,
+   "licence": "CC-BY-SA-4.0",
+   "path": "engineering/risk-assessment.md",
+   "role": "source",
+   "sha256": "4a530ec40e506b9292a63fe03a2f07a9b82d9ae247c6f328c85fb2f8084fd50a"
+  },
+  {
+   "bytes": 26409,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/calc.py",
+   "role": "source",
+   "sha256": "21f778edcfd83d2fd41d598cf7b0d175728b15840075fdd0a06cabf9e53cc1c9"
+  },
+  {
+   "bytes": 9988,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "engineering/calculations/results.json",
+   "role": "derived",
+   "sha256": "ae1825ba6ed0c57e777e6f82ed10b95bfb09bb1d2aacaa16a8930ba293603b93"
+  },
+  {
+   "bytes": 9905,
+   "licence": "CC-BY-SA-4.0",
+   "path": "engineering/calculations/results.md",
+   "role": "derived",
+   "sha256": "89e89e0d075d74de74add06b7f555a050215bc61287c701d7ad476711801168e"
+  },
+  {
+   "bytes": 420,
+   "licence": "CC-BY-SA-4.0",
+   "path": "evidence/README.md",
+   "role": "source",
+   "sha256": "286b4186ca8c181fd3a75469d9b7a0e2dbd7818406319088d331f0bc20abe7c3"
+  },
+  {
+   "bytes": 2715,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/bom.csv",
+   "role": "source",
+   "sha256": "4e6d6a747ed1e5ba3733bc8de6857b083381557d1f2ec7810169e8c0a0a39dca"
+  },
+  {
+   "bytes": 1125,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/cut-list.csv",
+   "role": "source",
+   "sha256": "854f53e7079b188e6c86079ded428024c6f580dad1dc927b657a2a9450128e37"
+  },
+  {
+   "bytes": 4424,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/prices.csv",
+   "role": "source",
+   "sha256": "cb7d630bd9019deb5dc011e711d5b40ea238f9654d4a26087756b32fe5005784"
+  },
+  {
+   "bytes": 3391,
+   "licence": "CC-BY-SA-4.0",
+   "path": "materials/procurement.md",
+   "role": "source",
+   "sha256": "11083433466d76d8d13dd2fceb851078fcb1c51de87451ba905c69257afc49d2"
+  },
+  {
+   "bytes": 258,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/stock-plan.csv",
+   "role": "source",
+   "sha256": "ffaa2bfe86e903f7788b4c67bce9c8ce20f4472593bbbe0c686ae47335790944"
+  },
+  {
+   "bytes": 1752,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/tools.csv",
+   "role": "source",
+   "sha256": "616095e798831008e99682ee2f70fb221d108336921efffae994cf6444e799c6"
+  },
+  {
+   "bytes": 1187,
+   "licence": "CC-BY-SA-4.0",
+   "path": "operation/maintenance.md",
+   "role": "source",
+   "sha256": "a3ff3497208b222c7fbe01b2de166e775bc0095f3bea061e6aed39c34de08976"
+  },
+  {
+   "bytes": 1900,
+   "licence": "CC-BY-SA-4.0",
+   "path": "operation/operating-guide.md",
+   "role": "source",
+   "sha256": "f3832e55dfecb5948980fc3dc63a7de47550ad7cc025aa4248f9c9016cd5f1d1"
+  },
+  {
+   "bytes": 936,
+   "licence": "CC-BY-SA-4.0",
+   "path": "sources/selection.md",
+   "role": "source",
+   "sha256": "848ba1436a180dd02e19a5f04f96f9e6b2d799f37369c272bdb9f51096c31abe"
+  },
+  {
+   "bytes": 4658,
+   "licence": "CC-BY-SA-4.0",
+   "path": "sources/sources.md",
+   "role": "source",
+   "sha256": "5e1de19ab4d2665427ed1213bd451bafc51c58797cc39a91cce67eff401e942e"
+  },
+  {
+   "bytes": 27476,
+   "licence": "GPL-3.0-or-later",
+   "path": "tools/figures.py",
+   "role": "source",
+   "sha256": "11b755b3afd2567f8cc0cf3d8d55eac1a6728777ae0a36cb76133346abecdbfc"
+  },
+  {
+   "bytes": 34978,
+   "licence": "GPL-3.0-or-later",
+   "path": "tools/model.py",
+   "role": "source",
+   "sha256": "535de61cccb43072f88d467b53de459201f80f6d982f718a519d84352c40c11f"
+  }
+ ]
+}

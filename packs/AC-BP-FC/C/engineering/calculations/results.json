@@ -1,0 +1,129 @@
+{
+ "pack": "AC-BP-FC",
+ "revision": "C",
+ "parameters_sha256_12": "5adab8d34f6c",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the shaft holds at the bearing beside the wheel",
+   "action": 198.10095294673303,
+   "resistance": 409.09090909090907,
+   "unit": "N/mm2",
+   "utilisation": 0.48424677386979187,
+   "pass": true,
+   "notes": "225 N on the grip, 168 mm outside the bearing"
+  },
+  {
+   "id": "S2",
+   "title": "the shaft holds at the wheel's cross pin",
+   "action": 249.43872251342688,
+   "resistance": 409.09090909090907,
+   "unit": "N/mm2",
+   "utilisation": 0.6097390994772658,
+   "pass": true,
+   "notes": "hole of 5 taken off"
+  },
+  {
+   "id": "S3",
+   "title": "the shaft holds at the drum's cross pin",
+   "action": 367.9126181854058,
+   "resistance": 409.09090909090907,
+   "unit": "N/mm2",
+   "utilisation": 0.8993419555643253,
+   "pass": true,
+   "notes": "29273 Nmm of bending there, the worst of a jam at any ring (here 75 from the drum's middle, on the pin's side) with the grip pushing either way; hole taken off; with the jam at the middle 21458 Nmm"
+  },
+  {
+   "id": "S4",
+   "title": "the cross pins are not cut",
+   "action": 2179.6875,
+   "resistance": 4771.2,
+   "unit": "N",
+   "utilisation": 0.45684261820925554,
+   "pass": true,
+   "notes": "M5 A4-70, cut at both sides of the shaft"
+  },
+  {
+   "id": "S5",
+   "title": "the drum's groove holds the pin",
+   "action": 8.3433014354067,
+   "resistance": 16.0,
+   "unit": "N/mm2",
+   "utilisation": 0.5214563397129187,
+   "pass": true,
+   "notes": "34875 Nmm over a pin of 60"
+  },
+  {
+   "id": "S6",
+   "title": "the wheel's groove holds the pin",
+   "action": 8.3433014354067,
+   "resistance": 31.769230769230766,
+   "unit": "N/mm2",
+   "utilisation": 0.2626220790805983,
+   "pass": true,
+   "notes": "the clamping of the nut not counted"
+  },
+  {
+   "id": "S7",
+   "title": "the plastic bearings carry shaft and jam",
+   "action": 2.1498546715226223,
+   "resistance": 5,
+   "unit": "N/mm2",
+   "utilisation": 0.4299709343045245,
+   "pass": true,
+   "notes": "381 N from the grip and 479 of the 591 N at the teeth, jammed at the ring next to the wheel"
+  },
+  {
+   "id": "S8",
+   "title": "one tooth holds when a stone jams it",
+   "action": 1182.2033898305085,
+   "resistance": 2683.523454754838,
+   "unit": "Nmm",
+   "utilisation": 0.4405414783074861,
+   "pass": true,
+   "notes": "the whole push on one head; plastic"
+  },
+  {
+   "id": "S9",
+   "title": "it does not tip while someone cranks",
+   "action": 131250.0,
+   "resistance": 155456.6767906482,
+   "unit": "Nmm",
+   "utilisation": 0.8442866701489633,
+   "pass": true,
+   "notes": "100 N forwards at the top of the turn, one foot on the tread"
+  },
+  {
+   "id": "S10",
+   "title": "the shaft holds under a jammed ring",
+   "action": 264.60780473090506,
+   "resistance": 409.09090909090907,
+   "unit": "N/mm2",
+   "utilisation": 0.6468190782311013,
+   "pass": true,
+   "notes": "57136 Nmm, the worst ring and direction; the drum's own stiffness not counted"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.899,
+ "governing_check": "S3",
+ "notes": {
+  "mass": 22,
+  "drum": 1.4,
+  "wheel": 4.2,
+  "minutes": 15,
+  "jam": 394,
+  "hopper": 5.5,
+  "length": 690,
+  "width": 540,
+  "height": 1000,
+  "gap": 4.4
+ },
+ "assumptions": [
+  "A1: PE-HD (PE 300 or PE 500) yields at 20 N/mm2, runs wet and slow against stainless steel at up to 5 N/mm2 and weighs 950 kg/m3.",
+  "A2: the teeth are 5 mm stainless screws with a core of 3.4 mm. A stuck stone presses on the middle of one head.",
+  "A3: crushing takes 6 kJ for each kg of apples, a person turns with 75 W. Taken from the size of motors on bought mills, not measured.",
+  "A4: the person cranking keeps 300 N on the tread."
+ ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": {"value": "AC-BP-FL", "unit": "-", "source": "pack identity (Applied Commons build pack code)"},
+  "revision": {"value": "A", "unit": "-", "source": "pack revision (basis stage, revision A)"},
+  "title": {"value": "Woodshop joint-gap go/no-go gauge, two hardened spring-steel blades", "unit": "-", "source": "pack title"},
+  "units": {"value": "mm", "unit": "-", "source": "pack unit system (all linear dimensions in mm)"},
+  "reference": {
+    "design": {
+      "value": "Acme Thread Gage (jeffthompson)",
+      "unit": "-",
+      "source": "Thingiverse thing:4533630, 'Acme Thread Gage by jeffthompson'; the Applied Commons related-design record gauge-acme-thread-set (discovered project 583) names the same set"
+    },
+    "source": {
+      "value": "https://www.thingiverse.com/thing:4533630",
+      "unit": "-",
+      "source": "the reference design's published page; dimensions below are copied from it"
+    },
+    "licence": {
+      "value": "CC-BY-SA 4.0 (share-alike)",
+      "unit": "-",
+      "source": "Applied Commons related-design record (licence_class share-alike). Dimensions are facts and may be used under any licence; no drawing, text or geometry is copied. A 3dstl.io mirror lists the set as CC-BY-NC-SA (non-commercial); the pack's own record is taken as authoritative and the discrepancy is recorded in gaps."
+    },
+    "gage_thickness_mm": {"value": 1.6, "unit": "mm", "source": "reference design's published thickness, 1/16 inch (1.6 mm) per the Thingiverse page"},
+    "gage_length_mm": {"value": 50.8, "unit": "mm", "source": "reference design's published length, 2 inch (50.8 mm) per the Thingiverse page"},
+    "cut_stock_thickness_mm": {"value": 1.5, "unit": "mm", "source": "reference design's published laser-cut stock, 1/16 inch (1.5 mm) acrylic per the Thingiverse page"},
+    "fixing_screw_size": {"value": "#6-32", "unit": "-", "source": "reference design's published connecting hardware, #6-32 bolt and nut per the Thingiverse page"}
+  },
+  "controlled": {
+    "acceptance_band_lower": {"value": 0.30, "unit": "mm", "source": "fixed acceptance band lower limit; pack's chosen band, not widened by blade tolerance"},
+    "acceptance_band_upper": {"value": 0.35, "unit": "mm", "source": "fixed acceptance band upper limit; pack's chosen band, not widened by blade tolerance"},
+    "go_blade_thickness": {"value": 0.30, "unit": "mm", "source": "GO blade nominal thickness"},
+    "nogo_blade_thickness": {"value": 0.35, "unit": "mm", "source": "NO-GO blade nominal thickness"},
+    "blade_width": {"value": 12, "unit": "mm", "source": "chosen for hand use"},
+    "blade_reach": {"value": 15, "unit": "mm", "source": "chosen for hand use"},
+    "blade_spacing": {"value": 60, "unit": "mm", "source": "chosen for hand use"},
+    "blade_thickness_manufacture_tolerance": {"value": 0.005, "unit": "mm", "source": "chosen so the whole manufactured blade stays inside the fixed 0.30-0.35 mm acceptance band"},
+    "parallelism_limit_over_spacing": {"value": 0.05, "unit": "mm", "source": "chosen over the 60 mm blade spacing"},
+    "identification": {"value": "permanent GO and NO-GO marks stamped or etched on each blade and matched on the handle", "unit": "-", "source": "design decision: the blades differ by only 0.05 mm and the use is without instruments, so each blade and its handle end must carry its own permanent mark"}
+  },
+  "limits": {
+    "acceptance_band_lower": {"value": 0.30, "unit": "mm", "source": "fixed acceptance band lower limit"},
+    "acceptance_band_upper": {"value": 0.35, "unit": "mm", "source": "fixed acceptance band upper limit"},
+    "go_blade_thickness_min": {"value": 0.295, "unit": "mm", "source": "manufacture window: nominal minus 0.005 mm; a blade measuring below this is rejected"},
+    "go_blade_thickness_max": {"value": 0.305, "unit": "mm", "source": "manufacture window: nominal plus 0.005 mm; a blade measuring above this is rejected"},
+    "nogo_blade_thickness_min": {"value": 0.345, "unit": "mm", "source": "manufacture window: nominal minus 0.005 mm; a blade measuring below this is rejected"},
+    "nogo_blade_thickness_max": {"value": 0.355, "unit": "mm", "source": "manufacture window: nominal plus 0.005 mm; a blade measuring above this is rejected"},
+    "manufacture_window": {"value": 0.01, "unit": "mm", "source": "chosen so the whole manufactured blade stays inside the fixed 0.30-0.35 mm band"},
+    "parallelism_limit_over_spacing": {"value": 0.05, "unit": "mm", "source": "chosen over the 60 mm blade spacing"},
+    "operating_temperature_C": {"value": 30, "unit": "degC", "source": "indoor unheated workshop upper bound; lower bound -10 degC stated in the basis"},
+    "measurement_least_count": {"value": 0.01, "unit": "mm", "source": "ordinary metric micrometer thimble least count; the finest resolution this pack claims"},
+    "wear_replacement_trigger": {"value": 0.01, "unit": "mm", "source": "set equal to the instrument least count so a movement is detectable on the stated instrument"}
+  },
+  "material": {
+    "blade_grade_designation": {"value": "C75S/C100S to EN 10132-4", "unit": "-", "source": "review-sourced spring-steel designation for shim stock; no page for the standard was retrievable in this run"},
+    "blade_condition": {"value": "hardened, bought hardened; no heat treatment by the maker", "unit": "-", "source": "design decision"},
+    "blade_form": {"value": "shim stock, 0.30 mm and 0.35 mm thickness", "unit": "-", "source": "design decision; shim stock as a commercial form cited to [14]"},
+    "handle_material": {"value": "hardwood or metal blank, retail", "unit": "-", "source": "design decision"},
+    "superseded": {"value": "soft-annealed 1.2067 bar (withdrawn: wrong material for a blade, three condition contradictions in the reviewed draft)", "unit": "-", "source": "review of the prior draft"}
+  },
+  "acceptance": {
+    "method": {"value": "micrometer-measured blade thickness at the marked depth; the acceptance limits are the fixed band members, the measured actual is a manufacture record", "unit": "-", "source": "design decision settling the fixed-band finding"},
+    "instrument": {"value": "metric micrometer, least count 0.01 mm", "unit": "-", "source": "cited source [11]"},
+    "rejected_instrument": {"value": "caliper (+/-0.02-0.03 mm): cannot set or check limits for a 0.05 mm band", "unit": "-", "source": "cited source [11]"},
+    "go_blade_accept_min": {"value": 0.295, "unit": "mm", "source": "manufacture window lower bound for the GO blade; a blade below this is rejected and re-made"},
+    "go_blade_accept_max": {"value": 0.305, "unit": "mm", "source": "manufacture window upper bound for the GO blade; a blade above this is rejected and re-made"},
+    "nogo_blade_accept_min": {"value": 0.345, "unit": "mm", "source": "manufacture window lower bound for the NO-GO blade; a blade below this is rejected and re-made"},
+    "nogo_blade_accept_max": {"value": 0.355, "unit": "mm", "source": "manufacture window upper bound for the NO-GO blade; a blade above this is rejected and re-made"},
+    "band_is_fixed": {"value": "the implemented acceptance limits are the fixed 0.30 and 0.35 mm band members, not the measured blade actuals", "unit": "-", "source": "design decision: measuring the blades checks manufacture, it does not redefine the band"},
+    "functional_test_gap": {"value": 0.32, "unit": "mm", "source": "mid-band functional test gap: admits GO, refuses NO-GO"},
+    "identification_check": {"value": "each blade carries a permanent GO or NO-GO mark, matched on the handle, checked at acceptance", "unit": "-", "source": "design decision: removes the reading step a feeler gauge would reintroduce"}
+  },
+  "duty": {
+    "insertion_force_N": {"value": 5, "unit": "N", "source": "light hand pressure; slip fit, not a computed force"},
+    "lever_on_blade": {"value": "none (slip fit, no prying)", "unit": "-", "source": "design decision"},
+    "bending_load_path": {"value": "none by design; blade not loaded as a lever", "unit": "-", "source": "design decision"},
+    "service_class": {"value": "indoor unheated workshop", "unit": "-", "source": "design decision"},
+    "use_class": {"value": "occasional hand use, a few checks per setup", "unit": "-", "source": "design decision"},
+    "wear_check_interval_checks": {"value": 50, "unit": "checks", "source": "chosen interval for the GO-blade wear check"},
+    "wear_check_interval_months": {"value": 6, "unit": "months", "source": "chosen interval for the GO-blade wear check"},
+    "wear_replacement_trigger": {"value": 0.01, "unit": "mm", "source": "replacement trigger, equal to the instrument least count so the check is detectable"}
+  },
+  "thermal": {
+    "cte_steel_per_K": {"value": 1.1e-05, "unit": "1/K", "source": "steel linear expansion coefficient lower bound, cited source [3]; upper bound 1.3e-05 /K"},
+    "drift_030mm_per_10K_mm": {"value": 0.000033, "unit": "mm", "source": "0.30 mm blade, alpha 11.0e-6 /K, over 10 K: 0.30 x 11.0e-6 x 10"},
+    "drift_030mm_per_40K_mm": {"value": 0.000132, "unit": "mm", "source": "0.30 mm blade, alpha 11.0e-6 /K, over 40 K: 0.30 x 11.0e-6 x 40"},
+    "drift_035mm_per_10K_mm": {"value": 0.000039, "unit": "mm", "source": "0.35 mm blade, alpha 13.0e-6 /K, over 10 K: 0.35 x 13.0e-6 x 10"},
+    "drift_035mm_per_40K_mm": {"value": 0.000156, "unit": "mm", "source": "0.35 mm blade, alpha 13.0e-6 /K, over 40 K: 0.35 x 13.0e-6 x 40"},
+    "drift_to_band_ratio": {"value": 0.00312, "unit": "-", "source": "largest drift 0.000156 mm over the 0.05 mm band: drift is about 0.3% of the band, negligible"},
+    "reference_temperature_C": {"value": 20, "unit": "degC", "source": "length-standard reference practice noted; no 20 degC correction is applied to this gauge"},
+    "correction_applied": {"value": "none; accepted against a micrometer, not gauge blocks", "unit": "-", "source": "design decision"}
+  },
+  "cost": {
+    "target_materials_EUR": {"value": 25, "unit": "EUR", "source": "pack's cost target; no supplier price is cited in this revision"},
+    "note": {"value": "target only; shim stock and handle blank are commodity items, cost dominated by labour; exact prices to be confirmed at the materials stage", "unit": "-", "source": "design decision, no price source in this revision"}
+  }
+}

@@ -1,0 +1,21 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+M01,1,Tray top,birch plywood 12,12 mm,box,1525,590,12,tray
+M02,2,"Stop strip, side",birch plywood 12,12 mm,box,1400,30,12,strip-far strip-near
+M03,1,Sled bottom,birch plywood 12,12 mm,box,800,208,12,sled-bottom
+M04,2,"Stop strip, end",birch plywood 12,12 mm,box,450,30,12,strip-e strip-w
+M05,4,Pair of wedges,birch plywood 12,12 mm,box,250,30,12,wedge-1 wedge-2 wedge-3 wedge-4
+M06,1,Lower base sheet,birch plywood 18,18 mm,box,1525,690,18,base-low
+M07,1,Upper base sheet,birch plywood 18,18 mm,box,1525,598,18,base-up
+M08,2,Sled side,birch plywood 18,18 mm,box,800,50,18,sled-side-e sled-side-w
+M09,6,Tray runner,birch plywood 18,18 mm,box,590,45,18,runner-1 runner-2 runner-3 runner-4 runner-5 runner-6
+M10,2,Sled stop block,birch plywood 18,18 mm,box,172,50,18,sled-block-f sled-block-n
+M11,1,Flattening cutter,carbide-tipped steel,"D 30, shank 12",cylinder,34,30,,cutter
+M12,1,"Rail, far",spruce C24,45 x 95,box,1790,95,45,rail-far
+M13,1,"Rail, near",spruce C24,45 x 95,box,1790,95,45,rail-near
+M14,2,Sled cleat,spruce C24,45 x 95,box,208,95,45,sled-cleat-f sled-cleat-n
+M15,4,Sawhorse cleat,spruce C24,45 x 95,box,200,95,45,horse-1a horse-1b horse-2a horse-2b
+M16,1,"Locking pin, bolt M10",steel,M10 x 100,cylinder,100,10,,pin
+M17,4,Stop bolt M10,steel,M10 x 100,cylinder,100,10,,stop-1 stop-2 stop-3 stop-4
+M18,1,Board to flatten,your board,,box,1400,500,25,work
+M19,1,Router (yours),your router,,cylinder,190,105,,router-body
+M20,1,Router (yours),your router,,cylinder,12,170,,router-base

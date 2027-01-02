@@ -1,0 +1,10 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Back batten,BATTEN45,6,990,45,45,990,3,
+P02,Front stop,BATTEN45,6,990,45,45,990,3,
+P03,Rear stop,BATTEN45,6,990,45,45,990,3,
+P04,Back board,BOARD22x150,6,2980,150,22,2980,1,trim square only
+P05,Front rail,BOARD22x150,2,2980,150,22,2980,1,the two straightest boards
+P06,Divider board,BOARD22x150,12,990,150,22,990,3,
+P07,End wall board,BOARD22x150,12,990,150,22,990,3,
+P08,Front board,BOARD22x150,15,935,150,22,935,3,twelve get two spacer screws
+STAKE,Stake,BATTEN45,4,500,45,45,500,5,pointed; not in the model

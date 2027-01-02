@@ -1,0 +1,19 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,5,Rack,aspen,slats 28 x 10,box,280,280,20,rack-1 rack-2 rack-3 rack-4 rack-5
+P02,12,Spacer,birch plywood,18 mm,box,145,95,18,base-spacer-bc base-spacer-bl base-spacer-br base-spacer-fc base-spacer-fl base-spacer-fr head-spacer-bc head-spacer-bl head-spacer-br head-spacer-fc head-spacer-fl head-spacer-fr
+P03,1,Bed,birch plywood,"18 mm, two layers",box,330,300,36,bed
+P04,1,Pressing plate,birch plywood,"18 mm, two layers",box,280,280,36,plate
+P05,1,Head pad,birch plywood,"18 mm, two layers",box,180,171,36,pad-ply
+P06,2,Packing block,birch plywood,"18 mm, two layers",box,170,170,36,block-1 block-2
+P07,1,"Bottle jack, ram",bought,,cylinder,47,25,,ram
+P08,1,Bottle jack 2 t,bought,2 t,cylinder,108,95,,jack
+P09,4,Fruit in its cloth,fruit,,box,250,250,50,pack-1 pack-2 pack-3 pack-4
+P10,4,Outer beam,spruce C24,45 x 145,box,652,145,45,base-b base-f head-b head-f
+P11,2,Middle beam,spruce C24,45 x 145,box,460,145,45,base-m head-m
+P12,2,Post,spruce C24,45 x 95,box,946,95,45,post-l post-r
+P13,2,Foot,spruce C24,45 x 95,box,700,95,45,foot-l foot-r
+P14,4,Leg,spruce C24,45 x 95,box,475,95,45,leg-bl leg-br leg-fl leg-fr
+P15,1,Tray GN 1/1-40,stainless steel,bought,box,530,325,1,tray
+P16,4,Tie rod,steel 8.8,M12,cylinder,1000,12,,rod-bl rod-br rod-fl rod-fr
+P17,4,End plate,steel S235,flat 80 x 10,box,171,80,10,plate-low-l plate-low-r plate-top-l plate-top-r
+P18,1,Ram pad,steel S235,"flat 80 x 10, two",box,171,80,20,pad-steel

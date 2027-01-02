@@ -1,0 +1,760 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "as AC-BP-WH: x backwards from the hoe's axle; y across, from the middle; z up from the ground",
+ "ground": "=-controlled.depth",
+ "let": {
+  "YI": "=controlled.inner / 2",
+  "YO": "=controlled.inner / 2 + controlled.ply",
+  "XF": "=controlled.axle_x - controlled.chan_l / 2",
+  "XR": "=controlled.axle_x + controlled.chan_l / 2",
+  "SA": "=degrees(atan((controlled.top_z - controlled.throat_top) / ((controlled.inner - controlled.gap) / 2)))",
+  "SL": "=hypot(controlled.top_z - controlled.throat_top, (controlled.inner - controlled.gap) / 2)",
+  "FLOAT": "=(controlled.stop_hole - controlled.rod_d) / 2 / hoe.stop * (controlled.axle_x - hoe.tool_x)",
+  "OPTOP": "=controlled.bar_l - controlled.depth + controlled.depth_range",
+  "POLE": "=hoe.pole_z + (XF - controlled.ply - hoe.pole_x) * tan(radians(hoe.angle_1)) - hoe.pole_h / 2 / cos(radians(hoe.angle_1))",
+  "GRIP_X": "=hoe.pole_x + hoe.grip_at * cos(radians(hoe.angle_2))"
+ },
+ "notes": {
+  "YI": "inner face of a side plate",
+  "YO": "outer face of a side plate",
+  "XF": "front of the hopper, inside",
+  "XR": "rear of the hopper, inside",
+  "SA": "slope of the hopper boards",
+  "SL": "their length down the slope",
+  "FLOAT": "rise or fall of the drill's axle until the stop",
+  "OPTOP": "top of the opener bar at its highest setting",
+  "POLE": "underside of the hoe's pole above the opener, lowest lock hole",
+  "left out": "Slots, pockets, nuts, washers, screws, plugs, brush and chain are not in the model. The hopper slopes are drawn with square ends: the upper ends are cut to lie flat on the side plates, the throat plates are planed to receive the lower ends. The hoe is drawn without its stirrup."
+ },
+ "points": {},
+ "joints": [
+  [
+   "throat-l",
+   "slope-l"
+  ],
+  [
+   "throat-r",
+   "slope-r"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "hoe-cheek-l",
+   "name": "Hoe, cheek",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    625,
+    18,
+    190
+   ],
+   "at": [
+    -45,
+    -40.5,
+    115
+   ]
+  },
+  {
+   "id": "hoe-cheek-r",
+   "name": "Hoe, cheek",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    625,
+    18,
+    190
+   ],
+   "at": [
+    -45,
+    22.5,
+    115
+   ]
+  },
+  {
+   "id": "hoe-pack-l",
+   "name": "Hoe, two packers",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    60,
+    36,
+    155
+   ],
+   "at": [
+    270,
+    -76.5,
+    115
+   ]
+  },
+  {
+   "id": "hoe-pack-r",
+   "name": "Hoe, two packers",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    60,
+    36,
+    155
+   ],
+   "at": [
+    270,
+    40.5,
+    115
+   ]
+  },
+  {
+   "id": "hoe-block",
+   "name": "Hoe, middle block",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    95,
+    45,
+    155
+   ],
+   "at": [
+    252.5,
+    -22.5,
+    115
+   ]
+  },
+  {
+   "id": "hoe-wheel",
+   "name": "Hoe, wheel",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": "=hoe.wheel_d",
+   "length": 36,
+   "axis": "y",
+   "at": [
+    0,
+    -18,
+    "=hoe.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "hoe-axle",
+   "name": "Hoe, axle",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": 116,
+   "axis": "y",
+   "at": [
+    0,
+    -58,
+    "=hoe.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "hoe-pole",
+   "name": "Hoe, pole",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    1170,
+    45,
+    "=hoe.pole_h"
+   ],
+   "at": [
+    "=hoe.pole_x - 35",
+    -22.5,
+    "=hoe.pole_z - hoe.pole_h / 2"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=-hoe.angle_2",
+    "about": [
+     "=hoe.pole_x",
+     0,
+     "=hoe.pole_z"
+    ]
+   }
+  },
+  {
+   "id": "hoe-grip",
+   "name": "Hoe, grip",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    45,
+    500,
+    45
+   ],
+   "at": [
+    "=hoe.pole_x + hoe.grip_at - 22.5",
+    -250,
+    "=hoe.pole_z + hoe.pole_h / 2 - 15"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=-hoe.angle_2",
+    "about": [
+     "=hoe.pole_x",
+     0,
+     "=hoe.pole_z"
+    ]
+   }
+  },
+  {
+   "id": "hoe-polepin",
+   "name": "Hoe, pole pivot",
+   "material": "AC-BP-WH",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": 12,
+   "length": 116,
+   "axis": "y",
+   "at": [
+    "=hoe.pole_x",
+    -58,
+    "=hoe.pole_z"
+   ]
+  },
+  {
+   "id": "side-l",
+   "name": "Side plate",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.side_l",
+    "=controlled.ply",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=controlled.side_x",
+    "=-YI - controlled.ply",
+    "=controlled.side_z"
+   ]
+  },
+  {
+   "id": "side-r",
+   "name": "Side plate",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.side_l",
+    "=controlled.ply",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=controlled.side_x",
+    "=YI",
+    "=controlled.side_z"
+   ]
+  },
+  {
+   "id": "top-front",
+   "name": "End board, upper part",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.inner",
+    "=controlled.top_z - controlled.throat_top"
+   ],
+   "at": [
+    "=XF - controlled.ply",
+    "=-YI",
+    "=controlled.throat_top"
+   ]
+  },
+  {
+   "id": "stem-front",
+   "name": "End board, stem",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.stem_w",
+    "=controlled.throat_top - controlled.throat_z"
+   ],
+   "at": [
+    "=XF - controlled.ply",
+    "=-controlled.stem_w / 2",
+    "=controlled.throat_z"
+   ]
+  },
+  {
+   "id": "top-rear",
+   "name": "End board, upper part",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.inner",
+    "=controlled.top_z - controlled.throat_top"
+   ],
+   "at": [
+    "=XR",
+    "=-YI",
+    "=controlled.throat_top"
+   ]
+  },
+  {
+   "id": "stem-rear",
+   "name": "End board, stem",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.stem_w",
+    "=controlled.throat_top - controlled.throat_z"
+   ],
+   "at": [
+    "=XR",
+    "=-controlled.stem_w / 2",
+    "=controlled.throat_z"
+   ]
+  },
+  {
+   "id": "throat-l",
+   "name": "Throat plate",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.chan_l",
+    "=controlled.ply",
+    "=controlled.throat_top - controlled.throat_z"
+   ],
+   "at": [
+    "=XF",
+    "=-controlled.gap / 2 - controlled.ply",
+    "=controlled.throat_z"
+   ]
+  },
+  {
+   "id": "throat-r",
+   "name": "Throat plate",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.chan_l",
+    "=controlled.ply",
+    "=controlled.throat_top - controlled.throat_z"
+   ],
+   "at": [
+    "=XF",
+    "=controlled.gap / 2",
+    "=controlled.throat_z"
+   ]
+  },
+  {
+   "id": "block-front",
+   "name": "Block",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.block_w",
+    "=controlled.gap",
+    "=controlled.throat_top - controlled.throat_z"
+   ],
+   "at": [
+    "=XF",
+    "=-controlled.gap / 2",
+    "=controlled.throat_z"
+   ]
+  },
+  {
+   "id": "block-rear",
+   "name": "Block",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.block_w",
+    "=controlled.gap",
+    "=controlled.throat_top - controlled.throat_z"
+   ],
+   "at": [
+    "=XR - controlled.block_w",
+    "=-controlled.gap / 2",
+    "=controlled.throat_z"
+   ]
+  },
+  {
+   "id": "slope-r",
+   "name": "Hopper slope",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.chan_l",
+    "=SL",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=XF",
+    "=controlled.gap / 2",
+    "=controlled.throat_top - controlled.ply"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=SA",
+    "about": [
+     0,
+     "=controlled.gap / 2",
+     "=controlled.throat_top"
+    ]
+   }
+  },
+  {
+   "id": "slope-l",
+   "name": "Hopper slope",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.chan_l",
+    "=SL",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=XF",
+    "=-controlled.gap / 2 - SL",
+    "=controlled.throat_top - controlled.ply"
+   ],
+   "rotate": {
+    "axis": "x",
+    "deg": "=-SA",
+    "about": [
+     0,
+     "=-controlled.gap / 2",
+     "=controlled.throat_top"
+    ]
+   }
+  },
+  {
+   "id": "opener",
+   "name": "Opener",
+   "material": "steel S235",
+   "stock": "flat 40 x 4",
+   "shape": "box",
+   "size": [
+    "=controlled.bar_t",
+    "=controlled.bar_w",
+    "=controlled.bar_l"
+   ],
+   "at": [
+    "=XF - controlled.ply - controlled.bar_t",
+    "=-controlled.bar_w / 2",
+    "=-controlled.depth"
+   ]
+  },
+  {
+   "id": "bolt-1",
+   "name": "Opener bolt",
+   "material": "steel",
+   "stock": "M8 x 40",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 40,
+   "axis": "x",
+   "at": [
+    "=XF - 40",
+    "=0 * SL",
+    "=controlled.bolt_1"
+   ]
+  },
+  {
+   "id": "bolt-2",
+   "name": "Opener bolt",
+   "material": "steel",
+   "stock": "M8 x 40",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 40,
+   "axis": "x",
+   "at": [
+    "=XF - 40",
+    "=0 * SL",
+    "=controlled.bolt_2"
+   ]
+  },
+  {
+   "id": "axle",
+   "name": "Axle",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.axle_l",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=-controlled.axle_l / 2",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "roller",
+   "name": "Seed roller",
+   "material": "plastic PE-HD",
+   "stock": "20 mm",
+   "shape": "cylinder",
+   "diameter": "=controlled.roller_d",
+   "length": "=controlled.roller_w",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=-controlled.roller_w / 2",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "disc-l",
+   "name": "Press disc",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "cylinder",
+   "diameter": "=controlled.disc_d",
+   "length": "=controlled.ply",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=-controlled.disc_y - controlled.ply",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "disc-r",
+   "name": "Press disc",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "cylinder",
+   "diameter": "=controlled.disc_d",
+   "length": "=controlled.ply",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=controlled.disc_y",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "tube-l",
+   "name": "Tube",
+   "material": "steel tube",
+   "stock": "16 mm",
+   "shape": "cylinder",
+   "diameter": 16,
+   "length": "=controlled.tube_l",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=-controlled.roller_w / 2 - controlled.tube_l",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "tube-r",
+   "name": "Tube",
+   "material": "steel tube",
+   "stock": "16 mm",
+   "shape": "cylinder",
+   "diameter": 16,
+   "length": "=controlled.tube_l",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=controlled.roller_w / 2",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "bearing-l",
+   "name": "Bearing 6201-2RS",
+   "material": "bought",
+   "stock": "12 x 32 x 10",
+   "shape": "cylinder",
+   "diameter": "=controlled.bear_d",
+   "length": "=controlled.bear_b",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=-YO",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "bearing-r",
+   "name": "Bearing 6201-2RS",
+   "material": "bought",
+   "stock": "12 x 32 x 10",
+   "shape": "cylinder",
+   "diameter": "=controlled.bear_d",
+   "length": "=controlled.bear_b",
+   "axis": "y",
+   "at": [
+    "=controlled.axle_x",
+    "=YO - controlled.bear_b",
+    "=controlled.disc_d / 2"
+   ]
+  },
+  {
+   "id": "cover-l",
+   "name": "Bearing cover",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.cover_w",
+    "=controlled.ply",
+    "=controlled.cover_h"
+   ],
+   "at": [
+    "=controlled.axle_x - controlled.cover_w / 2",
+    "=-YO - controlled.ply",
+    "=controlled.side_z"
+   ]
+  },
+  {
+   "id": "cover-r",
+   "name": "Bearing cover",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.cover_w",
+    "=controlled.ply",
+    "=controlled.cover_h"
+   ],
+   "at": [
+    "=controlled.axle_x - controlled.cover_w / 2",
+    "=YO",
+    "=controlled.side_z"
+   ]
+  },
+  {
+   "id": "pivot",
+   "name": "Pivot rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "y",
+   "at": [
+    "=hoe.tool_x",
+    "=-controlled.rod_l / 2",
+    "=hoe.pivot_z"
+   ]
+  },
+  {
+   "id": "stop",
+   "name": "Stop rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "y",
+   "at": [
+    "=hoe.tool_x",
+    "=-controlled.rod_l / 2",
+    "=hoe.pivot_z + hoe.stop"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the side plates slip over the hoe's packers with 1 to 3 to spare",
+   "expr": "=1 <= controlled.inner - hoe.packers and controlled.inner - hoe.packers <= 3"
+  },
+  {
+   "id": "C2",
+   "what": "both rod holes lie 25 or more inside the side plate",
+   "expr": "=hoe.tool_x - controlled.side_x >= 25 and controlled.side_z + controlled.side_h - hoe.pivot_z - hoe.stop >= 25 and hoe.pivot_z - controlled.side_z >= 25"
+  },
+  {
+   "id": "C3",
+   "what": "opener and hopper stay under the pole in its lowest hole, drill lifted to its stop, opener at its highest",
+   "expr": "=min(POLE - OPTOP - FLOAT * (XF - 20 - hoe.tool_x) / (controlled.axle_x - hoe.tool_x), POLE + controlled.ply * tan(radians(hoe.angle_1)) - controlled.top_z - FLOAT) >= 3"
+  },
+  {
+   "id": "C4",
+   "what": "the opener's bolts stay 40 or more behind the hoe's cheeks",
+   "expr": "=XF - 40 - hoe.cheek_end >= 40"
+  },
+  {
+   "id": "C5",
+   "what": "the press discs run 3 or more clear of the throat and 10 or more clear of the opener",
+   "expr": "=controlled.disc_y - controlled.gap / 2 - controlled.ply >= 3 and controlled.disc_y - controlled.bar_w / 2 >= 10"
+  },
+  {
+   "id": "C6",
+   "what": "the hopper slopes stay 5 or more above the discs",
+   "expr": "=controlled.throat_top + (controlled.disc_y - controlled.gap / 2) * tan(radians(SA)) - controlled.ply / cos(radians(SA)) - controlled.disc_d >= 5"
+  },
+  {
+   "id": "C7",
+   "what": "the hopper slopes are steeper than 45 degrees",
+   "expr": "=SA >= 45"
+  },
+  {
+   "id": "C8",
+   "what": "tubes and roller fill the space between the discs",
+   "expr": "=abs(2 * controlled.tube_l + controlled.roller_w - 2 * controlled.disc_y) < 0.1"
+  },
+  {
+   "id": "C9",
+   "what": "the roller turns with 0.5 to each side of the throat and to the blocks",
+   "expr": "=controlled.gap - controlled.roller_w == 1 and controlled.play == 0.5"
+  },
+  {
+   "id": "C10",
+   "what": "the roller drops out downwards between the blocks",
+   "expr": "=(controlled.chan_l - controlled.roller_d) / 2 - controlled.play >= 15"
+  },
+  {
+   "id": "C11",
+   "what": "the axle ends inside the covers and reaches through both lock nuts",
+   "expr": "=controlled.axle_l / 2 >= YO + 12 + 2 and controlled.axle_l / 2 <= YO + controlled.ply"
+  },
+  {
+   "id": "C12",
+   "what": "the bearing sits 20 or more above the side plate's lower edge",
+   "expr": "=controlled.disc_d / 2 - controlled.bear_d / 2 - controlled.side_z >= 20"
+  },
+  {
+   "id": "C13",
+   "what": "the drill can rise and fall 25 to 35 at its axle",
+   "expr": "=25 <= FLOAT and FLOAT <= 35"
+  },
+  {
+   "id": "C14",
+   "what": "the opener works 10 to 35 deep",
+   "expr": "=controlled.depth - controlled.depth_range == 10 and controlled.depth + controlled.depth_range == 35"
+  },
+  {
+   "id": "C15",
+   "what": "the drill ends 250 or more ahead of a point under the grip",
+   "expr": "=GRIP_X - controlled.side_x - controlled.side_l >= 250"
+  },
+  {
+   "id": "C16",
+   "what": "the rods reach through both side plates, two washers of 3 and two lock nuts, and come out of 1000",
+   "expr": "=controlled.rod_l >= 2 * YO + 32 and 2 * controlled.rod_l + controlled.axle_l + 6 <= 1000"
+  }
+ ]
+}

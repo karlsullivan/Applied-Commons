@@ -1,0 +1,136 @@
+{
+ "pack": "AC-BP-CB",
+ "revision": "B",
+ "parameters_sha256_12": "b5078d1c0e4f",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the lowest front board does not break",
+   "action": 5.806108547827349,
+   "resistance": 8.8,
+   "unit": "N/mm2",
+   "utilisation": 0.6597850622531077,
+   "pass": true,
+   "notes": "0.70 N/mm over 898 mm"
+  },
+  {
+   "id": "S2",
+   "title": "the same board holds when 3 mm of it has gone soft",
+   "action": 7.7843671389153375,
+   "resistance": 8.8,
+   "unit": "N/mm2",
+   "utilisation": 0.8845871748767429,
+   "pass": true,
+   "notes": "19 mm of sound timber left; at this depth the board is changed (maintenance.md)"
+  },
+  {
+   "id": "S3",
+   "title": "the lowest wall board does not break between front stop and back batten",
+   "action": 6.432167089036673,
+   "resistance": 8.8,
+   "unit": "N/mm2",
+   "utilisation": 0.7309280782996218,
+   "pass": true,
+   "notes": "945 mm; the rear stop is not counted; the back boards span less (906 mm)"
+  },
+  {
+   "id": "S4",
+   "title": "the end walls' boards stay on their battens",
+   "action": 164.7179296875,
+   "resistance": 270.7692307692308,
+   "unit": "N",
+   "utilisation": 0.6083332630504261,
+   "pass": true,
+   "notes": "two screws at each batten; the heap pushes the board off, the screw's head holds it"
+  },
+  {
+   "id": "S5",
+   "title": "the back boards stay on their battens",
+   "action": 165.70565625,
+   "resistance": 270.7692307692308,
+   "unit": "N",
+   "utilisation": 0.6119811168323863,
+   "pass": true,
+   "notes": "two screws at each batten"
+  },
+  {
+   "id": "S6",
+   "title": "the end wall's front stop does not break",
+   "action": 6.76718789835827,
+   "resistance": 8.612219078112808,
+   "unit": "N/mm2",
+   "utilisation": 0.7857658794998004,
+   "pass": true,
+   "notes": "half the wall's push on one 45 x 45, held at 94 and 930 mm; the rear stop is not counted"
+  },
+  {
+   "id": "S7",
+   "title": "the bottom rail ties the walls together",
+   "action": 288.05431963649147,
+   "resistance": 339.8684715439824,
+   "unit": "N",
+   "utilisation": 0.8475464591578461,
+   "pass": true,
+   "notes": "864 N at the foot of the stop on three screws; 803 N each (characteristic), mode d"
+  },
+  {
+   "id": "S8",
+   "title": "the top rail ties the walls together",
+   "action": 179.48117679526285,
+   "resistance": 339.8684715439824,
+   "unit": "N",
+   "utilisation": 0.5280901049158842,
+   "pass": true,
+   "notes": "359 N at the top of the stop on two screws"
+  },
+  {
+   "id": "S9",
+   "title": "the front stops and back battens stay on the walls",
+   "action": 165.70565625,
+   "resistance": 339.8684715439824,
+   "unit": "N",
+   "utilisation": 0.4875581883109626,
+   "pass": true,
+   "notes": "front boards push forward, back boards backward; two screws in each wall board"
+  },
+  {
+   "id": "S10",
+   "title": "the batten does not split along those screws",
+   "action": 331.4113125,
+   "resistance": 1172.7692307692307,
+   "unit": "N",
+   "utilisation": 0.28258868309720586,
+   "pass": true,
+   "notes": "EN 1995-1-1 8.1.4: loaded edge 20 mm from the screws, 33 mm of screw in the batten"
+  },
+  {
+   "id": "S11",
+   "title": "the end of the wall board does not shear out",
+   "action": 165.70565625,
+   "resistance": 997.7846153846154,
+   "unit": "N",
+   "utilisation": 0.16607357308884296,
+   "pass": true,
+   "notes": "two planes 25 mm long and 22 mm thick; screws 25 mm from the end"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.885,
+ "governing_check": "S2",
+ "notes": {
+  "gust_tips_empty_m_s": 21,
+  "bay_volume_m3": 0.79,
+  "finished_per_bay_m3": 0.26,
+  "heap_kg": 560.0,
+  "timber_kg": 108,
+  "bay_width_mm": 951,
+  "lowest_front_board_N_per_mm": 0.697
+ },
+ "assumptions": [
+  "A1: a moist heap weighs 7 kN/m3 over its whole height and presses sideways with half its weight. Fresh material is lighter; finished compost is heavier but fills a third of the bay.",
+  "A2: boards and battens are as strong as C16. They are not strength graded: test T1 sorts them.",
+  "A3: a deck screw 4.5 mm has a 3.0 mm core, steel of 600 N/mm2, a head 8 mm across and f_head,k 10 N/mm2. These are low values, not the maker's.",
+  "A4: the stakes are not calculated. The gust that tips an unstaked empty set is a rough figure."
+ ]
+}

@@ -1,0 +1,8 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,"Front chop, jaw lamina",T45x95,1,700,95,45,700,1,glued to P02 face to face
+P02,"Front chop, outer lamina",T45x95,1,700,95,45,700,1,the handwheel washers bear on its outer face
+P03,"Rear chop, back lamina",T45x95,1,700,95,45,700,1,"housings 50 wide x 5 deep, full height, centred 270 mm each side of the middle; counterbores 30 dia x 16 deep"
+P04,"Rear chop, jaw lamina",T45x95,1,700,95,45,700,1,glued to P03 face to face
+P05,Base,PLY18,1,700,250,18,700,1,"face grain along the 700 mm length; bolt holes 11 mm, 50 mm from the back edge and each end; twelve 5.5 mm screw holes, countersunk below, 22.5 and 67.5 mm from the front edge at 60, 180 and 300 mm each side of the middle"
+P06,Handwheel,PLY18,2,150,150,18,150,1,"octagon 150 across flats: cut each corner off 44 mm along both edges; hex recess 24 across flats, as deep as the measured nut height less 1 mm (12 for a 13 mm DIN 934 nut); hole 18"
+P08,"Screw, threaded rod M16",ROD16,2,340,16,16,340,1,class 8.8; cut from the 1000 mm rod; file the cut ends and run a nut over them

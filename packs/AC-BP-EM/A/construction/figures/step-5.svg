@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Arial, sans-serif">
+<title>Step 5: Join the air sensor to its cable</title>
+<rect width="960" height="640" fill="white"/>
+<text x="60.0" y="110.0" font-size="13" text-anchor="start">air sensor, twice as large</text>
+<rect x="60.0" y="140.0" width="90.0" height="120.0" fill="rgb(214,232,205)" stroke="#333" stroke-width="0.9"/>
+<rect x="96.0" y="164.0" width="18.0" height="18.0" fill="#444" stroke="#333" stroke-width="0.9"/>
+<text x="159.0" y="173.0" font-size="12" text-anchor="start">sensing chip: no varnish, no glue, no finger</text>
+<circle cx="73.5" cy="248.0" r="3.0" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="73.5" y="237.5" font-size="9" text-anchor="middle">V</text>
+<path d="M73.5,251.0 L73.5,275.0 L96.0,311.0" fill="none" stroke="#c81e1e" stroke-width="2"/>
+<circle cx="94.5" cy="248.0" r="3.0" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="94.5" y="237.5" font-size="9" text-anchor="middle">G</text>
+<path d="M94.5,251.0 L94.5,275.0 L102.0,311.0" fill="none" stroke="#333" stroke-width="2"/>
+<circle cx="115.5" cy="248.0" r="3.0" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="115.5" y="237.5" font-size="9" text-anchor="middle">SDA</text>
+<path d="M115.5,251.0 L115.5,275.0 L108.0,311.0" fill="none" stroke="#1b4fa0" stroke-width="2"/>
+<circle cx="136.5" cy="248.0" r="3.0" fill="white" stroke="#333" stroke-width="1.4"/>
+<text x="136.5" y="237.5" font-size="9" text-anchor="middle">SCL</text>
+<path d="M136.5,251.0 L136.5,275.0 L114.0,311.0" fill="none" stroke="#1b4fa0" stroke-width="2"/>
+<path d="M105.0,311.0 L105.0,365.0" fill="none" stroke="#555" stroke-width="12"/>
+<rect x="87.0" y="302.0" width="36.0" height="48.0" fill="rgb(90,90,90)" stroke="#333" stroke-width="0.9"/>
+<text x="159.0" y="329.0" font-size="12" text-anchor="start">shrink tube with glue over the joint</text>
+<text x="159.0" y="266.0" font-size="12" text-anchor="start">capacitor C2, 100 nF, from V to G</text>
+<text x="159.0" y="221.0" font-size="12" text-anchor="start">the order of the pins differs: read your board</text>
+<text x="60.0" y="410.0" font-size="13" text-anchor="start">probe</text>
+<rect x="60.0" y="452.0" width="90.0" height="18.0" fill="rgb(205,208,212)" stroke="#333" stroke-width="0.9"/>
+<path d="M150.0,461.0 L330.0,461.0" fill="none" stroke="#333" stroke-width="5"/>
+<path d="M330.0,461.0 L367.5,440.0 L420.0,440.0" fill="none" stroke="#c81e1e" stroke-width="2"/>
+<text x="429.0" y="444.5" font-size="12" text-anchor="start">red: V</text>
+<path d="M330.0,461.0 L367.5,461.0 L420.0,461.0" fill="none" stroke="#b08a00" stroke-width="2"/>
+<text x="429.0" y="465.5" font-size="12" text-anchor="start">yellow: data</text>
+<path d="M330.0,461.0 L367.5,482.0 L420.0,482.0" fill="none" stroke="#333" stroke-width="2"/>
+<text x="429.0" y="486.5" font-size="12" text-anchor="start">black: G</text>
+<text x="60.0" y="506.0" font-size="12" text-anchor="start">some makers use other colours: a red and a black lead swapped heat the probe at once</text>
+<text x="600.0" y="110.0" font-size="13" text-anchor="start">varnish on the back and the joints</text>
+<rect x="600.0" y="170.0" width="90.0" height="120.0" fill="rgb(190,215,175)" stroke="#333" stroke-width="0.9"/>
+<rect x="600.0" y="251.0" width="90.0" height="39.0" fill="rgb(255,238,150)" stroke="#333" stroke-width="0.9"/>
+<text x="702.0" y="275.0" font-size="12" text-anchor="start">varnish here</text>
+<text x="702.0" y="207.5" font-size="12" text-anchor="start">tape over the chip first</text>
+<text x="24" y="36" font-size="20" font-weight="bold">Step 5: Join the air sensor to its cable</text>
+<text x="24" y="626" font-size="13">AC-BP-EM revision A. Not to scale. DRAFT: not released for construction.</text>
+</svg>

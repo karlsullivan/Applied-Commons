@@ -1,0 +1,171 @@
+{
+ "pack": "AC-BP-RB",
+ "revision": "C",
+ "parameters_sha256_12": "862c317358bf",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the lower end board does not break under wet soil",
+   "action": 8.064881896972658,
+   "resistance": 10.4,
+   "unit": "N/mm2",
+   "utilisation": 0.7754694131704478,
+   "pass": true,
+   "notes": "0.82 N/mm over a single span of 1045 mm; net thickness 24 mm; the side boards run on over the middle post and bend no more than this"
+  },
+  {
+   "id": "S2",
+   "title": "the upper end board does not break when leaned on",
+   "action": 9.831205850535426,
+   "resistance": 11.2,
+   "unit": "N/mm2",
+   "utilisation": 0.8777862366549488,
+   "pass": true,
+   "notes": "375 N (1.5 times 250 N) outward at the middle of the top board, with the soil behind it; the lower board's help is not counted"
+  },
+  {
+   "id": "S3",
+   "title": "the lower end board does not bulge too far in the long run",
+   "action": 9.477286343773208,
+   "resistance": 15,
+   "unit": "mm",
+   "utilisation": 0.6318190895848805,
+   "pass": true,
+   "notes": "drained soil alone, 0.27 N/mm; 3.2 mm at once, times 3 for creep in wet timber"
+  },
+  {
+   "id": "S4",
+   "title": "the rod's washer does not sink into the board",
+   "action": 1541.11425,
+   "resistance": 2019.0230586458204,
+   "unit": "N",
+   "utilisation": 0.7632970031722378,
+   "pass": true,
+   "notes": "the full push at the middle of a long side, 1.17 N/mm x 1.25 x 1052 mm; M10 large washer at 3 f_c,90,k on its contact area, EN 1995-1-1 8.5.2(2)"
+  },
+  {
+   "id": "S5",
+   "title": "the middle post does not break when the push acts above or below the rod",
+   "action": 0.799609607402283,
+   "resistance": 8.0,
+   "unit": "N/mm2",
+   "utilisation": 0.09995120092528538,
+   "pass": true,
+   "notes": "the full push acts 105 mm above the gravel, the rod is at 105 mm; soil alone acts at 87 mm and a surcharge alone at 130 mm, so 25 mm off the rod is checked with the whole force"
+  },
+  {
+   "id": "S6",
+   "title": "the rusted rod still holds after 25 years",
+   "action": 1541.11425,
+   "resistance": 19073.538911369098,
+   "unit": "N",
+   "utilisation": 0.08079854803879072,
+   "pass": true,
+   "notes": "29.8 mm2 left of the thread's core (A3)"
+  },
+  {
+   "id": "S7",
+   "title": "the lower end boards stay on the corner posts",
+   "action": 214.85771484375002,
+   "resistance": 320.0,
+   "unit": "N",
+   "utilisation": 0.6714303588867188,
+   "pass": true,
+   "notes": "two screws at each end; head 640 N, thread 1692 N (characteristic)"
+  },
+  {
+   "id": "S8",
+   "title": "the upper side boards stay on the middle posts",
+   "action": 153.209828125,
+   "resistance": 320.0,
+   "unit": "N",
+   "utilisation": 0.478780712890625,
+   "pass": true,
+   "notes": "three screws; head 640 N, thread 1692 N (characteristic)"
+  },
+  {
+   "id": "S9",
+   "title": "an upper side board leaned on at its middle post stays on",
+   "action": 249.85514062500002,
+   "resistance": 344.6153846153846,
+   "unit": "N",
+   "utilisation": 0.7250260777064733,
+   "pass": true,
+   "notes": "the whole 375 N on one post, with the soil's push; head 640 N, thread 1692 N (characteristic)"
+  },
+  {
+   "id": "S10",
+   "title": "an upper end board leaned on at its corner stays on",
+   "action": 261.91461328125,
+   "resistance": 344.6153846153846,
+   "unit": "N",
+   "utilisation": 0.7600200831821987,
+   "pass": true,
+   "notes": "the whole 375 N on one corner, with the soil's push; head 640 N, thread 1692 N (characteristic)"
+  },
+  {
+   "id": "S11",
+   "title": "the lower end board carries the soil alone for years",
+   "action": 5.398805236816408,
+   "resistance": 8.0,
+   "unit": "N/mm2",
+   "utilisation": 0.674850654602051,
+   "pass": true,
+   "notes": "0.55 N/mm, permanent load, k_mod 0.50"
+  },
+  {
+   "id": "S12",
+   "title": "the washer carries the soil alone for years",
+   "action": 900.05175,
+   "resistance": 1553.0946604967849,
+   "unit": "N",
+   "utilisation": 0.5795215017429153,
+   "pass": true,
+   "notes": "permanent load, k_mod 0.50"
+  },
+  {
+   "id": "S13",
+   "title": "the lower end boards stay on the corner posts for years",
+   "action": 143.83037109375002,
+   "resistance": 246.15384615384613,
+   "unit": "N",
+   "utilisation": 0.5843108825683595,
+   "pass": true,
+   "notes": "permanent load; head 640 N, thread 1692 N (characteristic)"
+  },
+  {
+   "id": "S14",
+   "title": "test T1 loads a board as hard as S1, S2 and S11 count on",
+   "action": 18.257953722422936,
+   "resistance": 18.767959770114942,
+   "unit": "N/mm2",
+   "utilisation": 0.9728257064732144,
+   "pass": true,
+   "notes": "1000 N on the middle of a span of 1045 mm; the boards are not strength graded, so each is tried"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.973,
+ "governing_check": "S14",
+ "notes": {
+  "growing_area_m2": 2.42,
+  "fill_volume_m3": 0.623,
+  "fill_with_settling_m3": 0.72,
+  "bags_60_l": 12,
+  "wet_fill_kg": 1270.0,
+  "topsoil_from_paths_m3": 0.44,
+  "timber_kg": 31.4,
+  "gravel_m3": 0.04,
+  "membrane_length_mm": 7008,
+  "rod_force_N": 1541,
+  "push_height_mm": 105
+ },
+ "assumptions": [
+  "A1: soil 20 kN/m3 saturated, pressing sideways with half its weight (at rest). For strength the bed is also taken as waterlogged to the surface: buoyant soil plus full water pressure.",
+  "A2: the deck boards are as strong as C16 and lose 4 mm of thickness to their grooves. They are not strength graded: test T1 refuses large knots and loads every board once.",
+  "A3: the rod loses 1.0 mm a side in 25 years, our own assumption, taken high: 2 mm off a rod of 10, for wet garden soil with compost in it. No standard was read for it. Zinc is not counted.",
+  "A4: a deck screw 4.5 x 75 has a head 8 mm across, f_head,k 10 N/mm2 and f_ax,k 8 N/mm2 in wet softwood. These are low values, not the maker's.",
+  "A5: frost pressure is not calculated. The bed is open below, drains, and its walls can give; test T7 measures them after a winter."
+ ]
+}

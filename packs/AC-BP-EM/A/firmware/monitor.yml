@@ -1,0 +1,281 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# AC-BP-EM revision A: firmware for ESPHome 2026.12.3. Load it: esphome -s name tunnel run monitor.yml
+# The box makes its own Wi-Fi and page; no router, no internet, no account.
+
+substitutions:
+  name: monitor            # one name for each box: tunnel, store, bench, kiln
+  low: "2"                 # air, degrees C: first values, changed on the page
+  high: "35"
+  damp: "95"               # air, %RH
+
+esphome:
+  name: ${name}
+  friendly_name: ${name}
+  merge_warnings: false
+  includes:
+    - alarm.h
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ap:
+    ssid: "ac-${name}"
+    password: !secret box_password
+  reboot_timeout: 0s
+  # To join your own Wi-Fi as well, take the marks off these two lines:
+  # ssid: !secret home_name
+  # password: !secret home_password
+
+web_server:
+  port: 80
+  version: 3
+  local: true
+  auth:
+    type: digest
+    username: grower
+    password: !secret page_password
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  frequency: 20kHz
+
+one_wire:
+  - platform: gpio
+    id: wire_1
+    pin: GPIO25
+  - platform: gpio
+    id: wire_2
+    pin: GPIO26
+  - platform: gpio
+    id: wire_3
+    pin: GPIO27
+
+globals:
+  - id: quiet_until
+    type: uint32_t
+    initial_value: "0"
+  - id: ringing
+    type: bool
+    initial_value: "false"
+
+sensor:
+  - platform: sht4x
+    # In a root store or another place always above 80 %RH, set heater_max_duty: 0.01
+    heater_max_duty: 0.0
+    update_interval: 30s
+    temperature:
+      name: "Air"
+      id: air_t
+      filters:
+        - offset: 0.0      # from test T2
+      on_value:
+        - lambda: |-
+            if (isnan(id(air_min).state) || x < id(air_min).state) id(air_min).publish_state(x);
+            if (isnan(id(air_max).state) || x > id(air_max).state) id(air_max).publish_state(x);
+    humidity:
+      name: "Humidity"
+      id: air_h
+      filters:
+        - offset: 0.0      # from test T3
+  - platform: dallas_temp
+    one_wire_id: wire_1
+    name: "Probe 1"
+    id: probe_1
+    update_interval: 30s
+    filters:
+      - offset: 0.0
+  - platform: dallas_temp
+    one_wire_id: wire_2
+    name: "Probe 2"
+    id: probe_2
+    update_interval: 30s
+    filters:
+      - offset: 0.0
+  - platform: dallas_temp
+    one_wire_id: wire_3
+    name: "Probe 3"
+    id: probe_3
+    update_interval: 30s
+    filters:
+      - offset: 0.0
+  - platform: template
+    name: "Air lowest"
+    id: air_min
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    name: "Air highest"
+    id: air_max
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
+  - platform: template
+    name: "Dew point"
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: 30s
+    lambda: "return dew_point(id(air_t).state, id(air_h).state);"
+  - platform: template
+    name: "Vapour deficit"
+    unit_of_measurement: "kPa"
+    accuracy_decimals: 2
+    update_interval: 30s
+    lambda: "return vapour_deficit(id(air_t).state, id(air_h).state);"
+
+number:
+  - &limit
+    platform: template
+    name: "Air alarm below"
+    id: air_low
+    min_value: -30
+    max_value: 125
+    step: 0.5
+    initial_value: ${low}
+    optimistic: true
+    restore_value: true
+    mode: box
+    unit_of_measurement: "°C"
+  - <<: *limit
+    name: "Air alarm above"
+    id: air_high
+    initial_value: ${high}
+  - <<: *limit
+    name: "Humidity alarm above"
+    id: wet_high
+    min_value: 20
+    max_value: 101
+    initial_value: ${damp}
+    unit_of_measurement: "%"
+  - <<: *limit
+    name: "Probe 1 alarm below"
+    id: p1_low
+    initial_value: -30
+  - <<: *limit
+    name: "Probe 1 alarm above"
+    id: p1_high
+    initial_value: 125
+  - <<: *limit
+    name: "Probe 2 alarm below"
+    id: p2_low
+    initial_value: -30
+  - <<: *limit
+    name: "Probe 2 alarm above"
+    id: p2_high
+    initial_value: 125
+  - <<: *limit
+    name: "Probe 3 alarm below"
+    id: p3_low
+    initial_value: -30
+  - <<: *limit
+    name: "Probe 3 alarm above"
+    id: p3_high
+    initial_value: 125
+
+text_sensor:
+  - platform: template
+    name: "Alarm"
+    id: why
+    update_interval: never
+
+output:
+  - platform: ledc
+    id: horn
+    pin: GPIO18
+  - platform: gpio
+    id: lamp
+    pin: GPIO19
+
+rtttl:
+  id: tune
+  output: horn
+
+script:
+  - id: hush
+    then:
+      - rtttl.stop:
+      - lambda: "id(quiet_until) = millis() / 1000 + 3600;"
+
+binary_sensor:
+  - platform: gpio
+    id: knob
+    pin:
+      number: GPIO23
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 50ms
+    on_click:
+      # short: quiet for an hour; long: test the horn
+      - min_length: 50ms
+        max_length: 2s
+        then:
+          - script.execute: hush
+      - min_length: 3s
+        max_length: 15s
+        then:
+          - rtttl.play: "test:d=8,o=6,b=140:c,e,g"
+
+button:
+  - platform: template
+    name: "Quiet for an hour"
+    on_press:
+      - script.execute: hush
+  - platform: template
+    name: "Start lowest and highest again"
+    on_press:
+      - lambda: |-
+          id(air_min).publish_state(id(air_t).state);
+          id(air_max).publish_state(id(air_t).state);
+
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          const uint32_t now = millis() / 1000;
+          std::string text;
+          auto look = [&](Channel &c, float v, float lo, float hi, float hyst, const char *what) {
+            if (watch(c, v, lo, hi, hyst, 300, 300, now))
+              text += (text.empty() ? "" : ", ") + std::string(what) + (std::isnan(v) ? " lost" : "");
+          };
+          look(ch_air, id(air_t).state, id(air_low).state, id(air_high).state, 0.5, "air");
+          look(ch_wet, id(air_h).state, -1, id(wet_high).state, 2, "humidity");
+          look(ch_1, id(probe_1).state, id(p1_low).state, id(p1_high).state, 0.5, "probe 1");
+          look(ch_2, id(probe_2).state, id(p2_low).state, id(p2_high).state, 0.5, "probe 2");
+          look(ch_3, id(probe_3).state, id(p3_low).state, id(p3_high).state, 0.5, "probe 3");
+          // no air sensor at all two minutes after power-up
+          if (!ch_air.seen && now > 120)
+            text += (text.empty() ? "" : ", ") + std::string("no air sensor");
+          id(ringing) = !text.empty();
+          if (text.empty()) text = "none";
+          if (text != id(why).state) id(why).publish_state(text);
+  - interval: 20s
+    then:
+      - if:
+          condition:
+            lambda: "return id(ringing) && millis() / 1000 >= id(quiet_until);"
+          then:
+            - rtttl.play: "alarm:d=8,o=7,b=160:c,p,c,p,c"
+  - interval: 5s
+    then:
+      # one short flash: alive. Lamp on for most of the time: alarm
+      - output.turn_on: lamp
+      - if:
+          condition:
+            lambda: "return id(ringing);"
+          then:
+            - delay: 4s
+          else:
+            - delay: 60ms
+      - output.turn_off: lamp

@@ -1,0 +1,150 @@
+{
+ "pack": "AC-BP-FD",
+ "revision": "A",
+ "parameters_sha256_12": "02e8280bbc05",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "a tray's cross piece bears a hand",
+   "action": 2.8878348214285716,
+   "resistance": 8.307692307692307,
+   "unit": "N/mm2",
+   "utilisation": 0.3476097470238096,
+   "pass": true,
+   "notes": "50 N in the middle of 414 mm"
+  },
+  {
+   "id": "S2",
+   "title": "a runner's screws carry a tray pressed down at one end",
+   "action": 88.741526232,
+   "resistance": 345.88356923076924,
+   "unit": "N",
+   "utilisation": 0.25656473485964504,
+   "pass": true,
+   "notes": "one screw 4 x 40 alone; wood crushed over the runner's thickness, 0.4 for the screw leaning"
+  },
+  {
+   "id": "S3",
+   "title": "one ceiling hook holds the whole rack",
+   "action": 388.43385624,
+   "resistance": 2933.2345784279114,
+   "unit": "N",
+   "utilisation": 0.13242509109114076,
+   "pass": true,
+   "notes": "13.2 kg, doubled for a tug; hook 8 mm, 60 in the joist, the other hook gone"
+  },
+  {
+   "id": "S4",
+   "title": "two of the four bolts hold the whole rack",
+   "action": 290.3435137763286,
+   "resistance": 2091.832615384615,
+   "unit": "N",
+   "utilisation": 0.13879863600986284,
+   "pass": true,
+   "notes": "M6 pressing on a post 28 thick; the chains lean, 0.67 of their pull is upwards"
+  },
+  {
+   "id": "S5",
+   "title": "current through a thermal fuse",
+   "action": 4.444444444444444,
+   "resistance": 5,
+   "unit": "A",
+   "utilisation": 0.8888888888888887,
+   "pass": true,
+   "notes": "5 resistors of 27 ohm side by side: 107 W a bank"
+  },
+  {
+   "id": "S6",
+   "title": "current from the adapter",
+   "action": 9.280555555555555,
+   "resistance": 9.336,
+   "unit": "A",
+   "utilisation": 0.994061220603637,
+   "pass": true,
+   "notes": "two banks, two fans, relay; 80 % of 11.67 A"
+  },
+  {
+   "id": "S7",
+   "title": "current through the relay",
+   "action": 8.888888888888888,
+   "resistance": 20,
+   "unit": "A",
+   "utilisation": 0.44444444444444436,
+   "pass": true,
+   "notes": "both banks over one contact"
+  },
+  {
+   "id": "S8",
+   "title": "the plate stays below what its fuse holds",
+   "action": 120.09641873278237,
+   "resistance": 129,
+   "unit": "C",
+   "utilisation": 0.9309799901766075,
+   "pass": true,
+   "notes": "air of 65 C at the switch's upper tolerance and 107 W on 0.176 m2"
+  },
+  {
+   "id": "S9",
+   "title": "a resistor on the hot plate",
+   "action": 21.333333333333332,
+   "resistance": 22.829594647776467,
+   "unit": "W",
+   "utilisation": 0.9344595759351835,
+   "pass": true,
+   "notes": "rated 50 W at 25 C, nothing left at 200 C"
+  },
+  {
+   "id": "S10",
+   "title": "the heat keeps 55 C with the vents open",
+   "action": 143.2705550295344,
+   "resistance": 220.33333333333331,
+   "unit": "W",
+   "utilisation": 0.650244576533439,
+   "pass": true,
+   "notes": "87 W through the walls, 56 W out of the vents, room 20 C"
+  },
+  {
+   "id": "S11",
+   "title": "wood stays cool enough until the air fuse opens",
+   "action": 98,
+   "resistance": 120,
+   "unit": "C",
+   "utilisation": 0.8166666666666667,
+   "pass": true,
+   "notes": "relay stuck, vents shut: the air would reach 109 C"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.994,
+ "governing_check": "S6",
+ "notes": {
+  "mass": 50,
+  "rack": 8,
+  "tray": 0.9,
+  "full": 13,
+  "area": 1.03,
+  "heat": 213,
+  "power": 220,
+  "plate": 120,
+  "still": 152,
+  "ua": 2.5,
+  "stuck": 109,
+  "water": 2.4,
+  "hours": 22,
+  "hours_max": 36,
+  "kwh": 5.4,
+  "grams": 27,
+  "width": 652,
+  "depth": 754,
+  "height": 772,
+  "low": 87,
+  "blown": 56
+ },
+ "assumptions": [
+  "A1: aspen without knots: 350 kg/m3 (5 % value), bending strength 18 N/mm2. Lower than graded spruce; aspen is not sold by strength.",
+  "A2: wool 0.037 W/mK, wood 0.13 W/mK. Air in the duct takes 11 W/m2K from the plates with the fans on, 7 W/m2K without, heat rays included. Wood stays sound for hours at 120 C.",
+  "A3: fruit holds 85 % water. 1.6 g of air pass the vents each second, from the vent size and a pressure of 1 to 3 Pa. Not measured.",
+  "A4: a thermal fuse may open 15 K below its rated temperature when it stays there for long."
+ ]
+}

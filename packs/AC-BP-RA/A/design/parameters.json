@@ -1,0 +1,129 @@
+{
+  "reference": {
+    "design": {
+      "value": "Virginia Tech RAS production unit: nine identical independent recirculating systems at the Virginia Tech Aquaculture Center, each 3,355 US gal total (2,250 gal growing tank, 520 gal sump, 525 gal biofilter tank, U-tube aerator), 45,000 lb/yr production capacity",
+      "unit": "description",
+      "source": "S1 (Helfrich & Libey, Fish Farming in Recirculating Aquaculture Systems (RAS), Virginia Tech)"
+    },
+    "source": {
+      "value": "https://web.archive.org/web/20160304133156/http://fisheries.tamu.edu/files/2013/09/Fish-Farming-in-Recirculating-Aquaculture-Systems-RAS.pdf",
+      "unit": "url",
+      "source": "fetched 2026-12-30 via web.archive.org; no local evidence copy is shipped in this draft - re-fetch the pinned URL and compare against the sha256 in sources/sources.md"
+    },
+    "licence": {
+      "value": "US public domain (Virginia Tech extension publication; published dimensions used as facts)",
+      "unit": "licence",
+      "source": "S1; pack rule: dimensions used as facts, no text or drawings copied"
+    },
+    "tank_length_mm": { "value": 6096, "unit": "mm", "source": "S1: 20 ft growing tank" },
+    "tank_width_mm": { "value": 1524, "unit": "mm", "source": "S1: 5 ft growing tank" },
+    "tank_depth_mm": { "value": 1067, "unit": "mm", "source": "S1: 3.5 ft deep growing tank (container depth)" },
+    "tank_volume_l": { "value": 8517, "unit": "L", "source": "S1: 2,250 US gal working volume (converted: 2250 x 3.785411784); this is the water the unit holds, not the container envelope" },
+    "sump_length_mm": { "value": 1524, "unit": "mm", "source": "S1: 5 ft sump" },
+    "sump_width_mm": { "value": 1524, "unit": "mm", "source": "S1: 5 ft sump" },
+    "sump_depth_mm": { "value": 1067, "unit": "mm", "source": "S1: 3.5 ft deep sump (container depth)" },
+    "sump_volume_l": { "value": 1968, "unit": "L", "source": "S1: 520 US gal working volume (converted)" },
+    "biofilter_diameter_mm": { "value": 1524, "unit": "mm", "source": "S1: semi-cylindrical biofilter tank, 5 ft diameter (the 5- x 7- feet semi-cylinder: half-cylinder geometry V = (pi/4) D^2 L / 2 governs the envelope; see biofilter_volume_l)" },
+    "biofilter_length_mm": { "value": 2134, "unit": "mm", "source": "S1: semi-cylindrical biofilter tank, 7 ft length" },
+    "biofilter_volume_l": { "value": 1946.365, "unit": "L", "source": "derived from S1's published geometry: half-cylinder V = (pi/4) D^2 L / 2 with D = 1,524 mm and L = 2,134 mm = 1,946.365 L (514.2 US gal). S1's nominal 525 US gal (1,987 L) lies 2.09 percent above this envelope, so the geometry is governing and the working volume is set to it; the nominal figure is kept in source_note" },
+    "biofilter_nominal_gal": { "value": 525, "unit": "US gal", "source": "S1 nominal: 525 US gal. Retained as the published nominal only; the geometric envelope (1,946.365 L = 514.2 US gal) is below nominal, so nominal is not used as the working volume" },
+    "flow_l_min": { "value": 331, "unit": "L/min", "source": "S1: 85-90 gpm (midpoint of published range, converted)" },
+    "tank_exchange_min": { "value": 30, "unit": "min", "source": "S1: about one tank exchange per 30 min at 85-90 gpm; approximate - the stated figures compute to about 25-26 min (see design.operation.exchange_min)" },
+    "pump_head_mm": { "value": 1829, "unit": "mm", "source": "S1: pumped 6 feet in height (converted)" },
+    "pump_power_kw": { "value": 0.19, "unit": "kW", "source": "S1: two 1/4 hp pumps (0.25 hp = 0.186 kW, rounded)" },
+    "utube_well_depth_mm": { "value": 12192, "unit": "mm", "source": "S1: U-tube aerator is a shallow well 40 feet deep (vertical depth, converted); the flow path runs 40 ft down the inner pipe and 40 ft up the outer pipe. Installation needs a shaft or pit of this depth - see design-basis Size and variants" },
+    "makeup_water_l_day": { "value": 378.5, "unit": "L/day", "source": "S1: effluents average about 100 gal/day (2-3 percent) per tank; 100 gal = 378.54 L, converted. 100/3355 = 2.98 percent of the total system volume, inside S1's stated band" },
+    "production_kg_year": { "value": 20412, "unit": "kg/yr", "source": "S1: 45,000 lb/yr (converted)" },
+    "photoperiod_light_h": { "value": 14, "unit": "h", "source": "S1: 14 h light : 10 h dark cycle" },
+    "photoperiod_dark_h": { "value": 10, "unit": "h", "source": "S1: 14 h light : 10 h dark cycle" }
+  },
+  "duty": {
+    "unionised_ammonia_limit_mg_l": { "value": 0.05, "unit": "mg/L", "source": "S2 (SRAC 451, p.4): un-ionized ammonia-nitrogen in tanks should not exceed 0.05 mg/L; S1 states the same limit" },
+    "nitrite_limit_mg_l": { "value": 0.5, "unit": "mg/L", "source": "S1: nitrite levels should be kept below 0.5 mg/L (methaemoglobin disease at 0.5 mg/L or greater); S2 (SRAC 451, p.4): in a mature biofilter nitrite-nitrogen should not exceed 10 mg/l for long periods and in most cases should remain below 1 mg/l - the stricter S1 0.5 mg/L limit is adopted" },
+    "co2_limit_mg_l": { "value": 20, "unit": "mg/L", "source": "S2 (SRAC 451, p.5): free carbon dioxide should be maintained at less than 20 mg/L. S1 also gives a numeric ceiling - 'Carbon dioxide levels should be maintained at levels less than 30 mg/l for good fish growth' - so S1 is not absent a number; the stricter S2 20 mg/L is adopted as the control limit and the design target is 10 mg/L" },
+    "do_min_mg_l": { "value": 5, "unit": "mg/L", "source": "Controlling minimum for the chosen warmwater species. S2 (SRAC 451, p.6) states > 7 mg/l only as the ambient level at which aeration still transfers oxygen readily near saturation - it is not a species tolerance. The adopted 5 mg/L minimum with feeding stopped below 3 mg/L follows Dalsgaard et al. 2013's operating warmwater (Nile tilapia) RAS guidance; 7 mg/L is retained as the aeration design target, not the alarm floor" },
+    "nitrification_ph_min": { "value": 7.0, "unit": "pH", "source": "S1: nitrification most efficient when pH maintained between 7 and 8" },
+    "nitrification_ph_max": { "value": 8.0, "unit": "pH", "source": "S1: nitrification most efficient when pH maintained between 7 and 8" },
+    "nitrification_inhibited_below_ph": { "value": 6.5, "unit": "pH", "source": "S1: acid water (less than pH 6.5) inhibits nitrification and should be avoided" },
+    "nitrification_oxygen_ratio": { "value": 5, "unit": "mg O2 per mg ammonia", "source": "S1: for every 1 milligram of ammonia converted about 5 milligrams of oxygen is consumed (oxidation only). S1 states this per milligram of 'ammonia' without specifying NH3-N or TAN-N; the unit is carried on S1's ammonia basis, not asserted as TAN-N. Expressed per unit TAN-N only if the unit is ammonia-nitrogen: 5 x 17/14 = 6.07 mg O2 per mg TAN-N" },
+    "nitrification_growth_oxygen_ratio": { "value": 5, "unit": "mg O2 per mg ammonia", "source": "S1: an additional 5 milligrams of oxygen per milligram of ammonia converted is required to satisfy the oxygen demand of the bacteria involved with this conversion; same ammonia basis as the oxidation figure" },
+    "nitrification_oxygen_ratio_total": { "value": 10, "unit": "mg O2 per mg ammonia", "source": "S1: 5 mg oxidation + 5 mg bacterial growth = 10 mg O2 per mg ammonia converted. The calculations stage must use this total, never the 5 mg oxidation figure alone. On the TAN-N basis (if the unit is ammonia-nitrogen) this is 10 x 17/14 = 12.14 mg O2 per mg TAN-N" },
+    "stocking_density_kg_m3": { "value": 60, "unit": "kg/m3", "source": "S1/S2 worked example: 0.5 lb fish per gallon = 59.9 kg/m3, rounded; AC adaptation assumption; requires pure-oxygen aeration per design.aeration - an air-only configuration supports only a reduced density (see design-basis, Assumptions and limits)" },
+    "feed_rate_pct_bodyweight_day": { "value": 1.5, "unit": "%/day", "source": "S2 (SRAC 451, p.2): 1.5 percent of body weight per day for market-size fish; S2 also gives 1.5-15 percent range by size" },
+    "tan_per_feed_pct": { "value": 3, "unit": "%", "source": "S2 (SRAC 451, p.2): approximately 3 percent of the feed becomes ammonia-nitrogen; S1 gives the same order (25 mg ammonia per g feed)" },
+    "temperature_min_c": { "value": 26.7, "unit": "degC", "source": "S1: warmwater species (channel catfish) prefer 80-90 F; 80 F = 26.7 degC converted" },
+    "temperature_max_c": { "value": 32.2, "unit": "degC", "source": "S1: warmwater band 80-90 F; 90 F = 32.2 degC converted" },
+    "temperature_nitrification_c": { "value": "27-28", "unit": "degC", "source": "S1: nitrification most efficient at water temperature about 27-28 C. S1 elsewhere states the optimum for bacterial nitrification activity is 85 F (29.4 degC); the discrepancy is recorded and the 27-28 C band adopted" },
+    "species_envelope": { "value": "channel catfish (Ictalurus punctatus) is the controlling reference species; warmwater food-fish envelope bounded by S1 (channel catfish, hybrid striped bass and tilapia). S1 names channel catfish as the warmwater food-fish representative it then sizes its unit for, and its 80-90 F preference band matches the adopted 26.7-32.2 C operating band. A coldwater species (trout, 50-65 F) is a different variant", "unit": "description", "source": "S1 (species and temperature bands); Dalsgaard et al. 2013 (RAS species survey)" },
+    "alarm_response_min": { "value": 10, "unit": "min", "source": "Required numeric acceptance limit. S1 gives two response figures: 'quick reaction times (15 minutes or less) are needed to avert total mortality' and, for emergency power failures, 'a response time of 10 minutes or less to avoid a total kill'. The stricter 10-minute figure is adopted as the required numeric limit; the 15-minute figure is the looser vigilance statement, not the acceptance bound" },
+    "do_alarm_floor_mg_l": { "value": 5, "unit": "mg/L", "source": "Required numeric acceptance limit tied to do_min_mg_l: an audible/visible DO alarm must trip at or above 5 mg/L and feeding must stop below 3 mg/L (Dalsgaard et al. 2013 operating warmwater RAS guidance)" }
+  },
+  "design": {
+    "tank": {
+      "shape": { "value": "rectangular with sloped floor to drains (circular or oval with a central drain also acceptable per S1)", "unit": "description", "source": "S1: tanks are usually built with or set upon inclined floors to facilitate cleaning" },
+      "volume_l": { "value": 8517, "unit": "L", "source": "S1 working volume 2,250 US gal; design keeps the reference dimensions exactly rather than rounding them, so the working volume is preserved" },
+      "operating_volume_l": { "value": 8517, "unit": "L", "source": "S1 working volume 2,250 US gal; the volume that reconciles with the 917 mm operating depth over the 6096 x 1524 mm plan area" },
+      "length_mm": { "value": 6096, "unit": "mm", "source": "S1: 20 ft growing tank (reference dimensions kept exactly)" },
+      "width_mm": { "value": 1524, "unit": "mm", "source": "S1: 5 ft growing tank (reference dimensions kept exactly)" },
+      "depth_mm": { "value": 1067, "unit": "mm", "source": "S1: 3.5 ft container depth (reference dimensions kept exactly)" },
+      "operating_depth_mm": { "value": 917, "unit": "mm", "source": "derived: 8,517 L working volume over the 6096 x 1524 mm plan area = 916.8 mm, rounded; the container depth minus this is freeboard" },
+      "freeboard_mm": { "value": 150, "unit": "mm", "source": "derived: 1067 mm container depth - 917 mm operating depth; the rectangular envelope (about 9,913 L) exceeds the 8,517 L working volume by design" },
+      "material": { "value": "fibreglass or food-grade plastic, smooth non-toxic interior", "unit": "description", "source": "S1: tanks of plastic, fibreglass or other non-toxic water-holding material; smooth surfaces prevent abrasions" },
+      "outlet_count": { "value": 2, "unit": "count", "source": "S1: water leaves the culture tank through two outlet ports" },
+      "outlet_diameter_mm": { "value": 76, "unit": "mm", "source": "S1: 3 inch outlet ports (converted); the reference arrangement is retained, not replaced by a single drain" },
+      "drain_variant_note": { "value": "a single central drain is a variant, not the reference arrangement: to match the two 76 mm ports' combined open area it needs at least a 108 mm bore (area-equivalent diameter) plus a flow and central-solids-removal check; an 80 mm port has only 55.4 percent of the two-port open area and must not be described as covering both", "unit": "description", "source": "AC adaptation on S1's two-port arrangement" },
+      "inlet_count": { "value": 5, "unit": "count", "source": "S1: each culture tank has 5 inlet ports distributed uniformly" }
+    },
+    "sump": {
+      "volume_l": { "value": 1968, "unit": "L", "source": "S1 working volume 520 US gal; reference dimensions kept exactly" },
+      "operating_volume_l": { "value": 1968, "unit": "L", "source": "S1 working volume 520 US gal; the volume that reconciles with the 847 mm operating depth over the 1524 x 1524 mm plan area" },
+      "length_mm": { "value": 1524, "unit": "mm", "source": "S1: 5 ft sump" },
+      "width_mm": { "value": 1524, "unit": "mm", "source": "S1: 5 ft sump" },
+      "depth_mm": { "value": 1067, "unit": "mm", "source": "S1: 3.5 ft container depth" },
+      "operating_depth_mm": { "value": 847, "unit": "mm", "source": "derived: 1,968 L working volume over the 1524 x 1524 mm plan area = 847.3 mm, rounded" },
+      "freeboard_mm": { "value": 220, "unit": "mm", "source": "derived: 1067 mm container depth - 847 mm operating depth" },
+      "function": { "value": "collects waste solids, houses the multi-tube clarifier, holds pumps", "unit": "description", "source": "S1" },
+      "cleaning_per_week": { "value": 2, "unit": "/week", "source": "S1: sumps drained and rinsed of collected wastes once or twice per week; upper bound adopted" }
+    },
+    "biofilter": {
+      "type": { "value": "3-stage rotating biological contactor (reference) or moving-bed media", "unit": "description", "source": "S1" },
+      "geometry": { "value": "semi-cylindrical tank, 5 ft diameter x 7 ft length (S1)", "unit": "description", "source": "S1: the diameter is the 5 ft figure; a 5 ft x 7 ft half-cylinder encloses about 1,946 L, consistent with the stated 525 gal nominal (a 7 ft diameter reading would enclose 2,724 L and does not reconcile)" },
+      "volume_l": { "value": 1946.365, "unit": "L", "source": "derived from S1's published geometry: half-cylinder V = (pi/4) D^2 L / 2 with D = 1,524 mm and L = 2,134 mm = 1,946.365 L (514.2 US gal). S1's nominal 525 US gal (1,987 L) lies 2.09 percent above this envelope, so the geometry is governing and the working volume is set to it; the nominal figure is kept in source_note" },
+      "medium": { "value": "high-surface-area plastic media (corrugated sheets, beads or RBC discs)", "unit": "description", "source": "S1: corrugated plastic sheets or beads; S2: plastic media common" }
+    },
+    "aeration": {
+      "type": { "value": "pure-oxygen diffusion mandatory at the design density: U-tube oxygenator (reference), counter-current flow injector or micro-bubble diffuser - all three listed by S1 as effective pure-oxygen diffusion methods", "unit": "description", "source": "S1, S2" },
+      "oxygen_supply": { "value": "pure oxygen (generator or cylinder supply) is required to sustain the design stocking density; an air blower alone does not support it and is only a reduced-density variant whose loads must be re-derived before use (S2: oxygen transfer efficiency of aerators drops as dissolved oxygen approaches saturation, so air aeration in the culture tank is inefficient)", "unit": "description", "source": "AC adaptation of S1 (pure-oxygen U-tube) and S2 (aeration guidance)" },
+      "utube_layout": { "value": "the reference U-tube is a well 40 ft (12,192 mm) deep with 40 ft of pipe down and 40 ft up - it needs a shaft, pit or high-bay building; where the site cannot provide that depth, a counter-current injector or micro-bubble diffuser fed with pure oxygen is the layout-compatible option (S1 lists both)", "unit": "description", "source": "S1" },
+      "degassing": { "value": "aerator doubles as CO2 stripper on the recycle stream before re-entry", "unit": "description", "source": "S2 (SRAC 451): the recycle stream just prior to re-entry is the place to aerate and degas" }
+    },
+    "pumps": {
+      "count": { "value": 2, "unit": "count", "source": "S1: two pumps per unit (one duty, one standby)" },
+      "duty_flow_l_min": { "value": 331, "unit": "L/min", "source": "midpoint of the reference 85-90 gpm range (converted), aligned with reference.flow_l_min" },
+      "head_mm": { "value": 1829, "unit": "mm", "source": "S1: pumped 6 feet in height (converted), aligned with reference.pump_head_mm" },
+      "power_kw": { "value": 0.19, "unit": "kW", "source": "S1: 1/4 hp pumps (0.186 kW each, rounded)" }
+    },
+    "system": {
+      "total_water_volume_l": { "value": 12431.365, "unit": "L", "source": "derived: 8,517 L tank + 1,968 L sump + 1,946.365 L biofilter = 12,431.365 L (3,284 US gal); S1's published unit total is 3,355 US gal (12,700 L), a 71 US gal gap recorded as an open item" }
+    },
+    "operation": {
+      "exchange_min": { "value": 25.7, "unit": "min", "source": "computed: 8,517 L working volume / 331 L/min loop flow = 25.7 min; S1's 'about one tank exchange per 30 minutes' at 85-90 gpm is approximate (the stated figures compute to 25-26 min); this computed value is the duty basis" },
+      "makeup_water_l_day": { "value": 378.5, "unit": "L/day", "source": "S1: about 100 gal/day per tank (converted); equals 3.045 percent of the adopted component total 12,431.365 L, and 2.98 percent of S1's published 3,355 gal unit total - both inside S1's stated 2-3 percent band. The earlier 2.5 percent of tank volume basis is withdrawn: S1's percentage is of the total system volume, and S1's stated 100 gal/day is adopted directly" },
+      "photoperiod_light_h": { "value": 14, "unit": "h", "source": "S1: 14 h light : 10 h dark cycle" },
+      "photoperiod_dark_h": { "value": 10, "unit": "h", "source": "S1: 14 h light : 10 h dark cycle" },
+      "backup_power": { "value": "required: generator or UPS sized for pumps, aeration and alarms", "unit": "description", "source": "S1: fail-safes with emergency alarms and backup power needed to avert total mortality" }
+    },
+    "safety": {
+      "electric_shock": { "value": "all pumps, lights and controls on an RCD/GFCI-protected circuit; tanks and metalwork bonded to earth", "unit": "description", "source": "AC adaptation: water and electricity in one room; house convention (CE-marked equipment, RCD 30 mA)" },
+      "structural": { "value": "tank, sump and biofilter on level load-spreading stands designed for the full water load", "unit": "description", "source": "AC adaptation: S1 notes plastic tanks require special support to prevent stretching when filled" },
+      "entrapment": { "value": "all pump suctions guarded; no open drains a person can enter", "unit": "description", "source": "AC adaptation" },
+      "confined_space": { "value": "never enter a tank, sump or biofilter without a permit, atmosphere test and a standby person", "unit": "description", "source": "AC adaptation: CO2 and oxygen depletion can accumulate in closed vessels" }
+    }
+  },
+  "notes": {
+    "stage": { "value": "basis", "unit": "stage", "source": "pack record" },
+    "hazard": { "value": "moderate", "unit": "rating", "source": "pack record: aquaculture is not a high-hazard application, but fish loss on failure is total" },
+    "reference_provenance": { "value": "Virginia Tech RAS unit, Helfrich & Libey; published dimensions used as facts; no drawings or text copied beyond attribution", "unit": "note", "source": "S1" },
+    "revision_A_note": { "value": "Revision A resolves the basis review: biofilter working volume set to the geometric envelope (1,946.365 L) so geometry and volume agree and the system total is 12,431.365 L; oxygen ratios carried on S1's ammonia basis (5+5=10 mg O2 per mg ammonia, 12.14 per mg TAN-N if ammonia-nitrogen) rather than asserted as TAN-N; channel catfish fixed as the controlling species with the DO minimum set to 5 mg/L (feeding stops below 3 mg/L) from operating warmwater RAS guidance instead of S2's aeration-transfer figure; makeup water adopted as 100 gal/day labelled on both the component-total (3.045 percent) and published-unit (2.98 percent) bases; alarm response set to the numeric 10-minute limit; CO2 records S1's actual <30 mg/l figure alongside the stricter adopted S2 20 mg/L limit; pure oxygen mandatory at the design density; two 76 mm outlet ports restored; evidence local-copy claims removed in favour of URL + sha256 pins", "unit": "note", "source": "pack record" }
+  }
+}

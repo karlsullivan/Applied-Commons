@@ -1,0 +1,779 @@
+{
+  "document": {
+    "id": {
+      "value": "AC-BP-DR",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "revision": {
+      "value": "E",
+      "unit": "text",
+      "source": "CHANGELOG.md"
+    },
+    "title": {
+      "value": "Timber drying rack, outdoor air-drying stack with an anchored roof",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "units": {
+      "value": "mm",
+      "unit": "text",
+      "source": "EN ISO 129-1"
+    },
+    "quantity": {
+      "value": 1,
+      "unit": "count",
+      "source": "one rack"
+    }
+  },
+  "reference": {
+    "design": {
+      "value": "Applied Commons design 504, Timber drying rack, outdoor air-drying stack with an anchored roof (technology 491, timber-air-drying); published revision D of pack AC-BP-DR",
+      "unit": "text",
+      "source": "AC design register; template files of revision D"
+    },
+    "source": {
+      "value": "Revision D of pack AC-BP-DR, the published template this draft revises",
+      "unit": "text",
+      "source": "template files attached to this draft job"
+    },
+    "licence": {
+      "value": "Open Know-How manifest (okh.yml) of the pack; sources and licences are recorded in sources/sources.md and ATTRIBUTION.md",
+      "unit": "text",
+      "source": "sources/sources.md"
+    },
+    "stack_length": {
+      "value": 3600,
+      "unit": "mm",
+      "source": "published dimension, revision D"
+    },
+    "stack_width": {
+      "value": 1400,
+      "unit": "mm",
+      "source": "published dimension, revision D"
+    },
+    "stack_height": {
+      "value": 1100,
+      "unit": "mm",
+      "source": "published dimension, revision D"
+    },
+    "sticker_thickness": {
+      "value": 21.5,
+      "unit": "mm",
+      "source": "published dimension, revision D"
+    },
+    "timber_depth": {
+      "value": 95,
+      "unit": "mm",
+      "source": "published dimension, revision D"
+    }
+  },
+  "controlled": {
+    "stack_length": {
+      "value": 3600,
+      "unit": "mm",
+      "source": "maintainer's board length; design-basis.md"
+    },
+    "stack_width": {
+      "value": 1400,
+      "unit": "mm",
+      "source": "set by stability (TIP)"
+    },
+    "stack_height": {
+      "value": 1100,
+      "unit": "mm",
+      "source": "design choice, by hand stacking and TIP"
+    },
+    "sticker_lines": {
+      "value": 7,
+      "unit": "count",
+      "source": "FPL-GTR-117 sticker spacing"
+    },
+    "pier_inset": {
+      "value": 250,
+      "unit": "mm",
+      "source": "foundation beam bending (BEAM-BEND-MT)"
+    },
+    "pier_blocks": {
+      "value": 2,
+      "unit": "count",
+      "source": "FPL-GTR-117 foundation height"
+    },
+    "roof_side_overhang": {
+      "value": 250,
+      "unit": "mm",
+      "source": "FPL-GTR-117 roof overhang"
+    },
+    "roof_end_overhang": {
+      "value": 380,
+      "unit": "mm",
+      "source": "closes the roof length at the priced cover width: stack_length plus twice this is the 4360 mm of four priced covers (design-basis.md); each end is under one 4360 mm treated 95 x 95 end purlin (stock.timber_length), which reaches back to the frame's first bearer and carries the roof-end screws"
+    },
+    "bearer_end_projection": {
+      "value": 50,
+      "unit": "mm",
+      "source": "room for the strap loop"
+    },
+    "anchor_offset": {
+      "value": 325,
+      "unit": "mm",
+      "source": "rod through the flag centre, one from the stack centreline (beam end 700 + 325); the rod, the 500 mm flag and the 600 mm hole are concentric on it, so the hole's near edge sits at 725 mm, exactly 50 mm clear of the 675 mm pad outer edge at the reference pier inset (ANCHOR-CLEAR); the strap runs 275 mm across over 1642.5 mm vertically, 9.5 deg from vertical. Feasibility with any pier inset needs anchor_offset + pier_inset >= 575 (limits section)"
+    },
+    "anchor_depth": {
+      "value": 650,
+      "unit": "mm",
+      "source": "weight over the flag (ANCHOR-SOIL)"
+    },
+    "board_thickness_typical": {
+      "value": 25,
+      "unit": "mm",
+      "source": "design-basis.md"
+    },
+    "board_thickness_max": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design-basis.md"
+    },
+    "sticker_thickness": {
+      "value": 21.5,
+      "unit": "mm",
+      "source": "FPL-GTR-117: 19 to 25 mm"
+    },
+    "timber_thickness": {
+      "value": 45,
+      "unit": "mm",
+      "source": "stock section, prices.csv T45x95"
+    },
+    "timber_depth": {
+      "value": 95,
+      "unit": "mm",
+      "source": "stock section, prices.csv T45x95"
+    },
+    "beam_section": {
+      "value": 95,
+      "unit": "mm",
+      "source": "stock section, prices.csv TT95"
+    }
+  },
+  "limits": {
+    "stack_length": {
+      "min": {
+        "value": 2400,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 3600,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "stack_width": {
+      "min": {
+        "value": 1150,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 1750,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "stack_height": {
+      "min": {
+        "value": 600,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 1200,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "sticker_lines": {
+      "min": {
+        "value": 5,
+        "unit": "count",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 9,
+        "unit": "count",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "pier_inset": {
+      "min": {
+        "value": 250,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 300,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "pier_blocks": {
+      "min": {
+        "value": 2,
+        "unit": "count",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 2,
+        "unit": "count",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "roof_end_overhang": {
+      "min": {
+        "value": 250,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 400,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "roof_side_overhang": {
+      "min": {
+        "value": 150,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 350,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "bearer_end_projection": {
+      "min": {
+        "value": 40,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 100,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "anchor_offset": {
+      "min": {
+        "value": 325,
+        "unit": "mm",
+        "source": "anchor/pier joint rule: hole near edge clear of the pad outer edge; every permitted anchor_offset/pier_inset combination satisfies it"
+      },
+      "max": {
+        "value": 450,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "anchor_depth": {
+      "min": {
+        "value": 600,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 900,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "board_thickness_typical": {
+      "min": {
+        "value": 19,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 50,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "board_thickness_max": {
+      "min": {
+        "value": 25,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 75,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    },
+    "sticker_thickness": {
+      "min": {
+        "value": 19,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      },
+      "max": {
+        "value": 25,
+        "unit": "mm",
+        "source": "range this revision's checks were run over"
+      }
+    }
+  },
+  "stock": {
+    "timber_length": {
+      "value": 3600,
+      "unit": "mm",
+      "source": "supplier's lengths, prices.csv T45x95"
+    },
+    "treated_length": {
+      "value": 4800,
+      "unit": "mm",
+      "source": "supplier's length, prices.csv TT95; two cut to the 4360 mm roof length and each screwed under the sheet's end overlap, the third bearer length for each frame"
+    },
+    "kerf": {
+      "value": 3,
+      "unit": "mm",
+      "source": "typical circular saw blade"
+    },
+    "end_trim": {
+      "value": 10,
+      "unit": "mm",
+      "source": "workshop allowance"
+    },
+    "stickers_per_strip": {
+      "value": 4,
+      "unit": "count",
+      "source": "95 mm less three kerfs, ripped in four"
+    },
+    "sheet_cover_width": {
+      "value": 1100,
+      "unit": "mm",
+      "source": "typical T20 sheet; the priced sheet covers 1090 mm (prices.csv)"
+    },
+    "sheet_profile_height": {
+      "value": 20,
+      "unit": "mm",
+      "source": "T20 profile"
+    },
+    "sheet_rib_pitch": {
+      "value": 137.5,
+      "unit": "mm",
+      "source": "eight ribs in the cover width"
+    },
+    "sheet_mass_kg_m2": {
+      "value": 4.5,
+      "unit": "kg/m2",
+      "source": "0.5 mm steel, profiled"
+    },
+    "block": {
+      "length": {
+        "value": 390,
+        "unit": "mm",
+        "source": "prices.csv BLK"
+      },
+      "width": {
+        "value": 190,
+        "unit": "mm",
+        "source": "prices.csv BLK"
+      },
+      "height": {
+        "value": 190,
+        "unit": "mm",
+        "source": "prices.csv BLK"
+      }
+    },
+    "block_mass_kg": {
+      "value": 17,
+      "unit": "kg",
+      "source": "prices.csv BLK"
+    },
+    "pad": {
+      "length": {
+        "value": 450,
+        "unit": "mm",
+        "source": "ground pressure (GROUND)"
+      },
+      "width": {
+        "value": 450,
+        "unit": "mm",
+        "source": "ground pressure (GROUND)"
+      },
+      "height": {
+        "value": 200,
+        "unit": "mm",
+        "source": "ground pressure (GROUND)"
+      }
+    },
+    "gravel_density_kg_m3": {
+      "value": 1700,
+      "unit": "kg/m3",
+      "source": "typical crushed stone, compacted"
+    },
+    "gravel_bag_kg": {
+      "value": 1000,
+      "unit": "kg",
+      "source": "prices.csv GRAVEL"
+    },
+    "pad_above_ground": {
+      "value": 50,
+      "unit": "mm",
+      "source": "keeps the blocks out of water"
+    },
+    "flag": {
+      "length": {
+        "value": 500,
+        "unit": "mm",
+        "source": "prices.csv FLAG"
+      },
+      "width": {
+        "value": 500,
+        "unit": "mm",
+        "source": "prices.csv FLAG"
+      },
+      "height": {
+        "value": 50,
+        "unit": "mm",
+        "source": "prices.csv FLAG"
+      }
+    },
+    "flag_mass_kg": {
+      "value": 27.4,
+      "unit": "kg",
+      "source": "prices.csv FLAG"
+    },
+    "anchor_hole": {
+      "value": 600,
+      "unit": "mm",
+      "source": "flag plus working room"
+    },
+    "rod_length": {
+      "value": 1000,
+      "unit": "mm",
+      "source": "prices.csv ROD"
+    },
+    "sheet_thickness": {
+      "value": 0.5,
+      "unit": "mm",
+      "source": "nominal, procurement.md"
+    },
+    "sheet_core_thickness": {
+      "value": 0.46,
+      "unit": "mm",
+      "source": "nominal less 0.04 mm of zinc (EN 1993-1-3, 3.2.4)"
+    },
+    "sheet_fu_MPa": {
+      "value": 330,
+      "unit": "N/mm2",
+      "source": "S250GD, EN 10346"
+    }
+  },
+  "fixing": {
+    "pilot_hole_6mm_screw": {
+      "value": 3.5,
+      "unit": "mm",
+      "source": "ETA-23/0747 Table 2: at most 3.5 mm in softwood"
+    },
+    "screws_per_crossing": {
+      "value": 1,
+      "unit": "count",
+      "source": "design choice; PURLIN-HEAD"
+    },
+    "screws_per_stop": {
+      "value": 2,
+      "unit": "count",
+      "source": "design choice; STOP-SCREWS"
+    },
+    "roof_screws_per_sheet_per_purlin": {
+      "value": 4,
+      "unit": "count",
+      "source": "design choice; SHEET-SCREW-HOLD"
+    },
+    "stop_play": {
+      "value": 3,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "S6x100_thread": {
+      "value": 53,
+      "unit": "mm",
+      "source": "prices.csv S6x100"
+    },
+    "rod_d": {
+      "value": 12,
+      "unit": "mm",
+      "source": "ISO 261"
+    },
+    "rod_As_mm2": {
+      "value": 84.3,
+      "unit": "mm2",
+      "source": "ISO 898-1"
+    },
+    "rod_d3_mm": {
+      "value": 9.853,
+      "unit": "mm",
+      "source": "ISO 724"
+    },
+    "rod_fub": {
+      "value": 800,
+      "unit": "N/mm2",
+      "source": "ISO 898-1, class 8.8"
+    },
+    "rod_fyb": {
+      "value": 640,
+      "unit": "N/mm2",
+      "source": "ISO 898-1, class 8.8"
+    },
+    "nut_height": {
+      "value": 10,
+      "unit": "mm",
+      "source": "DIN 934"
+    },
+    "washer_side": {
+      "value": 40,
+      "unit": "mm",
+      "source": "DIN 436"
+    },
+    "flag_hole": {
+      "value": 14,
+      "unit": "mm",
+      "source": "rod plus clearance"
+    },
+    "eye_nut_working_load_kg": {
+      "value": 340,
+      "unit": "kg",
+      "source": "prices.csv EYENUT"
+    },
+    "eye_above_ground": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design choice"
+    },
+    "rod_support_depth": {
+      "value": 200,
+      "unit": "mm",
+      "source": "engineering judgement: soil above it ignored"
+    },
+    "hole_clearance_min": {
+      "value": 50,
+      "unit": "mm",
+      "source": "engineering judgement"
+    },
+    "wide_head_screw": {
+      "length_low": {
+        "value": 120,
+        "unit": "mm",
+        "source": "45 purlin less the recess, then at least 60 mm in the 95 mm bearer"
+      },
+      "length_mid": {
+        "value": 160,
+        "unit": "mm",
+        "source": "as length_low with one 45 mm seat between"
+      },
+      "length_high": {
+        "value": 220,
+        "unit": "mm",
+        "source": "as length_low with two 45 mm seats between"
+      },
+      "thread": {
+        "value": 75,
+        "unit": "mm",
+        "source": "ETA-23/0747 (30.09.2025), annex A and ESSVE's data sheet, lengths from 120 mm"
+      },
+      "head_d": {
+        "value": 15.3,
+        "unit": "mm",
+        "source": "ETA-23/0747 (30.09.2025), annex A"
+      },
+      "head_height": {
+        "value": 2.9,
+        "unit": "mm",
+        "source": "ETA-23/0747 (30.09.2025), annex A"
+      },
+      "f_head_k": {
+        "value": 16.3,
+        "unit": "N/mm2",
+        "source": "ETA-23/0747 (30.09.2025), annex A9"
+      },
+      "f_ax_k": {
+        "value": 10.9,
+        "unit": "N/mm2",
+        "source": "ETA-23/0747 (30.09.2025), annex A8"
+      },
+      "rho_ref": {
+        "value": 350,
+        "unit": "kg/m3",
+        "source": "ETA-23/0747 (30.09.2025), annex A8 and A9"
+      },
+      "f_tens_k": {
+        "value": 13300,
+        "unit": "N",
+        "source": "ETA-23/0747 (30.09.2025), annex A"
+      },
+      "recess_d": {
+        "value": 17,
+        "unit": "mm",
+        "source": "head plus clearance"
+      },
+      "recess_depth": {
+        "value": 3,
+        "unit": "mm",
+        "source": "head flush under the sheet"
+      }
+    },
+    "roofing_screw": {
+      "length": {
+        "value": 38,
+        "unit": "mm",
+        "source": "prices.csv SROOF"
+      },
+      "point": {
+        "value": 4.8,
+        "unit": "mm",
+        "source": "one diameter of point not counted"
+      },
+      "washer_d": {
+        "value": 14,
+        "unit": "mm",
+        "source": "procurement.md"
+      },
+      "washer_t": {
+        "value": 3,
+        "unit": "mm",
+        "source": "EPDM washer, not compressed"
+      }
+    }
+  },
+  "duty": {
+    "green_density_kg_m3": {
+      "value": 1000,
+      "unit": "kg/m3",
+      "source": "basic density and green moisture content, design-basis.md"
+    },
+    "dry_density_min_kg_m3": {
+      "value": 450,
+      "unit": "kg/m3",
+      "source": "low spruce value, design-basis.md"
+    },
+    "snow_ground_kN_m2": {
+      "value": 2.0,
+      "unit": "kN/m2",
+      "source": "above EVS-EN 1991-1-3 NA values, sources.md"
+    },
+    "snow_shape_mu1": {
+      "value": 0.8,
+      "unit": "-",
+      "source": "EN 1991-1-3 5.3"
+    },
+    "basic_wind_velocity_m_s": {
+      "value": 23,
+      "unit": "m/s",
+      "source": "above EVS-EN 1991-1-4 NA value, sources.md"
+    },
+    "terrain_category": {
+      "value": "II",
+      "unit": "-",
+      "source": "EN 1991-1-4 Table 4.1"
+    },
+    "wind_uplift_cp_net": {
+      "value": 1.4,
+      "unit": "-",
+      "source": "EN 1991-1-4 Table 7.6, phi = 1, c_f at 0 and 5 deg"
+    },
+    "wind_cp_local_fixings": {
+      "value": 2.0,
+      "unit": "-",
+      "source": "EN 1991-1-4 Table 7.6 zones A to C averaged over a crossing's area"
+    },
+    "wind_force_cf_stack": {
+      "value": 1.3,
+      "unit": "-",
+      "source": "EN 1991-1-4 7.6"
+    },
+    "wind_friction_cfr": {
+      "value": 0.04,
+      "unit": "-",
+      "source": "EN 1991-1-4 Table 7.10, ribs"
+    },
+    "uplift_windward_share": {
+      "value": 0.75,
+      "unit": "-",
+      "source": "engineering judgement"
+    },
+    "friction_timber_concrete": {
+      "value": 0.4,
+      "unit": "-",
+      "source": "engineering judgement, low value"
+    },
+    "friction_concrete_gravel": {
+      "value": 0.4,
+      "unit": "-",
+      "source": "engineering judgement, low value"
+    },
+    "strap_pretension_N": {
+      "value": 300,
+      "unit": "N",
+      "source": "hand ratchet, low value"
+    },
+    "board_fill_fraction": {
+      "value": 0.7,
+      "unit": "-",
+      "source": "design value rounded from the course geometry: board height 50 mm over the course pitch 50 + 21.5 = 71.5 mm gives 0.699; at 1000 kg/m3 the stack envelope filled to this fraction is the 3880 kg duty (design-basis.md)"
+    },
+    "soil_bearing_design_kPa": {
+      "value": 100,
+      "unit": "kPa",
+      "source": "firm clay; confirm on site"
+    },
+    "strap_LC_daN": {
+      "value": 400,
+      "unit": "daN",
+      "source": "prices.csv STRAP"
+    },
+    "anchor_proof_N": {
+      "value": 2000,
+      "unit": "N",
+      "source": "above the design tension (ANCHOR)"
+    },
+    "backfill_unit_weight_kN_m3": {
+      "value": 16.0,
+      "unit": "kN/m3",
+      "source": "rammed clay soil, low value"
+    },
+    "flag_fctk005_MPa": {
+      "value": 1.1,
+      "unit": "N/mm2",
+      "source": "EN 1992-1-1 Table 3.1, C12/15"
+    },
+    "flag_alpha_ct_pl": {
+      "value": 0.8,
+      "unit": "-",
+      "source": "EN 1992-1-1 12.3.1"
+    },
+    "gamma_c": {
+      "value": 1.5,
+      "unit": "-",
+      "source": "EN 1992-1-1 Table 2.1N"
+    },
+    "snow_clear_depth_mm": {
+      "value": 300,
+      "unit": "mm",
+      "source": "operating limit"
+    },
+    "service_class": {
+      "value": 3,
+      "unit": "-",
+      "source": "EN 1995-1-1 2.3.1.3, outdoors"
+    },
+    "wind_cp_sheet_screws": {
+      "value": 2.5,
+      "unit": "-",
+      "source": "EN 1991-1-4 Table 7.6, phi = 1, 5 deg, zone C"
+    }
+  }
+}

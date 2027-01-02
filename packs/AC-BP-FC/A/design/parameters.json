@@ -1,0 +1,307 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-FC",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "A",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Fruit crusher",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "controlled": {
+  "shaft_z": {
+   "value": 720,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "board_t": {
+   "value": 28,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "board_h": {
+   "value": 80,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "inner_y": {
+   "value": 166,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "back_x": {
+   "value": -65,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): inner face of the back"
+  },
+  "front_x": {
+   "value": 85,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): inner face of the front"
+  },
+  "disc_n": {
+   "value": 8,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "disc_t": {
+   "value": 20,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "drum_d": {
+   "value": 110,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "tooth": {
+   "value": 4,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): screw heads above the drum"
+  },
+  "teeth": {
+   "value": 64,
+   "unit": "-",
+   "source": "design choice (design-basis.md)"
+  },
+  "breaker_t": {
+   "value": 20,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "breaker_h": {
+   "value": 120,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "shim": {
+   "value": 1.6,
+   "unit": "mm",
+   "source": "washer M6"
+  },
+  "shims": {
+   "value": 1,
+   "unit": "-",
+   "source": "design choice (design-basis.md): 0 to 2"
+  },
+  "rod_d": {
+   "value": 16,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "tube_d": {
+   "value": 20,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "tube_id": {
+   "value": 17,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rod_l": {
+   "value": 395,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "washer_t": {
+   "value": 3,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "nut_t": {
+   "value": 16,
+   "unit": "mm",
+   "source": "DIN 985"
+  },
+  "stop": {
+   "value": 133,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): inner face of the stop washers from the middle"
+  },
+  "block": {
+   "value": 80,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "wheel_d": {
+   "value": 380,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "wheel_y": {
+   "value": 165,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "wheel_t": {
+   "value": 54,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): three layers of plywood"
+  },
+  "handle_r": {
+   "value": 155,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "handle_y": {
+   "value": 289,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle of the grip"
+  },
+  "timber_b": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "timber_h": {
+   "value": 95,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rail_l": {
+   "value": 600,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "pin_d": {
+   "value": 6,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "pin_l": {
+   "value": 60,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "batten_w": {
+   "value": 38,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "batten_l": {
+   "value": 320,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  }
+ },
+ "load": {
+  "hand": {
+   "value": 150,
+   "unit": "N",
+   "source": "design choice (design-basis.md): hardest push on the grip"
+  },
+  "work": {
+   "value": 100,
+   "unit": "N",
+   "source": "design choice (design-basis.md): push while cranking"
+  },
+  "factor": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "foot": {
+   "value": 300,
+   "unit": "N",
+   "source": "assumption A4"
+  },
+  "energy": {
+   "value": 6000,
+   "unit": "J/kg",
+   "source": "assumption A3"
+  },
+  "power": {
+   "value": 75,
+   "unit": "W",
+   "source": "assumption A3"
+  },
+  "fruit": {
+   "value": 11.25,
+   "unit": "kg",
+   "source": "AC-BP-FP revision A: one filling"
+  }
+ },
+ "material": {
+  "rod_y": {
+   "value": 450,
+   "unit": "N/mm2",
+   "source": "ISO 3506-1, A4-70"
+  },
+  "rod_root": {
+   "value": 13.55,
+   "unit": "mm",
+   "source": "M16, root of the thread"
+  },
+  "screw_y": {
+   "value": 450,
+   "unit": "N/mm2",
+   "source": "ISO 3506-1, A2-70, assumed for the screws"
+  },
+  "screw_root": {
+   "value": 3.4,
+   "unit": "mm",
+   "source": "assumption A2"
+  },
+  "pe_y": {
+   "value": 20,
+   "unit": "N/mm2",
+   "source": "assumption A1"
+  },
+  "pe_run": {
+   "value": 5,
+   "unit": "N/mm2",
+   "source": "assumption A1"
+  },
+  "pe_rho": {
+   "value": 950,
+   "unit": "kg/m3",
+   "source": "assumption A1"
+  },
+  "ply_embed": {
+   "value": 59,
+   "unit": "N/mm2",
+   "source": "AC-BP-WH revision A"
+  },
+  "k_mod": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, service class 3, short"
+  },
+  "gamma": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 2.3"
+  },
+  "ply_rho": {
+   "value": 680,
+   "unit": "kg/m3",
+   "source": "AC-BP-WH revision A, assumption A4"
+  },
+  "aspen_rho": {
+   "value": 450,
+   "unit": "kg/m3",
+   "source": "AC-BP-FP revision A, assumption A5"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: all must pass.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}

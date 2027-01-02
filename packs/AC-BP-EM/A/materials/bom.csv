@@ -1,0 +1,32 @@
+line,item,parts,description,qty_required,unit_required,purchase_qty,purchase_unit,unit_price_eur,line_total_eur,vat,price_date,supplier,make_buy_reuse,notes
+1,ESP32,U1,"ESP32 development board with ESP32-WROOM-32E module, 2 x 19 pins (ESP32-DevKitC-32E V4)",1,pcs,1,piece,6.00,6.00,incl. VAT,2026-12-30,Botland,buy,a board with other pins does: go by the pin numbers
+2,SHT4x,U2,"Air sensor board with SHT40, SHT41 or SHT45, I2C, address 0x44, for 3.3 V",1,pcs,1,piece,5.60,5.60,incl. VAT,2026-12-30,Funduinoshop,buy,with a filter membrane if you can choose
+3,DS18B20,probes 1 to 3,"Probe DS18B20 in a steel sleeve 6 x 50, 3 wires, 3 m of cable",3,pcs,3,piece,5.50,16.50,incl. VAT,2026-12-30,Botland,buy,leave out those you do not need
+4,ALARM,air cable,"Alarm cable 4 x 0.22 mm2, stranded copper, sheathed, about 4 mm across",1.2,m,2,m,0.26,0.52,incl. VAT,2026-12-30,Lemona,buy,
+5,BOX,box,"Junction box 120 x 80 x 50 mm, IP65",1,pcs,1,piece,6.00,6.00,not shown,2026-12-30,Espak,buy,black: keep it in the shade
+6,ADAPTER,supply,"USB adapter 5 V, 1 A or more, CE-marked, closed",1,pcs,1,piece,,,,2026-12-30,,buy,from an old phone
+7,USB-A,supply,"USB lead, type A plug, 2 m or longer; the other plug is cut off",1,pcs,1,piece,,,,2026-12-30,,buy,a second whole lead loads the firmware
+8,PCB,board,"Prototype board 50 x 70 mm, holes 2.54 apart, plated",1,pcs,1,piece,,,,2026-12-30,,buy,
+9,SOCKET,board,"Socket strip 1 x 19, 2.54 mm",2,pcs,2,piece,,,,2026-12-30,,buy,
+10,TERM,board,"Screw terminal, 2.54 mm grid: one 2-way, one 4-way, three 3-way",5,pcs,5,piece,,,,2026-12-30,,buy,15 ways
+11,R4k7,R1 to R5,"Resistor 4.7 kohm, 0.25 W",5,pcs,5,piece,,,,2026-12-30,,buy,
+12,R100,R6,"Resistor 100 ohm, 0.25 W",1,pcs,1,piece,,,,2026-12-30,,buy,
+13,R330,R7,"Resistor 330 ohm, 0.25 W",1,pcs,1,piece,,,,2026-12-30,,buy,
+14,C100u,C1,"Electrolytic capacitor 100 uF, 16 V",1,pcs,1,piece,,,,2026-12-30,,buy,
+15,C100n,C2,Ceramic capacitor 100 nF,1,pcs,1,piece,,,,2026-12-30,,buy,
+16,HORN,horn,"Piezo buzzer, passive, 3 V, 12 to 25 mm across",1,pcs,1,piece,,,,2026-12-30,,buy,passive: with a steady 3.3 V it only clicks
+17,LAMP,lamp,"LED 5 mm, red",1,pcs,1,piece,,,,2026-12-30,,buy,
+18,BUTTON,button,"Push button for a hole of 12, waterproof",1,pcs,1,piece,,,,2026-12-30,,buy,
+19,GLAND,box,"Cable gland M12 with nut, for cable of 3 to 6.5 mm",5,pcs,5,piece,,,,2026-12-30,,buy,
+20,SAUCER,shield,"Flower pot saucer, white plastic, 140 to 170 across, about 20 high",5,pcs,5,piece,,,,2026-12-30,,buy,dark ones painted white
+21,ROD8,rods,"Threaded rod M8 x 1000 mm, stainless steel A4",0.40,m,1,piece,5.90,5.90,not shown,2026-12-30,Espak,buy,
+22,NL8,rods,"Lock nut M8, stainless steel A4",4,pcs,1,pack of 10,2.10,2.10,not shown,2026-12-30,Espak,buy,
+23,SW8,rods,"Large washer M8, 24 x 2 mm, stainless steel A4",4,pcs,1,pack of 10,3.10,3.10,not shown,2026-12-30,Espak,buy,
+24,TUBE16,tubes,"Steel tube 16 x 1 mm, 1000 mm",0.28,m,1,piece,3.45,3.45,incl. VAT,2026-12-30,Bauhaus (Germany),buy,any tube 9 to 16 inside and out does
+25,B22,A B C,"Sawn board, spruce or pine, 22 x 100 x 4200 mm",0.52,m,1,board,4.30,4.30,not shown,2026-12-30,Espak,buy,any offcut does
+26,S4.5x55,shield,"Screw 4.5 x 55, coated C4, TX20",8,pcs,1,pack of 25,2.90,2.90,not shown,2026-12-30,Espak,buy,"back to arm 2, gusset 2, to the wall 4"
+27,TIE,sensor,"Cable tie 98 x 2.5 mm, black, UV-proof",4,pcs,1,pack of 100,1.40,1.40,not shown,2026-12-30,Espak,buy,
+28,SOLDER,board,"Solder wire for electronics, with flux",1,roll,1,roll,2.80,2.80,not shown,2026-12-30,Espak,buy,
+29,SHRINK,air cable,"Heat-shrink tube with glue inside, 12 to 4 mm, 1 m",0.05,m,1,piece,2.00,2.00,not shown,2026-12-30,Espak,buy,
+30,COAT,U2 board,"Clear acrylic varnish for circuit boards, spray, 200 ml (Kontakt Chemie Plastik 70)",0.02,can,1,can,12.92,12.92,incl. VAT,2026-12-30,Silmid,buy,clear nail varnish does
+31,PAINT,A B C,"White paint for outdoor wood, 0.9 l",0.05,l,1,tin of 0.9 l,14.30,14.30,not shown,2026-12-30,Espak,buy,left-over outdoor paint does

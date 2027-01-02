@@ -1,0 +1,985 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x to the front, where the juice runs out; y across, from the middle; z up from the floor",
+ "let": {
+  "YE": "=controlled.post_y + controlled.post_w",
+  "WX": "=controlled.member_b * 1.5 + controlled.ply",
+  "RX": "=(controlled.member_b + controlled.ply) / 2",
+  "HZ": "=controlled.base_z + controlled.beam_h + controlled.open",
+  "BZ": "=controlled.base_z + controlled.beam_h",
+  "TZ": "=controlled.base_z + controlled.beam_h + 2 * controlled.ply + controlled.tray_t",
+  "STACK": "=controlled.layers * controlled.layer + (controlled.layers + 1) * 2 * controlled.slat_t",
+  "PZ": "=controlled.base_z + controlled.beam_h + 2 * controlled.ply + controlled.tray_t + STACK",
+  "JZ": "=PZ + 2 * controlled.ply + 2 * controlled.block_t",
+  "SPARE": "=HZ - 2 * controlled.ply - 2 * controlled.plate_t - JZ - jack.low",
+  "GAP": "=(controlled.rack - controlled.slats * controlled.slat_w) / (controlled.slats - 1)"
+ },
+ "notes": {
+  "YE": "end of the beams",
+  "WX": "half the width of a beam of three",
+  "RX": "rod from the middle, front and back",
+  "HZ": "underside of the head beam",
+  "BZ": "top of the base beam",
+  "TZ": "inner bottom of the tray",
+  "STACK": "fruit and racks before pressing",
+  "PZ": "underside of the pressing plate",
+  "JZ": "foot of the jack",
+  "SPARE": "what the jack's screw takes up at the start",
+  "GAP": "gap between two slats",
+  "left out": "Nuts, screws, cloths, the rim of the tray and of the pressing plate, the form, the mat and the third block are not in the model. Each rack is drawn as one plate; so are bed, pads, pressing plate and blocks, which are glued from two layers."
+ },
+ "points": {},
+ "joints": [],
+ "parts": [
+  {
+   "id": "base-f",
+   "name": "Outer beam",
+   "material": "spruce C24",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=2 * YE",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2 + controlled.ply",
+    "=-YE",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-b",
+   "name": "Outer beam",
+   "material": "spruce C24",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=2 * YE",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b * 1.5 - controlled.ply",
+    "=-YE",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-m",
+   "name": "Middle beam",
+   "material": "spruce C24",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=2 * controlled.mid_half",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2",
+    "=-controlled.mid_half",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-spacer-fl",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2",
+    "=-YE",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-spacer-fc",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2",
+    "=-controlled.post_w / 2",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-spacer-fr",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2",
+    "=controlled.post_y",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-spacer-bl",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2 - controlled.ply",
+    "=-YE",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-spacer-bc",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2 - controlled.ply",
+    "=-controlled.post_w / 2",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "base-spacer-br",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2 - controlled.ply",
+    "=controlled.post_y",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "head-f",
+   "name": "Outer beam",
+   "material": "spruce C24",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=2 * YE",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2 + controlled.ply",
+    "=-YE",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-b",
+   "name": "Outer beam",
+   "material": "spruce C24",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=2 * YE",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b * 1.5 - controlled.ply",
+    "=-YE",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-m",
+   "name": "Middle beam",
+   "material": "spruce C24",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=2 * controlled.mid_half",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2",
+    "=-controlled.mid_half",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-spacer-fl",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2",
+    "=-YE",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-spacer-fc",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2",
+    "=-controlled.post_w / 2",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-spacer-fr",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=controlled.member_b / 2",
+    "=controlled.post_y",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-spacer-bl",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2 - controlled.ply",
+    "=-YE",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-spacer-bc",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2 - controlled.ply",
+    "=-controlled.post_w / 2",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "head-spacer-br",
+   "name": "Spacer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.post_w",
+    "=controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2 - controlled.ply",
+    "=controlled.post_y",
+    "=HZ"
+   ]
+  },
+  {
+   "id": "post-l",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=controlled.post_w",
+    "=controlled.open + 2 * controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2",
+    "=-YE",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "leg-fl",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=controlled.post_w",
+    "=controlled.base_z + controlled.beam_h"
+   ],
+   "at": [
+    "=WX",
+    "=-YE",
+    0
+   ]
+  },
+  {
+   "id": "leg-bl",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=controlled.post_w",
+    "=controlled.base_z + controlled.beam_h"
+   ],
+   "at": [
+    "=-WX - controlled.member_b",
+    "=-YE",
+    0
+   ]
+  },
+  {
+   "id": "foot-l",
+   "name": "Foot",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.foot_l",
+    "=controlled.member_b",
+    "=controlled.post_w"
+   ],
+   "at": [
+    "=controlled.foot_x",
+    "=-YE - controlled.member_b",
+    0
+   ]
+  },
+  {
+   "id": "rod-fl",
+   "name": "Tie rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=RX",
+    "=-controlled.rod_y",
+    "=controlled.base_z - controlled.rod_out"
+   ]
+  },
+  {
+   "id": "rod-bl",
+   "name": "Tie rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=-RX",
+    "=-controlled.rod_y",
+    "=controlled.base_z - controlled.rod_out"
+   ]
+  },
+  {
+   "id": "plate-low-l",
+   "name": "End plate",
+   "material": "steel S235",
+   "stock": "flat 80 x 10",
+   "shape": "box",
+   "size": [
+    "=2 * WX",
+    "=controlled.plate_w",
+    "=controlled.plate_t"
+   ],
+   "at": [
+    "=-WX",
+    "=-controlled.rod_y - controlled.plate_w / 2",
+    "=controlled.base_z - controlled.plate_t"
+   ]
+  },
+  {
+   "id": "plate-top-l",
+   "name": "End plate",
+   "material": "steel S235",
+   "stock": "flat 80 x 10",
+   "shape": "box",
+   "size": [
+    "=2 * WX",
+    "=controlled.plate_w",
+    "=controlled.plate_t"
+   ],
+   "at": [
+    "=-WX",
+    "=-controlled.rod_y - controlled.plate_w / 2",
+    "=HZ + controlled.beam_h"
+   ]
+  },
+  {
+   "id": "post-r",
+   "name": "Post",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=controlled.post_w",
+    "=controlled.open + 2 * controlled.beam_h"
+   ],
+   "at": [
+    "=-controlled.member_b / 2",
+    "=controlled.post_y",
+    "=controlled.base_z"
+   ]
+  },
+  {
+   "id": "leg-fr",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=controlled.post_w",
+    "=controlled.base_z + controlled.beam_h"
+   ],
+   "at": [
+    "=WX",
+    "=controlled.post_y",
+    0
+   ]
+  },
+  {
+   "id": "leg-br",
+   "name": "Leg",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.member_b",
+    "=controlled.post_w",
+    "=controlled.base_z + controlled.beam_h"
+   ],
+   "at": [
+    "=-WX - controlled.member_b",
+    "=controlled.post_y",
+    0
+   ]
+  },
+  {
+   "id": "foot-r",
+   "name": "Foot",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.foot_l",
+    "=controlled.member_b",
+    "=controlled.post_w"
+   ],
+   "at": [
+    "=controlled.foot_x",
+    "=YE",
+    0
+   ]
+  },
+  {
+   "id": "rod-fr",
+   "name": "Tie rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=RX",
+    "=controlled.rod_y",
+    "=controlled.base_z - controlled.rod_out"
+   ]
+  },
+  {
+   "id": "rod-br",
+   "name": "Tie rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_l",
+   "axis": "z",
+   "at": [
+    "=-RX",
+    "=controlled.rod_y",
+    "=controlled.base_z - controlled.rod_out"
+   ]
+  },
+  {
+   "id": "plate-low-r",
+   "name": "End plate",
+   "material": "steel S235",
+   "stock": "flat 80 x 10",
+   "shape": "box",
+   "size": [
+    "=2 * WX",
+    "=controlled.plate_w",
+    "=controlled.plate_t"
+   ],
+   "at": [
+    "=-WX",
+    "=controlled.rod_y - controlled.plate_w / 2",
+    "=controlled.base_z - controlled.plate_t"
+   ]
+  },
+  {
+   "id": "plate-top-r",
+   "name": "End plate",
+   "material": "steel S235",
+   "stock": "flat 80 x 10",
+   "shape": "box",
+   "size": [
+    "=2 * WX",
+    "=controlled.plate_w",
+    "=controlled.plate_t"
+   ],
+   "at": [
+    "=-WX",
+    "=controlled.rod_y - controlled.plate_w / 2",
+    "=HZ + controlled.beam_h"
+   ]
+  },
+  {
+   "id": "bed",
+   "name": "Bed",
+   "material": "birch plywood",
+   "stock": "18 mm, two layers",
+   "shape": "box",
+   "size": [
+    "=controlled.bed_x",
+    "=controlled.bed_y",
+    "=2 * controlled.ply"
+   ],
+   "at": [
+    "=-controlled.bed_x / 2",
+    "=-controlled.bed_y / 2",
+    "=BZ"
+   ]
+  },
+  {
+   "id": "tray",
+   "name": "Tray GN 1/1-40",
+   "material": "stainless steel",
+   "stock": "bought",
+   "shape": "box",
+   "size": [
+    "=controlled.tray_l",
+    "=controlled.tray_w",
+    "=controlled.tray_t"
+   ],
+   "at": [
+    "=controlled.tray_x",
+    "=-controlled.tray_w / 2",
+    "=TZ - controlled.tray_t"
+   ]
+  },
+  {
+   "id": "rack-1",
+   "name": "Rack",
+   "material": "aspen",
+   "stock": "slats 28 x 10",
+   "shape": "box",
+   "size": [
+    "=controlled.rack",
+    "=controlled.rack",
+    "=2 * controlled.slat_t"
+   ],
+   "at": [
+    "=-controlled.rack / 2",
+    "=-controlled.rack / 2",
+    "=TZ + 0 * (2 * controlled.slat_t + controlled.layer)"
+   ]
+  },
+  {
+   "id": "pack-1",
+   "name": "Fruit in its cloth",
+   "material": "fruit",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.pack",
+    "=controlled.pack",
+    "=controlled.layer"
+   ],
+   "at": [
+    "=-controlled.pack / 2",
+    "=-controlled.pack / 2",
+    "=TZ + 0 * (2 * controlled.slat_t + controlled.layer) + 2 * controlled.slat_t"
+   ]
+  },
+  {
+   "id": "rack-2",
+   "name": "Rack",
+   "material": "aspen",
+   "stock": "slats 28 x 10",
+   "shape": "box",
+   "size": [
+    "=controlled.rack",
+    "=controlled.rack",
+    "=2 * controlled.slat_t"
+   ],
+   "at": [
+    "=-controlled.rack / 2",
+    "=-controlled.rack / 2",
+    "=TZ + 1 * (2 * controlled.slat_t + controlled.layer)"
+   ]
+  },
+  {
+   "id": "pack-2",
+   "name": "Fruit in its cloth",
+   "material": "fruit",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.pack",
+    "=controlled.pack",
+    "=controlled.layer"
+   ],
+   "at": [
+    "=-controlled.pack / 2",
+    "=-controlled.pack / 2",
+    "=TZ + 1 * (2 * controlled.slat_t + controlled.layer) + 2 * controlled.slat_t"
+   ]
+  },
+  {
+   "id": "rack-3",
+   "name": "Rack",
+   "material": "aspen",
+   "stock": "slats 28 x 10",
+   "shape": "box",
+   "size": [
+    "=controlled.rack",
+    "=controlled.rack",
+    "=2 * controlled.slat_t"
+   ],
+   "at": [
+    "=-controlled.rack / 2",
+    "=-controlled.rack / 2",
+    "=TZ + 2 * (2 * controlled.slat_t + controlled.layer)"
+   ]
+  },
+  {
+   "id": "pack-3",
+   "name": "Fruit in its cloth",
+   "material": "fruit",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.pack",
+    "=controlled.pack",
+    "=controlled.layer"
+   ],
+   "at": [
+    "=-controlled.pack / 2",
+    "=-controlled.pack / 2",
+    "=TZ + 2 * (2 * controlled.slat_t + controlled.layer) + 2 * controlled.slat_t"
+   ]
+  },
+  {
+   "id": "rack-4",
+   "name": "Rack",
+   "material": "aspen",
+   "stock": "slats 28 x 10",
+   "shape": "box",
+   "size": [
+    "=controlled.rack",
+    "=controlled.rack",
+    "=2 * controlled.slat_t"
+   ],
+   "at": [
+    "=-controlled.rack / 2",
+    "=-controlled.rack / 2",
+    "=TZ + 3 * (2 * controlled.slat_t + controlled.layer)"
+   ]
+  },
+  {
+   "id": "pack-4",
+   "name": "Fruit in its cloth",
+   "material": "fruit",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.pack",
+    "=controlled.pack",
+    "=controlled.layer"
+   ],
+   "at": [
+    "=-controlled.pack / 2",
+    "=-controlled.pack / 2",
+    "=TZ + 3 * (2 * controlled.slat_t + controlled.layer) + 2 * controlled.slat_t"
+   ]
+  },
+  {
+   "id": "rack-5",
+   "name": "Rack",
+   "material": "aspen",
+   "stock": "slats 28 x 10",
+   "shape": "box",
+   "size": [
+    "=controlled.rack",
+    "=controlled.rack",
+    "=2 * controlled.slat_t"
+   ],
+   "at": [
+    "=-controlled.rack / 2",
+    "=-controlled.rack / 2",
+    "=TZ + 4 * (2 * controlled.slat_t + controlled.layer)"
+   ]
+  },
+  {
+   "id": "plate",
+   "name": "Pressing plate",
+   "material": "birch plywood",
+   "stock": "18 mm, two layers",
+   "shape": "box",
+   "size": [
+    "=controlled.rack",
+    "=controlled.rack",
+    "=2 * controlled.ply"
+   ],
+   "at": [
+    "=-controlled.rack / 2",
+    "=-controlled.rack / 2",
+    "=PZ"
+   ]
+  },
+  {
+   "id": "block-1",
+   "name": "Packing block",
+   "material": "birch plywood",
+   "stock": "18 mm, two layers",
+   "shape": "box",
+   "size": [
+    "=controlled.block",
+    "=controlled.block",
+    "=controlled.block_t"
+   ],
+   "at": [
+    "=-controlled.block / 2",
+    "=-controlled.block / 2",
+    "=PZ + 2 * controlled.ply + 0 * controlled.block_t"
+   ]
+  },
+  {
+   "id": "block-2",
+   "name": "Packing block",
+   "material": "birch plywood",
+   "stock": "18 mm, two layers",
+   "shape": "box",
+   "size": [
+    "=controlled.block",
+    "=controlled.block",
+    "=controlled.block_t"
+   ],
+   "at": [
+    "=-controlled.block / 2",
+    "=-controlled.block / 2",
+    "=PZ + 2 * controlled.ply + 1 * controlled.block_t"
+   ]
+  },
+  {
+   "id": "jack",
+   "name": "Bottle jack 2 t",
+   "material": "bought",
+   "stock": "2 t",
+   "shape": "cylinder",
+   "diameter": "=controlled.post_w",
+   "length": "=jack.low - 40",
+   "axis": "z",
+   "at": [
+    0,
+    0,
+    "=JZ"
+   ]
+  },
+  {
+   "id": "ram",
+   "name": "Bottle jack, ram",
+   "material": "bought",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": "=25 * 1",
+   "length": "=40 + SPARE",
+   "axis": "z",
+   "at": [
+    0,
+    0,
+    "=JZ + jack.low - 40"
+   ]
+  },
+  {
+   "id": "pad-steel",
+   "name": "Ram pad",
+   "material": "steel S235",
+   "stock": "flat 80 x 10, two",
+   "shape": "box",
+   "size": [
+    "=2 * WX",
+    "=controlled.plate_w",
+    "=2 * controlled.plate_t"
+   ],
+   "at": [
+    "=-WX",
+    "=-controlled.plate_w / 2",
+    "=HZ - 2 * controlled.ply - 2 * controlled.plate_t"
+   ]
+  },
+  {
+   "id": "pad-ply",
+   "name": "Head pad",
+   "material": "birch plywood",
+   "stock": "18 mm, two layers",
+   "shape": "box",
+   "size": [
+    "=2 * WX",
+    "=controlled.pad_l",
+    "=2 * controlled.ply"
+   ],
+   "at": [
+    "=-WX",
+    "=-controlled.pad_l / 2",
+    "=HZ - 2 * controlled.ply"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "fruit, racks, plate, two blocks and the jack go in with 5 to 45 to spare, inside the reach of the jack's screw",
+   "expr": "=5 <= SPARE and SPARE <= 45"
+  },
+  {
+   "id": "C2",
+   "what": "the jack follows the fruit down to its pressed thickness with the third block added",
+   "expr": "=SPARE + controlled.layers * controlled.layer * (1 - controlled.pressed) <= jack.high - jack.low + controlled.block_t"
+  },
+  {
+   "id": "C3",
+   "what": "the third block goes in once the jack has pushed through its reach",
+   "expr": "=jack.high - jack.low - SPARE >= controlled.block_t"
+  },
+  {
+   "id": "C4",
+   "what": "the rods pass the gaps between the beams with 2 or more each side",
+   "expr": "=(controlled.ply - controlled.rod_d) / 2 >= 2"
+  },
+  {
+   "id": "C5",
+   "what": "the rods stand 20 or more clear of the tray",
+   "expr": "=controlled.rod_y - controlled.rod_d / 2 - controlled.tray_w / 2 >= 20"
+  },
+  {
+   "id": "C6",
+   "what": "rod ends show 3 or more beyond the lock nuts of 12",
+   "expr": "=controlled.rod_out - controlled.plate_t - 12 >= 3 and controlled.rod_l - controlled.rod_out - controlled.open - 2 * controlled.beam_h - controlled.plate_t - 12 >= 3"
+  },
+  {
+   "id": "C7",
+   "what": "the end plates lie full on all three beams",
+   "expr": "=controlled.rod_y + controlled.plate_w / 2 <= controlled.mid_half"
+  },
+  {
+   "id": "C8",
+   "what": "the posts stand 1 clear of the middle beams",
+   "expr": "=controlled.post_y - controlled.mid_half == 1"
+  },
+  {
+   "id": "C9",
+   "what": "the racks lie on the flat bottom of the tray, 20 or more from its rim",
+   "expr": "=(controlled.tray_w - controlled.rack) / 2 >= 20 and -controlled.rack / 2 - controlled.tray_x >= 20"
+  },
+  {
+   "id": "C10",
+   "what": "the bed carries the tray under the whole rack",
+   "expr": "=controlled.bed_x >= controlled.rack and controlled.bed_y >= controlled.tray_w"
+  },
+  {
+   "id": "C11",
+   "what": "the hole for the juice lies 30 or more outside bed, beams and legs and 30 inside the tray's end",
+   "expr": "=controlled.spout_x - max(controlled.bed_x / 2, WX + controlled.member_b) >= 30 and controlled.tray_x + controlled.tray_l - controlled.spout_x >= 30"
+  },
+  {
+   "id": "C12",
+   "what": "a bucket 300 high and 350 wide stands under it between the feet",
+   "expr": "=TZ - controlled.tray_t - 30 >= 300 and 2 * YE >= 350"
+  },
+  {
+   "id": "C13",
+   "what": "the feet reach 60 or more beyond the bucket's middle",
+   "expr": "=controlled.foot_x + controlled.foot_l - controlled.spout_x >= 60"
+  },
+  {
+   "id": "C14",
+   "what": "the fruit lies 10 or more inside the racks",
+   "expr": "=(controlled.rack - controlled.pack) / 2 >= 10"
+  },
+  {
+   "id": "C15",
+   "what": "the gaps between the slats are 6 to 10",
+   "expr": "=6 <= GAP and GAP <= 10"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+N,Post,B45,4,1495,45,45,3000,2,
+O,Batten,B45,2,740,45,45,3000,4,six slots each
+R,Block,B45,8,95,45,45,3000,30,between post and bench
+Q,Light bar,ANGLE,6,1790,30,15,2600,1,
+S,Long side,B22,2,1294,100,22,4200,3,
+T,Short side,B22,2,545,100,22,4200,7,
+V,Cross board,B22,4,589,100,22,4200,7,
+W,Insulation,XPS50,1,1250,545,50,2485,1,rebates cut off

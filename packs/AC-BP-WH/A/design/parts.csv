@@ -1,0 +1,18 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,2,Cheek,birch plywood,18 mm,box,625,190,18,cheek-l cheek-r
+P02,4,Packer,birch plywood,18 mm,box,155,60,18,pack-l-1 pack-l-2 pack-r-1 pack-r-2
+P03,2,Wheel disc,birch plywood,18 mm,cylinder,18,350,,disc-1 disc-2
+P04,2,Bearing 6201-2RS,bought,12 x 32 x 10,cylinder,10,32,,bearing-1 bearing-2
+P05,1,Pole,spruce,45 x 95,box,1170,95,45,pole
+P06,1,Middle block,spruce,45 x 95,box,155,95,45,block
+P07,1,Grip,spruce,"45 x 95, ripped",box,500,45,45,grip
+P08,1,Stirrup pivot,steel 8.8,M12,cylinder,198,12,,pivot
+P09,1,Stirrup stop,steel 8.8,M12,cylinder,198,12,,stop
+P10,1,Grip rod,steel 8.8,M12,cylinder,159,12,,griprod
+P11,1,Axle,steel 8.8,M12,cylinder,116,12,,axle
+P12,1,Lock rod,steel 8.8,M12,cylinder,116,12,,lock
+P13,1,Pole pivot,steel 8.8,M12,cylinder,116,12,,polepin
+P14,2,"Stirrup, leg",steel S235,flat 40 x 4,box,269,40,4,leg-l leg-r
+P15,1,"Stirrup, blade",steel S235,flat 40 x 4,box,163,40,4,sole
+P16,1,Inner tube,steel tube,16 mm,cylinder,16,16,,tube-1
+P17,2,Spacer ring,steel tube,16 mm,cylinder,4.5,16,,spacer-1 spacer-2

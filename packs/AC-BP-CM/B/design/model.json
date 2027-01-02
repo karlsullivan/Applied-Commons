@@ -1,0 +1,1156 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "ground": "=LOW - controlled.wood_h",
+ "frame": "x along the log, the way the mill goes; y along the bar, from the saw's body to the tip; z up from the middle of the bar",
+ "let": {
+  "YB": "=controlled.bar_t / 2 + controlled.pad_t",
+  "RU": "=controlled.kerf / 2 + controlled.cut_t",
+  "HB": "=-YB - controlled.tube",
+  "ROD0": "=HB - controlled.pad_t - controlled.lock - 6",
+  "CLEAR": "=controlled.far - controlled.near - controlled.tube",
+  "TOP": "=RU - controlled.wood_h",
+  "LC": "=controlled.near + controlled.tube / 2 + controlled.log_d / 2",
+  "LY": "=LC - controlled.ladder_w / 2",
+  "LX": "=-controlled.log_x - (controlled.ladder_l - controlled.log_l) / 2",
+  "LOW": "=TOP - controlled.log_d",
+  "CH": "=sqrt((controlled.log_d / 2) ** 2 - (controlled.log_d / 2 - controlled.wood_t) ** 2)"
+ },
+ "notes": {
+  "RU": "underside of the cross rails",
+  "TOP": "top of the log and underside of the ladder",
+  "LOW": "top of the bearers",
+  "CLEAR": "free width between the yokes",
+  "left out": "Chain, nuts, washers, wood screws and the holes are not in the model. The chainsaw is a stand-in. The chocks are drawn without their slanting end. The drawing shows the first cut, begun."
+ },
+ "points": {},
+ "joints": [
+  [
+   "rod-near-1",
+   "yoke-near-low"
+  ],
+  [
+   "rod-near-1",
+   "yoke-near-up"
+  ],
+  [
+   "rod-near-1",
+   "end-near"
+  ],
+  [
+   "bolt-near-1a",
+   "end-near"
+  ],
+  [
+   "bolt-near-1a",
+   "rail-front"
+  ],
+  [
+   "bolt-near-1b",
+   "end-near"
+  ],
+  [
+   "bolt-near-1b",
+   "rail-front"
+  ],
+  [
+   "rod-near-2",
+   "yoke-near-low"
+  ],
+  [
+   "rod-near-2",
+   "yoke-near-up"
+  ],
+  [
+   "rod-near-2",
+   "end-near"
+  ],
+  [
+   "bolt-near-2a",
+   "end-near"
+  ],
+  [
+   "bolt-near-2a",
+   "rail-rear"
+  ],
+  [
+   "bolt-near-2b",
+   "end-near"
+  ],
+  [
+   "bolt-near-2b",
+   "rail-rear"
+  ],
+  [
+   "rod-far-1",
+   "yoke-far-low"
+  ],
+  [
+   "rod-far-1",
+   "yoke-far-up"
+  ],
+  [
+   "rod-far-1",
+   "end-far"
+  ],
+  [
+   "bolt-far-1a",
+   "end-far"
+  ],
+  [
+   "bolt-far-1a",
+   "rail-front"
+  ],
+  [
+   "bolt-far-1b",
+   "end-far"
+  ],
+  [
+   "bolt-far-1b",
+   "rail-front"
+  ],
+  [
+   "rod-far-2",
+   "yoke-far-low"
+  ],
+  [
+   "rod-far-2",
+   "yoke-far-up"
+  ],
+  [
+   "rod-far-2",
+   "end-far"
+  ],
+  [
+   "bolt-far-2a",
+   "end-far"
+  ],
+  [
+   "bolt-far-2a",
+   "rail-rear"
+  ],
+  [
+   "bolt-far-2b",
+   "end-far"
+  ],
+  [
+   "bolt-far-2b",
+   "rail-rear"
+  ],
+  [
+   "rod-far-1",
+   "arm-1"
+  ],
+  [
+   "rod-far-2",
+   "arm-2"
+  ],
+  [
+   "log",
+   "saw-bar"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "rail-front",
+   "name": "Cross rail, front",
+   "material": "steel S235",
+   "stock": "tube 50 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_w",
+    "=controlled.rail_len",
+    "=controlled.rail_h"
+   ],
+   "at": [
+    "=controlled.rail_x",
+    0,
+    "=RU"
+   ]
+  },
+  {
+   "id": "rail-rear",
+   "name": "Cross rail, rear",
+   "material": "steel S235",
+   "stock": "tube 50 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_w",
+    "=controlled.rail_len",
+    "=controlled.rail_h"
+   ],
+   "at": [
+    "=-controlled.rail_x - controlled.rail_w",
+    0,
+    "=RU"
+   ]
+  },
+  {
+   "id": "end-near",
+   "name": "End piece, near",
+   "material": "steel S235",
+   "stock": "tube 50 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.end_len",
+    "=controlled.end_w",
+    "=controlled.tube"
+   ],
+   "at": [
+    "=-controlled.end_len / 2",
+    "=controlled.near - controlled.end_w / 2",
+    "=RU + controlled.rail_h"
+   ]
+  },
+  {
+   "id": "yoke-near-low",
+   "name": "Yoke, near lower",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.yoke",
+    "=controlled.tube",
+    "=controlled.tube"
+   ],
+   "at": [
+    "=-controlled.yoke / 2",
+    "=controlled.near - controlled.tube / 2",
+    "=-YB - controlled.tube"
+   ]
+  },
+  {
+   "id": "yoke-near-up",
+   "name": "Yoke, near upper",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.yoke",
+    "=controlled.tube",
+    "=controlled.tube"
+   ],
+   "at": [
+    "=-controlled.yoke / 2",
+    "=controlled.near - controlled.tube / 2",
+    "=YB"
+   ]
+  },
+  {
+   "id": "pad-near-low",
+   "name": "Pad",
+   "material": "steel S235",
+   "stock": "flat 40 x 8",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    30,
+    "=controlled.pad_t"
+   ],
+   "at": [
+    "=-controlled.pad_x / 2",
+    "=controlled.near - 15",
+    "=-controlled.bar_t / 2 - controlled.pad_t"
+   ]
+  },
+  {
+   "id": "pad-near-up",
+   "name": "Pad",
+   "material": "steel S235",
+   "stock": "flat 40 x 8",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    30,
+    "=controlled.pad_t"
+   ],
+   "at": [
+    "=-controlled.pad_x / 2",
+    "=controlled.near - 15",
+    "=controlled.bar_t / 2"
+   ]
+  },
+  {
+   "id": "rod-near-1",
+   "name": "Threaded rod M12",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_len",
+   "axis": "z",
+   "at": [
+    "=controlled.rod_x",
+    "=controlled.near",
+    "=ROD0"
+   ]
+  },
+  {
+   "id": "bolt-near-1a",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=(controlled.rail_x + 15)",
+    "=controlled.near + (-14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "bolt-near-1b",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=(controlled.rail_x + 15)",
+    "=controlled.near + (14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "rod-near-2",
+   "name": "Threaded rod M12",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_len",
+   "axis": "z",
+   "at": [
+    "=-controlled.rod_x",
+    "=controlled.near",
+    "=ROD0"
+   ]
+  },
+  {
+   "id": "bolt-near-2a",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=-(controlled.rail_x + 15)",
+    "=controlled.near + (-14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "bolt-near-2b",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=-(controlled.rail_x + 15)",
+    "=controlled.near + (14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "end-far",
+   "name": "End piece, far",
+   "material": "steel S235",
+   "stock": "tube 50 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.end_len",
+    "=controlled.end_w",
+    "=controlled.tube"
+   ],
+   "at": [
+    "=-controlled.end_len / 2",
+    "=controlled.far - controlled.end_w / 2",
+    "=RU + controlled.rail_h"
+   ]
+  },
+  {
+   "id": "yoke-far-low",
+   "name": "Yoke, far lower",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.yoke",
+    "=controlled.tube",
+    "=controlled.tube"
+   ],
+   "at": [
+    "=-controlled.yoke / 2",
+    "=controlled.far - controlled.tube / 2",
+    "=-YB - controlled.tube"
+   ]
+  },
+  {
+   "id": "yoke-far-up",
+   "name": "Yoke, far upper",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    "=controlled.yoke",
+    "=controlled.tube",
+    "=controlled.tube"
+   ],
+   "at": [
+    "=-controlled.yoke / 2",
+    "=controlled.far - controlled.tube / 2",
+    "=YB"
+   ]
+  },
+  {
+   "id": "pad-far-low",
+   "name": "Pad",
+   "material": "steel S235",
+   "stock": "flat 40 x 8",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    30,
+    "=controlled.pad_t"
+   ],
+   "at": [
+    "=-controlled.pad_x / 2",
+    "=controlled.far - 15",
+    "=-controlled.bar_t / 2 - controlled.pad_t"
+   ]
+  },
+  {
+   "id": "pad-far-up",
+   "name": "Pad",
+   "material": "steel S235",
+   "stock": "flat 40 x 8",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_x",
+    30,
+    "=controlled.pad_t"
+   ],
+   "at": [
+    "=-controlled.pad_x / 2",
+    "=controlled.far - 15",
+    "=controlled.bar_t / 2"
+   ]
+  },
+  {
+   "id": "rod-far-1",
+   "name": "Threaded rod M12",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_len",
+   "axis": "z",
+   "at": [
+    "=controlled.rod_x",
+    "=controlled.far",
+    "=ROD0"
+   ]
+  },
+  {
+   "id": "bolt-far-1a",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=(controlled.rail_x + 15)",
+    "=controlled.far + (-14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "bolt-far-1b",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=(controlled.rail_x + 15)",
+    "=controlled.far + (14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "rod-far-2",
+   "name": "Threaded rod M12",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_len",
+   "axis": "z",
+   "at": [
+    "=-controlled.rod_x",
+    "=controlled.far",
+    "=ROD0"
+   ]
+  },
+  {
+   "id": "bolt-far-2a",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=-(controlled.rail_x + 15)",
+    "=controlled.far + (-14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "bolt-far-2b",
+   "name": "Cap screw M8 x 50",
+   "material": "steel 8.8",
+   "stock": "M8 x 50",
+   "shape": "cylinder",
+   "diameter": 8,
+   "length": 50,
+   "axis": "z",
+   "at": [
+    "=-(controlled.rail_x + 15)",
+    "=controlled.far + (14)",
+    "=RU + controlled.rail_h - controlled.wall"
+   ]
+  },
+  {
+   "id": "plug-low",
+   "name": "Nose plug",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.plug",
+    26,
+    26
+   ],
+   "at": [
+    "=controlled.yoke / 2",
+    "=controlled.near - 13",
+    "=-YB - 28"
+   ]
+  },
+  {
+   "id": "plug-up",
+   "name": "Nose plug",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.plug",
+    26,
+    26
+   ],
+   "at": [
+    "=controlled.yoke / 2",
+    "=controlled.near - 13",
+    "=YB + 2"
+   ]
+  },
+  {
+   "id": "post-1",
+   "name": "Grip post",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    30,
+    30,
+    230
+   ],
+   "at": [
+    "=-controlled.rail_x - controlled.rail_w - 30",
+    95,
+    "=RU + 5"
+   ]
+  },
+  {
+   "id": "post-2",
+   "name": "Grip post",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    30,
+    30,
+    230
+   ],
+   "at": [
+    "=-controlled.rail_x - controlled.rail_w - 30",
+    375,
+    "=RU + 5"
+   ]
+  },
+  {
+   "id": "grip",
+   "name": "Grip",
+   "material": "steel S235",
+   "stock": "tube 30 x 30 x 2",
+   "shape": "box",
+   "size": [
+    30,
+    380,
+    30
+   ],
+   "at": [
+    "=-controlled.rail_x - controlled.rail_w",
+    60,
+    "=RU + 205"
+   ]
+  },
+  {
+   "id": "arm-1",
+   "name": "Hood arm",
+   "material": "steel S235",
+   "stock": "flat 40 x 8",
+   "shape": "box",
+   "size": [
+    40,
+    "=controlled.hood_end - controlled.far + 15",
+    "=controlled.pad_t"
+   ],
+   "at": [
+    "=controlled.rod_x - 20",
+    "=controlled.far - 15",
+    "=HB - controlled.pad_t"
+   ]
+  },
+  {
+   "id": "arm-2",
+   "name": "Hood arm",
+   "material": "steel S235",
+   "stock": "flat 40 x 8",
+   "shape": "box",
+   "size": [
+    40,
+    "=controlled.hood_end - controlled.far + 15",
+    "=controlled.pad_t"
+   ],
+   "at": [
+    "=-controlled.rod_x - 20",
+    "=controlled.far - 15",
+    "=HB - controlled.pad_t"
+   ]
+  },
+  {
+   "id": "hood-block",
+   "name": "Hood block",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=2 * controlled.hood_x",
+    "=controlled.wood_t",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=-controlled.hood_x",
+    "=controlled.hood_end - controlled.wood_t",
+    "=HB"
+   ]
+  },
+  {
+   "id": "hood-side-1",
+   "name": "Hood side",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    125,
+    "=controlled.board_w"
+   ],
+   "at": [
+    "=controlled.hood_x",
+    "=controlled.hood_end - 125",
+    "=HB + controlled.wood_h - controlled.board_w"
+   ]
+  },
+  {
+   "id": "hood-side-2",
+   "name": "Hood side",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    125,
+    "=controlled.board_w"
+   ],
+   "at": [
+    "=-controlled.hood_x - controlled.board_t",
+    "=controlled.hood_end - 125",
+    "=HB + controlled.wood_h - controlled.board_w"
+   ]
+  },
+  {
+   "id": "hood-lid",
+   "name": "Hood lid",
+   "material": "sawn spruce",
+   "stock": "22 x 100",
+   "shape": "box",
+   "size": [
+    "=2 * (controlled.hood_x + controlled.board_t)",
+    "=controlled.board_w",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-controlled.hood_x - controlled.board_t",
+    "=controlled.hood_end - controlled.board_w",
+    "=HB + controlled.wood_h"
+   ]
+  },
+  {
+   "id": "saw-bar",
+   "name": "Bar (yours)",
+   "material": "your saw",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.bar_w",
+    "=controlled.bar_free",
+    "=controlled.bar_t"
+   ],
+   "at": [
+    "=-controlled.bar_w / 2",
+    0,
+    "=-controlled.bar_t / 2"
+   ]
+  },
+  {
+   "id": "saw-body",
+   "name": "Chainsaw (yours), lying on its side",
+   "material": "your saw",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    230,
+    260,
+    "=controlled.saw_deep + 45"
+   ],
+   "at": [
+    -130,
+    -260,
+    "=-controlled.saw_deep"
+   ]
+  },
+  {
+   "id": "ladder-1",
+   "name": "Ladder side",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.ladder_l",
+    "=controlled.wood_t",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=LX",
+    "=LY",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "ladder-2",
+   "name": "Ladder side",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.ladder_l",
+    "=controlled.wood_t",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=LX",
+    "=LY + controlled.ladder_w - controlled.wood_t",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "rung-1",
+   "name": "Rung",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.ladder_w - 2 * controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x - controlled.wood_h + 0 * (controlled.log_l + controlled.wood_h) / 4",
+    "=LY + controlled.wood_t",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "rung-2",
+   "name": "Rung",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.ladder_w - 2 * controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x - controlled.wood_h + 1 * (controlled.log_l + controlled.wood_h) / 4",
+    "=LY + controlled.wood_t",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "rung-3",
+   "name": "Rung",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.ladder_w - 2 * controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x - controlled.wood_h + 2 * (controlled.log_l + controlled.wood_h) / 4",
+    "=LY + controlled.wood_t",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "rung-4",
+   "name": "Rung",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.ladder_w - 2 * controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x - controlled.wood_h + 3 * (controlled.log_l + controlled.wood_h) / 4",
+    "=LY + controlled.wood_t",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "rung-5",
+   "name": "Rung",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.ladder_w - 2 * controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x - controlled.wood_h + 4 * (controlled.log_l + controlled.wood_h) / 4",
+    "=LY + controlled.wood_t",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "end-block-1",
+   "name": "End block",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.block",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x - controlled.wood_h",
+    "=LC - controlled.block / 2",
+    "=TOP - controlled.wood_t"
+   ]
+  },
+  {
+   "id": "end-block-2",
+   "name": "End block",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_h",
+    "=controlled.block",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=controlled.log_l - controlled.log_x",
+    "=LC - controlled.block / 2",
+    "=TOP - controlled.wood_t"
+   ]
+  },
+  {
+   "id": "log",
+   "name": "Log",
+   "material": "your log",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": "=controlled.log_d",
+   "length": "=controlled.log_l",
+   "axis": "x",
+   "at": [
+    "=-controlled.log_x",
+    "=LC",
+    "=TOP - controlled.log_d / 2"
+   ]
+  },
+  {
+   "id": "bearer-1a",
+   "name": "Bearer half",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_t",
+    "=controlled.bearer",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=-controlled.log_x + 400 + 0",
+    "=LC - controlled.log_d / 2",
+    "=LOW - controlled.wood_h"
+   ]
+  },
+  {
+   "id": "bearer-1b",
+   "name": "Bearer half",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_t",
+    "=controlled.bearer",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=-controlled.log_x + 400 + 45",
+    "=LC - controlled.log_d / 2",
+    "=LOW - controlled.wood_h"
+   ]
+  },
+  {
+   "id": "chock-1n",
+   "name": "Chock",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    90,
+    "=controlled.chock - controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x + 400",
+    "=LC - CH - (controlled.chock - controlled.wood_t)",
+    "=LOW"
+   ]
+  },
+  {
+   "id": "chock-1f",
+   "name": "Chock",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    90,
+    "=controlled.chock - controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=-controlled.log_x + 400",
+    "=LC + CH",
+    "=LOW"
+   ]
+  },
+  {
+   "id": "bearer-2a",
+   "name": "Bearer half",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_t",
+    "=controlled.bearer",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=controlled.log_l - controlled.log_x - 490 + 0",
+    "=LC - controlled.log_d / 2",
+    "=LOW - controlled.wood_h"
+   ]
+  },
+  {
+   "id": "bearer-2b",
+   "name": "Bearer half",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.wood_t",
+    "=controlled.bearer",
+    "=controlled.wood_h"
+   ],
+   "at": [
+    "=controlled.log_l - controlled.log_x - 490 + 45",
+    "=LC - controlled.log_d / 2",
+    "=LOW - controlled.wood_h"
+   ]
+  },
+  {
+   "id": "chock-2n",
+   "name": "Chock",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    90,
+    "=controlled.chock - controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=controlled.log_l - controlled.log_x - 490",
+    "=LC - CH - (controlled.chock - controlled.wood_t)",
+    "=LOW"
+   ]
+  },
+  {
+   "id": "chock-2f",
+   "name": "Chock",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    90,
+    "=controlled.chock - controlled.wood_t",
+    "=controlled.wood_t"
+   ],
+   "at": [
+    "=controlled.log_l - controlled.log_x - 490",
+    "=LC + CH",
+    "=LOW"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "a log of 450 mm goes between the yokes with 10 mm or more to spare",
+   "expr": "=CLEAR - controlled.log_d >= 10"
+  },
+  {
+   "id": "C2",
+   "what": "the pads press on the bar behind its nose wheel and in front of the saw's body",
+   "expr": "=controlled.far + 15 <= controlled.bar_free - controlled.nose and controlled.near - 15 >= 5"
+  },
+  {
+   "id": "C3",
+   "what": "the pads end 15 mm or more inside the bar's edges, away from the chain",
+   "expr": "=(controlled.bar_w - controlled.pad_x) / 2 >= 15"
+  },
+  {
+   "id": "C4",
+   "what": "the yokes stay 5 mm or more from the chain's cutters",
+   "expr": "=YB - controlled.kerf / 2 >= 5"
+  },
+  {
+   "id": "C5",
+   "what": "the chain passes the rods with 20 mm or more to spare",
+   "expr": "=controlled.rod_x - controlled.rod_d / 2 - controlled.bar_w / 2 - controlled.chain_out >= 20"
+  },
+  {
+   "id": "C6",
+   "what": "at the thinnest board the nuts of yoke and end piece do not meet",
+   "expr": "=controlled.kerf / 2 + controlled.t_min + controlled.rail_h - 2 * controlled.nut - YB - controlled.tube >= 3"
+  },
+  {
+   "id": "C7",
+   "what": "at the thickest board the rods are long enough, 5 mm out of each nut",
+   "expr": "=ROD0 + controlled.rod_len >= controlled.kerf / 2 + controlled.t_max + controlled.rail_h + controlled.tube + controlled.nut + 5 and -ROD0 >= -HB + controlled.pad_t + controlled.lock + 5"
+  },
+  {
+   "id": "C8",
+   "what": "yokes, plugs and hood pass between the cross rails, whatever the height set",
+   "expr": "=controlled.yoke / 2 + controlled.plug <= controlled.rail_x - 3 and controlled.hood_x + controlled.board_t <= controlled.rail_x - 3"
+  },
+  {
+   "id": "C9",
+   "what": "the hood clears the turning chain at the tip by 10 mm or more",
+   "expr": "=controlled.hood_end - controlled.wood_t - controlled.bar_free - controlled.chain_out >= 10 and controlled.hood_x - controlled.bar_w / 2 - controlled.chain_out >= 10"
+  },
+  {
+   "id": "C10",
+   "what": "the hood's lid ends outside the end piece",
+   "expr": "=controlled.hood_end - controlled.board_w >= controlled.far + controlled.end_w / 2"
+  },
+  {
+   "id": "C11",
+   "what": "nothing of the frame reaches over the saw's body",
+   "expr": "=controlled.near - controlled.end_w / 2 >= 0"
+  },
+  {
+   "id": "C12",
+   "what": "the front rail lies on the wood 60 mm or more before the chain touches it",
+   "expr": "=controlled.rail_x - controlled.bar_w / 2 - controlled.chain_out >= 60"
+  },
+  {
+   "id": "C13",
+   "what": "the mill stands wholly on the ladder before the cut and after it",
+   "expr": "=(controlled.ladder_l - controlled.log_l) / 2 >= controlled.rail_x + controlled.rail_w + controlled.bar_w / 2 + controlled.chain_out + 50"
+  },
+  {
+   "id": "C14",
+   "what": "the first cut passes 8 mm or more under the end blocks and their screws",
+   "expr": "=TOP - controlled.wood_t - controlled.kerf / 2 >= 8"
+  },
+  {
+   "id": "C15",
+   "what": "the first cut leaves a face of 170 mm or more on a thin log of 200",
+   "expr": "=2 * sqrt((controlled.log_small / 2) ** 2 - (controlled.log_small / 2 - (TOP - controlled.kerf / 2)) ** 2) >= 170"
+  },
+  {
+   "id": "C16",
+   "what": "at the lowest cut the saw's body clears the ground by 10 mm or more",
+   "expr": "=controlled.wood_h + controlled.low_cut - controlled.saw_deep >= 10"
+  },
+  {
+   "id": "C17",
+   "what": "at the lowest cut the far yoke and its hood pass above the bearers, and the chain above the chocks by 40",
+   "expr": "=controlled.low_cut + HB - controlled.pad_t - controlled.lock >= 20 and controlled.low_cut - controlled.kerf / 2 - controlled.wood_t >= 40"
+  },
+  {
+   "id": "C18",
+   "what": "the ladder lies between the yokes",
+   "expr": "=LY >= controlled.near + 40 and LY + controlled.ladder_w <= controlled.far - 40"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,1,Mould's base,AC-BP-PM,,box,960,564,18,mould-base
+P02,2,Mould's cleat,AC-BP-PM,,box,960,45,45,mould-cleat-1 mould-cleat-2
+P03,1,Mould's walls with the concrete,AC-BP-PM,,box,950,436,50,mould-bays
+P04,3,Mould's bearer,AC-BP-PM,,box,564,45,45,mould-bearer-1 mould-bearer-2 mould-bearer-3
+P05,1,Vibration motor,bought,VB 2-350 M,box,285,175,152,motor
+P06,1,Back panel,film-faced birch plywood,18 mm sheet,box,1000,360,18,panel-back
+P07,2,Edge rib,film-faced birch plywood,18 mm sheet,box,1000,100,18,edge-1 edge-2
+P08,1,Table top,film-faced birch plywood,18 mm sheet,box,1000,620,18,top
+P09,2,End panel,film-faced birch plywood,18 mm sheet,box,620,360,18,panel-1 panel-2
+P10,2,Seat,film-faced birch plywood,18 mm sheet,box,620,150,18,seat-1 seat-2
+P11,4,Cross rib,film-faced birch plywood,18 mm sheet,box,524,100,18,cross-1 cross-2 cross-3 cross-4
+P12,4,Mount pad,film-faced birch plywood,18 mm sheet,box,253,150,18,pad-1 pad-2 pad-3 pad-4
+P13,2,"Main rib, two layers",film-faced birch plywood,"18 mm sheet, two layers",box,964,100,36,main-1 main-2
+P14,4,Stiffener under the mould,planed spruce,45 x 45,box,350,45,45,stiffener-1 stiffener-2 stiffener-3 stiffener-4
+P15,4,Rail,planed spruce C24,45 x 95,box,1000,95,45,rail-1 rail-2 rail-3 rail-4
+P16,4,Leg,planed spruce C24,45 x 95,box,551,95,45,leg-1 leg-2 leg-3 leg-4
+P17,2,Clamp beam,planed spruce C24,"45 x 95, ripped",box,620,45,35,clamp-1 clamp-2
+P18,4,Rubber mount,"rubber, steel plates","50 x 45, M10",cylinder,45,50,,mount-1 mount-2 mount-3 mount-4
+P19,4,Clamp rod,steel 8.8,M10,cylinder,205,10,,rod-1 rod-2 rod-3 rod-4
+P20,4,Motor rod,steel 8.8,M12,cylinder,155,12,,motor-bolt-1 motor-bolt-2 motor-bolt-3 motor-bolt-4

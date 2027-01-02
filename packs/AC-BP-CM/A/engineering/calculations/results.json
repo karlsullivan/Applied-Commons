@@ -1,0 +1,154 @@
+{
+ "pack": "AC-BP-CM",
+ "revision": "A",
+ "parameters_sha256_12": "ab988c23ce89",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the pads hold the bar when the chain jams",
+   "action": 1500.0,
+   "resistance": 3999.9999999999995,
+   "unit": "N",
+   "utilisation": 0.37500000000000006,
+   "pass": true,
+   "notes": "nuts at 8 N m give 3333 N in each rod; both yokes, two faces each, friction only"
+  },
+  {
+   "id": "S2",
+   "title": "a yoke carries its nuts' pull",
+   "action": 143.89869531849575,
+   "resistance": 235,
+   "unit": "N/mm2",
+   "utilisation": 0.6123348736957266,
+   "pass": true,
+   "notes": "twice that torque would still not bend it; hole for the pad's screw taken off"
+  },
+  {
+   "id": "S3",
+   "title": "the four rods stand a jam at the greatest height",
+   "action": 233.76540307930065,
+   "resistance": 640,
+   "unit": "N/mm2",
+   "utilisation": 0.36525844231140725,
+   "pass": true,
+   "notes": "136 mm of rod free between the nuts, held at both ends"
+  },
+  {
+   "id": "S4",
+   "title": "the frame hardly sways over the bar while cutting",
+   "action": 0.07297748080483216,
+   "resistance": 0.5,
+   "unit": "mm",
+   "utilisation": 0.1459549616096643,
+   "pass": true,
+   "notes": "steady pull of the chain 165 N"
+  },
+  {
+   "id": "S5",
+   "title": "the bar bows no more than allowed",
+   "action": 1.9876050612155094,
+   "resistance": 3,
+   "unit": "mm",
+   "utilisation": 0.6625350204051698,
+   "pass": true,
+   "notes": "1.4 mm because the saw hangs on its root, no hand holding it, and 0.6 mm for 30 N up or down on the chain"
+  },
+  {
+   "id": "S6",
+   "title": "a hand on the grip keeps the mill flat on the ladder",
+   "action": 67.19819305600001,
+   "resistance": 100,
+   "unit": "N",
+   "utilisation": 0.6719819305600001,
+   "pass": true,
+   "notes": "saw 265 mm outside the ladder's near side; without the hand the mill may tip towards the saw"
+  },
+  {
+   "id": "S7",
+   "title": "the frame stays square when pushed at one end only",
+   "action": 1506.6964285714287,
+   "resistance": 5760.0,
+   "unit": "N",
+   "utilisation": 0.2615792410714286,
+   "pass": true,
+   "notes": "250 N at the saw against a stuck tip; each corner has two M8 screws 28 mm apart"
+  },
+  {
+   "id": "S8",
+   "title": "one person can push it",
+   "action": 240.882897591,
+   "resistance": 250,
+   "unit": "N",
+   "utilisation": 0.9635315903639999,
+   "pass": true,
+   "notes": "115 N into the wood, 68 N for the rails sliding, 58 N for the near yoke, which the chain pulls against the log; level ground"
+  },
+  {
+   "id": "S9",
+   "title": "one person can lift it",
+   "action": 19.697946,
+   "resistance": 25,
+   "unit": "kg",
+   "utilisation": 0.7879178400000001,
+   "pass": true,
+   "notes": "mill 11.4 kg, saw with bar 8.3 kg"
+  },
+  {
+   "id": "S10",
+   "title": "the ladder hardly sags between its rungs",
+   "action": 0.09266895987619513,
+   "resistance": 0.5,
+   "unit": "mm",
+   "utilisation": 0.18533791975239025,
+   "pass": true,
+   "notes": "rungs 1024 mm apart, each packed up on the log"
+  },
+  {
+   "id": "S11",
+   "title": "the two screws of an end block carry the ladder's end",
+   "action": 566.4768755212501,
+   "resistance": 722.2394327786718,
+   "unit": "N",
+   "utilisation": 0.7843339061976214,
+   "pass": true,
+   "notes": "ladder 19 kg, half of it, and the whole mill with a pressing hand over this end; screws 6 x 120, 50 mm in the block, end grain taken at a third"
+  },
+  {
+   "id": "S12",
+   "title": "four chock screws keep a small log from being pushed along",
+   "action": 375.0,
+   "resistance": 3900.092937004828,
+   "unit": "N",
+   "utilisation": 0.09615155486217476,
+   "pass": true,
+   "notes": "log 200 mm thick, 2 m long, 50 kg; its own friction left out"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.964,
+ "governing_check": "S8",
+ "notes": {
+  "frame_kg": 11.4,
+  "total_kg": 19.7,
+  "log_kg": 509,
+  "log_m3": 0.64,
+  "minutes": 15,
+  "feed_m_min": 0.26,
+  "chips_l": 43,
+  "ladder_kg": 19,
+  "push_n": 241,
+  "pull_n": 165,
+  "clear": 470,
+  "rod_free": 136
+ },
+ "assumptions": [
+  "A1: a saw of about 60 cc gives 3300 W, drives its chain at 20 m/s, weighs 7 kg ready to work, and its centre of mass lies 150 mm behind the bar's root. Look yours up.",
+  "A2: sawing along the grain takes 1.5 times the energy measured for sawing across it (sources S2), and 70 % of the engine's power reaches the wood. Neither was found measured for a ripping chain.",
+  "A3: a chain that jams pulls with 1000 N, about five times its steady pull at full torque, for the flywheel's push. Not measured.",
+  "A4: friction 0.15 between oily steel faces, 0.35 between steel and wet wood.",
+  "A5: green logs weigh 800 kg/m3.",
+  "A6: the push into the wood is 0.7 times the pull of the chain.",
+  "A7: the bar bends like a solid strip of steel; bars made of three sheets bend more."
+ ]
+}

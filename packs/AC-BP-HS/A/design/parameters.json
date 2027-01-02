@@ -1,0 +1,124 @@
+{
+  "id": "AC-BP-HS",
+  "revision": "A",
+  "stage": "basis",
+  "units": {"length": "mm", "force": "N", "mass": "kg"},
+  "frame": {
+    "side_elevation": {
+      "x_origin": "rear end of the seat, x increases toward the bridge",
+      "z_origin": "floor, z increases upward"
+    },
+    "cross_section": {
+      "y_origin": "bench centreline, y increases to the right"
+    },
+    "reference_seat_height": 420
+  },
+  "governing": {
+    "bench_length": 1200,
+    "seat_height_min": 360,
+    "seat_height_max": 495,
+    "reference_seat_height": 420,
+    "seat_width": 190,
+    "seat_board_thickness": 45,
+    "rail_section_thickness": 45,
+    "rail_section_depth": 95,
+    "rail_centreline_y": 102.5,
+    "thigh_passage_width": 250,
+    "bridge_height_above_seat": 190,
+    "bridge_top_above_floor": 610
+  },
+  "mechanism": {
+    "type": "two-lever clamp joined by one pinned link",
+    "jaw_topology": "class-1 lever: head forward of P, tail behind P",
+    "treadle_topology": "class-1 lever: foot pad forward of Q, link point behind Q",
+    "jaw_pivot_P": {"x": 1150.0, "z": 760.0},
+    "treadle_pivot_Q": {"x": 554.6, "z": 241.5},
+    "head_arm_PH": 150.0,
+    "tail_arm_PT": 150.0,
+    "foot_arm_QF": 227.1,
+    "link_arm_QK": 130.5,
+    "link_length_L": 828.0,
+    "link_length_note": "L is derived from link closure at every stroke state, not prescribed independently",
+    "head_open_gap_above_bridge": 99,
+    "head_stroke_open_to_bottom": 94,
+    "head_stroke_open_to_30mm": 69,
+    "mechanical_advantage_worst": 2.348,
+    "mechanical_advantage_worst_state": "30mm gap",
+    "mechanical_advantage_method": "true velocity ratio |d(foot_z)/d(head_z)| along the closure path",
+    "linkage_efficiency": 0.7,
+    "design_foot_force_N": 304,
+    "foot_force_limit_N": 450
+  },
+  "coordinate_table": {
+    "note": "side elevation, mm; reference seat 420, bridge top 610. Every joint satisfies |PH|=|PT|=150, |QK|=130.5, |QF|=227.1, |TK|=828 exactly.",
+    "leg_foot_rear": {"x": 60, "z": 0},
+    "leg_foot_front": {"x": 1140, "z": 0},
+    "seat_top_rear": {"x": 0, "z": 420},
+    "seat_top_front": {"x": 380, "z": 420},
+    "bridge_top": {"x": 1180, "z": 610},
+    "jaw_pivot_P": {"x": 1150.0, "z": 760.0},
+    "treadle_pivot_Q": {"x": 554.6, "z": 241.5},
+    "states": {
+      "open":     {"head": {"x": 1291.1, "z": 709.0}, "tail": {"x": 1008.9, "z": 811.0}, "link_K": {"x": 425.3, "z": 223.6}, "foot_pad": {"x": 779.6, "z": 272.6}, "link_TK": 828.0},
+      "gap_60mm": {"head": {"x": 1270.0, "z": 670.0}, "tail": {"x": 1030.0, "z": 850.0}, "link_K": {"x": 429.8, "z": 279.6}, "foot_pad": {"x": 771.8, "z": 175.2}, "link_TK": 828.0},
+      "gap_30mm": {"head": {"x": 1240.0, "z": 640.0}, "tail": {"x": 1060.0, "z": 880.0}, "link_K": {"x": 450.2, "z": 319.8}, "foot_pad": {"x": 736.2, "z": 105.2}, "link_TK": 828.0},
+      "bottom_5mm": {"head": {"x": 1188.4, "z": 615.0}, "tail": {"x": 1111.6, "z": 905.0}, "link_K": {"x": 491.8, "z": 355.9}, "foot_pad": {"x": 663.8, "z": 42.4}, "link_TK": 828.0}
+    },
+    "foot_pad_z_range": [42.4, 272.6],
+    "foot_pad_x_range": [663.8, 779.6],
+    "press_direction": "foot pad down drives head down (monotonic); lifting foot pad opens jaw"
+  },
+  "cross_section_y": {
+    "note": "y across the bench, mm; y=0 centreline, +y right",
+    "seat_y_min": -95,
+    "seat_y_max": 95,
+    "rail_left_y_min": -125,
+    "rail_left_y_max": -80,
+    "rail_right_y_min": 80,
+    "rail_right_y_max": 125,
+    "thigh_passage_y_min": -125,
+    "thigh_passage_y_max": 125,
+    "arm_left_centreline_y": -135,
+    "arm_right_centreline_y": 135,
+    "foot_left_y": -240,
+    "foot_right_y": 240,
+    "members": [
+      {"name": "connecting link", "y": 0, "note": "single central member on the bench centreline; does not intersect the user's lower legs (feet outboard at y=+/-240, astride the seat)"},
+      {"name": "jaw lever", "y": 0, "note": "central, above the bridge"},
+      {"name": "treadle lever", "y": 0, "note": "central, under the seat region"}
+    ]
+  },
+  "clamp": {
+    "required_hold_N": 500,
+    "drawknife_pull_N": 250,
+    "friction_coefficient_mu": 0.5,
+    "clamp_force_at_design_foot_N": 500,
+    "hold_two_faces_N": 500,
+    "foot_force_for_500N_hold_N": 304,
+    "foot_force_limit_N": 450,
+    "foot_force_formula": "foot_force = hold / (2 * mu * MA * eff) = 500 / (2 * 0.5 * 2.348 * 0.7) = 304 N"
+  },
+  "loads": {
+    "seated_user_mass_kg": 100,
+    "seated_load_factor": 2.0,
+    "seated_design_load_N": 2000
+  },
+  "fasteners": {
+    "pivot_bolt": "M12 steel class 8.8, supplier-declared capacity",
+    "structural_screws": "ISO 8.8, supplier-declared capacity"
+  },
+  "assumptions_to_check": [
+    "drawknife pull 250 N",
+    "friction coefficient mu = 0.5 (hardwood on wet hardwood)",
+    "linkage efficiency 0.7",
+    "seated user 100 kg, factor 2.0",
+    "C24 timber strengths as supplier-declared",
+    "cost <= EUR 150 (estimate, supplier-declared)"
+  ],
+  "limits": {
+    "workpiece_thickness_max": 60,
+    "seat_height_range": [360, 495],
+    "users": 1,
+    "environment": "covered, dry, frost-free workshop"
+  }
+}

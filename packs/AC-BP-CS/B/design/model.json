@@ -1,0 +1,549 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x along the feed from the sled's trailing edge, where the operator stands, towards the blade; y across from the blade's plane, positive to the operator's left; z up from the saw table's top. The sled is drawn at the end of its travel, against the travel stop.",
+ "ground": "=-(saw.slot_depth + 5)",
+ "let": {
+  "T": "=controlled.base_thickness",
+  "FX": "=controlled.fence_x",
+  "FT": "=controlled.base_thickness + controlled.foot_height",
+  "RW": "=saw.slot_width - controlled.runner_clearance",
+  "RT": "=saw.slot_depth - controlled.runner_bottom",
+  "CZ": "=controlled.base_thickness + controlled.bridge_height",
+  "SX": "=controlled.fence_x + 22.5",
+  "SY": "=controlled.bracket_y + controlled.bracket_length / 2",
+  "R": "=saw.blade_diameter / 2",
+  "CUT": "=sqrt(R ** 2 - (R - controlled.blade_above_work) ** 2)",
+  "CUT_MIN": "=sqrt(R ** 2 - (R - controlled.blade_above_work_min) ** 2)",
+  "EXIT": "=sqrt(R ** 2 - (R - controlled.blade_height_max + T) ** 2)",
+  "BACKZ": "=controlled.blade_height_max - R + sqrt(R ** 2 - (controlled.stop_gap + controlled.fence_thickness) ** 2)",
+  "START_EDGE": "=controlled.fence_x + controlled.work_width_max + EXIT + 5 - saw.table_front_to_axis"
+ },
+ "notes": {
+  "R": "the blade's radius. The blade is a circle whose top stands at the blade height above the table",
+  "CUT": "half the blade's length at the work's top face, the blade 7 mm above the work: how far it cuts behind its own axis at that level",
+  "CUT_MIN": "the same with the blade 5 mm above the work",
+  "EXIT": "half the blade's length at the base's top face, blade at its greatest height",
+  "BACKZ": "the blade's height above the table at the fence's rear face, sled at the travel stop",
+  "START_EDGE": "where the saw table's front edge lies in the sled's frame when the sled is drawn back until the blade is clear of the widest work",
+  "blade-slot": "The kerf runs from the leading edge through bridge, base and fence and ends in the foot. The builder cuts it on first use; it is not a modelled part.",
+  "travel-stop": "This block is clamped to the saw table, not fixed to the sled.",
+  "pads": "The pads are drawn on the base. In use they lie on the work."
+ },
+ "points": {
+  "blade-axis-at-stop": [
+   "=FX + controlled.stop_gap",
+   0,
+   "=controlled.blade_height_max - R"
+  ],
+  "blade-exit": [
+   "=FX + controlled.stop_gap - EXIT",
+   0,
+   "=T"
+  ],
+  "fence-face": [
+   "=FX",
+   0,
+   "=T"
+  ]
+ },
+ "joints": [
+  [
+   "stud",
+   "bracket"
+  ],
+  [
+   "stud",
+   "pad"
+  ],
+  [
+   "stud-m",
+   "bracket-m"
+  ],
+  [
+   "stud-m",
+   "pad-m"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "name": "Sled base",
+   "material": "birch plywood",
+   "stock": "18 mm plywood",
+   "shape": "box",
+   "size": [
+    "=controlled.base_length",
+    "=controlled.base_width",
+    "=T"
+   ],
+   "at": [
+    0,
+    "=-controlled.base_width / 2",
+    0
+   ]
+  },
+  {
+   "id": "runner",
+   "name": "Runner",
+   "material": "beech",
+   "stock": "fitted to the mitre slot",
+   "shape": "box",
+   "size": [
+    "=controlled.base_length",
+    "=RW",
+    "=RT"
+   ],
+   "at": [
+    0,
+    "=saw.slot_offset - RW / 2",
+    "=-RT"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "foot",
+   "name": "Fence foot",
+   "material": "C24 softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.foot_depth",
+    "=controlled.fence_length",
+    "=controlled.foot_height"
+   ],
+   "at": [
+    0,
+    "=-controlled.fence_length / 2",
+    "=T"
+   ]
+  },
+  {
+   "id": "fence",
+   "name": "Fence",
+   "material": "C24 softwood",
+   "stock": "45 x 145",
+   "shape": "box",
+   "size": [
+    "=controlled.fence_thickness",
+    "=controlled.fence_length",
+    "=controlled.fence_height"
+   ],
+   "at": [
+    "=FX - controlled.fence_thickness",
+    "=-controlled.fence_length / 2",
+    "=T"
+   ]
+  },
+  {
+   "id": "exit-block",
+   "name": "Blade exit block",
+   "material": "C24 softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.foot_depth",
+    "=controlled.exit_block_width",
+    "=controlled.exit_block_height"
+   ],
+   "at": [
+    0,
+    "=-controlled.exit_block_width / 2",
+    "=FT"
+   ]
+  },
+  {
+   "id": "bridge",
+   "name": "Front bridge",
+   "material": "C24 softwood",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.bridge_thickness",
+    "=controlled.base_width",
+    "=controlled.bridge_height"
+   ],
+   "at": [
+    "=controlled.bridge_x",
+    "=-controlled.base_width / 2",
+    "=T"
+   ]
+  },
+  {
+   "id": "ledger",
+   "name": "Cover ledger",
+   "material": "C24 softwood",
+   "stock": "45 x 95 ripped to 45 x 30",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.ledger_width",
+    "=controlled.ledger_height"
+   ],
+   "at": [
+    "=FX",
+    "=-controlled.ledger_width / 2",
+    "=CZ - controlled.ledger_height"
+   ]
+  },
+  {
+   "id": "cover",
+   "name": "Blade cover",
+   "material": "clear polycarbonate",
+   "stock": "5 mm solid sheet",
+   "shape": "box",
+   "size": [
+    "=controlled.base_length - FX",
+    "=controlled.cover_width",
+    "=controlled.cover_thickness"
+   ],
+   "at": [
+    "=FX",
+    "=-controlled.cover_width / 2",
+    "=CZ"
+   ]
+  },
+  {
+   "id": "bracket",
+   "name": "Hold-down bracket",
+   "material": "C24 softwood",
+   "stock": "45 x 95 ripped to 45 x 70",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.bracket_length",
+    "=controlled.bracket_height"
+   ],
+   "at": [
+    "=FX",
+    "=controlled.bracket_y",
+    "=controlled.bracket_z"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "pad",
+   "name": "Hold-down pad",
+   "material": "birch plywood",
+   "stock": "18 mm plywood",
+   "shape": "box",
+   "size": [
+    "=controlled.pad_size",
+    "=controlled.pad_size",
+    "=T"
+   ],
+   "at": [
+    "=SX - controlled.pad_size / 2",
+    "=SY - controlled.pad_size / 2",
+    "=T"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "stud",
+   "name": "Hold-down stud M8",
+   "material": "steel 4.8, zinc-plated",
+   "stock": "threaded rod M8",
+   "shape": "cylinder",
+   "diameter": "=hardware.bolt_d",
+   "length": "=hardware.stud_length",
+   "axis": "z",
+   "at": [
+    "=SX",
+    "=SY",
+    "=2 * T - hardware.pad_hole_depth"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "stud-knob",
+   "name": "Hold-down star knob",
+   "material": "plastic with a steel nut",
+   "stock": "star knob M8, 40 mm",
+   "shape": "cylinder",
+   "diameter": "=hardware.knob_diameter",
+   "length": "=hardware.knob_length",
+   "axis": "z",
+   "at": [
+    "=SX",
+    "=SY",
+    "=2 * T - hardware.pad_hole_depth + hardware.stud_length - hardware.knob_length"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "bracket-bolt-1",
+   "name": "Bracket bolt M8",
+   "material": "steel 4.8, zinc-plated",
+   "stock": "threaded rod M8",
+   "shape": "cylinder",
+   "diameter": "=hardware.bolt_d",
+   "length": "=hardware.bracket_rod_length",
+   "axis": "x",
+   "at": [
+    "=FX - controlled.fence_thickness - 12.5",
+    "=SY - hardware.bracket_bolt_spacing / 2",
+    "=hardware.bracket_bolt_z"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "bracket-bolt-2",
+   "name": "Bracket bolt M8",
+   "material": "steel 4.8, zinc-plated",
+   "stock": "threaded rod M8",
+   "shape": "cylinder",
+   "diameter": "=hardware.bolt_d",
+   "length": "=hardware.bracket_rod_length",
+   "axis": "x",
+   "at": [
+    "=FX - controlled.fence_thickness - 12.5",
+    "=SY + hardware.bracket_bolt_spacing / 2",
+    "=hardware.bracket_bolt_z"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "foot-bolt",
+   "name": "Fence bolt M8 x 70",
+   "material": "steel A4-70 or 8.8",
+   "stock": "M8 x 70 DIN 931",
+   "shape": "cylinder",
+   "diameter": "=hardware.bolt_d",
+   "length": "=hardware.foot_bolt_length",
+   "axis": "z",
+   "at": [
+    "=hardware.foot_bolt_x",
+    "=hardware.foot_bolt_y",
+    "=hardware.counterbore_depth - hardware.washer10_thickness"
+   ],
+   "mirror": "y"
+  },
+  {
+   "id": "stop-plate",
+   "name": "Length stop plate",
+   "material": "birch plywood",
+   "stock": "18 mm plywood",
+   "shape": "box",
+   "size": [
+    "=T",
+    "=controlled.stop_plate_width",
+    "=controlled.stop_plate_height"
+   ],
+   "at": [
+    "=FX",
+    "=controlled.stop_model_y - controlled.stop_plate_width / 2",
+    "=T + 2"
+   ]
+  },
+  {
+   "id": "stop-bolt-1",
+   "name": "Length stop bolt M8 x 80",
+   "material": "steel, zinc-plated",
+   "stock": "M8 x 80 DIN 603",
+   "shape": "cylinder",
+   "diameter": "=hardware.bolt_d",
+   "length": "=hardware.stop_bolt_length",
+   "axis": "x",
+   "at": [
+    "=FX + T - hardware.stop_bolt_length",
+    "=controlled.stop_model_y - controlled.stop_bolt_spacing / 2",
+    "=controlled.stop_z"
+   ]
+  },
+  {
+   "id": "stop-knob-1",
+   "name": "Length stop star knob",
+   "material": "plastic with a steel nut",
+   "stock": "star knob M8, 40 mm",
+   "shape": "cylinder",
+   "diameter": "=hardware.knob_diameter",
+   "length": "=hardware.knob_length",
+   "axis": "x",
+   "at": [
+    "=FX - controlled.fence_thickness - 2 - hardware.knob_length",
+    "=controlled.stop_model_y - controlled.stop_bolt_spacing / 2",
+    "=controlled.stop_z"
+   ]
+  },
+  {
+   "id": "stop-bolt-2",
+   "name": "Length stop bolt M8 x 80",
+   "material": "steel, zinc-plated",
+   "stock": "M8 x 80 DIN 603",
+   "shape": "cylinder",
+   "diameter": "=hardware.bolt_d",
+   "length": "=hardware.stop_bolt_length",
+   "axis": "x",
+   "at": [
+    "=FX + T - hardware.stop_bolt_length",
+    "=controlled.stop_model_y + controlled.stop_bolt_spacing / 2",
+    "=controlled.stop_z"
+   ]
+  },
+  {
+   "id": "stop-knob-2",
+   "name": "Length stop star knob",
+   "material": "plastic with a steel nut",
+   "stock": "star knob M8, 40 mm",
+   "shape": "cylinder",
+   "diameter": "=hardware.knob_diameter",
+   "length": "=hardware.knob_length",
+   "axis": "x",
+   "at": [
+    "=FX - controlled.fence_thickness - 2 - hardware.knob_length",
+    "=controlled.stop_model_y + controlled.stop_bolt_spacing / 2",
+    "=controlled.stop_z"
+   ]
+  },
+  {
+   "id": "travel-stop",
+   "name": "Travel stop block (clamped to the saw table)",
+   "material": "birch plywood",
+   "stock": "18 mm plywood",
+   "shape": "box",
+   "size": [
+    "=controlled.travel_block_length",
+    "=controlled.travel_block_width",
+    "=T"
+   ],
+   "at": [
+    "=controlled.base_length",
+    "=controlled.travel_block_y",
+    0
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the runner fits the slot: positive size, clearances inside the method's limits",
+   "expr": "=RW > 0 and RT > 0 and controlled.runner_clearance >= 0.05 and controlled.runner_clearance <= 0.5 and controlled.runner_bottom >= 0.5 and controlled.runner_bottom <= 3"
+  },
+  {
+   "id": "C2",
+   "what": "the base reaches 20 mm or more past both mitre slots, and each runner is centred on its slot",
+   "expr": "=ymax('base') >= ymax('runner') + 20 and abs((ymin('runner') + ymax('runner')) / 2 - saw.slot_offset) < 0.01"
+  },
+  {
+   "id": "C3",
+   "what": "the cut is finished before the travel stop is met: at the work's top the blade reaches past the fence face, with the lowest blade setting allowed",
+   "expr": "=CUT_MIN >= controlled.stop_gap + 5"
+  },
+  {
+   "id": "C4",
+   "what": "the same with the usual blade setting, 7 mm above the work",
+   "expr": "=CUT >= controlled.stop_gap + 5"
+  },
+  {
+   "id": "C5",
+   "what": "at the travel stop the blade comes out behind the fence but stays 50 mm or more inside the sled",
+   "expr": "=EXIT - controlled.stop_gap > controlled.fence_thickness and FX - (EXIT - controlled.stop_gap) >= 50"
+  },
+  {
+   "id": "C6",
+   "what": "where the blade comes out behind the fence, the foot covers it by 10 mm or more",
+   "expr": "=BACKZ <= zmax('foot') - 10"
+  },
+  {
+   "id": "C7",
+   "what": "the fence and the bridge keep 40 mm or more of timber above the blade",
+   "expr": "=zmax('fence') - controlled.blade_height_max >= 40 and zmax('bridge') - controlled.blade_height_max >= 40"
+  },
+  {
+   "id": "C8",
+   "what": "the cover is 40 mm or more above the highest blade and above the thickest work",
+   "expr": "=zmin('cover') >= controlled.blade_height_max + 40 and zmin('cover') >= T + controlled.work_thickness_max + 40"
+  },
+  {
+   "id": "C9",
+   "what": "the cover rests on the ledger and on the bridge, and reaches 70 mm or more each side of the blade plane",
+   "expr": "=abs(zmin('cover') - zmax('ledger')) < 0.01 and abs(zmin('cover') - zmax('bridge')) < 0.01 and xmax('cover') >= xmax('bridge') - 0.01 and ymax('cover') >= 70"
+  },
+  {
+   "id": "C10",
+   "what": "the ledger is 10 mm or more above the blade and the thickest work",
+   "expr": "=zmin('ledger') >= controlled.blade_height_max + 10 and zmin('ledger') >= T + controlled.work_thickness_max + 10"
+  },
+  {
+   "id": "C11",
+   "what": "the brackets, pads and knobs stay 75 mm or more from the blade plane, and clear of the cover",
+   "expr": "=min(ymin('bracket'), ymin('pad'), ymin('stud-knob')) >= 75 and ymin('bracket') >= ymax('cover') + 3"
+  },
+  {
+   "id": "C12",
+   "what": "on the thickest work the pad stays below the bracket, with room for the T-nut's flange",
+   "expr": "=T + controlled.work_thickness_max + T + 2 <= zmin('bracket')"
+  },
+  {
+   "id": "C13",
+   "what": "the stud reaches: on the thinnest work its knob is above the bracket with room for a nut; on the thickest it is still through the T-nut",
+   "expr": "=T + controlled.work_thickness_min + T - hardware.pad_hole_depth + hardware.stud_length - hardware.knob_length - hardware.nut_height >= zmax('bracket') and T + controlled.work_thickness_max + T - hardware.pad_hole_depth <= zmin('bracket')"
+  },
+  {
+   "id": "C14",
+   "what": "the bracket bolts keep EN 1995-1-1 edge distances: 4 d below (loaded edge), 3 d above, bolt centres 20 mm from the ends",
+   "expr": "=hardware.bracket_bolt_z - zmin('bracket') >= 4 * hardware.bolt_d and zmax('bracket') - hardware.bracket_bolt_z >= 3 * hardware.bolt_d and ymin('bracket-bolt-1') - ymin('bracket') >= 16 - 0.01"
+  },
+  {
+   "id": "C15",
+   "what": "the bracket rods pass both timbers with two washers and two nuts",
+   "expr": "=hardware.bracket_rod_length >= controlled.fence_thickness + 45 + 2 * hardware.washer8_thickness + 2 * hardware.nut_height"
+  },
+  {
+   "id": "C16",
+   "what": "the fence bolts reach through base, foot, washers and nut, and stand inside the counterbore",
+   "expr": "=hardware.foot_bolt_length >= hardware.washer10_thickness + (T - hardware.counterbore_depth) + controlled.foot_height + hardware.washer10_thickness + hardware.nut_height and hardware.counterbore_depth >= hardware.bolt_head + hardware.washer10_thickness"
+  },
+  {
+   "id": "C17",
+   "what": "the fence bolts keep 3 d or more to the edges of foot and base, and their counterbores miss the runners",
+   "expr": "=hardware.foot_bolt_x >= 24 + hardware.foot_slot_length / 2 and xmax('foot') - hardware.foot_bolt_x >= 24 and hardware.foot_bolt_y - hardware.counterbore_diameter / 2 >= ymax('runner') + 5 and controlled.base_width / 2 - hardware.foot_bolt_y >= 24"
+  },
+  {
+   "id": "C18",
+   "what": "the length stop clears the bracket through its whole range, and its bolts stay in the slot",
+   "expr": "=controlled.stop_slot_inner + 5 + controlled.stop_bolt_spacing / 2 - controlled.stop_plate_width / 2 >= ymax('bracket') + 5 and controlled.fence_length / 2 - controlled.stop_slot_outer >= 20 and ymin('stop-bolt-1') >= controlled.stop_slot_inner and ymax('stop-bolt-2') <= controlled.stop_slot_outer"
+  },
+  {
+   "id": "C19",
+   "what": "the length stop meets the thickest work over its full height, and its knobs clear the foot",
+   "expr": "=zmin('stop-plate') <= T + 3 and zmax('stop-plate') >= T + controlled.work_thickness_max and zmin('stop-knob-1') >= zmax('foot') + 5"
+  },
+  {
+   "id": "C20",
+   "what": "the length stop's bolts have thread under the knob and enough length for it",
+   "expr": "=hardware.stop_bolt_length - hardware.stop_bolt_thread <= T + controlled.fence_thickness + hardware.washer8_thickness and hardware.stop_bolt_length >= T + controlled.fence_thickness + hardware.washer8_thickness + hardware.bolt_d"
+  },
+  {
+   "id": "C21",
+   "what": "no screw or bolt lies within the clear strip beside the blade",
+   "expr": "=min(ymin('stud'), ymin('bracket-bolt-1'), ymin('foot-bolt'), 45 - hardware.screw_d / 2) >= hardware.metal_clear_of_blade"
+  },
+  {
+   "id": "C22",
+   "what": "the travel stop meets the base's leading edge, and the saw table behind it leaves 60 mm or more to clamp on",
+   "expr": "=abs(xmin('travel-stop') - xmax('base')) < 0.01 and saw.table_behind_axis >= controlled.base_length - (FX + controlled.stop_gap) + 60"
+  },
+  {
+   "id": "C23",
+   "what": "the travel stop block clears the blade by 50 mm or more",
+   "expr": "=ymin('travel-stop') >= 50"
+  },
+  {
+   "id": "C24",
+   "what": "the widest work fits between fence and bridge with 50 mm to spare",
+   "expr": "=xmin('bridge') - FX >= controlled.work_width_max + 50"
+  },
+  {
+   "id": "C25",
+   "what": "with the sled drawn back for the widest work, 150 mm or more of runner stays in the table's slots",
+   "expr": "=controlled.base_length - START_EDGE >= 150"
+  },
+  {
+   "id": "C26",
+   "what": "the adjusting slot takes a 5 mm/m fence error each way",
+   "expr": "=(hardware.foot_slot_length - hardware.foot_bolt_hole) / 2 >= 0.005 * 2 * hardware.foot_bolt_y"
+  }
+ ]
+}

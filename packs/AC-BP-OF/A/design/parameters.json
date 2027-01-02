@@ -1,0 +1,104 @@
+{
+  "id": "AC-BP-OF",
+  "revision": "A",
+  "title": "Table-saw outfeed and assembly bench",
+  "units": "mm",
+  "controlled": {
+    "length": 1550,
+    "width": 1000,
+    "saw_table_height": 900,
+    "top_below_saw": 2,
+    "foot_height": 20,
+    "overhang_end": 50,
+    "overhang_side": 25,
+    "top_thickness": 18,
+    "timber_thickness": 45,
+    "timber_depth": 95,
+    "lower_rail_top": 250,
+    "blade_x": 700,
+    "slot_offsets": [-150, 150],
+    "gap_width": 32,
+    "spindle_to_saw_rear": 300,
+    "saw_gap": 10,
+    "runner_depth": 10
+  },
+  "limits": {
+    "length": [
+      1200,
+      1560
+    ],
+    "width": [
+      800,
+      1200
+    ],
+    "height": [
+      750,
+      1000
+    ],
+    "top_below_saw": [
+      1,
+      3
+    ],
+    "foot_height": [
+      15,
+      30
+    ],
+    "overhang_end": [
+      0,
+      150
+    ],
+    "overhang_side": [
+      0,
+      50
+    ],
+    "lower_rail_top": [
+      200,
+      350
+    ],
+    "gap_width": [
+      25,
+      40
+    ],
+    "saw_gap": [
+      0,
+      30
+    ]
+  },
+  "stock": {
+    "timber_length": 3600,
+    "kerf": 3,
+    "end_trim": 10,
+    "sheet": [
+      1525,
+      1525
+    ],
+    "sheet_edge_trim": 5
+  },
+  "fixing": {
+    "panel_screw_spacing_max": 150,
+    "lamination_screws_per_leg": 6,
+    "pilot_hole_structural_screw": 3.0,
+    "pilot_hole_panel_screw": 3.0
+  },
+  "feet": {
+    "thread": "M10",
+    "stud_length_min": 40,
+    "pad_diameter_min": 40,
+    "static_rating_kg_min": 300,
+    "stud_core_diameter": 8.16,
+    "stud_yield_N_mm2": 240
+  },
+  "duty": {
+    "distributed_load_kg": 200,
+    "point_load_kg": 100,
+    "point_load_patch": 200,
+    "horizontal_force_length_N": 300,
+    "horizontal_force_width_N": 150,
+    "tipping_safety_factor": 1.5,
+    "service_class": 2,
+    "edge_vertical_force_N": 750,
+    "edge_force_basis": "EN 527-2:2016 4.3, test method EN 1730:2012 7.2",
+    "take_off_reach_min": 1200,
+    "take_off_reach_basis": "HSE, Circular saw bench (rip saw), updated 2024-10-18: blade spindle to the rear edge of the take-off table at least 1200 mm"
+  }
+}

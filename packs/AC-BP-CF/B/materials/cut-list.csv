@@ -1,0 +1,14 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Front board,DECK28x145,4,1030,145,28,1030,2,
+P02,Back board,DECK28x145,6,1030,145,28,1030,2,
+P03,Side board,DECK28x145,8,858,145,28,858,2,
+P04,Wedge,DECK28x145,4,858,145,28,858,2,"two boards of 858, each cut from corner to corner into two wedges"
+P05,Front post,BATTEN45,4,285,45,45,285,10,
+P06,Back post,BATTEN45,4,420,45,45,420,7,
+P07,Side batten,BATTEN45,4,345,45,45,345,8,
+P08,Lid rail,BATTEN45,6,960,45,45,960,3,
+P09,Lid cross piece,BATTEN45,8,457.5,45,45,457.5,6,cut to the gap between the rails
+P10,Lid sheet,PC10,2,980,1050,10,980,2,channels run along the 980
+P11,Bar,BATTEN45,3,1171,45,45,1171,2,only on the raised bed
+P12,Stake,BATTEN45,8,745,45,45,745,4,"only on open ground, in place of the bars; one end pointed"
+P13,Prop,DECK28x145,2,400,45,28,400,1,"from a rest of 690, ripped to 45 wide; three notches 30 wide, 15 deep"

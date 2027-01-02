@@ -1,0 +1,558 @@
+{
+  "document": {
+    "id": {
+      "value": "AC-BP-ST",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "revision": {
+      "value": "C",
+      "unit": "text",
+      "source": "CHANGELOG.md"
+    },
+    "title": {
+      "value": "Workshop storage rack for timber, sheets and parts",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "units": {
+      "value": "mm",
+      "unit": "text",
+      "source": "EN ISO 129-1"
+    },
+    "quantity": {
+      "value": 1,
+      "unit": "count",
+      "source": "design choice: one rack"
+    }
+  },
+  "controlled": {
+    "length": {
+      "value": 3575,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "bays": {
+      "value": 3,
+      "unit": "count",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "height": {
+      "value": 1900,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "timber_level_2": {
+      "value": 500,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "shelf_level_1": {
+      "value": 950,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "shelf_level_2": {
+      "value": 1400,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "slats_per_shelf": {
+      "value": 5,
+      "unit": "count",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "slat_gap": {
+      "value": 10,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "slot_width": {
+      "value": 200,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "end_overhang": {
+      "value": 70,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "timber_thickness": {
+      "value": 45,
+      "unit": "mm",
+      "source": "stock: planed C24 45 x 95 (materials/procurement.md)"
+    },
+    "timber_depth": {
+      "value": 95,
+      "unit": "mm",
+      "source": "stock: planed C24 45 x 95 (materials/procurement.md)"
+    },
+    "ply_thickness": {
+      "value": 18,
+      "unit": "mm",
+      "source": "stock: 18 mm birch plywood (materials/procurement.md)"
+    },
+    "cleat_length": {
+      "value": 1300,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "cleat_rows": {
+      "value": 5,
+      "unit": "count",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "cleat_pitch": {
+      "value": 200,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "cleat_lowest": {
+      "value": 900,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "gf_units_x": {
+      "value": 6,
+      "unit": "count",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "gf_units_y": {
+      "value": 3,
+      "unit": "count",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "gf_shelves": {
+      "value": 4,
+      "unit": "count",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "stud_spacing": {
+      "value": 600,
+      "unit": "mm",
+      "source": "the wall's stud centres, measured by the builder (instructions, Before you start)"
+    }
+  },
+  "rules": {
+    "max_frame_spacing": {
+      "value": 1200,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "min_clear_above_timber": {
+      "value": 200,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "min_clear_above_shelf": {
+      "value": 250,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "min_sheet_clearance": {
+      "value": 20,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "max_carry_kg": {
+      "value": 25,
+      "unit": "kg",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "gf_grid": {
+      "value": 42,
+      "unit": "mm",
+      "source": "Gridfinity specification: 42 mm grid (design/cad/gridfinity/, ATTRIBUTION.md)"
+    },
+    "gf_clearance": {
+      "value": 1,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "gf_lip_above_base": {
+      "value": 15,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "cleat_strip_width": {
+      "value": 130,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    },
+    "cleat_overlap_below": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design rule (design-basis.md, Size and variants)"
+    }
+  },
+  "stock": {
+    "timber_length": {
+      "value": 3600,
+      "unit": "mm",
+      "source": "stock length as sold (materials/prices.csv, T45x95)"
+    },
+    "kerf": {
+      "value": 3,
+      "unit": "mm",
+      "source": "the saw blade's kerf, measured"
+    },
+    "end_trim": {
+      "value": 10,
+      "unit": "mm",
+      "source": "workshop practice: each end trimmed square"
+    },
+    "sheet": {
+      "length": {
+        "value": 1525,
+        "unit": "mm",
+        "source": "sheet size as sold (materials/prices.csv, PLY18)"
+      },
+      "width": {
+        "value": 1525,
+        "unit": "mm",
+        "source": "sheet size as sold (materials/prices.csv, PLY18)"
+      }
+    },
+    "sheet_edge_trim": {
+      "value": 5,
+      "unit": "mm",
+      "source": "workshop practice: each sheet edge trimmed straight"
+    }
+  },
+  "fixing": {
+    "panel_screw_spacing_max": {
+      "value": 150,
+      "unit": "mm",
+      "source": "design choice (ST-002, ST-003)"
+    },
+    "pilot_hole_5mm_screw": {
+      "value": 3.0,
+      "unit": "mm",
+      "source": "ETA-11/0030 (HBS) and ETA-19/0175 Table B3.1 (FPF II): 3.0 mm for d = 5 mm"
+    },
+    "counterbore_rung": {
+      "diameter": {
+        "value": 10,
+        "unit": "mm",
+        "source": "design choice (ST-002, ST-003)"
+      },
+      "depth": {
+        "value": 10,
+        "unit": "mm",
+        "source": "design choice (ST-002, ST-003)"
+      }
+    },
+    "counterbore_slat": {
+      "diameter": {
+        "value": 10,
+        "unit": "mm",
+        "source": "design choice (ST-002, ST-003)"
+      },
+      "depth": {
+        "value": 10,
+        "unit": "mm",
+        "source": "design choice (ST-002, ST-003)"
+      }
+    },
+    "pilot_hole_4mm_screw": {
+      "value": 2.5,
+      "unit": "mm",
+      "source": "screw makers' guidance for 4 mm wood screws in birch plywood"
+    },
+    "ply_edge_screw_spacing_max": {
+      "value": 120,
+      "unit": "mm",
+      "source": "design choice (ST-002, ST-003)"
+    },
+    "stud_width": {
+      "value": 45,
+      "unit": "mm",
+      "source": "the wall assumed (design-basis.md, Assumptions and limits)"
+    },
+    "stud_depth_min": {
+      "value": 95,
+      "unit": "mm",
+      "source": "the wall assumed (design-basis.md, Assumptions and limits)"
+    },
+    "wall_lining_max": {
+      "value": 12,
+      "unit": "mm",
+      "source": "the wall assumed (design-basis.md, Assumptions and limits)"
+    },
+    "cleat_end_beyond_stud": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design choice (ST-002, ST-003)"
+    }
+  },
+  "duty": {
+    "shelf_load_kg_per_bay": {
+      "value": 150,
+      "unit": "kg",
+      "source": "design-basis.md, Duty"
+    },
+    "timber_level_load_kg": {
+      "value": 200,
+      "unit": "kg",
+      "source": "design-basis.md, Duty"
+    },
+    "sheet_load_kg": {
+      "value": 300,
+      "unit": "kg",
+      "source": "design-basis.md, Duty"
+    },
+    "point_load_kg": {
+      "value": 50,
+      "unit": "kg",
+      "source": "design-basis.md, Duty"
+    },
+    "horizontal_force_N": {
+      "value": 300,
+      "unit": "N",
+      "source": "design-basis.md, Duty"
+    },
+    "initial_inclination": {
+      "value": 0.005,
+      "unit": "rad",
+      "source": "EN 1995-1-1 5.4.4: 1/200"
+    },
+    "tipping_safety_factor": {
+      "value": 1.5,
+      "unit": "ratio",
+      "source": "design-basis.md, Duty"
+    },
+    "service_class": {
+      "value": 2,
+      "unit": "EN 1995-1-1 service class",
+      "source": "design-basis.md, Environment and materials"
+    },
+    "gf_load_kg_per_unit": {
+      "value": 0.5,
+      "unit": "kg per Gridfinity unit",
+      "source": "design-basis.md, Duty"
+    },
+    "cleat_load_kg_per_m": {
+      "value": 40,
+      "unit": "kg/m",
+      "source": "design-basis.md, Duty"
+    }
+  },
+  "limits": {
+    "length": {
+      "min": {
+        "value": 2400,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 3577,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "bays": {
+      "min": {
+        "value": 2,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 4,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "height": {
+      "min": {
+        "value": 1850,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 2100,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "timber_level_2": {
+      "min": {
+        "value": 400,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 700,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "shelf_level_1": {
+      "min": {
+        "value": 800,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1200,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "shelf_level_2": {
+      "min": {
+        "value": 1200,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1650,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "slats_per_shelf": {
+      "min": {
+        "value": 4,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 6,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "slat_gap": {
+      "min": {
+        "value": 5,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 20,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "slot_width": {
+      "min": {
+        "value": 150,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 300,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "end_overhang": {
+      "min": {
+        "value": 60,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 150,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "cleat_length": {
+      "min": {
+        "value": 600,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1515,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "cleat_rows": {
+      "min": {
+        "value": 2,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 8,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "cleat_pitch": {
+      "min": {
+        "value": 150,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 250,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "cleat_lowest": {
+      "min": {
+        "value": 300,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1500,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "gf_units_x": {
+      "min": {
+        "value": 2,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 12,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "gf_units_y": {
+      "min": {
+        "value": 1,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 4,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "gf_shelves": {
+      "min": {
+        "value": 1,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 12,
+        "unit": "count",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "stud_spacing": {
+      "min": {
+        "value": 300,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 625,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    }
+  }
+}

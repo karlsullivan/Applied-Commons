@@ -1,0 +1,248 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
+  "id": "AC-BP-RS",
+  "revision": "A",
+  "title": "Adjustable roller stand (AC original)",
+  "parameters_sha256_12": "cacee03c1679",
+  "graph": {
+    "design": "ac-bp-rs",
+    "capabilities": [
+      "ws-work-holding"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the economics stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3323): sources/sources.md S8: the K-Rauta EE retail product pages (Okko 103207, Yato YT-79925, knowledge finding 4086) could not be re-fetched; the 33-64 EUR cost band is carried from the knowledge base record only, with no price asserted in the basis.",
+      "basis (job 3323): design-basis.md: the EN 338 / EN 1995-1-1 / EN 1990 values are cited from the standards as used by AC-BP-WB revision A; the standards themselves were not consulted for this pack (purchase required).",
+      "basis (job 3323): design/parameters.json: roller_span and head_beam_length/width are derived from the splay geometry by script (geometry.py); the derived values are marked 'assumption to check' for the calculations stage.",
+      "basis (job 3323): design-basis.md: the tip-stability ratios quoted in the duty table come from the geometry script and are marginal at the worst case; the mitigation (deploy both stands, level feet, no leaning) is stated, but the margin is re-checked in the calculations stage.",
+      "basis (job 3468): design-basis.md foot spacing: the 477-695 mm foot spacing across the stock is a set-out derived from the leg geometry at the lowest/highest height; the calculations stage confirms the exact figures in code rather than asserting them here (never do arithmetic by hand).",
+      "basis (job 3468): design/parameters.json duty figures: the 100 kg vertical, 300 N / 150 N horizontal and 300 N tip forces are assumptions scaled from AC-BP-WB revision A at the scale of one support stand; they are marked as assumptions to check and are confirmed (or not) by the calculations stage, which is the stage that checks strength, stiffness and stability in code.",
+      "basis (job 3468): reference licence: the WORKPRO manual is proprietary commercial product documentation; only its published dimensions are cited (facts), and this is stated in reference.licence and ATTRIBUTION.md. No design content is copied, so no share-alike obligation attaches to the cited figures.",
+      "basis (job 3552): ROOT CAUSE of the second rejection (stated first, per the maintainer instruction): the earlier correction redrew the head as one continuous transverse beam but left the roller axles also running across the stock, so beam and axle still occupied the same direction and the head geometry was never made workable; the folding-joint description (glued/screwed leg tops against pivoted legs) and the single-direction tip check were carried over unchanged. This revision fixes the head by putting the two side beams along the stock with the axles across, removes every fastened joint from a rotating leg, and checks both tip directions.",
+      "basis (job 3552): design-basis.md: the exact folded envelope (the packed width/height when the legs swing in) is not stated as a number; it depends on the leg geometry that the model and materials stages fix, so it is left to those stages rather than asserted here.",
+      "basis (job 3552): design-basis.md: the side-beam depth (95 mm) and the axle edge distance (40 mm) are design choices marked as assumptions to check; they set the roller stand-proud and the stock bearing line and are confirmed in the calculations stage, not asserted as verified.",
+      "basis (job 3552): design/parameters.json: head_beam_length (536 mm) is derived from the roller span plus the two side beams and axle clearance; its source notes it is derived in this pack and is an assumption to check until the model stage fixes the cut list.",
+      "basis (job 3552): sources/sources.md: unchanged from the previous draft; it already lists every source the basis relies on (EN 338, EN 1995-1-1, EN 1990, EN 204, EN 636, the WORKPRO reference manual, and the Applied Commons knowledge findings), so no new source was added by this correction.",
+      "basis (job 3603): design-basis.md / parameters.json: pivot_half_spacing (80 mm), pivot_cheek_gap (48 mm), pivot_sleeve_od (20 mm), pivot_sleeve_length (48 mm), head_width_overall (536 mm), trestle_station_spacing (500 mm) and the revised head_beam_length (700 mm) are design choices made to settle the review findings; each is marked 'assumption to check' in its source and must be confirmed or revised in the calculations stage.",
+      "basis (job 3603): design-basis.md: foot spacing 564 mm at 700 mm and 782 mm at 1000 mm are derived geometry from the stated datum, splay and pivot positions (geometry.py / geom_fix.py in the workspace), not measured values; they are typed figures because no pack parameter holds them, and they should be re-checked when the leg section is finalised.",
+      "basis (job 3603): sources.md / ATTRIBUTION.md: unchanged from the previous draft; no new external source was consulted for this revision because all three findings were internal geometry consistency problems settled from the pack's own parameters."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "risk",
+      "materials",
+      "tools",
+      "costs",
+      "economics",
+      "build",
+      "tests",
+      "operation",
+      "readme"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3323,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T23:28:35.029122+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3468,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-30T07:20:46.727959+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3552,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-30T21:48:44.597590+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3603,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-01T14:45:41.350541+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the tests stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the economics stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the risk stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the tests stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "629a04efb4824c96d0380fa475304aa1d71a3a1a30c73391fdffa30afaae7be6",
+      "bytes": 2051
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "0335a9ff7a6556f6546717009b8c44f129dc3204e80c6951eb0cafdf8e094520",
+      "bytes": 298
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "1e685b3160eab43e63da42c772cdc947951750b843a00903c58a903ad880b077",
+      "bytes": 19373
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "cacee03c1679ac867d519ed38b2a74153cbe289ba0e2e4a80b4a384c240039ff",
+      "bytes": 12917
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "848ff1c64bc261a6df6f7d3acc577bb66b5e2c715338bbcab02ac1e9acf9e0ce",
+      "bytes": 21717
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "d41e41cc9a84a837b8bae0d41a5e68deda36b470036251a8a9311eba70808153",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "998bfb756ec5ee74b84beaefd9b55bd06cc943a849945cd31c5834b02cb0fe3d",
+      "bytes": 4120
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+ "pack": "AC-BP-PM",
+ "revision": "A",
+ "parameters_sha256_12": "7061fad5d84f",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "a slab with nothing under its middle carries a barrow's wheel",
+   "action": 1.1812500000000001,
+   "resistance": 1.6533333333333335,
+   "unit": "N/mm2",
+   "utilisation": 0.7144657258064516,
+   "pass": true,
+   "notes": "2250 N in the middle, spanning 350 mm; plain concrete C30/37 in bending, 1.55 x 2.0 x 0.8 / 1.5"
+  },
+  {
+   "id": "S2",
+   "title": "a corner carries the wheel on a full bed",
+   "action": 1.5444079509948783,
+   "resistance": 1.6533333333333335,
+   "unit": "N/mm2",
+   "utilisation": 0.9341177122952892,
+   "pass": true,
+   "notes": "Westergaard's corner formula, radius of relative stiffness 291 mm. With no bed under the corner it would be 2.7 N/mm2 and break: bed the corners"
+  },
+  {
+   "id": "S3",
+   "title": "a slab one day old can be lifted at two edges",
+   "action": 0.11065680000000003,
+   "resistance": 0.3333333333333333,
+   "unit": "N/mm2",
+   "utilisation": 0.3319704000000001,
+   "pass": true,
+   "notes": "own weight doubled for a jerk"
+  },
+  {
+   "id": "S4",
+   "title": "the long wall stays straight between the wedges",
+   "action": 0.28141803075396826,
+   "resistance": 1.0,
+   "unit": "mm",
+   "utilisation": 0.28141803075396826,
+   "pass": true,
+   "notes": "6.2 kPa over the full height, wedges 330 mm apart, each part taken as simply supported"
+  },
+  {
+   "id": "S5",
+   "title": "a cross wall stays straight with one side full and the other empty",
+   "action": 0.6074857926709779,
+   "resistance": 1.0,
+   "unit": "mm",
+   "utilisation": 0.6074857926709779,
+   "pass": true,
+   "notes": "400 mm between its housings"
+  },
+  {
+   "id": "S6",
+   "title": "the wedges press harder than the concrete",
+   "action": 441.74999999999994,
+   "resistance": 900,
+   "unit": "N",
+   "utilisation": 0.4908333333333333,
+   "pass": true,
+   "notes": "three pairs of 300 N; the wall is 950 mm long"
+  },
+  {
+   "id": "S7",
+   "title": "a wedge does not slide back by itself",
+   "action": 0.0375,
+   "resistance": 0.4166666666666667,
+   "unit": "-",
+   "utilisation": 0.09,
+   "pass": true,
+   "notes": "slope 1 in 27 against friction on both its faces"
+  },
+  {
+   "id": "S8",
+   "title": "the screws keep the cleat from tipping over",
+   "action": 270.0,
+   "resistance": 767.1325688670076,
+   "unit": "N",
+   "utilisation": 0.3519600274549261,
+   "pass": true,
+   "notes": "three screws 5 x 90, 27 mm in the bearers, and two 5 x 60 from below, all taken as the weaker 5 x 90; the push acts at half the cleat's height, so each screw pulls as much as it is pushed; EN 1995-1-1 8.7.2 with d = 5 instead of 6 or more"
+  },
+  {
+   "id": "S9",
+   "title": "the same screws hold against the push and the pull together",
+   "action": 0.45279184150506835,
+   "resistance": 1,
+   "unit": "-",
+   "utilisation": 0.45279184150506835,
+   "pass": true,
+   "notes": "sideways 270 N against 471 N a screw, thread as smooth shank, friction left out"
+  },
+  {
+   "id": "S10",
+   "title": "the filled mould hardly sags when two people carry it by its ends",
+   "action": 0.9643554419884776,
+   "resistance": 2,
+   "unit": "mm",
+   "utilisation": 0.4821777209942388,
+   "pass": true,
+   "notes": "52 kg; only the two cleats counted"
+  },
+  {
+   "id": "S11",
+   "title": "one person lifts a slab",
+   "action": 18.8,
+   "resistance": 25,
+   "unit": "kg",
+   "utilisation": 0.752,
+   "pass": true,
+   "notes": "400 x 400 x 50 mm"
+  },
+  {
+   "id": "S12",
+   "title": "two people lift the filled mould",
+   "action": 26.243815,
+   "resistance": 30,
+   "unit": "kg",
+   "utilisation": 0.8747938333333334,
+   "pass": true,
+   "notes": "mould 12.5 kg, concrete 40.0 kg; fill it where it stays if you can"
+  },
+  {
+   "id": "S13",
+   "title": "one batch fills one mould",
+   "action": 17.0,
+   "resistance": 18.41687679332232,
+   "unit": "l",
+   "utilisation": 0.9230663912658601,
+   "pass": true,
+   "notes": "8.5 + 17.0 + 12.3 + 4.25 kg make 18.4 l"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.934,
+ "governing_check": "S2",
+ "notes": {
+  "slab_kg": 18.8,
+  "empty_kg": 12.5,
+  "full_kg": 52.5,
+  "volume_l": 17.0,
+  "batch_l": 18.4,
+  "cement_m3": 462,
+  "wc": 0.5,
+  "test_kg": 76,
+  "test_mpa_per_kg": 0.0412,
+  "length": 960,
+  "width": 564,
+  "height": 113,
+  "slabs_m2": 6.25,
+  "cement_slab": 4.25
+ },
+ "assumptions": [
+  "A1: the heaviest load is one wheel of a barrow or a person's heel, 1500 N. A barrow with 100 l of wet concrete weighs about 260 kg, 60 % of it on the wheel. No cars, no tractors.",
+  "A2: the slab lies on a compacted bed of 0.05 N/mm3 and may have lost it under its middle, supported only near two opposite edges, 350 mm apart. The load's print has a radius of 50 mm.",
+  "A3: after a day at 15 degrees or more the concrete carries 0.5 N/mm2 in bending. Not measured; colder concrete needs longer.",
+  "A4: cement 3.1 kg/l, sand and stone 2.65 kg/l, 2 % trapped air, fresh concrete 2350 kg/m3 or 24 kN/m3.",
+  "A5: tamping by hand presses 5 kPa sideways on a wall, over its whole height, on top of the wet concrete's own pressure. Not measured. A vibrating table is not covered.",
+  "A6: a wedge tapped in with a mallet of 300 g presses with 300 N; friction between wet wood and film is 0.2.",
+  "A7: the plywood bends with 7000 N/mm2 across its thickness, in either direction.",
+  "A8: the concrete reaches class C30/37. The test bar checks it; nothing else does."
+ ]
+}

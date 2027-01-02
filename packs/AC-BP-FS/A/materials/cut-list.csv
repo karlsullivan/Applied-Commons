@@ -1,0 +1,14 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Rail,C24-45x95,2,1790,95,45,1790,2,"on edge, the straighter edge up"
+P02,Lower base sheet,PLY18,1,1525,690,18,1525,1,
+P03,Upper base sheet,PLY18,1,1525,598,18,1525,1,must fit between the rails
+P04,Tray top,PLY12,1,1525,590,12,1525,1,
+P05,Sawhorse cleat,C24-45x95,4,200,95,45,200,4,flat
+P06,Sled bottom,PLY12,1,800,208,12,800,1,width = your router's base + 2 + 36; slot 46 x 596 with round ends in the middle
+P07,Sled side,PLY18,2,800,50,18,800,1,
+P08,Tray runner,PLY18,6,590,45,18,590,1,
+P09,Sled stop block,PLY18,2,172,50,18,172,1,length = your router's base + 2
+P10,Side strip,PLY12,2,1400,30,12,1400,1,
+P11,End strip,PLY12,2,450,30,12,450,1,
+P12,Wedge,PLY12,8,250,19,12,250,1,tapers from 19 to 11; pairs cut from pieces of 250 x 30 by one slanting cut
+P13,Sled cleat,C24-45x95,2,208,95,45,208,2,as long as the sled bottom is wide

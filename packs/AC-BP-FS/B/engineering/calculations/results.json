@@ -1,0 +1,146 @@
+{
+ "pack": "AC-BP-FS",
+ "revision": "B",
+ "parameters_sha256_12": "43f84e9f8887",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the cutter stands the router's highest speed",
+   "action": 22000,
+   "resistance": 24000,
+   "unit": "rpm",
+   "utilisation": 0.9166666666666666,
+   "pass": true,
+   "notes": "even with the dial set wrong; at the dial's 17000 rpm the edge runs at 27 m/s"
+  },
+  {
+   "id": "S2",
+   "title": "the first crossing takes no more than the router's maker allows",
+   "action": 90,
+   "resistance": 100,
+   "unit": "mm2",
+   "utilisation": 0.9,
+   "pass": true,
+   "notes": "full width of the cutter, 3 mm deep; the maker gives 5 mm for a cutter of 20. Later crossings cut 60 mm2"
+  },
+  {
+   "id": "S3",
+   "title": "the sled hardly sags under router and hands",
+   "action": 0.08615208696678202,
+   "resistance": 0.2,
+   "unit": "mm",
+   "utilisation": 0.4307604348339101,
+   "pass": true,
+   "notes": "160 N in the middle of 645 mm"
+  },
+  {
+   "id": "S4",
+   "title": "the rails hardly sag between and beyond the sawhorses",
+   "action": 0.09780034452305532,
+   "resistance": 0.2,
+   "unit": "mm",
+   "utilisation": 0.4890017226152766,
+   "pass": true,
+   "notes": "96 N on one rail alone; 0.10 mm in the middle, 0.03 mm at the end; the base's help left out"
+  },
+  {
+   "id": "S5",
+   "title": "the tray hardly gives under the cutter",
+   "action": 0.01787341195565683,
+   "resistance": 0.2,
+   "unit": "mm",
+   "utilisation": 0.08936705977828414,
+   "pass": true,
+   "notes": "50 N midway between runners 251 mm apart, a strip 200 mm wide"
+  },
+  {
+   "id": "S6",
+   "title": "the finished board is flat",
+   "action": 0.4018258434454942,
+   "resistance": 0.5,
+   "unit": "mm",
+   "utilisation": 0.8036516868909884,
+   "pass": true,
+   "notes": "sags of sled, rail and tray and 0.2 mm for rails that are not quite straight, added"
+  },
+  {
+   "id": "S7",
+   "title": "a stop strip holds the board against the cutter",
+   "action": 235.92379799504488,
+   "resistance": 943.8338585149992,
+   "unit": "N",
+   "utilisation": 0.24996327040676475,
+   "pass": true,
+   "notes": "motor about to stall: 157 N; an end strip has three screws 4 x 30, heads sunk 3 mm"
+  },
+  {
+   "id": "S8",
+   "title": "the sled carries a person leaning on it",
+   "action": 3.833468157065562,
+   "resistance": 20.76923076923077,
+   "unit": "N/mm2",
+   "utilisation": 0.18457439274760112,
+   "pass": true,
+   "notes": "500 N in the middle"
+  },
+  {
+   "id": "S9",
+   "title": "leaning on the end does not tip the empty bed",
+   "action": 147.5,
+   "resistance": 306.7517635452,
+   "unit": "N m",
+   "utilisation": 0.48084483132324624,
+   "pass": true,
+   "notes": "500 N on the rails' end, 295 mm beyond a sawhorse; bed 32 kg, and the far sawhorse, 13 kg, screwed to it"
+  },
+  {
+   "id": "S10",
+   "title": "a sawhorse carries its share",
+   "action": 113.6705771941896,
+   "resistance": 150,
+   "unit": "kg",
+   "utilisation": 0.757803847961264,
+   "pass": true,
+   "notes": "bed, tray, sled, router, a board of 50 kg and a person leaning, three quarters on one sawhorse"
+  },
+  {
+   "id": "S11",
+   "title": "a stop bolt holds the sled when it is pushed against it",
+   "action": 750.0,
+   "resistance": 4616.256175493649,
+   "unit": "N",
+   "utilisation": 0.16246931961478442,
+   "pass": true,
+   "notes": "500 N on one bolt, bolt stiff in the wood"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.917,
+ "governing_check": "S1",
+ "notes": {
+  "sled_mm": 0.09,
+  "rail_mm": 0.1,
+  "tray_mm": 0.02,
+  "bed_kg": 32,
+  "tray_kg": 9,
+  "sled_kg": 3.3,
+  "total_kg": 44,
+  "edge_speed": 27,
+  "chip": 0.088,
+  "pass_min": 23,
+  "crossings": 72,
+  "litres": 6.3,
+  "thick_low": 16,
+  "thick_tray": 44,
+  "base_low": 44,
+  "thick_high": 74
+ },
+ "assumptions": [
+  "A1: birch plywood bends with 8000 N/mm2 and carries 30 N/mm2, along or across; it weighs 680 kg/m3. Grade IV/IV has patches and knots on both faces.",
+  "A2: the glued sled bottom and sides bend as one. The slot is taken as open over the whole length.",
+  "A3: the router takes 2100 W and all of it goes into the cut: the motor is about to stall. In a normal pass the force is a few per cent of that, with a peak at each tooth that is not calculated.",
+  "A4: the push of the cutter on the board is twice its mean force. Friction under the board is left out.",
+  "A5: the sags are added up although they are not largest at the same place."
+ ]
+}

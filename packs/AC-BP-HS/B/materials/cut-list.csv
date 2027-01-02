@@ -1,0 +1,15 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Beam half,T45x95,2,1270,95,45,1270,1,"two, screwed face to face"
+P02,Crosspiece,T45x95,2,360,95,45,360,1,on edge under the beam
+P03,Leg,T45x95,4,350,95,45,350,1,"both ends cut 15 degrees, parallel"
+P04,Main post,T45x95,2,301,95,45,305,1,top cut 15 degrees; the long edge faces the seat
+P05,Near post,T45x95,2,346,95,45,350,1,top cut 15 degrees; the long edge faces the seat
+P06,Table bearer,T45x95,2,300,46,45,300,2,one 45 x 95 ripped down the middle gives two
+P07,Table plank,T45x95,2,520,88,45,520,1,45 x 95 ripped to 88 wide
+P08,Arm,T45x95,2,810,95,45,810,1,three 13 mm holes and a notch for the foot bar (HS-002)
+P09,Foot bar,T45x95,1,500,46,45,500,2,ripped from 45 x 95; round the edges
+P10,Seat board,T45x95,5,240,95,45,240,1,across the beam; round the edges
+P11,Crossbar,T45x95,1,180,45,45,180,2,"from a ripped strip, planed to 45 x 45; 13 mm hole end to end; edges rounded"
+P12,Inner cleat,T45x95,2,90,95,45,90,1,"flat under the beam, against the crosspiece"
+P13,Outer cleat,T45x95,1,90,60,45,90,1,ripped to 60 wide; flat under the beam's rear end
+P14,Front outer cleat,T45x95,1,90,48,45,90,1,ripped to 48 wide; flat under the beam's front end

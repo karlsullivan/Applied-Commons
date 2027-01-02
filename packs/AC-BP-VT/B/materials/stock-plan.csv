@@ -1,0 +1,6 @@
+stock,board,stock_length_mm,cuts,used_mm,end_trim_mm,offcut_mm
+PLY18,1,2500,"sheet 1250 wide. First crosscut at 1000. Rip the piece of 1000 into A 620 and six strips of 100: four give B 964, two give C 1000. Rip the piece of 1496 into 150, 150, 100, 100, 360 and 360. The first gives F 620 x 2, the second E 253 x 4, the two of 100 give D 524 x 2 each, the fifth G 1000, the last H 620 x 2",2248,0,252
+C24-45x95,1,3600,K 1000 x 3 + J 551 x 1,3563,0,37
+C24-45x95,2,3600,K 1000 x 1 + J 551 x 3 + 620 for both L,3289,0,311
+B45,1,3000,M 350 x 8,2828,0,172
+B45,2,3000,M 350 x 8,2828,0,172

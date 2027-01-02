@@ -1,0 +1,13 @@
+line,item,parts,description,qty_required,unit_required,purchase_qty,purchase_unit,unit_price_eur,line_total_eur,vat,price_date,supplier,make_buy_reuse,notes
+1,PLY18,all panels and cleats,"Birch plywood 18 mm, 1525 x 1525 mm",1.25,m2,1,sheet,73.11,73.11,incl. 24%,2026-12-10,Bregvald,buy,13 plies; see stock-plan.csv for the grain; a strip 1525 x 370 is left over; or reuse
+2,S6x80E,wall cleat 8 and batten 2,"Structural wood screw 6 x 80, countersunk, thread 40 mm, with an ETA (Rotho Blaas HBS680 or equal)",10,pcs,1,box of 100,,,,2026-12-29,,buy,holds the cabinet to the wall: no plain wood screw instead; see procurement.md
+3,S6x100E,retaining screws,"Structural wood screw 6 x 100, countersunk, with an ETA (Rotho Blaas HBS6100 or equal)",2,pcs,1,box of 100,,,,2026-12-29,,buy,
+4,BLT6,cabinet cleat to back,"Carriage bolt M6 x 50, DIN 603, class 4.8, zinc-plated",4,pcs,1,pack of 10,1.70,1.70,not shown,2026-12-29,Espak,buy,
+5,WSH6,cabinet cleat to back,"Washer M6, DIN 9021, 6.4 x 18 x 1.6, zinc-plated",4,pcs,1,pack of 10,1.20,1.20,not shown,2026-12-29,Espak,buy,
+6,NUT6,cabinet cleat to back,"Lock nut M6, DIN 985, zinc-plated",4,pcs,1,pack of 10,1.20,1.20,not shown,2026-12-29,Espak,buy,
+7,S4x40,carcass assembly,"Wood screw, countersunk, Torx, 4.0 x 40 mm, zinc",32,pcs,1,box of 500,14.65,14.65,incl. 24%,2026-12-12,Nordfix,buy,hold the joints while the glue sets; or reuse
+8,GLUE-D3,carcass joints and cabinet cleat,"PVA wood glue, EN 204 class D3",0.15,l,1,bottle,8.20,8.20,not shown,2026-12-29,Espak,buy,or reuse
+9,HINGE,doors,"Concealed hinge, 35 mm cup, full overlay for 18 mm sides, self-closing, with mounting plate and screws",4,pcs,4,pcs,,,,2026-12-29,,buy,two to a door
+10,EYE,doors,"Padlock eye, zinc-plated, 40 mm",2,pcs,1,pack of 2,1.30,1.30,not shown,2026-12-29,Espak,buy,one on each door
+11,S4x16,padlock eyes,"Wood screw, 4.0 x 16 mm, head to suit the eye",8,pcs,1,small pack,,,,2026-12-29,,buy,count the holes in the eyes bought; or reuse
+12,LOCK,doors,"Padlock 38 mm, long shackle",1,pcs,1,piece,1.90,1.90,not shown,2026-12-29,Espak,buy,or reuse

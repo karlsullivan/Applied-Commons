@@ -1,0 +1,537 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x backwards from the axle; y across, from the middle; z up from the ground",
+ "ground": "=SOLE",
+ "let": {
+  "G": "=controlled.gap / 2",
+  "SOLE": "=controlled.pivot_z - controlled.leg",
+  "SWING": "=degrees(atan((controlled.stop_hole - controlled.rod_d) / 2 / controlled.stop))",
+  "GRIP_1": "=controlled.pole_z + controlled.grip_at * sin(radians(controlled.angle_1)) + (controlled.pole_h / 2 - controlled.notch + controlled.pole_b / 2) * cos(radians(controlled.angle_1))",
+  "GRIP_2": "=controlled.pole_z + controlled.grip_at * sin(radians(controlled.angle_2)) + (controlled.pole_h / 2 - controlled.notch + controlled.pole_b / 2) * cos(radians(controlled.angle_2))",
+  "GRIP_3": "=controlled.pole_z + controlled.grip_at * sin(radians(controlled.angle_3)) + (controlled.pole_h / 2 - controlled.notch + controlled.pole_b / 2) * cos(radians(controlled.angle_3))"
+ },
+ "notes": {
+  "SOLE": "underside of the blade, below the ground when it works",
+  "SWING": "free swing of the stirrup each way",
+  "GRIP_1": "middle of the grip in the lowest lock hole",
+  "left out": "The cheeks' cut corners, nuts, washers and screws are not in the model."
+ },
+ "points": {},
+ "joints": [
+  [
+   "pole",
+   "grip"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "cheek-l",
+   "name": "Cheek",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.cheek_l",
+    "=controlled.ply",
+    "=controlled.cheek_h"
+   ],
+   "at": [
+    "=-controlled.nose",
+    "=-G - controlled.ply",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "cheek-r",
+   "name": "Cheek",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.cheek_l",
+    "=controlled.ply",
+    "=controlled.cheek_h"
+   ],
+   "at": [
+    "=-controlled.nose",
+    "=G",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "pack-l-1",
+   "name": "Packer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.pack_w",
+    "=controlled.ply",
+    "=controlled.pack_h"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.pack_w / 2",
+    "=-G - 2 * controlled.ply",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "pack-r-1",
+   "name": "Packer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.pack_w",
+    "=controlled.ply",
+    "=controlled.pack_h"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.pack_w / 2",
+    "=G + 1 * controlled.ply",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "pack-l-2",
+   "name": "Packer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.pack_w",
+    "=controlled.ply",
+    "=controlled.pack_h"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.pack_w / 2",
+    "=-G - 3 * controlled.ply",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "pack-r-2",
+   "name": "Packer",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.pack_w",
+    "=controlled.ply",
+    "=controlled.pack_h"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.pack_w / 2",
+    "=G + 2 * controlled.ply",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "block",
+   "name": "Middle block",
+   "material": "spruce",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.pole_h",
+    "=controlled.gap",
+    "=controlled.pack_h"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.pole_h / 2",
+    "=-G",
+    "=controlled.cheek_z"
+   ]
+  },
+  {
+   "id": "disc-1",
+   "name": "Wheel disc",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "cylinder",
+   "diameter": "=controlled.wheel_d",
+   "length": "=controlled.ply",
+   "axis": "y",
+   "at": [
+    0,
+    "=-controlled.ply",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "disc-2",
+   "name": "Wheel disc",
+   "material": "birch plywood",
+   "stock": "18 mm",
+   "shape": "cylinder",
+   "diameter": "=controlled.wheel_d",
+   "length": "=controlled.ply",
+   "axis": "y",
+   "at": [
+    0,
+    0,
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "bearing-1",
+   "name": "Bearing 6201-2RS",
+   "material": "bought",
+   "stock": "12 x 32 x 10",
+   "shape": "cylinder",
+   "diameter": "=controlled.bear_d",
+   "length": "=controlled.bear_b",
+   "axis": "y",
+   "at": [
+    0,
+    "=-controlled.ply",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "bearing-2",
+   "name": "Bearing 6201-2RS",
+   "material": "bought",
+   "stock": "12 x 32 x 10",
+   "shape": "cylinder",
+   "diameter": "=controlled.bear_d",
+   "length": "=controlled.bear_b",
+   "axis": "y",
+   "at": [
+    0,
+    "=controlled.ply - controlled.bear_b",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "tube-1",
+   "name": "Inner tube",
+   "material": "steel tube",
+   "stock": "16 mm",
+   "shape": "cylinder",
+   "diameter": 16,
+   "length": "=2 * (controlled.ply - controlled.bear_b)",
+   "axis": "y",
+   "at": [
+    0,
+    "=-controlled.ply + controlled.bear_b",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "spacer-1",
+   "name": "Spacer ring",
+   "material": "steel tube",
+   "stock": "16 mm",
+   "shape": "cylinder",
+   "diameter": 16,
+   "length": "=controlled.spacer",
+   "axis": "y",
+   "at": [
+    0,
+    "=-G",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "spacer-2",
+   "name": "Spacer ring",
+   "material": "steel tube",
+   "stock": "16 mm",
+   "shape": "cylinder",
+   "diameter": 16,
+   "length": "=controlled.spacer",
+   "axis": "y",
+   "at": [
+    0,
+    "=controlled.ply",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "axle",
+   "name": "Axle",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_short",
+   "axis": "y",
+   "at": [
+    "=0 * G",
+    "=-controlled.rod_short / 2",
+    "=controlled.wheel_d / 2"
+   ]
+  },
+  {
+   "id": "pivot",
+   "name": "Stirrup pivot",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_long",
+   "axis": "y",
+   "at": [
+    "=controlled.tool_x",
+    "=-controlled.rod_long / 2",
+    "=controlled.pivot_z"
+   ]
+  },
+  {
+   "id": "stop",
+   "name": "Stirrup stop",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_long",
+   "axis": "y",
+   "at": [
+    "=controlled.tool_x",
+    "=-controlled.rod_long / 2",
+    "=controlled.pivot_z + controlled.stop"
+   ]
+  },
+  {
+   "id": "polepin",
+   "name": "Pole pivot",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_short",
+   "axis": "y",
+   "at": [
+    "=controlled.pole_x",
+    "=-controlled.rod_short / 2",
+    "=controlled.pole_z"
+   ]
+  },
+  {
+   "id": "lock",
+   "name": "Lock rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_short",
+   "axis": "y",
+   "at": [
+    "=controlled.pole_x + controlled.lock_r * cos(radians(controlled.angle_2))",
+    "=-controlled.rod_short / 2",
+    "=controlled.pole_z + controlled.lock_r * sin(radians(controlled.angle_2))"
+   ]
+  },
+  {
+   "id": "leg-l",
+   "name": "Stirrup, leg",
+   "material": "steel S235",
+   "stock": "flat 40 x 4",
+   "shape": "box",
+   "size": [
+    "=controlled.bar_w",
+    "=controlled.bar_t",
+    "=controlled.leg + controlled.stop + controlled.leg_top - controlled.bar_t"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.bar_w / 2",
+    "=-controlled.inner / 2 - controlled.bar_t",
+    "=SOLE + controlled.bar_t"
+   ]
+  },
+  {
+   "id": "leg-r",
+   "name": "Stirrup, leg",
+   "material": "steel S235",
+   "stock": "flat 40 x 4",
+   "shape": "box",
+   "size": [
+    "=controlled.bar_w",
+    "=controlled.bar_t",
+    "=controlled.leg + controlled.stop + controlled.leg_top - controlled.bar_t"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.bar_w / 2",
+    "=controlled.inner / 2",
+    "=SOLE + controlled.bar_t"
+   ]
+  },
+  {
+   "id": "sole",
+   "name": "Stirrup, blade",
+   "material": "steel S235",
+   "stock": "flat 40 x 4",
+   "shape": "box",
+   "size": [
+    "=controlled.bar_w",
+    "=controlled.inner + 2 * controlled.bar_t",
+    "=controlled.bar_t"
+   ],
+   "at": [
+    "=controlled.tool_x - controlled.bar_w / 2",
+    "=-controlled.inner / 2 - controlled.bar_t",
+    "=SOLE"
+   ]
+  },
+  {
+   "id": "pole",
+   "name": "Pole",
+   "material": "spruce",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.pole_l",
+    "=controlled.pole_b",
+    "=controlled.pole_h"
+   ],
+   "at": [
+    "=controlled.pole_x - controlled.pole_end",
+    "=-controlled.pole_b / 2",
+    "=controlled.pole_z - controlled.pole_h / 2"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=-controlled.angle_2",
+    "about": [
+     "=controlled.pole_x",
+     0,
+     "=controlled.pole_z"
+    ]
+   }
+  },
+  {
+   "id": "grip",
+   "name": "Grip",
+   "material": "spruce",
+   "stock": "45 x 95, ripped",
+   "shape": "box",
+   "size": [
+    "=controlled.pole_b",
+    "=controlled.grip_l",
+    "=controlled.pole_b"
+   ],
+   "at": [
+    "=controlled.pole_x + controlled.grip_at - controlled.pole_b / 2",
+    "=-controlled.grip_l / 2",
+    "=controlled.pole_z + controlled.pole_h / 2 - controlled.notch"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=-controlled.angle_2",
+    "about": [
+     "=controlled.pole_x",
+     0,
+     "=controlled.pole_z"
+    ]
+   }
+  },
+  {
+   "id": "griprod",
+   "name": "Grip rod",
+   "material": "steel 8.8",
+   "stock": "M12",
+   "shape": "cylinder",
+   "diameter": "=controlled.rod_d",
+   "length": "=controlled.rod_grip",
+   "axis": "z",
+   "at": [
+    "=controlled.pole_x + controlled.grip_at",
+    0,
+    "=controlled.pole_z - controlled.pole_h / 2 - 17"
+   ],
+   "rotate": {
+    "axis": "y",
+    "deg": "=-controlled.angle_2",
+    "about": [
+     "=controlled.pole_x",
+     0,
+     "=controlled.pole_z"
+    ]
+   }
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the wheel runs 4 or more clear of each cheek",
+   "expr": "=G - controlled.ply >= 4"
+  },
+  {
+   "id": "C2",
+   "what": "the swinging stirrup stays 60 or more behind the wheel",
+   "expr": "=controlled.tool_x - controlled.bar_w / 2 - controlled.leg * sin(radians(SWING)) - controlled.wheel_d / 2 >= 60"
+  },
+  {
+   "id": "C3",
+   "what": "with the cheeks level the three holes set the blade 10, 30 and 50 deep",
+   "expr": "=abs(SOLE + 30) < 0.1 and controlled.depth_step == 20"
+  },
+  {
+   "id": "C4",
+   "what": "the grip can stand between 870 and 1050 above the ground",
+   "expr": "=GRIP_1 <= 870 and GRIP_3 >= 1050"
+  },
+  {
+   "id": "C5",
+   "what": "lock holes lie 19 or more apart",
+   "expr": "=2 * controlled.lock_r * sin(radians(controlled.angle_2 - controlled.angle_1) / 2) >= 19 and 2 * controlled.lock_r * sin(radians(controlled.angle_3 - controlled.angle_2) / 2) >= 19"
+  },
+  {
+   "id": "C6",
+   "what": "lock holes lie 20 or more inside the cheek's top and rear edge",
+   "expr": "=controlled.cheek_z + controlled.cheek_h - controlled.pole_z - controlled.lock_r * sin(radians(controlled.angle_3)) >= 20 and controlled.cheek_l - controlled.nose - controlled.pole_x - controlled.lock_r * cos(radians(controlled.angle_1)) >= 20"
+  },
+  {
+   "id": "C7",
+   "what": "the pole's lower end stays 90 or more above the ground",
+   "expr": "=controlled.pole_z - controlled.pole_end * sin(radians(controlled.angle_3)) - controlled.pole_h / 2 * cos(radians(controlled.angle_1)) >= 90"
+  },
+  {
+   "id": "C8",
+   "what": "the pole's lower end clears the middle block by 10 or more at its steepest",
+   "expr": "=controlled.pole_x - controlled.pole_end * cos(radians(controlled.angle_3)) - controlled.pole_h / 2 * sin(radians(controlled.angle_3)) - controlled.tool_x - controlled.pole_h / 2 >= 10"
+  },
+  {
+   "id": "C9",
+   "what": "the stirrup slips over the packers with 1 to 3 to spare",
+   "expr": "=1 <= controlled.inner - controlled.gap - 6 * controlled.ply and controlled.inner - controlled.gap - 6 * controlled.ply <= 3"
+  },
+  {
+   "id": "C10",
+   "what": "the holes for pivot and stop never run into each other",
+   "expr": "=controlled.stop - 2 * controlled.depth_step >= controlled.rod_d + 6"
+  },
+  {
+   "id": "C11",
+   "what": "the stirrup swings 5 to 6.5 degrees each way",
+   "expr": "=5 <= SWING and SWING <= 6.5"
+  },
+  {
+   "id": "C12",
+   "what": "the packers carry every hole 20 or more from their ends",
+   "expr": "=controlled.pivot_z - controlled.depth_step - controlled.cheek_z >= 20 and controlled.cheek_z + controlled.pack_h - controlled.pivot_z - controlled.depth_step - controlled.stop >= 20"
+  },
+  {
+   "id": "C13",
+   "what": "rods reach through wood, two washers of 3 and two lock nuts of 12, and 2 beyond",
+   "expr": "=controlled.rod_short >= controlled.gap + 2 * controlled.ply + 32 and controlled.rod_long >= controlled.inner + 2 * controlled.bar_t + 32 and controlled.rod_grip >= controlled.pole_h - controlled.notch + controlled.pole_b + 32"
+  },
+  {
+   "id": "C14",
+   "what": "20 or more of wood stay above the grip's notch",
+   "expr": "=controlled.pole_l - controlled.pole_end - controlled.grip_at - controlled.pole_b / 2 >= 20"
+  },
+  {
+   "id": "C15",
+   "what": "bearings, tube and rings fill the space between the cheeks",
+   "expr": "=abs(2 * controlled.ply + 2 * controlled.spacer - controlled.gap) < 0.1"
+  },
+  {
+   "id": "C16",
+   "what": "all wood comes out of 2700 and all rods out of 1000, cuts of 4 and 2",
+   "expr": "=controlled.pole_l + controlled.pack_h + controlled.grip_l + 12 <= 2700 and 3 * controlled.rod_short + 2 * controlled.rod_long + controlled.rod_grip + 12 <= 1000"
+  }
+ ]
+}

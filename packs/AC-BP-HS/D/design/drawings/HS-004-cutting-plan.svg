@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>HS-004 Cutting plan</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;d35637d1f5b4&quot;, &quot;revision&quot;: &quot;D&quot;, &quot;sheet&quot;: &quot;HS-004&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">HS-004  Cutting plan</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-HS revision D: shaving horse with a foot-operated swinging clamp</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:12.5 on A3. Do not scale from a screen. Sheet 4 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters d35637d1f5b4. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: not released for construction. No independent review or physical test yet.</text>
+<text x="30.00" y="40.00" font-size="3.0" text-anchor="start" class="t b">C24 45 x 95, stock length 4200 mm: 3 lengths (kerf 3, 10 mm trimmed from each end)</text>
+<text x="40.00" y="55.00" font-size="3.0" text-anchor="end" class="t">1</text>
+<rect x="44.00" y="50.00" width="336.00" height="7.60" class="part"/>
+<rect x="44.80" y="50.00" width="101.60" height="7.60" class="timber"/>
+<text x="95.60" y="53.40" font-size="2.2" text-anchor="middle" class="t">P01</text>
+<text x="95.60" y="56.60" font-size="2.0" text-anchor="middle" class="t">1270</text>
+<rect x="146.64" y="50.00" width="101.60" height="7.60" class="timber"/>
+<text x="197.44" y="53.40" font-size="2.2" text-anchor="middle" class="t">P01</text>
+<text x="197.44" y="56.60" font-size="2.0" text-anchor="middle" class="t">1270</text>
+<rect x="248.48" y="50.00" width="64.80" height="7.60" class="timber"/>
+<text x="280.88" y="53.40" font-size="2.2" text-anchor="middle" class="t">P08</text>
+<text x="280.88" y="56.60" font-size="2.0" text-anchor="middle" class="t">810</text>
+<rect x="313.52" y="50.00" width="64.80" height="7.60" class="timber"/>
+<text x="345.92" y="53.40" font-size="2.2" text-anchor="middle" class="t">P08</text>
+<text x="345.92" y="56.60" font-size="2.0" text-anchor="middle" class="t">810</text>
+<text x="40.00" y="73.00" font-size="3.0" text-anchor="end" class="t">2</text>
+<rect x="44.00" y="68.00" width="336.00" height="7.60" class="part"/>
+<rect x="44.80" y="68.00" width="41.60" height="7.60" class="timber"/>
+<text x="65.60" y="71.40" font-size="2.2" text-anchor="middle" class="t">P07</text>
+<text x="65.60" y="74.60" font-size="2.0" text-anchor="middle" class="t">520</text>
+<rect x="86.64" y="68.00" width="41.60" height="7.60" class="timber"/>
+<text x="107.44" y="71.40" font-size="2.2" text-anchor="middle" class="t">P07</text>
+<text x="107.44" y="74.60" font-size="2.0" text-anchor="middle" class="t">520</text>
+<rect x="128.48" y="68.00" width="40.00" height="7.60" class="timber"/>
+<text x="148.48" y="71.40" font-size="2.2" text-anchor="middle" class="t">P09</text>
+<text x="148.48" y="74.60" font-size="2.0" text-anchor="middle" class="t">500</text>
+<rect x="168.72" y="68.00" width="28.80" height="7.60" class="timber"/>
+<text x="183.12" y="71.40" font-size="2.2" text-anchor="middle" class="t">P02</text>
+<text x="183.12" y="74.60" font-size="2.0" text-anchor="middle" class="t">360</text>
+<rect x="197.76" y="68.00" width="28.80" height="7.60" class="timber"/>
+<text x="212.16" y="71.40" font-size="2.2" text-anchor="middle" class="t">P02</text>
+<text x="212.16" y="74.60" font-size="2.0" text-anchor="middle" class="t">360</text>
+<rect x="226.80" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="240.80" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="240.80" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="255.04" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="269.04" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="269.04" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="283.28" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="297.28" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="297.28" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="311.52" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="325.52" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="325.52" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="339.76" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="353.76" y="71.40" font-size="2.2" text-anchor="middle" class="t">P05</text>
+<text x="353.76" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="368.00" y="68.00" width="7.20" height="7.60" class="timber"/>
+<text x="371.60" y="74.60" font-size="2.2" text-anchor="middle" class="t">P12</text>
+<text x="40.00" y="91.00" font-size="3.0" text-anchor="end" class="t">3</text>
+<rect x="44.00" y="86.00" width="336.00" height="7.60" class="part"/>
+<rect x="44.80" y="86.00" width="28.00" height="7.60" class="timber"/>
+<text x="58.80" y="89.40" font-size="2.2" text-anchor="middle" class="t">P05</text>
+<text x="58.80" y="92.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="73.04" y="86.00" width="24.40" height="7.60" class="timber"/>
+<text x="85.24" y="89.40" font-size="2.2" text-anchor="middle" class="t">P04</text>
+<text x="85.24" y="92.60" font-size="2.0" text-anchor="middle" class="t">305</text>
+<rect x="97.68" y="86.00" width="24.40" height="7.60" class="timber"/>
+<text x="109.88" y="89.40" font-size="2.2" text-anchor="middle" class="t">P04</text>
+<text x="109.88" y="92.60" font-size="2.0" text-anchor="middle" class="t">305</text>
+<rect x="122.32" y="86.00" width="24.00" height="7.60" class="timber"/>
+<text x="134.32" y="89.40" font-size="2.2" text-anchor="middle" class="t">P06</text>
+<text x="134.32" y="92.60" font-size="2.0" text-anchor="middle" class="t">300</text>
+<rect x="146.56" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="156.16" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="156.16" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="166.00" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="175.60" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="175.60" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="185.44" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="195.04" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="195.04" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="204.88" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="214.48" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="214.48" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="224.32" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="233.92" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="233.92" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="243.76" y="86.00" width="14.40" height="7.60" class="timber"/>
+<text x="250.96" y="89.40" font-size="2.2" text-anchor="middle" class="t">P11</text>
+<rect x="258.40" y="86.00" width="7.20" height="7.60" class="timber"/>
+<text x="262.00" y="92.60" font-size="2.2" text-anchor="middle" class="t">P12</text>
+<rect x="265.84" y="86.00" width="7.20" height="7.60" class="timber"/>
+<text x="269.44" y="89.40" font-size="2.2" text-anchor="middle" class="t">P13</text>
+<rect x="273.28" y="86.00" width="7.20" height="7.60" class="timber"/>
+<text x="276.88" y="92.60" font-size="2.2" text-anchor="middle" class="t">P14</text>
+<text x="30.00" y="108.00" font-size="2.6" text-anchor="start" class="t">P06: one 300 mm piece ripped down the middle gives both bearers. P09 and P11: one ripped strip of each piece is used; plane P11 to 45 x 45.</text>
+<text x="30.00" y="113.00" font-size="2.6" text-anchor="start" class="t">P07 planks are ripped to 88 wide after cross-cutting. P13 and P14 are ripped from 90 mm pieces; hold them with a clamp, not by hand.</text>
+<text x="30.00" y="118.00" font-size="2.6" text-anchor="start" class="t">Cut P03, P04 and P05 square to the lengths shown, then the sloping ends.</text>
+</svg>

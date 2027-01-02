@@ -1,0 +1,134 @@
+{
+ "pack": "AC-BP-CS",
+ "revision": "A",
+ "parameters_sha256_12": "86cd82d59e7e",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "runner width leaves at least 0.05 mm side clearance in the slot",
+   "action": 9.9,
+   "resistance": 10,
+   "unit": "mm",
+   "utilisation": 0.99,
+   "pass": true,
+   "notes": "runner 9.85 mm in a 10.0 mm slot"
+  },
+  {
+   "id": "S2",
+   "title": "runner thickness leaves at least 0.5 mm below it in the slot",
+   "action": 11.5,
+   "resistance": 12,
+   "unit": "mm",
+   "utilisation": 0.9583333333333334,
+   "pass": true,
+   "notes": "runner 11.00 mm in a 12.0 mm slot; the runner never bears on the slot floor"
+  },
+  {
+   "id": "S3",
+   "title": "the fence adjusting slot takes the correction for a 5 mm/m fence error",
+   "action": 0.7291666666666666,
+   "resistance": 10.0,
+   "unit": "mm",
+   "utilisation": 0.07291666666666666,
+   "pass": true,
+   "notes": "5 mm/m gives 0.729 mm at the adjusting screw (arm 350 mm); the slot takes 10.0 mm each way"
+  },
+  {
+   "id": "S4",
+   "title": "the five-cut test board is long enough for the method",
+   "action": 200.0,
+   "resistance": 600.0,
+   "unit": "mm",
+   "utilisation": 0.3333333333333333,
+   "pass": true,
+   "notes": "the worked example measures over 600 mm; the method needs 200 mm or more"
+  },
+  {
+   "id": "S5",
+   "title": "a knob-clamped length stop resists the work's side push with the safety factor",
+   "action": 225.0,
+   "resistance": 562.5,
+   "unit": "N",
+   "utilisation": 0.4,
+   "pass": true,
+   "notes": "3 N m on M8 gives 1875 N preload and 562 N slip resistance (mu 0.15, 2 faces)"
+  },
+  {
+   "id": "S6",
+   "title": "the guard stud preload is within the epoxied nut's assumed uplift (assumption A3)",
+   "action": 625.0,
+   "resistance": 1200,
+   "unit": "N",
+   "utilisation": 0.5208333333333334,
+   "pass": true,
+   "notes": "1 N m on M8 gives 625 N; assumed uplift resistance 1200 N - confirm by review and test T6"
+  },
+  {
+   "id": "S7",
+   "title": "the hold-down block's bearing pressure on the work is low",
+   "action": 0.2604166666666667,
+   "resistance": 14.53846153846154,
+   "unit": "N/mm2",
+   "utilisation": 0.01791225749559083,
+   "pass": true,
+   "notes": "625 N over a 40 x 60 mm block; C24 f_c,0,d = 14.5 N/mm2"
+  },
+  {
+   "id": "S8",
+   "title": "the guard arm cap's bending and deflection under the hold-down force",
+   "action": 2.8935185185185186,
+   "resistance": 22.5,
+   "unit": "N/mm2",
+   "utilisation": 0.1286008230452675,
+   "pass": true,
+   "notes": "625 N at 15 mm from the block: stress 2.89 N/mm2, deflection 0.004 mm"
+  },
+  {
+   "id": "S9",
+   "title": "the guard reaction block's through-bolts keep the block clamped to the fence",
+   "action": 37500.0,
+   "resistance": 137499.99999999997,
+   "unit": "Nmm",
+   "utilisation": 0.27272727272727276,
+   "pass": true,
+   "notes": "37500 N m at the fence; bolt preload 4167 N over 33 mm spacing gives 137500 Nmm"
+  },
+  {
+   "id": "S10",
+   "title": "a stop plate registers the full work thickness",
+   "action": 45,
+   "resistance": 60,
+   "unit": "mm",
+   "utilisation": 0.75,
+   "pass": true,
+   "notes": "work up to 45 mm thick; the plate stands 60 mm above the base"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.99,
+ "governing_check": "S1",
+ "model_checks": "design/model.json checks C1 to C14 are run by tools/model.py, not by this file",
+ "notes": {
+  "runner_width_mm": 9.85,
+  "runner_thickness_mm": 11.0,
+  "five_cut_example": {
+   "mm_per_m": 2.0833333333333335,
+   "deg": 0.11936603462520555,
+   "move_mm": 0.7291666666666666
+  },
+  "stop_preload_N": 1875.0,
+  "stop_resistance_N": 562.5,
+  "guard_preload_N": 625.0,
+  "sled_mass_kg": 5.5
+ },
+ "assumptions": [
+  "A1: the saw section of design/parameters.json holds reference placeholders; the builder measures the saw and re-runs this file and tools/model.py before building.",
+  "A2: the torque-preload relation T = K F d with K = 0.2 for plain dry steel threads; hand-tightened knobs scatter widely, so the checks use a low torque and a low friction coefficient.",
+  "A3: the epoxied M8 nut in the plywood arm cap resists 1200 N uplift (parameters.json materials.insert_uplift_assumed_N); this is an assumption, not a tested value: the independent review and physical test T6 must confirm it.",
+  "A4: the guard through-bolts are tightened to 5 N m; the joint is checked as staying clamped, so friction at the block-fence interface is not needed for S9.",
+  "A5: runners of hardwood are fitted in the season of use; PE-UHMW bar is the alternative for a stable fit. A timber runner moves with humidity.",
+  "A6: the five-cut test board is turned the same way between cuts with the same edge to the fence, and is at least 200 mm between the measurements.",
+  "A7: plywood strengths use the weaker direction of the Metsä Wood formwork data; C24 values from EN 338:2016 Table 1."
+ ]
+}

@@ -1,0 +1,16 @@
+stock,board,stock_length_mm,cuts,used_mm,end_trim_mm,offcut_mm
+ASPEN,1 to 2,1200,3 strips of 24 each: A 470 x 2,943,0,257
+ASPEN,3 to 4,1200,3 strips of 24 each: B 414 x 2,831,0,369
+ASPEN,5,1200,2 strips C 430 x 2; 1 strip K 374 x 2,863,0,337
+ASPEN,6,1200,2 strips D 530 x 2; 1 strip E 520 x 2,1063,0,137
+ASPEN,7 to 8,1200,4 strips of 17 each: F 470 x 2; two strips spare,943,0,257
+ASPEN,9,1200,2 strips of 24: G 560 x 2; H 70 x 4 out of board 10,1123,0,77
+PLY6,1,1525,"697 x 2 along, 630 x 2 across; strip 259: 560 x 2",1397,0,128
+PLY6,2,1525,"697 x 2 along, 652 x 2 across",1397,0,128
+PLY6,3,1525,744 + 630 along; 652 x 2 and 538 x 2 across,1377,0,148
+B45,1 to 2,3000,697 x 4,2797,0,203
+B45,3,3000,540 x 5,2712,0,288
+B45,4,3000,540 + 562 x 4,2800,0,200
+B45,5,3000,562 x 2 + 560 + 538 x 2,2772,0,228
+B45,6,3000,744 x 2,1491,0,1509
+MESH,1,1500,"436 x 3 along, 436 x 2 across",1314,0,186

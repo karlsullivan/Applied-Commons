@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-004 Cutting plans</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-004&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-004  Cutting plans</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:20 (timber), 1:15 (sheet) on A3. Do not scale from a screen. Sheet 4 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="34.00" font-size="3.0" text-anchor="start" class="t b">Timber 45 x 95 C24, stock length 3600 mm: 3 lengths for the pair (kerf 3, 10 mm trimmed from each end)</text>
+<text x="26.00" y="43.50" font-size="2.8" text-anchor="end" class="t">1</text>
+<rect x="30.00" y="40.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="40.00" width="45.00" height="4.75" class="timber"/>
+<text x="53.00" y="43.60" font-size="2.2" text-anchor="middle" class="t">P01 900</text>
+<rect x="75.65" y="40.00" width="45.00" height="4.75" class="timber"/>
+<text x="98.15" y="43.60" font-size="2.2" text-anchor="middle" class="t">P01 900</text>
+<rect x="120.80" y="40.00" width="30.50" height="4.75" class="timber"/>
+<text x="136.05" y="43.60" font-size="2.2" text-anchor="middle" class="t">P05 610</text>
+<rect x="151.45" y="40.00" width="30.50" height="4.75" class="timber"/>
+<text x="166.70" y="43.60" font-size="2.2" text-anchor="middle" class="t">P05 610</text>
+<rect x="182.10" y="40.00" width="22.05" height="4.75" class="timber"/>
+<text x="193.13" y="43.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<text x="26.00" y="57.50" font-size="2.8" text-anchor="end" class="t">2</text>
+<rect x="30.00" y="54.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="45.65" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="60.95" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="76.10" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="91.40" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="106.55" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="121.85" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="137.00" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="152.30" y="54.00" width="30.30" height="4.75" class="timber"/>
+<text x="167.45" y="57.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="182.75" y="54.00" width="22.05" height="4.75" class="timber"/>
+<text x="193.78" y="57.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<text x="26.00" y="71.50" font-size="2.8" text-anchor="end" class="t">3</text>
+<rect x="30.00" y="68.00" width="180.00" height="4.75" class="part"/>
+<rect x="30.50" y="68.00" width="30.30" height="4.75" class="timber"/>
+<text x="45.65" y="71.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="60.95" y="68.00" width="30.30" height="4.75" class="timber"/>
+<text x="76.10" y="71.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="91.40" y="68.00" width="30.30" height="4.75" class="timber"/>
+<text x="106.55" y="71.60" font-size="2.2" text-anchor="middle" class="t">P02 606</text>
+<rect x="121.85" y="68.00" width="22.05" height="4.75" class="timber"/>
+<text x="132.88" y="71.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<rect x="144.05" y="68.00" width="22.05" height="4.75" class="timber"/>
+<text x="155.08" y="71.60" font-size="2.2" text-anchor="middle" class="t">P04 441</text>
+<rect x="166.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="171.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<rect x="176.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="181.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<rect x="186.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="191.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<rect x="196.25" y="68.00" width="9.85" height="4.75" class="timber"/>
+<text x="201.18" y="71.60" font-size="2.2" text-anchor="middle" class="t">P03 197</text>
+<text x="30.00" y="94.00" font-size="3.0" text-anchor="start" class="t b">Plywood sheet 1: 1525 x 1525 x 18</text>
+<rect x="30.00" y="98.00" width="101.67" height="101.67" class="part"/>
+<rect x="30.33" y="98.33" width="34.00" height="30.00" class="ply"/>
+<text x="47.33" y="113.33" font-size="2.4" text-anchor="middle" class="t">P07 510 x 450</text>
+<rect x="64.53" y="98.33" width="34.00" height="30.00" class="ply"/>
+<text x="81.53" y="113.33" font-size="2.4" text-anchor="middle" class="t">P07 510 x 450</text>
+<rect x="98.73" y="98.33" width="18.67" height="13.33" class="ply"/>
+<text x="108.07" y="105.00" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<rect x="30.33" y="128.53" width="18.67" height="13.33" class="ply"/>
+<text x="39.67" y="135.20" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<rect x="49.20" y="128.53" width="18.67" height="13.33" class="ply"/>
+<text x="58.53" y="135.20" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<rect x="68.07" y="128.53" width="18.67" height="13.33" class="ply"/>
+<text x="77.40" y="135.20" font-size="2.4" text-anchor="middle" class="t">P06 280 x 200</text>
+<text x="30.00" y="205.67" font-size="2.4" text-anchor="start" class="t">Cut each gusset from its rectangle to the outline on SH-002. Legs: mark both angled ends from one edge before cutting.</text>
+</svg>

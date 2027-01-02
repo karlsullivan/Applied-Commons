@@ -1,0 +1,23 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+A,Tray side,ASPEN,12,470,28,24,1200,6,both variants
+B,Tray cross piece,ASPEN,12,414,28,24,1200,6,both variants
+C,Post,ASPEN,4,430,28,24,1200,6,both variants
+K,"Back stop, keeper",ASPEN,2,374,28,24,1200,9,both variants
+D,Rail,ASPEN,4,530,28,24,1200,6,both variants
+F,Runner,ASPEN,12,470,28,17,1200,8,both variants
+E,Ledger,ASPEN,2,520,28,24,1200,6,cabinet
+G,Wall cleat,ASPEN,2,560,28,24,1200,6,cabinet
+H,Foot,ASPEN,4,70,70,28,1200,16,cabinet; from the spare board
+M,Mesh,MESH,6,436,436,2,1500,6,both variants
+P1,Side skin,PLY6,4,697,630,6,1525,4,cabinet
+P2,Top and bottom skin,PLY6,4,697,652,6,1525,4,cabinet
+P3,Door skin,PLY6,2,744,652,6,1525,2,cabinet
+P4,Back skin,PLY6,2,630,538,6,1525,2,cabinet
+P5,Heater wall half,PLY6,2,560,259,6,1525,2,cabinet
+Q1,"Batten, side, top, bottom",B45,8,697,45,45,3000,4,cabinet
+Q2,"Batten, side and back",B45,6,540,45,45,3000,5,cabinet
+Q3,"Batten, top, bottom, door",B45,6,562,45,45,3000,5,cabinet
+Q4,"Batten, back",B45,2,538,45,45,3000,5,cabinet
+Q5,"Batten, door",B45,2,744,45,45,3000,4,cabinet
+Q6,Seam post,B45,1,560,45,45,3000,5,cabinet
+L,Heater plate,ALU3,2,400,220,3,400,1,cabinet

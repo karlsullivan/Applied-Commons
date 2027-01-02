@@ -1,0 +1,17 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+A,Outer beam,C24-45x145,4,652,145,45,3600,4,
+B,Middle beam,C24-45x145,2,460,145,45,3600,2,
+C,Post,C24-45x95,2,946,95,45,5400,2,
+D,Leg,C24-45x95,4,475,95,45,5400,4,
+E,Foot,C24-45x95,2,700,95,45,5400,2,
+F,Bed layer,PLY18,2,330,300,18,1525,4,
+G,Pressing plate layer,PLY18,2,280,280,18,1525,5,
+H,Head pad layer,PLY18,2,180,171,18,1525,8,
+J,Block layer,PLY18,6,170,170,18,1525,8,three blocks of two
+K,Spacer,PLY18,12,145,95,18,1525,15,
+L,Steel plate,FLAT80x10,6,171,80,10,1050,6,"4 end plates, 2 ram pads"
+M,Slat,ASPEN,80,280,28,10,1200,24,"6 strips from a board, 4 from a strip"
+N,"Form, outer side",ASPEN,2,306,50,28,1200,2,
+O,"Form, inner side",ASPEN,2,250,50,28,1200,2,
+P,"Rim, long",ASPEN,2,280,28,10,1200,4,from strips left over
+Q,"Rim, short",ASPEN,2,260,28,10,1200,4,from strips left over

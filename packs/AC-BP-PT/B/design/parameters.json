@@ -1,0 +1,429 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-PT",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "B",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Modular polytunnel with a timber frame",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "controlled": {
+  "half_width": {
+   "value": 1450,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle of the tunnel to the posts' centre line"
+  },
+  "eave_z": {
+   "value": 1000,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): centre lines of post and rafter meet"
+  },
+  "pitch": {
+   "value": 45,
+   "unit": "deg",
+   "source": "design choice (design-basis.md): sheds snow"
+  },
+  "frame_pitch": {
+   "value": 1000,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "frames": {
+   "value": 7,
+   "unit": "count",
+   "source": "design choice (design-basis.md): two modules of 3 m"
+  },
+  "module": {
+   "value": 3000,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "tb": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "td": {
+   "value": 95,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "post_bottom": {
+   "value": 100,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): above the ground"
+  },
+  "stub_length": {
+   "value": 1050,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): four from one 4200 mm length"
+  },
+  "stub_depth": {
+   "value": 700,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "cleat_length": {
+   "value": 300,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "heel_length": {
+   "value": 300,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "heel_top": {
+   "value": 50,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): below the ground"
+  },
+  "board_t": {
+   "value": 22,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "board_w": {
+   "value": 100,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "base_t": {
+   "value": 28,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "base_w": {
+   "value": 145,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "mid_slope": {
+   "value": 1050,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle rail, from the eave along the rafter"
+  },
+  "plate_t": {
+   "value": 12,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "plate_arm": {
+   "value": 330,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "plate_l": {
+   "value": 646,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): blank"
+  },
+  "plate_w": {
+   "value": 213,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): blank"
+  },
+  "ridge_arm": {
+   "value": 110,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "ridge_plate_l": {
+   "value": 225,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): blank"
+  },
+  "ridge_plate_w": {
+   "value": 180,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): blank"
+  },
+  "door_w": {
+   "value": 850,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "door_h": {
+   "value": 1800,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "stud_x": {
+   "value": 475,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle of the tunnel to the door stud's centre line"
+  },
+  "header_z": {
+   "value": 1840,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): underside"
+  },
+  "bed_width": {
+   "value": 1171,
+   "unit": "mm",
+   "source": "AC-BP-RB revision A"
+  }
+ },
+ "hardware": {
+  "screw_d": {
+   "value": 4.5,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "screw_root_d": {
+   "value": 3.0,
+   "unit": "mm",
+   "source": "assumption A4"
+  },
+  "screw45": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "screw55": {
+   "value": 55,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "screw75": {
+   "value": 75,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rows": {
+   "value": 3,
+   "unit": "count",
+   "source": "design choice (design-basis.md)"
+  },
+  "row_pitch": {
+   "value": 16,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle row on the centre line; pilot holes of 3"
+  },
+  "columns": {
+   "value": 5,
+   "unit": "count",
+   "source": "design choice (design-basis.md)"
+  },
+  "column_pitch": {
+   "value": 56,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "first": {
+   "value": 60,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): from the joint"
+  },
+  "offset": {
+   "value": 28,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): the other face's screws, further along"
+  },
+  "ridge_screws": {
+   "value": 4,
+   "unit": "count",
+   "source": "design choice (design-basis.md): each rafter, each face"
+  },
+  "lap_screws": {
+   "value": 8,
+   "unit": "count",
+   "source": "design choice (design-basis.md): post to stub"
+  },
+  "cleat_screws": {
+   "value": 6,
+   "unit": "count",
+   "source": "design choice (design-basis.md): each cleat pair to the stub"
+  },
+  "hip_screws": {
+   "value": 3,
+   "unit": "count",
+   "source": "design choice (design-basis.md): hip board at each post"
+  },
+  "brace_screws": {
+   "value": 4,
+   "unit": "count",
+   "source": "design choice (design-basis.md): each end"
+  },
+  "clamp_pitch": {
+   "value": 250,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  }
+ },
+ "duty": {
+  "snow_sk": {
+   "value": 1.75,
+   "unit": "kN/m2",
+   "source": "sources/sources.md S1: highest zone of Estonia"
+  },
+  "mu": {
+   "value": 0.4,
+   "unit": "-",
+   "source": "EN 1991-1-3 5.3.3 at 45 degrees, snow free to slide off"
+  },
+  "wind_vb": {
+   "value": 21,
+   "unit": "m/s",
+   "source": "sources/sources.md S1"
+  },
+  "terrain": {
+   "value": "II",
+   "unit": "text",
+   "source": "design choice (design-basis.md): open country"
+  },
+  "self": {
+   "value": 0.06,
+   "unit": "kN/m",
+   "source": "assumption A1: timber, boards and film on one metre of frame"
+  },
+  "gamma_G": {
+   "value": 1.35,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "gamma_G_low": {
+   "value": 0.9,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "gamma_Q": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "psi_snow": {
+   "value": 0.5,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "psi_wind": {
+   "value": 0.6,
+   "unit": "-",
+   "source": "EN 1990"
+  },
+  "hang": {
+   "value": 150,
+   "unit": "N",
+   "source": "design choice (design-basis.md): crop strings and tools on one frame"
+  }
+ },
+ "materials": {
+  "f_m_k": {
+   "value": 24,
+   "unit": "N/mm2",
+   "source": "C24, EN 338"
+  },
+  "f_c0_k": {
+   "value": 21,
+   "unit": "N/mm2",
+   "source": "C24, EN 338"
+  },
+  "f_v_k": {
+   "value": 4.0,
+   "unit": "N/mm2",
+   "source": "C24, EN 338; k_cr 0.67"
+  },
+  "E": {
+   "value": 11000,
+   "unit": "N/mm2",
+   "source": "C24, EN 338"
+  },
+  "E05": {
+   "value": 7400,
+   "unit": "N/mm2",
+   "source": "C24, EN 338"
+  },
+  "rho_k": {
+   "value": 350,
+   "unit": "kg/m3",
+   "source": "C24, EN 338"
+  },
+  "rho_board": {
+   "value": 310,
+   "unit": "kg/m3",
+   "source": "as C16, EN 338"
+  },
+  "f_board": {
+   "value": 16,
+   "unit": "N/mm2",
+   "source": "as C16: boards are not strength graded"
+  },
+  "k_mod_snow": {
+   "value": 0.65,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, service class 3, medium-term"
+  },
+  "k_mod_wind": {
+   "value": 0.9,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, service class 3, instantaneous"
+  },
+  "gamma_M": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 2.3"
+  },
+  "ply_rho_k": {
+   "value": 630,
+   "unit": "kg/m3",
+   "source": "assumption A4: birch plywood"
+  },
+  "ply_f_m": {
+   "value": 35,
+   "unit": "N/mm2",
+   "source": "assumption A4: weaker direction, on edge"
+  },
+  "screw_f_u": {
+   "value": 600,
+   "unit": "N/mm2",
+   "source": "assumption A4"
+  },
+  "screw_f_head_k": {
+   "value": 10,
+   "unit": "N/mm2",
+   "source": "assumption A4"
+  },
+  "screw_head": {
+   "value": 8,
+   "unit": "mm",
+   "source": "assumption A4: measure the screw bought"
+  },
+  "soil_gamma": {
+   "value": 17,
+   "unit": "kN/m3",
+   "source": "assumption A3"
+  },
+  "soil_kp": {
+   "value": 3.0,
+   "unit": "-",
+   "source": "assumption A3: friction 30 degrees"
+  },
+  "soil_bearing": {
+   "value": 100,
+   "unit": "kN/m2",
+   "source": "assumption A3: 700 mm deep"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: both must pass before any cutting.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}

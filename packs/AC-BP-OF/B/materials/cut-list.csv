@@ -1,0 +1,10 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01A,Top panel A (left),PLY18,1,534,1000,18,534,,edges at the gaps and the saw side chamfered 2 mm
+P01B,Top panel B (middle),PLY18,1,268,1000,18,268,,edges at the gaps and the saw side chamfered 2 mm
+P01C,Top panel C (right),PLY18,1,684,1000,18,684,,edges at the gaps and the saw side chamfered 2 mm
+P02,Shelf,PLY18,1,1450,950,18,1450,,corner notches 140 x 135 mm; a 140 x 90 mm notch at each end for the middle legs
+P03,Leg lamina,T45x95,12,860,95,45,860,,"two laminae glued and screwed make one leg; six legs, two of them middle legs"
+P04,Long rail,T45x95,5,1360,95,45,1360,,"two upper, two lower, one middle (upper)"
+P05,Short rail,T45x95,4,950,95,45,950,,"two upper, two lower"
+P06,Back brace,T45x95,1,1509,95,45,1538,,"ends parallel, cut at 73.9 deg to the long edges; length along each long edge"
+P07,End brace,T45x95,2,1036,95,45,1079,,"ends parallel, cut at 66.5 deg to the long edges; length along each long edge"

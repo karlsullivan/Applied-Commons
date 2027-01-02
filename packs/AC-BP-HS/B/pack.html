@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AC-BP-HS revision B: Shaving horse with a foot-operated swinging clamp</title><style>body{font-family:DejaVu Sans,Arial,sans-serif;max-width:1100px;margin:auto;padding:1em;color:#111;line-height:1.45}.banner{background:#c00000;color:#fff;padding:.7em 1em;font-weight:bold}table{border-collapse:collapse;margin:.6em 0;font-size:.85em}td,th{border:1px solid #999;padding:.25em .4em;vertical-align:top}th{background:#eee}figure{margin:1em 0}figure svg{width:100%;height:auto;border:1px solid #ccc}code{background:#f2f2f2;padding:0 .2em}section{border-top:2px solid #333;margin-top:2em}@media print{.banner{color:#c00000;background:none;border:2px solid #c00000}section{page-break-before:always}}</style></head><body>
+<div class="banner" role="alert">DRAFT, NOT BUILD-READY: independent review and physical tests are outstanding.</div>
+<nav><a href="#summary">Summary</a> | <a href="#drawings">Drawings</a> | <a href="#basis">Design basis</a> | <a href="#materials">Materials</a> | <a href="#assembly">Assembly</a> | <a href="#calc">Calculations</a> | <a href="#risk">Risk assessment</a> | <a href="#review">Review</a> | <a href="#commissioning">Commissioning</a> | <a href="#operation">Operating guide</a> | <a href="#maintenance">Maintenance</a> | <a href="#economics">Economics</a> | <a href="#evidence">Evidence</a> | <a href="#sources">Sources</a> | <a href="#selection">Design selection</a> | <a href="#attribution">Attribution</a> | <a href="#changelog">Change log</a></nav>
+<section id="summary"><h2>AC-BP-HS revision B: Shaving horse with a foot-operated swinging clamp</h2>
+<p><strong>Status: DRAFT, NOT BUILD-READY.</strong> The files agree with each other and the calculations pass. It has not been built, tested or independently reviewed. Blockers: <code>manifest.json</code>, <code>status.blockers</code>.</p>
+<p>A bench you sit astride to shave wood with a drawknife or spokeshave. Pushing a bar with your feet swings a frame that clamps the work under a crossbar, leaving both hands on the tool. It is the English form of the shaving horse, made from one size of construction timber.</p>
+<table><thead><tr><th>Work</th><th>5 to 95 mm thick; up to about 170 mm wide; any length that balances</th></tr></thead><tbody><tr><td>Hold</td><td>at least 260 N at a foot push of 350 N, with friction 0.3</td></tr><tr><td>Size</td><td>1270 x 500 mm, 840 mm high; seat 450 mm; about 21 kg</td></tr><tr><td>User</td><td>one, at most 120 kg</td></tr><tr><td>Materials</td><td>3 lengths of 45 x 95 C18 at 4200 mm; 62 screws 6 x 80; one M12 and one M10 rod, 1 m each</td></tr><tr><td>Cost</td><td>Total 102.47 EUR (Estonia and Finland, retail, prices checked 2026-12-29).</td></tr><tr><td>Calculations</td><td>all checks pass; largest utilisation 0.99 (SETOUT-ARM-EDGE); engineering/calculations/results.md</td></tr></tbody></table>
+<h3>Contents</h3>
+<ul><li><code>pack.html</code>: the whole pack in one file that opens offline.</li><li><code>design-basis.md</code>; <code>design/parameters.json</code>: the controlled dimensions, from which every derived file comes.</li><li><code>design/drawings/</code>: HS-001 general arrangement, HS-002 parts, HS-003 joints and clamp, HS-004 cutting plan, nameplate. <code>design/cad/</code>: OpenSCAD and STL.</li><li><code>materials/</code>: BOM, cut list, stock plan, dated prices, tools, procurement.</li><li><code>construction/instructions.md</code> with step figures.</li><li><code>engineering/</code>: calculations, risk assessment, review record.</li><li><code>commissioning/</code>: acceptance tests and blank test record. <code>operation/</code>: operating guide, maintenance.</li><li><code>tools/</code>: <code>build.py</code> regenerates the derived files, <code>check.py</code> checks them, <code>test_pack.py</code> tests the checks.</li></ul>
+<p>To change a dimension, edit <code>design/parameters.json</code>, then run <code>python3 tools/build.py</code> and <code>python3 tools/check.py</code>.</p></section>
+<section id="drawings"><h1>Drawings</h1><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>HS-001 General arrangement</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;overall_height&quot;: &quot;840&quot;, &quot;overall_length&quot;: &quot;1270&quot;, &quot;overall_width&quot;: &quot;500&quot;, &quot;pivot_height&quot;: &quot;470&quot;, &quot;pivot_x&quot;: &quot;715&quot;, &quot;seat_height&quot;: &quot;450&quot;}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;, &quot;sheet&quot;: &quot;HS-001&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">HS-001  General arrangement</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-HS revision B: shaving horse with a foot-operated swinging clamp</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10 (isometric not to scale) on A3. Do not scale from a screen. Sheet 1 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 5ca3bec7d10d. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="32.00" font-size="3.0" text-anchor="start" class="t b">SIDE VIEW (seat at the left; clamp closed on 30 mm work)</text>
+<polygon points="123.26,124.63 132.06,121.06 101.62,46.00 92.82,49.57 120.72,118.38 124.98,116.65 126.67,120.82 122.41,122.55" class="timber"/>
+<polygon points="41.50,130.00 46.00,130.00 46.00,99.00 41.50,99.00" class="timber"/>
+<polygon points="162.20,130.00 166.70,130.00 166.70,99.00 162.20,99.00" class="timber"/>
+<polygon points="106.75,102.50 116.25,102.50 116.25,74.96 106.75,72.41" class="timber"/>
+<polygon points="89.75,102.50 99.25,102.50 99.25,70.40 89.75,67.85" class="timber"/>
+<polygon points="40.00,99.00 167.00,99.00 167.00,89.50 40.00,89.50" class="timber"/>
+<polygon points="89.94,72.67 118.92,80.43 120.11,75.99 91.13,68.22" class="timber"/>
+<polygon points="88.84,67.61 139.06,81.07 140.23,76.72 90.00,63.26" class="timber"/>
+<polygon points="40.00,99.00 167.00,99.00 167.00,89.50 40.00,89.50" class="timber"/>
+<polygon points="89.94,72.67 118.92,80.43 120.11,75.99 91.13,68.22" class="timber"/>
+<polygon points="50.50,103.50 60.00,103.50 60.00,99.00 50.50,99.00" class="timber"/>
+<polygon points="148.20,103.50 157.70,103.50 157.70,99.00 148.20,99.00" class="timber"/>
+<polygon points="40.00,103.50 46.00,103.50 46.00,99.00 40.00,99.00" class="timber"/>
+<polygon points="162.20,103.50 167.00,103.50 167.00,99.00 162.20,99.00" class="timber"/>
+<polygon points="88.84,67.61 139.06,81.07 140.23,76.72 90.00,63.26" class="timber"/>
+<polygon points="106.75,102.50 116.25,102.50 116.25,74.96 106.75,72.41" class="timber"/>
+<polygon points="89.75,102.50 99.25,102.50 99.25,70.40 89.75,67.85" class="timber"/>
+<polygon points="99.91,62.81 104.26,63.98 105.42,59.63 101.08,58.47" class="timber"/>
+<polygon points="40.00,89.50 49.50,89.50 49.50,85.00 40.00,85.00" class="timber"/>
+<polygon points="49.50,89.50 59.00,89.50 59.00,85.00 49.50,85.00" class="timber"/>
+<polygon points="59.00,89.50 68.50,89.50 68.50,85.00 59.00,85.00" class="timber"/>
+<polygon points="68.50,89.50 78.00,89.50 78.00,85.00 68.50,85.00" class="timber"/>
+<polygon points="78.00,89.50 87.50,89.50 87.50,85.00 78.00,85.00" class="timber"/>
+<polygon points="123.26,124.63 132.06,121.06 101.62,46.00 92.82,49.57 120.72,118.38 124.98,116.65 126.67,120.82 122.41,122.55" class="timber"/>
+<polygon points="110.90,83.60 112.10,83.60 112.10,82.40 110.90,82.40" class="block"/>
+<polygon points="102.07,61.82 103.27,61.82 103.27,60.62 102.07,60.62" class="block"/>
+<polygon points="46.00,108.50 50.50,108.50 50.50,99.00 46.00,99.00" class="timber"/>
+<polygon points="157.70,108.50 162.20,108.50 162.20,99.00 157.70,99.00" class="timber"/>
+<polygon points="41.50,130.00 46.00,130.00 46.00,99.00 41.50,99.00" class="timber"/>
+<polygon points="162.20,130.00 166.70,130.00 166.70,99.00 162.20,99.00" class="timber"/>
+<polygon points="122.41,122.55 126.67,120.82 124.98,116.65 120.72,118.38" class="timber"/>
+<polygon points="84.89,61.89 122.56,71.99 123.34,69.09 85.67,59.00" class="load"/>
+<circle cx="111.50" cy="83.00" r="0.70" class="hole"/>
+<line x1="36.00" y1="130.00" x2="173.00" y2="130.00" class="ground"/>
+<line x1="40.00" y1="130.00" x2="40.00" y2="146.50" class="thin"/>
+<line x1="167.00" y1="130.00" x2="167.00" y2="146.50" class="thin"/>
+<line x1="40.00" y1="145.00" x2="167.00" y2="145.00" class="dim"/>
+<line x1="39.00" y1="146.00" x2="41.00" y2="144.00" class="dim"/>
+<line x1="166.00" y1="146.00" x2="168.00" y2="144.00" class="dim"/>
+<text x="103.50" y="144.00" font-size="2.5" text-anchor="middle" class="t" data-dim="overall_length" data-value="1270">1270</text>
+<line x1="40.00" y1="130.00" x2="40.00" y2="140.50" class="thin"/>
+<line x1="111.50" y1="130.00" x2="111.50" y2="140.50" class="thin"/>
+<line x1="40.00" y1="139.00" x2="111.50" y2="139.00" class="dim"/>
+<line x1="39.00" y1="140.00" x2="41.00" y2="138.00" class="dim"/>
+<line x1="110.50" y1="140.00" x2="112.50" y2="138.00" class="dim"/>
+<text x="75.75" y="138.00" font-size="2.5" text-anchor="middle" class="t" data-dim="pivot_x" data-value="715">715</text>
+<line x1="40.00" y1="85.00" x2="33.50" y2="85.00" class="thin"/>
+<line x1="40.00" y1="130.00" x2="33.50" y2="130.00" class="thin"/>
+<line x1="35.00" y1="85.00" x2="35.00" y2="130.00" class="dim"/>
+<line x1="34.00" y1="86.00" x2="36.00" y2="84.00" class="dim"/>
+<line x1="34.00" y1="131.00" x2="36.00" y2="129.00" class="dim"/>
+<text x="34.00" y="107.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 34.00 107.50)" data-dim="seat_height" data-value="450">450</text>
+<line x1="167.00" y1="83.00" x2="173.50" y2="83.00" class="thin"/>
+<line x1="167.00" y1="130.00" x2="173.50" y2="130.00" class="thin"/>
+<line x1="172.00" y1="83.00" x2="172.00" y2="130.00" class="dim"/>
+<line x1="171.00" y1="84.00" x2="173.00" y2="82.00" class="dim"/>
+<line x1="171.00" y1="131.00" x2="173.00" y2="129.00" class="dim"/>
+<text x="171.00" y="106.50" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 171.00 106.50)" data-dim="pivot_height" data-value="470">470</text>
+<line x1="167.00" y1="46.00" x2="180.50" y2="46.00" class="thin"/>
+<line x1="167.00" y1="130.00" x2="180.50" y2="130.00" class="thin"/>
+<line x1="179.00" y1="46.00" x2="179.00" y2="130.00" class="dim"/>
+<line x1="178.00" y1="47.00" x2="180.00" y2="45.00" class="dim"/>
+<line x1="178.00" y1="131.00" x2="180.00" y2="129.00" class="dim"/>
+<text x="178.00" y="88.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 178.00 88.00)" data-dim="overall_height" data-value="840">840</text>
+<text x="205.00" y="32.00" font-size="3.0" text-anchor="start" class="t b">END VIEW (from the front)</text>
+<polygon points="239.69,99.00 229.86,99.00 221.55,130.00 231.38,130.00" class="timber"/>
+<polygon points="258.62,130.00 268.45,130.00 260.14,99.00 250.31,99.00" class="timber"/>
+<polygon points="240.50,103.50 249.50,103.50 249.50,99.00 240.50,99.00" class="timber"/>
+<polygon points="233.00,89.50 257.00,89.50 257.00,85.00 233.00,85.00" class="timber"/>
+<polygon points="227.00,108.50 263.00,108.50 263.00,99.00 227.00,99.00" class="timber"/>
+<polygon points="233.00,89.50 257.00,89.50 257.00,85.00 233.00,85.00" class="timber"/>
+<polygon points="240.50,103.50 249.50,103.50 249.50,99.00 240.50,99.00" class="timber"/>
+<polygon points="233.00,89.50 257.00,89.50 257.00,85.00 233.00,85.00" class="timber"/>
+<polygon points="233.00,89.50 257.00,89.50 257.00,85.00 233.00,85.00" class="timber"/>
+<polygon points="233.00,89.50 257.00,89.50 257.00,85.00 233.00,85.00" class="timber"/>
+<polygon points="236.00,102.50 240.50,102.50 240.50,67.85 236.00,67.85" class="timber"/>
+<polygon points="249.50,102.50 254.00,102.50 254.00,67.85 249.50,67.85" class="timber"/>
+<polygon points="228.75,61.82 261.25,61.82 261.25,60.62 228.75,60.62" class="block"/>
+<polygon points="236.00,63.98 254.00,63.98 254.00,58.47 236.00,58.47" class="timber"/>
+<polygon points="228.75,83.60 261.25,83.60 261.25,82.40 228.75,82.40" class="block"/>
+<polygon points="236.00,102.50 240.50,102.50 240.50,72.41 236.00,72.41" class="timber"/>
+<polygon points="249.50,102.50 254.00,102.50 254.00,72.41 249.50,72.41" class="timber"/>
+<polygon points="240.50,80.43 245.00,80.43 245.00,68.22 240.50,68.22" class="timber"/>
+<polygon points="245.00,80.43 249.50,80.43 249.50,68.22 245.00,68.22" class="timber"/>
+<polygon points="220.00,122.55 270.00,122.55 270.00,116.65 220.00,116.65" class="timber"/>
+<polygon points="231.25,124.63 235.75,124.63 235.75,46.00 231.25,46.00" class="timber"/>
+<polygon points="254.25,124.63 258.75,124.63 258.75,46.00 254.25,46.00" class="timber"/>
+<polygon points="236.20,81.07 245.00,81.07 245.00,63.26 236.20,63.26" class="timber"/>
+<polygon points="245.00,81.07 253.80,81.07 253.80,63.26 245.00,63.26" class="timber"/>
+<polygon points="240.50,103.50 249.50,103.50 249.50,99.00 240.50,99.00" class="timber"/>
+<polygon points="227.00,108.50 263.00,108.50 263.00,99.00 227.00,99.00" class="timber"/>
+<polygon points="239.69,99.00 229.86,99.00 221.55,130.00 231.38,130.00" class="timber"/>
+<polygon points="258.62,130.00 268.45,130.00 260.14,99.00 250.31,99.00" class="timber"/>
+<polygon points="240.50,99.00 245.00,99.00 245.00,89.50 240.50,89.50" class="timber"/>
+<polygon points="245.00,99.00 249.50,99.00 249.50,89.50 245.00,89.50" class="timber"/>
+<polygon points="240.50,103.50 249.50,103.50 249.50,99.00 240.50,99.00" class="timber"/>
+<line x1="213.00" y1="130.00" x2="277.00" y2="130.00" class="ground"/>
+<line x1="220.00" y1="130.00" x2="220.00" y2="140.50" class="thin"/>
+<line x1="270.00" y1="130.00" x2="270.00" y2="140.50" class="thin"/>
+<line x1="220.00" y1="139.00" x2="270.00" y2="139.00" class="dim"/>
+<line x1="219.00" y1="140.00" x2="221.00" y2="138.00" class="dim"/>
+<line x1="269.00" y1="140.00" x2="271.00" y2="138.00" class="dim"/>
+<text x="245.00" y="138.00" font-size="2.5" text-anchor="middle" class="t" data-dim="overall_width" data-value="500">500</text>
+<text x="30.00" y="154.00" font-size="3.0" text-anchor="start" class="t b">PLAN</text>
+<polygon points="120.72,210.00 126.67,210.00 126.67,160.00 120.72,160.00" class="timber"/>
+<polygon points="46.00,203.00 50.50,203.00 50.50,167.00 46.00,167.00" class="timber"/>
+<polygon points="157.70,203.00 162.20,203.00 162.20,167.00 157.70,167.00" class="timber"/>
+<polygon points="41.50,208.45 46.00,208.45 46.00,190.31 41.50,190.31" class="timber"/>
+<polygon points="41.50,179.69 46.00,179.69 46.00,161.55 41.50,161.55" class="timber"/>
+<polygon points="162.20,208.45 166.70,208.45 166.70,190.31 162.20,190.31" class="timber"/>
+<polygon points="162.20,179.69 166.70,179.69 166.70,161.55 162.20,161.55" class="timber"/>
+<polygon points="50.50,189.50 60.00,189.50 60.00,180.50 50.50,180.50" class="timber"/>
+<polygon points="148.20,189.50 157.70,189.50 157.70,180.50 148.20,180.50" class="timber"/>
+<polygon points="40.00,189.50 46.00,189.50 46.00,180.50 40.00,180.50" class="timber"/>
+<polygon points="162.20,189.50 167.00,189.50 167.00,180.50 162.20,180.50" class="timber"/>
+<polygon points="40.00,189.50 167.00,189.50 167.00,185.00 40.00,185.00" class="timber"/>
+<polygon points="40.00,185.00 167.00,185.00 167.00,180.50 40.00,180.50" class="timber"/>
+<polygon points="40.00,197.00 49.50,197.00 49.50,173.00 40.00,173.00" class="timber"/>
+<polygon points="49.50,197.00 59.00,197.00 59.00,173.00 49.50,173.00" class="timber"/>
+<polygon points="59.00,197.00 68.50,197.00 68.50,173.00 59.00,173.00" class="timber"/>
+<polygon points="68.50,197.00 78.00,197.00 78.00,173.00 68.50,173.00" class="timber"/>
+<polygon points="78.00,197.00 87.50,197.00 87.50,173.00 78.00,173.00" class="timber"/>
+<polygon points="110.90,201.25 112.10,201.25 112.10,168.75 110.90,168.75" class="block"/>
+<polygon points="106.75,194.00 116.25,194.00 116.25,189.50 106.75,189.50" class="timber"/>
+<polygon points="106.75,180.50 116.25,180.50 116.25,176.00 106.75,176.00" class="timber"/>
+<polygon points="89.94,189.50 120.11,189.50 120.11,185.00 89.94,185.00" class="timber"/>
+<polygon points="89.94,185.00 120.11,185.00 120.11,180.50 89.94,180.50" class="timber"/>
+<polygon points="89.75,194.00 99.25,194.00 99.25,189.50 89.75,189.50" class="timber"/>
+<polygon points="89.75,180.50 99.25,180.50 99.25,176.00 89.75,176.00" class="timber"/>
+<polygon points="88.84,193.80 140.23,193.80 140.23,185.00 88.84,185.00" class="timber"/>
+<polygon points="88.84,185.00 140.23,185.00 140.23,176.20 88.84,176.20" class="timber"/>
+<polygon points="102.07,201.25 103.27,201.25 103.27,168.75 102.07,168.75" class="block"/>
+<polygon points="99.91,194.00 105.42,194.00 105.42,176.00 99.91,176.00" class="timber"/>
+<polygon points="92.82,198.75 132.06,198.75 132.06,194.25 92.82,194.25" class="timber"/>
+<polygon points="92.82,175.75 132.06,175.75 132.06,171.25 92.82,171.25" class="timber"/>
+<text x="285.00" y="32.00" font-size="3.0" text-anchor="start" class="t b">ISOMETRIC</text>
+<polygon points="376.46,69.93 370.41,66.44 365.31,85.50 371.35,88.99" class="part" style="fill:#c6bfb0"/>
+<polygon points="370.41,66.44 376.46,69.93 379.23,68.33 373.18,64.84" class="part" style="fill:#e7dfcd"/>
+<polygon points="376.46,69.93 371.35,88.99 374.12,87.39 379.23,68.33" class="part" style="fill:#c8c1b1"/>
+<polygon points="382.49,76.61 385.44,74.90 385.44,71.71 382.49,73.41" class="part" style="fill:#d7d0bf"/>
+<polygon points="379.91,68.51 376.96,70.22 382.49,73.41 385.44,71.71" class="part" style="fill:#e7dfcd"/>
+<polygon points="376.96,70.22 376.96,73.41 382.49,76.61 382.49,73.41" class="part" style="fill:#c6bfb0"/>
+<polygon points="388.10,98.66 394.15,102.15 389.04,77.19 382.99,73.70" class="part" style="fill:#c6bfb0"/>
+<polygon points="382.99,73.70 389.04,77.19 391.81,75.59 385.76,72.10" class="part" style="fill:#e7dfcd"/>
+<polygon points="389.04,77.19 394.15,102.15 396.91,100.55 391.81,75.59" class="part" style="fill:#e4dcca"/>
+<polygon points="388.03,79.80 365.89,67.02 365.89,73.77 388.03,86.55" class="part" style="fill:#c6bfb0"/>
+<polygon points="365.89,67.02 388.03,79.80 390.79,78.20 368.66,65.42" class="part" style="fill:#e7dfcd"/>
+<polygon points="388.03,79.80 388.03,86.55 390.79,84.95 390.79,78.20" class="part" style="fill:#d7d0bf"/>
+<polygon points="346.80,97.78 349.43,95.04 348.39,92.68 345.76,95.42" class="part" style="fill:#d7d0bf"/>
+<polygon points="341.47,88.68 338.85,91.42 345.76,95.42 348.39,92.68" class="part" style="fill:#ebe3d0"/>
+<polygon points="338.85,91.42 339.89,93.78 346.80,97.78 345.76,95.42" class="part" style="fill:#b1ab9d"/>
+<polygon points="373.88,81.58 379.73,78.20 379.73,75.01 373.88,78.38" class="part" style="fill:#d7d0bf"/>
+<polygon points="374.19,71.81 368.35,75.19 373.88,78.38 379.73,75.01" class="part" style="fill:#e7dfcd"/>
+<polygon points="368.35,75.19 368.35,78.38 373.88,81.58 373.88,78.38" class="part" style="fill:#c6bfb0"/>
+<polygon points="339.73,74.21 340.46,73.78 340.46,72.93 339.73,73.36" class="part" style="fill:#ababab"/>
+<polygon points="338.93,72.04 338.19,72.47 339.73,73.36 340.46,72.93" class="part" style="fill:#b7b7b7"/>
+<polygon points="338.19,72.47 338.19,73.32 339.73,74.21 339.73,73.36" class="part" style="fill:#9d9d9d"/>
+<polygon points="334.30,61.88 335.03,61.46 335.03,60.60 334.30,61.03" class="part" style="fill:#ababab"/>
+<polygon points="333.50,59.72 332.76,60.14 334.30,61.03 335.03,60.60" class="part" style="fill:#b7b7b7"/>
+<polygon points="332.76,60.14 332.76,60.99 334.30,61.88 334.30,61.03" class="part" style="fill:#9d9d9d"/>
+<polygon points="350.09,100.56 355.51,94.89 336.79,52.40 331.38,58.06" class="part" style="fill:#d7d0bf"/>
+<polygon points="334.02,50.81 328.61,56.47 331.38,58.06 336.79,52.40" class="part" style="fill:#ebe3d0"/>
+<polygon points="328.61,56.47 347.32,98.96 350.09,100.56 331.38,58.06" class="part" style="fill:#b1ab9d"/>
+<polygon points="349.57,99.37 352.19,96.63 351.15,94.27 348.53,97.01" class="part" style="fill:#d7d0bf"/>
+<polygon points="348.39,92.68 345.76,95.42 348.53,97.01 351.15,94.27" class="part" style="fill:#ebe3d0"/>
+<polygon points="345.76,95.42 346.80,97.78 349.57,99.37 348.53,97.01" class="part" style="fill:#b1ab9d"/>
+<polygon points="360.95,105.94 363.57,103.20 362.53,100.84 359.91,103.58" class="part" style="fill:#d7d0bf"/>
+<polygon points="351.15,94.27 348.53,97.01 359.91,103.58 362.53,100.84" class="part" style="fill:#ebe3d0"/>
+<polygon points="348.53,97.01 349.57,99.37 360.95,105.94 359.91,103.58" class="part" style="fill:#b1ab9d"/>
+<polygon points="342.86,92.39 348.70,89.01 348.70,69.46 342.86,71.02" class="part" style="fill:#d7d0bf"/>
+<polygon points="345.94,67.86 340.10,69.42 342.86,71.02 348.70,69.46" class="part" style="fill:#e0d8c7"/>
+<polygon points="340.10,69.42 340.10,90.79 342.86,92.39 342.86,71.02" class="part" style="fill:#c6bfb0"/>
+<polygon points="332.41,98.42 338.25,95.05 338.25,72.26 332.41,73.82" class="part" style="fill:#d7d0bf"/>
+<polygon points="335.48,70.66 329.64,72.22 332.41,73.82 338.25,72.26" class="part" style="fill:#e0d8c7"/>
+<polygon points="329.64,72.22 329.64,96.82 332.41,98.42 332.41,73.82" class="part" style="fill:#c6bfb0"/>
+<polygon points="335.29,78.77 353.11,74.00 353.84,70.42 336.02,75.19" class="part" style="fill:#d7d0bf"/>
+<polygon points="351.08,68.82 333.26,73.59 336.02,75.19 353.84,70.42" class="part" style="fill:#e0d8c7"/>
+<polygon points="333.26,73.59 332.53,77.17 335.29,78.77 336.02,75.19" class="part" style="fill:#d3ccbb"/>
+<polygon points="334.61,75.57 365.50,67.29 366.22,63.79 335.33,72.07" class="part" style="fill:#d7d0bf"/>
+<polygon points="360.80,60.67 329.92,68.95 335.33,72.07 366.22,63.79" class="part" style="fill:#e0d8c7"/>
+<polygon points="329.92,68.95 329.20,72.45 334.61,75.57 335.33,72.07" class="part" style="fill:#d3ccbb"/>
+<polygon points="345.52,68.36 346.26,67.93 346.26,67.08 345.52,67.51" class="part" style="fill:#ababab"/>
+<polygon points="340.72,63.89 339.98,64.31 345.52,67.51 346.26,67.08" class="part" style="fill:#b7b7b7"/>
+<polygon points="339.98,64.31 339.98,65.17 345.52,68.36 345.52,67.51" class="part" style="fill:#9d9d9d"/>
+<polygon points="313.81,116.26 319.65,112.89 319.65,109.69 313.81,113.07" class="part" style="fill:#d7d0bf"/>
+<polygon points="314.12,106.50 308.27,109.87 313.81,113.07 319.65,109.69" class="part" style="fill:#e7dfcd"/>
+<polygon points="308.27,109.87 308.27,113.07 313.81,116.26 313.81,113.07" class="part" style="fill:#c6bfb0"/>
+<polygon points="319.34,119.46 297.21,106.68 297.21,113.42 319.34,126.20" class="part" style="fill:#c6bfb0"/>
+<polygon points="297.21,106.68 319.34,119.46 322.11,117.86 299.97,105.08" class="part" style="fill:#e7dfcd"/>
+<polygon points="319.34,119.46 319.34,126.20 322.11,124.60 322.11,117.86" class="part" style="fill:#d7d0bf"/>
+<polygon points="302.24,112.78 296.19,109.29 291.09,128.35 297.13,131.84" class="part" style="fill:#c6bfb0"/>
+<polygon points="296.19,109.29 302.24,112.78 305.01,111.18 298.96,107.69" class="part" style="fill:#e7dfcd"/>
+<polygon points="302.24,112.78 297.13,131.84 299.90,130.24 305.01,111.18" class="part" style="fill:#c8c1b1"/>
+<polygon points="307.35,119.99 311.04,117.86 311.04,114.66 307.35,116.79" class="part" style="fill:#d7d0bf"/>
+<polygon points="305.51,111.47 301.82,113.60 307.35,116.79 311.04,114.66" class="part" style="fill:#e7dfcd"/>
+<polygon points="301.82,113.60 301.82,116.79 307.35,119.99 307.35,116.79" class="part" style="fill:#c6bfb0"/>
+<polygon points="304.58,108.45 301.82,106.85 301.82,113.60 304.58,115.20" class="part" style="fill:#c6bfb0"/>
+<polygon points="301.82,106.85 304.58,108.45 382.68,63.36 379.91,61.77" class="part" style="fill:#e7dfcd"/>
+<polygon points="304.58,108.45 304.58,115.20 382.68,70.11 382.68,63.36" class="part" style="fill:#d7d0bf"/>
+<polygon points="307.35,110.05 304.58,108.45 304.58,115.20 307.35,116.79" class="part" style="fill:#c6bfb0"/>
+<polygon points="304.58,108.45 307.35,110.05 385.44,64.96 382.68,63.36" class="part" style="fill:#e7dfcd"/>
+<polygon points="307.35,110.05 307.35,116.79 385.44,71.71 385.44,64.96" class="part" style="fill:#d7d0bf"/>
+<polygon points="350.95,80.69 351.69,80.26 351.69,79.41 350.95,79.84" class="part" style="fill:#ababab"/>
+<polygon points="346.15,76.22 345.41,76.64 350.95,79.84 351.69,79.41" class="part" style="fill:#b7b7b7"/>
+<polygon points="345.41,76.64 345.41,77.49 350.95,80.69 350.95,79.84" class="part" style="fill:#9d9d9d"/>
+<polygon points="338.06,80.37 355.88,75.59 356.61,72.02 338.79,76.79" class="part" style="fill:#d7d0bf"/>
+<polygon points="353.84,70.42 336.02,75.19 338.79,76.79 356.61,72.02" class="part" style="fill:#e0d8c7"/>
+<polygon points="336.02,75.19 335.29,78.77 338.06,80.37 338.79,76.79" class="part" style="fill:#d3ccbb"/>
+<polygon points="351.16,97.18 357.01,93.81 357.01,74.25 351.16,75.81" class="part" style="fill:#d7d0bf"/>
+<polygon points="354.24,72.65 348.40,74.22 351.16,75.81 357.01,74.25" class="part" style="fill:#e0d8c7"/>
+<polygon points="348.40,74.22 348.40,95.58 351.16,97.18 351.16,75.81" class="part" style="fill:#c6bfb0"/>
+<polygon points="340.71,103.21 346.55,99.84 346.55,77.05 340.71,78.61" class="part" style="fill:#d7d0bf"/>
+<polygon points="343.78,75.45 337.94,77.02 340.71,78.61 346.55,77.05" class="part" style="fill:#e0d8c7"/>
+<polygon points="337.94,77.02 337.94,101.62 340.71,103.21 340.71,78.61" class="part" style="fill:#c6bfb0"/>
+<polygon points="340.02,78.69 370.91,70.42 371.63,66.92 340.74,75.19" class="part" style="fill:#d7d0bf"/>
+<polygon points="366.22,63.79 335.33,72.07 340.74,75.19 371.63,66.92" class="part" style="fill:#e0d8c7"/>
+<polygon points="335.33,72.07 334.61,75.57 340.02,78.69 340.74,75.19" class="part" style="fill:#d3ccbb"/>
+<polygon points="335.33,99.22 341.17,95.85 341.17,92.65 335.33,96.03" class="part" style="fill:#d7d0bf"/>
+<polygon points="326.41,84.13 320.57,87.50 335.33,96.03 341.17,92.65" class="part" style="fill:#e7dfcd"/>
+<polygon points="320.57,87.50 320.57,90.70 335.33,99.22 335.33,96.03" class="part" style="fill:#c6bfb0"/>
+<polygon points="346.96,71.43 349.63,70.71 350.35,67.21 347.68,67.93" class="part" style="fill:#d7d0bf"/>
+<polygon points="339.28,60.82 336.61,61.54 347.68,67.93 350.35,67.21" class="part" style="fill:#e0d8c7"/>
+<polygon points="336.61,61.54 335.89,65.04 346.96,71.43 347.68,67.93" class="part" style="fill:#d3ccbb"/>
+<polygon points="364.23,108.72 369.65,103.06 350.93,60.57 345.52,66.23" class="part" style="fill:#d7d0bf"/>
+<polygon points="348.16,58.97 342.75,64.63 345.52,66.23 350.93,60.57" class="part" style="fill:#ebe3d0"/>
+<polygon points="342.75,64.63 361.47,107.12 364.23,108.72 345.52,66.23" class="part" style="fill:#b1ab9d"/>
+<polygon points="363.71,107.54 366.34,104.80 365.30,102.44 362.67,105.18" class="part" style="fill:#d7d0bf"/>
+<polygon points="362.53,100.84 359.91,103.58 362.67,105.18 365.30,102.44" class="part" style="fill:#ebe3d0"/>
+<polygon points="359.91,103.58 360.95,105.94 363.71,107.54 362.67,105.18" class="part" style="fill:#b1ab9d"/>
+<polygon points="370.63,111.53 373.25,108.79 372.21,106.43 369.59,109.17" class="part" style="fill:#d7d0bf"/>
+<polygon points="365.30,102.44 362.67,105.18 369.59,109.17 372.21,106.43" class="part" style="fill:#ebe3d0"/>
+<polygon points="362.67,105.18 363.71,107.54 370.63,111.53 369.59,109.17" class="part" style="fill:#b1ab9d"/>
+<polygon points="358.17,84.86 358.91,84.43 358.91,83.58 358.17,84.01" class="part" style="fill:#ababab"/>
+<polygon points="357.37,82.69 356.64,83.12 358.17,84.01 358.91,83.58" class="part" style="fill:#b7b7b7"/>
+<polygon points="356.64,83.12 356.64,83.97 358.17,84.86 358.17,84.01" class="part" style="fill:#9d9d9d"/>
+<polygon points="329.49,102.59 335.33,99.22 335.33,96.03 329.49,99.40" class="part" style="fill:#d7d0bf"/>
+<polygon points="320.57,87.50 314.73,90.88 329.49,99.40 335.33,96.03" class="part" style="fill:#e7dfcd"/>
+<polygon points="314.73,90.88 314.73,94.07 329.49,102.59 329.49,99.40" class="part" style="fill:#c6bfb0"/>
+<polygon points="323.65,105.97 329.49,102.59 329.49,99.40 323.65,102.77" class="part" style="fill:#d7d0bf"/>
+<polygon points="314.73,90.88 308.89,94.25 323.65,102.77 329.49,99.40" class="part" style="fill:#e7dfcd"/>
+<polygon points="308.89,94.25 308.89,97.45 323.65,105.97 323.65,102.77" class="part" style="fill:#c6bfb0"/>
+<polygon points="352.74,72.53 353.48,72.11 353.48,71.25 352.74,71.68" class="part" style="fill:#ababab"/>
+<polygon points="351.94,70.37 351.21,70.79 352.74,71.68 353.48,71.25" class="part" style="fill:#b7b7b7"/>
+<polygon points="351.21,70.79 351.21,71.64 352.74,72.53 352.74,71.68" class="part" style="fill:#9d9d9d"/>
+<polygon points="313.88,141.51 319.93,145.00 314.82,120.04 308.77,116.55" class="part" style="fill:#c6bfb0"/>
+<polygon points="308.77,116.55 314.82,120.04 317.59,118.44 311.54,114.95" class="part" style="fill:#e7dfcd"/>
+<polygon points="314.82,120.04 319.93,145.00 322.69,143.40 317.59,118.44" class="part" style="fill:#e4dcca"/>
+<polygon points="317.81,109.34 323.65,105.97 323.65,102.77 317.81,106.14" class="part" style="fill:#d7d0bf"/>
+<polygon points="308.89,94.25 303.05,97.62 317.81,106.14 323.65,102.77" class="part" style="fill:#e7dfcd"/>
+<polygon points="303.05,97.62 303.05,100.82 317.81,109.34 317.81,106.14" class="part" style="fill:#c6bfb0"/>
+<polygon points="311.96,112.71 317.81,109.34 317.81,106.14 311.96,109.52" class="part" style="fill:#d7d0bf"/>
+<polygon points="303.05,97.62 297.21,101.00 311.96,109.52 317.81,106.14" class="part" style="fill:#e7dfcd"/>
+<polygon points="297.21,101.00 297.21,104.19 311.96,112.71 311.96,109.52" class="part" style="fill:#c6bfb0"/>
+<text x="200.00" y="160.00" font-size="3.0" text-anchor="start" class="t b">HOW IT HOLDS</text>
+<text x="200.00" y="167.00" font-size="2.6" text-anchor="start" class="t">Feet push the foot bar (P09) away; the arms (P08) turn on the pivot and bring the crossbar (P11)</text>
+<text x="200.00" y="172.00" font-size="2.6" text-anchor="start" class="t">back and down on the work. Pulling the drawknife drags the crossbar the same way, so the grip</text>
+<text x="200.00" y="177.00" font-size="2.6" text-anchor="start" class="t">tightens with the pull. Feet off: the lower arms are the heavier; the clamp swings open.</text>
+<text x="200.00" y="182.00" font-size="2.6" text-anchor="start" class="t">Work 5 to 45 mm: crossbar in the lower holes. 45 to 95 mm: upper holes.</text>
+<text x="200.00" y="187.00" font-size="2.6" text-anchor="start" class="t">Horse about 21 kg. Rated user 120 kg. Parts HS-002, joints and clamp HS-003, cutting HS-004.</text>
+</svg>
+<figcaption>design/drawings/HS-001-general-arrangement.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>HS-002 Parts</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;P01.length&quot;: &quot;1270&quot;, &quot;P01.main_post&quot;: &quot;170&quot;, &quot;P01.near_post&quot;: &quot;545&quot;, &quot;P01.width&quot;: &quot;95&quot;, &quot;P02.bolt1&quot;: &quot;65&quot;, &quot;P02.bolt2&quot;: &quot;230&quot;, &quot;P02.length&quot;: &quot;360&quot;, &quot;P02.width&quot;: &quot;95&quot;, &quot;P03.bolt&quot;: &quot;49.2&quot;, &quot;P03.length&quot;: &quot;350&quot;, &quot;P03.width&quot;: &quot;95&quot;, &quot;P04.bolt&quot;: &quot;82.5&quot;, &quot;P04.length&quot;: &quot;301&quot;, &quot;P04.pivot&quot;: &quot;112.5&quot;, &quot;P04.width&quot;: &quot;95&quot;, &quot;P05.bolt&quot;: &quot;82.5&quot;, &quot;P05.length&quot;: &quot;346&quot;, &quot;P05.width&quot;: &quot;95&quot;, &quot;P06.length&quot;: &quot;300&quot;, &quot;P06.width&quot;: &quot;46&quot;, &quot;P07.length&quot;: &quot;520&quot;, &quot;P07.width&quot;: &quot;88&quot;, &quot;P08.length&quot;: &quot;810&quot;, &quot;P08.lower_hole&quot;: &quot;235&quot;, &quot;P08.pivot&quot;: &quot;430&quot;, &quot;P08.upper_hole&quot;: &quot;60&quot;, &quot;P08.width&quot;: &quot;95&quot;, &quot;P09.length&quot;: &quot;500&quot;, &quot;P09.width&quot;: &quot;46&quot;, &quot;P10.length&quot;: &quot;240&quot;, &quot;P10.width&quot;: &quot;95&quot;, &quot;P11.length&quot;: &quot;180&quot;, &quot;P11.width&quot;: &quot;45&quot;, &quot;P12.length&quot;: &quot;90&quot;, &quot;P12.width&quot;: &quot;95&quot;, &quot;P13.length&quot;: &quot;90&quot;, &quot;P13.width&quot;: &quot;60&quot;, &quot;P14.length&quot;: &quot;90&quot;, &quot;P14.width&quot;: &quot;48&quot;}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;, &quot;sheet&quot;: &quot;HS-002&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">HS-002  Parts</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-HS revision B: shaving horse with a foot-operated swinging clamp</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10 on A3. Do not scale from a screen. Sheet 2 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 5ca3bec7d10d. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="35.00" font-size="2.8" text-anchor="start" class="t b">P01 Beam half: qty 2, 1270 x 95 x 45</text>
+<polygon points="30.00,42.00 157.00,42.00 157.00,51.50 30.00,51.50" class="timber"/>
+<circle cx="84.50" cy="46.75" r="0.60" class="hole"/>
+<circle cx="101.50" cy="46.75" r="0.60" class="hole"/>
+<line x1="30.00" y1="42.00" x2="30.00" y2="38.50" class="thin"/>
+<line x1="157.00" y1="42.00" x2="157.00" y2="38.50" class="thin"/>
+<line x1="30.00" y1="40.00" x2="157.00" y2="40.00" class="dim"/>
+<line x1="29.00" y1="41.00" x2="31.00" y2="39.00" class="dim"/>
+<line x1="156.00" y1="41.00" x2="158.00" y2="39.00" class="dim"/>
+<text x="93.50" y="39.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P01.length" data-value="1270">1270</text>
+<line x1="157.00" y1="42.00" x2="162.50" y2="42.00" class="thin"/>
+<line x1="157.00" y1="51.50" x2="162.50" y2="51.50" class="thin"/>
+<line x1="161.00" y1="42.00" x2="161.00" y2="51.50" class="dim"/>
+<line x1="160.00" y1="43.00" x2="162.00" y2="41.00" class="dim"/>
+<line x1="160.00" y1="52.50" x2="162.00" y2="50.50" class="dim"/>
+<text x="160.00" y="46.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 160.00 46.75)" data-dim="P01.width" data-value="95">95</text>
+<line x1="30.00" y1="51.50" x2="30.00" y2="58.00" class="thin"/>
+<line x1="84.50" y1="51.50" x2="84.50" y2="58.00" class="thin"/>
+<line x1="30.00" y1="56.50" x2="84.50" y2="56.50" class="dim"/>
+<line x1="29.00" y1="57.50" x2="31.00" y2="55.50" class="dim"/>
+<line x1="83.50" y1="57.50" x2="85.50" y2="55.50" class="dim"/>
+<text x="57.25" y="55.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P01.near_post" data-value="545">545</text>
+<line x1="84.50" y1="51.50" x2="84.50" y2="58.00" class="thin"/>
+<line x1="101.50" y1="51.50" x2="101.50" y2="58.00" class="thin"/>
+<line x1="84.50" y1="56.50" x2="101.50" y2="56.50" class="dim"/>
+<line x1="83.50" y1="57.50" x2="85.50" y2="55.50" class="dim"/>
+<line x1="100.50" y1="57.50" x2="102.50" y2="55.50" class="dim"/>
+<text x="93.00" y="55.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P01.main_post" data-value="170">170</text>
+<text x="30.00" y="62.50" font-size="2.4" text-anchor="start" class="t">11 mm holes on the centreline, through both halves together; rear end on the left</text>
+<text x="30.00" y="73.00" font-size="2.8" text-anchor="start" class="t b">P08 Arm: qty 2, 810 x 95 x 45</text>
+<polygon points="30.00,80.00 111.00,80.00 111.00,89.50 30.00,89.50" class="timber"/>
+<rect x="32.25" y="80.00" width="4.50" height="4.60" class="hid"/>
+<line x1="32.25" y1="80.00" x2="32.25" y2="84.60" class="ground"/>
+<line x1="32.25" y1="84.60" x2="36.75" y2="84.60" class="ground"/>
+<line x1="36.75" y1="84.60" x2="36.75" y2="80.00" class="ground"/>
+<circle cx="73.00" cy="84.75" r="0.65" class="hole"/>
+<circle cx="96.50" cy="84.75" r="0.65" class="hole"/>
+<circle cx="102.50" cy="84.75" r="0.65" class="hole"/>
+<line x1="30.00" y1="80.00" x2="30.00" y2="76.50" class="thin"/>
+<line x1="111.00" y1="80.00" x2="111.00" y2="76.50" class="thin"/>
+<line x1="30.00" y1="78.00" x2="111.00" y2="78.00" class="dim"/>
+<line x1="29.00" y1="79.00" x2="31.00" y2="77.00" class="dim"/>
+<line x1="110.00" y1="79.00" x2="112.00" y2="77.00" class="dim"/>
+<text x="70.50" y="77.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P08.length" data-value="810">810</text>
+<line x1="111.00" y1="80.00" x2="116.50" y2="80.00" class="thin"/>
+<line x1="111.00" y1="89.50" x2="116.50" y2="89.50" class="thin"/>
+<line x1="115.00" y1="80.00" x2="115.00" y2="89.50" class="dim"/>
+<line x1="114.00" y1="81.00" x2="116.00" y2="79.00" class="dim"/>
+<line x1="114.00" y1="90.50" x2="116.00" y2="88.50" class="dim"/>
+<text x="114.00" y="84.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 114.00 84.75)" data-dim="P08.width" data-value="95">95</text>
+<line x1="30.00" y1="89.50" x2="30.00" y2="96.00" class="thin"/>
+<line x1="73.00" y1="89.50" x2="73.00" y2="96.00" class="thin"/>
+<line x1="30.00" y1="94.50" x2="73.00" y2="94.50" class="dim"/>
+<line x1="29.00" y1="95.50" x2="31.00" y2="93.50" class="dim"/>
+<line x1="72.00" y1="95.50" x2="74.00" y2="93.50" class="dim"/>
+<text x="51.50" y="93.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P08.pivot" data-value="430">430</text>
+<line x1="73.00" y1="89.50" x2="73.00" y2="96.00" class="thin"/>
+<line x1="96.50" y1="89.50" x2="96.50" y2="96.00" class="thin"/>
+<line x1="73.00" y1="94.50" x2="96.50" y2="94.50" class="dim"/>
+<line x1="72.00" y1="95.50" x2="74.00" y2="93.50" class="dim"/>
+<line x1="95.50" y1="95.50" x2="97.50" y2="93.50" class="dim"/>
+<text x="84.75" y="93.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P08.lower_hole" data-value="235">235</text>
+<line x1="96.50" y1="89.50" x2="96.50" y2="96.00" class="thin"/>
+<line x1="102.50" y1="89.50" x2="102.50" y2="96.00" class="thin"/>
+<line x1="96.50" y1="94.50" x2="102.50" y2="94.50" class="dim"/>
+<line x1="95.50" y1="95.50" x2="97.50" y2="93.50" class="dim"/>
+<line x1="101.50" y1="95.50" x2="103.50" y2="93.50" class="dim"/>
+<text x="99.50" y="93.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P08.upper_hole" data-value="60">60</text>
+<text x="30.00" y="100.50" font-size="2.4" text-anchor="start" class="t">13 mm holes on the centreline; foot end on the left; notch 22.5 to 67.5 from it, 46 deep</text>
+<text x="30.00" y="111.00" font-size="2.8" text-anchor="start" class="t b">P04 Main post: qty 2, 301 x 95 x 45</text>
+<polygon points="30.00,118.00 60.10,118.00 57.55,127.50 30.00,127.50" class="timber"/>
+<circle cx="38.25" cy="122.75" r="0.60" class="hole"/>
+<circle cx="38.25" cy="122.75" r="1.75" class="hole"/>
+<circle cx="49.50" cy="122.75" r="0.65" class="hole"/>
+<line x1="30.00" y1="118.00" x2="30.00" y2="114.50" class="thin"/>
+<line x1="60.10" y1="118.00" x2="60.10" y2="114.50" class="thin"/>
+<line x1="30.00" y1="116.00" x2="60.10" y2="116.00" class="dim"/>
+<line x1="29.00" y1="117.00" x2="31.00" y2="115.00" class="dim"/>
+<line x1="59.10" y1="117.00" x2="61.10" y2="115.00" class="dim"/>
+<text x="45.05" y="115.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.length" data-value="301">301</text>
+<line x1="60.10" y1="118.00" x2="65.60" y2="118.00" class="thin"/>
+<line x1="60.10" y1="127.50" x2="65.60" y2="127.50" class="thin"/>
+<line x1="64.10" y1="118.00" x2="64.10" y2="127.50" class="dim"/>
+<line x1="63.10" y1="119.00" x2="65.10" y2="117.00" class="dim"/>
+<line x1="63.10" y1="128.50" x2="65.10" y2="126.50" class="dim"/>
+<text x="63.10" y="122.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 63.10 122.75)" data-dim="P04.width" data-value="95">95</text>
+<line x1="30.00" y1="127.50" x2="30.00" y2="134.00" class="thin"/>
+<line x1="38.25" y1="127.50" x2="38.25" y2="134.00" class="thin"/>
+<line x1="30.00" y1="132.50" x2="38.25" y2="132.50" class="dim"/>
+<line x1="29.00" y1="133.50" x2="31.00" y2="131.50" class="dim"/>
+<line x1="37.25" y1="133.50" x2="39.25" y2="131.50" class="dim"/>
+<text x="34.12" y="131.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.bolt" data-value="82.5">82.5</text>
+<line x1="38.25" y1="127.50" x2="38.25" y2="134.00" class="thin"/>
+<line x1="49.50" y1="127.50" x2="49.50" y2="134.00" class="thin"/>
+<line x1="38.25" y1="132.50" x2="49.50" y2="132.50" class="dim"/>
+<line x1="37.25" y1="133.50" x2="39.25" y2="131.50" class="dim"/>
+<line x1="48.50" y1="133.50" x2="50.50" y2="131.50" class="dim"/>
+<text x="43.88" y="131.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P04.pivot" data-value="112.5">112.5</text>
+<text x="30.00" y="138.50" font-size="2.4" text-anchor="start" class="t">bottom left; top cut 15 degrees; holes 11 and 13 mm;</text>
+<text x="30.00" y="142.00" font-size="2.4" text-anchor="start" class="t">outer face: recess 35 wide, 14 deep round the 11 hole</text>
+<text x="108.00" y="111.00" font-size="2.8" text-anchor="start" class="t b">P05 Near post: qty 2, 346 x 95 x 45</text>
+<polygon points="108.00,118.00 142.60,118.00 140.05,127.50 108.00,127.50" class="timber"/>
+<circle cx="116.25" cy="122.75" r="0.60" class="hole"/>
+<line x1="108.00" y1="118.00" x2="108.00" y2="114.50" class="thin"/>
+<line x1="142.60" y1="118.00" x2="142.60" y2="114.50" class="thin"/>
+<line x1="108.00" y1="116.00" x2="142.60" y2="116.00" class="dim"/>
+<line x1="107.00" y1="117.00" x2="109.00" y2="115.00" class="dim"/>
+<line x1="141.60" y1="117.00" x2="143.60" y2="115.00" class="dim"/>
+<text x="125.30" y="115.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P05.length" data-value="346">346</text>
+<line x1="142.60" y1="118.00" x2="148.10" y2="118.00" class="thin"/>
+<line x1="142.60" y1="127.50" x2="148.10" y2="127.50" class="thin"/>
+<line x1="146.60" y1="118.00" x2="146.60" y2="127.50" class="dim"/>
+<line x1="145.60" y1="119.00" x2="147.60" y2="117.00" class="dim"/>
+<line x1="145.60" y1="128.50" x2="147.60" y2="126.50" class="dim"/>
+<text x="145.60" y="122.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 145.60 122.75)" data-dim="P05.width" data-value="95">95</text>
+<line x1="108.00" y1="127.50" x2="108.00" y2="134.00" class="thin"/>
+<line x1="116.25" y1="127.50" x2="116.25" y2="134.00" class="thin"/>
+<line x1="108.00" y1="132.50" x2="116.25" y2="132.50" class="dim"/>
+<line x1="107.00" y1="133.50" x2="109.00" y2="131.50" class="dim"/>
+<line x1="115.25" y1="133.50" x2="117.25" y2="131.50" class="dim"/>
+<text x="112.12" y="131.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P05.bolt" data-value="82.5">82.5</text>
+<text x="108.00" y="138.50" font-size="2.4" text-anchor="start" class="t">as P04, no pivot hole or recess</text>
+<text x="30.00" y="149.00" font-size="2.8" text-anchor="start" class="t b">P03 Leg: qty 4, 350 x 95 x 45</text>
+<polygon points="30.00,156.00 62.09,156.00 64.64,165.50 32.55,165.50" class="timber"/>
+<circle cx="36.19" cy="160.75" r="0.60" class="hole"/>
+<line x1="30.00" y1="156.00" x2="30.00" y2="152.50" class="thin"/>
+<line x1="64.64" y1="156.00" x2="64.64" y2="152.50" class="thin"/>
+<line x1="30.00" y1="154.00" x2="64.64" y2="154.00" class="dim"/>
+<line x1="29.00" y1="155.00" x2="31.00" y2="153.00" class="dim"/>
+<line x1="63.64" y1="155.00" x2="65.64" y2="153.00" class="dim"/>
+<text x="47.32" y="153.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P03.length" data-value="350">350</text>
+<line x1="64.64" y1="156.00" x2="70.14" y2="156.00" class="thin"/>
+<line x1="64.64" y1="165.50" x2="70.14" y2="165.50" class="thin"/>
+<line x1="68.64" y1="156.00" x2="68.64" y2="165.50" class="dim"/>
+<line x1="67.64" y1="157.00" x2="69.64" y2="155.00" class="dim"/>
+<line x1="67.64" y1="166.50" x2="69.64" y2="164.50" class="dim"/>
+<text x="67.64" y="160.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 67.64 160.75)" data-dim="P03.width" data-value="95">95</text>
+<line x1="31.27" y1="165.50" x2="31.27" y2="172.00" class="thin"/>
+<line x1="36.19" y1="165.50" x2="36.19" y2="172.00" class="thin"/>
+<line x1="31.27" y1="170.50" x2="36.19" y2="170.50" class="dim"/>
+<line x1="30.27" y1="171.50" x2="32.27" y2="169.50" class="dim"/>
+<line x1="35.19" y1="171.50" x2="37.19" y2="169.50" class="dim"/>
+<text x="33.73" y="169.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P03.bolt" data-value="49.2">49.2</text>
+<text x="30.00" y="176.50" font-size="2.4" text-anchor="start" class="t">both ends cut 15 degrees, parallel, to 346 long point to long point; 11 mm hole on the centreline,</text>
+<text x="30.00" y="180.00" font-size="2.4" text-anchor="start" class="t">49.2 mm from the top cut (on the left)</text>
+<text x="175.00" y="35.00" font-size="2.8" text-anchor="start" class="t b">P02 Crosspiece: qty 2, 360 x 95 x 45</text>
+<polygon points="175.00,42.00 211.00,42.00 211.00,51.50 175.00,51.50" class="timber"/>
+<circle cx="181.50" cy="46.75" r="0.60" class="hole"/>
+<circle cx="204.50" cy="46.75" r="0.60" class="hole"/>
+<line x1="175.00" y1="42.00" x2="175.00" y2="38.50" class="thin"/>
+<line x1="211.00" y1="42.00" x2="211.00" y2="38.50" class="thin"/>
+<line x1="175.00" y1="40.00" x2="211.00" y2="40.00" class="dim"/>
+<line x1="174.00" y1="41.00" x2="176.00" y2="39.00" class="dim"/>
+<line x1="210.00" y1="41.00" x2="212.00" y2="39.00" class="dim"/>
+<text x="193.00" y="39.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.length" data-value="360">360</text>
+<line x1="211.00" y1="42.00" x2="216.50" y2="42.00" class="thin"/>
+<line x1="211.00" y1="51.50" x2="216.50" y2="51.50" class="thin"/>
+<line x1="215.00" y1="42.00" x2="215.00" y2="51.50" class="dim"/>
+<line x1="214.00" y1="43.00" x2="216.00" y2="41.00" class="dim"/>
+<line x1="214.00" y1="52.50" x2="216.00" y2="50.50" class="dim"/>
+<text x="214.00" y="46.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 214.00 46.75)" data-dim="P02.width" data-value="95">95</text>
+<line x1="175.00" y1="51.50" x2="175.00" y2="58.00" class="thin"/>
+<line x1="181.50" y1="51.50" x2="181.50" y2="58.00" class="thin"/>
+<line x1="175.00" y1="56.50" x2="181.50" y2="56.50" class="dim"/>
+<line x1="174.00" y1="57.50" x2="176.00" y2="55.50" class="dim"/>
+<line x1="180.50" y1="57.50" x2="182.50" y2="55.50" class="dim"/>
+<text x="178.25" y="55.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.bolt1" data-value="65">65</text>
+<line x1="181.50" y1="51.50" x2="181.50" y2="58.00" class="thin"/>
+<line x1="204.50" y1="51.50" x2="204.50" y2="58.00" class="thin"/>
+<line x1="181.50" y1="56.50" x2="204.50" y2="56.50" class="dim"/>
+<line x1="180.50" y1="57.50" x2="182.50" y2="55.50" class="dim"/>
+<line x1="203.50" y1="57.50" x2="205.50" y2="55.50" class="dim"/>
+<text x="193.00" y="55.50" font-size="2.5" text-anchor="middle" class="t" data-dim="P02.bolt2" data-value="230">230</text>
+<text x="175.00" y="62.50" font-size="2.4" text-anchor="start" class="t">11 mm holes on the centreline</text>
+<text x="175.00" y="73.00" font-size="2.8" text-anchor="start" class="t b">P07 Table plank: qty 2, 520 x 88 x 45</text>
+<polygon points="175.00,80.00 227.00,80.00 227.00,88.80 175.00,88.80" class="timber"/>
+<line x1="175.00" y1="80.00" x2="175.00" y2="76.50" class="thin"/>
+<line x1="227.00" y1="80.00" x2="227.00" y2="76.50" class="thin"/>
+<line x1="175.00" y1="78.00" x2="227.00" y2="78.00" class="dim"/>
+<line x1="174.00" y1="79.00" x2="176.00" y2="77.00" class="dim"/>
+<line x1="226.00" y1="79.00" x2="228.00" y2="77.00" class="dim"/>
+<text x="201.00" y="77.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P07.length" data-value="520">520</text>
+<line x1="227.00" y1="80.00" x2="232.50" y2="80.00" class="thin"/>
+<line x1="227.00" y1="88.80" x2="232.50" y2="88.80" class="thin"/>
+<line x1="231.00" y1="80.00" x2="231.00" y2="88.80" class="dim"/>
+<line x1="230.00" y1="81.00" x2="232.00" y2="79.00" class="dim"/>
+<line x1="230.00" y1="89.80" x2="232.00" y2="87.80" class="dim"/>
+<text x="230.00" y="84.40" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 230.00 84.40)" data-dim="P07.width" data-value="88">88</text>
+<text x="175.00" y="93.80" font-size="2.4" text-anchor="start" class="t">ripped from 45 x 95</text>
+<text x="175.00" y="111.00" font-size="2.8" text-anchor="start" class="t b">P06 Table bearer: qty 2, 300 x 46 x 45</text>
+<polygon points="175.00,118.00 205.00,118.00 205.00,122.60 175.00,122.60" class="timber"/>
+<line x1="175.00" y1="118.00" x2="175.00" y2="114.50" class="thin"/>
+<line x1="205.00" y1="118.00" x2="205.00" y2="114.50" class="thin"/>
+<line x1="175.00" y1="116.00" x2="205.00" y2="116.00" class="dim"/>
+<line x1="174.00" y1="117.00" x2="176.00" y2="115.00" class="dim"/>
+<line x1="204.00" y1="117.00" x2="206.00" y2="115.00" class="dim"/>
+<text x="190.00" y="115.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P06.length" data-value="300">300</text>
+<line x1="205.00" y1="118.00" x2="210.50" y2="118.00" class="thin"/>
+<line x1="205.00" y1="122.60" x2="210.50" y2="122.60" class="thin"/>
+<line x1="209.00" y1="118.00" x2="209.00" y2="122.60" class="dim"/>
+<line x1="208.00" y1="119.00" x2="210.00" y2="117.00" class="dim"/>
+<line x1="208.00" y1="123.60" x2="210.00" y2="121.60" class="dim"/>
+<text x="208.00" y="120.30" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 208.00 120.30)" data-dim="P06.width" data-value="46">46</text>
+<text x="175.00" y="127.60" font-size="2.4" text-anchor="start" class="t">ripped from 45 x 95</text>
+<text x="175.00" y="143.00" font-size="2.8" text-anchor="start" class="t b">P09 Foot bar: qty 1, 500 x 46 x 45</text>
+<polygon points="175.00,150.00 225.00,150.00 225.00,154.60 175.00,154.60" class="timber"/>
+<line x1="175.00" y1="150.00" x2="175.00" y2="146.50" class="thin"/>
+<line x1="225.00" y1="150.00" x2="225.00" y2="146.50" class="thin"/>
+<line x1="175.00" y1="148.00" x2="225.00" y2="148.00" class="dim"/>
+<line x1="174.00" y1="149.00" x2="176.00" y2="147.00" class="dim"/>
+<line x1="224.00" y1="149.00" x2="226.00" y2="147.00" class="dim"/>
+<text x="200.00" y="147.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P09.length" data-value="500">500</text>
+<line x1="225.00" y1="150.00" x2="230.50" y2="150.00" class="thin"/>
+<line x1="225.00" y1="154.60" x2="230.50" y2="154.60" class="thin"/>
+<line x1="229.00" y1="150.00" x2="229.00" y2="154.60" class="dim"/>
+<line x1="228.00" y1="151.00" x2="230.00" y2="149.00" class="dim"/>
+<line x1="228.00" y1="155.60" x2="230.00" y2="153.60" class="dim"/>
+<text x="228.00" y="152.30" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 228.00 152.30)" data-dim="P09.width" data-value="46">46</text>
+<text x="175.00" y="159.60" font-size="2.4" text-anchor="start" class="t">ripped from 45 x 95; round the edges</text>
+<text x="260.00" y="35.00" font-size="2.8" text-anchor="start" class="t b">P10 Seat board: qty 5, 240 x 95 x 45</text>
+<polygon points="260.00,42.00 284.00,42.00 284.00,51.50 260.00,51.50" class="timber"/>
+<line x1="260.00" y1="42.00" x2="260.00" y2="38.50" class="thin"/>
+<line x1="284.00" y1="42.00" x2="284.00" y2="38.50" class="thin"/>
+<line x1="260.00" y1="40.00" x2="284.00" y2="40.00" class="dim"/>
+<line x1="259.00" y1="41.00" x2="261.00" y2="39.00" class="dim"/>
+<line x1="283.00" y1="41.00" x2="285.00" y2="39.00" class="dim"/>
+<text x="272.00" y="39.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P10.length" data-value="240">240</text>
+<line x1="284.00" y1="42.00" x2="289.50" y2="42.00" class="thin"/>
+<line x1="284.00" y1="51.50" x2="289.50" y2="51.50" class="thin"/>
+<line x1="288.00" y1="42.00" x2="288.00" y2="51.50" class="dim"/>
+<line x1="287.00" y1="43.00" x2="289.00" y2="41.00" class="dim"/>
+<line x1="287.00" y1="52.50" x2="289.00" y2="50.50" class="dim"/>
+<text x="287.00" y="46.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 287.00 46.75)" data-dim="P10.width" data-value="95">95</text>
+<text x="260.00" y="56.50" font-size="2.4" text-anchor="start" class="t">round the outer edges</text>
+<text x="260.00" y="73.00" font-size="2.8" text-anchor="start" class="t b">P11 Crossbar: qty 1, 180 x 45 x 45</text>
+<polygon points="260.00,80.00 278.00,80.00 278.00,84.50 260.00,84.50" class="timber"/>
+<line x1="260.00" y1="80.00" x2="260.00" y2="76.50" class="thin"/>
+<line x1="278.00" y1="80.00" x2="278.00" y2="76.50" class="thin"/>
+<line x1="260.00" y1="78.00" x2="278.00" y2="78.00" class="dim"/>
+<line x1="259.00" y1="79.00" x2="261.00" y2="77.00" class="dim"/>
+<line x1="277.00" y1="79.00" x2="279.00" y2="77.00" class="dim"/>
+<text x="269.00" y="77.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P11.length" data-value="180">180</text>
+<line x1="278.00" y1="80.00" x2="283.50" y2="80.00" class="thin"/>
+<line x1="278.00" y1="84.50" x2="283.50" y2="84.50" class="thin"/>
+<line x1="282.00" y1="80.00" x2="282.00" y2="84.50" class="dim"/>
+<line x1="281.00" y1="81.00" x2="283.00" y2="79.00" class="dim"/>
+<line x1="281.00" y1="85.50" x2="283.00" y2="83.50" class="dim"/>
+<text x="281.00" y="82.25" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 281.00 82.25)" data-dim="P11.width" data-value="45">45</text>
+<text x="260.00" y="89.50" font-size="2.4" text-anchor="start" class="t">13 mm hole end to end through the middle; drill half way from each end</text>
+<text x="260.00" y="111.00" font-size="2.8" text-anchor="start" class="t b">P12 Inner cleat: qty 2, 90 x 95 x 45</text>
+<polygon points="260.00,118.00 269.00,118.00 269.00,127.50 260.00,127.50" class="timber"/>
+<line x1="260.00" y1="118.00" x2="260.00" y2="114.50" class="thin"/>
+<line x1="269.00" y1="118.00" x2="269.00" y2="114.50" class="thin"/>
+<line x1="260.00" y1="116.00" x2="269.00" y2="116.00" class="dim"/>
+<line x1="259.00" y1="117.00" x2="261.00" y2="115.00" class="dim"/>
+<line x1="268.00" y1="117.00" x2="270.00" y2="115.00" class="dim"/>
+<text x="264.50" y="115.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P12.length" data-value="90">90</text>
+<line x1="269.00" y1="118.00" x2="274.50" y2="118.00" class="thin"/>
+<line x1="269.00" y1="127.50" x2="274.50" y2="127.50" class="thin"/>
+<line x1="273.00" y1="118.00" x2="273.00" y2="127.50" class="dim"/>
+<line x1="272.00" y1="119.00" x2="274.00" y2="117.00" class="dim"/>
+<line x1="272.00" y1="128.50" x2="274.00" y2="126.50" class="dim"/>
+<text x="272.00" y="122.75" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 272.00 122.75)" data-dim="P12.width" data-value="95">95</text>
+<text x="260.00" y="138.00" font-size="2.8" text-anchor="start" class="t b">P13 Outer cleat: qty 1, 90 x 60 x 45</text>
+<polygon points="260.00,145.00 269.00,145.00 269.00,151.00 260.00,151.00" class="timber"/>
+<line x1="260.00" y1="145.00" x2="260.00" y2="141.50" class="thin"/>
+<line x1="269.00" y1="145.00" x2="269.00" y2="141.50" class="thin"/>
+<line x1="260.00" y1="143.00" x2="269.00" y2="143.00" class="dim"/>
+<line x1="259.00" y1="144.00" x2="261.00" y2="142.00" class="dim"/>
+<line x1="268.00" y1="144.00" x2="270.00" y2="142.00" class="dim"/>
+<text x="264.50" y="142.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P13.length" data-value="90">90</text>
+<line x1="269.00" y1="145.00" x2="274.50" y2="145.00" class="thin"/>
+<line x1="269.00" y1="151.00" x2="274.50" y2="151.00" class="thin"/>
+<line x1="273.00" y1="145.00" x2="273.00" y2="151.00" class="dim"/>
+<line x1="272.00" y1="146.00" x2="274.00" y2="144.00" class="dim"/>
+<line x1="272.00" y1="152.00" x2="274.00" y2="150.00" class="dim"/>
+<text x="272.00" y="148.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 272.00 148.00)" data-dim="P13.width" data-value="60">60</text>
+<text x="260.00" y="161.00" font-size="2.8" text-anchor="start" class="t b">P14 Front outer cleat: qty 1, 90 x 48 x 45</text>
+<polygon points="260.00,168.00 269.00,168.00 269.00,172.80 260.00,172.80" class="timber"/>
+<line x1="260.00" y1="168.00" x2="260.00" y2="164.50" class="thin"/>
+<line x1="269.00" y1="168.00" x2="269.00" y2="164.50" class="thin"/>
+<line x1="260.00" y1="166.00" x2="269.00" y2="166.00" class="dim"/>
+<line x1="259.00" y1="167.00" x2="261.00" y2="165.00" class="dim"/>
+<line x1="268.00" y1="167.00" x2="270.00" y2="165.00" class="dim"/>
+<text x="264.50" y="165.00" font-size="2.5" text-anchor="middle" class="t" data-dim="P14.length" data-value="90">90</text>
+<line x1="269.00" y1="168.00" x2="274.50" y2="168.00" class="thin"/>
+<line x1="269.00" y1="172.80" x2="274.50" y2="172.80" class="thin"/>
+<line x1="273.00" y1="168.00" x2="273.00" y2="172.80" class="dim"/>
+<line x1="272.00" y1="169.00" x2="274.00" y2="167.00" class="dim"/>
+<line x1="272.00" y1="173.80" x2="274.00" y2="171.80" class="dim"/>
+<text x="272.00" y="170.40" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 272.00 170.40)" data-dim="P14.width" data-value="48">48</text>
+<text x="260.00" y="177.80" font-size="2.4" text-anchor="start" class="t">P12, P13, P14: grain along the 90</text>
+<text x="30.00" y="205.00" font-size="2.6" text-anchor="start" class="t">Every pilot hole for a 6 x 80 screw: 3.5 mm. Bolt holes are drilled square to the face.</text>
+<text x="30.00" y="210.00" font-size="2.6" text-anchor="start" class="t">Rods: M12 cut two of 325; M10 cut one of 205, one of 176 and four of 115; file the ends.</text>
+</svg>
+<figcaption>design/drawings/HS-002-parts.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>HS-003 Joints and clamp</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;joint.dx&quot;: &quot;29&quot;, &quot;joint.dz&quot;: &quot;28&quot;, &quot;pivot_height&quot;: &quot;470&quot;, &quot;post_spacing&quot;: &quot;170&quot;, &quot;screw_count.S6x80&quot;: &quot;62&quot;}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;, &quot;sheet&quot;: &quot;HS-003&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">HS-003  Joints and clamp</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-HS revision B: shaving horse with a foot-operated swinging clamp</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:5 (B 1:2.5) on A3. Do not scale from a screen. Sheet 3 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 5ca3bec7d10d. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="32.00" font-size="3.0" text-anchor="start" class="t b">A  Clamp from the side, near arm removed; crossbar at the four ends of its range</text>
+<polygon points="67.50,143.00 86.50,143.00 86.50,87.91 67.50,82.82" class="timber"/>
+<polygon points="33.50,143.00 52.50,143.00 52.50,78.80 33.50,73.71" class="timber"/>
+<polygon points="33.88,83.34 91.83,98.86 94.22,89.98 36.26,74.45" class="timber"/>
+<polygon points="31.67,73.22 132.13,100.14 134.46,91.44 34.00,64.53" class="timber"/>
+<rect x="30.00" y="117.00" width="112.00" height="19.00" class="timber"/>
+<line x1="30.00" y1="198.00" x2="142.00" y2="198.00" class="ground"/>
+<line x1="77.00" y1="104.00" x2="52.62" y2="63.82" class="strap"/>
+<line x1="77.00" y1="104.00" x2="121.62" y2="177.52" class="strap"/>
+<polygon points="47.10,67.00 55.80,69.33 58.13,60.64 49.43,58.31" class="hid"/>
+<polygon points="111.25,178.55 118.94,173.88 114.27,166.19 106.58,170.86" class="hid"/>
+<line x1="77.00" y1="104.00" x2="64.45" y2="58.71" class="strap"/>
+<line x1="77.00" y1="104.00" x2="99.97" y2="186.88" class="strap"/>
+<polygon points="58.93,61.89 67.63,64.22 69.96,55.53 61.26,53.20" class="hid"/>
+<polygon points="89.71,185.05 98.38,182.65 95.98,173.97 87.31,176.38" class="hid"/>
+<line x1="77.00" y1="104.00" x2="46.04" y2="53.78" class="strap"/>
+<line x1="77.00" y1="104.00" x2="122.13" y2="177.21" class="strap"/>
+<polygon points="40.53,56.96 49.22,59.29 51.55,50.59 42.86,48.26" class="hid"/>
+<polygon points="111.76,178.31 119.43,173.59 114.70,165.93 107.04,170.65" class="hid"/>
+<line x1="77.00" y1="104.00" x2="60.60" y2="47.32" class="strap"/>
+<line x1="77.00" y1="104.00" x2="100.90" y2="186.61" class="strap"/>
+<polygon points="55.09,50.51 63.78,52.84 66.11,44.14 57.42,41.81" class="hid"/>
+<polygon points="90.62,184.90 99.27,182.40 96.77,173.75 88.12,176.26" class="hid"/>
+<circle cx="77.00" cy="104.00" r="1.30" class="hole"/>
+<circle cx="77.00" cy="126.50" r="1.10" class="hole"/>
+<circle cx="43.00" cy="126.50" r="1.10" class="hole"/>
+<circle cx="71.20" cy="132.10" r="0.60" class="hole"/>
+<circle cx="82.80" cy="120.90" r="0.60" class="hole"/>
+<circle cx="37.20" cy="132.10" r="0.60" class="hole"/>
+<circle cx="48.80" cy="120.90" r="0.60" class="hole"/>
+<line x1="142.00" y1="104.00" x2="148.50" y2="104.00" class="thin"/>
+<line x1="142.00" y1="198.00" x2="148.50" y2="198.00" class="thin"/>
+<line x1="147.00" y1="104.00" x2="147.00" y2="198.00" class="dim"/>
+<line x1="146.00" y1="105.00" x2="148.00" y2="103.00" class="dim"/>
+<line x1="146.00" y1="199.00" x2="148.00" y2="197.00" class="dim"/>
+<text x="146.00" y="151.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 146.00 151.00)" data-dim="pivot_height" data-value="470">470</text>
+<line x1="43.00" y1="198.00" x2="43.00" y2="207.50" class="thin"/>
+<line x1="77.00" y1="198.00" x2="77.00" y2="207.50" class="thin"/>
+<line x1="43.00" y1="206.00" x2="77.00" y2="206.00" class="dim"/>
+<line x1="42.00" y1="207.00" x2="44.00" y2="205.00" class="dim"/>
+<line x1="76.00" y1="207.00" x2="78.00" y2="205.00" class="dim"/>
+<text x="60.00" y="205.00" font-size="2.5" text-anchor="middle" class="t" data-dim="post_spacing" data-value="170">170</text>
+<text x="30.00" y="218.00" font-size="2.6" text-anchor="start" class="t b">Closed on work of (mm)</text>
+<text x="30.00" y="223.00" font-size="2.6" text-anchor="start" class="t">crossbar hole</text>
+<text x="98.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">lower</text>
+<text x="114.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">lower</text>
+<text x="130.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">upper</text>
+<text x="146.00" y="223.00" font-size="2.6" text-anchor="middle" class="t">upper</text>
+<text x="30.00" y="228.00" font-size="2.6" text-anchor="start" class="t">arm leans back (deg)</text>
+<text x="98.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">31.3</text>
+<text x="114.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">15.5</text>
+<text x="130.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">31.7</text>
+<text x="146.00" y="228.00" font-size="2.6" text-anchor="middle" class="t">16.1</text>
+<text x="30.00" y="233.00" font-size="2.6" text-anchor="start" class="t">foot bar above floor</text>
+<text x="98.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">128</text>
+<text x="114.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">92</text>
+<text x="130.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">129</text>
+<text x="146.00" y="233.00" font-size="2.6" text-anchor="middle" class="t">93</text>
+<text x="30.00" y="238.00" font-size="2.6" text-anchor="start" class="t">foot bar from the seat&#x27;s rear</text>
+<text x="98.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">893</text>
+<text x="114.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">794</text>
+<text x="130.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">896</text>
+<text x="146.00" y="238.00" font-size="2.6" text-anchor="middle" class="t">798</text>
+<text x="30.00" y="243.00" font-size="2.6" text-anchor="start" class="t">grip for each 100 N of foot push (N)</text>
+<text x="98.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">156</text>
+<text x="114.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">209</text>
+<text x="130.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">123</text>
+<text x="146.00" y="243.00" font-size="2.6" text-anchor="middle" class="t">164</text>
+<text x="98.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">5</text>
+<text x="114.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">45</text>
+<text x="130.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">45</text>
+<text x="146.00" y="218.00" font-size="2.6" text-anchor="middle" class="t b">95</text>
+<text x="215.00" y="38.00" font-size="3.0" text-anchor="start" class="t b">B  Standard joint, seen from outside</text>
+<rect x="215.00" y="50.00" width="38.00" height="38.00" class="timber"/>
+<circle cx="234.00" cy="69.00" r="2.20" class="hole"/>
+<circle cx="222.40" cy="80.20" r="1.20" class="hole"/>
+<circle cx="245.60" cy="57.80" r="1.20" class="hole"/>
+<line x1="234.00" y1="88.00" x2="234.00" y2="93.50" class="thin"/>
+<line x1="245.60" y1="88.00" x2="245.60" y2="93.50" class="thin"/>
+<line x1="234.00" y1="92.00" x2="245.60" y2="92.00" class="dim"/>
+<line x1="233.00" y1="93.00" x2="235.00" y2="91.00" class="dim"/>
+<line x1="244.60" y1="93.00" x2="246.60" y2="91.00" class="dim"/>
+<text x="239.80" y="91.00" font-size="2.5" text-anchor="middle" class="t" data-dim="joint.dx" data-value="29">29</text>
+<line x1="253.00" y1="57.80" x2="258.50" y2="57.80" class="thin"/>
+<line x1="253.00" y1="69.00" x2="258.50" y2="69.00" class="thin"/>
+<line x1="257.00" y1="57.80" x2="257.00" y2="69.00" class="dim"/>
+<line x1="256.00" y1="58.80" x2="258.00" y2="56.80" class="dim"/>
+<line x1="256.00" y1="70.00" x2="258.00" y2="68.00" class="dim"/>
+<text x="256.00" y="63.40" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 256.00 63.40)" data-dim="joint.dz" data-value="28">28</text>
+<text x="269.00" y="54.00" font-size="2.5" text-anchor="start" class="t">M10 rod through the middle of the lap,</text>
+<text x="269.00" y="59.00" font-size="2.5" text-anchor="start" class="t">washer and nut each side;</text>
+<text x="269.00" y="64.00" font-size="2.5" text-anchor="start" class="t">two 6 x 80 screws beside it, one high on the</text>
+<text x="269.00" y="69.00" font-size="2.5" text-anchor="start" class="t">right, one low on the left, stop it turning.</text>
+<text x="269.00" y="74.00" font-size="2.5" text-anchor="start" class="t">Posts P04 and P05 to the beam;</text>
+<text x="269.00" y="79.00" font-size="2.5" text-anchor="start" class="t">legs P03 to the crosspieces P02.</text>
+<text x="215.00" y="104.00" font-size="2.4" text-anchor="start" class="t">C  Beam: halves P01 face to face, 4 screws 6 x 80 from each side at 190, 380, 850 and 1050 from the rear, alternately</text>
+<text x="215.00" y="107.50" font-size="2.4" text-anchor="start" class="t">   30 and 65 above the underside; on the other side 65 and 30, so that they miss each other.</text>
+<text x="215.00" y="112.60" font-size="2.4" text-anchor="start" class="t">D  Trestles: crosspiece P02 on edge under the beam, square to it, rear one 60 from the rear end, front one 1177. Legs</text>
+<text x="215.00" y="116.10" font-size="2.4" text-anchor="start" class="t">   P03 on its outer face (standard joint), splayed outwards. Cleats flat under the beam on both sides of it: P12</text>
+<text x="215.00" y="119.60" font-size="2.4" text-anchor="start" class="t">   inside, 2 screws through the crosspiece into its edge and 2 up into the beam; P13 (rear) and P14 (front) outside,</text>
+<text x="215.00" y="123.10" font-size="2.4" text-anchor="start" class="t">   tight against it, 2 screws up.</text>
+<text x="215.00" y="128.20" font-size="2.4" text-anchor="start" class="t">E  Posts P04 and P05, one of each on both sides of the beam, long edge towards the seat, bottoms 35 below the beam</text>
+<text x="215.00" y="131.70" font-size="2.4" text-anchor="start" class="t">   (standard joint, one M10 rod through both posts and the beam). The nuts and washers on P04 sit in recesses, flush:</text>
+<text x="215.00" y="135.20" font-size="2.4" text-anchor="start" class="t">   the arms pass over them.</text>
+<text x="215.00" y="140.30" font-size="2.4" text-anchor="start" class="t">F  Bearers P06 between the posts, their top edges level with the post tops, near end 24 mm short of the table&#x27;s near</text>
+<text x="215.00" y="143.80" font-size="2.4" text-anchor="start" class="t">   end; 2 screws from each post, countersunk. Planks P07 on posts and bearers; 3 screws up through each bearer. No</text>
+<text x="215.00" y="147.30" font-size="2.4" text-anchor="start" class="t">   metal in the table&#x27;s top.</text>
+<text x="215.00" y="152.40" font-size="2.4" text-anchor="start" class="t">G  Pivot: M12 rod through arm, washer, post, post, washer, arm; washer and two nuts locked together outside each arm,</text>
+<text x="215.00" y="155.90" font-size="2.4" text-anchor="start" class="t">   not tight on it: the arms swing under their own weight.</text>
+<text x="215.00" y="161.00" font-size="2.4" text-anchor="start" class="t">H  Crossbar P11 turns on its M12 rod between the arms, a washer at each end; washers and locked nuts outside.</text>
+<text x="215.00" y="166.10" font-size="2.4" text-anchor="start" class="t">J  Foot bar P09 in the notches in the arms&#x27; rear edges (towards the seat), centre 45 from their lower ends, 1 screw</text>
+<text x="215.00" y="169.60" font-size="2.4" text-anchor="start" class="t">   into each arm.</text>
+<text x="215.00" y="174.70" font-size="2.4" text-anchor="start" class="t">K  Seat boards P10 across the beam from its rear end, 2 screws each, countersunk 3 mm, 22 either side of the seam.</text>
+<text x="215.00" y="179.80" font-size="2.4" text-anchor="start" class="t">Screws 6 x 80: 62 (materials/bom.csv).</text>
+</svg>
+<figcaption>design/drawings/HS-003-joints-and-clamp.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>HS-004 Cutting plan</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;, &quot;sheet&quot;: &quot;HS-004&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">HS-004  Cutting plan</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-HS revision B: shaving horse with a foot-operated swinging clamp</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:12.5 on A3. Do not scale from a screen. Sheet 4 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 5ca3bec7d10d. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="40.00" font-size="3.0" text-anchor="start" class="t b">C18 45 x 95, stock length 4200 mm: 3 lengths (kerf 3, 10 mm trimmed from each end)</text>
+<text x="40.00" y="55.00" font-size="3.0" text-anchor="end" class="t">1</text>
+<rect x="44.00" y="50.00" width="336.00" height="7.60" class="part"/>
+<rect x="44.80" y="50.00" width="101.60" height="7.60" class="timber"/>
+<text x="95.60" y="53.40" font-size="2.2" text-anchor="middle" class="t">P01</text>
+<text x="95.60" y="56.60" font-size="2.0" text-anchor="middle" class="t">1270</text>
+<rect x="146.64" y="50.00" width="101.60" height="7.60" class="timber"/>
+<text x="197.44" y="53.40" font-size="2.2" text-anchor="middle" class="t">P01</text>
+<text x="197.44" y="56.60" font-size="2.0" text-anchor="middle" class="t">1270</text>
+<rect x="248.48" y="50.00" width="64.80" height="7.60" class="timber"/>
+<text x="280.88" y="53.40" font-size="2.2" text-anchor="middle" class="t">P08</text>
+<text x="280.88" y="56.60" font-size="2.0" text-anchor="middle" class="t">810</text>
+<rect x="313.52" y="50.00" width="64.80" height="7.60" class="timber"/>
+<text x="345.92" y="53.40" font-size="2.2" text-anchor="middle" class="t">P08</text>
+<text x="345.92" y="56.60" font-size="2.0" text-anchor="middle" class="t">810</text>
+<text x="40.00" y="73.00" font-size="3.0" text-anchor="end" class="t">2</text>
+<rect x="44.00" y="68.00" width="336.00" height="7.60" class="part"/>
+<rect x="44.80" y="68.00" width="41.60" height="7.60" class="timber"/>
+<text x="65.60" y="71.40" font-size="2.2" text-anchor="middle" class="t">P07</text>
+<text x="65.60" y="74.60" font-size="2.0" text-anchor="middle" class="t">520</text>
+<rect x="86.64" y="68.00" width="41.60" height="7.60" class="timber"/>
+<text x="107.44" y="71.40" font-size="2.2" text-anchor="middle" class="t">P07</text>
+<text x="107.44" y="74.60" font-size="2.0" text-anchor="middle" class="t">520</text>
+<rect x="128.48" y="68.00" width="40.00" height="7.60" class="timber"/>
+<text x="148.48" y="71.40" font-size="2.2" text-anchor="middle" class="t">P09</text>
+<text x="148.48" y="74.60" font-size="2.0" text-anchor="middle" class="t">500</text>
+<rect x="168.72" y="68.00" width="28.80" height="7.60" class="timber"/>
+<text x="183.12" y="71.40" font-size="2.2" text-anchor="middle" class="t">P02</text>
+<text x="183.12" y="74.60" font-size="2.0" text-anchor="middle" class="t">360</text>
+<rect x="197.76" y="68.00" width="28.80" height="7.60" class="timber"/>
+<text x="212.16" y="71.40" font-size="2.2" text-anchor="middle" class="t">P02</text>
+<text x="212.16" y="74.60" font-size="2.0" text-anchor="middle" class="t">360</text>
+<rect x="226.80" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="240.80" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="240.80" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="255.04" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="269.04" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="269.04" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="283.28" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="297.28" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="297.28" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="311.52" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="325.52" y="71.40" font-size="2.2" text-anchor="middle" class="t">P03</text>
+<text x="325.52" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="339.76" y="68.00" width="28.00" height="7.60" class="timber"/>
+<text x="353.76" y="71.40" font-size="2.2" text-anchor="middle" class="t">P05</text>
+<text x="353.76" y="74.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="368.00" y="68.00" width="7.20" height="7.60" class="timber"/>
+<text x="371.60" y="74.60" font-size="2.2" text-anchor="middle" class="t">P12</text>
+<text x="40.00" y="91.00" font-size="3.0" text-anchor="end" class="t">3</text>
+<rect x="44.00" y="86.00" width="336.00" height="7.60" class="part"/>
+<rect x="44.80" y="86.00" width="28.00" height="7.60" class="timber"/>
+<text x="58.80" y="89.40" font-size="2.2" text-anchor="middle" class="t">P05</text>
+<text x="58.80" y="92.60" font-size="2.0" text-anchor="middle" class="t">350</text>
+<rect x="73.04" y="86.00" width="24.40" height="7.60" class="timber"/>
+<text x="85.24" y="89.40" font-size="2.2" text-anchor="middle" class="t">P04</text>
+<text x="85.24" y="92.60" font-size="2.0" text-anchor="middle" class="t">305</text>
+<rect x="97.68" y="86.00" width="24.40" height="7.60" class="timber"/>
+<text x="109.88" y="89.40" font-size="2.2" text-anchor="middle" class="t">P04</text>
+<text x="109.88" y="92.60" font-size="2.0" text-anchor="middle" class="t">305</text>
+<rect x="122.32" y="86.00" width="24.00" height="7.60" class="timber"/>
+<text x="134.32" y="89.40" font-size="2.2" text-anchor="middle" class="t">P06</text>
+<text x="134.32" y="92.60" font-size="2.0" text-anchor="middle" class="t">300</text>
+<rect x="146.56" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="156.16" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="156.16" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="166.00" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="175.60" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="175.60" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="185.44" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="195.04" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="195.04" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="204.88" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="214.48" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="214.48" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="224.32" y="86.00" width="19.20" height="7.60" class="timber"/>
+<text x="233.92" y="89.40" font-size="2.2" text-anchor="middle" class="t">P10</text>
+<text x="233.92" y="92.60" font-size="2.0" text-anchor="middle" class="t">240</text>
+<rect x="243.76" y="86.00" width="14.40" height="7.60" class="timber"/>
+<text x="250.96" y="89.40" font-size="2.2" text-anchor="middle" class="t">P11</text>
+<rect x="258.40" y="86.00" width="7.20" height="7.60" class="timber"/>
+<text x="262.00" y="92.60" font-size="2.2" text-anchor="middle" class="t">P12</text>
+<rect x="265.84" y="86.00" width="7.20" height="7.60" class="timber"/>
+<text x="269.44" y="89.40" font-size="2.2" text-anchor="middle" class="t">P13</text>
+<rect x="273.28" y="86.00" width="7.20" height="7.60" class="timber"/>
+<text x="276.88" y="92.60" font-size="2.2" text-anchor="middle" class="t">P14</text>
+<text x="30.00" y="108.00" font-size="2.6" text-anchor="start" class="t">P06: one 300 mm piece ripped down the middle gives both bearers. P09 and P11: one ripped strip of each piece is used; plane P11 to 45 x 45.</text>
+<text x="30.00" y="113.00" font-size="2.6" text-anchor="start" class="t">P07 planks are ripped to 88 wide after cross-cutting. P13 and P14 are ripped from 90 mm pieces; hold them with a clamp, not by hand.</text>
+<text x="30.00" y="118.00" font-size="2.6" text-anchor="start" class="t">Cut P03, P04 and P05 square to the lengths shown, then the sloping ends.</text>
+</svg>
+<figcaption>design/drawings/HS-004-cutting-plan.svg</figcaption></figure><figure><svg xmlns="http://www.w3.org/2000/svg" width="150mm" height="95mm" viewBox="0 0 150 95">
+<title>Nameplate</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;url&quot;: &quot;https://karlsullivan.github.io/Applied-Commons/pack-ac-bp-hs.html&quot;}, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;, &quot;sheet&quot;: &quot;nameplate&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="2.00" y="2.00" width="146.00" height="91.00" class="frame"/>
+<text x="6.00" y="11.00" font-size="4.2" text-anchor="start" class="t b">AC-BP-HS revision B: shaving horse</text>
+<text x="6.00" y="21.00" font-size="3.4" text-anchor="start" class="t">Applied Commons. Hardware licence CERN-OHL-S-2.0.</text>
+<text x="6.00" y="30.00" font-size="3.4" text-anchor="start" class="t">One user, at most 120 kg, seated. Not a step or a lifting device.</text>
+<text x="6.00" y="39.00" font-size="3.4" text-anchor="start" class="t">Work 5 to 45 mm thick: lower holes; 45 to 95 mm: upper holes.</text>
+<text x="6.00" y="48.00" font-size="3.4" text-anchor="start" class="t">Fingers off the table before you push the foot bar.</text>
+<text x="6.00" y="57.00" font-size="3.4" text-anchor="start" class="t">Hand tools only.</text>
+<text x="6.00" y="66.00" font-size="3.4" text-anchor="start" class="t">Maker: ______________________   Build date: ____________</text>
+<text x="6.00" y="75.00" font-size="3.0" text-anchor="start" class="t">https://karlsullivan.github.io/Applied-Commons/pack-ac-bp-hs.html</text>
+</svg>
+<figcaption>design/drawings/nameplate.svg</figcaption></figure></section>
+<section id="basis"><h1>Design basis</h1><h2>Design basis: AC-BP-HS revision B</h2>
+<h3>Use</h3>
+<p>One seated user shaves wood with a drawknife or spokeshave: tool handles, stakes, shakes, chair parts, spoons roughed out. Indoors or under a roof (service class 2); it may be carried outside in dry weather.</p>
+<h3>The mechanism</h3>
+<p>A rigid frame, two arms (P08) joined by a foot bar (P09) and a crossbar (P11), turns on one rod through the main posts, 135 mm below the table's top measured square to it. The feet push the foot bar away; the crossbar comes back and down on the work. There is no link and no second pivot.</p>
+<ul><li>The crossbar meets the table at every thickness from 5 to 95 mm, in two pairs of holes: 235 mm above the pivot for 5 to 45 mm, 295 mm for 45 to 95 mm.</li><li>Grip is 1.2 to 2.1 times the foot push (results.md, "The clamp").</li><li>Let go, the frame hangs open: gap about 61 mm in the lower holes and 109 mm in the upper ones.</li><li>The pull drags the crossbar towards the user, which tightens the grip. The calculated hold leaves this out.</li></ul>
+<h3>Duty</h3>
+<table><thead><tr><th>Load</th><th>Value</th><th>Basis</th></tr></thead><tbody><tr><td>Drawknife pull to hold</td><td>250 N</td><td>assumption, measured in T4</td></tr><tr><td>Foot push for that hold</td><td>350 N or less</td><td>assumption: the pull's own reaction plus 100 N; measured in T4</td></tr><tr><td>Foot push, strength</td><td>700 N</td><td>about what seat friction and the pull can hold the user against</td></tr><tr><td>Pull, strength</td><td>400 N</td><td>assumption</td></tr><tr><td>User</td><td>120 kg, x 1.5 for sitting down hard</td><td>chosen</td></tr><tr><td>Friction, wood on wood</td><td>0.3, at both faces of the work</td><td>low end for smooth dry wood; USDA Wood Handbook gives 0.3 to 0.5 dry, 0.7 to 0.9 near fibre saturation (S11)</td></tr></tbody></table>
+<p>Pull and foot push both act through the user's body, so they do not tip the horse. The tipping checks take a 200 N push from outside.</p>
+<h3>Fit</h3>
+<ul><li>Seat 450 mm. Allowed 440 to 500: change <code>seat_height</code> and rebuild; do not shorten finished legs, because the arms need their clearance from the floor.</li><li>Small user: reach is checked for women of the 5th percentile (back of knee to sole 360 mm, S8; buttock to back of knee 441 mm, S12), sitting well forward. It passes with little to spare (REACH 0.97).</li><li>The clamp frame is 275 mm wide over the arms; the thighs pass outside it.</li><li>The foot bar's centre is 92 to 129 mm above the floor.</li></ul>
+<h3>Limits</h3>
+<table><thead><tr><th>Parameter</th><th>Range</th></tr></thead><tbody><tr><td>Seat height</td><td>440 to 500 mm</td></tr><tr><td>Beam length</td><td>1265 to 1400 mm</td></tr><tr><td>Table slope</td><td>12 to 18 degrees</td></tr><tr><td>Work</td><td>5 to 95 mm</td></tr></tbody></table>
+<p>A combination inside the ranges can still fail a check: <code>build.py</code> reports it. Timber is 45 x 95 mm, C18 or better.</p>
+<h3>Acceptance</h3>
+<p>T1 to T6 in commissioning/acceptance-tests.md, all passed and recorded, and an independent review.</p>
+<h3>What is assumed and open</h3>
+<ul><li>Pull, foot push and friction are not measured.</li><li>Bark, sap film, mud or ice lowers friction below the value used.</li><li>Softwood arms, table and crossbar wear: life is not known.</li><li>Thin, flexible work (chair spindles) can buckle under the crossbar rather than hold.</li></ul></section>
+<section id="materials"><h1>Materials</h1><h2>Bill of materials</h2><table><thead><tr><th>line</th><th>item</th><th>parts</th><th>description</th><th>qty_required</th><th>unit_required</th><th>purchase_qty</th><th>purchase_unit</th><th>unit_price_eur</th><th>line_total_eur</th><th>vat</th><th>price_date</th><th>supplier</th><th>make_buy_reuse</th><th>notes</th></tr></thead><tbody><tr><td>1</td><td>T45x95</td><td>P01 to P14</td><td>Planed spruce, strength graded C18 or better (EN 338), 45 x 95 mm, kiln dried</td><td>11.17</td><td>m</td><td>12.60</td><td>m</td><td>2.68</td><td>33.77</td><td>incl. 24%</td><td>2026-12-10</td><td>Keila Ehituspood</td><td>buy</td><td>3 lengths of 4200 mm; stock-plan.csv; listed as C24, which meets C18; price read for AC-BP-WB; lengths 2700-5400 mm</td></tr><tr><td>2</td><td>S6x80</td><td>all screwed joints</td><td>Wood screw, countersunk, Torx 30, 6.0 x 80 mm, coated (Essdrive)</td><td>62</td><td>pcs</td><td>1</td><td>box of 100</td><td>22.00</td><td>22.00</td><td>not shown</td><td>2026-12-29</td><td>Puumarket</td><td>buy</td><td>HS-003; the page also showed a sale price of 17.60</td></tr><tr><td>3</td><td>ROD12</td><td>pivot, crossbar</td><td>Threaded rod M12 x 1000 mm, property class 8.8, hot-dip galvanised (DIN 976-1)</td><td>1</td><td>pcs</td><td>1</td><td>pcs</td><td>7.95</td><td>7.95</td><td>not shown</td><td>2026-12-28</td><td>K-Rauta (Finland)</td><td>buy</td><td>cut two of 325 mm; undersize before galvanising: use ISO-FIT nuts</td></tr><tr><td>4</td><td>NUT12</td><td>pivot, crossbar</td><td>Hex nut M12, DIN 934, class 8, hot-dip galvanised, ISO-FIT</td><td>8</td><td>pcs</td><td>1</td><td>box of 50</td><td>10.95</td><td>10.95</td><td>not shown</td><td>2026-12-28</td><td>K-Rauta (Finland)</td><td>buy</td><td>two locked together at each end; 8 needed: buy singly if a shop sells them so</td></tr><tr><td>5</td><td>WASHER12</td><td>pivot, crossbar</td><td>Washer M12, DIN 125, 2.5 mm thick, hot-dip galvanised</td><td>8</td><td>pcs</td><td>1</td><td>box of 50</td><td>3.95</td><td>3.95</td><td>not shown</td><td>2026-12-29</td><td>K-Rauta (Finland)</td><td>buy</td><td>outside each arm and between arm and post or crossbar; price from the shop&#x27;s category page</td></tr><tr><td>6</td><td>ROD10</td><td>post and leg joints</td><td>Threaded rod M10 x 1000 mm, property class 8.8, zinc plated (DIN 976-1)</td><td>1</td><td>pcs</td><td>1</td><td>pcs</td><td>5.95</td><td>5.95</td><td>not shown</td><td>2026-12-29</td><td>K-Rauta (Finland)</td><td>buy</td><td>cut one of 205, one of 176 and four of 115 mm</td></tr><tr><td>7</td><td>NUT10</td><td>post and leg joints</td><td>Hex nut M10, DIN 934, class 8, zinc plated</td><td>12</td><td>pcs</td><td>1</td><td>box of 100</td><td>8.95</td><td>8.95</td><td>not shown</td><td>2026-12-29</td><td>K-Rauta (Finland)</td><td>buy</td><td>one at each end of a rod; price from a search listing; 12 needed: buy singly if a shop sells them so</td></tr><tr><td>8</td><td>WASHER10</td><td>post and leg joints</td><td>Large washer M10, DIN 9021, 30 mm across, 2.5 mm thick, zinc plated</td><td>12</td><td>pcs</td><td>1</td><td>box of 100</td><td>8.95</td><td>8.95</td><td>not shown</td><td>2026-12-29</td><td>K-Rauta (Finland)</td><td>buy</td><td>one under each nut; price from the shop&#x27;s category page; 12 needed: buy singly if a shop sells them so</td></tr></tbody></table><p>Total 102.47 EUR (Estonia and Finland, retail, prices checked 2026-12-29).</p><h2>Cut list</h2><table><thead><tr><th>part</th><th>name</th><th>material</th><th>qty</th><th>length_mm</th><th>width_mm</th><th>thickness_mm</th><th>stock_mm</th><th>per_stock_piece</th><th>notes</th></tr></thead><tbody><tr><td>P01</td><td>Beam half</td><td>T45x95</td><td>2</td><td>1270</td><td>95</td><td>45</td><td>1270</td><td>1</td><td>two, screwed face to face</td></tr><tr><td>P02</td><td>Crosspiece</td><td>T45x95</td><td>2</td><td>360</td><td>95</td><td>45</td><td>360</td><td>1</td><td>on edge under the beam</td></tr><tr><td>P03</td><td>Leg</td><td>T45x95</td><td>4</td><td>350</td><td>95</td><td>45</td><td>350</td><td>1</td><td>both ends cut 15 degrees, parallel</td></tr><tr><td>P04</td><td>Main post</td><td>T45x95</td><td>2</td><td>301</td><td>95</td><td>45</td><td>305</td><td>1</td><td>top cut 15 degrees; the long edge faces the seat</td></tr><tr><td>P05</td><td>Near post</td><td>T45x95</td><td>2</td><td>346</td><td>95</td><td>45</td><td>350</td><td>1</td><td>top cut 15 degrees; the long edge faces the seat</td></tr><tr><td>P06</td><td>Table bearer</td><td>T45x95</td><td>2</td><td>300</td><td>46</td><td>45</td><td>300</td><td>2</td><td>one 45 x 95 ripped down the middle gives two</td></tr><tr><td>P07</td><td>Table plank</td><td>T45x95</td><td>2</td><td>520</td><td>88</td><td>45</td><td>520</td><td>1</td><td>45 x 95 ripped to 88 wide</td></tr><tr><td>P08</td><td>Arm</td><td>T45x95</td><td>2</td><td>810</td><td>95</td><td>45</td><td>810</td><td>1</td><td>three 13 mm holes and a notch for the foot bar (HS-002)</td></tr><tr><td>P09</td><td>Foot bar</td><td>T45x95</td><td>1</td><td>500</td><td>46</td><td>45</td><td>500</td><td>2</td><td>ripped from 45 x 95; round the edges</td></tr><tr><td>P10</td><td>Seat board</td><td>T45x95</td><td>5</td><td>240</td><td>95</td><td>45</td><td>240</td><td>1</td><td>across the beam; round the edges</td></tr><tr><td>P11</td><td>Crossbar</td><td>T45x95</td><td>1</td><td>180</td><td>45</td><td>45</td><td>180</td><td>2</td><td>from a ripped strip, planed to 45 x 45; 13 mm hole end to end; edges rounded</td></tr><tr><td>P12</td><td>Inner cleat</td><td>T45x95</td><td>2</td><td>90</td><td>95</td><td>45</td><td>90</td><td>1</td><td>flat under the beam, against the crosspiece</td></tr><tr><td>P13</td><td>Outer cleat</td><td>T45x95</td><td>1</td><td>90</td><td>60</td><td>45</td><td>90</td><td>1</td><td>ripped to 60 wide; flat under the beam&#x27;s rear end</td></tr><tr><td>P14</td><td>Front outer cleat</td><td>T45x95</td><td>1</td><td>90</td><td>48</td><td>45</td><td>90</td><td>1</td><td>ripped to 48 wide; flat under the beam&#x27;s front end</td></tr></tbody></table><h2>Stock plan</h2><table><thead><tr><th>stock</th><th>board</th><th>stock_length_mm</th><th>cuts</th><th>used_mm</th><th>end_trim_mm</th><th>offcut_mm</th></tr></thead><tbody><tr><td>T45x95</td><td>1</td><td>4200</td><td>P01 1270 + P01 1270 + P08 810 + P08 810</td><td>4172</td><td>20</td><td>8</td></tr><tr><td>T45x95</td><td>2</td><td>4200</td><td>P07 520 + P07 520 + P09 500 + P02 360 + P02 360 + P03 350 + P03 350 + P03 350 + P03 350 + P05 350 + P12 90</td><td>4133</td><td>20</td><td>47</td></tr><tr><td>T45x95</td><td>3</td><td>4200</td><td>P05 350 + P04 305 + P04 305 + P06 300 + P10 240 + P10 240 + P10 240 + P10 240 + P10 240 + P11 180 + P12 90 + P13 90 + P14 90</td><td>2949</td><td>20</td><td>1231</td></tr></tbody></table><h2>Tools</h2><table><thead><tr><th>tool</th><th>purpose</th><th>essential</th><th>alternative</th><th>note</th></tr></thead><tbody><tr><td>Tape measure, square, sliding bevel or protractor</td><td>marking out, 15 degree cuts</td><td>yes</td><td></td><td></td></tr><tr><td>Hand saw or circular saw</td><td>cross-cutting</td><td>yes</td><td>mitre saw</td><td></td></tr><tr><td>Rip saw or table saw</td><td>ripping P06, P07, P09, P11, P13, P14</td><td>yes</td><td>band saw</td><td></td></tr><tr><td>Hand plane</td><td>crossbar to 45 x 45; edges</td><td>yes</td><td></td><td></td></tr><tr><td>Chisel 25 mm and mallet</td><td>notches in the arms</td><td>yes</td><td></td><td></td></tr><tr><td>Drill/driver with Torx 30 bit</td><td>holes and screws</td><td>yes</td><td>brace</td><td></td></tr><tr><td>Wood drill bits 11 mm and 13 mm, 180 mm long or more</td><td>rod holes; crossbar</td><td>yes</td><td></td><td>the crossbar is drilled from both ends</td></tr><tr><td>Drill bit 3.5 mm, 80 mm reach, and a countersink</td><td>pilot holes</td><td>yes</td><td></td><td></td></tr><tr><td>Forstner or flat bit 35 mm</td><td>recesses in the main posts</td><td>yes</td><td></td><td></td></tr><tr><td>Hacksaw and file</td><td>cutting the rods</td><td>yes</td><td></td><td></td></tr><tr><td>Two 17 mm and two 19 mm spanners</td><td>M10 and M12 nuts</td><td>yes</td><td>adjustable spanners</td><td>M12 to ISO 4032 takes 18 mm</td></tr><tr><td>Four clamps</td><td>drilling in pairs; assembly</td><td>yes</td><td></td><td></td></tr><tr><td>Two luggage or crane scales, 100 kg</td><td>tests T4 and T5</td><td>yes</td><td>one scale, used in turn</td><td></td></tr><tr><td>Eye and hearing protection</td><td>sawing and drilling</td><td>yes</td><td></td><td></td></tr></tbody></table><h2>Procurement</h2>
+<p>Retail prices, EUR, read on the dates in <code>prices.csv</code>. Check them before buying.</p>
+<ul><li><strong>Timber (T45x95):</strong> planed spruce or pine 45 x 95, graded C18 or better, dry. Pick the straightest boards for the beam and arms, without large knots.</li><li><strong>Screws (S6x80):</strong> 6 x 80 countersunk wood screws. 62 are used of a box of 100.</li><li><strong>Rods:</strong> property class 8.8, marked on the end. Class 4.8 is not strong enough: the joints are calculated with 8.8.</li><li><strong>M12 nuts:</strong> the priced rod is hot-dip galvanised to the ISO-FIT system and takes ISO-FIT nuts. With a plain or zinc-plated 8.8 rod, use ordinary class 8 nuts.</li><li><strong>M10 washers:</strong> 30 mm across (DIN 9021). Smaller ones sink into softwood.</li></ul>
+<p>Boxes of nuts and washers are the smallest priced packs. Bought singly, or from the workshop's stock, they cost far less. Everything else in the BOM is bought; every timber part is made.</p></section>
+<section id="assembly"><h1>Assembly</h1><h2>Build instructions: AC-BP-HS revision B</h2>
+<p>Drawings: HS-001 general arrangement, HS-002 parts, HS-003 joints and clamp (its letters are used below), HS-004 cutting plan. One person, about a day (an estimate). Read it all first.</p>
+<h3>Before you start</h3>
+<ul><li>Tools: <code>materials/tools.csv</code>. Eye and hearing protection for sawing and drilling. Clamp small pieces; never hold them by hand at a saw.</li><li>Every 6 x 80 screw gets a 3.5 mm pilot hole, 80 mm deep. Countersink where the text says so.</li><li>Keep knots out of the arms' holes and notches, and out of the crossbar.</li></ul>
+<h3>1. Cut the parts</h3>
+<table><thead><tr><th>part</th><th>name</th><th>material</th><th>qty</th><th>length_mm</th><th>width_mm</th><th>thickness_mm</th><th>stock_mm</th><th>per_stock_piece</th><th>notes</th></tr></thead><tbody><tr><td>P01</td><td>Beam half</td><td>T45x95</td><td>2</td><td>1270</td><td>95</td><td>45</td><td>1270</td><td>1</td><td>two, screwed face to face</td></tr><tr><td>P02</td><td>Crosspiece</td><td>T45x95</td><td>2</td><td>360</td><td>95</td><td>45</td><td>360</td><td>1</td><td>on edge under the beam</td></tr><tr><td>P03</td><td>Leg</td><td>T45x95</td><td>4</td><td>350</td><td>95</td><td>45</td><td>350</td><td>1</td><td>both ends cut 15 degrees, parallel</td></tr><tr><td>P04</td><td>Main post</td><td>T45x95</td><td>2</td><td>301</td><td>95</td><td>45</td><td>305</td><td>1</td><td>top cut 15 degrees; the long edge faces the seat</td></tr><tr><td>P05</td><td>Near post</td><td>T45x95</td><td>2</td><td>346</td><td>95</td><td>45</td><td>350</td><td>1</td><td>top cut 15 degrees; the long edge faces the seat</td></tr><tr><td>P06</td><td>Table bearer</td><td>T45x95</td><td>2</td><td>300</td><td>46</td><td>45</td><td>300</td><td>2</td><td>one 45 x 95 ripped down the middle gives two</td></tr><tr><td>P07</td><td>Table plank</td><td>T45x95</td><td>2</td><td>520</td><td>88</td><td>45</td><td>520</td><td>1</td><td>45 x 95 ripped to 88 wide</td></tr><tr><td>P08</td><td>Arm</td><td>T45x95</td><td>2</td><td>810</td><td>95</td><td>45</td><td>810</td><td>1</td><td>three 13 mm holes and a notch for the foot bar (HS-002)</td></tr><tr><td>P09</td><td>Foot bar</td><td>T45x95</td><td>1</td><td>500</td><td>46</td><td>45</td><td>500</td><td>2</td><td>ripped from 45 x 95; round the edges</td></tr><tr><td>P10</td><td>Seat board</td><td>T45x95</td><td>5</td><td>240</td><td>95</td><td>45</td><td>240</td><td>1</td><td>across the beam; round the edges</td></tr><tr><td>P11</td><td>Crossbar</td><td>T45x95</td><td>1</td><td>180</td><td>45</td><td>45</td><td>180</td><td>2</td><td>from a ripped strip, planed to 45 x 45; 13 mm hole end to end; edges rounded</td></tr><tr><td>P12</td><td>Inner cleat</td><td>T45x95</td><td>2</td><td>90</td><td>95</td><td>45</td><td>90</td><td>1</td><td>flat under the beam, against the crosspiece</td></tr><tr><td>P13</td><td>Outer cleat</td><td>T45x95</td><td>1</td><td>90</td><td>60</td><td>45</td><td>90</td><td>1</td><td>ripped to 60 wide; flat under the beam's rear end</td></tr><tr><td>P14</td><td>Front outer cleat</td><td>T45x95</td><td>1</td><td>90</td><td>48</td><td>45</td><td>90</td><td>1</td><td>ripped to 48 wide; flat under the beam's front end</td></tr></tbody></table>
+<ol><li>Cross-cut to <code>stock_mm</code> following HS-004.</li><li>Rip P06 and P09 (46 wide), P07 to 88, P13 and P14. Rip a strip for P11 and plane it to 45 x 45.</li><li>Legs P03: cut both ends at 15 degrees, parallel, to 346 mm between the long points. All four alike.</li><li>Posts P04 and P05: cut the tops at 15 degrees; 301 and 346 are the long edges.</li><li>Arms P08: clamp the two together and drill the three 13 mm holes through both. Saw and chisel the notches, a push fit on P09.</li><li>Crossbar P11: drill 13 mm end to end, half way from each end. Round its four long edges to about 5 mm.</li><li>Posts P04: on the outer face, bore the recess (35 mm wide, 14 mm deep) first, then the 11 mm hole in its centre. One post is the mirror of the other. Drill the 13 mm pivot holes with the two posts clamped together.</li><li>Rods: M12, two of 325 mm. M10, one of 205, one of 176 and four of 115 mm. File the ends so a nut starts.</li></ol>
+<p>Check: a 13 mm drill bit passes straight through both arms at all three holes.</p>
+<h3>2. Beam and trestles</h3>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step figure 1: Beam and trestles</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-1&quot;, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Beam and trestles</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-HS revision B, DRAFT.</text>
+<polygon points="108.44,40.22 103.14,37.16 98.67,53.87 103.97,56.92" class="part" style="fill:#c48e69"/>
+<polygon points="103.14,37.16 108.44,40.22 110.87,38.82 105.57,35.76" class="part" style="fill:#e4a67a"/>
+<polygon points="108.44,40.22 103.97,56.92 106.39,55.52 110.87,38.82" class="part" style="fill:#c68f6a"/>
+<polygon points="113.73,46.07 116.31,44.58 116.31,41.78 113.73,43.27" class="part" style="fill:#d59a72"/>
+<polygon points="111.46,38.98 108.88,40.47 113.73,43.27 116.31,41.78" class="part" style="fill:#e4a67a"/>
+<polygon points="108.88,40.47 108.88,43.27 113.73,46.07 113.73,43.27" class="part" style="fill:#c48e69"/>
+<polygon points="118.64,65.40 123.94,68.45 119.46,46.59 114.16,43.53" class="part" style="fill:#c48e69"/>
+<polygon points="114.16,43.53 119.46,46.59 121.89,45.19 116.59,42.13" class="part" style="fill:#e4a67a"/>
+<polygon points="119.46,46.59 123.94,68.45 126.36,67.06 121.89,45.19" class="part" style="fill:#e1a379"/>
+<polygon points="118.58,48.87 99.18,37.67 99.18,43.59 118.58,54.78" class="part" style="fill:#c48e69"/>
+<polygon points="99.18,37.67 118.58,48.87 121.00,47.47 101.60,36.28" class="part" style="fill:#e4a67a"/>
+<polygon points="118.58,48.87 118.58,54.78 121.00,53.38 121.00,47.47" class="part" style="fill:#d59a72"/>
+<polygon points="106.18,50.43 111.30,47.47 111.30,44.67 106.18,47.63" class="part" style="fill:#d59a72"/>
+<polygon points="106.45,41.87 101.34,44.83 106.18,47.63 111.30,44.67" class="part" style="fill:#e4a67a"/>
+<polygon points="101.34,44.83 101.34,47.63 106.18,50.43 106.18,47.63" class="part" style="fill:#c48e69"/>
+<polygon points="53.55,80.82 58.66,77.86 58.66,75.06 53.55,78.02" class="part" style="fill:#d59a72"/>
+<polygon points="53.82,72.26 48.70,75.22 53.55,78.02 58.66,75.06" class="part" style="fill:#e4a67a"/>
+<polygon points="48.70,75.22 48.70,78.02 53.55,80.82 53.55,78.02" class="part" style="fill:#c48e69"/>
+<polygon points="58.40,83.62 39.00,72.42 39.00,78.33 58.40,89.53" class="part" style="fill:#c48e69"/>
+<polygon points="39.00,72.42 58.40,83.62 60.82,82.22 41.42,71.02" class="part" style="fill:#e4a67a"/>
+<polygon points="58.40,83.62 58.40,89.53 60.82,88.13 60.82,82.22" class="part" style="fill:#d59a72"/>
+<polygon points="43.41,77.77 38.11,74.71 33.64,91.41 38.94,94.47" class="part" style="fill:#c48e69"/>
+<polygon points="38.11,74.71 43.41,77.77 45.84,76.37 40.54,73.31" class="part" style="fill:#e4a67a"/>
+<polygon points="43.41,77.77 38.94,94.47 41.36,93.07 45.84,76.37" class="part" style="fill:#c68f6a"/>
+<polygon points="47.89,84.09 51.12,82.22 51.12,79.42 47.89,81.29" class="part" style="fill:#d59a72"/>
+<polygon points="46.27,76.62 43.04,78.49 47.89,81.29 51.12,79.42" class="part" style="fill:#e4a67a"/>
+<polygon points="43.04,78.49 43.04,81.29 47.89,84.09 47.89,81.29" class="part" style="fill:#c48e69"/>
+<polygon points="45.46,73.98 43.04,72.58 43.04,78.49 45.46,79.89" class="part" style="fill:#c48e69"/>
+<polygon points="43.04,72.58 45.46,73.98 113.89,34.47 111.46,33.07" class="part" style="fill:#e4a67a"/>
+<polygon points="45.46,73.98 45.46,79.89 113.89,40.38 113.89,34.47" class="part" style="fill:#d59a72"/>
+<polygon points="47.89,75.38 45.46,73.98 45.46,79.89 47.89,81.29" class="part" style="fill:#c48e69"/>
+<polygon points="45.46,73.98 47.89,75.38 116.31,35.87 113.89,34.47" class="part" style="fill:#e4a67a"/>
+<polygon points="47.89,75.38 47.89,81.29 116.31,41.78 116.31,35.87" class="part" style="fill:#d59a72"/>
+<polygon points="53.61,102.94 58.91,106.00 54.43,84.13 49.13,81.07" class="part" style="fill:#c48e69"/>
+<polygon points="49.13,81.07 54.43,84.13 56.86,82.73 51.56,79.67" class="part" style="fill:#e4a67a"/>
+<polygon points="54.43,84.13 58.91,106.00 61.33,104.60 56.86,82.73" class="part" style="fill:#e1a379"/>
+</svg>
+</figure></p>
+<ol><li>Screw the beam halves P01 (1270 mm) together (C). Drill the two 11 mm holes through both.</li><li>Bolt two legs P03 to the outer face of each crosspiece P02 (360 mm), tops level with its top edge, feet outwards. Drive the two screws of the standard joint (B) in each.</li><li>Turn the beam upside down. Screw the inner cleats P12 (90 mm) to it, their outer edges 105 mm from the rear end and, at the front, 1177 mm from it.</li><li>Stand each crosspiece against its cleat, legs on the outside. Two screws through the crosspiece into the cleat's edge. Then P13 (90 x 60 mm) at the rear and P14 (90 x 48 mm) at the front, tight against the crosspieces, between the legs; two screws each.</li><li>Turn it over on a flat floor.</li></ol>
+<p>Check: rock 3 mm or less. Pare the long leg; do not pack the short one.</p>
+<h3>3. Posts and table</h3>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step figure 2: Posts, bearers and table</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-2&quot;, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Posts, bearers and table</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-HS revision B, DRAFT.</text>
+<polygon points="108.44,40.22 103.14,37.16 98.67,53.87 103.97,56.92" class="part" style="fill:#c6bfb0"/>
+<polygon points="103.14,37.16 108.44,40.22 110.87,38.82 105.57,35.76" class="part" style="fill:#e7dfcd"/>
+<polygon points="108.44,40.22 103.97,56.92 106.39,55.52 110.87,38.82" class="part" style="fill:#c8c1b1"/>
+<polygon points="113.73,46.07 116.31,44.58 116.31,41.78 113.73,43.27" class="part" style="fill:#d7d0bf"/>
+<polygon points="111.46,38.98 108.88,40.47 113.73,43.27 116.31,41.78" class="part" style="fill:#e7dfcd"/>
+<polygon points="108.88,40.47 108.88,43.27 113.73,46.07 113.73,43.27" class="part" style="fill:#c6bfb0"/>
+<polygon points="118.64,65.40 123.94,68.45 119.46,46.59 114.16,43.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="114.16,43.53 119.46,46.59 121.89,45.19 116.59,42.13" class="part" style="fill:#e7dfcd"/>
+<polygon points="119.46,46.59 123.94,68.45 126.36,67.06 121.89,45.19" class="part" style="fill:#e4dcca"/>
+<polygon points="118.58,48.87 99.18,37.67 99.18,43.59 118.58,54.78" class="part" style="fill:#c6bfb0"/>
+<polygon points="99.18,37.67 118.58,48.87 121.00,47.47 101.60,36.28" class="part" style="fill:#e7dfcd"/>
+<polygon points="118.58,48.87 118.58,54.78 121.00,53.38 121.00,47.47" class="part" style="fill:#d7d0bf"/>
+<polygon points="106.18,50.43 111.30,47.47 111.30,44.67 106.18,47.63" class="part" style="fill:#d7d0bf"/>
+<polygon points="106.45,41.87 101.34,44.83 106.18,47.63 111.30,44.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="101.34,44.83 101.34,47.63 106.18,50.43 106.18,47.63" class="part" style="fill:#c6bfb0"/>
+<polygon points="79.00,59.90 84.12,56.95 84.12,39.81 79.00,41.18" class="part" style="fill:#d59a72"/>
+<polygon points="81.70,38.41 76.58,39.78 79.00,41.18 84.12,39.81" class="part" style="fill:#dda077"/>
+<polygon points="76.58,39.78 76.58,58.50 79.00,59.90 79.00,41.18" class="part" style="fill:#c48e69"/>
+<polygon points="69.84,65.19 74.96,62.23 74.96,42.26 69.84,43.63" class="part" style="fill:#d59a72"/>
+<polygon points="72.54,40.86 67.42,42.23 69.84,43.63 74.96,42.26" class="part" style="fill:#dda077"/>
+<polygon points="67.42,42.23 67.42,63.79 69.84,65.19 69.84,43.63" class="part" style="fill:#c48e69"/>
+<polygon points="72.37,47.97 87.98,43.79 88.62,40.65 73.01,44.84" class="part" style="fill:#d59a72"/>
+<polygon points="86.20,39.25 70.59,43.44 73.01,44.84 88.62,40.65" class="part" style="fill:#dda077"/>
+<polygon points="70.59,43.44 69.95,46.57 72.37,47.97 73.01,44.84" class="part" style="fill:#d19770"/>
+<polygon points="71.78,45.17 98.84,37.92 99.46,34.85 72.40,42.10" class="part" style="fill:#d59a72"/>
+<polygon points="94.72,32.11 67.66,39.36 72.40,42.10 99.46,34.85" class="part" style="fill:#dda077"/>
+<polygon points="67.66,39.36 67.03,42.43 71.78,45.17 72.40,42.10" class="part" style="fill:#d19770"/>
+<polygon points="74.80,49.37 90.41,45.19 91.05,42.05 75.44,46.23" class="part" style="fill:#d59a72"/>
+<polygon points="88.62,40.65 73.01,44.84 75.44,46.23 91.05,42.05" class="part" style="fill:#dda077"/>
+<polygon points="73.01,44.84 72.37,47.97 74.80,49.37 75.44,46.23" class="part" style="fill:#d19770"/>
+<polygon points="53.55,80.82 58.66,77.86 58.66,75.06 53.55,78.02" class="part" style="fill:#d7d0bf"/>
+<polygon points="53.82,72.26 48.70,75.22 53.55,78.02 58.66,75.06" class="part" style="fill:#e7dfcd"/>
+<polygon points="48.70,75.22 48.70,78.02 53.55,80.82 53.55,78.02" class="part" style="fill:#c6bfb0"/>
+<polygon points="58.40,83.62 39.00,72.42 39.00,78.33 58.40,89.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="39.00,72.42 58.40,83.62 60.82,82.22 41.42,71.02" class="part" style="fill:#e7dfcd"/>
+<polygon points="58.40,83.62 58.40,89.53 60.82,88.13 60.82,82.22" class="part" style="fill:#d7d0bf"/>
+<polygon points="43.41,77.77 38.11,74.71 33.64,91.41 38.94,94.47" class="part" style="fill:#c6bfb0"/>
+<polygon points="38.11,74.71 43.41,77.77 45.84,76.37 40.54,73.31" class="part" style="fill:#e7dfcd"/>
+<polygon points="43.41,77.77 38.94,94.47 41.36,93.07 45.84,76.37" class="part" style="fill:#c8c1b1"/>
+<polygon points="47.89,84.09 51.12,82.22 51.12,79.42 47.89,81.29" class="part" style="fill:#d7d0bf"/>
+<polygon points="46.27,76.62 43.04,78.49 47.89,81.29 51.12,79.42" class="part" style="fill:#e7dfcd"/>
+<polygon points="43.04,78.49 43.04,81.29 47.89,84.09 47.89,81.29" class="part" style="fill:#c6bfb0"/>
+<polygon points="45.46,73.98 43.04,72.58 43.04,78.49 45.46,79.89" class="part" style="fill:#c6bfb0"/>
+<polygon points="43.04,72.58 45.46,73.98 113.89,34.47 111.46,33.07" class="part" style="fill:#e7dfcd"/>
+<polygon points="45.46,73.98 45.46,79.89 113.89,40.38 113.89,34.47" class="part" style="fill:#d7d0bf"/>
+<polygon points="47.89,75.38 45.46,73.98 45.46,79.89 47.89,81.29" class="part" style="fill:#c6bfb0"/>
+<polygon points="45.46,73.98 47.89,75.38 116.31,35.87 113.89,34.47" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.89,75.38 47.89,81.29 116.31,41.78 116.31,35.87" class="part" style="fill:#d7d0bf"/>
+<polygon points="86.28,64.10 91.40,61.14 91.40,44.01 86.28,45.38" class="part" style="fill:#d59a72"/>
+<polygon points="88.97,42.61 83.85,43.98 86.28,45.38 91.40,44.01" class="part" style="fill:#dda077"/>
+<polygon points="83.85,43.98 83.85,62.70 86.28,64.10 86.28,45.38" class="part" style="fill:#c48e69"/>
+<polygon points="77.12,69.39 82.24,66.43 82.24,46.46 77.12,47.83" class="part" style="fill:#d59a72"/>
+<polygon points="79.81,45.06 74.69,46.43 77.12,47.83 82.24,46.46" class="part" style="fill:#dda077"/>
+<polygon points="74.69,46.43 74.69,67.99 77.12,69.39 77.12,47.83" class="part" style="fill:#c48e69"/>
+<polygon points="76.52,47.90 103.58,40.65 104.21,37.59 77.14,44.84" class="part" style="fill:#d59a72"/>
+<polygon points="99.46,34.85 72.40,42.10 77.14,44.84 104.21,37.59" class="part" style="fill:#dda077"/>
+<polygon points="72.40,42.10 71.78,45.17 76.52,47.90 77.14,44.84" class="part" style="fill:#d19770"/>
+<polygon points="53.61,102.94 58.91,106.00 54.43,84.13 49.13,81.07" class="part" style="fill:#c6bfb0"/>
+<polygon points="49.13,81.07 54.43,84.13 56.86,82.73 51.56,79.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="54.43,84.13 58.91,106.00 61.33,104.60 56.86,82.73" class="part" style="fill:#e4dcca"/>
+</svg>
+</figure></p>
+<ol><li>Posts: P05 at 545 mm and P04 at 715 mm from the rear, one each side of the beam, long edges towards the seat. Put in the M10 rods (205 mm in P05, 176 mm in P04, its nuts in the recesses). Lay a straightedge along the tops: the four slopes must lie in one plane. Tighten; drive the joint screws, countersunk on P04.</li><li>Bearers P06 (300 mm) between the posts, top edges level with the post tops, near ends 24 mm short of the table's near end. Two screws from each post, countersunk flush.</li><li>Planks P07 (520 mm) on the posts and bearers. Three screws up through each bearer. No screw may show on top.</li></ol>
+<p>Check: nothing on the main posts' outer faces stands proud. A 45 x 95 offcut slides over them.</p>
+<h3>4. Seat</h3>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step figure 3: Seat</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-3&quot;, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Seat</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-HS revision B, DRAFT.</text>
+<polygon points="108.44,40.22 103.14,37.16 98.67,53.87 103.97,56.92" class="part" style="fill:#c6bfb0"/>
+<polygon points="103.14,37.16 108.44,40.22 110.87,38.82 105.57,35.76" class="part" style="fill:#e7dfcd"/>
+<polygon points="108.44,40.22 103.97,56.92 106.39,55.52 110.87,38.82" class="part" style="fill:#c8c1b1"/>
+<polygon points="113.73,46.07 116.31,44.58 116.31,41.78 113.73,43.27" class="part" style="fill:#d7d0bf"/>
+<polygon points="111.46,38.98 108.88,40.47 113.73,43.27 116.31,41.78" class="part" style="fill:#e7dfcd"/>
+<polygon points="108.88,40.47 108.88,43.27 113.73,46.07 113.73,43.27" class="part" style="fill:#c6bfb0"/>
+<polygon points="118.64,65.40 123.94,68.45 119.46,46.59 114.16,43.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="114.16,43.53 119.46,46.59 121.89,45.19 116.59,42.13" class="part" style="fill:#e7dfcd"/>
+<polygon points="119.46,46.59 123.94,68.45 126.36,67.06 121.89,45.19" class="part" style="fill:#e4dcca"/>
+<polygon points="118.58,48.87 99.18,37.67 99.18,43.59 118.58,54.78" class="part" style="fill:#c6bfb0"/>
+<polygon points="99.18,37.67 118.58,48.87 121.00,47.47 101.60,36.28" class="part" style="fill:#e7dfcd"/>
+<polygon points="118.58,48.87 118.58,54.78 121.00,53.38 121.00,47.47" class="part" style="fill:#d7d0bf"/>
+<polygon points="106.18,50.43 111.30,47.47 111.30,44.67 106.18,47.63" class="part" style="fill:#d7d0bf"/>
+<polygon points="106.45,41.87 101.34,44.83 106.18,47.63 111.30,44.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="101.34,44.83 101.34,47.63 106.18,50.43 106.18,47.63" class="part" style="fill:#c6bfb0"/>
+<polygon points="79.00,59.90 84.12,56.95 84.12,39.81 79.00,41.18" class="part" style="fill:#d7d0bf"/>
+<polygon points="81.70,38.41 76.58,39.78 79.00,41.18 84.12,39.81" class="part" style="fill:#e0d8c7"/>
+<polygon points="76.58,39.78 76.58,58.50 79.00,59.90 79.00,41.18" class="part" style="fill:#c6bfb0"/>
+<polygon points="69.84,65.19 74.96,62.23 74.96,42.26 69.84,43.63" class="part" style="fill:#d7d0bf"/>
+<polygon points="72.54,40.86 67.42,42.23 69.84,43.63 74.96,42.26" class="part" style="fill:#e0d8c7"/>
+<polygon points="67.42,42.23 67.42,63.79 69.84,65.19 69.84,43.63" class="part" style="fill:#c6bfb0"/>
+<polygon points="72.37,47.97 87.98,43.79 88.62,40.65 73.01,44.84" class="part" style="fill:#d7d0bf"/>
+<polygon points="86.20,39.25 70.59,43.44 73.01,44.84 88.62,40.65" class="part" style="fill:#e0d8c7"/>
+<polygon points="70.59,43.44 69.95,46.57 72.37,47.97 73.01,44.84" class="part" style="fill:#d3ccbb"/>
+<polygon points="71.78,45.17 98.84,37.92 99.46,34.85 72.40,42.10" class="part" style="fill:#d7d0bf"/>
+<polygon points="94.72,32.11 67.66,39.36 72.40,42.10 99.46,34.85" class="part" style="fill:#e0d8c7"/>
+<polygon points="67.66,39.36 67.03,42.43 71.78,45.17 72.40,42.10" class="part" style="fill:#d3ccbb"/>
+<polygon points="74.80,49.37 90.41,45.19 91.05,42.05 75.44,46.23" class="part" style="fill:#d7d0bf"/>
+<polygon points="88.62,40.65 73.01,44.84 75.44,46.23 91.05,42.05" class="part" style="fill:#e0d8c7"/>
+<polygon points="73.01,44.84 72.37,47.97 74.80,49.37 75.44,46.23" class="part" style="fill:#d3ccbb"/>
+<polygon points="53.55,80.82 58.66,77.86 58.66,75.06 53.55,78.02" class="part" style="fill:#d7d0bf"/>
+<polygon points="53.82,72.26 48.70,75.22 53.55,78.02 58.66,75.06" class="part" style="fill:#e7dfcd"/>
+<polygon points="48.70,75.22 48.70,78.02 53.55,80.82 53.55,78.02" class="part" style="fill:#c6bfb0"/>
+<polygon points="58.40,83.62 39.00,72.42 39.00,78.33 58.40,89.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="39.00,72.42 58.40,83.62 60.82,82.22 41.42,71.02" class="part" style="fill:#e7dfcd"/>
+<polygon points="58.40,83.62 58.40,89.53 60.82,88.13 60.82,82.22" class="part" style="fill:#d7d0bf"/>
+<polygon points="43.41,77.77 38.11,74.71 33.64,91.41 38.94,94.47" class="part" style="fill:#c6bfb0"/>
+<polygon points="38.11,74.71 43.41,77.77 45.84,76.37 40.54,73.31" class="part" style="fill:#e7dfcd"/>
+<polygon points="43.41,77.77 38.94,94.47 41.36,93.07 45.84,76.37" class="part" style="fill:#c8c1b1"/>
+<polygon points="47.89,84.09 51.12,82.22 51.12,79.42 47.89,81.29" class="part" style="fill:#d7d0bf"/>
+<polygon points="46.27,76.62 43.04,78.49 47.89,81.29 51.12,79.42" class="part" style="fill:#e7dfcd"/>
+<polygon points="43.04,78.49 43.04,81.29 47.89,84.09 47.89,81.29" class="part" style="fill:#c6bfb0"/>
+<polygon points="45.46,73.98 43.04,72.58 43.04,78.49 45.46,79.89" class="part" style="fill:#c6bfb0"/>
+<polygon points="43.04,72.58 45.46,73.98 113.89,34.47 111.46,33.07" class="part" style="fill:#e7dfcd"/>
+<polygon points="45.46,73.98 45.46,79.89 113.89,40.38 113.89,34.47" class="part" style="fill:#d7d0bf"/>
+<polygon points="47.89,75.38 45.46,73.98 45.46,79.89 47.89,81.29" class="part" style="fill:#c6bfb0"/>
+<polygon points="45.46,73.98 47.89,75.38 116.31,35.87 113.89,34.47" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.89,75.38 47.89,81.29 116.31,41.78 116.31,35.87" class="part" style="fill:#d7d0bf"/>
+<polygon points="86.28,64.10 91.40,61.14 91.40,44.01 86.28,45.38" class="part" style="fill:#d7d0bf"/>
+<polygon points="88.97,42.61 83.85,43.98 86.28,45.38 91.40,44.01" class="part" style="fill:#e0d8c7"/>
+<polygon points="83.85,43.98 83.85,62.70 86.28,64.10 86.28,45.38" class="part" style="fill:#c6bfb0"/>
+<polygon points="77.12,69.39 82.24,66.43 82.24,46.46 77.12,47.83" class="part" style="fill:#d7d0bf"/>
+<polygon points="79.81,45.06 74.69,46.43 77.12,47.83 82.24,46.46" class="part" style="fill:#e0d8c7"/>
+<polygon points="74.69,46.43 74.69,67.99 77.12,69.39 77.12,47.83" class="part" style="fill:#c6bfb0"/>
+<polygon points="76.52,47.90 103.58,40.65 104.21,37.59 77.14,44.84" class="part" style="fill:#d7d0bf"/>
+<polygon points="99.46,34.85 72.40,42.10 77.14,44.84 104.21,37.59" class="part" style="fill:#e0d8c7"/>
+<polygon points="72.40,42.10 71.78,45.17 76.52,47.90 77.14,44.84" class="part" style="fill:#d3ccbb"/>
+<polygon points="72.40,65.89 77.52,62.93 77.52,60.13 72.40,63.09" class="part" style="fill:#d59a72"/>
+<polygon points="64.59,52.67 59.47,55.62 72.40,63.09 77.52,60.13" class="part" style="fill:#e4a67a"/>
+<polygon points="59.47,55.62 59.47,58.42 72.40,65.89 72.40,63.09" class="part" style="fill:#c48e69"/>
+<polygon points="67.28,68.84 72.40,65.89 72.40,63.09 67.28,66.04" class="part" style="fill:#d59a72"/>
+<polygon points="59.47,55.62 54.35,58.58 67.28,66.04 72.40,63.09" class="part" style="fill:#e4a67a"/>
+<polygon points="54.35,58.58 54.35,61.38 67.28,68.84 67.28,66.04" class="part" style="fill:#c48e69"/>
+<polygon points="62.17,71.80 67.28,68.84 67.28,66.04 62.17,69.00" class="part" style="fill:#d59a72"/>
+<polygon points="54.35,58.58 49.24,61.53 62.17,69.00 67.28,66.04" class="part" style="fill:#e4a67a"/>
+<polygon points="49.24,61.53 49.24,64.33 62.17,71.80 62.17,69.00" class="part" style="fill:#c48e69"/>
+<polygon points="53.61,102.94 58.91,106.00 54.43,84.13 49.13,81.07" class="part" style="fill:#c6bfb0"/>
+<polygon points="49.13,81.07 54.43,84.13 56.86,82.73 51.56,79.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="54.43,84.13 58.91,106.00 61.33,104.60 56.86,82.73" class="part" style="fill:#e4dcca"/>
+<polygon points="57.05,74.75 62.17,71.80 62.17,69.00 57.05,71.95" class="part" style="fill:#d59a72"/>
+<polygon points="49.24,61.53 44.12,64.49 57.05,71.95 62.17,69.00" class="part" style="fill:#e4a67a"/>
+<polygon points="44.12,64.49 44.12,67.29 57.05,74.75 57.05,71.95" class="part" style="fill:#c48e69"/>
+<polygon points="51.93,77.71 57.05,74.75 57.05,71.95 51.93,74.91" class="part" style="fill:#d59a72"/>
+<polygon points="44.12,64.49 39.00,67.44 51.93,74.91 57.05,71.95" class="part" style="fill:#e4a67a"/>
+<polygon points="39.00,67.44 39.00,70.24 51.93,77.71 51.93,74.91" class="part" style="fill:#c48e69"/>
+</svg>
+</figure></p>
+<ol><li>Seat boards P10 (240 mm) across the beam from its rear end, two screws each, 22 mm either side of the seam, heads 3 mm deep. Round the outer edges well.</li></ol>
+<h3>5. Clamp</h3>
+<p><figure><svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="120mm" viewBox="0 0 160 120">
+<title>Step figure 4: Arms, crossbar and foot bar</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {}, &quot;figure&quot;: &quot;step-4&quot;, &quot;pack&quot;: &quot;AC-BP-HS&quot;, &quot;parameters_sha256_12&quot;: &quot;5ca3bec7d10d&quot;, &quot;revision&quot;: &quot;B&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.3}.treated{fill:#dde9c8;stroke:#111;stroke-width:0.3}.sheet{fill:#d5dae2;stroke:#111;stroke-width:0.3}.block{fill:#cfcfcf;stroke:#111;stroke-width:0.3}.load{fill:#efe0bd;stroke:#7a6a4a;stroke-width:0.15}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.strap{stroke:#c55a11;stroke-width:0.6;fill:none}.ground{stroke:#555;stroke-width:0.35}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<text x="5.00" y="8.00" font-size="4.0" text-anchor="start" class="t b">Arms, crossbar and foot bar</text>
+<text x="5.00" y="115.00" font-size="3.0" text-anchor="start" class="t">New parts shaded orange. AC-BP-HS revision B, DRAFT.</text>
+<polygon points="108.44,40.22 103.14,37.16 98.67,53.87 103.97,56.92" class="part" style="fill:#c6bfb0"/>
+<polygon points="103.14,37.16 108.44,40.22 110.87,38.82 105.57,35.76" class="part" style="fill:#e7dfcd"/>
+<polygon points="108.44,40.22 103.97,56.92 106.39,55.52 110.87,38.82" class="part" style="fill:#c8c1b1"/>
+<polygon points="113.73,46.07 116.31,44.58 116.31,41.78 113.73,43.27" class="part" style="fill:#d7d0bf"/>
+<polygon points="111.46,38.98 108.88,40.47 113.73,43.27 116.31,41.78" class="part" style="fill:#e7dfcd"/>
+<polygon points="108.88,40.47 108.88,43.27 113.73,46.07 113.73,43.27" class="part" style="fill:#c6bfb0"/>
+<polygon points="118.64,65.40 123.94,68.45 119.46,46.59 114.16,43.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="114.16,43.53 119.46,46.59 121.89,45.19 116.59,42.13" class="part" style="fill:#e7dfcd"/>
+<polygon points="119.46,46.59 123.94,68.45 126.36,67.06 121.89,45.19" class="part" style="fill:#e4dcca"/>
+<polygon points="118.58,48.87 99.18,37.67 99.18,43.59 118.58,54.78" class="part" style="fill:#c6bfb0"/>
+<polygon points="99.18,37.67 118.58,48.87 121.00,47.47 101.60,36.28" class="part" style="fill:#e7dfcd"/>
+<polygon points="118.58,48.87 118.58,54.78 121.00,53.38 121.00,47.47" class="part" style="fill:#d7d0bf"/>
+<polygon points="82.46,64.62 84.75,62.22 83.84,60.15 81.55,62.56" class="part" style="fill:#d59a72"/>
+<polygon points="77.78,56.65 75.49,59.06 81.55,62.56 83.84,60.15" class="part" style="fill:#e8a87c"/>
+<polygon points="75.49,59.06 76.40,61.12 82.46,64.62 81.55,62.56" class="part" style="fill:#af7f5e"/>
+<polygon points="106.18,50.43 111.30,47.47 111.30,44.67 106.18,47.63" class="part" style="fill:#d7d0bf"/>
+<polygon points="106.45,41.87 101.34,44.83 106.18,47.63 111.30,44.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="101.34,44.83 101.34,47.63 106.18,50.43 106.18,47.63" class="part" style="fill:#c6bfb0"/>
+<polygon points="76.26,43.97 76.90,43.60 76.90,42.85 76.26,43.23" class="part" style="fill:#ababab"/>
+<polygon points="75.56,42.08 74.91,42.45 76.26,43.23 76.90,42.85" class="part" style="fill:#b7b7b7"/>
+<polygon points="74.91,42.45 74.91,43.20 76.26,43.97 76.26,43.23" class="part" style="fill:#9d9d9d"/>
+<polygon points="71.50,33.17 72.14,32.80 72.14,32.05 71.50,32.43" class="part" style="fill:#ababab"/>
+<polygon points="70.80,31.28 70.15,31.65 71.50,32.43 72.14,32.05" class="part" style="fill:#b7b7b7"/>
+<polygon points="70.15,31.65 70.15,32.39 71.50,33.17 71.50,32.43" class="part" style="fill:#9d9d9d"/>
+<polygon points="85.34,67.06 90.08,62.10 73.68,24.87 68.94,29.83" class="part" style="fill:#d59a72"/>
+<polygon points="71.26,23.47 66.51,28.43 68.94,29.83 73.68,24.87" class="part" style="fill:#e8a87c"/>
+<polygon points="66.51,28.43 82.91,65.66 85.34,67.06 68.94,29.83" class="part" style="fill:#af7f5e"/>
+<polygon points="84.88,66.02 87.18,63.62 86.27,61.55 83.97,63.96" class="part" style="fill:#d59a72"/>
+<polygon points="83.84,60.15 81.55,62.56 83.97,63.96 86.27,61.55" class="part" style="fill:#e8a87c"/>
+<polygon points="81.55,62.56 82.46,64.62 84.88,66.02 83.97,63.96" class="part" style="fill:#af7f5e"/>
+<polygon points="94.85,71.78 97.15,69.38 96.23,67.31 93.94,69.71" class="part" style="fill:#d59a72"/>
+<polygon points="86.27,61.55 83.97,63.96 93.94,69.71 96.23,67.31" class="part" style="fill:#e8a87c"/>
+<polygon points="83.97,63.96 84.88,66.02 94.85,71.78 93.94,69.71" class="part" style="fill:#af7f5e"/>
+<polygon points="79.00,59.90 84.12,56.95 84.12,39.81 79.00,41.18" class="part" style="fill:#d7d0bf"/>
+<polygon points="81.70,38.41 76.58,39.78 79.00,41.18 84.12,39.81" class="part" style="fill:#e0d8c7"/>
+<polygon points="76.58,39.78 76.58,58.50 79.00,59.90 79.00,41.18" class="part" style="fill:#c6bfb0"/>
+<polygon points="69.84,65.19 74.96,62.23 74.96,42.26 69.84,43.63" class="part" style="fill:#d7d0bf"/>
+<polygon points="72.54,40.86 67.42,42.23 69.84,43.63 74.96,42.26" class="part" style="fill:#e0d8c7"/>
+<polygon points="67.42,42.23 67.42,63.79 69.84,65.19 69.84,43.63" class="part" style="fill:#c6bfb0"/>
+<polygon points="72.37,47.97 87.98,43.79 88.62,40.65 73.01,44.84" class="part" style="fill:#d7d0bf"/>
+<polygon points="86.20,39.25 70.59,43.44 73.01,44.84 88.62,40.65" class="part" style="fill:#e0d8c7"/>
+<polygon points="70.59,43.44 69.95,46.57 72.37,47.97 73.01,44.84" class="part" style="fill:#d3ccbb"/>
+<polygon points="71.78,45.17 98.84,37.92 99.46,34.85 72.40,42.10" class="part" style="fill:#d7d0bf"/>
+<polygon points="94.72,32.11 67.66,39.36 72.40,42.10 99.46,34.85" class="part" style="fill:#e0d8c7"/>
+<polygon points="67.66,39.36 67.03,42.43 71.78,45.17 72.40,42.10" class="part" style="fill:#d3ccbb"/>
+<polygon points="81.33,38.85 81.98,38.48 81.98,37.73 81.33,38.10" class="part" style="fill:#ababab"/>
+<polygon points="77.13,34.93 76.48,35.30 81.33,38.10 81.98,37.73" class="part" style="fill:#b7b7b7"/>
+<polygon points="76.48,35.30 76.48,36.05 81.33,38.85 81.33,38.10" class="part" style="fill:#9d9d9d"/>
+<polygon points="53.55,80.82 58.66,77.86 58.66,75.06 53.55,78.02" class="part" style="fill:#d7d0bf"/>
+<polygon points="53.82,72.26 48.70,75.22 53.55,78.02 58.66,75.06" class="part" style="fill:#e7dfcd"/>
+<polygon points="48.70,75.22 48.70,78.02 53.55,80.82 53.55,78.02" class="part" style="fill:#c6bfb0"/>
+<polygon points="58.40,83.62 39.00,72.42 39.00,78.33 58.40,89.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="39.00,72.42 58.40,83.62 60.82,82.22 41.42,71.02" class="part" style="fill:#e7dfcd"/>
+<polygon points="58.40,83.62 58.40,89.53 60.82,88.13 60.82,82.22" class="part" style="fill:#d7d0bf"/>
+<polygon points="43.41,77.77 38.11,74.71 33.64,91.41 38.94,94.47" class="part" style="fill:#c6bfb0"/>
+<polygon points="38.11,74.71 43.41,77.77 45.84,76.37 40.54,73.31" class="part" style="fill:#e7dfcd"/>
+<polygon points="43.41,77.77 38.94,94.47 41.36,93.07 45.84,76.37" class="part" style="fill:#c8c1b1"/>
+<polygon points="47.89,84.09 51.12,82.22 51.12,79.42 47.89,81.29" class="part" style="fill:#d7d0bf"/>
+<polygon points="46.27,76.62 43.04,78.49 47.89,81.29 51.12,79.42" class="part" style="fill:#e7dfcd"/>
+<polygon points="43.04,78.49 43.04,81.29 47.89,84.09 47.89,81.29" class="part" style="fill:#c6bfb0"/>
+<polygon points="45.46,73.98 43.04,72.58 43.04,78.49 45.46,79.89" class="part" style="fill:#c6bfb0"/>
+<polygon points="43.04,72.58 45.46,73.98 113.89,34.47 111.46,33.07" class="part" style="fill:#e7dfcd"/>
+<polygon points="45.46,73.98 45.46,79.89 113.89,40.38 113.89,34.47" class="part" style="fill:#d7d0bf"/>
+<polygon points="47.89,75.38 45.46,73.98 45.46,79.89 47.89,81.29" class="part" style="fill:#c6bfb0"/>
+<polygon points="45.46,73.98 47.89,75.38 116.31,35.87 113.89,34.47" class="part" style="fill:#e7dfcd"/>
+<polygon points="47.89,75.38 47.89,81.29 116.31,41.78 116.31,35.87" class="part" style="fill:#d7d0bf"/>
+<polygon points="86.09,49.65 86.73,49.28 86.73,48.53 86.09,48.90" class="part" style="fill:#ababab"/>
+<polygon points="81.89,45.73 81.24,46.10 86.09,48.90 86.73,48.53" class="part" style="fill:#b7b7b7"/>
+<polygon points="81.24,46.10 81.24,46.85 86.09,49.65 86.09,48.90" class="part" style="fill:#9d9d9d"/>
+<polygon points="74.80,49.37 90.41,45.19 91.05,42.05 75.44,46.23" class="part" style="fill:#d7d0bf"/>
+<polygon points="88.62,40.65 73.01,44.84 75.44,46.23 91.05,42.05" class="part" style="fill:#e0d8c7"/>
+<polygon points="73.01,44.84 72.37,47.97 74.80,49.37 75.44,46.23" class="part" style="fill:#d3ccbb"/>
+<polygon points="86.28,64.10 91.40,61.14 91.40,44.01 86.28,45.38" class="part" style="fill:#d7d0bf"/>
+<polygon points="88.97,42.61 83.85,43.98 86.28,45.38 91.40,44.01" class="part" style="fill:#e0d8c7"/>
+<polygon points="83.85,43.98 83.85,62.70 86.28,64.10 86.28,45.38" class="part" style="fill:#c6bfb0"/>
+<polygon points="77.12,69.39 82.24,66.43 82.24,46.46 77.12,47.83" class="part" style="fill:#d7d0bf"/>
+<polygon points="79.81,45.06 74.69,46.43 77.12,47.83 82.24,46.46" class="part" style="fill:#e0d8c7"/>
+<polygon points="74.69,46.43 74.69,67.99 77.12,69.39 77.12,47.83" class="part" style="fill:#c6bfb0"/>
+<polygon points="76.52,47.90 103.58,40.65 104.21,37.59 77.14,44.84" class="part" style="fill:#d7d0bf"/>
+<polygon points="99.46,34.85 72.40,42.10 77.14,44.84 104.21,37.59" class="part" style="fill:#e0d8c7"/>
+<polygon points="72.40,42.10 71.78,45.17 76.52,47.90 77.14,44.84" class="part" style="fill:#d3ccbb"/>
+<polygon points="72.40,65.89 77.52,62.93 77.52,60.13 72.40,63.09" class="part" style="fill:#d7d0bf"/>
+<polygon points="64.59,52.67 59.47,55.62 72.40,63.09 77.52,60.13" class="part" style="fill:#e7dfcd"/>
+<polygon points="59.47,55.62 59.47,58.42 72.40,65.89 72.40,63.09" class="part" style="fill:#c6bfb0"/>
+<polygon points="82.59,41.54 84.94,40.91 85.56,37.84 83.22,38.47" class="part" style="fill:#d59a72"/>
+<polygon points="75.86,32.24 73.52,32.87 83.22,38.47 85.56,37.84" class="part" style="fill:#dda077"/>
+<polygon points="73.52,32.87 72.90,35.94 82.59,41.54 83.22,38.47" class="part" style="fill:#d19770"/>
+<polygon points="97.73,74.21 102.47,69.25 86.07,32.02 81.33,36.98" class="part" style="fill:#d59a72"/>
+<polygon points="83.65,30.62 78.91,35.58 81.33,36.98 86.07,32.02" class="part" style="fill:#e8a87c"/>
+<polygon points="78.91,35.58 95.30,72.81 97.73,74.21 81.33,36.98" class="part" style="fill:#af7f5e"/>
+<polygon points="97.27,73.18 99.57,70.78 98.66,68.71 96.36,71.11" class="part" style="fill:#d59a72"/>
+<polygon points="96.23,67.31 93.94,69.71 96.36,71.11 98.66,68.71" class="part" style="fill:#e8a87c"/>
+<polygon points="93.94,69.71 94.85,71.78 97.27,73.18 96.36,71.11" class="part" style="fill:#af7f5e"/>
+<polygon points="103.33,76.68 105.63,74.28 104.72,72.21 102.42,74.61" class="part" style="fill:#d59a72"/>
+<polygon points="98.66,68.71 96.36,71.11 102.42,74.61 104.72,72.21" class="part" style="fill:#e8a87c"/>
+<polygon points="96.36,71.11 97.27,73.18 103.33,76.68 102.42,74.61" class="part" style="fill:#af7f5e"/>
+<polygon points="92.42,53.31 93.07,52.93 93.07,52.19 92.42,52.56" class="part" style="fill:#ababab"/>
+<polygon points="91.72,51.41 91.07,51.78 92.42,52.56 93.07,52.19" class="part" style="fill:#b7b7b7"/>
+<polygon points="91.07,51.78 91.07,52.53 92.42,53.31 92.42,52.56" class="part" style="fill:#9d9d9d"/>
+<polygon points="67.28,68.84 72.40,65.89 72.40,63.09 67.28,66.04" class="part" style="fill:#d7d0bf"/>
+<polygon points="59.47,55.62 54.35,58.58 67.28,66.04 72.40,63.09" class="part" style="fill:#e7dfcd"/>
+<polygon points="54.35,58.58 54.35,61.38 67.28,68.84 67.28,66.04" class="part" style="fill:#c6bfb0"/>
+<polygon points="62.17,71.80 67.28,68.84 67.28,66.04 62.17,69.00" class="part" style="fill:#d7d0bf"/>
+<polygon points="54.35,58.58 49.24,61.53 62.17,69.00 67.28,66.04" class="part" style="fill:#e7dfcd"/>
+<polygon points="49.24,61.53 49.24,64.33 62.17,71.80 62.17,69.00" class="part" style="fill:#c6bfb0"/>
+<polygon points="87.66,42.50 88.31,42.13 88.31,41.38 87.66,41.76" class="part" style="fill:#ababab"/>
+<polygon points="86.96,40.61 86.31,40.98 87.66,41.76 88.31,41.38" class="part" style="fill:#b7b7b7"/>
+<polygon points="86.31,40.98 86.31,41.73 87.66,42.50 87.66,41.76" class="part" style="fill:#9d9d9d"/>
+<polygon points="53.61,102.94 58.91,106.00 54.43,84.13 49.13,81.07" class="part" style="fill:#c6bfb0"/>
+<polygon points="49.13,81.07 54.43,84.13 56.86,82.73 51.56,79.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="54.43,84.13 58.91,106.00 61.33,104.60 56.86,82.73" class="part" style="fill:#e4dcca"/>
+<polygon points="57.05,74.75 62.17,71.80 62.17,69.00 57.05,71.95" class="part" style="fill:#d7d0bf"/>
+<polygon points="49.24,61.53 44.12,64.49 57.05,71.95 62.17,69.00" class="part" style="fill:#e7dfcd"/>
+<polygon points="44.12,64.49 44.12,67.29 57.05,74.75 57.05,71.95" class="part" style="fill:#c6bfb0"/>
+<polygon points="51.93,77.71 57.05,74.75 57.05,71.95 51.93,74.91" class="part" style="fill:#d7d0bf"/>
+<polygon points="44.12,64.49 39.00,67.44 51.93,74.91 57.05,71.95" class="part" style="fill:#e7dfcd"/>
+<polygon points="39.00,67.44 39.00,70.24 51.93,77.71 51.93,74.91" class="part" style="fill:#c6bfb0"/>
+</svg>
+</figure></p>
+<ol><li>Pivot: slide an M12 rod through arm P08, washer, both posts, washer, the other arm; notches towards the seat, longer end down. Washer and two nuts at each end. Turn the first nut to just touch, back it off a quarter turn and lock the second against it.</li><li>Crossbar P11 (180 mm) between the arms in the lower holes, a washer at each end, fastened the same way.</li><li>Push the foot bar P09 (500 mm) into the notches, equal both sides. One screw through it into each arm. Round its edges.</li><li>File the rod ends smooth and cap or tape them: they pass beside the user's shins and hands.</li><li>Grease the pivot rod lightly. Leave the table and crossbar bare: oil or varnish there loses grip.</li></ol>
+<p>Check: arms 810 mm long swing freely and fall open by themselves.</p>
+<h3>6. Finish</h3>
+<p>Oil the seat, beam and legs if you like. Fix the nameplate (<code>design/drawings/nameplate.svg</code>) on the beam's side. Do the tests in <code>commissioning/acceptance-tests.md</code>.</p></section>
+<section id="calc"><h1>Calculations</h1><h2>Calculation results: AC-BP-HS revision B</h2>
+<p>Generated by tools/build.py with engineering/calculations/calc.py. Digital checks only. Physical tests are in commissioning/acceptance-tests.md.</p>
+<h3>The clamp</h3>
+<table><thead><tr><th>Work (mm)</th><th>Crossbar hole</th><th>Arm leans back (deg)</th><th>Jaw angle (deg)</th><th>Foot bar height (mm)</th><th>Grip / foot push</th><th>Hold at 350 N of foot push (N)</th></tr></thead><tbody><tr><td>5</td><td>lower</td><td>31.3</td><td>46.3</td><td>128</td><td>1.56</td><td>329</td></tr><tr><td>45</td><td>lower</td><td>15.5</td><td>30.5</td><td>92</td><td>2.10</td><td>441</td></tr><tr><td>45</td><td>upper</td><td>31.7</td><td>46.7</td><td>129</td><td>1.24</td><td>260</td></tr><tr><td>95</td><td>upper</td><td>16.1</td><td>31.1</td><td>93</td><td>1.65</td><td>346</td></tr></tbody></table>
+<p>Grip is the crossbar's force square to the table. The hold is what friction at both faces of the work resists, before the pull itself tightens the grip.</p>
+<h3>Checks</h3>
+<table><thead><tr><th>Check</th><th>What</th><th>Design action</th><th>Resistance</th><th>Unit</th><th>Utilisation</th><th>Result</th><th>Note</th></tr></thead><tbody><tr><td>HOLD-LOWER</td><td>Clamp, crossbar in the lower holes: drawknife pull against the least hold (work 5 mm)</td><td>250.00</td><td>328.53</td><td>N</td><td>0.76</td><td>pass</td><td>foot push 350 N, friction 0.3, grip 1.56 x the push</td></tr><tr><td>HOLD-UPPER</td><td>Clamp, crossbar in the upper holes: drawknife pull against the least hold (work 45 mm)</td><td>250.00</td><td>259.83</td><td>N</td><td>0.96</td><td>pass</td><td>foot push 350 N, friction 0.3, grip 1.24 x the push</td></tr><tr><td>OPEN-LOWER</td><td>Clamp hanging free: gap over the table against the thickest work, plus 5 mm</td><td>50.00</td><td>61.81</td><td>mm</td><td>0.81</td><td>pass</td><td>hangs 6.1 degrees from upright, by the weights of its parts</td></tr><tr><td>OPEN-UPPER</td><td>Clamp hanging free: gap over the table against the thickest work, plus 5 mm</td><td>100.00</td><td>109.95</td><td>mm</td><td>0.91</td><td>pass</td><td>hangs 10.0 degrees from upright, by the weights of its parts</td></tr><tr><td>REACH</td><td>Small user: seat to the foot bar's face, at its farthest, against leg reach</td><td>736.05</td><td>760.95</td><td>mm</td><td>0.97</td><td>pass</td><td>back of the user 220 mm from the seat's rear</td></tr><tr><td>CLEAR-FRONT</td><td>Arms at the end of their swing against the front inner cleat, 20 mm clear</td><td>1061.67</td><td>1082.00</td><td>mm</td><td>0.98</td><td>pass</td><td>crossbar on the bare table</td></tr><tr><td>CLEAR-NUTS</td><td>Main post joint: washer, nut and thread inside the recess</td><td>12.40</td><td>14.00</td><td>mm</td><td>0.89</td><td>pass</td><td>the arms pass 2.5 mm outside the posts</td></tr><tr><td>CLEAR-NEAR</td><td>Near post joint: washer's edge clear of the arms, which its nuts would strike</td><td>570.00</td><td>667.50</td><td>mm</td><td>0.85</td><td>pass</td><td>10 mm clear; arms upright</td></tr><tr><td>CLEAR-FLOOR</td><td>Lower ends of the arms: at least 25 mm above the floor</td><td>25.00</td><td>37.41</td><td>mm</td><td>0.67</td><td>pass</td><td>required vs actual</td></tr><tr><td>ARM-BEND</td><td>Arm: bending at the pivot hole, hard shove</td><td>2.94</td><td>13.65</td><td>N/mm2</td><td>0.22</td><td>pass</td><td>1050 N of foot push on two arms</td></tr><tr><td>ARM-NOTCH</td><td>Arm: bending at the foot bar's notch, hard shove</td><td>0.66</td><td>13.65</td><td>N/mm2</td><td>0.05</td><td>pass</td><td></td></tr><tr><td>PIVOT-WOOD</td><td>Pivot rod in arm and post: shear at each side</td><td>2221.22</td><td>2707.08</td><td>N</td><td>0.82</td><td>pass</td><td>foot push, grip and pull together; force at its angle to each grain</td></tr><tr><td>PIVOT-ROD</td><td>Pivot rod M12 8.8: bending across the washer gap, thread core</td><td>513.05</td><td>640.00</td><td>N/mm2</td><td>0.80</td><td>pass</td><td>taken as a cantilever from the post</td></tr><tr><td>BAR-BEND</td><td>Crossbar: bending between its ends, narrow work in the middle</td><td>11.41</td><td>15.85</td><td>N/mm2</td><td>0.72</td><td>pass</td><td>grip 3834 N; the rod inside not counted</td></tr><tr><td>BAR-ROD</td><td>Crossbar rod in the arms: shear at each side</td><td>1959.54</td><td>2472.57</td><td>N</td><td>0.79</td><td>pass</td><td>arm to crossbar</td></tr><tr><td>TABLE-BEND</td><td>Table planks: bending between the posts under the grip</td><td>2.74</td><td>15.85</td><td>N/mm2</td><td>0.17</td><td>pass</td><td></td></tr><tr><td>TABLE-NEAR</td><td>Crossbar's nearest contact to the user: not past the near post's edge</td><td>497.50</td><td>542.73</td><td>mm</td><td>0.92</td><td>pass</td><td>required vs actual</td></tr><tr><td>POST-JOINT</td><td>Main post to beam: grip lifting the pivot less its table load, M10 in each post</td><td>1025.29</td><td>1884.97</td><td>N</td><td>0.54</td><td>pass</td><td>screws not counted; post thinned by the recess</td></tr><tr><td>POST-RACK</td><td>Posts: pull and shove turning them over, taken as a couple between the two pairs</td><td>347.43</td><td>1867.49</td><td>N</td><td>0.19</td><td>pass</td><td>M10 in each post</td></tr><tr><td>BEAM-BEND</td><td>Beam: user at the seat's front edge plus the clamp's loop</td><td>9.92</td><td>13.65</td><td>N/mm2</td><td>0.73</td><td>pass</td><td>span 1117 mm</td></tr><tr><td>BEAM-SHEAR</td><td>Beam: shear</td><td>1.70</td><td>2.35</td><td>N/mm2</td><td>0.72</td><td>pass</td><td></td></tr><tr><td>LEG-JOINT</td><td>Leg to crosspiece: the user's weight on one trestle, M10 in each leg</td><td>1371.07</td><td>1867.49</td><td>N</td><td>0.73</td><td>pass</td><td>screws not counted</td></tr><tr><td>CROSS-BEND</td><td>Crosspiece: the user's weight on one trestle, legs at its bolts</td><td>92704.50</td><td>924173.83</td><td>Nmm</td><td>0.10</td><td>pass</td><td>beam bearing at its edges</td></tr><tr><td>SEAT-BEND</td><td>Seat board: half the user's load on two boards' overhang</td><td>1.55</td><td>15.85</td><td>N/mm2</td><td>0.10</td><td>pass</td><td></td></tr><tr><td>SEAT-SCREWS</td><td>Seat screws: the whole load at 90 mm off centre</td><td>318.29</td><td>1382.67</td><td>N</td><td>0.23</td><td>pass</td><td>29 mm of thread</td></tr><tr><td>FOOT-BAR</td><td>Foot bar: one foot at its end, half the shove</td><td>4.47</td><td>15.78</td><td>N/mm2</td><td>0.28</td><td>pass</td><td></td></tr><tr><td>RACK</td><td>Trestle to beam: a push along the horse at seat height, on the two screws into an inner cleat</td><td>1033.33</td><td>1382.67</td><td>N</td><td>0.75</td><td>pass</td><td>lever half the cleat's 45 mm; one trestle takes half; outer cleats and the user's weight not counted</td></tr><tr><td>TIP-SIDE</td><td>Tipping sideways: push at seat height against a light user's weight</td><td>135.00</td><td>147.47</td><td>Nm</td><td>0.92</td><td>pass</td><td>legs 235 mm out</td></tr><tr><td>TIP-BACK</td><td>Tipping backwards: push at seat height against a light user's weight</td><td>135.00</td><td>260.25</td><td>Nm</td><td>0.52</td><td>pass</td><td>user 335 mm from the seat's rear</td></tr><tr><td>TIP-LEAN</td><td>Tipping sideways: heavy user leaning over the seat's edge</td><td>141.26</td><td>292.40</td><td>Nm</td><td>0.48</td><td>pass</td><td>weight 120 mm off centre</td></tr><tr><td>SETOUT-ARM-TOP</td><td>Set-out: arm, upper crossbar hole to the end (7d)</td><td>84.00</td><td>85.00</td><td>mm</td><td>0.99</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-ARM-EDGE</td><td>Set-out: arm, 12 mm holes to the edge ((2 + 2 sin a)d, a from the grain)</td><td>47.17</td><td>47.50</td><td>mm</td><td>0.99</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-POST-TOP</td><td>Set-out: main post, pivot hole to the sloping top on the centreline (7d)</td><td>84.00</td><td>93.17</td><td>mm</td><td>0.90</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-POST-END</td><td>Set-out: posts, bolt to the lower end (80 mm)</td><td>80.00</td><td>82.50</td><td>mm</td><td>0.97</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-POST-EDGE</td><td>Set-out: beam and posts, M10 to the edge (4d)</td><td>40.00</td><td>47.50</td><td>mm</td><td>0.84</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-LEG-END</td><td>Set-out: leg, M10 to the top cut (4d)</td><td>40.00</td><td>49.18</td><td>mm</td><td>0.81</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-JOINT-EDGE</td><td>Set-out: screws beside the bolt to the edge (3d)</td><td>18.00</td><td>18.50</td><td>mm</td><td>0.97</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-JOINT-BOLT</td><td>Set-out: screws to the bolt (4d of M10)</td><td>40.00</td><td>40.31</td><td>mm</td><td>0.99</td><td>pass</td><td>required vs actual</td></tr><tr><td>SETOUT-BEARER</td><td>Set-out: bearer clear of the pivot rod's hole</td><td>6.50</td><td>44.00</td><td>mm</td><td>0.15</td><td>pass</td><td>required vs actual</td></tr></tbody></table>
+<p>With C24 timber the largest utilisation is 0.96 (HOLD-UPPER).</p>
+<h3>Assumptions</h3>
+<ul><li>Clamp: the arms, crossbar and foot bar are one rigid frame turning on the pivot. The crossbar, free to turn, presses square to the table at the work's top face. The jaw angle is between the arms and the table's normal.</li><li>Grip from foot push: moments about the pivot. Push x (pivot height less foot bar height) = grip x R x (sin b + mu cos b), b the jaw angle and R the crossbar's radius. The mu term is friction while the clamp closes, taken against the user. The foot push is taken as horizontal.</li><li>Hold: friction at the crossbar and at the table, 2 x mu x grip. The pull on the work drags the crossbar towards the user and raises the grip further; that gain is not counted in the hold, and is counted in the strength checks.</li><li>Friction 0.3: the low end of the US Wood Handbook's range for smooth dry wood (0.3 to 0.5); it gives 0.7 to 0.9 near fibre saturation. A wet, slimy or icy surface can be lower: bark and sap film are scraped off first (operating guide).</li><li>Drawknife pull 250 N and foot push 350 N are assumptions, tested in T4. The pull itself draws the user forward by 250 N, which the feet take; the rest is the seat's friction.</li><li>Strength: foot push 700 N and pull 400 N, factor 1.5, short-term, C18, k_mod 0.9, gamma_M 1.3.</li><li>Bolts and rods: EN 1995-1-1 8.2.2 single shear (Johansen, no rope effect) with 0.9 of the thread's outer diameter, embedment at the force's angle to each member's grain, f_u 800 N/mm2. Screws beside a bolt are not counted.</li><li>User: 120 kg, x 1.5 for sitting down hard, x 1.5.</li><li>Beam: simply supported on the crosspieces; the clamp's own closed loop (crossbar down on the near posts, pivot up on the main posts) added at its full lever as if it fell at the same place as the user.</li><li>Reach: seated leg reach as buttock to back of knee plus back of knee to sole, stretched to 95%, for women of the 5th percentile in US surveys (sources S8, S12), from the seat to the foot bar.</li></ul>
+<h3>Result</h3>
+<p>All checks pass.</p></section>
+<section id="risk"><h1>Risk assessment</h1><h2>Risk assessment</h2>
+<p>Likelihood (L) and severity (S), 1 low to 3 high, before and after controls. The ratings are a drafting judgement. There is no guard on this machine: hazards 1 and 2 rest on the user.</p>
+<table><thead><tr><th>#</th><th>Hazard</th><th>Before</th><th>Controls</th><th>After</th></tr></thead><tbody><tr><td>1</td><td>Drawknife cut to body, thigh or knee when the work slips or the cut runs out</td><td>2 x 3</td><td>hold checked at low friction (HOLD-LOWER, HOLD-UPPER) and tested (T4); pull the work by hand before cutting; cut ends short of the body; sharp blade; apron</td><td>1 x 3</td></tr><tr><td>2</td><td>Fingers crushed between crossbar and table (grip up to about 2.6 kN at a hard push)</td><td>2 x 2</td><td>the clamp hangs open and closes only when pushed; fingers off the table first; nameplate</td><td>1 x 2</td></tr><tr><td>3</td><td>Rod, crossbar or post joint breaks under a hard push</td><td>1 x 2</td><td>700 N push and 400 N pull, factored, checked (PIVOT, BAR, POST); class 8.8 rod; T5</td><td>1 x 1</td></tr><tr><td>4</td><td>Seat, beam or leg fails under the user</td><td>1 x 3</td><td>120 kg x 1.5 x 1.5 checked; T3</td><td>1 x 2</td></tr><tr><td>5</td><td>Tipping when mounting or leaning</td><td>2 x 2</td><td>leg splay (TIP-SIDE, TIP-LEAN, TIP-BACK); level ground; T3</td><td>1 x 2</td></tr><tr><td>6</td><td>Shin or hand caught by the arms or rod ends</td><td>2 x 1</td><td>rod ends filed and capped; foot bar edges rounded; clear of the front trestle and floor (T6)</td><td>1 x 1</td></tr><tr><td>7</td><td>Cuts from saw, chisel or drill while building</td><td>2 x 2</td><td>small pieces clamped; eye and hearing protection</td><td>1 x 2</td></tr><tr><td>8</td><td>A bystander or child near the blade or clamp</td><td>1 x 3</td><td>nobody near while working; blade sheathed and put away</td><td>1 x 2</td></tr></tbody></table></section>
+<section id="review"><h1>Review</h1><h2>Review record</h2>
+<p><strong>Status: not reviewed.</strong> Revision B was written by Claude Code in the maintainer's session (2026-12-29). Release is the maintainer's decision; no physical test is recorded.</p>
+<h3>Required before release</h3>
+<ol><li><code>python3 tools/check.py</code> passes on the exact revision.</li><li>Independent review by a reviewer that did not write it. Cover:</li></ol>
+<ul><li>the clamp: does the crossbar meet the work over the table at every thickness, is the grip formula right, is friction used the same way throughout;</li><li>opening under its own weight, and clearance of the arms from the posts' fixings, the front trestle and the floor;</li><li>reach for a small user, and the thighs either side of the frame;</li><li>pivot, crossbar and post joints; the trestle joints against racking; tipping;</li><li>buildability, missing dimensions, cost and status claims.</li></ul>
+<ol><li>The maintainer accepts or rejects the review.</li></ol>
+<h3>How this revision answers revision A's reviews</h3>
+<p>Revision A stopped at its design basis after four rejections (packs/AC-BP-HS/A/engineering/review.md). Its two-lever linkage is replaced.</p>
+<table><thead><tr><th>Finding on revision A</th><th>Revision B</th></tr></thead><tbody><tr><td>mechanism not pinned down; the head did not meet the work over the table</td><td>one frame on one pivot; positions calculated at both ends of each range (HS-003 A)</td></tr><tr><td>foot force inconsistent; friction counted differently in different places</td><td>one friction value, two faces, one formula (calc.py)</td></tr><tr><td>no user load</td><td>120 kg, x 1.5 for sitting down hard</td></tr><tr><td>tipping check used a force that does not occur</td><td>pull and push are internal; an outside push and leaning are checked</td></tr><tr><td>seat arithmetic did not match the boards</td><td>five 45 x 95 boards across the beam</td></tr><tr><td>reach not shown</td><td>REACH, with cited body dimensions</td></tr><tr><td>parts in the leg space; frame against seat width</td><td>275 mm over the arms; feet push outside them</td></tr><tr><td>a guard was claimed that did not exist</td><td>none claimed</td></tr></tbody></table>
+<h3>Reviews</h3>
+<p>None yet.</p></section>
+<section id="commissioning"><h1>Commissioning</h1><h2>Acceptance tests: AC-BP-HS revision B</h2>
+<p>Do them in order and fill in <code>test-record.csv</code>. A failed test stops use until the cause is found, corrected and the test repeated. Photograph the set-up and any damage.</p>
+<table><thead><tr><th>Test</th><th>How</th><th>Pass</th></tr></thead><tbody><tr><td>T1 Clamp swings</td><td>Pull the foot bar back by hand, let go; ten times in each pair of holes</td><td>swings freely and falls open; gap over the table more than 45 mm (lower), 95 mm (upper)</td></tr><tr><td>T2 Stands</td><td>On a flat floor: feeler or shim under each leg, tape to the seat</td><td>rock 3 mm or less; seat 450 mm, within 5 mm</td></tr><tr><td>T3 Seat load</td><td>120 kg of bagged material on the seat for 5 min, then the same at one side of the seat</td><td>nothing cracks or loosens; the horse does not tip</td></tr><tr><td>T4 Hold</td><td>Clamp the work and hook a luggage or crane scale to its end nearest the seat. Put a second scale in a line that pulls the foot bar forwards, in place of the feet. Raise the bar pull to 350 N, then pull the work along the table towards the seat to 250 N. Planed dry pine and freshly peeled green wood; 5 to 10 mm, 40 to 45 mm, and 80 to 95 mm thick.</td><td>the work slips 2 mm or less at 250 N. Record the pull at which it slips.</td></tr><tr><td>T5 Strength</td><td>As T4 with 45 mm hardwood, lower holes. Bar pull to 700 N for 1 min, three times. Stand clear, in line with neither rope.</td><td>no crack, no bent rod; crossbar and posts back within 1 mm</td></tr><tr><td>T6 Clearance</td><td>Crossbar on the bare table in the upper holes, then open</td><td>arms clear the front trestle by 10 mm and the floor by 25 mm</td></tr></tbody></table>
+<p>Then shave with it for an hour and tighten every nut and screw.</p></section>
+<section id="operation"><h1>Operating guide</h1><h2>Operating guide: AC-BP-HS revision B</h2>
+<p>One user, at most 120 kg, seated. Hand tools only.</p>
+<h3>Use</h3>
+<ol><li>Level, firm ground. Clear shavings from under the foot bar.</li><li>Choose the holes: lower for work 5 to 45 mm thick, upper for 45 to 95 mm.</li><li>Sit astride, close to the table. Scrape bark, sap film, mud or ice off the work where it is held.</li><li>Lay the work on the table under the crossbar, the end you are shaving towards you. <strong>Take your fingers off the table before you push the foot bar.</strong></li><li>Heels on the ground, push the bar away with both feet. Pull the work by hand: if it moves, do not cut.</li><li>Pull the drawknife towards you with both hands, the cut ending short of your body. Push harder with your feet as you pull harder.</li><li>Ease your feet to turn the work.</li></ol>
+<h3>Stop when</h3>
+<ul><li>the work slips: clean both faces, change the holes if the thickness is out of range, push harder. If it still slips, do not use it for that work.</li><li>the cut dives into the grain: turn the work round and cut the other way.</li><li>the blade skates or tears: sharpen it. A dull blade needs more force and slips more easily.</li></ul>
+<h3>Do not</h3>
+<ul><li>hold thin, flexible rods by the end so they bow under the crossbar; support them with a grooved board on the table;</li><li>stand on it, lift with it, or use power tools on it;</li><li>let anyone put a hand near the table or stand in front of the blade while you work;</li><li>leave a drawknife on the seat or table. Sheathe it.</li></ul>
+<p>A leather apron to below the knees is worth wearing: old accident reports put drawknife cuts mostly at the knee. Keep the horse under a roof.</p></section>
+<section id="maintenance"><h1>Maintenance</h1><h2>Maintenance</h2>
+<table><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td>After the first hour, then each month of use</td><td>tighten the M10 nuts; check the locked M12 nuts: arms free, no more than 3 mm of side play</td></tr><tr><td>Each month of use</td><td>look for cracks at the arms' holes and notches, the main posts' recesses and the crossbar's ends. Replace a cracked part.</td></tr><tr><td>When the crossbar is dented or shiny</td><td>turn it to a fresh face; when all four are worn, make a new one (hardwood lasts longer)</td></tr><tr><td>When the table is worn or oily</td><td>plane or scrape it back to clean wood. Plane no deeper than 5 mm in all: screw points lie about 11 mm below the top.</td></tr><tr><td>When a rod is bent or its thread worn at an arm</td><td>replace it, class 8.8</td></tr><tr><td>When an arm's hole is more than 2 mm oversize</td><td>make a new arm</td></tr></tbody></table>
+<p>Stored dry, under a roof. Spare parts: <code>materials/cut-list.csv</code>.</p></section>
+<section id="economics"><h1>Economics</h1><h2>Productive economics</h2>
+<table><thead><tr><th>Quantity</th><th>Status</th></tr></thead><tbody><tr><td>Material cost</td><td>dated retail prices: <code>materials/bom.csv</code>. Whole boxes of fasteners are counted; about a quarter of their contents is used.</td></tr><tr><td>Labour</td><td>about a day for one person: an estimate, not measured</td></tr><tr><td>Bought alternative</td><td>a foot-lever shaving horse at 375.00 EUR incl. VAT (DICTUM 706080, read 2026-12-24; AC finding 3595)</td></tr><tr><td>Output, saving, revenue</td><td>none claimed</td></tr></tbody></table>
+<p>It serves AC's drawknife (W034) and spokeshave (W035): handles, stakes and shakes from green wood. Record the actual cost, hours by step, and what is made on it.</p></section>
+<section id="evidence"><h1>Evidence</h1><h2>Evidence</h2>
+<p>There is <strong>no physical evidence</strong> for this revision: it has not been built or tested.</p>
+<p>Evidence enters AC through the authorised path: <code>commissioning/test-record.csv</code>, dated photographs and the as-built revision. It is never inferred from a digital check.</p></section>
+<section id="sources"><h1>Sources</h1><h2>Sources</h2>
+<table><thead><tr><th>Key</th><th>Source</th><th>Used for</th><th>Licence / status</th></tr></thead><tbody><tr><td>S1</td><td>Wikipedia, *Shaving horse*, https://en.wikipedia.org/wiki/Shaving_horse (fetched 2026-12-22)</td><td>the machine type</td><td>CC BY-SA 4.0; facts only</td></tr><tr><td>S2</td><td>Fine Woodworking, *From the Archives: Greenwood Work Holding*, https://www.finewoodworking.com/2026/08/05/from-the-archives-greenwood-work-holding (fetched 2026-12-22)</td><td>the clamp's action: feet push the arms away, the crossbar is forced down; heels on the ground, toes on the bar</td><td>copyrighted; facts only</td></tr><tr><td>S3</td><td>WoodworkingWeb, *Green Woodworking*, https://woodworkingweb.com/techniques/green-woodworking (fetched 2026-12-22)</td><td>a dull knife skates; reverse a diving cut</td><td>no licence stated; facts only</td></tr><tr><td>S5</td><td>CCOHS, *Working Safely with Sharp Blades or Edges*, https://www.ccohs.ca/oshanswers/safety_haz/sharp_blades.html (fetched 2026-12-22)</td><td>dull blades need more force and slip</td><td>Crown copyright Canada; facts only</td></tr><tr><td>S8</td><td>City University of Hong Kong, *Online Anthropometry*, Ch2-16, http://personal.cityu.edu.hk/meachan/online%20anthropometry/chapter2/Ch2-16.htm (fetched 2026-12-22)</td><td>back of knee to sole, US women, 5th percentile: 360 mm</td><td>no licence stated; figure only</td></tr><tr><td>S11</td><td>USDA Forest Products Laboratory, *Wood Handbook*, FPL-GTR-190 (2010), p. 4-17 to 4-18; copy read at https://ww2.arb.ca.gov/sites/default/files/barcu/regact/2014/capandtradeprf14/usfswoodhandbook2010.pdf (2026-12-29)</td><td>friction: 0.3 to 0.5 smooth and dry on hard smooth surfaces, 0.5 to 0.7 at intermediate moisture, 0.7 to 0.9 near fibre saturation</td><td>US Government work</td></tr><tr><td>S12</td><td>US Army anthropometric survey 2012, as tabulated by NC State University, https://ergocenter.ncsu.edu/wp-content/uploads/sites/358/2026/02/01-Anthropometry-Summary-Tables.pdf (search text read 2026-12-29; the page itself was not)</td><td>women, 5th percentile: buttock to back of knee 441 mm (17.36 in)</td><td>figures only</td></tr><tr><td>S13</td><td>Lost Art Press, *The Deadly, Knee-Hating Drawknife*, https://blog.lostartpress.com/2016/03/05/the-deadly-knee-hating-drawknife/ (AC finding 3267)</td><td>where drawknife injuries fall; apron</td><td>copyrighted; facts only</td></tr><tr><td>S14</td><td>Hand Tool Woodworking, *Space-saving shavehorses*, https://handtoolwoodworking.com/space-saving-shavehorses/ (AC finding 3268)</td><td>flexible work buckles under a pressing clamp</td><td>copyrighted; facts only</td></tr><tr><td>E1</td><td>EN 1995-1-1 (Eurocode 5), 8.2, 8.3, 8.5, 8.7, Tables 8.2 and 8.4; EN 338; ISO 898-1</td><td>strengths, joints, spacings</td><td>cited, not reproduced</td></tr><tr><td>E2</td><td>ETA-23/0747 (ESSVE screws), Table 2</td><td>3.5 mm pilot for 6 mm screws in softwood</td><td>cited</td></tr></tbody></table>
+<p>Prices: <code>materials/prices.csv</code>. Pull, foot push, user mass and dynamic factor are this pack's assumptions.</p></section>
+<section id="selection"><h1>Design selection</h1><h2>Design selection</h2>
+<p><strong>Route: invent</strong>, in the traditional English form.</p>
+<table><thead><tr><th>Option</th><th>Verdict</th></tr></thead><tbody><tr><td>Swinging frame, two arms outside the bench (English)</td><td><strong>chosen</strong>: one pivot, grips in the middle of the crossbar, no slot through the beam, all from 45 x 95</td></tr><tr><td>Dumbhead, one arm through the bench</td><td>rejected: needs a wide slab or a slotted beam and a strong head joint; grips off centre</td></tr><tr><td>Two levers with a link (revision A)</td><td>rejected: three pivots, and it failed four reviews on where the head lands</td></tr><tr><td>Bought horse</td><td>375 EUR; compared in the economics file</td></tr></tbody></table>
+<p>No published plan carries an open licence (research/G-01-adopt-screen.md). None is copied.</p></section>
+<section id="attribution"><h1>Attribution</h1><h2>Attribution</h2>
+<p>The design, drawings and calculations are original Applied Commons work. The English form of the shaving horse, a frame swinging outside the bench, is traditional; no published plan, drawing or cut list was copied. Facts are taken from the sources in <code>sources/sources.md</code>.</p>
+<p>Revision B was written by an AI engineering run (Claude Code, claude-opus-5-6) for independent review. The drawing and document tools come from AC-BP-DR (GPL-3.0-or-later).</p></section>
+<section id="changelog"><h1>Change log</h1><h2>Change log</h2>
+<h3>Revision B (draft 2026-12-29)</h3>
+<ul><li>New design. Revision A's two-lever linkage is replaced by one swinging frame on one pivot. Nothing of A's geometry is kept.</li><li>First complete revision: parameters, calculations, drawings, CAD, cut list, BOM with dated prices, instructions, tests, risk assessment, operation. engineering/review.md lists how it answers A's reviews.</li><li>Not built, not independently reviewed, not released.</li></ul>
+<h3>Revision A (draft 2026-12-27)</h3>
+<ul><li>Design basis only, by AC build-pack jobs 2371, 2418, 2440 and 2679. Superseded.</li></ul></section>
+</body></html>

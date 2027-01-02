@@ -1,0 +1,394 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "id": "AC-BP-CH",
+  "revision": "C",
+  "title": "Mobile chicken house: floorless, on skids, roll-away nests",
+  "parameters_sha256_12": "04037ed7e6ca",
+  "graph": {
+    "design": "ac-bp-ch",
+    "capabilities": [
+      "food-small-livestock"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "cost": {
+    "complete": false,
+    "currency": "EUR",
+    "known_total_eur": 1418.52,
+    "unknown_items": [
+      "SHEET",
+      "MESH13",
+      "STRAP40",
+      "FLAT60x8",
+      "H5x45",
+      "S6x160",
+      "CS5x40",
+      "RS48x35",
+      "B10x200",
+      "B12x130",
+      "SHACKLE",
+      "ANCHOR",
+      "RATCHET",
+      "HINGE",
+      "HASP",
+      "NESTPAD",
+      "FILLER",
+      "STAPLE",
+      "PEG",
+      "CORD",
+      "PAINT"
+    ],
+    "price_from": "2026-12-10",
+    "price_date": "2026-12-12"
+  },
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "the calculations stage is not accepted yet",
+      "prices unknown for: SHEET, MESH13, STRAP40, FLAT60x8, H5x45, S6x160, CS5x40, RS48x35, B10x200, B12x130, SHACKLE, ANCHOR, RATCHET, HINGE, HASP, NESTPAD, FILLER, STAPLE, PEG, CORD, PAINT"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "the model, materials, costs, build, operation stages are carried unchanged from revision B",
+      "basis (job 3286): design-basis.md Loads / design/parameters.json duty: site-specific snow s_k and wind v_b,0 are NA. The governing Estonian national annexes (EVS-EN 1991-1-3:2006+NA, DIGAR item 48323; EVS-EN 1991-1-4:2005+NA:2007 by Ivar Talvik, DIGAR item 48328) are access-restricted to authorised workplaces; the EVS e-shop and riigiteataja consolidated text were not reachable from this environment. Revision B's 2.0 kN/m2 and 23 m/s are carried only as unconfirmed conservative assumptions. The engineering stage must read the annex values and re-run calc.py before any build or hen occupancy.",
+      "basis (job 3286): design-basis.md flock rules: the 8.34 m2 usable-area derivation quoted by review finding 1 lives in engineering-stage files (engineering/calculations/results.md) not supplied to this basis task, so it could not be verified here. Revision C states the Art. 2(d) definition and a deduction list computed from the as-built geometry (9.48 m2, 5.27 hens/m2); the engineering stage must confirm the measured area and the full obstruction-deduction list and record them in results.md.",
+      "basis (job 3286): design-basis.md end-wall racking: Method B (EN 1995-1-1 s9.2.4.3) is declared and SDPWS retired, but the substituted calculation itself belongs to the engineering stage, which must re-run the end-wall check under Method B and record the accepted model and its basis in results.md. A competent person (Eurocode-experienced structural engineer) must sign off before build.",
+      "basis (job 3286): sources/sources.md Estonian regulation nr 59 (riigiteataja.ee/akt/125112021012): the consolidated text was not read here (the portal serves a JavaScript shell to this client); it is cited for context only (350-hen threshold, s10(7)).",
+      "basis (job 3286): design/parameters.json / design-basis.md materials: treated-timber strength grade is assumed C18; the supplier does not state a grade. Flagged, not verified.",
+      "basis (job 3286): Carried to later stages (not basis-stage defects): drawing SVGs, CAD files, tools/ and pack.html are referenced by the pack manifest but are not part of the basis stage; physical behaviour (anchor pull-out, egg-roll reliability, tests T1-T8) is unrun and declared as such; retail prices are not re-quoted at basis stage.",
+      "basis (job 3286): Review findings quoting values the basis-stage files do not hold: the 8.34 m2 area (finding 1) and the SDPWS hold-down figures (finding 3's calc.py line references) are not in the supplied files; per the instruction these are addressed by definition and method declaration here, with the numeric confirmation left to the engineering stage.",
+      "basis (job 3319): design-basis.md / design/parameters.json (Loads): the governing Estonian national annexes (EVS-EN 1991-1-3:2006/NA and EVS-EN 1991-1-4:2005+NA) are access-restricted in this environment (DIGAR copies are limited to authorised workplaces; the EVS e-shop is unreachable). The snow and wind values are therefore carried as conservative envelopes (2.0 kN/m2, 23 m/s) above the indicative annex ranges quoted via the BuildEST guide (1.25-1.75 kN/m2; 21 m/s); the engineering stage must read the annex values and re-run calc.py before any build or hen occupancy.",
+      "basis (job 3319): design/parameters.json (stocking): the usable-area figure 8.24 m2 is derived from the stated outer dimensions and the 95 mm framing assumption; the engineering stage must confirm the measured inner area and the nest deduction list from the as-built geometry and record it in results.md, reducing the flock or enlarging the house if the density exceeds 6 hens/m2.",
+      "basis (job 3319): design-basis.md (treated timber): the C18 strength class is a purchase gate, not yet verified at purchase; the supplier states no grade. Until a C18 (or better) stamp or certificate is presented, the grade is an assumption and the checks must be re-run at C14.",
+      "basis (job 3319): sources/sources.md (Findings and sources): the buildEST guide citation and the annex items (DIGAR 48323, 48328) could not be opened from this environment; they are attributed as quoted, not read directly. The roll-away-nest print pack and the L'Atelier Paysan house are reference-only and, for the latter, non-commercial (CC BY-NC-SA); no design file is copied."
+    ],
+    "stages_pending": [
+      "calculations"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3286,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T22:52:36.596670+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3319,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T19:10:36.474632+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "carried": {
+    "from": "B",
+    "stages": [
+      "model",
+      "materials",
+      "costs",
+      "build",
+      "operation"
+    ]
+  },
+  "deliverables": {
+    "assembly_views": [
+      "construction/figures/step-1.svg",
+      "construction/figures/step-2.svg",
+      "construction/figures/step-3.svg",
+      "construction/figures/step-4.svg",
+      "construction/figures/step-5.svg",
+      "construction/figures/step-6.svg",
+      "construction/figures/step-7.svg",
+      "construction/figures/step-8.svg"
+    ],
+    "bom": "materials/bom.csv",
+    "cad": [
+      "design/cad/chicken-house.scad",
+      "design/cad/chicken-house.stl",
+      "design/cad/plywood-parts.dxf",
+      "design/cad/chicken-house.step"
+    ],
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": [
+      "commissioning/acceptance-tests.md",
+      "commissioning/test-record.csv"
+    ],
+    "competencies": "construction/instructions.md",
+    "costs": [
+      "materials/bom.csv",
+      "materials/prices.csv"
+    ],
+    "cut_list": "materials/cut-list.csv",
+    "design_basis": "design-basis.md",
+    "drawings": [
+      "design/drawings/CH-001-general-arrangement.svg",
+      "design/drawings/CH-002-parts.svg",
+      "design/drawings/CH-003-frames-walls-roof.svg",
+      "design/drawings/CH-004-nests-perches-doors.svg",
+      "design/drawings/CH-005-joints-anchoring.svg",
+      "design/drawings/CH-006-cutting-plans.svg"
+    ],
+    "economics": "economics/productive-economics.md",
+    "instructions": "construction/instructions.md",
+    "licence": "LICENSE.md",
+    "maintenance": "operation/maintenance.md",
+    "nameplate": "design/drawings/nameplate.svg",
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": "operation/operating-guide.md",
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": "materials/procurement.md",
+    "quality_control": "construction/instructions.md",
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "schematics": {
+      "applicable": false,
+      "rationale": "no electrical, hydraulic or pneumatic parts"
+    },
+    "stock_plan": "materials/stock-plan.csv",
+    "tooling": "materials/tools.csv",
+    "validation": [
+      "commissioning/test-record.csv",
+      "evidence/README.md"
+    ]
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "03880ce67a40842ecb90bfd4ca0083d4a9e73d53ebc7858c420ead274c2d46a5",
+      "bytes": 4155
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "8c6e3da8887089b251e7c2d0b192163f7ddef6ead3265311ea51e9a79fa0ff03",
+      "bytes": 402
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "2a1fa8e7e456b2823a3473ba4209c85c63b7fbff025ef14a7f5158eb9fabbb62",
+      "bytes": 455
+    },
+    {
+      "path": "README.md",
+      "sha256": "8cfa7e2da474d2425fe5e38ea6f35b399367b4c9512a01b4eeadf6b1fe786008",
+      "bytes": 4170
+    },
+    {
+      "path": "commissioning/acceptance-tests.md",
+      "sha256": "eca95548032cba58c39cd488a9a0cff5fe33af7189d719f8fd327dd76db2982d",
+      "bytes": 1452
+    },
+    {
+      "path": "commissioning/test-record.csv",
+      "sha256": "628ab34c7d7bcc5e6850fdaf99981119fe3594801b9c1db09391e2c45613fdce",
+      "bytes": 502
+    },
+    {
+      "path": "construction/figures/step-1.svg",
+      "sha256": "c221063c093307f91d1a23f1a9ca8fed0682d9f13c3c84732508d9c46bbcabac",
+      "bytes": 4032
+    },
+    {
+      "path": "construction/figures/step-2.svg",
+      "sha256": "20577da99a1cdf116dec3f7378c6d0ca522044a02c5d3c06f3ad4863d951d73e",
+      "bytes": 5696
+    },
+    {
+      "path": "construction/figures/step-3.svg",
+      "sha256": "eb98951f7ddee85cdc02313895187e83e1b5ffa1ccb3c51a11a7cfebda18f8f7",
+      "bytes": 13211
+    },
+    {
+      "path": "construction/figures/step-4.svg",
+      "sha256": "3799a98469fcbef1da9f36af6dc60be9172f8555baeee227e30eec4696623b9b",
+      "bytes": 15668
+    },
+    {
+      "path": "construction/figures/step-5.svg",
+      "sha256": "90e28b51b9ffe6db5e7877ea2d06ab41b1d15fa3c5ad82dbbbfcac2ccb57bb4f",
+      "bytes": 23605
+    },
+    {
+      "path": "construction/figures/step-6.svg",
+      "sha256": "93c5fd77865f88d6a70f7e4c24b64dbeb226688372a87ea4a5be007308b19151",
+      "bytes": 27636
+    },
+    {
+      "path": "construction/figures/step-7.svg",
+      "sha256": "a9d6db3d2473da769919418e2c64cae3382094c536b5243724e58d1fec5cf777",
+      "bytes": 46944
+    },
+    {
+      "path": "construction/figures/step-8.svg",
+      "sha256": "b22ac2ab6914ad72758eb3993fcf4d54551e79c84c277a3922983cdffc81e743",
+      "bytes": 48480
+    },
+    {
+      "path": "construction/instructions.md",
+      "sha256": "c7f85cffe9c230892865b62040220e6f8975085fc2ede4c7f9af8e6068c42116",
+      "bytes": 11048
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "715c45b08276ad9656cc64dfe74c4299cdf0792752c6189a7ce0156f8b3c1235",
+      "bytes": 13019
+    },
+    {
+      "path": "design/cad/chicken-house.scad",
+      "sha256": "5ab12d491b079eefe94d5af73d06b845ba7424eca24ae1cf5bb2139059515529",
+      "bytes": 17726
+    },
+    {
+      "path": "design/cad/chicken-house.step",
+      "sha256": "f4b87a7c3d697d2b6bcdb860416cff54f1de3af29c7d3cbc97c4e6a13c085474",
+      "bytes": 944262
+    },
+    {
+      "path": "design/cad/chicken-house.stl",
+      "sha256": "86f3945d7c36959f204e617a24d10a557d2ddef17d0ca235488453838632b6b2",
+      "bytes": 279973
+    },
+    {
+      "path": "design/cad/plywood-parts.dxf",
+      "sha256": "d13ebe697f573644a8909f150d3061300f8d6ec553085b83fe15af41dbd243d2",
+      "bytes": 11386
+    },
+    {
+      "path": "design/drawings/CH-001-general-arrangement.svg",
+      "sha256": "9817c3fe4e1c8109105877067baf5e430f4c157a6fc684f61f4e88aeba06845d",
+      "bytes": 92986
+    },
+    {
+      "path": "design/drawings/CH-002-parts.svg",
+      "sha256": "fc32fe768c3641ebe9d65f49636c10994c395ce8a1f962ccbc6a061ab5bfe2e1",
+      "bytes": 45454
+    },
+    {
+      "path": "design/drawings/CH-003-frames-walls-roof.svg",
+      "sha256": "f19d2de09f0b4de1564a6b4430dc17fa483412b49f582963461219a1a5fc0aeb",
+      "bytes": 20659
+    },
+    {
+      "path": "design/drawings/CH-004-nests-perches-doors.svg",
+      "sha256": "a8467eb08d3e59867bfe6607d280adfb2d845f055780cc8360a231d8fb2e530f",
+      "bytes": 11059
+    },
+    {
+      "path": "design/drawings/CH-005-joints-anchoring.svg",
+      "sha256": "b694563e1582dff0aeb1465acd24a480918a8e3b916b227e4af3441f51a197be",
+      "bytes": 12547
+    },
+    {
+      "path": "design/drawings/CH-006-cutting-plans.svg",
+      "sha256": "2466940daa1151307536e039d84d040d823b5772c8ae0fbdd7b431b8d9664fb4",
+      "bytes": 28521
+    },
+    {
+      "path": "design/drawings/nameplate.svg",
+      "sha256": "34698157e66fa2cb0df20f3f4462b5237d885c45b1cf43ff922e42b9a1a9b86f",
+      "bytes": 11400
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "04037ed7e6caf10f613de15c8dfc0ba92693794eba9e4726844f6f1118b1579e",
+      "bytes": 6888
+    },
+    {
+      "path": "economics/productive-economics.md",
+      "sha256": "2e1a9658bf025109e75157f3f0c5df93e714a76eeb41c7a00a688f92f7ce39e2",
+      "bytes": 841
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "c23da628d60147a45bc8c27728313fb80bf0cbfc2b68283f29b56ae12ac8319a",
+      "bytes": 4863
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "95bdf0cb02b2aebc0b54f252a88e2090db9b996175b3c25928b62028cce515c6",
+      "bytes": 185
+    },
+    {
+      "path": "materials/bom.csv",
+      "sha256": "eb978e545306b4b1d1ea2052cc0c875d7e9fec3cb163e6437d07296120089a7d",
+      "bytes": 6533
+    },
+    {
+      "path": "materials/cut-list.csv",
+      "sha256": "b72d80afd595a9759e8188a94d88b7298ced35d24f944657d66449075b653a14",
+      "bytes": 3793
+    },
+    {
+      "path": "materials/prices.csv",
+      "sha256": "10b4c61845fd9fdefed960a5aba9d4dd5cc4d87aab3987737d3b4382258371e9",
+      "bytes": 4928
+    },
+    {
+      "path": "materials/procurement.md",
+      "sha256": "ae798707de04dc3da39414bedb1b5c4dabf1487b6bb03343a052dc1638aa051b",
+      "bytes": 2169
+    },
+    {
+      "path": "materials/stock-plan.csv",
+      "sha256": "2bbcf1ff7d54536626c40b2282e21802f926240c5c307b792e7549f85c2a35ec",
+      "bytes": 2632
+    },
+    {
+      "path": "materials/tools.csv",
+      "sha256": "e494c4125d16aad0b94db920d33dd54695bbe2b912ff1de5066b44aa0ea4a215",
+      "bytes": 1224
+    },
+    {
+      "path": "operation/maintenance.md",
+      "sha256": "cdbf311ae2b19f32d05ff0372ab220cc2d4fdd070f858a91fc0db91fb826d017",
+      "bytes": 790
+    },
+    {
+      "path": "operation/operating-guide.md",
+      "sha256": "9fb482d222ce706ef38b3646fa24c1b8182a1143418a6310d80bd5789668d2cf",
+      "bytes": 2097
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "84c8d94ae2d7eb5d6c9e78cded512f0518a62166b293245fa6470c4943dde999",
+      "bytes": 6194
+    }
+  ]
+}

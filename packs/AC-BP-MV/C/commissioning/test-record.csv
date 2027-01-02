@@ -1,0 +1,8 @@
+test,date,tester,revision,as_built_changes,measured,predicted_or_limit,result,notes
+T1,,,C,,,jaw top 113 +/- 1 mm; gap <= 0.5 mm; clear width >= 520 mm; flush within 1 mm,not done,
+T2,,,C,,,runs by hand; grips a 20 mm taper; stops at >= 100 mm,not done,
+T3,,,C,,,"no rotation at the largest hand torque (20 N m; lock torque 39 N m, results.md S5)",not done,
+T4,,,C,,,"<= 1 mm slip under 300 N (friction 1875 N, results.md S14)",not done,
+T5,,,C,,,"<= 0.5 mm (calculated 0.16 mm, results.md S10)",not done,
+T6,,,C,,,"no tip, no lift, no joint opening, <= 1 mm set at either end under 750 N at the middle and at each end",not done,
+T7,,,C,,,no lift at 150 N,not done,

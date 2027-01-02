@@ -1,0 +1,590 @@
+{
+ "schema": "ac-pack-manifest/0.2",
+ "id": "AC-BP-RC",
+ "revision": "B",
+ "engineering_data": "ac-engineering-data/1",
+ "title": "Root store for eight crates, sunk in the ground",
+ "parameters_sha256_12": "e8996cc383db",
+ "assembly_format": "ac-assembly/2",
+ "build_time": "Not measured.",
+ "assistance": "One person builds. A second helps to lower the box into the hole (step 5).",
+ "graph": {
+  "design": "ac-bp-rc",
+  "capabilities": [
+   "store-root-cellar"
+  ],
+  "technology": "store-root-cellar-practice"
+ },
+ "licences": {
+  "documentation": "CC-BY-SA-4.0",
+  "hardware": "CERN-OHL-S-2.0",
+  "software": "GPL-3.0-or-later"
+ },
+ "calculations": {
+  "library": {
+   "name": "accalc",
+   "version": "3",
+   "path": "engineering/calculations/accalc"
+  },
+  "calc_checks_pass": true,
+  "governing_utilisation": 0.813,
+  "model_checks": "design/model.json checks C1 to C12 (tools/model.py)"
+ },
+ "cost": {
+  "complete": false,
+  "currency": "EUR",
+  "known_total_eur": 366.08,
+  "price_date": "2026-12-29",
+  "region": "Estonia, retail",
+  "unknown_items": [
+   "MESH",
+   "GRAVEL",
+   "CORD",
+   "LEAVES",
+   "BOTTLES"
+  ]
+ },
+ "mass_kg": 95,
+ "variant": {
+  "length": 1526,
+  "width": 1015,
+  "height": 753,
+  "inside_length": 1370,
+  "inside_width": 830,
+  "depth_below_ground": 580,
+  "crates": 8,
+  "store_kg": 120
+ },
+ "transport": {
+  "assembled": "box without lids and insulation about 50 kg: two people",
+  "parts": "boards of 4500 mm, insulation sheets of 585 x 1185 mm"
+ },
+ "dependencies": [
+  "treated deck board 28 x 145 mm",
+  "extruded polystyrene 50 mm",
+  "ground that stays dry to 0.85 m",
+  "4 m3 of dry leaves or straw each winter",
+  "crates of 600 x 400 x 220 mm"
+ ],
+ "safety_constraints": [
+  "look inside before the lids go on and the cords are tied; never leave the store open and unwatched",
+  "no lock",
+  "not where water stands within 0.85 m of the surface",
+  "buried cables and pipes located before digging",
+  "no one jumps on the lids, no vehicle or heavy animal near",
+  "15 kg in a crate, no more",
+  "dust mask when cutting treated boards; offcuts not burned",
+  "no deeper and no longer without new calculations"
+ ],
+ "selected_source": {
+  "route": "original",
+  "basis": "AC candidate ac-bp-rc; common practice for sunken stores",
+  "see": "sources/selection.md",
+  "upstream_revision": null
+ },
+ "standards": [
+  "ac-build-pack-docs",
+  "ac-transport-dimensions"
+ ],
+ "status": {
+  "release": "draft",
+  "build_ready": false,
+  "blockers": [
+   "no independent review of this revision (engineering/review.md)",
+   "no nameplate yet: made at release",
+   "pack.html, pack.pdf and okh.yml are made at release"
+  ],
+  "limitations": [
+   "a draft: not built, not independently reviewed, not released",
+   "no physical test evidence yet: tests T1 to T8 (commissioning/test-record.csv, evidence/)",
+   "temperatures are calculated, not measured; in a hard winter it needs warm bottles or it freezes inside",
+   "colder than potatoes like from December on; not for onions, garlic, pumpkins or apples",
+   "standing water round the box is not calculated; service life is not known",
+   "no price for: MESH, GRAVEL, CORD, LEAVES, BOTTLES",
+   "the standards cited (sources/sources.md, S8) were not opened for this revision",
+   "assumptions A1 to A5 and T1 to T4 (engineering/calculations/results.md): loads, timber, soil, heat, produce"
+  ],
+  "stages_pending": [],
+  "package_maturity": {
+   "claimed_by_author": null,
+   "granted": null,
+   "note": "the author may not grant maturity; the release gate and an independent review do"
+  }
+ },
+ "drafted_by": [
+  {
+   "by": "Claude (a maintainer's Claude Code session)",
+   "stage": "whole pack",
+   "completed_at": "2026-12-29",
+   "note": "first draft"
+  },
+  {
+   "by": "Claude (a maintainer's Claude Code session)",
+   "stage": "whole pack",
+   "completed_at": "2026-12-30",
+   "note": "revision B answers review job 3452 of revision A"
+  }
+ ],
+ "deliverables": {
+  "assembly_views": [
+   "construction/figures/step-1.svg",
+   "construction/figures/step-2.svg",
+   "construction/figures/step-3.svg",
+   "construction/figures/step-4.svg",
+   "construction/figures/step-5.svg",
+   "construction/figures/step-6.svg",
+   "construction/figures/step-7.svg",
+   "construction/figures/step-8.svg"
+  ],
+  "bom": "materials/bom.csv",
+  "cad": [
+   "design/cad/model.scad",
+   "design/cad/model.stl"
+  ],
+  "calculations": [
+   "engineering/calculations/calc.py",
+   "engineering/calculations/results.md",
+   "engineering/calculations/results.json"
+  ],
+  "changelog": "CHANGELOG.md",
+  "commissioning": [
+   "commissioning/acceptance-tests.md",
+   "commissioning/test-record.csv"
+  ],
+  "competencies": "construction/instructions.md",
+  "costs": [
+   "materials/bom.csv",
+   "materials/prices.csv"
+  ],
+  "cut_list": "materials/cut-list.csv",
+  "design_basis": "design-basis.md",
+  "drawings": [
+   "design/drawings/RC-001-general-arrangement.svg"
+  ],
+  "economics": "economics/productive-economics.md",
+  "instructions": "construction/instructions.md",
+  "licence": "LICENSE.md",
+  "maintenance": "operation/maintenance.md",
+  "nameplate": {
+   "missing": "no nameplate yet: made at release"
+  },
+  "offline": {
+   "missing": "pack.html, pack.pdf and okh.yml are made at release"
+  },
+  "okh": {
+   "missing": "pack.html, pack.pdf and okh.yml are made at release"
+  },
+  "operation": "operation/operating-guide.md",
+  "printable_pdf": {
+   "missing": "pack.html, pack.pdf and okh.yml are made at release"
+  },
+  "procurement": "materials/procurement.md",
+  "quality_control": "construction/instructions.md",
+  "review": "engineering/review.md",
+  "risk_assessment": "engineering/risk-assessment.md",
+  "schematics": {
+   "applicable": false,
+   "rationale": "no electrical, hydraulic or pneumatic parts"
+  },
+  "stock_plan": "materials/stock-plan.csv",
+  "tooling": "materials/tools.csv",
+  "validation": [
+   "commissioning/test-record.csv",
+   "evidence/README.md"
+  ]
+ },
+ "files": [
+  {
+   "bytes": 328,
+   "licence": "CC-BY-SA-4.0",
+   "path": "ATTRIBUTION.md",
+   "role": "source",
+   "sha256": "50395108751c32ecce338a5c8fd7c76bf73b7f3ef62470f1820fb9a5c43e3bf3"
+  },
+  {
+   "bytes": 847,
+   "licence": "CC-BY-SA-4.0",
+   "path": "CHANGELOG.md",
+   "role": "source",
+   "sha256": "d6b461c23d21582108319d9c3f31cbebf9a8cdbe959e549bc248f41064468b16"
+  },
+  {
+   "bytes": 794,
+   "licence": "CC-BY-SA-4.0",
+   "path": "LICENSE.md",
+   "role": "source",
+   "sha256": "788965e23d56100ae7a4022506f9ff4d3cec24aeffc1c40c311b6d50ae131069"
+  },
+  {
+   "bytes": 2025,
+   "licence": "CC-BY-SA-4.0",
+   "path": "README.md",
+   "role": "source",
+   "sha256": "ffdc1d87523a7ed37414fd649a37ab0d33b4eba48510c6b756843697424d409d"
+  },
+  {
+   "bytes": 5082,
+   "licence": "CC-BY-SA-4.0",
+   "path": "design-basis.md",
+   "role": "source",
+   "sha256": "d438fa8361575e2c23d81f1967829203d8604b9688239cd91ba17197ea92067d"
+  },
+  {
+   "bytes": 1212,
+   "licence": "CC-BY-SA-4.0",
+   "path": "commissioning/acceptance-tests.md",
+   "role": "source",
+   "sha256": "264344ffd54cd8de6f01c7d5ff5fc91b4ff339866818ff46a93d721d24a5e091"
+  },
+  {
+   "bytes": 896,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "commissioning/test-record.csv",
+   "role": "source",
+   "sha256": "f7d68fd048c461b507e7c0a878480c09492903429dd2593ddcf797a29c6da2d0"
+  },
+  {
+   "bytes": 6595,
+   "licence": "CC-BY-SA-4.0",
+   "path": "construction/instructions.md",
+   "role": "source",
+   "sha256": "06744f303e126ebe8a12e3a553f9228b1f307649b2d93fad478a324e1f56176c"
+  },
+  {
+   "bytes": 8077,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-1.svg",
+   "role": "derived",
+   "sha256": "08f90ba0930d7af40f05d15c6f0cdfa464b214d3c44f8ee89e0b1dbfb90019dd"
+  },
+  {
+   "bytes": 9399,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-2.svg",
+   "role": "derived",
+   "sha256": "91b9fa8d069cf19cdbb75442c892e0f939445a39378a9f2251373d4edd5b9ecb"
+  },
+  {
+   "bytes": 16389,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-3.svg",
+   "role": "derived",
+   "sha256": "2b96efe3f3b35cba57cb6d4bc165817b789b21406aa7b8cbfd1bbc8ef1db84a6"
+  },
+  {
+   "bytes": 12377,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-4.svg",
+   "role": "derived",
+   "sha256": "f2423fc3ee32e533827e9497bbab81bd1b5e6bf0e4daf2330b7c3cbe76b6b2ae"
+  },
+  {
+   "bytes": 18442,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-5.svg",
+   "role": "derived",
+   "sha256": "31d3f7b642670ccc1bd6fd1b08459e65fcde0ec77cd5c80df2606f754ec76b46"
+  },
+  {
+   "bytes": 24979,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-6.svg",
+   "role": "derived",
+   "sha256": "4e76f4298c398824ba2565ab723a5f34a5e95bdae7a441a6d9b66d5d16a9eb1c"
+  },
+  {
+   "bytes": 31311,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-7.svg",
+   "role": "derived",
+   "sha256": "423c59386e1cff0cbbc1551f0a78111bbe687bb6d61efa3ec43ef9cfc604a99d"
+  },
+  {
+   "bytes": 28374,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "construction/figures/step-8.svg",
+   "role": "derived",
+   "sha256": "f9e0f1b4b400a54d0dd90cc8c99e15790d5ef66b4620c3e9b6f22f6ea2233f92"
+  },
+  {
+   "bytes": 2506,
+   "licence": "CC-BY-SA-4.0",
+   "path": "design/model-report.md",
+   "role": "derived",
+   "sha256": "aed7b8b8e5d2d59d4b0dea03dcadec364297b02789a9f75dca4d5b201f81fcae"
+  },
+  {
+   "bytes": 32865,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/model.json",
+   "role": "source",
+   "sha256": "ca21c185ca4ae92b2bf4783af18ee84e559445d652e65e5daef05f022b1030fe"
+  },
+  {
+   "bytes": 10480,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/parameters.json",
+   "role": "source",
+   "sha256": "e8996cc383dbb9fb95eef2a704a1dea0935d7a45cda4e20420cb63e23ba29f5b"
+  },
+  {
+   "bytes": 1612,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/parts.csv",
+   "role": "derived",
+   "sha256": "a6bf037da6a85e454127cf9669bad949e93177c9925e19d4e9008a03d6f7d408"
+  },
+  {
+   "bytes": 21483,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/cad/model.scad",
+   "role": "derived",
+   "sha256": "eb995ada46de0da76a9dc6ce630236964d536ea799feeb9dd1c94b7e72d65112"
+  },
+  {
+   "bytes": 98641,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/cad/model.stl",
+   "role": "derived",
+   "sha256": "18a4e9aa940dbf84d428ea39c9327275805b5f9a2afe069212445c33823476cd"
+  },
+  {
+   "bytes": 26327,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "design/drawings/RC-001-general-arrangement.svg",
+   "role": "derived",
+   "sha256": "28bc6aea18a9acce4f7075aeb15771a2582cbbf86b647f7d2012c60ffd4d1c1d"
+  },
+  {
+   "bytes": 549,
+   "licence": "CC-BY-SA-4.0",
+   "path": "economics/productive-economics.md",
+   "role": "source",
+   "sha256": "f82b586d997298372f8dca033a8a0691ac1c7d564305a02e37eb26f9d49b7dcf"
+  },
+  {
+   "bytes": 1846,
+   "licence": "CC-BY-SA-4.0",
+   "path": "engineering/review.md",
+   "role": "source",
+   "sha256": "242dc27e4edef5caac6134e94668a8f1b3942dd53305dd49b443111b23964eda"
+  },
+  {
+   "bytes": 1425,
+   "licence": "CC-BY-SA-4.0",
+   "path": "engineering/risk-assessment.md",
+   "role": "source",
+   "sha256": "13545e127183e06501b006d85c903464613768b822e0ca0f3bfda4b1e2e375df"
+  },
+  {
+   "bytes": 10876,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/calc.py",
+   "role": "source",
+   "sha256": "e55b2a08d89de0779e6066aa42ee38925427c632b20b0f94c7d61010a150403f"
+  },
+  {
+   "bytes": 4879,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "engineering/calculations/results.json",
+   "role": "derived",
+   "sha256": "0eb46567e4084ba37191a403379d66104ddaa784a904cee95e97fb67357079c9"
+  },
+  {
+   "bytes": 5189,
+   "licence": "CC-BY-SA-4.0",
+   "path": "engineering/calculations/results.md",
+   "role": "derived",
+   "sha256": "dcb2321ef88c8517cfe84fb12416f56aaefa73fcef679833b64b9e5d4b985c6c"
+  },
+  {
+   "bytes": 2388,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "engineering/calculations/thermal.json",
+   "role": "source",
+   "sha256": "d39d47f52ebc1bc897ffb5717ffddef9c7d23aaeb2ac23eee06a53873ed9e3a2"
+  },
+  {
+   "bytes": 11794,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/thermal.py",
+   "role": "source",
+   "sha256": "303c0a2385d24c30a9536b9175eec1cc194b6d58180b6b6a20fe76326a4f70ac"
+  },
+  {
+   "bytes": 501,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/__init__.py",
+   "role": "source",
+   "sha256": "873928e93faeb377bffa5a55da8d4fbf57d5c8c15043e9476aa3b94709acc52f"
+  },
+  {
+   "bytes": 10196,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/aquaculture.py",
+   "role": "source",
+   "sha256": "e6a5409aec82a768031abc65289527769b2c397ab91bb8dbf17ccf716f999f2e"
+  },
+  {
+   "bytes": 15892,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/drawing.py",
+   "role": "source",
+   "sha256": "97fe47c74f87030b62d0024d22e414a7acbc299b09125e0ba897b1c3f6588e72"
+  },
+  {
+   "bytes": 24271,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/explained.py",
+   "role": "source",
+   "sha256": "0b90db4bda38bd5f3bd6ab5b75b26320eca9a3cfacb605cbb7b6a574a21e629c"
+  },
+  {
+   "bytes": 10108,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/fasteners.py",
+   "role": "source",
+   "sha256": "eac191d03abb0d272217e64ab389f693c041456776fdcd483ec7a68fd1fa4a3d"
+  },
+  {
+   "bytes": 1398,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/method.py",
+   "role": "source",
+   "sha256": "5594e1c9a56030de81ba6c2f3d8c8350b8a20215112eb3c38f56fbb9cbe2ce04"
+  },
+  {
+   "bytes": 904,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/report.py",
+   "role": "source",
+   "sha256": "9a8b135c588bc5db083fbc2d9c52c4a0f567778feba800265856f161eb459f06"
+  },
+  {
+   "bytes": 1307,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/statics.py",
+   "role": "source",
+   "sha256": "88410812b53bb671b5e85210c1cfd04c454cbce149d7dc4a15662df8c410ac4c"
+  },
+  {
+   "bytes": 6307,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/stock.py",
+   "role": "source",
+   "sha256": "73227bc58ec288139423a17006c7452e51748704ad631b82e295520e24b02e24"
+  },
+  {
+   "bytes": 6286,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/timber.py",
+   "role": "source",
+   "sha256": "fb11a8ba0c7917d5f0cca89f4d59191c9ebcc3f67a8c0dad115f61e3556c39c8"
+  },
+  {
+   "bytes": 4007,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/wind.py",
+   "role": "source",
+   "sha256": "7f3b079bb4277df711a143d2026363ad2a45d9e8196669436b50b09d67b0032f"
+  },
+  {
+   "bytes": 8534,
+   "licence": "GPL-3.0-or-later",
+   "path": "engineering/calculations/accalc/workshop.py",
+   "role": "source",
+   "sha256": "d7d45fa5d5aaa9b474920f1d84520fe0ce6c3830640916b5d99fa7f68bfc112a"
+  },
+  {
+   "bytes": 112,
+   "licence": "CC-BY-SA-4.0",
+   "path": "evidence/README.md",
+   "role": "source",
+   "sha256": "a825f89e387a84e46e037bb0c0c60cca9a4cee23e56d36c09d3728715d229641"
+  },
+  {
+   "bytes": 1973,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/bom.csv",
+   "role": "source",
+   "sha256": "8ac65db4f8b0b8d52263136455b69a788381bf24c9bd8c832d8fcce54fd8e17a"
+  },
+  {
+   "bytes": 1081,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/cut-list.csv",
+   "role": "source",
+   "sha256": "9cfb21ec86fee2e1899ef62815b52862f30b449d64b0f453c395cc3fe9ea827d"
+  },
+  {
+   "bytes": 2345,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/prices.csv",
+   "role": "source",
+   "sha256": "bd7e49b0462811354d190e1e2533dd186e23fd6a1a9552694366f161262572a5"
+  },
+  {
+   "bytes": 991,
+   "licence": "CC-BY-SA-4.0",
+   "path": "materials/procurement.md",
+   "role": "source",
+   "sha256": "d26954ec66c3c7564b7a5a4bec214848a8be1d49599e63972e76fdd8d0b49426"
+  },
+  {
+   "bytes": 1169,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/stock-plan.csv",
+   "role": "source",
+   "sha256": "a0d117602fa4a8bb0e773adcc538ca0fb6d10866d4f6433cba23796bd9e1d178"
+  },
+  {
+   "bytes": 722,
+   "licence": "CERN-OHL-S-2.0",
+   "path": "materials/tools.csv",
+   "role": "source",
+   "sha256": "2490ff3b73870668f56e40b26162c01a3acd7be903aaabbc74889fd5b729e83d"
+  },
+  {
+   "bytes": 726,
+   "licence": "CC-BY-SA-4.0",
+   "path": "operation/maintenance.md",
+   "role": "source",
+   "sha256": "50aee9ef007af96dc930b78dec621f729ef0bb528154bf3d0ba80f3f84563607"
+  },
+  {
+   "bytes": 2255,
+   "licence": "CC-BY-SA-4.0",
+   "path": "operation/operating-guide.md",
+   "role": "source",
+   "sha256": "cf07cf8cf8eac6ea84159a5d132bab7683273463e9458c7f876ff69dbc728866"
+  },
+  {
+   "bytes": 847,
+   "licence": "CC-BY-SA-4.0",
+   "path": "sources/selection.md",
+   "role": "source",
+   "sha256": "a6387d055b7546fc0d0df6c8f669cd8888b711fe4f24f27206938a90408bcd0e"
+  },
+  {
+   "bytes": 2219,
+   "licence": "CC-BY-SA-4.0",
+   "path": "sources/sources.md",
+   "role": "source",
+   "sha256": "0700627c57ce5614a14330a8a91e7588e928e3de564746b5901d0829d2613a0b"
+  },
+  {
+   "bytes": 14213,
+   "licence": "GPL-3.0-or-later",
+   "path": "tools/figures.py",
+   "role": "source",
+   "sha256": "0031622ba4c0517247952731301f1f9b8fdd24dd069e400f0cb347b726d2219c"
+  },
+  {
+   "bytes": 34962,
+   "licence": "GPL-3.0-or-later",
+   "path": "tools/model.py",
+   "role": "source",
+   "sha256": "0517f0eceee1ca6fdf71edd590fd7894b1424883d13586af95050c124ce7f77a"
+  }
+ ]
+}

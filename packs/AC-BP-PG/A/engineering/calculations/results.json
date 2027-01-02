@@ -1,0 +1,232 @@
+{
+ "pack": "AC-BP-PG",
+ "revision": "A",
+ "parameters_sha256_12": "7e34abf5a4d0",
+ "calc_library": "4",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "the lamp alone gives seedlings on the heated tray a full day's light",
+   "action": 13,
+   "resistance": 13.592677079155969,
+   "unit": "mol/m2 a day",
+   "utilisation": 0.9563973251402533,
+   "pass": true,
+   "notes": "236 umol/m2s on average, 300 mm below the strips, 16 h; lowest 188, highest 260"
+  },
+  {
+   "id": "S2",
+   "title": "the light is even over the heated tray",
+   "action": 0.7,
+   "resistance": 0.7961746600968435,
+   "unit": "-",
+   "utilisation": 0.8792040680054485,
+   "pass": true,
+   "notes": "lowest over mean; over the whole bench top the corners get 46 % of the mean"
+  },
+  {
+   "id": "S3",
+   "title": "the strip stays cool enough for its varnish",
+   "action": 50.55555555555556,
+   "resistance": 60,
+   "unit": "C",
+   "utilisation": 0.8425925925925927,
+   "pass": true,
+   "notes": "air of 30 C; the bar runs 16 K warmer, the strip 5 K more"
+  },
+  {
+   "id": "S4",
+   "title": "an adapter is not loaded over nine tenths",
+   "action": 102.0,
+   "resistance": 108.0,
+   "unit": "W",
+   "utilisation": 0.9444444444444444,
+   "pass": true,
+   "notes": "three bars on each of two adapters: 102 W, 4.25 A"
+  },
+  {
+   "id": "S5",
+   "title": "little voltage is lost on the way to the strips",
+   "action": 0.4236966666666666,
+   "resistance": 0.72,
+   "unit": "V",
+   "utilisation": 0.5884675925925925,
+   "pass": true,
+   "notes": "3.3 m of 1.5 mm2, then 0.7 m of alarm cable with two cores side by side for each pole"
+  },
+  {
+   "id": "S6",
+   "title": "the cable holds the sand warm with lids on the trays",
+   "action": 57.570609649122815,
+   "resistance": 75.1902239307987,
+   "unit": "W",
+   "utilisation": 0.7656661549792418,
+   "pass": true,
+   "notes": "24 C in air of 10 C; 110 W/m2 at full power. Without lids it holds about 17 C"
+  },
+  {
+   "id": "S7",
+   "title": "the heating cable does not overload its adapter",
+   "action": 79.12240070550807,
+   "resistance": 108.0,
+   "unit": "W",
+   "utilisation": 0.7326148213472969,
+   "pass": true,
+   "notes": "loop at its lowest allowed 7.2 ohm"
+  },
+  {
+   "id": "S8",
+   "title": "the cable fits in its rows",
+   "action": 22.058823529411764,
+   "resistance": 23.7211061266654,
+   "unit": "m",
+   "utilisation": 0.929923900328365,
+   "pass": true,
+   "notes": "22.1 m for 7.5 ohm; 18 rows of 1190 mm take 22.2 m, up to 1.5 m may stay in the two tails"
+  },
+  {
+   "id": "S9",
+   "title": "a thermostat that sticks does not burn anybody",
+   "action": 51.78354702793799,
+   "resistance": 55,
+   "unit": "C",
+   "utilisation": 0.9415190368715999,
+   "pass": true,
+   "notes": "full power without end, lids on, lamp on (35 W of light on the tray), air of 25 C. Seedlings die of it"
+  },
+  {
+   "id": "S10",
+   "title": "the cable's own insulation stands that",
+   "action": 59.27708056231733,
+   "resistance": 70,
+   "unit": "C",
+   "utilisation": 0.8468154366045333,
+   "pass": true,
+   "notes": "3.4 W a metre in dry sand"
+  },
+  {
+   "id": "S11",
+   "title": "the bench carries the full tray",
+   "action": 84.31493729712425,
+   "resistance": 100,
+   "unit": "kg/m2",
+   "utilisation": 0.8431493729712425,
+   "pass": true,
+   "notes": "34 kg of wet sand, box 8 kg, four module trays 22 kg"
+  },
+  {
+   "id": "S12",
+   "title": "a light bar does not sag visibly",
+   "action": 3.240052898286103,
+   "resistance": 5.85,
+   "unit": "mm",
+   "utilisation": 0.5538551962882228,
+   "pass": true,
+   "notes": "0.21 kg a metre, resting on both battens"
+  },
+  {
+   "id": "S13",
+   "title": "a post stands a pull at the lamp",
+   "action": 4.130952380952381,
+   "resistance": 8.615384615384615,
+   "unit": "N/mm2",
+   "utilisation": 0.47948554421768713,
+   "pass": true,
+   "notes": "75 N sideways at the highest hole, one end's two posts take it, all on one of them; hole of 10 taken off"
+  },
+  {
+   "id": "S14",
+   "title": "a batten holds where it is slotted",
+   "action": 1.6664058237076398,
+   "resistance": 8.615384615384615,
+   "unit": "N/mm2",
+   "utilisation": 0.19342210453749392,
+   "pass": true,
+   "notes": "half the lamp, 4.3 kg in all, and 50 N of a hand on its middle"
+  },
+  {
+   "id": "S15",
+   "title": "the empty bench does not tip when somebody pulls at the lamp",
+   "action": 182812.5,
+   "resistance": 220963.035603375,
+   "unit": "Nmm",
+   "utilisation": 0.8273442637172373,
+   "pass": true,
+   "notes": "75 N across the bench at the highest hole; no tray on it"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.956,
+ "governing_check": "S1",
+ "notes": {
+  "ppfd": 236,
+  "dli": 13.6,
+  "low": 188,
+  "high": 260,
+  "klx": 15.7,
+  "watts": 204,
+  "mains": 227,
+  "amp": 4.25,
+  "kwh": 3.6,
+  "power": 75,
+  "heat_kwh": 1.5,
+  "cable": 22.1,
+  "stuck": 52,
+  "full_kg": 64,
+  "sand_kg": 34,
+  "box_kg": 8,
+  "lamp_kg": 4.3,
+  "frame_kg": 6.9,
+  "total_kg": 53.5,
+  "shade": 23,
+  "heights": {
+   "225": [
+    266,
+    15.3,
+    233,
+    13.4
+   ],
+   "300": [
+    236,
+    13.6,
+    205,
+    11.8
+   ],
+   "375": [
+    209,
+    12.0,
+    182,
+    10.5
+   ],
+   "450": [
+    186,
+    10.7,
+    162,
+    9.3
+   ],
+   "525": [
+    165,
+    9.5,
+    145,
+    8.3
+   ],
+   "600": [
+    147,
+    8.5,
+    130,
+    7.5
+   ]
+  },
+  "length": 1890,
+  "width": 780,
+  "height": 1650
+ },
+ "assumptions": [
+  "A1: of the strip maker's highest figure 80 % reaches the open air: less than the best figure, a warm strip, the varnish, a little lost voltage and age. 1000 lumens of white light carry 15 micromoles a second; the source gives 7 % either way. Each millimetre of strip shines like a matt surface. Light thrown back by walls and white wood is left out.",
+  "A2: a core of 0.22 mm2 copper has 0.085 ohm a metre. Reels differ, copper-clad aluminium has more: step 7 measures the reel and cuts to 7.5 ohm.",
+  "A3: a clear lid or film over the trays lets 4.5 W/m2K through, from the sand to the air of the room. The insulation board conducts 0.035 W/mK. An open wet tray loses about three times as much, mostly by drying.",
+  "A4: wet sand weighs 2000 kg/m3, a watered module tray 5.5 kg.",
+  "A5: the aluminium angle is 1.5 mm thick; the shop page does not say. 14 of the strip's 20 W a metre turn into heat; the bar gives off 10 W/m2K.",
+  "A6: the battens are not graded; taken as C16 with 9000 N/mm2."
+ ]
+}

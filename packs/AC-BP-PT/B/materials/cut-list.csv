@@ -1,0 +1,23 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Base board,DECK28x145,2,6045,145,28,6045,1,"each from 4500 + 1545, spliced"
+P02,Heel board,DECK28x145,14,300,145,28,300,15,
+P03,Ground stub,T45x95T,18,1050,95,45,1050,4,"14 for the frames, 4 for the door studs"
+P04,Cleat,T45x95T,28,300,95,45,300,13,
+P05,Hip board,BOARD22x100,2,6045,100,22,6045,1,"each from 3270 + 2775, spliced"
+P06,Middle rail,BOARD22x100,2,6045,100,22,6045,1,as P05
+P07,Ridge board,BOARD22x100,2,6045,100,22,6045,1,as P05
+P08,Rafter,T45x95,14,2051,95,45,2118,2,"centre line 2051; long edge 2118, short edge 1983. 45 degrees at the ridge, 22.5 at the eave, both slopes towards the short edge"
+P09,Door stud,T45x95,4,1908,95,45,1955,2,"top cut at 45 degrees: long edge 1955, short edge 1860"
+P10,Post,T45x95,14,900,95,45,920,4,"long edge 920, short edge 880: 22.5 degrees at the top"
+P11,Door header,T45x95,2,855,95,45,855,4,from the two spare post pieces
+P12,End base board,DECK28x145,4,1022,145,28,1022,4,
+PLATE-E,Eave plate,PLY12,28,646,213,12,646,14,trim to the outer edges of post and rafter
+PLATE-R,Ridge plate,PLY12,14,225,180,12,225,8,trim to the outer edges of the rafters
+BRACE-R,Roof brace,BOARD22x100,4,2400,100,22,2400,1,cut the ends to fit
+BRACE-S,Side brace,BOARD22x100,4,1350,100,22,1350,1,from the rest of the boards with 2775
+BATTEN-H,Film batten at the hip,BOARD22x100,2,6045,100,22,6045,1,each from 4180 + 1865; no splice
+BATTEN-E,Film batten at the end frames,BOARD22x100,8,2050,100,22,2050,2,"four along rafters, four along posts cut to 900"
+SPLICE,Splice,BOARD22x100,8,440,100,22,440,9,"six for the rails; the two for the base boards are of DECK28x145, 400 long"
+DOOR-S,Door stile,BATTEN45,4,1800,45,45,1800,1,
+DOOR-R,Door rail,BATTEN45,6,760,45,45,760,3,
+BAR,Roll-up bar,BATTEN45,4,3000,45,45,3000,1,two end to end for each side

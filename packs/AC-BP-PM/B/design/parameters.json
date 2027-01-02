@@ -1,0 +1,289 @@
+{
+ "document": {
+  "id": {
+   "value": "AC-BP-PM",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "revision": {
+   "value": "B",
+   "unit": "text",
+   "source": "CHANGELOG.md"
+  },
+  "title": {
+   "value": "Paving slab mould, two slabs and a test bar",
+   "unit": "text",
+   "source": "AC pack register"
+  },
+  "units": {
+   "value": "mm, N, kg",
+   "unit": "text",
+   "source": "EN ISO 129-1"
+  }
+ },
+ "controlled": {
+  "slab": {
+   "value": 400,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "slab_t": {
+   "value": 50,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bar_w": {
+   "value": 50,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): test bar"
+  },
+  "ply": {
+   "value": 18,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "batten": {
+   "value": 45,
+   "unit": "mm",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "housing": {
+   "value": 6,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "stub": {
+   "value": 14,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): long wall beyond the end walls"
+  },
+  "side": {
+   "value": 5,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): base beyond the long wall"
+  },
+  "gap": {
+   "value": 20,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): for a pair of wedges"
+  },
+  "pack": {
+   "value": 18,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): loose strip beside the fixed cleat"
+  },
+  "wedge_l": {
+   "value": 160,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "wedge_thick": {
+   "value": 14,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "wedge_thin": {
+   "value": 8,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bearer_in": {
+   "value": 60,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): from the base's end to the outer bearers"
+  },
+  "wedge_1": {
+   "value": 150,
+   "unit": "mm",
+   "source": "design choice (design-basis.md): middle of the first wedge pair from the base's end"
+  }
+ },
+ "slab_duty": {
+  "wheel": {
+   "value": 1500,
+   "unit": "N",
+   "source": "assumption A1"
+  },
+  "gamma_Q": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1990 Table A1.2(B)"
+  },
+  "span": {
+   "value": 350,
+   "unit": "mm",
+   "source": "assumption A2: bed missing under the middle"
+  },
+  "contact": {
+   "value": 50,
+   "unit": "mm",
+   "source": "assumption A2: radius of a barrow wheel's or a heel's print"
+  },
+  "bed_k": {
+   "value": 0.05,
+   "unit": "N/mm3",
+   "source": "assumption A2"
+  },
+  "fctk": {
+   "value": 2.0,
+   "unit": "N/mm2",
+   "source": "EN 1992-1-1 Table 3.1, C30/37, 5 % fractile"
+  },
+  "alpha_pl": {
+   "value": 0.8,
+   "unit": "-",
+   "source": "EN 1992-1-1 12.3.1, plain concrete"
+  },
+  "gamma_C": {
+   "value": 1.5,
+   "unit": "-",
+   "source": "EN 1992-1-1 Table 2.1N"
+  },
+  "E_c": {
+   "value": 33000,
+   "unit": "N/mm2",
+   "source": "EN 1992-1-1 Table 3.1, C30/37"
+  },
+  "nu": {
+   "value": 0.2,
+   "unit": "-",
+   "source": "EN 1992-1-1 3.1.3"
+  },
+  "fct_day1": {
+   "value": 0.5,
+   "unit": "N/mm2",
+   "source": "assumption A3"
+  },
+  "bar_span": {
+   "value": 350,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "bar_test": {
+   "value": 3.1,
+   "unit": "N/mm2",
+   "source": "fctk x (1.6 - 50/1000), EN 1992-1-1 3.1.8: bending strength asked of the test bar"
+  }
+ },
+ "mix": {
+  "cement": {
+   "value": 8.5,
+   "unit": "kg",
+   "source": "sources/sources.md S1, as 1 : 2 : 1.25 by volume; per mould"
+  },
+  "sand": {
+   "value": 17,
+   "unit": "kg",
+   "source": "S1, dry; per mould"
+  },
+  "stone": {
+   "value": 12.3,
+   "unit": "kg",
+   "source": "S1; per mould"
+  },
+  "water": {
+   "value": 4.25,
+   "unit": "kg",
+   "source": "design choice (design-basis.md): water to cement 0.50; per mould"
+  },
+  "rho_cement": {
+   "value": 3.1,
+   "unit": "kg/l",
+   "source": "assumption A4"
+  },
+  "rho_stone": {
+   "value": 2.65,
+   "unit": "kg/l",
+   "source": "assumption A4"
+  },
+  "air": {
+   "value": 2,
+   "unit": "%",
+   "source": "assumption A4: trapped air"
+  },
+  "rho_fresh": {
+   "value": 2350,
+   "unit": "kg/m3",
+   "source": "assumption A4"
+  }
+ },
+ "mould_duty": {
+  "tamp": {
+   "value": 5,
+   "unit": "kPa",
+   "source": "assumption A5"
+  },
+  "rho_wet": {
+   "value": 24,
+   "unit": "kN/m3",
+   "source": "assumption A4"
+  },
+  "wedge_push": {
+   "value": 300,
+   "unit": "N",
+   "source": "assumption A6"
+  },
+  "mu": {
+   "value": 0.2,
+   "unit": "-",
+   "source": "assumption A6: wet wood on film"
+  },
+  "E_ply": {
+   "value": 7000,
+   "unit": "N/mm2",
+   "source": "assumption A7"
+  },
+  "E_wood": {
+   "value": 9000,
+   "unit": "N/mm2",
+   "source": "EN 338, C18"
+  },
+  "rho_k": {
+   "value": 320,
+   "unit": "kg/m3",
+   "source": "EN 338, C18"
+  },
+  "k_mod": {
+   "value": 0.7,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 3.1, short, service class 3"
+  },
+  "gamma_M": {
+   "value": 1.3,
+   "unit": "-",
+   "source": "EN 1995-1-1 Table 2.3"
+  },
+  "rho_ply": {
+   "value": 700,
+   "unit": "kg/m3",
+   "source": "as sold (materials/prices.csv)"
+  },
+  "rho_wood": {
+   "value": 420,
+   "unit": "kg/m3",
+   "source": "EN 338, C24"
+  },
+  "bow": {
+   "value": 1.0,
+   "unit": "mm",
+   "source": "design choice (design-basis.md)"
+  },
+  "lift_one": {
+   "value": 25,
+   "unit": "kg",
+   "source": "design choice (design-basis.md)"
+  },
+  "lift_two": {
+   "value": 30,
+   "unit": "kg",
+   "source": "design choice (design-basis.md): each of two people, a few steps"
+  }
+ },
+ "limits": {
+  "note": {
+   "value": "Change a value only with design/model.json, then run tools/model.py and calc.py: all must pass.",
+   "unit": "text",
+   "source": "design-basis.md"
+  }
+ }
+}

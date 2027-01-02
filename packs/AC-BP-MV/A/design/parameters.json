@@ -1,0 +1,359 @@
+{
+  "pack_id": "AC-BP-MV",
+  "revision": "A",
+  "stage": "basis",
+  "title": "Moxon vise, twin-screw, fixed to the bench front edge",
+  "units": "mm unless stated",
+  "frame": {
+    "x": "across the jaw length",
+    "y": "up from the bench top surface",
+    "z": "out from the bench front face (rear carrier back face at z = 0)",
+    "origin": "centre of the bench front face, at the top surface level",
+    "placement": "carriers hang below the bench top: y = -150 to 0; screw axis at y = -75. Horizontal coach screws enter the bench front rail. This is the placement the drafted model uses; the previous draft's sits-on-top placement (jaws y = 0 to 150) was incompatible with horizontal edgewise fixings and is rejected. See REVIEW FINDING 1.",
+    "source": "design-basis.md, Size and variants (one stated frame, carried by every file in the pack)"
+  },
+  "parameters": {
+    "screw_centre_distance": {
+      "value": 360,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: 500 mm jaw length less 2 x 70 mm end margins; positions x = -180 and x = +180; check 70 > 1.5 x 20 = 30 mm (assumption A5)"
+    },
+    "jaw_length": {
+      "value": 500,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: 360 + 2 x 70 = 500; positions x = -250 to +250"
+    },
+    "jaw_height": {
+      "value": 150,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: y = -150 to 0, jaw top flush with the bench top surface, carriers hanging below (see frame.placement); duty and envelope decision (Requirements, Capacity row)"
+    },
+    "jaw_opening_max": {
+      "value": 100,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: front carrier travels 0 to 100 mm; requirement for boards 15 to 50 mm thick plus glue-up packing"
+    },
+    "jaw_thickness_carrier": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design-basis.md Structure: carriers 500 x 150 x 50 mm. The carriers ARE the jaws; each carrier's inner face is the working jaw face. There are no separate jaw-face parts in this design (REVIEW FINDING 4). S2 rear jaw >= 1-1/2 in = 38 mm minimum, 50 mm adopted for screw length and bearing"
+    },
+    "screw_diameter": {
+      "value": 20,
+      "unit": "mm",
+      "source": "M20 nominal diameter, ISO metric coarse thread; design selection (Requirements, Available materials)"
+    },
+    "screw_thread": {
+      "value": "M20 coarse",
+      "unit": "-",
+      "source": "ISO metric coarse thread; design selection"
+    },
+    "screw_rod_standard": {
+      "value": "DIN 976-1, property class 8.8 to ISO 898-1",
+      "unit": "-",
+      "source": "design-basis.md Requirements, Available materials. SUPERSEDES the previous draft's 'ISO 4014 hex bolts or ISO 4017 fully threaded rod', which cited bolt standards for a purchased threaded rod (REVIEW FINDING 8). DIN 976-1 is the threaded-rod standard; ISO 898-1 fixes the 8.8 mechanical properties (yield 640 N/mm2, source S11)"
+    },
+    "screw_grade": {
+      "value": "8.8",
+      "unit": "-",
+      "source": "property class of purchased rod per ISO 898-1 [S11]; yield 640 N/mm2 used in the screw-stress check"
+    },
+    "screw_tensile_stress_area": {
+      "value": 245,
+      "unit": "mm2",
+      "source": "ISO metric M20 coarse tensile stress area As = 245 mm2 (standard value for M20 x 2.5). SUPERSEDES the previous draft's gross area pi/4 x 20^2 = 314 mm2, which understated screw stress (REVIEW FINDING 13). Screw tension check: 2250 / 245 = 9.2 N/mm2 against 8.8-class yield 640 N/mm2"
+    },
+    "screw_length_working": {
+      "value": 249,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants, model.json C3 / calc.py: the screw spans from its end at the anchor nut (inside the rear-carrier recess, near z = 0) to the tip at maximum opening: rear carrier 50 + max opening 100 + front carrier 50 + handle washer 3 + handle nut 16 + protrusion past nut 30 = 249 mm. Tip projection at maximum opening is therefore 249 mm. SUPERSEDES the previous basis figure 530 mm and the two-rod coupler scheme"
+    },
+    "screw_length_stock_cut": {
+      "value": 250,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: M20 class 8.8 rod to DIN 976-1 stocked as 250 mm or 1000 mm lengths (assumption A8); the 249 mm working length is cut from 250 mm stock. If the full 250 mm cut is used untrimmed, tip projection is 250 mm, still inside the 250 mm hardware-inclusive limit"
+    },
+    "screw_protrusion_past_nut": {
+      "value": 30,
+      "unit": "mm",
+      "source": "governing model value (model.json), now carried here so the model and calc.py consume parameters.json instead of holding local constants (REVIEW FINDING 6): minimum protrusion past the handle nut at maximum opening, for thread engagement and visual safety margin"
+    },
+    "screw_axis_height": {
+      "value": -75,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: y = -75 mm, i.e. 75 mm BELOW the bench top surface, mid-height of the 150 mm jaw hanging below the top (frame.placement). The previous draft stated +75 with a sits-on-top placement that had no bench edge for the horizontal coach screws (REVIEW FINDING 1)"
+    },
+    "clear_width_between_screws": {
+      "value": 340,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants check: 360 - 20 = 340 > 300 mm widest board; assumption A3, checked by Acceptance criteria test 2"
+    },
+    "board_width_max": {
+      "value": 300,
+      "unit": "mm",
+      "source": "Requirements, Capacity and working envelope row; bounded by clear width 340 mm (check, Size and variants)"
+    },
+    "board_thickness_min": {
+      "value": 15,
+      "unit": "mm",
+      "source": "Requirements, Capacity row"
+    },
+    "board_thickness_max": {
+      "value": 50,
+      "unit": "mm",
+      "source": "Requirements, Capacity row"
+    },
+    "hand_torque_design": {
+      "value": 9,
+      "unit": "N m",
+      "source": "assumption A2: 60 N pull at 150 mm tommy bar or wrench on the hex nut; input to the clamp force derivation; checked by Acceptance criteria test 7 (conditional)"
+    },
+    "nut_factor_K": {
+      "value": 0.2,
+      "unit": "-",
+      "source": "assumption A1: textbook nut factor, lightly oiled steel-on-steel; not published by any source in S1-S12; checked by tests 4 and 7"
+    },
+    "clamp_force_per_screw": {
+      "value": 2250,
+      "unit": "N",
+      "source": "design-basis.md clamp force derivation: F = T / (K d) = 9 / (0.20 x 0.020) = 2250 N per screw; bounded by the S7 general published hand-clamp band 370-1350 lbf (1.6-6.0 kN) per screw; 2250 N = 506 lbf, inside the band. The band is a general hand-clamp band, not vise-specific measured data (REVIEW FINDING 16)"
+    },
+    "clamp_force_total_design": {
+      "value": 4500,
+      "unit": "N",
+      "source": "design-basis.md clamp force derivation: 2 x 2250 = 4500 N two-screw total; used in the slip arithmetic; the per-screw figure 2250 N, not the total, is the quantity the S7 per-screw band bounds"
+    },
+    "front_carrier_hole_diameter": {
+      "value": 22,
+      "unit": "mm",
+      "source": "design-basis.md Design parameters, holes and fits: clearance hole 22 > 20 mm rod; design decision, 1 mm clearance per side. All screw holes in this pack (front clearance, rear anchor, slots) use the same 22 mm reference diameter so bearing areas are computed on one opening size"
+    },
+    "skew_slot_width": {
+      "value": 24,
+      "unit": "mm",
+      "source": "design-basis.md Design parameters, holes and fits: front-carrier screw slots 24 mm wide (> 20 mm rod), oriented along x (across the jaw length)"
+    },
+    "skew_slot_length": {
+      "value": 44,
+      "unit": "mm",
+      "source": "governing model value, now fully specified (REVIEW FINDING 9): slot length 44 mm = rod 20 + travel 2 x 12; one slot per screw, centred on the screw axis at x = +/-180, y = -75, cut through the 50 mm front carrier thickness"
+    },
+    "skew_travel": {
+      "value": 12,
+      "unit": "mm",
+      "source": "governing model value, now carried here (REVIEW FINDING 9): permitted sideways travel of the rod in each slot, +/-12 mm; gives front-jaw skew of about +/-1.9 degrees over the 360 mm screw-centre distance (tan theta = 12/360), total about 3.8 degrees, consistent with the S2 reference of about 6 degrees pivot slots"
+    },
+    "slot_bearing_note": {
+      "value": "the 50 mm handle washer always bears on solid timber over the full slot travel: slot length 44 < washer OD 50, so no part of the travel puts the nut or washer bearing over the slot void",
+      "unit": "-",
+      "source": "design-basis.md Design parameters, holes and fits; demonstration required by REVIEW FINDING 9"
+    },
+    "rear_carrier_anchor_hole_diameter": {
+      "value": 22,
+      "unit": "mm",
+      "source": "design-basis.md Design parameters, holes and fits: anchor hole through the rear carrier 22 > 20 mm rod, same diameter as the front holes (unified in revision A so one bearing-area basis governs)"
+    },
+    "anchor_recess_diameter": {
+      "value": 51,
+      "unit": "mm",
+      "source": "governing model value, now specified (REVIEW FINDING 2): circular anchor recess in the rear carrier BACK face, diameter 51 mm (clears the 50 mm anchor washer), one per screw, centred on the screw axis"
+    },
+    "anchor_recess_depth": {
+      "value": 19,
+      "unit": "mm",
+      "source": "governing model value, now specified (REVIEW FINDING 2): recess depth 19 mm = anchor nut height 16 + anchor washer thickness 3; the nut and washer sit inside the recess and the washer bears on the recess BOTTOM (carrier timber), not on the bench. The previous draft's claim that a flush recessed nut bears on the bench had no valid load path and is removed, as is the undefined 'head formed on the rod' alternative"
+    },
+    "anchor_bearing_area": {
+      "value": 1583,
+      "unit": "mm2",
+      "source": "design-basis.md Size and variants bearing check: washer annulus at the recess bottom, pi/4 x (50^2 - 22^2) = 1583 mm2, using the actual 22 mm hole (REVIEW FINDING 13: the previous draft used a 21 mm bore against a 22 mm hole)"
+    },
+    "anchor_bearing_stress": {
+      "value": 1.42,
+      "unit": "N/mm2",
+      "source": "design-basis.md bearing check: 2250 / 1583 = 1.42 N/mm2 <= 1.54 N/mm2 design value, PASS. Load direction is perpendicular to grain (grain runs along the 500 mm carrier length), so the C24 fc,90 design value applies. Timber bearing check required by REVIEW FINDING 2"
+    },
+    "end_distance_min": {
+      "value": 70,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants check: 70 > 1.5 x screw diameter = 30 mm; lower bound is a design rule (assumption A5), not a sourced value"
+    },
+    "washer_standard": {
+      "value": "ISO 7093-1 M20 large series, 50 mm OD, 21 mm bore, 3 mm thick",
+      "unit": "-",
+      "source": "design-basis.md Requirements, Available materials. SUPERSEDES the previous draft's 'ISO 7089 M20 large series', which mis-cited the standard: ISO 7089 M20 is the 37 mm normal-series washer; the 50 mm large-series washer is ISO 7093-1 (REVIEW FINDING 7)"
+    },
+    "washer_od": {
+      "value": 50,
+      "unit": "mm",
+      "source": "ISO 7093-1 M20 large series outside diameter; adopted because the standard 37 mm washer FAILS the bearing check at full torque (see washer_od_standard_rejected). Design selection, design-basis.md Size and variants bearing check"
+    },
+    "washer_thickness": {
+      "value": 3,
+      "unit": "mm",
+      "source": "governing model value (model.json), now carried here (REVIEW FINDING 6): ISO 7093-1 M20 large-series thickness; used in the screw-length stack and the anchor recess depth"
+    },
+    "washer_quantity": {
+      "value": 4,
+      "unit": "-",
+      "source": "reconciled in revision A (REVIEW FINDINGS 4 and 7): two handle washers outside the front carrier (one per screw) plus two anchor washers inside the rear-carrier recesses (one per screw). The previous draft listed four washers against a model and parts.csv containing two; the parts list must be corrected to 4 in the next pack export (downstream calculations-stage action)"
+    },
+    "washer_od_standard_rejected": {
+      "value": 37,
+      "unit": "mm",
+      "note": "ISO 7089 M20 NORMAL-series 37 mm OD washer (the previous draft called this 'large series', REVIEW FINDING 7): annulus pi/4 x (37^2 - 22^2) = 695 mm2 on the actual 22 mm opening; at full torque per screw 2250 / 695 = 3.24 N/mm2 > 1.54 N/mm2 design value, so it FAILS. Not adopted; recorded here so the rejected option is not re-introduced"
+    },
+    "washer_bearing_area_50mm": {
+      "value": 1583,
+      "unit": "mm2",
+      "source": "design-basis.md bearing check arithmetic: pi/4 x (50^2 - 22^2) = 1583 mm2 for the adopted 50 mm OD washer over the ACTUAL 22 mm timber opening. SUPERSEDES the previous draft's 1617 mm2, which used a 21 mm bore that does not match the 22 mm hole (REVIEW FINDING 13)"
+    },
+    "washer_bearing_stress_50mm": {
+      "value": 1.42,
+      "unit": "N/mm2",
+      "source": "design-basis.md bearing check, per screw: 2250 N / 1583 mm2 = 1.42 N/mm2 <= 1.54 N/mm2 design value, PASS with the 50 mm washer. SUPERSEDES 1.39 N/mm2 computed on the wrong 21 mm bore"
+    },
+    "bearing_stress_design": {
+      "value": 1.54,
+      "unit": "N/mm2",
+      "source": "C24 compression perpendicular to grain: EN 338:2016 characteristic fc,90,k = 2.5 N/mm2 (source S9), design value derived as k_mod x fc,90,k / gamma_M = 0.8 x 2.5 / 1.3 = 1.54 N/mm2 (k_mod = 0.8 service class 1, gamma_M = 1.3, per the pack's calculations stage, calc.py). SUPERSEDES the previous draft's '(source S8)' citation, which contradicted sources.md where S8 is Wikipedia and S9 is EN 338 (REVIEW FINDING 11); the previous draft also implied gamma_M is about 1.62, which is wrong: 1.54 comes from 0.8 x 2.5 / 1.3"
+    },
+    "screw_tension_stress": {
+      "value": 9.2,
+      "unit": "N/mm2",
+      "source": "design-basis.md screw-stress check: 2250 N / 245 mm2 tensile stress area = 9.2 N/mm2, against 8.8-class yield 640 N/mm2. SUPERSEDES 7.2 N/mm2 computed on the gross 314 mm2 area (REVIEW FINDING 13)"
+    },
+    "overhang_limit_timber": {
+      "value": 200,
+      "unit": "mm",
+      "source": "assumption A5; design-basis.md Size and variants and Bench fixing: the TIMBER projection beyond the bench front face is capped at 200 mm. Actual timber projection is 100 mm closed (rear carrier 50 + front carrier 50) and 200 mm at maximum opening (rear carrier 50 + opening 100 + front carrier 50), i.e. at the limit, not the previous draft's incorrect 150 mm (REVIEW FINDING 5)"
+    },
+    "overhang_evaluated_hardware_inclusive": {
+      "value": 250,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants and Bench fixing: the HARDWARE-INCLUSIVE projection (timber + screw tip) is evaluated at 250 mm; the screw tip sits at 249 mm (250 mm if the full stock cut is used untrimmed), inside it. calc.py must read this limit from parameters.json rather than hardcoding 250.0 (REVIEW FINDING 6). Test 6 uses this adopted limit"
+    },
+    "overhang_timber_actual": {
+      "value": 200,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: timber projection at MAXIMUM OPENING is rear carrier 50 + opening 100 + front carrier 50 = 200 mm (100 mm closed). SUPERSEDES the previous draft's 150 mm, which added a nonexistent third 50 mm jaw/face part and omitted the 100 mm closed figure (REVIEW FINDING 5). At maximum opening the actual equals the 200 mm timber limit: inside it, at the limit"
+    },
+    "screw_tip_projection": {
+      "value": 249,
+      "unit": "mm",
+      "source": "design-basis.md Size and variants: tip projection at maximum opening for the 249 mm working length; 250 mm if the full stock cut is used. Inside the 250 mm hardware-inclusive limit (REVIEW FINDING 5)"
+    },
+    "safety_factor_slip": {
+      "value": 1.5,
+      "unit": "-",
+      "source": "design-basis.md Duty row: largest working force 300 N x 1.5 = 450 N holding-test load; working assumption, checked by test 4"
+    },
+    "holding_test_load": {
+      "value": 46,
+      "unit": "kg",
+      "source": "design-basis.md test 4 arithmetic: 450 N / 9.81 N/kg = 45.9 kg, rounded up to 46 kg (46 x 9.81 = 451 N). Test 4 load direction and point are now explicit: the 451 N is applied HORIZONTALLY through a cord and pulley at jaw height, pulling the clamped board straight out of the jaws (REVIEW FINDING 12)"
+    },
+    "holding_test_load_N": {
+      "value": 451,
+      "unit": "N",
+      "source": "design-basis.md test 4 arithmetic: 46 kg x 9.81 N/kg = 451 N horizontal pullout load at the board's outer end, at jaw height"
+    },
+    "tipping_test_load": {
+      "value": 451,
+      "unit": "N",
+      "source": "governing value, now reconciled with the tipping arithmetic (REVIEW FINDING 12): test 6 applies the 451 N (46 kg) VERTICALLY, hung from the front jaw face at maximum opening, at z = 200 mm from the bench front face. The previous draft's test 6 did not state load direction or point, and calc.py's TIP-M mixed a 450 N force on a 75 mm vertical arm with an unstated 28 kg vise/work mass"
+    },
+    "tipping_overturning_moment": {
+      "value": 90.2,
+      "unit": "kN mm",
+      "source": "design-basis.md test 6 arithmetic: 451 N x 200 mm = 90200 N mm = 90.2 kN mm overturning moment about the bench front edge, using the calculation's own gravity 9.81 N/kg"
+    },
+    "tipping_restoring_moment": {
+      "value": 147.15,
+      "unit": "kN mm",
+      "source": "design-basis.md test 6 arithmetic: bench prerequisite mass 50 kg x 9.81 N/kg x 300 mm lever = 147150 N mm = 147.15 kN mm restoring (calc.py TIP-M restoring figure). Margin 147.15 / 90.2 = 1.6, PASS. The unstated 28 kg vise/work mass term is REMOVED from the overturning side: the vise itself weighs about 10 kg (two 500 x 150 x 50 carriers at about 550 kg/m3 hardwood plus steel, assumption A9) and the 451 N test load dominates; downstream calc.py and model.json must be regenerated to this definition (REVIEW FINDING 12, pack-check finding)"
+    },
+    "vise_mass_design": {
+      "value": 10,
+      "unit": "kg",
+      "source": "assumption A9, added so the tipping calculation carries its mass term explicitly (REVIEW FINDING 12): two carriers 3.75 L each at about 550 kg/m3 (beech) = about 4.1 kg, plus two M20 screws, four nuts and four washers about 2 kg, total about 6 kg; 10 kg stated as the design mass with margin. Check: weigh the built vise at commissioning"
+    },
+    "friction_coefficient_assumed": {
+      "value": 0.3,
+      "unit": "-",
+      "source": "assumption A6: dry jaw face against dry softwood or hardwood work; working assumption, the slip test is the real check"
+    },
+    "slip_resistance_two_faces": {
+      "value": 2700,
+      "unit": "N",
+      "source": "design-basis.md test 4 arithmetic: 2 x 0.3 x 4500 = 2700 N against the 451 N test load, margin 6.0; conservative single-face figure 0.3 x 4500 = 1350 N, margin 3.0"
+    },
+    "parallelism_tolerance": {
+      "value": 0.5,
+      "unit": "mm",
+      "source": "Requirements, Accuracy and tolerances row; checked by Acceptance criteria tests 1 and 3; assumption A4 covers humidity movement"
+    },
+    "bench_fixing_screw": {
+      "value": "10 x 100 mm coach screw",
+      "unit": "-",
+      "source": "design-basis.md Bench fixing: two screws driven HORIZONTALLY through the rear carrier into the bench front rail (the carriers hang below the top; there is no bench edge above them to screw into - REVIEW FINDING 1). 6 mm pilot in the carrier (50 mm), 7 mm pilot in the bench rail, giving 50 mm engagement in the rail; the rail must be solid timber at least 95 mm deep at the fixing points (companion pack AC-BP-WB front rail, timber_depth 95). Safety-critical step, tests 5 and 6"
+    },
+    "coach_screw_pilot_carrier": {
+      "value": 6,
+      "unit": "mm",
+      "source": "governing model value, now carried here (REVIEW FINDING 6): pilot hole in the rear carrier for the coach screw shank"
+    },
+    "coach_screw_pilot_bench": {
+      "value": 7,
+      "unit": "mm",
+      "source": "governing model value, now carried here (REVIEW FINDING 6): pilot hole in the bench front rail"
+    },
+    "coach_screw_inset_end": {
+      "value": 40,
+      "unit": "mm",
+      "source": "governing model value (model.json), now carried here (REVIEW FINDING 6): each coach screw sits 40 mm in from the jaw ends, at x = +/-210, so the fixing pattern is stable and clear of the screw holes at x = +/-180"
+    },
+    "bench_reference": {
+      "value": "bench mass >= 50 kg; top 1200 x 600 mm at 900 mm working height; front rail solid timber, depth 95 mm",
+      "unit": "-",
+      "source": "governing reference values (model.json / companion pack AC-BP-WB parameters), now carried here so the tipping and fixing arithmetic has one stated bench basis (REVIEW FINDING 6). The bench itself is out of scope (Requirements, Scope)"
+    },
+    "bench_mass_min": {
+      "value": 50,
+      "unit": "kg",
+      "source": "Requirements, Intended application row: prerequisite bench mass; the bench itself is out of scope (companion pack AC-BP-WB); also the mass basis of the tipping restoring moment"
+    },
+    "glue_class": {
+      "value": "not used in vise construction",
+      "unit": "-",
+      "source": "revision A removes glued jaw faces entirely: the carriers are solid timber and their inner faces are the working faces (REVIEW FINDING 4). The EN 204 D3 guidance from S5 (USDA Wood Handbook ch.10) is retained in sources.md as qualitative context for the user's own glue-ups, not as a vise part"
+    },
+    "cost_target_hardware_timber": {
+      "value": 120,
+      "unit": "EUR",
+      "source": "Requirements, Cost constraints row: 2026 general-hardware retail estimates, all lines under assumption A7 (no supplier queried); revision A build estimate 49-72 EUR after removing separate jaw faces and the glue line (REVIEW FINDING 4)"
+    }
+  },
+  "references_not_adopted": {
+    "s1_improved_moxon_24in_centres": {
+      "value": 610,
+      "unit": "mm",
+      "note": "S1 24 in screw centres: commercial reference value, not adopted; this pack uses 360 mm for the small-workshop envelope"
+    },
+    "s2_jaw_height_range": {
+      "value": "102-152 (4-6 in)",
+      "unit": "mm",
+      "note": "S2 jaw-height range: reference only; this pack adopts 150 mm"
+    },
+    "s2_rear_jaw_min_thickness": {
+      "value": 38,
+      "unit": "mm",
+      "note": "S2 rear jaw >= 1-1/2 in: reference minimum; this pack adopts 50 mm carriers"
+    },
+    "s7_hand_clamp_band": {
+      "value": "1.6-6.0 kN (370-1350 lbf) per screw",
+      "unit": "N",
+      "note": "S7 published GENERAL hand-clamp force band per screw: bounds the per-screw derivation target; the derived per-screw figure 2250 N = 506 lbf sits inside it. The 4500 N two-screw total is not the bounded quantity. No vise-specific measured clamp-force data exists in this source set (REVIEW FINDING 16)"
+    }
+  }
+}

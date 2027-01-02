@@ -1,0 +1,799 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "ground": -45,
+ "frame": "x along the rails, y across them from the near rail, where you stand, to the far one, z up from the underside of the base",
+ "let": {
+  "OUTER": "=controlled.clear + 2 * controlled.rail_t",
+  "AXIS": "=OUTER / 2",
+  "MID": "=controlled.rail_length / 2",
+  "BX": "=(controlled.rail_length - controlled.sheet) / 2",
+  "TOP": "=controlled.ply + controlled.rail_h",
+  "BED": "=2 * controlled.ply",
+  "TT": "=BED + controlled.ply + controlled.thin",
+  "DECK": "=TOP + controlled.thin",
+  "TY": "=AXIS - controlled.tray_width / 2",
+  "WX": "=BX + controlled.strip",
+  "WY": "=TY + controlled.strip",
+  "SW": "=controlled.router_base + controlled.router_play + 2 * controlled.ply",
+  "HALF": "=(controlled.travel + controlled.router_base) / 2",
+  "CMIN": "=controlled.stop_x + controlled.pin_d / 2 + SW / 2"
+ },
+ "notes": {
+  "TOP": "top of the rails",
+  "BED": "top of the base, without the tray",
+  "TT": "top of the tray",
+  "DECK": "top of the sled's bottom: the router stands here",
+  "CMIN": "nearest place of the cutter's centre to a rail's end",
+  "SW": "width of the sled along the rails",
+  "HALF": "from the bed's middle line to a sled stop block",
+  "left out": "The slot in the sled's bottom, holes and screws are not in the model. The router is a stand-in. Wedges are drawn as closed pairs. The sawhorses AC-BP-SH are not drawn."
+ },
+ "points": {},
+ "joints": [
+  [
+   "stop-1",
+   "rail-near"
+  ],
+  [
+   "stop-2",
+   "rail-near"
+  ],
+  [
+   "stop-3",
+   "rail-far"
+  ],
+  [
+   "stop-4",
+   "rail-far"
+  ],
+  [
+   "pin",
+   "sled-cleat-n"
+  ],
+  [
+   "pin",
+   "rail-near"
+  ],
+  [
+   "cutter",
+   "sled-bottom"
+  ]
+ ],
+ "parts": [
+  {
+   "id": "horse-1a",
+   "name": "Sawhorse cleat",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    95,
+    200,
+    45
+   ],
+   "at": [
+    "=MID + -1 * controlled.horse_gap / 2 + (-24.5 - 95)",
+    "=AXIS - 100",
+    -45
+   ]
+  },
+  {
+   "id": "horse-1b",
+   "name": "Sawhorse cleat",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    95,
+    200,
+    45
+   ],
+   "at": [
+    "=MID + -1 * controlled.horse_gap / 2 + 24.5",
+    "=AXIS - 100",
+    -45
+   ]
+  },
+  {
+   "id": "horse-2a",
+   "name": "Sawhorse cleat",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    95,
+    200,
+    45
+   ],
+   "at": [
+    "=MID + 1 * controlled.horse_gap / 2 + (-24.5 - 95)",
+    "=AXIS - 100",
+    -45
+   ]
+  },
+  {
+   "id": "horse-2b",
+   "name": "Sawhorse cleat",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    95,
+    200,
+    45
+   ],
+   "at": [
+    "=MID + 1 * controlled.horse_gap / 2 + 24.5",
+    "=AXIS - 100",
+    -45
+   ]
+  },
+  {
+   "id": "base-low",
+   "name": "Lower base sheet",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.sheet",
+    "=OUTER",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX",
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rail-near",
+   "name": "Rail, near",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_length",
+    "=controlled.rail_t",
+    "=controlled.rail_h"
+   ],
+   "at": [
+    0,
+    0,
+    "=controlled.ply"
+   ]
+  },
+  {
+   "id": "rail-far",
+   "name": "Rail, far",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=controlled.rail_length",
+    "=controlled.rail_t",
+    "=controlled.rail_h"
+   ],
+   "at": [
+    0,
+    "=OUTER - controlled.rail_t",
+    "=controlled.ply"
+   ]
+  },
+  {
+   "id": "base-up",
+   "name": "Upper base sheet",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.sheet",
+    "=controlled.upper_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX",
+    "=AXIS - controlled.upper_width / 2",
+    "=controlled.ply"
+   ]
+  },
+  {
+   "id": "stop-1",
+   "name": "Stop bolt M10",
+   "material": "steel",
+   "stock": "M10 x 100",
+   "shape": "cylinder",
+   "diameter": "=controlled.pin_d",
+   "length": "=controlled.pin_l",
+   "axis": "z",
+   "at": [
+    "=controlled.stop_x",
+    "=controlled.rail_t / 2",
+    "=TOP - controlled.stop_deep"
+   ]
+  },
+  {
+   "id": "stop-2",
+   "name": "Stop bolt M10",
+   "material": "steel",
+   "stock": "M10 x 100",
+   "shape": "cylinder",
+   "diameter": "=controlled.pin_d",
+   "length": "=controlled.pin_l",
+   "axis": "z",
+   "at": [
+    "=controlled.rail_length - controlled.stop_x",
+    "=controlled.rail_t / 2",
+    "=TOP - controlled.stop_deep"
+   ]
+  },
+  {
+   "id": "stop-3",
+   "name": "Stop bolt M10",
+   "material": "steel",
+   "stock": "M10 x 100",
+   "shape": "cylinder",
+   "diameter": "=controlled.pin_d",
+   "length": "=controlled.pin_l",
+   "axis": "z",
+   "at": [
+    "=controlled.stop_x",
+    "=OUTER - controlled.rail_t / 2",
+    "=TOP - controlled.stop_deep"
+   ]
+  },
+  {
+   "id": "stop-4",
+   "name": "Stop bolt M10",
+   "material": "steel",
+   "stock": "M10 x 100",
+   "shape": "cylinder",
+   "diameter": "=controlled.pin_d",
+   "length": "=controlled.pin_l",
+   "axis": "z",
+   "at": [
+    "=controlled.rail_length - controlled.stop_x",
+    "=OUTER - controlled.rail_t / 2",
+    "=TOP - controlled.stop_deep"
+   ]
+  },
+  {
+   "id": "runner-1",
+   "name": "Tray runner",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.tray_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX + 0 * (controlled.sheet - 45) / 5",
+    "=TY",
+    "=BED"
+   ]
+  },
+  {
+   "id": "runner-2",
+   "name": "Tray runner",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.tray_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX + 1 * (controlled.sheet - 45) / 5",
+    "=TY",
+    "=BED"
+   ]
+  },
+  {
+   "id": "runner-3",
+   "name": "Tray runner",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.tray_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX + 2 * (controlled.sheet - 45) / 5",
+    "=TY",
+    "=BED"
+   ]
+  },
+  {
+   "id": "runner-4",
+   "name": "Tray runner",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.tray_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX + 3 * (controlled.sheet - 45) / 5",
+    "=TY",
+    "=BED"
+   ]
+  },
+  {
+   "id": "runner-5",
+   "name": "Tray runner",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.tray_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX + 4 * (controlled.sheet - 45) / 5",
+    "=TY",
+    "=BED"
+   ]
+  },
+  {
+   "id": "runner-6",
+   "name": "Tray runner",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    45,
+    "=controlled.tray_width",
+    "=controlled.ply"
+   ],
+   "at": [
+    "=BX + 5 * (controlled.sheet - 45) / 5",
+    "=TY",
+    "=BED"
+   ]
+  },
+  {
+   "id": "tray",
+   "name": "Tray top",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.sheet",
+    "=controlled.tray_width",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=BX",
+    "=TY",
+    "=BED + controlled.ply"
+   ]
+  },
+  {
+   "id": "strip-near",
+   "name": "Stop strip, side",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.work_length",
+    "=controlled.strip",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX",
+    "=TY",
+    "=TT"
+   ]
+  },
+  {
+   "id": "strip-far",
+   "name": "Stop strip, side",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.work_length",
+    "=controlled.strip",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX",
+    "=TY + controlled.tray_width - controlled.strip",
+    "=TT"
+   ]
+  },
+  {
+   "id": "strip-w",
+   "name": "Stop strip, end",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.strip",
+    450,
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX - controlled.strip",
+    "=WY + 25",
+    "=TT"
+   ]
+  },
+  {
+   "id": "strip-e",
+   "name": "Stop strip, end",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.strip",
+    450,
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX + controlled.work_length + controlled.wedge",
+    "=WY + 25",
+    "=TT"
+   ]
+  },
+  {
+   "id": "wedge-1",
+   "name": "Pair of wedges",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    250,
+    "=controlled.wedge",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX + 100 + 0 * 475",
+    "=WY + controlled.work_width",
+    "=TT"
+   ]
+  },
+  {
+   "id": "wedge-2",
+   "name": "Pair of wedges",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    250,
+    "=controlled.wedge",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX + 100 + 1 * 475",
+    "=WY + controlled.work_width",
+    "=TT"
+   ]
+  },
+  {
+   "id": "wedge-3",
+   "name": "Pair of wedges",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    250,
+    "=controlled.wedge",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX + 100 + 2 * 475",
+    "=WY + controlled.work_width",
+    "=TT"
+   ]
+  },
+  {
+   "id": "wedge-4",
+   "name": "Pair of wedges",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.wedge",
+    250,
+    "=controlled.thin"
+   ],
+   "at": [
+    "=WX + controlled.work_length",
+    "=AXIS - 125 - 15",
+    "=TT"
+   ]
+  },
+  {
+   "id": "work",
+   "name": "Board to flatten",
+   "material": "your board",
+   "stock": "",
+   "shape": "box",
+   "size": [
+    "=controlled.work_length",
+    "=controlled.work_width",
+    "=controlled.work_t"
+   ],
+   "at": [
+    "=WX",
+    "=WY",
+    "=TT"
+   ]
+  },
+  {
+   "id": "sled-bottom",
+   "name": "Sled bottom",
+   "material": "birch plywood 12",
+   "stock": "12 mm",
+   "shape": "box",
+   "size": [
+    "=SW",
+    "=controlled.sled_length",
+    "=controlled.thin"
+   ],
+   "at": [
+    "=MID - SW / 2",
+    "=AXIS - controlled.sled_length / 2",
+    "=TOP"
+   ]
+  },
+  {
+   "id": "sled-side-w",
+   "name": "Sled side",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.sled_length",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=MID - SW / 2",
+    "=AXIS - controlled.sled_length / 2",
+    "=DECK"
+   ]
+  },
+  {
+   "id": "sled-side-e",
+   "name": "Sled side",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.ply",
+    "=controlled.sled_length",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=MID + SW / 2 - controlled.ply",
+    "=AXIS - controlled.sled_length / 2",
+    "=DECK"
+   ]
+  },
+  {
+   "id": "sled-block-n",
+   "name": "Sled stop block",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=SW - 2 * controlled.ply",
+    "=controlled.ply",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=MID - SW / 2 + controlled.ply",
+    "=AXIS - HALF - controlled.ply",
+    "=DECK"
+   ]
+  },
+  {
+   "id": "sled-block-f",
+   "name": "Sled stop block",
+   "material": "birch plywood 18",
+   "stock": "18 mm",
+   "shape": "box",
+   "size": [
+    "=SW - 2 * controlled.ply",
+    "=controlled.ply",
+    "=controlled.side_h"
+   ],
+   "at": [
+    "=MID - SW / 2 + controlled.ply",
+    "=AXIS + HALF",
+    "=DECK"
+   ]
+  },
+  {
+   "id": "sled-cleat-n",
+   "name": "Sled cleat",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=SW",
+    "=controlled.rail_t",
+    "=controlled.rail_h"
+   ],
+   "at": [
+    "=MID - SW / 2",
+    "=-controlled.play - controlled.rail_t",
+    "=TOP - controlled.rail_h"
+   ]
+  },
+  {
+   "id": "sled-cleat-f",
+   "name": "Sled cleat",
+   "material": "spruce C24",
+   "stock": "45 x 95",
+   "shape": "box",
+   "size": [
+    "=SW",
+    "=controlled.rail_t",
+    "=controlled.rail_h"
+   ],
+   "at": [
+    "=MID - SW / 2",
+    "=OUTER + controlled.play",
+    "=TOP - controlled.rail_h"
+   ]
+  },
+  {
+   "id": "pin",
+   "name": "Locking pin, bolt M10",
+   "material": "steel",
+   "stock": "M10 x 100",
+   "shape": "cylinder",
+   "diameter": "=controlled.pin_d",
+   "length": "=controlled.pin_l",
+   "axis": "y",
+   "at": [
+    "=MID + controlled.pin_offset",
+    "=30 - controlled.pin_l",
+    "=TOP - controlled.pin_down"
+   ]
+  },
+  {
+   "id": "router-base",
+   "name": "Router (yours)",
+   "material": "your router",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": "=controlled.router_base",
+   "length": 12,
+   "axis": "z",
+   "at": [
+    "=MID",
+    "=AXIS",
+    "=DECK"
+   ]
+  },
+  {
+   "id": "router-body",
+   "name": "Router (yours)",
+   "material": "your router",
+   "stock": "",
+   "shape": "cylinder",
+   "diameter": 105,
+   "length": 190,
+   "axis": "z",
+   "at": [
+    "=MID",
+    "=AXIS",
+    "=DECK + 12"
+   ]
+  },
+  {
+   "id": "cutter",
+   "name": "Flattening cutter",
+   "material": "carbide-tipped steel",
+   "stock": "D 30, shank 12",
+   "shape": "cylinder",
+   "diameter": "=controlled.cutter",
+   "length": "=DECK - TT - controlled.work_t",
+   "axis": "z",
+   "at": [
+    "=MID",
+    "=AXIS",
+    "=TT + controlled.work_t"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "the cutter passes over the whole width of the board with 10 mm or more to spare",
+   "expr": "=AXIS - controlled.travel / 2 - controlled.cutter / 2 <= WY - 10 and AXIS + controlled.travel / 2 + controlled.cutter / 2 >= WY + controlled.work_width + 10"
+  },
+  {
+   "id": "C2",
+   "what": "and over its whole length, before the sled meets the stop bolts",
+   "expr": "=CMIN <= WX and controlled.rail_length - CMIN >= WX + controlled.work_length"
+  },
+  {
+   "id": "C3",
+   "what": "the cutter cannot come nearer to a rail than 8 mm",
+   "expr": "=(controlled.clear - controlled.travel - controlled.cutter) / 2 >= 8"
+  },
+  {
+   "id": "C4",
+   "what": "the slot and a collet nut in it end inside the rails",
+   "expr": "=controlled.travel + controlled.slot < controlled.clear and controlled.slot >= controlled.cutter + 10"
+  },
+  {
+   "id": "C5",
+   "what": "with the tray it finishes boards down to the least thickness, without the tray up to 70 mm or more",
+   "expr": "=DECK - controlled.reach <= TT + controlled.least and TOP - controlled.gap - BED >= 70"
+  },
+  {
+   "id": "C6",
+   "what": "the two ranges meet: no thickness is left out",
+   "expr": "=TOP - controlled.gap - TT >= DECK - controlled.reach - BED"
+  },
+  {
+   "id": "C7",
+   "what": "the strips and wedges lie 4 mm or more under the thinnest finished board",
+   "expr": "=controlled.least - controlled.thin >= 4"
+  },
+  {
+   "id": "C8",
+   "what": "with the cutter at its full reach it stays above the bare bed, and above the tray",
+   "expr": "=DECK - controlled.reach - BED >= 30 and DECK - controlled.reach - TT >= 8"
+  },
+  {
+   "id": "C9",
+   "what": "the sled lies on both rails over their whole width, with its cleats beyond them",
+   "expr": "=(controlled.sled_length - OUTER) / 2 >= controlled.play + controlled.rail_t"
+  },
+  {
+   "id": "C10",
+   "what": "the stop bolts catch the sled before it leaves the rails",
+   "expr": "=controlled.stop_x + controlled.pin_d / 2 >= 20 and controlled.pin_l - controlled.stop_deep >= controlled.thin + 10"
+  },
+  {
+   "id": "C11",
+   "what": "the two pin holes in the cleat, on holes 40 apart, give steps of 20",
+   "expr": "=abs((2 * controlled.pin_offset) - 1.5 * controlled.pitch) < 0.01 and controlled.pitch / 2 == cutting.step"
+  },
+  {
+   "id": "C12",
+   "what": "holes reach both ends of the sled's way",
+   "expr": "=controlled.pin_first - controlled.pin_offset <= CMIN and controlled.pin_first + (controlled.pin_count - 1) * controlled.pitch + controlled.pin_offset >= controlled.rail_length - CMIN"
+  },
+  {
+   "id": "C13",
+   "what": "the pin goes through the cleat and 25 mm or more into the rail",
+   "expr": "=30 >= 25 and controlled.pin_l - 30 - controlled.play - controlled.rail_t >= 10"
+  },
+  {
+   "id": "C14",
+   "what": "the pin holes clear the screws that come up from the base by 8 mm or more",
+   "expr": "=(TOP - controlled.pin_down - 5.5) - 55 >= 8"
+  },
+  {
+   "id": "C15",
+   "what": "two sheets for the base, two sled sides and four runners come out of one plywood sheet",
+   "expr": "=OUTER + controlled.upper_width + 4 * 45 + 5 * 3 <= controlled.sheet and controlled.sled_length + controlled.tray_width + 3 <= controlled.sheet"
+  },
+  {
+   "id": "C16",
+   "what": "both rails come out of one length of 3600 mm",
+   "expr": "=2 * controlled.rail_length + 3 <= 3600"
+  },
+  {
+   "id": "C17",
+   "what": "strips, wedges and the widest board fit on the tray, side by side",
+   "expr": "=2 * controlled.strip + controlled.wedge + controlled.work_width <= controlled.tray_width"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+part,name,material,qty,length_mm,width_mm,thickness_mm,stock_mm,per_stock_piece,notes
+P01,Cross rail,TUBE50,2,550,30,50,550,1,50 upright
+P02,End piece,TUBE50,2,330,50,30,330,1,"lies flat, 50 wide"
+P03,Yoke,TUBE30,4,230,30,30,230,4,
+P04,Grip post,TUBE30,2,230,30,30,230,2,
+P05,Grip,TUBE30,1,380,30,30,380,1,
+P06,Rod,ROD,4,330,12,12,330,4,M12; ends filed round
+P07,Pad,FLAT,4,30,40,8,30,4,the 40 lies across the bar
+P08,Hood arm,FLAT,2,160,40,8,160,2,
+P09,Nose plug,C24-45x95,2,40,26,26,40,2,front end rounded; 28 of it goes into the tube
+P10,Hood block,C24-45x95,1,220,95,45,220,1,on edge
+P11,Ladder side,C24-45x95,2,4800,95,45,4800,1,on edge; log length + 800
+P12,Rung,C24-45x95,5,210,95,45,210,5,flat
+P13,Bearer half,C24-45x95,4,500,95,45,500,4,"on edge, screwed in pairs"
+P14,Chock,C24-45x95,4,110,95,45,110,4,"flat, one end sawn at 45 degrees; 110 is the longer side"
+P15,Riser half,C24-45x95,4,300,95,45,300,4,"on edge, screwed in pairs"
+P16,End block,C24-45x95,2,300,95,45,300,2,flat
+P17,Hood side,BOARD22,2,125,100,22,125,2,
+P18,Hood lid,BOARD22,1,264,100,22,264,1,

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Arial, sans-serif">
+<title>Step 3: Load the firmware</title>
+<rect width="960" height="640" fill="white"/>
+<rect x="40.0" y="70.0" width="430.0" height="200.0" fill="rgb(245,245,245)" stroke="#333" stroke-width="0.9"/>
+<text x="52.0" y="95.0" font-size="13" text-anchor="start">on the computer, in the pack's folder firmware</text>
+<text x="52.0" y="130.0" font-size="13" font-family="monospace" xml:space="preserve">python3 -m pip install esphome==2026.12.3</text>
+<text x="52.0" y="156.0" font-size="13" font-family="monospace" xml:space="preserve">cp secrets.example.yml secrets.yaml</text>
+<text x="52.0" y="182.0" font-size="13" font-family="monospace" xml:space="preserve">      then write your own words in secrets.yaml</text>
+<text x="52.0" y="208.0" font-size="13" font-family="monospace" xml:space="preserve">esphome -s name tunnel run monitor.yml</text>
+<text x="52.0" y="234.0" font-size="13" font-family="monospace" xml:space="preserve">      tunnel: your name for this box</text>
+<rect x="160.0" y="330.0" width="90.0" height="60.0" fill="rgb(205,228,236)" stroke="#333" stroke-width="0.9"/>
+<text x="205.0" y="364.0" font-size="13" text-anchor="middle">ESP32</text>
+<path d="M205.0,270.0 L205.0,330.0" fill="none" stroke="#555" stroke-width="4"/>
+<text x="220.0" y="305.0" font-size="12" text-anchor="start">USB lead, board not in its sockets</text>
+<text x="40.0" y="425.0" font-size="13" text-anchor="start">Never USB and the 5 V terminal at the same time.</text>
+<rect x="580.0" y="70.0" width="260.0" height="470.0" fill="white" stroke="#333" stroke-width="0.9"/>
+<text x="710.0" y="95.0" font-size="13" text-anchor="middle">the phone</text>
+<text x="596.0" y="125.0" font-size="12" text-anchor="start">Wi-Fi ac-tunnel, then</text>
+<text x="596.0" y="142.0" font-size="12" text-anchor="start">http://192.168.4.1</text>
+<rect x="592.0" y="157.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="175.0" font-size="12" text-anchor="start">Air</text>
+<text x="820.0" y="175.0" font-size="12" text-anchor="end">21.4 °C</text>
+<rect x="592.0" y="191.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="209.0" font-size="12" text-anchor="start">Humidity</text>
+<text x="820.0" y="209.0" font-size="12" text-anchor="end">64 %</text>
+<rect x="592.0" y="225.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="243.0" font-size="12" text-anchor="start">Dew point</text>
+<text x="820.0" y="243.0" font-size="12" text-anchor="end">14.3 °C</text>
+<rect x="592.0" y="259.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="277.0" font-size="12" text-anchor="start">Vapour deficit</text>
+<text x="820.0" y="277.0" font-size="12" text-anchor="end">0.92 kPa</text>
+<rect x="592.0" y="293.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="311.0" font-size="12" text-anchor="start">Probe 1</text>
+<text x="820.0" y="311.0" font-size="12" text-anchor="end">18.1 °C</text>
+<rect x="592.0" y="327.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="345.0" font-size="12" text-anchor="start">Air lowest</text>
+<text x="820.0" y="345.0" font-size="12" text-anchor="end">6.8 °C</text>
+<rect x="592.0" y="361.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="379.0" font-size="12" text-anchor="start">Air highest</text>
+<text x="820.0" y="379.0" font-size="12" text-anchor="end">31.2 °C</text>
+<rect x="592.0" y="395.0" width="236.0" height="28.0" fill="rgb(248,225,190)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="413.0" font-size="12" text-anchor="start">Alarm</text>
+<text x="820.0" y="413.0" font-size="12" text-anchor="end">none</text>
+<rect x="592.0" y="429.0" width="236.0" height="28.0" fill="rgb(205,228,236)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="447.0" font-size="12" text-anchor="start">Air alarm below</text>
+<text x="820.0" y="447.0" font-size="12" text-anchor="end">2.0 °C</text>
+<rect x="592.0" y="463.0" width="236.0" height="28.0" fill="rgb(205,228,236)" stroke="#333" stroke-width="0.9"/>
+<text x="600.0" y="481.0" font-size="12" text-anchor="start">Air alarm above</text>
+<text x="820.0" y="481.0" font-size="12" text-anchor="end">35.0 °C</text>
+<text x="580.0" y="562.0" font-size="12" text-anchor="start">example values; blue ones can be changed</text>
+<text x="24" y="36" font-size="20" font-weight="bold">Step 3: Load the firmware</text>
+<text x="24" y="626" font-size="13">AC-BP-EM revision A. Not to scale. DRAFT: not released for construction.</text>
+</svg>

@@ -1,0 +1,376 @@
+{
+  "document": {
+    "id": {
+      "value": "AC-BP-OF",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "revision": {
+      "value": "B",
+      "unit": "text",
+      "source": "CHANGELOG.md"
+    },
+    "title": {
+      "value": "Table-saw outfeed and assembly bench",
+      "unit": "text",
+      "source": "AC pack register"
+    },
+    "units": {
+      "value": "mm",
+      "unit": "text",
+      "source": "EN ISO 129-1"
+    }
+  },
+  "controlled": {
+    "length": {
+      "value": 1550,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "width": {
+      "value": 1000,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "saw_table_height": {
+      "value": 900,
+      "unit": "mm",
+      "source": "measured from the builder's saw (README, Before cutting); the shipped value is a placeholder"
+    },
+    "top_below_saw": {
+      "value": 2,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Requirements: height, 1 to 3 mm below the saw table)"
+    },
+    "foot_height": {
+      "value": 20,
+      "unit": "mm",
+      "source": "design choice: the feet at mid-adjustment (design-basis.md, Size and variants)"
+    },
+    "overhang_end": {
+      "value": 50,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "overhang_side": {
+      "value": 25,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "top_thickness": {
+      "value": 18,
+      "unit": "mm",
+      "source": "stock: 18 mm birch plywood (materials/procurement.md)"
+    },
+    "timber_thickness": {
+      "value": 45,
+      "unit": "mm",
+      "source": "stock: planed C24 45 x 95 (materials/procurement.md)"
+    },
+    "timber_depth": {
+      "value": 95,
+      "unit": "mm",
+      "source": "stock: planed C24 45 x 95 (materials/procurement.md)"
+    },
+    "lower_rail_top": {
+      "value": 250,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "blade_x": {
+      "value": 700,
+      "unit": "mm",
+      "source": "measured from the builder's saw (README, Before cutting); the shipped value is a placeholder; from the top's left end"
+    },
+    "slot_offsets": {
+      "value": "-150, 150",
+      "unit": "mm",
+      "source": "measured from the builder's saw (README, Before cutting); the shipped value is a placeholder; the mitre slots' centre lines from the blade, left negative, comma-separated, or none"
+    },
+    "gap_width": {
+      "value": 32,
+      "unit": "mm",
+      "source": "design choice: the mitre bar's width plus clearance (design-basis.md, Requirements: mitre slots)"
+    },
+    "spindle_to_saw_rear": {
+      "value": 300,
+      "unit": "mm",
+      "source": "measured from the builder's saw (README, Before cutting); the shipped value is a placeholder"
+    },
+    "saw_gap": {
+      "value": 10,
+      "unit": "mm",
+      "source": "design choice (design-basis.md, Size and variants)"
+    },
+    "runner_depth": {
+      "value": 10,
+      "unit": "mm",
+      "source": "measured: the deepest mitre bar or sled runner used below the saw table (design-basis.md, Requirements: mitre slots)"
+    }
+  },
+  "stock": {
+    "timber_length": {
+      "value": 3600,
+      "unit": "mm",
+      "source": "stock length as sold (materials/prices.csv, T45x95)"
+    },
+    "kerf": {
+      "value": 3,
+      "unit": "mm",
+      "source": "the saw blade's kerf, measured"
+    },
+    "end_trim": {
+      "value": 10,
+      "unit": "mm",
+      "source": "workshop practice: each end trimmed square"
+    },
+    "sheet_edge_trim": {
+      "value": 5,
+      "unit": "mm",
+      "source": "workshop practice: each sheet edge trimmed straight"
+    },
+    "sheet_length": {
+      "value": 1525,
+      "unit": "mm",
+      "source": "sheet size as sold (materials/prices.csv, PLY18)"
+    },
+    "sheet_width": {
+      "value": 1525,
+      "unit": "mm",
+      "source": "sheet size as sold (materials/prices.csv, PLY18)"
+    }
+  },
+  "fixing": {
+    "panel_screw_spacing_max": {
+      "value": 150,
+      "unit": "mm",
+      "source": "design choice (results.md, RACK-TOP-SCREWS)"
+    },
+    "lamination_screws_per_leg": {
+      "value": 6,
+      "unit": "count",
+      "source": "design choice (instructions, step 2)"
+    },
+    "pilot_hole_structural_screw": {
+      "value": 3.0,
+      "unit": "mm",
+      "source": "ETA-11/0030 (HBS) and ETA-19/0175 Table B3.1 (FPF II): 3.0 mm for d = 5 mm"
+    },
+    "pilot_hole_panel_screw": {
+      "value": 3.0,
+      "unit": "mm",
+      "source": "screw makers' guidance for 5 mm wood screws in softwood"
+    }
+  },
+  "feet": {
+    "thread": {
+      "value": "M10",
+      "unit": "text",
+      "source": "materials/procurement.md, levelling feet"
+    },
+    "stud_length_min": {
+      "value": 40,
+      "unit": "mm",
+      "source": "materials/procurement.md, levelling feet"
+    },
+    "pad_diameter_min": {
+      "value": 40,
+      "unit": "mm",
+      "source": "materials/procurement.md, levelling feet"
+    },
+    "static_rating_kg_min": {
+      "value": 300,
+      "unit": "kg",
+      "source": "results.md, FOOT-LOAD"
+    },
+    "stud_core_diameter": {
+      "value": 8.16,
+      "unit": "mm",
+      "source": "ISO 68-1 basic profile: d3 = d - 1.2269 P for M10 x 1.5"
+    },
+    "stud_yield_N_mm2": {
+      "value": 240,
+      "unit": "N/mm2",
+      "source": "ISO 898-1, property class 4.6: lower yield strength 240 N/mm2"
+    }
+  },
+  "duty": {
+    "distributed_load_kg": {
+      "value": 200,
+      "unit": "kg",
+      "source": "design-basis.md, Duty"
+    },
+    "point_load_kg": {
+      "value": 100,
+      "unit": "kg",
+      "source": "design-basis.md, Duty"
+    },
+    "point_load_patch": {
+      "value": 200,
+      "unit": "mm",
+      "source": "design-basis.md, Duty"
+    },
+    "horizontal_force_length_N": {
+      "value": 300,
+      "unit": "N",
+      "source": "design-basis.md, Duty"
+    },
+    "horizontal_force_width_N": {
+      "value": 150,
+      "unit": "N",
+      "source": "design-basis.md, Duty"
+    },
+    "tipping_safety_factor": {
+      "value": 1.5,
+      "unit": "ratio",
+      "source": "design-basis.md, Duty"
+    },
+    "service_class": {
+      "value": 2,
+      "unit": "EN 1995-1-1 service class",
+      "source": "design-basis.md, Environment and materials"
+    },
+    "edge_vertical_force_N": {
+      "value": 750,
+      "unit": "N",
+      "source": "EN 527-2:2016, 4.3"
+    },
+    "edge_force_basis": {
+      "value": "EN 527-2:2016 4.3, test method EN 1730:2012 7.2",
+      "unit": "text",
+      "source": "design-basis.md, Duty"
+    },
+    "take_off_reach_min": {
+      "value": 1200,
+      "unit": "mm",
+      "source": "HSE, Circular saw bench (rip saw), updated 2024-10-18"
+    },
+    "take_off_reach_basis": {
+      "value": "HSE, Circular saw bench (rip saw), updated 2024-10-18: blade spindle to the rear edge of the take-off table at least 1200 mm",
+      "unit": "text",
+      "source": "design-basis.md, Need and use"
+    }
+  },
+  "limits": {
+    "length": {
+      "min": {
+        "value": 1200,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1560,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "width": {
+      "min": {
+        "value": 800,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1200,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "height": {
+      "min": {
+        "value": 750,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 1000,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "top_below_saw": {
+      "min": {
+        "value": 1,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 3,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "foot_height": {
+      "min": {
+        "value": 15,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 30,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "overhang_end": {
+      "min": {
+        "value": 0,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 150,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "overhang_side": {
+      "min": {
+        "value": 0,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 50,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "lower_rail_top": {
+      "min": {
+        "value": 200,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 350,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "gap_width": {
+      "min": {
+        "value": 25,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 40,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    },
+    "saw_gap": {
+      "min": {
+        "value": 0,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      },
+      "max": {
+        "value": 30,
+        "unit": "mm",
+        "source": "range the revision is checked for (design-basis.md, Size and variants)"
+      }
+    }
+  }
+}

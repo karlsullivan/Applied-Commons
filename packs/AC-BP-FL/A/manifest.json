@@ -1,0 +1,256 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
+  "id": "AC-BP-FL",
+  "revision": "A",
+  "title": "Fixed limit gauges (AC original)",
+  "parameters_sha256_12": "dbc4cee954d1",
+  "graph": {
+    "design": "ac-bp-fl",
+    "capabilities": [
+      "ws-metrology"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the economics stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 2790): design-basis.md / gap band 0.30-0.35 mm: assumption #1. The capability record (ws-metrology) does not pin an acceptance tolerance, so the band is justified from the acceptance-tolerance clusters in the brief and must be confirmed against the capability's own data before Rev B.",
+      "basis (job 2790): design-basis.md / cost constraints: the 4-6 EUR retail figure for 6 mm ground flat 1.2067 is an assumption derived from a verified 1.2067 flat-bar retail listing (39.20 EUR/m, 560 mm piece) scaled to the ~200 mm offcut; a supplier quote is needed to fix it.",
+      "basis (job 2790): design/parameters.json: carries only the governing parameters with value/unit/source; the full derivations (thermal drift, weak-axis bending, wear buffer) are shown in design-basis.md rather than duplicated here.",
+      "basis (job 2790): Later stages: drawings/step-block geometry and a manufacturing worksheet are not written in this 'basis' stage; the basis fixes dimensions in text for the 'make' stage to turn into drawings.",
+      "basis (job 3282): The 0.30-0.35 mm gap band is the pack's chosen class, selected against close-fit limits near the low end of the feeler range; it is not yet validated against a survey of real workshop gaps.",
+      "basis (job 3282): The wear-check interval (every 50 checks or 6 months) is scaled by analogy from the 70-80% thread-gauge wear-buffer practice; it is a chosen interval, not a validated one for this gauge.",
+      "basis (job 3282): The 5 N hand-pressure duty is an assumption (gentle hand pressure, no levering); heavier use changes both the bending stress and the wear rate, and the checks would need to tighten.",
+      "basis (job 3282): The specific 4.5 x 45 mm / 56 cm product is listed 'z.Zt. nicht verfuegbar' (not available); the basis specifies the purchasable flat-bar route (52x2x1000 mm, 56x4.5x745 mm) instead of that SKU.",
+      "basis (job 3282): Supplier prices are as-listed on 2026-12-28 and change; the EUR 6.88 per 250 mm blank cost is derived arithmetic, an order-of-magnitude figure, not a quote.",
+      "basis (job 3282): The Chrome-steel designation-equivalence source was dropped because no cache page existed for it; the 1.2067 / 100Cr6 / AISI 52100 / 100C6 equivalence is instead stated from the supplier pages.",
+      "basis (job 3282): Whether 1.2067 flat bar in the exact 25 x 6 mm section is purchasable in the EU was not fully confirmed; suppliers list flat forms and cut-to-size, but the exact section needs a build-stage procurement check.",
+      "basis (job 3320): Root cause of the second rejection: the earlier correction revised the acceptance logic and re-derived numbers but kept the one-piece stepped-bar concept, whose geometry (full-thickness 6 mm relief between tip and NO-GO tongue) makes the NO-GO test physically impossible; fixing numbers on a concept that cannot perform its own test leaves every downstream finding open. Finding 1 states the concept itself cannot work and prescribes the replacement, so the concept is replaced per that finding.",
+      "basis (job 3320): design-basis.md / sources/sources.md: EN 10132-4 (the C75S/C100S spring-steel strip standard named by the review) could not be retrieved or verified in this run; no page for the standard exists in the evidence cache. The designation is carried as a review-sourced specification decision, not as a cited claim. The materials stage must confirm the designation against the standard or an equivalent before procurement.",
+      "basis (job 3320): design-basis.md: the previous revision's supplier pages (1.2067 stock routes) could not be re-verified as live during this run, so they were pruned from the citation ledger and no supplier price is cited. The under-25-EUR cost constraint is a target; exact prices and the availability of 0.30/0.35 mm hardened spring-steel shim in the EU must be confirmed at the materials stage.",
+      "basis (job 3320): design-basis.md: the 0.30-0.35 mm acceptance band is a design decision, not a measured distribution of real workshop gaps; it has not been verified against a survey. The wear tolerance (+/-0.01 mm) and the 0.007-0.008 mm replacement trigger are adopted from thread-gauge practice by analogy; for a flat blade the wear geometry differs, so the buffer is a starting point, not a validated interval.",
+      "basis (job 3320): design-basis.md: the gauge is accepted against a micrometer reading, not calibrated against gauge blocks; if traceability to a length standard is ever required that is a separate calibration exercise outside this pack.",
+      "basis (job 3521): The 0.30-0.35 mm acceptance band and the C75S/C100S hardened-shim-stock route are the pack's chosen class; they have not been verified against a survey of real workshop gaps. The band is a design decision, not a measured distribution.",
+      "basis (job 3521): The wear trigger (0.01 mm) is set by the micrometer's least count, not by a validated wear model for a flat blade; the thread-gauge 70-80% buffer is adopted by analogy and the flat blade's wear geometry differs from a thread flank, so the trigger is a starting point, not a validated interval.",
+      "basis (job 3521): No supplier price is cited for the 0.30/0.35 mm hardened spring-steel shim stock or the handle blank; the cost constraint (under 25 EUR per gauge) is a target the materials stage must confirm against EU availability and price.",
+      "basis (job 3521): The reference design's licence is recorded as CC-BY-SA 4.0 per the Applied Commons related-design record, but a 3dstl.io mirror of the same Acme Thread Gage set lists CC-BY-NC-SA (non-commercial); the pack's own record is taken as authoritative and the discrepancy is noted. Only the reference's name, licence class and published dimensions are used; no geometry, drawing or text is copied.",
+      "basis (job 3521): The reference design's full published dimension set (e.g. thread sizes covered) was not fully enumerated from its page; the three main dimensions (gage thickness 1.6 mm, gage length 50.8 mm, stock 1.5 mm) plus the #6-32 fixing hardware are recorded under reference.",
+      "basis (job 3521): Thermal drift figures across the stated -10 C to +30 C range are computed arithmetic, not measured; they are far below the 0.01 mm measurement resolution and not limiting.",
+      "basis (job 3521): The gauge is accepted against a micrometer reading, not calibrated against gauge blocks; traceability to a length standard, if ever required, is a separate calibration exercise."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "risk",
+      "materials",
+      "tools",
+      "costs",
+      "economics",
+      "build",
+      "tests",
+      "operation",
+      "readme"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 2790,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-27T14:48:29.785391+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3282,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T05:03:01.224771+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3320,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-28T14:53:53.266977+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3521,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-30T11:37:57.271683+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the tests stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the economics stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the risk stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the tests stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "dc2dc119a3bf57067584fe2a891633511b46a993019a30a2b1310bfda900bc66",
+      "bytes": 3076
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "92dcf353c5ea69b76b6ccbf2ea5eef98c37a541bab4fadc0348480fd2226286e",
+      "bytes": 298
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "f72c44510b131150d9d6dc2a097cb6ec06b0fe9c2963187590acd418e2095ec8",
+      "bytes": 18943
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "dbc4cee954d1bccf54148da72c1be0ced61f85f6ffb17da2c04ce17cedf90718",
+      "bytes": 10271
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "729c12d3d3e20348b8dc917a5e3615ab36cf6d206564a33e19c9ecdf1eb460b0",
+      "bytes": 21636
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "51a40ccf0a3e1f22b1482b07c5e233371f445eb6d6af3ac6fa7484bd399a0419",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "47dac97196f662e1ead25738a962c47144ede0b1116cf5e96f85c2b2162cca8a",
+      "bytes": 7385
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+ "checks": [
+  {
+   "basis": "F = T / (K d); F_t,Rd = 0.9 f_ub A_s / gamma_M2 (EN 1993-1-8 Table 3.4), class 4.8 f_ub = 400 N/mm2",
+   "capacity": 45216.0,
+   "check": "Rod tension at the largest credible hand torque",
+   "demand": 6250.0,
+   "id": "S1",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.138
+  },
+  {
+   "basis": "area pi/4 (50^2 - 20^2) = 1649 mm2 over the 20 mm hole; 3.0 f_c,90,k k_mod / gamma_M (EN 1995-1-1 8.5.2(2), Table 3.1, Table 2.3)",
+   "capacity": 5.19,
+   "check": "Washer bearing on the front chop, largest credible torque",
+   "demand": 3.79,
+   "id": "S2",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.73
+  },
+  {
+   "basis": "effective area 50 x 50 less the 30 mm counterbore = 1793 mm2; as S2",
+   "capacity": 5.19,
+   "check": "Anchor plate bearing on the rear chop, largest credible torque",
+   "demand": 3.49,
+   "id": "S3",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.671
+  },
+  {
+   "basis": "M = F/4 (30 - 24/2) on a 50 x 5 strip, W = b t^2 / 6; DIN 436 washer f_y = 200 N/mm2 (assumption A8)",
+   "capacity": 200.0,
+   "check": "Anchor plate bending over the counterbore",
+   "demand": 135.0,
+   "id": "S4",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.675
+  },
+  {
+   "basis": "preload P = T_j / (K d) = 12500 N; lock torque 2 mu P r_m (r_m = 10.5 mm); demand 1.5 x the largest credible handwheel torque",
+   "capacity": 39.38,
+   "check": "Rod lock: anchor nuts against the plate hold the handwheel torque",
+   "demand": 30.0,
+   "id": "S5",
+   "result": "pass",
+   "unit": "N m",
+   "utilisation": 0.762
+  },
+  {
+   "basis": "preload plus the largest clamp force, against S1's F_t,Rd",
+   "capacity": 45216.0,
+   "check": "Jam preload within the rod's tension resistance",
+   "demand": 18750.0,
+   "id": "S6",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.415
+  },
+  {
+   "basis": "couple 1.5 T / 50 mm on 5 x 20 mm of each wall; f_c,0,k = 21 N/mm2",
+   "capacity": 14.54,
+   "check": "Anchor plate bearing on its housing walls (end grain)",
+   "demand": 6.0,
+   "id": "S7",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.413
+  },
+  {
+   "basis": "M = 2F L/4, L = 540; section 95 x 90 (glued laminae); k_h = 1.108 (EN 1995-1-1 3.2)",
+   "capacity": 18.4,
+   "check": "Front chop bending, narrow board at mid-length, largest credible torque",
+   "demand": 13.16,
+   "id": "S8",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.715
+  },
+  {
+   "basis": "tau = 1.5 V / A, V = F; k_cr f_v,k (EN 1995-1-1 6.1.7)",
+   "capacity": 1.86,
+   "check": "Front chop shear at the glue line (the neutral axis)",
+   "demand": 1.1,
+   "id": "S9",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.591
+  },
+  {
+   "basis": "P L^3 / (48 E I), P = 2F at normal torque; limit 0.5 mm; at the largest credible torque 0.65 mm",
+   "capacity": 0.5,
+   "check": "Front chop bow at normal torque (jaws stay parallel)",
+   "demand": 0.16,
+   "id": "S10",
+   "result": "pass",
+   "unit": "mm",
+   "utilisation": 0.323
+  },
+  {
+   "basis": "each rod a cantilever from the rear chop's jaw face, lever 190 mm; section from the stress area (d = 14.14 mm); class 4.8 f_yb = 320 N/mm2 (EN 1993-1-8 Table 3.1)",
+   "capacity": 320.0,
+   "check": "Rod bending: 750 N down on the open front chop's front edge",
+   "demand": 256.79,
+   "id": "S11",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.802
+  },
+  {
+   "basis": "couple 1.5 M / (2/3 x 90) plus half the shear, on 16 x 30 mm; f_h,90,k = f_h,0,k / k_90 = 15.2 N/mm2 (EN 1995-1-1 8.5.1.1 (8.31), (8.33))",
+   "capacity": 10.5,
+   "check": "Rod bearing in the rear chop's holes under 750 N on the front chop",
+   "demand": 4.3,
+   "id": "S12",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.409
+  },
+  {
+   "basis": "three flats bear, a third of each flat's length, at r = 12 mm; plywood f_c,k = 15 N/mm2 (assumption A6)",
+   "capacity": 11.25,
+   "check": "Handwheel hex recess bearing at the largest credible torque",
+   "demand": 10.02,
+   "id": "S13",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.891
+  },
+  {
+   "basis": "resistance 2 mu N, N = both rods' clamp force at normal torque; demand 1.5 x 300 N",
+   "capacity": 1875.0,
+   "check": "Work held at normal torque against the largest working force",
+   "demand": 450.0,
+   "id": "S14",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.24
+  },
+  {
+   "basis": "5 screws 5 x 70 in each of two rows 22.5 and 67.5 mm behind the jaw face; F = 1.5 M r / (n sum r^2); withdrawal f_ax,k d l_ef = 1333 N, head pull-through f_head,k d_h^2 = 727 N (both x k_mod / gamma_M; the plywood taken at rho_a = 350, a lower bound; assumption A11)",
+   "capacity": 726.92,
+   "check": "Rear chop held to the base: most loaded screw against withdrawal and head pull-through",
+   "demand": 586.62,
+   "id": "S15",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.807
+  },
+  {
+   "basis": "R = 1.5 (750 y_f + m_v g y_c) / (2 x 200) = 539 N per bolt; head 25 mm over an 11 mm hole, 396 mm2; f_c,90,k 2.5 N/mm2 (assumption A10)",
+   "capacity": 1.73,
+   "check": "Fixing bolt head bearing on the base under 750 N on the front chop",
+   "demand": 1.36,
+   "id": "S16",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.787
+  },
+  {
+   "basis": "washer 30 mm over an 11 mm hole, 612 mm2; as S16",
+   "capacity": 1.73,
+   "check": "Fixing washer bearing under the bench top",
+   "demand": 0.88,
+   "id": "S17",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.509
+  },
+  {
+   "basis": "two bolt shanks bearing in the 18 mm base, f_h,0,k = 0.082 (1 - 0.01 d) rho_k (EN 1995-1-1 (8.32)) on t d; demand 1.5 x 150 N",
+   "capacity": 6437.63,
+   "check": "Vise does not slide on the bench under the working pushes",
+   "demand": 225.0,
+   "id": "S18",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.035
+  },
+  {
+   "basis": "pull toward the user at 1063 mm, tipping about the front legs; the vise's weight acts 83 mm in front of them; free-standing and empty the bench needs 34 kg",
+   "capacity": 221770.75,
+   "check": "Companion bench with 60 kg on its shelf: 100 N pull at the work top x 1.5",
+   "demand": 166971.45,
+   "id": "B1",
+   "result": "pass",
+   "unit": "N mm",
+   "utilisation": 0.753
+  },
+  {
+   "basis": "EN 527-2:2016 4.3 force at the front chop's front edge, 260 mm in front of the front legs; free-standing and empty the bench needs 51 kg",
+   "capacity": 221770.75,
+   "check": "Companion bench with 60 kg on its shelf: 750 N down on the front chop",
+   "demand": 202521.45,
+   "id": "B2",
+   "result": "pass",
+   "unit": "N mm",
+   "utilisation": 0.913
+  },
+  {
+   "basis": "(overturning - restoring) / 460 mm between the tipping edges, shared by 2 fixings; each fixing holds 250 N or more (design-basis.md, The bench)",
+   "capacity": 250,
+   "check": "Companion bench fixed instead: uplift per fixing at the back legs, 750 N on the front chop",
+   "demand": 118.55,
+   "id": "B3",
+   "result": "pass",
+   "unit": "N",
+   "utilisation": 0.474
+  },
+  {
+   "basis": "1.5 x ballast at mid-span of a 505 mm span, 200 mm strip of 18 mm plywood; f_m,k 30 N/mm2 across the face grain (assumption A9), k_mod 0.6 permanent",
+   "capacity": 15.0,
+   "check": "Companion bench shelf carries the 60 kg ballast",
+   "demand": 10.32,
+   "id": "B4",
+   "result": "pass",
+   "unit": "N/mm2",
+   "utilisation": 0.688
+  }
+ ],
+ "companion_bench_rule_pass": true,
+ "governing_utilisation": 0.891,
+ "notes": {
+  "base_screw_tension_N": 587.0,
+  "bolt_tension_factored_N": 539.0,
+  "clamp_force_per_rod_N": {
+   "max_credible": 6250.0,
+   "normal": 1562.5
+  },
+  "host_bench": {
+   "ballast_for_edge_kg": 51.0,
+   "ballast_for_push_kg": 34.4,
+   "bench": "AC-BP-WB revision B (the companion bench)",
+   "overturning_edge_kNmm": 202.5,
+   "overturning_push_kNmm": 167.0,
+   "push_height_mm": 1063,
+   "restoring_kNmm": 93.5,
+   "tipping_pull_unfixed_N": 81.0,
+   "uplift_at_back_legs_if_fixed_N": 237.0
+  },
+  "vise_centre_y_mm": 13.6,
+  "vise_mass_kg": 9.17
+ },
+ "pack": "AC-BP-MV",
+ "parameters_sha256_12": "b323a85516d5",
+ "revision": "B",
+ "vise_checks_pass": true
+}

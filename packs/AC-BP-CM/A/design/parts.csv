@@ -1,0 +1,27 @@
+item,qty,name,material,stock,shape,length_mm,width_mm,thickness_mm,parts
+P01,1,Hood lid,sawn spruce,22 x 100,box,264,100,22,hood-lid
+P02,2,Hood side,sawn spruce,22 x 100,box,125,100,22,hood-side-1 hood-side-2
+P03,2,Ladder side,spruce C24,45 x 95,box,4800,95,45,ladder-1 ladder-2
+P04,4,Bearer half,spruce C24,45 x 95,box,500,95,45,bearer-1a bearer-1b bearer-2a bearer-2b
+P05,2,End block,spruce C24,45 x 95,box,300,95,45,end-block-1 end-block-2
+P06,1,Hood block,spruce C24,45 x 95,box,220,95,45,hood-block
+P07,5,Rung,spruce C24,45 x 95,box,210,95,45,rung-1 rung-2 rung-3 rung-4 rung-5
+P08,4,Chock,spruce C24,45 x 95,box,90,65,45,chock-1f chock-1n chock-2f chock-2n
+P09,2,Nose plug,spruce C24,45 x 95,box,26,26,12,plug-low plug-up
+P10,4,Threaded rod M12,steel 8.8,M12,cylinder,330,12,,rod-far-1 rod-far-2 rod-near-1 rod-near-2
+P11,8,Cap screw M8 x 50,steel 8.8,M8 x 50,cylinder,50,8,,bolt-far-1a bolt-far-1b bolt-far-2a bolt-far-2b bolt-near-1a bolt-near-1b bolt-near-2a bolt-near-2b
+P12,2,Hood arm,steel S235,flat 40 x 8,box,160,40,8,arm-1 arm-2
+P13,4,Pad,steel S235,flat 40 x 8,box,40,30,8,pad-far-low pad-far-up pad-near-low pad-near-up
+P14,1,Grip,steel S235,tube 30 x 30 x 2,box,380,30,30,grip
+P15,2,Grip post,steel S235,tube 30 x 30 x 2,box,230,30,30,post-1 post-2
+P16,1,"Yoke, far lower",steel S235,tube 30 x 30 x 2,box,230,30,30,yoke-far-low
+P17,1,"Yoke, far upper",steel S235,tube 30 x 30 x 2,box,230,30,30,yoke-far-up
+P18,1,"Yoke, near lower",steel S235,tube 30 x 30 x 2,box,230,30,30,yoke-near-low
+P19,1,"Yoke, near upper",steel S235,tube 30 x 30 x 2,box,230,30,30,yoke-near-up
+P20,1,"Cross rail, front",steel S235,tube 50 x 30 x 2,box,550,50,30,rail-front
+P21,1,"Cross rail, rear",steel S235,tube 50 x 30 x 2,box,550,50,30,rail-rear
+P22,1,"End piece, far",steel S235,tube 50 x 30 x 2,box,330,50,30,end-far
+P23,1,"End piece, near",steel S235,tube 50 x 30 x 2,box,330,50,30,end-near
+P24,1,Log,your log,,cylinder,4000,450,,log
+P25,1,Bar (yours),your saw,,box,600,80,4.6,saw-bar
+P26,1,"Chainsaw (yours), lying on its side",your saw,,box,260,230,225,saw-body

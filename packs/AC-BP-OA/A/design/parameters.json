@@ -1,0 +1,50 @@
+{
+  "id": { "value": "AC-BP-OA", "unit": "code", "source": "pack identifier" },
+  "revision": { "value": "A", "unit": "letter", "source": "pack revision" },
+  "title": { "value": "OSE aquaponic greenhouse (Factor e Farm, 2015) — cold-winter adaptation", "unit": "text", "source": "design name" },
+  "units": { "value": "m", "unit": "unit-system", "source": "default unit for dimensions" },
+  "reference": {
+    "design": { "value": "OSE Aquaponic Greenhouse, Factor e Farm, Maysville, Missouri, built Fall 2015", "unit": "text", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse" },
+    "source": { "value": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse", "unit": "url", "source": "OSE wiki" },
+    "licence": { "value": "CC BY-SA 4.0 (Open Source Ecology content licence, dual-licensed with GFDL); see ATTRIBUTION.md", "unit": "text", "source": "https://wiki.opensourceecology.org/wiki/Copyright" },
+    "floor_area_sqft": { "value": 800, "unit": "sqft", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse" },
+    "footprint_length": { "value": 12.2, "unit": "m", "source": "https://www.openbuildinginstitute.org/portfolio/aquaponic-greenhouse-workshop-2/ (about 40 ft)" },
+    "footprint_width": { "value": 6.1, "unit": "m", "source": "https://www.openbuildinginstitute.org/portfolio/aquaponic-greenhouse-workshop-2/ (about 20 ft)" },
+    "ridge_height": { "value": 3.7, "unit": "m", "source": "https://www.openbuildinginstitute.org/portfolio/aquaponic-greenhouse-workshop-2/ (about 12 ft)" },
+    "pond_length": { "value": 7.3, "unit": "m", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse_Pond (about 24 ft)" },
+    "pond_width": { "value": 2.4, "unit": "m", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse_Pond (about 8 ft)" },
+    "pond_count": { "value": 2, "unit": "count", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse" },
+    "tower_count": { "value": 44, "unit": "count", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse" },
+    "tower_height": { "value": 1.83, "unit": "m", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse (6 ft)" },
+    "trough_length_total": { "value": 65.8, "unit": "m", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse (216 ft)" },
+    "compost_bed_count": { "value": 2, "unit": "count", "source": "https://wiki.opensourceecology.org/wiki/Aquaponic_Greenhouse" }
+  },
+  "controlled": {
+    "floor_area_sqm": { "value": 74.3, "unit": "m2", "source": "derived: 800 sqft x 0.092903" },
+    "footprint_length": { "value": 12.2, "unit": "m", "source": "reference footprint_length" },
+    "footprint_width": { "value": 6.1, "unit": "m", "source": "reference footprint_width" },
+    "ridge_height": { "value": 3.7, "unit": "m", "source": "reference ridge_height" },
+    "pond_length": { "value": 7.3, "unit": "m", "source": "reference pond_length" },
+    "pond_width": { "value": 2.4, "unit": "m", "source": "reference pond_width" },
+    "pond_count": { "value": 2, "unit": "count", "source": "reference pond_count" },
+    "tower_count": { "value": 44, "unit": "count", "source": "reference tower_count" },
+    "tower_height": { "value": 1.83, "unit": "m", "source": "reference tower_height" },
+    "trough_length_total": { "value": 65.8, "unit": "m", "source": "reference trough_length_total" },
+    "compost_bed_count": { "value": 2, "unit": "count", "source": "reference compost_bed_count" }
+  },
+  "limits": {
+    "water_temp_min_c": { "value": 13, "unit": "degC", "source": "Alkhalidi et al. 2020 (brief, technology findings): fish dies at 13 C" },
+    "water_temp_no_feed_c": { "value": 17, "unit": "degC", "source": "Alkhalidi et al. 2020 (brief): fish refuses food at 17 C" },
+    "water_temp_max_c": { "value": 28, "unit": "degC", "source": "Alkhalidi et al. 2020 (brief): max survivable 28 C" },
+    "water_pH_min": { "value": 6.5, "unit": "pH", "source": "FAO TP589 ch.2.3.2/3.2.2 (brief): pH management band" },
+    "water_pH_max": { "value": 8.0, "unit": "pH", "source": "FAO TP589 ch.2.3.2/3.2.2 (brief): pH management band" },
+    "dissolved_oxygen_min_mg_l": { "value": 5.0, "unit": "mg/l", "source": "FAO TP589 ch.4.2.5 (brief): continuous DO required" }
+  },
+  "duty": {
+    "pumps": { "value": "continuous", "unit": "schedule", "source": "FAO TP589 ch.4.2.5 (brief): pumps and aeration run continuously" },
+    "winter_heating": { "value": "continuous", "unit": "schedule", "source": "SRAC 5008 / OSU ANR-0105 (brief): winter heat required year-round" },
+    "feeding": { "value": "daily", "unit": "schedule", "source": "FAO TP589 (brief): daily feeding at household scale" },
+    "water_checks_during_cycling": { "value": "daily", "unit": "schedule", "source": "FAO TP589 ch.5 (brief): daily checks during 3-5 week cycling" },
+    "water_checks_after": { "value": "weekly", "unit": "schedule", "source": "FAO TP589 (brief): weekly checks after cycling" }
+  }
+}

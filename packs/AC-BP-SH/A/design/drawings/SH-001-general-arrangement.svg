@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>SH-001 General arrangement</title>
+<metadata id="ac-pack">{&quot;dims&quot;: {&quot;beam_length&quot;: &quot;900&quot;, &quot;beam_overhang&quot;: &quot;100&quot;, &quot;cleat_length&quot;: &quot;197&quot;, &quot;foot_spread&quot;: &quot;497&quot;, &quot;height&quot;: &quot;700&quot;, &quot;splay_deg&quot;: &quot;15&quot;, &quot;spreader_top&quot;: &quot;200&quot;, &quot;web_length&quot;: &quot;510&quot;}, &quot;pack&quot;: &quot;AC-BP-SH&quot;, &quot;parameters_sha256_12&quot;: &quot;0d0e8d4ee92c&quot;, &quot;revision&quot;: &quot;A&quot;, &quot;sheet&quot;: &quot;SH-001&quot;}</metadata>
+<style>.part{fill:#fff;stroke:#111;stroke-width:0.35}.ply{fill:#f3ead7;stroke:#111;stroke-width:0.35}.timber{fill:#fbf6ec;stroke:#111;stroke-width:0.35}.new{fill:#f4b183;stroke:#111;stroke-width:0.35}.thin{stroke:#555;stroke-width:0.18}.dim{stroke:#1f4e79;stroke-width:0.18}.hole{fill:none;stroke:#c00000;stroke-width:0.25}.frame{fill:none;stroke:#111;stroke-width:0.5}.t{font-family:DejaVu Sans,Arial,sans-serif;fill:#111}.b{font-weight:bold}.hid{fill:none;stroke:#777;stroke-width:0.2;stroke-dasharray:1.2,0.8}.warn{font-family:DejaVu Sans,Arial,sans-serif;fill:#c00000;font-weight:bold}</style>
+<rect x="10.00" y="10.00" width="400.00" height="277.00" class="frame"/>
+<rect x="230.00" y="245.00" width="180.00" height="42.00" class="frame"/>
+<line x1="230.00" y1="255.00" x2="410.00" y2="255.00" class="thin"/>
+<line x1="230.00" y1="265.00" x2="410.00" y2="265.00" class="thin"/>
+<line x1="230.00" y1="275.00" x2="410.00" y2="275.00" class="thin"/>
+<text x="233.00" y="252.00" font-size="4.0" text-anchor="start" class="t b">SH-001  General arrangement</text>
+<text x="233.00" y="262.00" font-size="2.6" text-anchor="start" class="t">AC-BP-SH revision A: Sawhorse pair, screwed trestle with a replaceable beam</text>
+<text x="233.00" y="272.00" font-size="2.6" text-anchor="start" class="t">Units mm. Scale 1:10 (isometric not to scale) on A3. Do not scale from a screen. Sheet 1 of 4.</text>
+<text x="233.00" y="282.00" font-size="2.6" text-anchor="start" class="t">Parameters 0d0e8d4ee92c. Licence CERN-OHL-S-2.0. Applied Commons.</text>
+<text x="20.00" y="20.00" font-size="4.0" text-anchor="start" class="warn">DRAFT: NOT BUILD-READY. Independent review and physical tests outstanding.</text>
+<text x="30.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">SIDE VIEW</text>
+<polygon points="54.50,100.00 105.50,100.00 105.50,55.00 54.50,55.00" class="ply"/>
+<polygon points="45.00,120.00 49.50,120.00 49.50,64.00 45.00,64.00" class="timber"/>
+<polygon points="110.50,120.00 115.00,120.00 115.00,64.00 110.50,64.00" class="timber"/>
+<polygon points="35.00,59.50 125.00,59.50 125.00,50.00 35.00,50.00" class="timber"/>
+<polygon points="49.50,100.00 110.50,100.00 110.50,90.50 49.50,90.50" class="timber"/>
+<polygon points="45.00,64.00 54.50,64.00 54.50,59.50 45.00,59.50" class="timber"/>
+<polygon points="105.50,64.00 115.00,64.00 115.00,59.50 105.50,59.50" class="timber"/>
+<polygon points="43.20,79.50 45.00,79.50 45.00,59.50 43.20,59.50" class="ply"/>
+<polygon points="115.00,79.50 116.80,79.50 116.80,59.50 115.00,59.50" class="ply"/>
+<polygon points="49.50,109.50 54.00,109.50 54.00,100.00 49.50,100.00" class="timber"/>
+<polygon points="106.00,109.50 110.50,109.50 110.50,100.00 106.00,100.00" class="timber"/>
+<polygon points="45.00,120.00 49.50,120.00 49.50,64.00 45.00,64.00" class="timber"/>
+<polygon points="110.50,120.00 115.00,120.00 115.00,64.00 110.50,64.00" class="timber"/>
+<line x1="32.00" y1="120.00" x2="128.00" y2="120.00" class="thin"/>
+<line x1="35.00" y1="120.00" x2="35.00" y2="129.50" class="thin"/>
+<line x1="125.00" y1="120.00" x2="125.00" y2="129.50" class="thin"/>
+<line x1="35.00" y1="128.00" x2="125.00" y2="128.00" class="dim"/>
+<line x1="34.00" y1="129.00" x2="36.00" y2="127.00" class="dim"/>
+<line x1="124.00" y1="129.00" x2="126.00" y2="127.00" class="dim"/>
+<text x="80.00" y="127.00" font-size="2.5" text-anchor="middle" class="t" data-dim="beam_length" data-value="900">900</text>
+<line x1="35.00" y1="50.00" x2="35.00" y2="43.50" class="thin"/>
+<line x1="45.00" y1="50.00" x2="45.00" y2="43.50" class="thin"/>
+<line x1="35.00" y1="45.00" x2="45.00" y2="45.00" class="dim"/>
+<line x1="34.00" y1="46.00" x2="36.00" y2="44.00" class="dim"/>
+<line x1="44.00" y1="46.00" x2="46.00" y2="44.00" class="dim"/>
+<text x="40.00" y="44.00" font-size="2.5" text-anchor="middle" class="t" data-dim="beam_overhang" data-value="100">100</text>
+<line x1="35.00" y1="50.00" x2="27.50" y2="50.00" class="thin"/>
+<line x1="35.00" y1="120.00" x2="27.50" y2="120.00" class="thin"/>
+<line x1="29.00" y1="50.00" x2="29.00" y2="120.00" class="dim"/>
+<line x1="28.00" y1="51.00" x2="30.00" y2="49.00" class="dim"/>
+<line x1="28.00" y1="121.00" x2="30.00" y2="119.00" class="dim"/>
+<text x="28.00" y="85.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 28.00 85.00)" data-dim="height" data-value="700">700</text>
+<line x1="125.00" y1="100.00" x2="132.50" y2="100.00" class="thin"/>
+<line x1="125.00" y1="120.00" x2="132.50" y2="120.00" class="thin"/>
+<line x1="131.00" y1="100.00" x2="131.00" y2="120.00" class="dim"/>
+<line x1="130.00" y1="101.00" x2="132.00" y2="99.00" class="dim"/>
+<line x1="130.00" y1="121.00" x2="132.00" y2="119.00" class="dim"/>
+<text x="130.00" y="110.00" font-size="2.5" text-anchor="middle" class="t" transform="rotate(-90 130.00 110.00)" data-dim="spreader_top" data-value="200">200</text>
+<line x1="54.50" y1="55.00" x2="54.50" y2="43.50" class="thin"/>
+<line x1="105.50" y1="55.00" x2="105.50" y2="43.50" class="thin"/>
+<line x1="54.50" y1="45.00" x2="105.50" y2="45.00" class="dim"/>
+<line x1="53.50" y1="46.00" x2="55.50" y2="44.00" class="dim"/>
+<line x1="104.50" y1="46.00" x2="106.50" y2="44.00" class="dim"/>
+<text x="80.00" y="44.00" font-size="2.5" text-anchor="middle" class="t" data-dim="web_length" data-value="510">510</text>
+<text x="155.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">END VIEW</text>
+<polygon points="189.68,59.50 189.68,64.00 193.83,79.50 165.85,79.50 170.01,64.00 170.01,59.50" class="ply"/>
+<polygon points="179.84,64.00 189.68,64.00 204.68,120.00 194.85,120.00" class="timber"/>
+<polygon points="164.84,120.00 155.00,120.00 170.01,64.00 179.84,64.00" class="timber"/>
+<polygon points="157.81,109.50 201.87,109.50 199.32,100.00 160.36,100.00" class="timber"/>
+<polygon points="170.01,64.00 189.68,64.00 189.68,59.50 170.01,59.50" class="timber"/>
+<polygon points="182.09,100.00 183.89,100.00 183.89,55.00 182.09,55.00" class="ply"/>
+<polygon points="157.81,109.50 201.87,109.50 199.32,100.00 160.36,100.00" class="timber"/>
+<polygon points="177.59,100.00 182.09,100.00 182.09,90.50 177.59,90.50" class="timber"/>
+<polygon points="179.84,64.00 189.68,64.00 204.68,120.00 194.85,120.00" class="timber"/>
+<polygon points="164.84,120.00 155.00,120.00 170.01,64.00 179.84,64.00" class="timber"/>
+<polygon points="170.01,64.00 189.68,64.00 189.68,59.50 170.01,59.50" class="timber"/>
+<polygon points="189.68,59.50 189.68,64.00 193.83,79.50 165.85,79.50 170.01,64.00 170.01,59.50" class="ply"/>
+<polygon points="177.59,59.50 182.09,59.50 182.09,50.00 177.59,50.00" class="timber"/>
+<line x1="152.00" y1="120.00" x2="207.68" y2="120.00" class="thin"/>
+<line x1="155.00" y1="120.00" x2="155.00" y2="129.50" class="thin"/>
+<line x1="204.68" y1="120.00" x2="204.68" y2="129.50" class="thin"/>
+<line x1="155.00" y1="128.00" x2="204.68" y2="128.00" class="dim"/>
+<line x1="154.00" y1="129.00" x2="156.00" y2="127.00" class="dim"/>
+<line x1="203.68" y1="129.00" x2="205.68" y2="127.00" class="dim"/>
+<text x="179.84" y="127.00" font-size="2.5" text-anchor="middle" class="t" data-dim="foot_spread" data-value="497">497</text>
+<line x1="170.01" y1="59.50" x2="170.01" y2="46.00" class="thin"/>
+<line x1="189.68" y1="59.50" x2="189.68" y2="46.00" class="thin"/>
+<line x1="170.01" y1="47.50" x2="189.68" y2="47.50" class="dim"/>
+<line x1="169.01" y1="48.50" x2="171.01" y2="46.50" class="dim"/>
+<line x1="188.68" y1="48.50" x2="190.68" y2="46.50" class="dim"/>
+<text x="179.84" y="46.50" font-size="2.5" text-anchor="middle" class="t" data-dim="cleat_length" data-value="197">197</text>
+<text x="208.68" y="92.00" font-size="2.6" text-anchor="start" class="t">splay 15 deg</text>
+<text x="30.00" y="138.00" font-size="3.0" text-anchor="start" class="t b">PLAN</text>
+<polygon points="49.50,188.87 54.00,188.87 54.00,144.81 49.50,144.81" class="timber"/>
+<polygon points="106.00,188.87 110.50,188.87 110.50,144.81 106.00,144.81" class="timber"/>
+<polygon points="49.50,169.09 110.50,169.09 110.50,164.59 49.50,164.59" class="timber"/>
+<polygon points="45.00,166.84 49.50,166.84 49.50,142.00 45.00,142.00" class="timber"/>
+<polygon points="45.00,191.68 49.50,191.68 49.50,166.84 45.00,166.84" class="timber"/>
+<polygon points="110.50,166.84 115.00,166.84 115.00,142.00 110.50,142.00" class="timber"/>
+<polygon points="110.50,191.68 115.00,191.68 115.00,166.84 110.50,166.84" class="timber"/>
+<polygon points="45.00,176.68 54.50,176.68 54.50,157.01 45.00,157.01" class="timber"/>
+<polygon points="105.50,176.68 115.00,176.68 115.00,157.01 105.50,157.01" class="timber"/>
+<polygon points="43.20,180.83 45.00,180.83 45.00,152.85 43.20,152.85" class="ply"/>
+<polygon points="115.00,180.83 116.80,180.83 116.80,152.85 115.00,152.85" class="ply"/>
+<polygon points="54.50,164.59 105.50,164.59 105.50,162.79 54.50,162.79" class="ply"/>
+<polygon points="35.00,169.09 125.00,169.09 125.00,164.59 35.00,164.59" class="timber"/>
+<text x="230.00" y="36.00" font-size="3.0" text-anchor="start" class="t b">ISOMETRIC</text>
+<polygon points="334.40,53.53 334.40,57.54 331.20,69.49 352.77,81.95 349.57,66.30 349.57,62.29" class="part" style="fill:#c0b59d"/>
+<polygon points="352.77,81.95 354.16,81.15 350.96,65.50 349.57,66.30" class="part" style="fill:#ddd1b5"/>
+<polygon points="349.57,66.30 350.96,65.50 350.96,61.49 349.57,62.29" class="part" style="fill:#d0c5ab"/>
+<polygon points="349.57,62.29 350.96,61.49 335.79,52.73 334.40,53.53" class="part" style="fill:#e0d4b7"/>
+<polygon points="338.52,63.92 330.93,59.54 319.36,102.72 326.95,107.10" class="part" style="fill:#c6bfb0"/>
+<polygon points="338.52,63.92 341.99,61.92 334.40,57.54 330.93,59.54" class="part" style="fill:#e7dfcd"/>
+<polygon points="326.95,107.10 330.42,105.10 341.99,61.92 338.52,63.92" class="part" style="fill:#c8c1b1"/>
+<polygon points="350.09,120.46 357.67,124.84 346.10,68.30 338.52,63.92" class="part" style="fill:#c6bfb0"/>
+<polygon points="357.67,124.84 361.14,122.84 349.57,66.30 346.10,68.30" class="part" style="fill:#e4dcca"/>
+<polygon points="346.10,68.30 349.57,66.30 341.99,61.92 338.52,63.92" class="part" style="fill:#e7dfcd"/>
+<polygon points="350.07,106.65 320.03,89.31 318.06,96.63 352.03,116.24" class="part" style="fill:#c6bfb0"/>
+<polygon points="350.07,106.65 353.54,104.65 323.50,87.30 320.03,89.31" class="part" style="fill:#e7dfcd"/>
+<polygon points="352.03,116.24 355.50,114.24 353.54,104.65 350.07,106.65" class="part" style="fill:#e4dcca"/>
+<polygon points="342.25,66.52 327.08,57.76 327.08,61.77 342.25,70.53" class="part" style="fill:#c6bfb0"/>
+<polygon points="342.25,66.52 349.57,62.29 334.40,53.53 327.08,57.76" class="part" style="fill:#e7dfcd"/>
+<polygon points="342.25,70.53 349.57,66.30 349.57,62.29 342.25,66.52" class="part" style="fill:#d7d0bf"/>
+<polygon points="293.60,119.90 332.93,97.20 332.93,57.13 293.60,79.84" class="part" style="fill:#d0c5ab"/>
+<polygon points="332.93,57.13 331.54,56.33 292.21,79.04 293.60,79.84" class="part" style="fill:#e0d4b7"/>
+<polygon points="293.60,79.84 292.21,79.04 292.21,119.10 293.60,119.90" class="part" style="fill:#c0b59d"/>
+<polygon points="306.50,131.80 276.46,114.46 274.50,121.78 308.47,141.40" class="part" style="fill:#c6bfb0"/>
+<polygon points="306.50,131.80 309.97,129.80 279.93,112.45 276.46,114.46" class="part" style="fill:#e7dfcd"/>
+<polygon points="308.47,141.40 311.94,139.39 309.97,129.80 306.50,131.80" class="part" style="fill:#e4dcca"/>
+<polygon points="293.22,124.13 340.25,96.98 340.25,88.52 293.22,115.67" class="part" style="fill:#d7d0bf"/>
+<polygon points="340.25,88.52 336.78,86.51 289.75,113.67 293.22,115.67" class="part" style="fill:#e7dfcd"/>
+<polygon points="293.22,115.67 289.75,113.67 289.75,122.13 293.22,124.13" class="part" style="fill:#c6bfb0"/>
+<polygon points="288.01,93.08 280.43,88.70 268.86,131.88 276.44,136.26" class="part" style="fill:#c6bfb0"/>
+<polygon points="288.01,93.08 291.48,91.08 283.90,86.70 280.43,88.70" class="part" style="fill:#e7dfcd"/>
+<polygon points="276.44,136.26 279.91,134.26 291.48,91.08 288.01,93.08" class="part" style="fill:#c8c1b1"/>
+<polygon points="299.58,149.62 307.17,154.00 295.60,97.46 288.01,93.08" class="part" style="fill:#c6bfb0"/>
+<polygon points="307.17,154.00 310.64,152.00 299.07,95.46 295.60,97.46" class="part" style="fill:#e4dcca"/>
+<polygon points="295.60,97.46 299.07,95.46 291.48,91.08 288.01,93.08" class="part" style="fill:#e7dfcd"/>
+<polygon points="295.60,93.45 280.43,84.70 280.43,88.70 295.60,97.46" class="part" style="fill:#c6bfb0"/>
+<polygon points="295.60,93.45 302.92,89.22 287.75,80.47 280.43,84.70" class="part" style="fill:#e7dfcd"/>
+<polygon points="295.60,97.46 302.92,93.23 302.92,89.22 295.60,93.45" class="part" style="fill:#d7d0bf"/>
+<polygon points="279.04,85.50 279.04,89.50 275.84,101.46 297.41,113.91 294.21,98.26 294.21,94.25" class="part" style="fill:#c0b59d"/>
+<polygon points="297.41,113.91 298.80,113.11 295.60,97.46 294.21,98.26" class="part" style="fill:#ddd1b5"/>
+<polygon points="294.21,98.26 295.60,97.46 295.60,93.45 294.21,94.25" class="part" style="fill:#d0c5ab"/>
+<polygon points="294.21,94.25 295.60,93.45 280.43,84.70 279.04,85.50" class="part" style="fill:#e0d4b7"/>
+<polygon points="282.04,94.53 351.43,54.46 351.43,46.00 282.04,86.07" class="part" style="fill:#d7d0bf"/>
+<polygon points="351.43,46.00 347.96,44.00 278.57,84.07 282.04,86.07" class="part" style="fill:#e7dfcd"/>
+<polygon points="282.04,86.07 278.57,84.07 278.57,92.52 282.04,94.53" class="part" style="fill:#c6bfb0"/>
+<text x="240.00" y="170.00" font-size="3.0" text-anchor="start" class="t b">PARTS FOR ONE SAWHORSE (the pack makes 2)</text>
+<text x="240.00" y="176.00" font-size="2.6" text-anchor="start" class="t">P01  Beam  x1  900 x 95 x 45</text>
+<text x="240.00" y="181.00" font-size="2.6" text-anchor="start" class="t">P02  Leg  x4  580 x 95 x 45</text>
+<text x="240.00" y="186.00" font-size="2.6" text-anchor="start" class="t">P03  Cleat  x2  197 x 95 x 45</text>
+<text x="240.00" y="191.00" font-size="2.6" text-anchor="start" class="t">P04  Spreader  x2  441 x 95 x 45</text>
+<text x="240.00" y="196.00" font-size="2.6" text-anchor="start" class="t">P05  Stretcher  x1  610 x 95 x 45</text>
+<text x="240.00" y="201.00" font-size="2.6" text-anchor="start" class="t">P06  Gusset  x2  280 x 200 x 18</text>
+<text x="240.00" y="206.00" font-size="2.6" text-anchor="start" class="t">P07  Web  x1  510 x 450 x 18</text>
+<text x="240.00" y="214.00" font-size="2.6" text-anchor="start" class="t">Mass about 13 kg each. Fixings: SH-003. Cutting: SH-004.</text>
+</svg>

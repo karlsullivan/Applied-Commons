@@ -1,0 +1,1358 @@
+{
+ "format": "ac-pack-model/1",
+ "units": "mm",
+ "frame": "x to the right; y to the front, from the inside of the back wall; z up from the floor",
+ "let": {
+  "PT": "=controlled.frame + 2 * controlled.ply",
+  "PI": "=controlled.tray / 2 + controlled.slack",
+  "PO": "=controlled.tray / 2 + controlled.slack + controlled.board_t",
+  "OX": "=controlled.in_w / 2 + controlled.frame + 2 * controlled.ply",
+  "ZB": "=controlled.foot + controlled.frame + 2 * controlled.ply",
+  "RY": "=controlled.duct + controlled.ply + 3 + controlled.strip_t",
+  "RZ": "=controlled.foot + controlled.frame + 2 * controlled.ply + controlled.ledger_z",
+  "TZ": "=controlled.foot + controlled.frame + 2 * controlled.ply + controlled.ledger_z + 30 + controlled.board_t"
+ },
+ "notes": {
+  "PT": "thickness of a panel",
+  "PI": "inner face of the posts",
+  "PO": "outer face of the posts",
+  "OX": "half the cabinet's width",
+  "ZB": "cabinet floor, inside",
+  "RY": "back of the trays",
+  "RZ": "foot of the rack",
+  "TZ": "underside of the lowest tray",
+  "left out": "Screws, resistors, switches, wires, spacers, hinges, catches, seal, chains and hooks are not in the model. Each panel is drawn as one block. The stove variant is the rack with its trays alone."
+ },
+ "points": {},
+ "joints": [],
+ "parts": [
+  {
+   "id": "post-lb",
+   "name": "Post",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.strip_t",
+    "=controlled.rack_h"
+   ],
+   "at": [
+    "=-PO",
+    "=RY",
+    "=RZ"
+   ]
+  },
+  {
+   "id": "post-lf",
+   "name": "Post",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.strip_t",
+    "=controlled.rack_h"
+   ],
+   "at": [
+    "=-PO",
+    "=RY + controlled.tray - controlled.strip_t",
+    "=RZ"
+   ]
+  },
+  {
+   "id": "runner-l1",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PI",
+    "=RY",
+    "=RZ + 30 + 0 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-l2",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PI",
+    "=RY",
+    "=RZ + 30 + 1 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-l3",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PI",
+    "=RY",
+    "=RZ + 30 + 2 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-l4",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PI",
+    "=RY",
+    "=RZ + 30 + 3 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-l5",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PI",
+    "=RY",
+    "=RZ + 30 + 4 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-l6",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PI",
+    "=RY",
+    "=RZ + 30 + 5 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "post-rb",
+   "name": "Post",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.strip_t",
+    "=controlled.rack_h"
+   ],
+   "at": [
+    "=PI",
+    "=RY",
+    "=RZ"
+   ]
+  },
+  {
+   "id": "post-rf",
+   "name": "Post",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.strip_t",
+    "=controlled.rack_h"
+   ],
+   "at": [
+    "=PI",
+    "=RY + controlled.tray - controlled.strip_t",
+    "=RZ"
+   ]
+  },
+  {
+   "id": "runner-r1",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=PI - controlled.runner_w",
+    "=RY",
+    "=RZ + 30 + 0 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-r2",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=PI - controlled.runner_w",
+    "=RY",
+    "=RZ + 30 + 1 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-r3",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=PI - controlled.runner_w",
+    "=RY",
+    "=RZ + 30 + 2 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-r4",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=PI - controlled.runner_w",
+    "=RY",
+    "=RZ + 30 + 3 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-r5",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=PI - controlled.runner_w",
+    "=RY",
+    "=RZ + 30 + 4 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "runner-r6",
+   "name": "Runner",
+   "material": "aspen",
+   "stock": "17 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.runner_w",
+    "=controlled.tray",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=PI - controlled.runner_w",
+    "=RY",
+    "=RZ + 30 + 5 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "rail-b-low",
+   "name": "Rail",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=2 * PO",
+    "=controlled.strip_t",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PO",
+    "=RY - controlled.strip_t",
+    "=RZ"
+   ]
+  },
+  {
+   "id": "rail-b-top",
+   "name": "Rail",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=2 * PO",
+    "=controlled.strip_t",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PO",
+    "=RY - controlled.strip_t",
+    "=RZ + controlled.rack_h - controlled.board_t"
+   ]
+  },
+  {
+   "id": "stop-b",
+   "name": "Back stop",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.strip_t",
+    "=controlled.rack_h - 2 * controlled.board_t"
+   ],
+   "at": [
+    "=-controlled.board_t / 2",
+    "=RY - controlled.strip_t",
+    "=RZ + controlled.board_t"
+   ]
+  },
+  {
+   "id": "rail-f-low",
+   "name": "Rail",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=2 * PO",
+    "=controlled.strip_t",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PO",
+    "=RY + controlled.tray",
+    "=RZ"
+   ]
+  },
+  {
+   "id": "rail-f-top",
+   "name": "Rail",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=2 * PO",
+    "=controlled.strip_t",
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-PO",
+    "=RY + controlled.tray",
+    "=RZ + controlled.rack_h - controlled.board_t"
+   ]
+  },
+  {
+   "id": "stop-f",
+   "name": "Keeper",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.strip_t",
+    "=controlled.rack_h - 2 * controlled.board_t"
+   ],
+   "at": [
+    "=-controlled.board_t / 2",
+    "=RY + controlled.tray",
+    "=RZ + controlled.board_t"
+   ]
+  },
+  {
+   "id": "tray1-side-l",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2",
+    "=RY",
+    "=TZ + 0 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray1-side-r",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=controlled.tray / 2 - controlled.board_t",
+    "=RY",
+    "=TZ + 0 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray1-cross-b",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY",
+    "=TZ + 0 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray1-cross-f",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY + controlled.tray - controlled.board_t",
+    "=TZ + 0 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray1-mesh",
+   "name": "Tray mesh",
+   "material": "stainless steel",
+   "stock": "mesh 5 x 1",
+   "shape": "box",
+   "size": [
+    "=controlled.mesh",
+    "=controlled.mesh",
+    "=controlled.mesh_t"
+   ],
+   "at": [
+    "=-controlled.mesh / 2",
+    "=RY + 17",
+    "=TZ + 0 * controlled.pitch - controlled.mesh_t"
+   ]
+  },
+  {
+   "id": "tray2-side-l",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2",
+    "=RY",
+    "=TZ + 1 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray2-side-r",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=controlled.tray / 2 - controlled.board_t",
+    "=RY",
+    "=TZ + 1 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray2-cross-b",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY",
+    "=TZ + 1 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray2-cross-f",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY + controlled.tray - controlled.board_t",
+    "=TZ + 1 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray2-mesh",
+   "name": "Tray mesh",
+   "material": "stainless steel",
+   "stock": "mesh 5 x 1",
+   "shape": "box",
+   "size": [
+    "=controlled.mesh",
+    "=controlled.mesh",
+    "=controlled.mesh_t"
+   ],
+   "at": [
+    "=-controlled.mesh / 2",
+    "=RY + 17",
+    "=TZ + 1 * controlled.pitch - controlled.mesh_t"
+   ]
+  },
+  {
+   "id": "tray3-side-l",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2",
+    "=RY",
+    "=TZ + 2 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray3-side-r",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=controlled.tray / 2 - controlled.board_t",
+    "=RY",
+    "=TZ + 2 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray3-cross-b",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY",
+    "=TZ + 2 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray3-cross-f",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY + controlled.tray - controlled.board_t",
+    "=TZ + 2 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray3-mesh",
+   "name": "Tray mesh",
+   "material": "stainless steel",
+   "stock": "mesh 5 x 1",
+   "shape": "box",
+   "size": [
+    "=controlled.mesh",
+    "=controlled.mesh",
+    "=controlled.mesh_t"
+   ],
+   "at": [
+    "=-controlled.mesh / 2",
+    "=RY + 17",
+    "=TZ + 2 * controlled.pitch - controlled.mesh_t"
+   ]
+  },
+  {
+   "id": "tray4-side-l",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2",
+    "=RY",
+    "=TZ + 3 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray4-side-r",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=controlled.tray / 2 - controlled.board_t",
+    "=RY",
+    "=TZ + 3 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray4-cross-b",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY",
+    "=TZ + 3 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray4-cross-f",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY + controlled.tray - controlled.board_t",
+    "=TZ + 3 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray4-mesh",
+   "name": "Tray mesh",
+   "material": "stainless steel",
+   "stock": "mesh 5 x 1",
+   "shape": "box",
+   "size": [
+    "=controlled.mesh",
+    "=controlled.mesh",
+    "=controlled.mesh_t"
+   ],
+   "at": [
+    "=-controlled.mesh / 2",
+    "=RY + 17",
+    "=TZ + 3 * controlled.pitch - controlled.mesh_t"
+   ]
+  },
+  {
+   "id": "tray5-side-l",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2",
+    "=RY",
+    "=TZ + 4 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray5-side-r",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=controlled.tray / 2 - controlled.board_t",
+    "=RY",
+    "=TZ + 4 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray5-cross-b",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY",
+    "=TZ + 4 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray5-cross-f",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY + controlled.tray - controlled.board_t",
+    "=TZ + 4 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray5-mesh",
+   "name": "Tray mesh",
+   "material": "stainless steel",
+   "stock": "mesh 5 x 1",
+   "shape": "box",
+   "size": [
+    "=controlled.mesh",
+    "=controlled.mesh",
+    "=controlled.mesh_t"
+   ],
+   "at": [
+    "=-controlled.mesh / 2",
+    "=RY + 17",
+    "=TZ + 4 * controlled.pitch - controlled.mesh_t"
+   ]
+  },
+  {
+   "id": "tray6-side-l",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2",
+    "=RY",
+    "=TZ + 5 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray6-side-r",
+   "name": "Tray side",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.board_t",
+    "=controlled.tray",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=controlled.tray / 2 - controlled.board_t",
+    "=RY",
+    "=TZ + 5 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray6-cross-b",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY",
+    "=TZ + 5 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray6-cross-f",
+   "name": "Tray cross piece",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.tray - 2 * controlled.board_t",
+    "=controlled.board_t",
+    "=controlled.strip_t"
+   ],
+   "at": [
+    "=-controlled.tray / 2 + controlled.board_t",
+    "=RY + controlled.tray - controlled.board_t",
+    "=TZ + 5 * controlled.pitch"
+   ]
+  },
+  {
+   "id": "tray6-mesh",
+   "name": "Tray mesh",
+   "material": "stainless steel",
+   "stock": "mesh 5 x 1",
+   "shape": "box",
+   "size": [
+    "=controlled.mesh",
+    "=controlled.mesh",
+    "=controlled.mesh_t"
+   ],
+   "at": [
+    "=-controlled.mesh / 2",
+    "=RY + 17",
+    "=TZ + 5 * controlled.pitch - controlled.mesh_t"
+   ]
+  },
+  {
+   "id": "panel-bottom",
+   "name": "Bottom panel",
+   "material": "birch plywood, spruce and wool",
+   "stock": "57 mm",
+   "shape": "box",
+   "size": [
+    "=2 * OX",
+    "=controlled.in_d + PT",
+    "=PT"
+   ],
+   "at": [
+    "=-OX",
+    "=-PT",
+    "=controlled.foot"
+   ]
+  },
+  {
+   "id": "panel-top",
+   "name": "Top panel",
+   "material": "birch plywood, spruce and wool",
+   "stock": "57 mm",
+   "shape": "box",
+   "size": [
+    "=2 * OX",
+    "=controlled.in_d + PT",
+    "=PT"
+   ],
+   "at": [
+    "=-OX",
+    "=-PT",
+    "=ZB + controlled.in_h"
+   ]
+  },
+  {
+   "id": "panel-side-l",
+   "name": "Side panel",
+   "material": "birch plywood, spruce and wool",
+   "stock": "57 mm",
+   "shape": "box",
+   "size": [
+    "=PT",
+    "=controlled.in_d + PT",
+    "=controlled.in_h"
+   ],
+   "at": [
+    "=-OX",
+    "=-PT",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "panel-side-r",
+   "name": "Side panel",
+   "material": "birch plywood, spruce and wool",
+   "stock": "57 mm",
+   "shape": "box",
+   "size": [
+    "=PT",
+    "=controlled.in_d + PT",
+    "=controlled.in_h"
+   ],
+   "at": [
+    "=controlled.in_w / 2",
+    "=-PT",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "panel-back",
+   "name": "Back panel",
+   "material": "birch plywood, spruce and wool",
+   "stock": "57 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.in_w",
+    "=PT",
+    "=controlled.in_h"
+   ],
+   "at": [
+    "=-controlled.in_w / 2",
+    "=-PT",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "door",
+   "name": "Door",
+   "material": "birch plywood, spruce and wool",
+   "stock": "57 mm",
+   "shape": "box",
+   "size": [
+    "=2 * OX",
+    "=PT",
+    "=controlled.in_h + 2 * PT"
+   ],
+   "at": [
+    "=-OX",
+    "=controlled.in_d",
+    "=controlled.foot"
+   ]
+  },
+  {
+   "id": "ledger-l",
+   "name": "Ledger",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_t",
+    520,
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=-controlled.in_w / 2",
+    118,
+    "=ZB + controlled.ledger_z - controlled.board_t"
+   ]
+  },
+  {
+   "id": "cleat-l",
+   "name": "Wall cleat",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_t",
+    "=controlled.board_t",
+    "=controlled.wall_h"
+   ],
+   "at": [
+    "=-controlled.in_w / 2",
+    "=controlled.duct - controlled.board_t",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "ledger-r",
+   "name": "Ledger",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_t",
+    520,
+    "=controlled.board_t"
+   ],
+   "at": [
+    "=controlled.in_w / 2 - controlled.strip_t",
+    118,
+    "=ZB + controlled.ledger_z - controlled.board_t"
+   ]
+  },
+  {
+   "id": "cleat-r",
+   "name": "Wall cleat",
+   "material": "aspen",
+   "stock": "24 x 28",
+   "shape": "box",
+   "size": [
+    "=controlled.strip_t",
+    "=controlled.board_t",
+    "=controlled.wall_h"
+   ],
+   "at": [
+    "=controlled.in_w / 2 - controlled.strip_t",
+    "=controlled.duct - controlled.board_t",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "seam",
+   "name": "Seam post",
+   "material": "spruce",
+   "stock": "45 x 45",
+   "shape": "box",
+   "size": [
+    "=controlled.frame",
+    "=controlled.frame",
+    "=controlled.wall_h"
+   ],
+   "at": [
+    "=-controlled.frame / 2",
+    "=controlled.duct - controlled.frame",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "wall-l",
+   "name": "Heater wall, half",
+   "material": "birch plywood",
+   "stock": "6 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.half_w",
+    "=controlled.ply",
+    "=controlled.wall_h"
+   ],
+   "at": [
+    "=-controlled.in_w / 2",
+    "=controlled.duct",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "fan-l",
+   "name": "Fan",
+   "material": "plastic",
+   "stock": "120 x 25",
+   "shape": "box",
+   "size": [
+    "=controlled.fan",
+    "=controlled.fan_t",
+    "=controlled.fan"
+   ],
+   "at": [
+    "=-controlled.fan_x - controlled.fan / 2",
+    "=controlled.duct - controlled.fan_t",
+    "=ZB + 25"
+   ]
+  },
+  {
+   "id": "plate-l",
+   "name": "Heater plate",
+   "material": "aluminium",
+   "stock": "3 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.plate_w",
+    "=controlled.plate_t",
+    "=controlled.plate_h"
+   ],
+   "at": [
+    "=-controlled.fan_x - controlled.plate_w / 2",
+    "=controlled.duct - controlled.spacer - controlled.plate_t",
+    "=ZB + 20"
+   ]
+  },
+  {
+   "id": "wall-r",
+   "name": "Heater wall, half",
+   "material": "birch plywood",
+   "stock": "6 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.half_w",
+    "=controlled.ply",
+    "=controlled.wall_h"
+   ],
+   "at": [
+    "=controlled.in_w / 2 - controlled.half_w",
+    "=controlled.duct",
+    "=ZB"
+   ]
+  },
+  {
+   "id": "fan-r",
+   "name": "Fan",
+   "material": "plastic",
+   "stock": "120 x 25",
+   "shape": "box",
+   "size": [
+    "=controlled.fan",
+    "=controlled.fan_t",
+    "=controlled.fan"
+   ],
+   "at": [
+    "=controlled.fan_x - controlled.fan / 2",
+    "=controlled.duct - controlled.fan_t",
+    "=ZB + 25"
+   ]
+  },
+  {
+   "id": "plate-r",
+   "name": "Heater plate",
+   "material": "aluminium",
+   "stock": "3 mm",
+   "shape": "box",
+   "size": [
+    "=controlled.plate_w",
+    "=controlled.plate_t",
+    "=controlled.plate_h"
+   ],
+   "at": [
+    "=controlled.fan_x - controlled.plate_w / 2",
+    "=controlled.duct - controlled.spacer - controlled.plate_t",
+    "=ZB + 20"
+   ]
+  },
+  {
+   "id": "foot-1",
+   "name": "Foot",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    70,
+    70,
+    "=controlled.foot"
+   ],
+   "at": [
+    "=-OX + 20",
+    "=-PT + 20",
+    0
+   ]
+  },
+  {
+   "id": "foot-2",
+   "name": "Foot",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    70,
+    70,
+    "=controlled.foot"
+   ],
+   "at": [
+    "=OX - 90",
+    "=-PT + 20",
+    0
+   ]
+  },
+  {
+   "id": "foot-3",
+   "name": "Foot",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    70,
+    70,
+    "=controlled.foot"
+   ],
+   "at": [
+    "=-OX + 20",
+    "=controlled.in_d - 90",
+    0
+   ]
+  },
+  {
+   "id": "foot-4",
+   "name": "Foot",
+   "material": "aspen",
+   "stock": "28 x 80",
+   "shape": "box",
+   "size": [
+    70,
+    70,
+    "=controlled.foot"
+   ],
+   "at": [
+    "=OX - 90",
+    "=controlled.in_d - 90",
+    0
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "id": "C1",
+   "what": "each runner carries a tray by 15",
+   "expr": "=controlled.runner_w - controlled.slack == 15"
+  },
+  {
+   "id": "C2",
+   "what": "the mesh hangs between the runners without touching them",
+   "expr": "=(PI - controlled.runner_w) - controlled.mesh / 2 >= 2"
+  },
+  {
+   "id": "C3",
+   "what": "a tray can be lifted 8 clear of the next runner",
+   "expr": "=controlled.pitch - controlled.strip_t - controlled.board_t >= 8"
+  },
+  {
+   "id": "C4",
+   "what": "the lowest tray's mesh slides in over the front rail",
+   "expr": "=TZ - controlled.mesh_t - RZ >= controlled.board_t + 20"
+  },
+  {
+   "id": "C5",
+   "what": "the top tray slides in under the front rail",
+   "expr": "=controlled.rack_h - controlled.board_t - (TZ - RZ + 5 * controlled.pitch + controlled.strip_t) >= 15"
+  },
+  {
+   "id": "C6",
+   "what": "the rack has 3 or more clear of the cabinet's walls",
+   "expr": "=controlled.in_w / 2 - PO >= 3"
+  },
+  {
+   "id": "C7",
+   "what": "the ledgers carry the posts by 18 or more",
+   "expr": "=PO - (controlled.in_w / 2 - controlled.strip_t) >= 18"
+  },
+  {
+   "id": "C8",
+   "what": "the rack fits between heater wall and door",
+   "expr": "=RY - controlled.strip_t - controlled.duct - controlled.ply >= 2 and controlled.in_d - (RY + controlled.tray + controlled.strip_t) >= 2"
+  },
+  {
+   "id": "C9",
+   "what": "40 or more above the rack for the air",
+   "expr": "=controlled.in_h - controlled.ledger_z - controlled.rack_h >= 40"
+  },
+  {
+   "id": "C10",
+   "what": "the way over the heater wall is wider than both fans",
+   "expr": "=(controlled.in_h - controlled.wall_h) * controlled.in_w >= 2 * 0.785 * controlled.fan ** 2"
+  },
+  {
+   "id": "C11",
+   "what": "the fans blow in below the rack",
+   "expr": "=25 + controlled.fan <= controlled.ledger_z"
+  },
+  {
+   "id": "C12",
+   "what": "30 or more between fan and plate",
+   "expr": "=controlled.spacer - controlled.fan_t >= 30"
+  },
+  {
+   "id": "C13",
+   "what": "30 or more from the plate, 14 from the resistors, to the back wall",
+   "expr": "=controlled.duct - controlled.spacer - controlled.plate_t >= 30 and controlled.duct - controlled.spacer - controlled.plate_t - 17 >= 14"
+  },
+  {
+   "id": "C14",
+   "what": "20 or more from the plates to the side walls",
+   "expr": "=controlled.in_w / 2 - controlled.fan_x - controlled.plate_w / 2 >= 20"
+  },
+  {
+   "id": "C15",
+   "what": "the seam post covers both halves by 12",
+   "expr": "=controlled.frame / 2 - (controlled.in_w / 2 - controlled.half_w) >= 12"
+  },
+  {
+   "id": "C16",
+   "what": "four side panels, and the heater wall, come out of one sheet",
+   "expr": "=2 * (controlled.in_d + PT) + 3 <= 1525 and 2 * controlled.in_h + controlled.half_w + 6 <= 1525"
+  },
+  {
+   "id": "C17",
+   "what": "top and bottom come out of one sheet, door and back out of another",
+   "expr": "=4 * OX + 3 <= 1525 and controlled.in_h + 2 * PT + controlled.in_h + 3 <= 1525"
+  }
+ ]
+}

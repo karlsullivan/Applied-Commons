@@ -1,0 +1,235 @@
+{
+  "all_pass": true,
+  "assumptions": [
+    "Loads are variable actions with gamma_Q = 1.5; the distributed load is medium-term, the point load and horizontal forces short-term. Deflections under unfactored loads.",
+    "Service class 2 (sheltered, possibly unheated); plywood EN 636-2 or EN 636-3.",
+    "The beam spans between the cleat centrelines as a simply supported 45 x 95 member on edge carrying the whole distributed load on the span; the overhangs, which relieve it, and the web, which stiffens it, are ignored.",
+    "Each end frame is checked for the point load directly over it plus half the distributed load.",
+    "Leg thrust: the floor is taken as frictionless, so the spreader carries the whole horizontal thrust at the feet and the legs bend between the foot and the spreader.",
+    "Across the beam the end frame acts as a triangle: the gusset and cleat carry the force at the top into the legs; the gusset screws take the shear and the moment from the beam top down to the screw group's centroid.",
+    "Along the beam the horizontal force goes through the web to the stretcher and the spreaders; the legs bend as cantilevers from the spreader level to the floor. The overturning couple is taken in full both by the beam-to-cleat screws and by the stretcher-to-spreader screws, each in withdrawal (a conservative double count).",
+    "Screw capacities: EN 1995-1-1 8.2.2 (Johansen, single shear, beta = 1, no rope effect) with effective diameters of 3.4 mm (5 mm screws) and 4.0 mm (6 mm screws) and f_u = 500 N/mm2, all conservative; plywood embedment taken as C24's (lower than birch plywood's). Withdrawal: EN 1995-1-1 8.7.2, threaded length in the pointside member only. Combined loading: EN 1995-1-1 8.7.3, (F_ax/R_ax)^2 + (F_v/R_v)^2.",
+    "Stability: the empty sawhorse on a level floor tips about the outer faces of the legs; self-weight from mean densities (C24 420 kg/m3, plywood 12.2 kg/m2).",
+    "The horizontal working forces are used for the strength checks and, with the distributed duty load in place, for a loaded tipping check. Pushing an empty sawhorse is a limit of use (tipping force divided by the safety factor), not a pass or fail check."
+  ],
+  "checks": [
+    {
+      "action": 2.466,
+      "id": "BEAM-UDL",
+      "notes": "span 605 mm",
+      "pass": true,
+      "resistance": 16.182,
+      "title": "Beam: bending under the distributed duty load",
+      "unit": "N/mm2",
+      "utilisation": 0.152
+    },
+    {
+      "action": 0.12,
+      "id": "BEAM-UDL-SLS",
+      "notes": "",
+      "pass": true,
+      "resistance": 3.025,
+      "title": "Beam: deflection under the distributed duty load (limit span/200)",
+      "unit": "mm",
+      "utilisation": 0.04
+    },
+    {
+      "action": 3.288,
+      "id": "BEAM-POINT",
+      "notes": "",
+      "pass": true,
+      "resistance": 18.205,
+      "title": "Beam: bending under the point duty load at midspan",
+      "unit": "N/mm2",
+      "utilisation": 0.181
+    },
+    {
+      "action": 11.87,
+      "id": "BEAM-KERFED",
+      "notes": "section 45 x 50",
+      "pass": true,
+      "resistance": 20.698,
+      "title": "Beam cut down to the steel-free depth: bending under the point load at a saw kerf",
+      "unit": "N/mm2",
+      "utilisation": 0.573
+    },
+    {
+      "action": 1.349,
+      "id": "BEAM-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.769,
+      "title": "Beam: shear with the point load next to an end frame",
+      "unit": "N/mm2",
+      "utilisation": 0.487
+    },
+    {
+      "action": 0.291,
+      "id": "BEARING",
+      "notes": "",
+      "pass": true,
+      "resistance": 2.163,
+      "title": "Cleat: bearing of the beam on it and of it on the leg tops",
+      "unit": "N/mm2",
+      "utilisation": 0.134
+    },
+    {
+      "action": 0.068,
+      "id": "LEG",
+      "notes": "N 1333 N, thrust 345 N, k_c 0.85",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Leg: compression with bending from the foot thrust (interaction)",
+      "unit": "-",
+      "utilisation": 0.068
+    },
+    {
+      "action": 172.501,
+      "id": "SPREADER-SCREWS",
+      "notes": "mode f",
+      "pass": true,
+      "resistance": 657.127,
+      "title": "Spreader to leg: thrust at the foot on 2 screws 5 x 70",
+      "unit": "N",
+      "utilisation": 0.263
+    },
+    {
+      "action": 78.297,
+      "id": "GUSSET-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 531.477,
+      "title": "Gusset to legs: across-beam force at the top (6 screws 5 x 45)",
+      "unit": "N",
+      "utilisation": 0.147
+    },
+    {
+      "action": 0.039,
+      "id": "WEB-SHEAR",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.755,
+      "title": "Web: shear under the along-beam force (rolling shear value, conservative)",
+      "unit": "N/mm2",
+      "utilisation": 0.022
+    },
+    {
+      "action": 75.0,
+      "id": "WEB-SCREWS",
+      "notes": "",
+      "pass": true,
+      "resistance": 531.477,
+      "title": "Web to beam and to stretcher: along-beam force on 4 screws per row",
+      "unit": "N",
+      "utilisation": 0.141
+    },
+    {
+      "action": 0.014,
+      "id": "BEAM-SCREWS",
+      "notes": "uplift 265 N per cleat",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Cleat to beam: uplift from the along-beam force with the across force (2 screws 5 x 70 per cleat)",
+      "unit": "-",
+      "utilisation": 0.014
+    },
+    {
+      "action": 0.047,
+      "id": "STRETCHER-SCREW",
+      "notes": "",
+      "pass": true,
+      "resistance": 1.0,
+      "title": "Spreader to stretcher: uplift and shear on 1 screw 6 x 100 per end",
+      "unit": "-",
+      "utilisation": 0.047
+    },
+    {
+      "action": 0.357,
+      "id": "LEG-ALONG",
+      "notes": "",
+      "pass": true,
+      "resistance": 18.205,
+      "title": "Legs: bending about the thin axis from the along-beam force",
+      "unit": "N/mm2",
+      "utilisation": 0.02
+    },
+    {
+      "action": 367.875,
+      "id": "TIP-END",
+      "notes": "",
+      "pass": true,
+      "resistance": 445.97,
+      "title": "Stability: 25 kg on the end of the beam, empty sawhorse, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.825
+    },
+    {
+      "action": 225.0,
+      "id": "TIP-LOADED",
+      "notes": "",
+      "pass": true,
+      "resistance": 567.395,
+      "title": "Stability: across-beam working force with the distributed duty load in place, factor 1.5",
+      "unit": "N",
+      "utilisation": 0.397
+    }
+  ],
+  "mass_kg": 12.99,
+  "pack": "AC-BP-SH",
+  "parameters_sha256_12": "0d0e8d4ee92c",
+  "predictions": {
+    "beam_point_deflection_mm": 0.128,
+    "beam_udl_deflection_mm": 0.12,
+    "leg_axial_from_across_force_N": 217.333
+  },
+  "revision": "A",
+  "screws": {
+    "S5x45 plywood to timber": {
+      "FvRd": 531.48,
+      "FvRk": 767.69,
+      "mode": "d",
+      "t1": 17.1,
+      "t2": 27
+    },
+    "S5x70 cleat to beam": {
+      "FaxRd": 1678.08,
+      "FaxRk": 2423.9,
+      "FvRd": 657.13,
+      "FvRk": 949.18,
+      "lef": 45,
+      "mode": "f",
+      "t1": 25,
+      "t2": 45
+    },
+    "S5x70 spreader to leg": {
+      "FvRd": 657.13,
+      "FvRk": 949.18,
+      "mode": "f",
+      "t1": 35,
+      "t2": 35
+    },
+    "S6x100 spreader to stretcher": {
+      "FaxRd": 1984.03,
+      "FaxRk": 2865.82,
+      "FvRd": 877.69,
+      "FvRk": 1267.78,
+      "lef": 40,
+      "mode": "f",
+      "t1": 60,
+      "t2": 40
+    }
+  },
+  "stability": {
+    "end_point_N": 446.0,
+    "length": {
+      "operating_limit_N": 42.5,
+      "tipping_force_N": 63.7
+    },
+    "loaded_width_N": 567.4,
+    "width": {
+      "operating_limit_N": 30.1,
+      "tipping_force_N": 45.2
+    }
+  },
+  "strength_pass": true
+}

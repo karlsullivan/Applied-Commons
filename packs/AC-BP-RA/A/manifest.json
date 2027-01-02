@@ -1,0 +1,238 @@
+{
+  "schema": "ac-pack-manifest/0.2",
+  "engineering_data": "ac-engineering-data/1",
+  "id": "AC-BP-RA",
+  "revision": "A",
+  "title": "Recirculating aquaculture systems (RAS) (AC original)",
+  "parameters_sha256_12": "3f278332c5d6",
+  "graph": {
+    "design": "ac-bp-ra",
+    "capabilities": [
+      "food-aquaculture"
+    ]
+  },
+  "licences": {
+    "documentation": "CC-BY-SA-4.0",
+    "hardware": "CERN-OHL-S-2.0",
+    "software": "GPL-3.0-or-later"
+  },
+  "calculations": {},
+  "status": {
+    "release": "draft",
+    "build_ready": false,
+    "blockers": [
+      "no independent review recorded (engineering/review.md)",
+      "no physical test evidence (evidence/README.md)",
+      "no assembly views yet: they follow the model and the build stage",
+      "no drawing or CAD model yet: the model stage is not accepted",
+      "no nameplate yet: made at release",
+      "pack.html, pack.pdf and okh.yml are made at release",
+      "schematics: applicability not yet decided",
+      "the build stage is not accepted yet",
+      "the calculations stage is not accepted yet",
+      "the economics stage is not accepted yet",
+      "the materials stage is not accepted yet",
+      "the materials stage is not accepted yet; the costs stage is not accepted yet",
+      "the operation stage is not accepted yet",
+      "the risk stage is not accepted yet",
+      "the tests stage is not accepted yet",
+      "the tools stage is not accepted yet"
+    ],
+    "limitations": [
+      "a draft: not built, not independently reviewed, not released",
+      "basis (job 3553): design-basis.md / parameters.json: no species fixed - temperature envelope, oxygen demand and allowable stocking density depend on it; to be resolved before the model and calculations stages",
+      "basis (job 3553): design-basis.md: dissolved-oxygen minimum not set - SRAC 451 states no numeric floor; to be fixed with the species choice",
+      "basis (job 3553): parameters.json: feed-composition fractions (3% TAN per feed) and biofilter media sizing are published defaults to be confirmed against the supplier's feed analysis and media rating at the calculations stage",
+      "basis (job 3553): design-basis.md: local electrical code, permits and effluent-discharge rules are jurisdiction-specific and not assessed",
+      "basis (job 3602): Species choice: revision A bounds the envelope to warmwater species (catfish/striped bass/tilapia) but fixes no single species; the final species changes the temperature optimum, oxygen demand and allowable density and must be fixed before the model and calculations stages.",
+      "basis (job 3602): Unit-total volume gap: the three published component volumes (2,250 + 520 + 525 = 3,295 US gal) fall ~60 US gal short of S1's stated 3,355 US gal unit total; whether 3,355 gal is a rounded nominal or an unlisted component accounts for the gap is unresolved from the source.",
+      "basis (job 3602): Biofilter volume residual: the 5 ft-dia x 7 ft-long semi-cylinder gives ~1,946 L vs the 1,987 L nominal (2.1% short); actual semi-cylinder dimensions or acceptance of the nominal as governing is open.",
+      "basis (job 3602): Nitrite ceiling: S1 says below 0.5 mg/L, S2 says below 1 mg/L; the stricter S1 figure is adopted but the species-specific tolerance is unconfirmed.",
+      "basis (job 3602): U-tube vertical layout: the 12,192 mm well depth requires a shaft, pit or high-bay building; where the site cannot provide it, a counter-current injector or micro-bubble diffuser fed with pure oxygen is the layout-compatible option, to be chosen at the model stage.",
+      "basis (job 3602): No structural, hydraulic or electrical calculations are performed in the basis stage; those loads, limits and material values are stated for the calculations stage to check in code.",
+      "basis (job 3768): Biofilter: the working volume is set to the geometric envelope (1,946.365 L) so geometry and volume agree, but S1's published nominal 525 US gal (1,987 L) sits 2.09 percent above it; confirm actual semi-cylinder dimensions or accept the envelope as governing.",
+      "basis (job 3768): Species: channel catfish is fixed as the controlling reference species from S1's warmwater band, but S1 does not give a catfish-specific dissolved-oxygen tolerance; the 5 mg/L DO minimum rests on S3 (Dalsgaard et al. 2013) operating warmwater (Nile tilapia) RAS guidance and must be confirmed against catfish tolerance at the model stage.",
+      "basis (job 3768): Unit-total volume gap: the biofilter working volume is set to its envelope, so the component total is 12,431.365 L (3,284 US gal), about 71 US gal short of S1's published 3,355 US gal unit total; confirm whether 3,355 gal is a rounded nominal or an unlisted component accounts for the gap.",
+      "basis (job 3768): Makeup water: 100 gal/day is labelled on both the component-total basis (3.045 percent) and S1's published-unit basis (2.98 percent); the tank-only reading (4.444 percent) is recorded as the prior draft's error. S1's '2-3 percent' band is approximate.",
+      "basis (job 3768): Nitrification temperature: S1 states the optimum is 85 F (29.4 C) in one passage and 'about 27-28 C' in another; the pack adopts 27-28 C for kinetics and records both.",
+      "basis (job 3768): Nitrite ceiling: S1 says below 0.5 mg/L, S2 says below 1 mg/L in most cases (not exceeding 10 mg/l for long periods); the stricter S1 limit is adopted.",
+      "basis (job 3768): Alarm response: S1 gives two figures (15 minutes to avert total mortality; 10 minutes or less during power failure to avoid a total kill); the stricter numeric 10-minute limit is adopted as the acceptance bound."
+    ],
+    "stages_pending": [
+      "model",
+      "calculations",
+      "risk",
+      "materials",
+      "tools",
+      "costs",
+      "economics",
+      "build",
+      "tests",
+      "operation",
+      "readme"
+    ],
+    "package_maturity": {
+      "claimed_by_author": null,
+      "granted": null,
+      "note": "the author may not grant maturity; the release gate and an independent review do"
+    }
+  },
+  "drafted_by": [
+    {
+      "job": 3553,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2026-12-31T00:49:09.298038+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3602,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-01T03:11:09.880002+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    },
+    {
+      "job": 3768,
+      "stage": "basis",
+      "worker": "apollo-hermes",
+      "completed_at": "2027-01-02T01:50:23.642433+00:00",
+      "files": [
+        "ATTRIBUTION.md",
+        "design-basis.md",
+        "design/parameters.json",
+        "sources/sources.md"
+      ]
+    }
+  ],
+  "deliverables": {
+    "assembly_views": {
+      "missing": "no assembly views yet: they follow the model and the build stage"
+    },
+    "bom": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "cad": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "calculations": {
+      "missing": "the calculations stage is not accepted yet"
+    },
+    "changelog": "CHANGELOG.md",
+    "commissioning": {
+      "missing": "the tests stage is not accepted yet"
+    },
+    "competencies": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "costs": {
+      "missing": "the materials stage is not accepted yet; the costs stage is not accepted yet"
+    },
+    "cut_list": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "design_basis": "design-basis.md",
+    "drawings": {
+      "missing": "no drawing or CAD model yet: the model stage is not accepted"
+    },
+    "economics": {
+      "missing": "the economics stage is not accepted yet"
+    },
+    "instructions": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "licence": "LICENSE.md",
+    "maintenance": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "nameplate": {
+      "missing": "no nameplate yet: made at release"
+    },
+    "offline": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "okh": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "operation": {
+      "missing": "the operation stage is not accepted yet"
+    },
+    "printable_pdf": {
+      "missing": "pack.html, pack.pdf and okh.yml are made at release"
+    },
+    "procurement": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "quality_control": {
+      "missing": "the build stage is not accepted yet"
+    },
+    "review": "engineering/review.md",
+    "risk_assessment": {
+      "missing": "the risk stage is not accepted yet"
+    },
+    "schematics": {
+      "missing": "schematics: applicability not yet decided"
+    },
+    "stock_plan": {
+      "missing": "the materials stage is not accepted yet"
+    },
+    "tooling": {
+      "missing": "the tools stage is not accepted yet"
+    },
+    "validation": {
+      "missing": "the tests stage is not accepted yet"
+    }
+  },
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "094c0c5417ffe4230f40995a65131cb8a4c4b0686e2c2f0037f77692d54bf998",
+      "bytes": 1583
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "34f867b27acc36ad8e2d6fe2a7f5b6548fb8170402fd1578b53a45f02a7ccefb",
+      "bytes": 284
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "fba68e68bd72dbeb82b99e4400c97725ab7ec93312d9fb937aa859539d10d9f9",
+      "bytes": 470
+    },
+    {
+      "path": "design-basis.md",
+      "sha256": "3fc702328c27386a067286eacc2a27abe3facbadeb016768a45a0730ab278731",
+      "bytes": 31502
+    },
+    {
+      "path": "design/parameters.json",
+      "sha256": "3f278332c5d638754ab3dafc313e9fecaca12180a657b095329ebb789f0f1ffe",
+      "bytes": 20774
+    },
+    {
+      "path": "engineering/review.md",
+      "sha256": "7ec4d46c031079b47a1037f2148fcb35941e93b071fdfc2f2921baacf41fa3f1",
+      "bytes": 18641
+    },
+    {
+      "path": "evidence/README.md",
+      "sha256": "d67e9d6f2b5cecd57bbca8509be33df3550c9c8b833f66f510376a5ebd274d1f",
+      "bytes": 185
+    },
+    {
+      "path": "sources/sources.md",
+      "sha256": "ee2dd7918e52110e85f0c693dc09f0e2a3a4b2d0e04b143344d4b85a7e2719ec",
+      "bytes": 4791
+    }
+  ]
+}

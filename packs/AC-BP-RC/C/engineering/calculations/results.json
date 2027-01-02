@@ -1,0 +1,142 @@
+{
+ "pack": "AC-BP-RC",
+ "revision": "C",
+ "parameters_sha256_12": "03afb08693be",
+ "calc_library": "3",
+ "checks": [
+  {
+   "id": "S1",
+   "title": "a lid carries a person's foot",
+   "action": 7.532327586206897,
+   "resistance": 11.2,
+   "unit": "N/mm2",
+   "utilisation": 0.672529248768473,
+   "pass": true,
+   "notes": "1200 N in the middle of 699 mm, shared by three boards"
+  },
+  {
+   "id": "S2",
+   "title": "a lid carries full snow on a soaked cover",
+   "action": 1.7225093847656254,
+   "resistance": 10.4,
+   "unit": "N/mm2",
+   "utilisation": 0.16562590238131014,
+   "pass": true,
+   "notes": "2.71 kN/m2, factors included"
+  },
+  {
+   "id": "S3",
+   "title": "the beam carries a person and the snow",
+   "action": 3.189486123848098,
+   "resistance": 8.673998080925589,
+   "unit": "N/mm2",
+   "utilisation": 0.36770657476416607,
+   "pass": true,
+   "notes": "two boards on edge over 830 mm; the middle posts' help is left out"
+  },
+  {
+   "id": "S4",
+   "title": "the lowest end board holds the soil back for good",
+   "action": 5.5310462402343745,
+   "resistance": 8.0,
+   "unit": "N/mm2",
+   "utilisation": 0.6913807800292968,
+   "pass": true,
+   "notes": "4.6 kN/m2 at 507 mm depth, over 830 mm"
+  },
+  {
+   "id": "S5",
+   "title": "the same board with people at the edge",
+   "action": 8.894815771484376,
+   "resistance": 11.2,
+   "unit": "N/mm2",
+   "utilisation": 0.7941799795968194,
+   "pass": true,
+   "notes": "5 kN/m2 on the ground beside the box"
+  },
+  {
+   "id": "S6",
+   "title": "a middle post holds the long wall",
+   "action": 3.4656856874999993,
+   "resistance": 8.673998080925589,
+   "unit": "N/mm2",
+   "utilisation": 0.39954881879915993,
+   "pass": true,
+   "notes": "the pressure at the foot taken over its whole height"
+  },
+  {
+   "id": "S7",
+   "title": "the slats carry the crates",
+   "action": 1.1985985910560348,
+   "resistance": 8.0,
+   "unit": "N/mm2",
+   "utilisation": 0.14982482388200435,
+   "pass": true,
+   "notes": "four crates of 16.1 kg in a bay"
+  },
+  {
+   "id": "S8",
+   "title": "cord and stakes hold a lid down in a storm",
+   "action": 137.44724524179156,
+   "resistance": 171.36000000000004,
+   "unit": "N",
+   "utilisation": 0.8020964358181112,
+   "pass": true,
+   "notes": "one cord over each lid, a stake at each end; safety 1.4 on the grip"
+  },
+  {
+   "id": "S9",
+   "title": "one person can lift a lid off",
+   "action": 13.009313549999998,
+   "resistance": 16,
+   "unit": "kg",
+   "utilisation": 0.8130820968749999,
+   "pass": true,
+   "notes": "limit is this pack's choice"
+  },
+  {
+   "id": "S10",
+   "title": "the produce does not freeze in a normal winter, covered",
+   "action": 0.5,
+   "resistance": 1.1,
+   "unit": "K",
+   "utilisation": 0.45454545454545453,
+   "pass": true,
+   "notes": "lowest temperature 0.2, freezing at -0.9; the margin is set against the error found by comparing the method with an exact answer"
+  },
+  {
+   "id": "S11",
+   "title": "the produce does not freeze in a hard winter, covered, with warm bottles",
+   "action": 0.5,
+   "resistance": 1.6,
+   "unit": "K",
+   "utilisation": 0.3125,
+   "pass": true,
+   "notes": "10 l at 40 degrees C each day the store is under 1 degree C"
+  }
+ ],
+ "calc_checks_pass": true,
+ "governing_utilisation": 0.813,
+ "governing_check": "S9",
+ "notes": {
+  "snow_lid": 1.4,
+  "qp_N_m2": 392,
+  "box_kg": 52,
+  "lid_kg": 13.0,
+  "stake_test": 140,
+  "hold_kg": 120,
+  "cover_m3": 4.0,
+  "error_K": 0.5
+ },
+ "assumptions": [
+  "A1: a person's foot is shared by three lid boards, since three battens tie them together. Nobody jumps on a lid.",
+  "A2: snow lies on the lid in full, with 300 mm of soaked leaves or straw under it.",
+  "A3: boards and battens are as strong as C16; they are not graded. A board counts as 24 mm thick for its grooves.",
+  "A4: garden soil weighs 18 kN/m3 and presses with half its weight sideways, drained. Water standing round the box is not calculated: the site is chosen for it, test T1. Soil grips a stake with 0.4 of its own pressure.",
+  "A5: a lid is lifted with a pressure factor of 0.9 over its whole area. A lid propped open is not calculated.",
+  "T1: moist loam: conductivity 1.6 W/mK, 2.2 MJ/m3K, 20 per cent water by volume, which freezes between 0 and -1 degrees C. The ground's surface is at air temperature all year: no snow, no sun.",
+  "T2: extruded polystyrene 0.036, wood 0.14, dry leaves or straw 0.07 W/mK. Wet leaves insulate far worse: a tarpaulin keeps them dry.",
+  "T3: the produce gives off 15 W a tonne at 0 degrees C and about twice that at 5, as beet. Taken from a search excerpt of USDA Handbook 66; the page itself was not read. Carrots give more, which helps against frost and hinders cooling in autumn.",
+  "T4: 0.2 W/K leaks through the lids' joints. On cold nights in November and December the lids are propped, which changes air at 5 W/K on the day's average. Neither is measured."
+ ]
+}
